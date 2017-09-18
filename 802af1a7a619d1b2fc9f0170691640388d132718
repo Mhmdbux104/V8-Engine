@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01e9f497_77d19d33",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-09-18T11:41:47Z",
+      "side": 1,
+      "message": "So... exactly that case is handled just below anyhow. One alternative would be to modify the definition of \"out_of_data\", since... well, we now determine whether we are out_of_data, and then ask for more data in case we weren\u0027t out of data anyhow. That\u0027s surprising, isn\u0027t it?\n\nAdding something like\n  ... \u0026\u0026 chunks_[current_.chunk_no].incomplete_character !\u003d 0\nto out_of_data would probably solve this, too.\n\n\nYour choice, of course.\n\n(In particular, I\u0027m not entirely sure my proposal fully covers it, or that it would really be more readable at the end, so... please consider, and decide as you see fit.)",
+      "range": {
+        "startLine": 452,
+        "startChar": 3,
+        "endLine": 452,
+        "endChar": 0
+      },
+      "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5be5ff_dd6d290c",
+        "filename": "test/cctest/parsing/test-scanner-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-09-18T11:41:47Z",
+      "side": 1,
+      "message": "naming: I\u0027d call this \u0027expected\u0027, or \u0027unicode_expected\u0027, or maybe \u0027cases_expected_characters\u0027, or something, so that it\u0027s clear what role this parameter has. \u0027Unicode\u0027 for a vector\u003cvector\u003cuint16\u003e\u003e is a bit non-descriptive...",
+      "range": {
+        "startLine": 466,
+        "startChar": 67,
+        "endLine": 466,
+        "endChar": 74
+      },
+      "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
