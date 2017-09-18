@@ -36,7 +36,7 @@ int RegExpMacroAssembler::CaseInsensitiveCompareUC16(Address byte_offset1,
   // This function is not allowed to cause a garbage collection.
   // A GC might move the calling generated code and invalidate the
   // return address on the stack.
-  DCHECK(byte_length % 2 == 0);
+  DCHECK_EQ(0, byte_length % 2);
   uc16* substring1 = reinterpret_cast<uc16*>(byte_offset1);
   uc16* substring2 = reinterpret_cast<uc16*>(byte_offset2);
   size_t length = byte_length >> 1;
@@ -137,7 +137,7 @@ const byte* NativeRegExpMacroAssembler::StringCharacterPosition(
   if (subject->IsThinString()) {
     subject = ThinString::cast(subject)->actual();
   }
-  DCHECK(start_index >= 0);
+  DCHECK_LE(0, start_index);
   DCHECK(start_index <= subject->length());
   if (subject->IsSeqOneByteString()) {
     return reinterpret_cast<const byte*>(
@@ -223,7 +223,7 @@ NativeRegExpMacroAssembler::Result NativeRegExpMacroAssembler::Match(
     Isolate* isolate) {
 
   DCHECK(subject->IsFlat());
-  DCHECK(previous_index >= 0);
+  DCHECK_LE(0, previous_index);
   DCHECK(previous_index <= subject->length());
 
   // No allocations before calling the regexp, but we can't use

@@ -406,7 +406,7 @@ class QuickCheckDetails {
   int characters() { return characters_; }
   void set_characters(int characters) { characters_ = characters; }
   Position* positions(int index) {
-    DCHECK(index >= 0);
+    DCHECK_LE(0, index);
     DCHECK(index < characters_);
     return positions_ + index;
   }
