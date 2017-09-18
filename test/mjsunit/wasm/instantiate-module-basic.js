@@ -256,3 +256,31 @@ assertFalse(WebAssembly.validate(bytes(88, 88, 88, 88, 88, 88, 88, 88)));
 
   assertEquals(5, exports_count);
 })();
+
+// TODO(wasm): change this test once we stop specializing module code, time
+// at which we should support reentering ffis.
+(function importsInstantiate() {
+  print("block reentrant instantiation");
+  let builder = new WasmModuleBuilder();
+  builder.addImport('a', 'b', kSig_v_v);
+  builder.addFunction('main', kSig_v_v).
+    addBody([kExprCallFunction, 0]);
+  let module = new WebAssembly.Module(builder.toBuffer());
+  var ok_ffi = {a:{b:function(){}}};
+  var reentering_ffi =
+      {
+        a: {
+          get b() {
+            new WebAssembly.Instance(module, ok_ffi);
+          }
+        }
+      };
+  assertThrows(() => {
+    new WebAssembly.Instance(module, reentering_ffi);
+  }, RangeError);
+
+  // We can create instances, but even then, attempting to
+  // create one with a reentering ffi fails.
+  var instance = new WebAssembly.Instance(module, ok_ffi);
+  assertThrows(()=>{new WebAssembly.Instance(module, reentering_ffi)}, RangeError);
+})();

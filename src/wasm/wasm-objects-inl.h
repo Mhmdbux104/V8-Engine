@@ -141,6 +141,8 @@ FORWARD_SHARED(bool, is_asm_js)
     set(kID_##NAME, Smi::FromInt(value));                  \
   }
 
+#define WCM_SMALL_NUMBER(TYPE, NAME) WCM_SMALL_CONST_NUMBER(TYPE, NAME)
+
 #define WCM_WEAK_LINK(TYPE, NAME)                                          \
   WCM_OBJECT_OR_WEAK(WeakCell, weak_##NAME, kID_##NAME, obj->IsWeakCell(), \
                      public)                                               \
@@ -180,6 +182,7 @@ WCM_PROPERTY_TABLE(DEFINITION)
 #undef WCM_LARGE_NUMBER
 #undef WCM_OBJECT_OR_WEAK
 #undef WCM_SMALL_CONST_NUMBER
+#undef WCM_SMALL_NUMBER
 #undef WCM_WEAK_LINK
 
 uint32_t WasmTableObject::current_length() { return functions()->length(); }
