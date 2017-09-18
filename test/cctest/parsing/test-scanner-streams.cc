@@ -7,6 +7,7 @@
 #include "src/objects-inl.h"
 #include "src/parsing/scanner-character-streams.h"
 #include "src/parsing/scanner.h"
+#include "src/unicode.h"
 #include "test/cctest/cctest.h"
 
 namespace {
@@ -461,6 +462,24 @@ TEST(Regress651333) {
   }
 }
 
+void TestChunkStreamAgainstReference(
+    const char* cases[], const std::vector<std::vector<uint16_t>>& unicode) {
+  for (size_t c = 0; c < unicode.size(); ++c) {
+    ChunkSource chunk_source(cases[c]);
+    std::unique_ptr<i::Utf16CharacterStream> stream(i::ScannerStream::For(
+        &chunk_source, v8::ScriptCompiler::StreamedSource::UTF8, nullptr));
+    for (size_t i = 0; i < unicode[c].size(); i++) {
+      CHECK_EQ(unicode[c][i], stream->Advance());
+    }
+    CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
+    stream->Seek(0);
+    for (size_t i = 0; i < unicode[c].size(); i++) {
+      CHECK_EQ(unicode[c][i], stream->Advance());
+    }
+    CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
+  }
+}
+
 TEST(Regress6377) {
   const char* cases[] = {
       "\xf0\x90\0"  // first chunk - start of 4-byte seq
@@ -484,18 +503,18 @@ TEST(Regress6377) {
       {0xd800, 0xdc00, 97}, {0xfff, 97}, {0xff, 97}, {0xd800, 0xdc00, 97, 0xff},
   };
   CHECK_EQ(unicode.size(), sizeof(cases) / sizeof(cases[0]));
-  for (size_t c = 0; c < unicode.size(); ++c) {
-    ChunkSource chunk_source(cases[c]);
-    std::unique_ptr<i::Utf16CharacterStream> stream(i::ScannerStream::For(
-        &chunk_source, v8::ScriptCompiler::StreamedSource::UTF8, nullptr));
-    for (size_t i = 0; i < unicode[c].size(); i++) {
-      CHECK_EQ(unicode[c][i], stream->Advance());
-    }
-    CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
-    stream->Seek(0);
-    for (size_t i = 0; i < unicode[c].size(); i++) {
-      CHECK_EQ(unicode[c][i], stream->Advance());
-    }
-    CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
-  }
+  TestChunkStreamAgainstReference(cases, unicode);
+}
+
+TEST(Regress6836) {
+  const char* cases[] = {
+      // 0xc2 is a lead byte, but there's no continuation. The bug occurs when
+      // this happens near the chunk end.
+      "X\xc2Y\0",
+  };
+  const std::vector<std::vector<uint16_t>> unicode = {
+      {0x58, unibrow::Utf8::kBadChar, 0x59},
+  };
+  CHECK_EQ(unicode.size(), sizeof(cases) / sizeof(cases[0]));
+  TestChunkStreamAgainstReference(cases, unicode);
 }

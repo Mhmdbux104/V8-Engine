@@ -444,7 +444,12 @@ size_t Utf8ExternalStreamingStream::FillBuffer(size_t position) {
   SearchPosition(position);
   bool out_of_data = current_.chunk_no != chunks_.size() &&
                      chunks_[current_.chunk_no].length == 0;
-  if (out_of_data) return 0;
+
+  if (out_of_data) {
+    // Process potential incomplete characters.
+    FillBufferFromCurrentChunk();
+    return buffer_end_ - buffer_cursor_;
+  }
 
   // Fill the buffer, until we have at least one char (or are out of data).
   // (The embedder might give us 1-byte blocks within a utf-8 char, so we
