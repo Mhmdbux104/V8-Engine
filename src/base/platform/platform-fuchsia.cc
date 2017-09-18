@@ -45,10 +45,10 @@ void* OS::Allocate(const size_t requested, size_t* allocated,
 }
 
 // static
-bool OS::Guard(void* address, size_t size) {
-  return mx_vmar_protect(mx_vmar_root_self(),
-                         reinterpret_cast<uintptr_t>(address), size,
-                         0 /*no permissions*/) == MX_OK;
+void OS::Guard(void* address, size_t size) {
+  CHECK_EQ(MX_OK, mx_vmar_protect(mx_vmar_root_self(),
+                                  reinterpret_cast<uintptr_t>(address), size,
+                                  0 /*no permissions*/));
 }
 
 // static
