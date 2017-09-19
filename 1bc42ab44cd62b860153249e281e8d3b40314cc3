@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "807417e3_58d478ec",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-19T08:11:50Z",
+      "side": 1,
+      "message": "oops, introducing a typo here ;)",
+      "range": {
+        "startLine": 1184,
+        "startChar": 11,
+        "endLine": 1184,
+        "endChar": 26
+      },
+      "revId": "1bc42ab44cd62b860153249e281e8d3b40314cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7115214c_9e95ad8b",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-19T08:11:50Z",
+      "side": 1,
+      "message": "Do you plan to clean this up later? Looks like one method should be enough here.",
+      "range": {
+        "startLine": 501,
+        "startChar": 29,
+        "endLine": 501,
+        "endChar": 61
+      },
+      "revId": "1bc42ab44cd62b860153249e281e8d3b40314cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
