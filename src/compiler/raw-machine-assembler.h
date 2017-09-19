@@ -763,7 +763,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   // registers.
   Node* CallCFunction1WithCallerSavedRegisters(MachineType return_type,
                                                MachineType arg0_type,
-                                               Node* function, Node* arg0);
+                                               Node* function, Node* arg0, SaveFPRegsMode mode = kSaveFPRegs);
   // Call to a C function with two arguments.
   Node* CallCFunction2(MachineType return_type, MachineType arg0_type,
                        MachineType arg1_type, Node* function, Node* arg0,
@@ -779,7 +779,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
                                                MachineType arg1_type,
                                                MachineType arg2_type,
                                                Node* function, Node* arg0,
-                                               Node* arg1, Node* arg2);
+                                               Node* arg1, Node* arg2, SaveFPRegsMode mode = kSaveFPRegs);
   // Call to a C function with six arguments.
   Node* CallCFunction6(MachineType return_type, MachineType arg0_type,
                        MachineType arg1_type, MachineType arg2_type,
