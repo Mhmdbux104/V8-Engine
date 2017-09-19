@@ -16,6 +16,24 @@
       "revId": "b7f0e4111717e84ae4a36611b26f5c0b72d94602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37d5143e_f6a36a32",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-19T03:37:38Z",
+      "side": 1,
+      "message": "\u003e Is this a non-POD constructor?\n\nThe normal `\u003d 0` didn\u0027t work. I\u0027ve changed this to `\u003d {0}`, which works.\n\n\u003e A micro-optimisation suggestion: You don\u0027t need to use an atomic increment for this, because the increment is done while holding a lock.  Some alternatives are:\n\nGood point!\n\n\u003e \n\u003e 1) Make this non-atomic, but make sure you claim the lock in GetRecoveredTrapCount() (to avoid undefined behaviour).\n\u003e \n\u003e 2) Do loads and stores with std::memory_order_relaxed, then you don\u0027t need to claim the lock in GetRecoveredTrapCount().\n\u003e \n\u003e e.g. To increment: gRecoveredTrapCount.store(gRecoveredTrapCount.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);\n\nI decided to do option #2. Reading the counter shouldn\u0027t be considered a sensitive operation, so this means it should not take the lock.",
+      "parentUuid": "5bff59ac_43a2966a",
+      "revId": "b7f0e4111717e84ae4a36611b26f5c0b72d94602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
