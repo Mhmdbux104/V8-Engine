@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ecc6450_eff6bf98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-19T02:07:33Z",
+      "side": 1,
+      "message": "nit: it looks like there\u0027s a space at the end of this line.",
+      "range": {
+        "startLine": 11,
+        "startChar": 69,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97af5d7_e81a178c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-19T02:07:33Z",
+      "side": 1,
+      "message": "Did you mean to make this change?",
+      "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc9a50a_0fa4e254",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-19T02:07:33Z",
+      "side": 1,
+      "message": "I\u0027d consider renaming this to ExtractUtf8StringFromCompiledModuleBytes to differentiate it from the other one. The style guide [1] seems to discourage this.\n\nThat said, this seems like the sort of thing the guide makes an exception for, so feel free to leave this as it is if you prefer.\n\n[1]: https://google.github.io/styleguide/cppguide.html#Function_Overloading",
+      "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

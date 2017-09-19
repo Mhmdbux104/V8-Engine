@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6002d5dd_3bb64e3b",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-19T02:07:33Z",
+      "side": 1,
+      "message": "What about calling this CapturedImport, and calling the function CaptureImports? Or maybe ImportSnapshot for the struct and CaptureImportsSnapshot?",
+      "revId": "ccd8115f3599d513dd8528978a310d3a0bed94fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
