@@ -201,6 +201,7 @@ Heap::Heap()
       minor_mark_compact_collector_(nullptr),
       memory_allocator_(nullptr),
       store_buffer_(nullptr),
+      incremental_marking_store_buffer_(nullptr),
       incremental_marking_(nullptr),
       concurrent_marking_(nullptr),
       gc_idle_time_handler_(nullptr),
@@ -5399,7 +5400,8 @@ bool Heap::SetUp() {
   memory_allocator_ = new MemoryAllocator(isolate_);
   if (!memory_allocator_->SetUp(MaxReserved(), code_range_size_)) return false;
 
-  store_buffer_ = new StoreBuffer(this);
+  store_buffer_ = new StoreBuffer(this, false);
+  incremental_marking_store_buffer_ = new StoreBuffer(this, true);
 
   mark_compact_collector_ = new MarkCompactCollector(this);
   incremental_marking_ = new IncrementalMarking(this);
@@ -5467,6 +5469,7 @@ bool Heap::SetUp() {
   LOG(isolate_, IntPtrTEvent("heap-available", Available()));
 
   store_buffer()->SetUp();
+  incremental_marking_store_buffer()->SetUp();
 
   mark_compact_collector()->SetUp();
   if (minor_mark_compact_collector() != nullptr) {
@@ -5658,6 +5661,7 @@ void Heap::TearDown() {
   }
 
   store_buffer()->TearDown();
+  incremental_marking_store_buffer()->TearDown();
 
   memory_allocator()->TearDown();
 
@@ -5670,6 +5674,9 @@ void Heap::TearDown() {
 
   delete store_buffer_;
   store_buffer_ = nullptr;
+
+  delete incremental_marking_store_buffer_;
+  incremental_marking_store_buffer_ = nullptr;
 
   delete memory_allocator_;
   memory_allocator_ = nullptr;
