@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9cb72b5_404993ad",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-09-19T09:25:33Z",
+      "side": 1,
+      "message": "Since we used to check for Size (includes header) I reduced this limit. The size of header is architecture dependent since it has 5 * kPointerSize fields (apart from few int fields). This threshold impacts sunspider. 90 seems a reasonable value both for 64 and 32 architectures from the perf try runs. I will look into any regressions that come up.",
+      "revId": "8be8b40e5e06641dd44c5e69550054b74b1c55ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
