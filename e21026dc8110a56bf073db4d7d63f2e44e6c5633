@@ -63,6 +63,24 @@
       "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35be61d0_01d773a0",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-19T02:30:43Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right.",
+      "parentUuid": "cec42d93_bd225181",
+      "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aec10459_677f534a",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-19T02:30:43Z",
+      "side": 1,
+      "message": "If I understand the code correctly, it seems we can simplify this by reordering the instructions a little.",
+      "range": {
+        "startLine": 3353,
+        "startChar": 19,
+        "endLine": 3353,
+        "endChar": 22
+      },
+      "revId": "79395b2bc320b049514ace0c76e96e8d1dc38e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
