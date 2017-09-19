@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70d79ee6_754b0ab2",
+        "filename": "src/regexp/regexp-macro-assembler-irregexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-19T10:47:37Z",
+      "side": 1,
+      "message": "Thanks, these were the manual fixes that went wrong. How did this even compile?",
+      "parentUuid": "20183f7a_fab7c764",
+      "revId": "56cfb66e2943ba19b0554181aec08641ba92abfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ba90da4_df4a9db2",
         "filename": "src/regexp/regexp-macro-assembler-irregexp.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "56cfb66e2943ba19b0554181aec08641ba92abfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d0dc1b_a82ada22",
+        "filename": "src/regexp/regexp-macro-assembler-irregexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-19T10:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba90da4_df4a9db2",
+      "revId": "56cfb66e2943ba19b0554181aec08641ba92abfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
