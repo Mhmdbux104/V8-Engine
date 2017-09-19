@@ -478,6 +478,186 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
   ThrowTypeError(context, MessageTemplate::kProxyRevoked, "set");
 }
 
+Node* ProxiesCodeStubAssembler::ProxyGetOwnProperty(Node* context, Node* proxy,
+                                                    Node* name) {
+  CSA_ASSERT(this, IsJSProxy(proxy));
+
+  // 1. Assert: IsPropertyKey(P) is true.
+  CSA_ASSERT(this, TaggedIsNotSmi(name));
+  CSA_ASSERT(this, IsName(name));
+
+  Label throw_proxy_handler_revoked(this, Label::kDeferred),
+      trap_undefined(this), result_invalid(this, Label::kDeferred),
+      continue_checks(this), return_property(this),
+      private_symbol(this, Label::kDeferred);
+
+  GotoIf(IsPrivateSymbol(name), &private_symbol);
+
+  VARIABLE(property, MachineRepresentation::kTagged);
+
+  // 2. Let handler be O.[[ProxyHandler]].
+  Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
+
+  // 3. If handler is null, throw a TypeError exception.
+  GotoIf(IsNull(handler), &throw_proxy_handler_revoked);
+
+  // 4. Assert: Type(handler) is Object.
+  CSA_ASSERT(this, IsJSReceiver(handler));
+
+  // 5. Let target be O.[[ProxyTarget]].
+  Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
+
+  // 6. Let trap be ? GetMethod(handler, "get").
+  // 7. If trap is undefined, then (see 7.a below).
+  Handle<Name> trap_name = factory()->getOwnPropertyDescriptor_string();
+  Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
+
+  // 8. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
+  Node* trap_result_obj = CallJS(
+      CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
+      context, trap, handler, target, name);
+
+  // 9. If Type(trapResultObj) is neither Object nor Undefined,
+  // throw a TypeError exception.
+  GotoIf(TaggedIsSmi(trap_result_obj), &result_invalid);
+  GotoIf(IsUndefined(trap_result_obj), &continue_checks);
+  Branch(IsJSObject(trap_result_obj), &continue_checks, &result_invalid);
+
+  BIND(&continue_checks);
+  {
+    // 10. Let targetDesc be ? target.[[GetOwnProperty]](P).
+    Label get_from_runtime(this, Label::kDeferred), target_desc_obtained(this),
+        continuation(this), throw_descr_incompatible(this, Label::kDeferred);
+    VARIABLE(target_desc, MachineRepresentation::kTagged);
+    VARIABLE(var_details, MachineRepresentation::kWord32);
+
+    target_desc.Bind(
+        GetOwnProperty(context, target, name, &get_from_runtime, &var_details));
+    Goto(&target_desc_obtained);
+
+    BIND(&get_from_runtime);
+    {
+      Node* desc = CallRuntime(Runtime::kGetOwnPropertyDescriptor, context,
+                               target, name);
+      Smi* desc_smi = Smi::FromInt(0);
+      bool result = ToSmiConstant(
+          CallRuntime(Runtime::kPropertyDescriptorToAttributes, context, desc),
+          desc_smi);
+      if (!result) {
+        // TODO(mslekova)
+      }
+      var_details.Bind(SmiToWord32(SmiConstant(desc_smi)));
+      // TODO(mslekova): Think how to combine this and the prev. runtime call
+      target_desc.Bind(
+          CallRuntime(Runtime::kGetOwnProperty, context, target, name));
+      Goto(&target_desc_obtained);
+    }
+
+    BIND(&target_desc_obtained);
+
+    // 11. If trapResultObj is undefined, then (see below).
+    GotoIfNot(IsUndefined(trap_result_obj), &continuation);
+    CheckGetOwnPropertyTrapResult(context, target, var_details.value(), name);
+
+    BIND(&continuation);
+
+    // 12. Let extensibleTarget be ? IsExtensible(target).
+    Node* target_map = LoadMap(target);
+    Node* target_extensible = IsExtensibleMap(target_map);
+
+    // 13. Let resultDesc be ? ToPropertyDescriptor(trapResultObj).
+    // 14. Call CompletePropertyDescriptor(resultDesc).
+    Node* result_desc = CallRuntime(Runtime::kCompletePropertyDescriptor,
+                                    context, trap_result_obj);
+
+    // 15. Let valid be IsCompatiblePropertyDescriptor(extensibleTarget,
+    // resultDesc, targetDesc).
+    Node* valid = CallRuntime(Runtime::kIsCompatiblePropertyDescriptor, context,
+                              SmiFromWord32(target_extensible), result_desc,
+                              SmiFromWord32(var_details.value()), name);
+
+    // 16. If valid is false, throw a TypeError exception.
+    GotoIf(IsUndefined(valid), &throw_descr_incompatible);
+    GotoIfNot(WordEqual(valid, TrueConstant()), &throw_descr_incompatible);
+
+    Label bind_result(this), check_target_desc(this, Label::kDeferred),
+        throw_target_desc_undefined(this, Label::kDeferred);
+
+    // 17. If resultDesc.[[Configurable]] is false, then
+    BranchIfToBooleanIsTrue(
+        GetProperty(context, result_desc, StringConstant("configurable")),
+        &bind_result, &check_target_desc);
+
+    // 17.a. If targetDesc is undefined or targetDesc.[[Configurable]] is true,
+    // then
+    BIND(&check_target_desc);
+    Node* non_configurable = IsSetWord32(
+        var_details.value(), PropertyDetails::kAttributesDontDeleteMask);
+    Branch(non_configurable, &bind_result, &throw_target_desc_undefined);
+
+    // 17.a.i. Throw a TypeError exception.
+    BIND(&throw_target_desc_undefined);
+    ThrowTypeError(context,
+                   MessageTemplate::kProxyGetOwnPropertyDescriptorUndefined,
+                   name);
+
+    // 18. Return resultDesc.
+    BIND(&bind_result);
+    property.Bind(result_desc);
+    Goto(&return_property);
+
+    BIND(&throw_descr_incompatible);
+    ThrowTypeError(context,
+                   MessageTemplate::kProxyGetOwnPropertyDescriptorIncompatible,
+                   name);
+  }
+
+  BIND(&trap_undefined);
+  {
+    // 7.a. Return ? target.[[GetOwnProperty]](P).
+    property.Bind(
+        CallRuntime(Runtime::kGetOwnPropertyDescriptor, context, target, name));
+    Goto(&return_property);
+  }
+
+  BIND(&private_symbol);
+  // TODO(mslekova): maybe pass language mode
+  Return(UndefinedConstant());
+
+  BIND(&throw_proxy_handler_revoked);
+  ThrowTypeError(context, MessageTemplate::kProxyRevoked, "getOwnProperty");
+
+  BIND(&result_invalid);
+  ThrowTypeError(context,
+                 MessageTemplate::kProxyGetOwnPropertyDescriptorInvalid, name);
+
+  BIND(&return_property);
+  return property.value();
+}
+
+Node* ProxiesCodeStubAssembler::GetOwnProperty(Node* context, Node* target,
+                                               Node* name, Label* call_runtime,
+                                               Variable* var_details) {
+  VARIABLE(var_value, MachineRepresentation::kTagged);
+  VARIABLE(var_raw_value, MachineRepresentation::kTagged);
+
+  Label if_found_value(this), if_not_found(this);
+
+  Node* map = LoadMap(target);
+  Node* instance_type = LoadInstanceType(target);
+  TryGetOwnProperty(context, target, target, map, instance_type, name,
+                    &if_found_value, &var_value, var_details, &var_raw_value,
+                    &if_not_found, call_runtime);
+
+  BIND(&if_not_found);
+  var_value.Bind(UndefinedConstant());
+  var_details->Bind(Int32Constant(0));
+  Goto(&if_found_value);
+
+  BIND(&if_found_value);
+  return var_value.value();
+}
+
 void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
     Node* context, Node* target, Node* proxy, Node* name, Node* trap_result,
     Label* check_passed, JSProxy::AccessKind access_kind) {
@@ -614,6 +794,50 @@ void ProxiesCodeStubAssembler::CheckHasTrapResult(Node* context, Node* target,
 
   BIND(&throw_non_extensible);
   { ThrowTypeError(context, MessageTemplate::kProxyHasNonExtensible, name); }
+}
+
+void ProxiesCodeStubAssembler::CheckGetOwnPropertyTrapResult(
+    Node* context, Node* target, Node* target_details, Node* name) {
+  Label throw_target_not_extensible(this, Label::kDeferred),
+      throw_target_desc_nonconf(this, Label::kDeferred), return_undefined(this);
+  // 11.a. If targetDesc is undefined, return undefined.
+  // TODO(mslekova): Check if this is correct and leave a comment
+  // GotoIf(IsUndefined(target_desc.value()), &return_undefined);
+  GotoIf(Word32Equal(target_details, Int32Constant(0)), &return_undefined);
+
+  // 11.b. If targetDesc.[[Configurable]] is false, throw a TypeError exception.
+  GotoIf(
+      IsSetWord32(target_details, PropertyDetails::kAttributesDontDeleteMask),
+      &throw_target_desc_nonconf);
+
+  Node* target_map = LoadMap(target);
+  // 11.c. Let extensibleTarget be ? IsExtensible(target).
+  Node* target_extensible = IsExtensibleMap(target_map);
+
+  // 11.d. Assert: Type(extensibleTarget) is Boolean.
+  // TODO(mslekova): This causes the following error:
+  // "TypeError: node #1224:Load[kRepTagged|kTypeAny] uses node
+  // #1222:Word32Equal which doesn't have a tagged or pointer representation."
+  // CSA_ASSERT(this, IsBoolean(target_extensible));
+
+  // 11.e. If extensibleTarget is false, throw a TypeError exception.
+  GotoIfNot(target_extensible, &throw_target_not_extensible);
+
+  // 11.f. Return undefined.
+  Goto(&return_undefined);
+
+  BIND(&return_undefined);
+  Return(UndefinedConstant());
+
+  BIND(&throw_target_not_extensible);
+  ThrowTypeError(context,
+                 MessageTemplate::kProxyGetOwnPropertyDescriptorNonExtensible,
+                 name);
+
+  BIND(&throw_target_desc_nonconf);
+  ThrowTypeError(context,
+                 MessageTemplate::kProxyGetOwnPropertyDescriptorNonConfigurable,
+                 name);
 }
 
 }  // namespace internal

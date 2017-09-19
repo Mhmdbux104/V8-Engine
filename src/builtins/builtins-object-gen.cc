@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-proxy-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/code-stub-assembler.h"
@@ -689,5 +690,29 @@ TF_BUILTIN(CreateGeneratorObject, ObjectBuiltinsAssembler) {
   }
 }
 
+TF_BUILTIN(GetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
+  Label is_jsobject(this), is_proxy(this),
+      return_undefined(this, Label::kDeferred);
+
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* context = Parameter(Descriptor::kContext);
+  Node* name = Parameter(Descriptor::kName);
+
+  GotoIf(TaggedIsSmi(receiver), &return_undefined);
+  GotoIfNot(IsJSProxy(receiver), &is_jsobject);
+  Branch(TaggedIsSmi(name), &is_jsobject, &is_proxy);
+
+  BIND(&return_undefined);
+  Return(UndefinedConstant());
+
+  BIND(&is_jsobject);
+  // ES6 section 19.1.2.6 Object.getOwnPropertyDescriptor ( O, P )
+  Return(
+      CallRuntime(Runtime::kGetOwnPropertyDescriptor, context, receiver, name));
+
+  BIND(&is_proxy);
+  ProxiesCodeStubAssembler proxy_asm(state());
+  Return(proxy_asm.ProxyGetOwnProperty(context, receiver, name));
+}
 }  // namespace internal
 }  // namespace v8

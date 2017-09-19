@@ -428,8 +428,13 @@ namespace internal {
   F(HasInPrototypeChain, 2, 1)                                  \
   F(CreateIterResultObject, 2, 1)                               \
   F(CreateDataProperty, 3, 1)                                   \
-  F(IterableToListCanBeElided, 1, 1)
-
+  F(IterableToListCanBeElided, 1, 1)                            \
+  F(GetOwnPropertyDescriptor, 2, 1)                             \
+  F(ToPropertyDescriptor, 1, 1)                                 \
+  F(PropertyDescriptorToAttributes, 1, 1)                       \
+  F(CompletePropertyDescriptor, 1, 1)                           \
+  F(IsCompatiblePropertyDescriptor, 4, 1)                       \
+  F(GetOwnProperty, 2, 1)
 #define FOR_EACH_INTRINSIC_OPERATORS(F) \
   F(Multiply, 2, 1)                     \
   F(Divide, 2, 1)                       \
