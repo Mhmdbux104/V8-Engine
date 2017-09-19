@@ -1139,6 +1139,7 @@ class Heap {
   // Write barrier support for object[offset] = o;
   inline void RecordWrite(Object* object, Object** slot, Object* value);
   inline void RecordWriteIntoCode(Code* host, RelocInfo* rinfo, Object* target);
+  static int RecordWriteFromGeneratedCode(Object* object, Object** slot, Isolate* isolate);
   void RecordWriteIntoCodeSlow(Code* host, RelocInfo* rinfo, Object* target);
   void RecordWritesIntoCode(Code* code);
   inline void RecordFixedArrayElements(FixedArray* array, int offset,

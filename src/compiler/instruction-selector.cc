@@ -2597,10 +2597,10 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
 void InstructionSelector::VisitCallWithCallerSavedRegisters(
     Node* node, BasicBlock* handler) {
   OperandGenerator g(this);
-
-  Emit(kArchSaveCallerRegisters, g.NoOutput());
+  InstructionOperand fp_mode = g.TempImmediate(CallDescriptorOf(node->op())->get_save_fp_mode());
+  Emit(kArchSaveCallerRegisters, 0, nullptr, 1, &fp_mode);
   VisitCall(node, handler);
-  Emit(kArchRestoreCallerRegisters, g.NoOutput());
+  Emit(kArchRestoreCallerRegisters, 0, nullptr, 1, &fp_mode);
 }
 
 void InstructionSelector::VisitTailCall(Node* node) {

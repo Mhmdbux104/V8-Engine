@@ -323,6 +323,8 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
       "IncrementalMarking::RecordWrite");
   Add(ExternalReference::store_buffer_overflow_function(isolate).address(),
       "StoreBuffer::StoreBufferOverflow");
+  Add(ExternalReference::record_write_from_generated_code_function(isolate).address(),
+      "Heap::RecordWriteFromGeneratedCode");
 }
 
 void ExternalReferenceTable::AddBuiltins(Isolate* isolate) {

@@ -857,6 +857,13 @@ ExternalReference ExternalReference::store_buffer_overflow_function(
       FUNCTION_ADDR(StoreBuffer::StoreBufferOverflow)));
 }
 
+ExternalReference ExternalReference::record_write_from_generated_code_function(
+    Isolate* isolate) {
+  return ExternalReference(Redirect(
+      isolate,
+      FUNCTION_ADDR(Heap::RecordWriteFromGeneratedCode)));
+}
+
 ExternalReference ExternalReference::delete_handle_scope_extensions(
     Isolate* isolate) {
   return ExternalReference(Redirect(
