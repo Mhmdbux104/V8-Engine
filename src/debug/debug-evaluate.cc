@@ -462,7 +462,7 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kObjectConstructor:
     case Builtins::kObjectCreate:
     case Builtins::kObjectEntries:
-    case Builtins::kObjectGetOwnPropertyDescriptor:
+    case Builtins::kGetOwnPropertyDescriptor:
     case Builtins::kObjectGetOwnPropertyDescriptors:
     case Builtins::kObjectGetOwnPropertyNames:
     case Builtins::kObjectGetOwnPropertySymbols:

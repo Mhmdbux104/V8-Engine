@@ -9,6 +9,7 @@
 #include "src/factory.h"
 #include "src/isolate-inl.h"
 #include "src/objects-inl.h"
+#include "src/property-descriptor.h"
 
 namespace v8 {
 namespace internal {
@@ -108,6 +109,134 @@ RUNTIME_FUNCTION(Runtime_CheckProxyHasTrap) {
   Maybe<bool> result = JSProxy::CheckHasTrap(isolate, name, target);
   if (!result.IsJust()) return isolate->heap()->exception();
   return isolate->heap()->ToBoolean(result.FromJust());
+}
+
+RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptor) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(2, args.length());
+
+  // 1. Let obj be ? ToObject(O).
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  Handle<JSReceiver> receiver;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
+                                     Object::ToObject(isolate, object));
+
+  // 2. Let key be ? ToPropertyKey(P).
+  CONVERT_ARG_HANDLE_CHECKED(Object, property, 1);
+  Handle<Name> key;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, key,
+                                     Object::ToName(isolate, property));
+
+  // 3. Let desc be ? obj.[[GetOwnProperty]](key).
+  PropertyDescriptor desc;
+  Maybe<bool> found =
+      JSReceiver::GetOwnPropertyDescriptor(isolate, receiver, key, &desc);
+  MAYBE_RETURN(found, isolate->heap()->exception());
+  // 4. Return FromPropertyDescriptor(desc).
+  if (!found.FromJust()) return isolate->heap()->undefined_value();
+  return *desc.ToObject(isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_ToPropertyDescriptor) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+
+  PropertyDescriptor descriptor;
+  // TODO(mslekova): da ne go mestim ot ediniq krachol v drugiq?
+  bool result =
+      PropertyDescriptor::ToPropertyDescriptor(isolate, object, &descriptor);
+  if (!result) {
+    DCHECK(isolate->has_pending_exception());
+    return isolate->heap()->exception();
+  }
+  return *descriptor.ToObject(isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_PropertyDescriptorToAttributes) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+
+  PropertyDescriptor descriptor;
+  // TODO(mslekova): da ne go mestim ot ediniq krachol v drugiq?
+  bool result =
+      PropertyDescriptor::ToPropertyDescriptor(isolate, object, &descriptor);
+  if (!result) {
+    DCHECK(isolate->has_pending_exception());
+    return isolate->heap()->exception();
+  }
+  PropertyAttributes attributes = descriptor.ToAttributes();
+  return Smi::FromInt(attributes);
+}
+
+RUNTIME_FUNCTION(Runtime_CompletePropertyDescriptor) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, desc, 0);
+
+  PropertyDescriptor descriptor;
+  bool result =
+      PropertyDescriptor::ToPropertyDescriptor(isolate, desc, &descriptor);
+  if (!result) {
+    DCHECK(isolate->has_pending_exception());
+    return isolate->heap()->exception();
+  }
+  PropertyDescriptor::CompletePropertyDescriptor(isolate, &descriptor);
+  return *descriptor.ToObject(isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_IsCompatiblePropertyDescriptor) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(4, args.length());
+  CONVERT_SMI_ARG_CHECKED(extensible, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, desc, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Smi, details, 2);
+  CONVERT_ARG_HANDLE_CHECKED(Name, property_name, 3);
+
+  PropertyDescriptor descriptor;
+  bool result1 =
+      PropertyDescriptor::ToPropertyDescriptor(isolate, desc, &descriptor);
+  if (!result1) {
+    DCHECK(isolate->has_pending_exception());
+    return isolate->heap()->exception();
+  }
+
+  PropertyDescriptor current_descriptor;
+  current_descriptor.FromAttributes(PropertyDetails(*details).attributes());
+  PropertyDescriptor::CompletePropertyDescriptor(isolate, &descriptor);
+
+  Maybe<bool> maybe_result = JSReceiver::IsCompatiblePropertyDescriptor(
+      isolate, (extensible == 1), &descriptor, &current_descriptor,
+      property_name, Object::DONT_THROW);
+  bool result = maybe_result.FromJust();
+  return *isolate->factory()->ToBoolean(result);
+}
+
+RUNTIME_FUNCTION(Runtime_GetOwnProperty) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, name, 1);
+
+  PropertyDescriptor descriptor;
+  Maybe<bool> did_get_descriptor =
+      JSReceiver::GetOwnPropertyDescriptor(isolate, object, name, &descriptor);
+  CHECK(did_get_descriptor.FromJust());
+  if (descriptor.has_value()) {
+    return *descriptor.value();
+  } else if (descriptor.has_get()) {
+    return *descriptor.get();
+  } else {
+    UNREACHABLE();
+    return isolate->heap()->undefined_value();
+  }
 }
 
 }  // namespace internal
