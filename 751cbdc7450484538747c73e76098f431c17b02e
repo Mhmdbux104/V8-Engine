@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ced8451d_617f8317",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-19T17:07:42Z",
+      "side": 1,
+      "message": "Nit: Can you add to the test name that these tests test atomic operations, e.g. I32AtomicAdd?",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "751cbdc7450484538747c73e76098f431c17b02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76392411_3f377d14",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-19T17:07:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "751cbdc7450484538747c73e76098f431c17b02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f55deff_956aacae",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-19T17:07:42Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "751cbdc7450484538747c73e76098f431c17b02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a16313_df5b35f1",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-19T17:07:42Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "751cbdc7450484538747c73e76098f431c17b02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
