@@ -94,6 +94,7 @@ void IncrementalMarking::RecordWriteSlow(HeapObject* obj, Object** slot,
 
 int IncrementalMarking::RecordWriteFromCode(HeapObject* obj, Object** slot,
                                             Isolate* isolate) {
+  // printf("albert rw2, %p  %p\n", obj, *slot);
   DCHECK(obj->IsHeapObject());
   isolate->heap()->incremental_marking()->RecordWrite(obj, slot, *slot);
   // Called by RecordWriteCodeStubAssembler, which doesnt accept void type

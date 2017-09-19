@@ -924,18 +924,23 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchSaveCallerRegisters: {
+      const auto fp_mode = static_cast<SaveFPRegsMode>(i.InputInt32(0));
+      DCHECK(fp_mode == kDontSaveFPRegs || fp_mode == kSaveFPRegs);
       // kReturnRegister0 should have been saved before entering the stub.
-      int bytes = __ PushCallerSaved(kSaveFPRegs, kReturnRegister0);
+      int bytes = __ PushCallerSaved(fp_mode, kReturnRegister0);
       DCHECK(bytes % kPointerSize == 0);
       DCHECK(frame_access_state()->sp_delta() == 0);
       frame_access_state()->IncreaseSPDelta(bytes / kPointerSize);
       DCHECK(!caller_registers_saved_);
+      fp_mode_ = fp_mode;
       caller_registers_saved_ = true;
       break;
     }
     case kArchRestoreCallerRegisters: {
+      ;
+      DCHECK(fp_mode_ == static_cast<SaveFPRegsMode>(i.InputInt32(0)));
       // Don't overwrite the returned value.
-      int bytes = __ PopCallerSaved(kSaveFPRegs, kReturnRegister0);
+      int bytes = __ PopCallerSaved(fp_mode_, kReturnRegister0);
       frame_access_state()->IncreaseSPDelta(-(bytes / kPointerSize));
       DCHECK(frame_access_state()->sp_delta() == 0);
       DCHECK(caller_registers_saved_);
@@ -964,7 +969,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (caller_registers_saved_) {
         // Need to re-sync SP delta introduced in kArchSaveCallerRegisters.
         int bytes =
-            __ RequiredStackSizeForCallerSaved(kSaveFPRegs, kReturnRegister0);
+            __ RequiredStackSizeForCallerSaved(fp_mode_, kReturnRegister0);
         frame_access_state()->IncreaseSPDelta(bytes / kPointerSize);
       }
       break;
