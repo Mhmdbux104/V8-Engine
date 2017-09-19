@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ec3f86a_19f1ebf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-19T02:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ecc6450_eff6bf98",
+      "range": {
+        "startLine": 11,
+        "startChar": 69,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d97af5d7_e81a178c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "41c2914b_60a3ba5d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-19T02:13:54Z",
+      "side": 1,
+      "message": "no, damned emacs!",
+      "parentUuid": "d97af5d7_e81a178c",
+      "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fc9a50a_0fa4e254",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2017-09-19T02:07:33Z",
       "side": 1,
       "message": "I\u0027d consider renaming this to ExtractUtf8StringFromCompiledModuleBytes to differentiate it from the other one. The style guide [1] seems to discourage this.\n\nThat said, this seems like the sort of thing the guide makes an exception for, so feel free to leave this as it is if you prefer.\n\n[1]: https://google.github.io/styleguide/cppguide.html#Function_Overloading",
+      "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939b3247_d7fc046b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-19T02:13:54Z",
+      "side": 1,
+      "message": "I\u0027d do it but for the original - which would make this change larger and harder to backmerge.\n\nI agree with the feedback - I\u0027ll do it separately.",
+      "parentUuid": "3fc9a50a_0fa4e254",
       "revId": "42134a95609da86ed86fa061494a042a4801cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

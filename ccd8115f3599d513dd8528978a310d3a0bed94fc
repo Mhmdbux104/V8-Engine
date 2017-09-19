@@ -16,6 +16,24 @@
       "revId": "ccd8115f3599d513dd8528978a310d3a0bed94fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43e59bd_0b93bdd1",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-19T02:13:54Z",
+      "side": 1,
+      "message": "We use snapshot to mean serialized. Sanitize focuses, I think, on the motivation for the capturing. Leaving as-is.",
+      "parentUuid": "6002d5dd_3bb64e3b",
+      "revId": "ccd8115f3599d513dd8528978a310d3a0bed94fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
