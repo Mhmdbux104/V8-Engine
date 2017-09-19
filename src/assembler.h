@@ -316,7 +316,7 @@ class CpuFeatures : public AllStatic {
 };
 
 
-enum SaveFPRegsMode { kDontSaveFPRegs, kSaveFPRegs };
+enum SaveFPRegsMode { kDontSaveFPRegs, kSaveFPRegs, kInvalidFPRegs};
 
 enum ArgvMode { kArgvOnStack, kArgvInRegister };
 
@@ -844,6 +844,8 @@ class ExternalReference BASE_EMBEDDED {
   static ExternalReference incremental_marking_record_write_function(
       Isolate* isolate);
   static ExternalReference store_buffer_overflow_function(
+      Isolate* isolate);
+  static ExternalReference record_write_from_generated_code_function(
       Isolate* isolate);
   static ExternalReference delete_handle_scope_extensions(Isolate* isolate);
 

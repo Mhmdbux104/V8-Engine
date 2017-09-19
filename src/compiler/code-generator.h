@@ -331,6 +331,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   TranslationBuffer translations_;
   int last_lazy_deopt_pc_;
   bool caller_registers_saved_;
+  SaveFPRegsMode fp_mode_;
   JumpTable* jump_tables_;
   OutOfLineCode* ools_;
   base::Optional<OsrHelper> osr_helper_;
