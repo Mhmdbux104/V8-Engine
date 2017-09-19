@@ -16,6 +16,24 @@
       "revId": "8d7379c066e11dc93002cd5941c2f5d1727c5266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64656dc_1ec89b7e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-19T00:33:34Z",
+      "side": 1,
+      "message": "The only reason was efficiency, and I disagree that this is dangerous. But you can have handles if you like them: https://chromium-review.googlesource.com/c/v8/v8/+/671671 :-)",
+      "parentUuid": "afb2cb61_fddb37c3",
+      "revId": "8d7379c066e11dc93002cd5941c2f5d1727c5266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
