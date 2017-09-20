@@ -699,6 +699,24 @@
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a91c7ed_0bb09e4b",
+        "filename": "test/mjsunit/regexp-modifiers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc52488f_ffd6659e",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
