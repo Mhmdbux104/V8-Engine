@@ -202,6 +202,7 @@
         'builtins/builtins-math-gen.cc',
         'builtins/builtins-number-gen.cc',
         'builtins/builtins-object-gen.cc',
+        'builtins/builtins-object-gen.h',
         'builtins/builtins-promise-gen.cc',
         'builtins/builtins-promise-gen.h',
         'builtins/builtins-proxy-gen.cc',
