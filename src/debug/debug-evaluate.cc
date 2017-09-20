@@ -330,7 +330,12 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(NewObject)                       \
   V(FinalizeInstanceSize)            \
   V(HasInPrototypeChain)             \
-  V(StringMaxLength)
+  V(StringMaxLength)                 \
+  V(CompletePropertyDescriptor)      \
+  V(IsCompatiblePropertyDescriptor)  \
+  V(ObjectGetOwnPropertyDescriptor)  \
+  V(PropertyDescriptorToAttributes)  \
+  V(GetOwnPropertyDescriptor)
 
 #define CASE(Name)       \
   case Runtime::k##Name: \
