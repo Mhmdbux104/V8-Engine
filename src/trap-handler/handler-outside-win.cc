@@ -9,9 +9,9 @@ namespace internal {
 namespace trap_handler {
 
 V8_EXPORT_PRIVATE bool RegisterDefaultExceptionHandler() {
-  // TODO(v8:6743): Register an UnhandledExceptionFilter to enabling trap
-  // based bounds checking on Windows.
-  return false;
+  ULONG const first = TRUE;
+  AddVectoredExceptionHandler(first, UnhandledExceptionFilter);
+  return true;
 }
 
 }  // namespace trap_handler

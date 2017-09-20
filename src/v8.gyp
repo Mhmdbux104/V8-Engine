@@ -1711,6 +1711,7 @@
         }],
         ['v8_target_arch=="x64" and OS=="win"', {
           'sources': [
+            'trap-handler/handler-inside-win.cc',
             'trap-handler/handler-outside-win.cc'
           ]
         }],
