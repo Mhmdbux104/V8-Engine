@@ -20,6 +20,7 @@
 #include "src/snapshot/snapshot.h"
 #include "src/v8.h"
 #include "src/vm-state-inl.h"
+#include "src/wasm/wasm-heap.h"
 
 namespace v8 {
 namespace internal {
@@ -92,6 +93,10 @@ CodeRange::CodeRange(Isolate* isolate)
       allocation_list_(0),
       current_allocation_block_index_(0) {}
 
+CodeRange::~CodeRange() {
+  if (virtual_memory_.IsReserved()) virtual_memory_.Release();
+}
+
 bool CodeRange::SetUp(size_t requested) {
   DCHECK(!virtual_memory_.IsReserved());
 
@@ -102,6 +107,18 @@ bool CodeRange::SetUp(size_t requested) {
     if (kRequiresCodeRange) {
       requested = kMaximalCodeRangeSize;
     } else {
+      if (FLAG_wasm_native_heap) {
+        // We still need to alocate something for wasm.
+        VirtualMemory reservation;
+        if (AlignedAllocVirtualMemory(
+                kMaximalCodeRangeSize,
+                static_cast<size_t>(base::OS::AllocateAlignment()),
+                base::OS::GetRandomMmapAddr(), &reservation)) {
+          wasm_heap_ = std::make_unique<wasm::WasmHeap>(&reservation);
+        } else {
+          return false;
+        }
+      }
       return true;
     }
   }
@@ -117,6 +134,15 @@ bool CodeRange::SetUp(size_t requested) {
 
   DCHECK(!kRequiresCodeRange || requested <= kMaximalCodeRangeSize);
 
+  size_t js_code_size = requested;
+  size_t wasm_code_size = 0;
+  if (FLAG_wasm_native_heap) {
+    // At the moment, we want the wasm code range to be in near-call range from
+    // the JS one. Request double the size.
+    wasm_code_size = requested;
+    requested = js_code_size + wasm_code_size;
+    DCHECK_LE(requested, static_cast<size_t>(2 * i::GB));
+  }
   VirtualMemory reservation;
   if (!AlignedAllocVirtualMemory(
           requested,
@@ -125,25 +151,34 @@ bool CodeRange::SetUp(size_t requested) {
           base::OS::GetRandomMmapAddr(), &reservation)) {
     return false;
   }
-
   // We are sure that we have mapped a block of requested addresses.
   DCHECK(reservation.size() == requested);
-  Address base = reinterpret_cast<Address>(reservation.address());
+  VirtualMemory js_vmem(reservation.address(), js_code_size);
+  reservation.Reset();
 
+  Address base = reinterpret_cast<Address>(js_vmem.address());
   // On some platforms, specifically Win64, we need to reserve some pages at
   // the beginning of an executable space.
   if (reserved_area > 0) {
-    if (!reservation.Commit(base, reserved_area, true)) return false;
+    if (!js_vmem.Commit(base, reserved_area, true)) return false;
 
     base += reserved_area;
   }
   Address aligned_base = ::RoundUp(base, MemoryChunk::kAlignment);
-  size_t size = reservation.size() - (aligned_base - base) - reserved_area;
+  size_t size = js_vmem.size() - (aligned_base - base) - reserved_area;
   allocation_list_.emplace_back(aligned_base, size);
   current_allocation_block_index_ = 0;
 
-  LOG(isolate_, NewEvent("CodeRange", reservation.address(), requested));
-  virtual_memory_.TakeControl(&reservation);
+  LOG(isolate_, NewEvent("CodeRange", js_vmem.address(), js_code_size));
+  virtual_memory_.TakeControl(&js_vmem);
+  if (FLAG_wasm_native_heap) {
+    VirtualMemory wasm_vmem(
+        reinterpret_cast<Address>(virtual_memory_.address()) + js_code_size,
+        wasm_code_size);
+    LOG(isolate_,
+        NewEvent("WasmCodeRange", wasm_vmem.address(), wasm_code_size));
+    wasm_heap_ = std::make_unique<wasm::WasmHeap>(&wasm_vmem);
+  }
   return true;
 }
 
