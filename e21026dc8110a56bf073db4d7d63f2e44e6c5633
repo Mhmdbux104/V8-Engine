@@ -81,6 +81,24 @@
       "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8eb80c_a176a231",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-20T07:22:13Z",
+      "side": 1,
+      "message": "Ouch. It seems like we do not have test coverage for this. Can you think of a way to test this?",
+      "parentUuid": "35be61d0_01d773a0",
+      "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
