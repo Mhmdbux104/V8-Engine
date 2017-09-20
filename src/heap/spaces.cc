@@ -1371,11 +1371,10 @@ intptr_t Space::GetNextInlineAllocationStepSize() {
 
 PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
                        Executability executable)
-    : Space(heap, space, executable),
+    : SpaceWithLinearAllocationArea(heap, space, executable),
       anchor_(this),
       free_list_(this),
-      locked_page_(nullptr),
-      top_on_previous_step_(0) {
+      locked_page_(nullptr) {
   area_size_ = MemoryAllocator::PageAreaSize(space);
   accounting_stats_.Clear();
 
@@ -1626,7 +1625,7 @@ Address PagedSpace::ComputeLimit(Address start, Address end,
     // Keep the linear allocation area to fit exactly the requested size.
     return start + size_in_bytes;
   } else if (!allocation_observers_paused_ && !allocation_observers_.empty() &&
-             identity() == OLD_SPACE && !is_local()) {
+             SupportsInlineAllocation()) {
     // Generated code may allocate inline from the linear allocation area for
     // Old Space. To make sure we can observe these allocations, we use a lower
     // limit.
@@ -2170,13 +2169,14 @@ void PagedSpace::ResumeAllocationObservers() {
   StartNextInlineAllocationStep();
 }
 
-void NewSpace::InlineAllocationStep(Address top, Address new_top,
-                                    Address soon_object, size_t size) {
+void SpaceWithLinearAllocationArea::InlineAllocationStep(Address top,
+                                                         Address new_top,
+                                                         Address soon_object,
+                                                         size_t size) {
   if (top_on_previous_step_) {
+    DCHECK(!allocation_observers_paused_);
     int bytes_allocated = static_cast<int>(top - top_on_previous_step_);
-    for (AllocationObserver* observer : allocation_observers_) {
-      observer->AllocationStep(bytes_allocated, soon_object, size);
-    }
+    AllocationStep(bytes_allocated, soon_object, size);
     top_on_previous_step_ = new_top;
   }
 }
