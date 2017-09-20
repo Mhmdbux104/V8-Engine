@@ -150,6 +150,14 @@ void HandleSignal(int signum, siginfo_t* info, void* context) {
   ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
 
   if (!TryHandleSignal(signum, info, uc)) {
+#if defined(DEBUG) && defined(__clang__)
+    // For debug builds, break into the debugger for segfaults we didn't
+    // expect. Unfortunately, this builtin is only available on clang.
+    if (signum == SIGSEGV) {
+      __builtin_debugtrap();
+    }
+#endif
+
     // Since V8 didn't handle this signal, we want to re-raise the same signal.
     // For kernel-generated SEGV signals, we do this by restoring the default
     // SEGV handler and then returning. The fault will happen again and the
