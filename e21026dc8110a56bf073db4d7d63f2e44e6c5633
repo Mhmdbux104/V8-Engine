@@ -99,6 +99,24 @@
       "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6e7333_d9da8a67",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-20T09:44:05Z",
+      "side": 1,
+      "message": "I can :-). I\u0027ve been working on low-level target independent tests for moves and swaps.\n\nRight now we have these https://chromium-review.googlesource.com/c/v8/v8/+/645868 and they\u0027ve found some issues including the one fixed in this patch. But, all they do is make sure no assertions were hit and the code runs on hardware, they do not check the moves perform correctly. So, I\u0027ve been working on doing just that, I\u0027ll submit patches soon!",
+      "parentUuid": "de8eb80c_a176a231",
+      "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
