@@ -142,6 +142,8 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
       "base::ieee754::tanh");
   Add(ExternalReference::store_buffer_top(isolate).address(),
       "store_buffer_top");
+  Add(ExternalReference::incremental_marking_store_buffer_top(isolate).address(),
+      "incremental_marking_store_buffer_top");
   Add(ExternalReference::heap_is_marking_flag_address(isolate).address(),
       "heap_is_marking_flag_address");
   Add(ExternalReference::address_of_the_hole_nan().address(), "the_hole_nan");
@@ -323,6 +325,8 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
       "IncrementalMarking::RecordWrite");
   Add(ExternalReference::store_buffer_overflow_function(isolate).address(),
       "StoreBuffer::StoreBufferOverflow");
+  Add(ExternalReference::incremental_marking_store_buffer_overflow_function(isolate).address(),
+      "StoreBuffer::IncrementalMarkingStoreBufferOverflow");
 }
 
 void ExternalReferenceTable::AddBuiltins(Isolate* isolate) {

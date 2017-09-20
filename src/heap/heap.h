@@ -1152,6 +1152,7 @@ class Heap {
   void SetIsMarkingFlag(uint8_t flag) { is_marking_flag_ = flag; }
 
   inline Address* store_buffer_top_address();
+  inline Address* incremental_marking_store_buffer_top_address();
 
   void ClearRecordedSlot(HeapObject* object, Object** slot);
   void ClearRecordedSlotRange(Address start, Address end);
@@ -1667,6 +1668,9 @@ class Heap {
 #undef ROOT_ACCESSOR
 
   StoreBuffer* store_buffer() { return store_buffer_; }
+  StoreBuffer* incremental_marking_store_buffer() {
+    return incremental_marking_store_buffer_;
+  }
 
   void set_current_gc_flags(int flags) {
     current_gc_flags_ = flags;
@@ -2348,6 +2352,7 @@ class Heap {
   MemoryAllocator* memory_allocator_;
 
   StoreBuffer* store_buffer_;
+  StoreBuffer* incremental_marking_store_buffer_;
 
   IncrementalMarking* incremental_marking_;
   ConcurrentMarking* concurrent_marking_;
