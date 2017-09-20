@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d625aabe_c8fc791e",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:35:29Z",
+      "side": 1,
+      "message": "I\u0027ve cleaned this up somewhat in the lastest change, so there is less duplication.  In this case this is the right place (but perhaps AtomCompile went away - I haven\u0027t merged up yet).",
+      "parentUuid": "332078ed_11f3578c",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a283d03_43c97d8f",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 1
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "83ac793f_8ad7b15b",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a283d03_43c97d8f",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccf6c149_9596549a",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 1
@@ -100,6 +136,24 @@
       "writtenOn": "2017-07-19T08:37:07Z",
       "side": 1,
       "message": "Is this still used anywhere?",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e6223fe_a79ff768",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:35:29Z",
+      "side": 1,
+      "message": "Good point, no!",
+      "parentUuid": "ccf6c149_9596549a",
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -123,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "54ba01fd_fa9811e3",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:35:29Z",
+      "side": 1,
+      "message": "I think I\u0027d rather not, since it\u0027s more verbose.",
+      "parentUuid": "656ad7c5_ecd3957d",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6377711_5a966907",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 1
@@ -140,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "6983794c_4475e6b6",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3274,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6377711_5a966907",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f178bee_a58a0d14",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 1
@@ -151,6 +241,24 @@
       "writtenOn": "2017-07-19T08:37:07Z",
       "side": 1,
       "message": "Nit: Let\u0027s keep this consistent to RationalizeConsecutiveAtoms above, where atom is currently mutable and overwritten below (but I also prefer the const version modulo identical names).",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ca7539_485c2518",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5327,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T19:35:29Z",
+      "side": 1,
+      "message": "Since we both prefer the const version, I changed this one instead of the other one.",
+      "parentUuid": "7f178bee_a58a0d14",
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
