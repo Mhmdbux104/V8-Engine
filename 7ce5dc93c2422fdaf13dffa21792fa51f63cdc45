@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "cfcbdc0c_5987a466",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-20T22:00:55Z",
+      "side": 1,
+      "message": "Maybe reword as:\n\n if (signum \u003d\u003d SIGSEGV) {\n   // We got a signal we didn\u0027t expect.  For debug builds, break into the debugger to aid debugging.  Unfortunately, this builtin is only available on clang.\n   ...\n }\n\nI\u0027m not sure this is a good idea, though.  If there\u0027s no debugger attached, this will crash.  If anyone runs a Breakpad/Crashpad test on a debug build, won\u0027t this break the test by stopping crash dumping from working?",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4a55ba_a13f27af",
         "filename": "src/trap-handler/handler-inside.cc",
         "patchSetId": 5
@@ -33,6 +50,57 @@
       "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96cd540a_57f497a8",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-20T22:00:55Z",
+      "side": 1,
+      "message": "You could just check for disjointness of a newly-inserted item at insertion time?  Then N insertions will take only O(N^2) time, rather than O(N^3) time.",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ef2f076_bcc7bb31",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-20T22:00:55Z",
+      "side": 1,
+      "message": "It\u0027s rather difficult to figure out what this is doing -- there\u0027s a lot of magic increments and decrements.  (This data structure is more complicated than I remember.  It looks like CodeProtectionInfoListEntry was added in the initial signal handler change after I reviewed it.)\n\nAre you adding this \"no cycles\" check because you found a bug, or just in case it catches a bug?\n\nIs there a way to simplify this or make it easier to understand?  e.g. Initialise the free list non-lazily, and remove the need for the \"+1\"s and \"-1\"s?",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4168578f_cd462588",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-20T22:00:55Z",
+      "side": 1,
+      "message": "There\u0027s getting to be more instances of magic constants like -1 in the code.  How about adding a kInvalidIndex constant instead?",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
