@@ -47,6 +47,63 @@ constexpr size_t HandlerDataSize(size_t num_protected_instructions) {
          num_protected_instructions * sizeof(ProtectedInstructionData);
 }
 
+#ifdef DEBUG
+namespace {
+bool Disjoint(const CodeProtectionInfo* a, const CodeProtectionInfo* b) {
+  if (a == nullptr || b == nullptr) {
+    return true;
+  }
+
+  const auto a_base = reinterpret_cast<uintptr_t>(a->base);
+  const auto b_base = reinterpret_cast<uintptr_t>(b->base);
+
+  return a_base >= b_base + b->size || b_base >= a_base + a->size;
+}
+
+void ValidateCodeObjects() {
+  // Sanity-check the code objects
+  for (unsigned i = 0; i < gNumCodeObjects; ++i) {
+    const auto* data = gCodeObjects[i].code_info;
+
+    if (data == nullptr) continue;
+
+    // Do some sanity checks on the protected instruction data
+    for (unsigned i = 0; i < data->num_protected_instructions; ++i) {
+      DCHECK_GT(data->instructions[i].instr_offset, 0);
+      DCHECK_LT(data->instructions[i].instr_offset, data->size);
+      DCHECK_GT(data->instructions[i].landing_offset, 0);
+      DCHECK_LT(data->instructions[i].landing_offset, data->size);
+      DCHECK_GT(data->instructions[i].landing_offset,
+                data->instructions[i].instr_offset);
+    }
+
+    // Make sure all the code ranges are disjoint
+    for (unsigned j = i + 1; j < gNumCodeObjects; ++j) {
+      DCHECK(Disjoint(gCodeObjects[i].code_info, gCodeObjects[j].code_info));
+    }
+  }
+
+  // Make sure the next code object pointers make a linked list with no cycles
+  std::vector<bool> visited(gNumCodeObjects, false);
+  size_t i = gNextCodeObject;
+  while (i != gNumCodeObjects) {
+    DCHECK(!visited[i]);
+    visited[i] = true;
+    const auto next = gCodeObjects[i].next_free;
+    if (next == 0) {
+      ++i;
+    } else {
+      i = next - 1;
+    }
+  }
+  // Make sure all free code objects are reachable
+  for (i = 0; i < gNumCodeObjects; ++i) {
+    DCHECK(visited[i] || gCodeObjects[i].code_info != nullptr);
+  }
+}
+}  // namespace
+#endif
+
 CodeProtectionInfo* CreateHandlerData(
     void* base, size_t size, size_t num_protected_instructions,
     ProtectedInstructionData* protected_instructions) {
@@ -143,6 +200,11 @@ int RegisterHandlerData(void* base, size_t size,
 
   if (i <= int_max) {
     gCodeObjects[i].code_info = data;
+
+#ifdef DEBUG
+    ValidateCodeObjects();
+#endif
+
     return static_cast<int>(i);
   } else {
     return -1;
@@ -164,7 +226,12 @@ void ReleaseHandlerData(int index) {
   }
   // TODO(eholk): on debug builds, ensure there are no more copies in
   // the list.
+  DCHECK_NOT_NULL(data);  // make sure we're releasing legitimate handler data.
   free(data);
+
+#ifdef DEBUG
+  ValidateCodeObjects();
+#endif
 }
 
 bool RegisterDefaultSignalHandler() {
