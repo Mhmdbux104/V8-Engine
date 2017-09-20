@@ -483,8 +483,8 @@ void testAllocationObserver(Isolate* i_isolate, T* space) {
   AllocateUnaligned(space, 64);
   CHECK_EQ(observer1.count(), 0);
 
-  // The observer should get called when we have allocated exactly 128 bytes.
-  AllocateUnaligned(space, 64);
+  // The observer should get called when we have allocated 128 + epsilon bytes.
+  AllocateUnaligned(space, 64 + kPointerSize);
   CHECK_EQ(observer1.count(), 1);
 
   // Another >128 bytes should get another notification.
@@ -531,9 +531,9 @@ void testAllocationObserver(Isolate* i_isolate, T* space) {
     CHECK_EQ(observer2.count(), 3);
   }
   CHECK_EQ(observer2.count(), 3);
-  // Coupled with the 48 bytes allocated before the pause, another 48 bytes
-  // allocated here should trigger a notification.
-  AllocateUnaligned(space, 48);
+  // Coupled with the 48 bytes allocated before the pause, another 48 + epsilon
+  // bytes allocated here should trigger a notification.
+  AllocateUnaligned(space, 48 + kPointerSize);
   CHECK_EQ(observer2.count(), 4);
 
   space->RemoveAllocationObserver(&observer2);
@@ -596,7 +596,7 @@ UNINITIALIZED_TEST(InlineAllocationObserverCadence) {
     new_space->RemoveAllocationObserver(&observer1);
     new_space->RemoveAllocationObserver(&observer2);
 
-    CHECK_EQ(observer1.count(), 32);
+    CHECK_EQ(observer1.count(), 31);
     CHECK_EQ(observer2.count(), 28);
   }
   isolate->Dispose();
