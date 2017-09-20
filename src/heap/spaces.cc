@@ -1371,11 +1371,10 @@ intptr_t Space::GetNextInlineAllocationStepSize() {
 
 PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
                        Executability executable)
-    : Space(heap, space, executable),
+    : SpaceWithLinearAllocationArea(heap, space, executable),
       anchor_(this),
       free_list_(this),
-      locked_page_(nullptr),
-      top_on_previous_step_(0) {
+      locked_page_(nullptr) {
   area_size_ = MemoryAllocator::PageAreaSize(space);
   accounting_stats_.Clear();
 
@@ -1626,7 +1625,7 @@ Address PagedSpace::ComputeLimit(Address start, Address end,
     // Keep the linear allocation area to fit exactly the requested size.
     return start + size_in_bytes;
   } else if (!allocation_observers_paused_ && !allocation_observers_.empty() &&
-             identity() == OLD_SPACE && !is_local()) {
+             SupportsInlineAllocation()) {
     // Generated code may allocate inline from the linear allocation area for
     // Old Space. To make sure we can observe these allocations, we use a lower
     // limit.
@@ -1691,12 +1690,7 @@ void PagedSpace::EmptyAllocationInfo() {
     }
   }
 
-  if (top_on_previous_step_) {
-    DCHECK(current_top >= top_on_previous_step_);
-    AllocationStep(static_cast<int>(current_top - top_on_previous_step_),
-                   nullptr, 0);
-    top_on_previous_step_ = 0;
-  }
+  InlineAllocationStep(current_top, 0, nullptr, 0);
   SetTopAndLimit(NULL, NULL);
   DCHECK_GE(current_limit, current_top);
   Free(current_top, current_limit - current_top);
@@ -2141,42 +2135,31 @@ void NewSpace::StartNextInlineAllocationStep() {
 
 void NewSpace::PauseAllocationObservers() {
   // Do a step to account for memory allocated so far.
-  InlineAllocationStep(top(), top(), nullptr, 0);
+  InlineAllocationStep(top(), 0, nullptr, 0);
   Space::PauseAllocationObservers();
-  top_on_previous_step_ = 0;
   UpdateInlineAllocationLimit(0);
 }
 
 void PagedSpace::PauseAllocationObservers() {
   // Do a step to account for memory allocated so far.
-  if (top_on_previous_step_) {
-    int bytes_allocated = static_cast<int>(top() - top_on_previous_step_);
-    AllocationStep(bytes_allocated, nullptr, 0);
-  }
+  InlineAllocationStep(top(), 0, nullptr, 0);
   Space::PauseAllocationObservers();
-  top_on_previous_step_ = 0;
 }
 
-void NewSpace::ResumeAllocationObservers() {
+void SpaceWithLinearAllocationArea::ResumeAllocationObservers() {
   DCHECK(top_on_previous_step_ == 0);
   Space::ResumeAllocationObservers();
   StartNextInlineAllocationStep();
 }
 
-// TODO(ofrobots): refactor into SpaceWithLinearArea
-void PagedSpace::ResumeAllocationObservers() {
-  DCHECK(top_on_previous_step_ == 0);
-  Space::ResumeAllocationObservers();
-  StartNextInlineAllocationStep();
-}
-
-void NewSpace::InlineAllocationStep(Address top, Address new_top,
-                                    Address soon_object, size_t size) {
+void SpaceWithLinearAllocationArea::InlineAllocationStep(Address top,
+                                                         Address new_top,
+                                                         Address soon_object,
+                                                         size_t size) {
   if (top_on_previous_step_) {
+    DCHECK(!allocation_observers_paused_);
     int bytes_allocated = static_cast<int>(top - top_on_previous_step_);
-    for (AllocationObserver* observer : allocation_observers_) {
-      observer->AllocationStep(bytes_allocated, soon_object, size);
-    }
+    AllocationStep(bytes_allocated, soon_object, static_cast<int>(size));
     top_on_previous_step_ = new_top;
   }
 }
