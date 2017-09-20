@@ -1371,11 +1371,10 @@ intptr_t Space::GetNextInlineAllocationStepSize() {
 
 PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
                        Executability executable)
-    : Space(heap, space, executable),
+    : SpaceWithLinearAllocationArea(heap, space, executable),
       anchor_(this),
       free_list_(this),
-      locked_page_(nullptr),
-      top_on_previous_step_(0) {
+      locked_page_(nullptr) {
   area_size_ = MemoryAllocator::PageAreaSize(space);
   accounting_stats_.Clear();
 
@@ -1626,7 +1625,7 @@ Address PagedSpace::ComputeLimit(Address start, Address end,
     // Keep the linear allocation area to fit exactly the requested size.
     return start + size_in_bytes;
   } else if (!allocation_observers_paused_ && !allocation_observers_.empty() &&
-             identity() == OLD_SPACE && !is_local()) {
+             SupportsInlineAllocation()) {
     // Generated code may allocate inline from the linear allocation area for
     // Old Space. To make sure we can observe these allocations, we use a lower
     // limit.
