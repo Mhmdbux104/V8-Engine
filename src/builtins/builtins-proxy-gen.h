@@ -32,6 +32,10 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   Node* ProxySetProperty(Node* context, Node* proxy, Node* name, Node* value,
                          Node* receiver);
 
+  // ES6 section 9.5.5 [[GetOwnProperty]] ( P )
+  // name should not be an index.
+  Node* ProxyGetOwnPropertyDescriptor(Node* context, Node* proxy, Node* name);
+
  protected:
   void GotoIfRevokedProxy(Node* object, Label* if_proxy_revoked);
   Node* AllocateProxy(Node* target, Node* handler, Node* context);
@@ -44,6 +48,10 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   void CheckGetSetTrapResult(Node* context, Node* target, Node* proxy,
                              Node* name, Node* trap_result, Label* if_not_found,
                              JSProxy::AccessKind access_kind);
+
+  void CheckGetOwnPropertyTrapResult(Node* context, Node* target,
+                                     Node* target_details, Node* name);
+  Node* IsExtensible(Node* context, Node* object);
 };
 
 }  // namespace internal
