@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7bc2611_e6e00e98",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098ad954_32231429",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0997124_cb80fe3e",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 1
@@ -156,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "6d63b4c7_d21ad232",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "789abaa1_7e1414f6",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9501a833_0107ae33",
         "filename": "src/regexp/regexp-ast.h",
         "patchSetId": 1
@@ -167,6 +203,24 @@
       "writtenOn": "2017-07-18T16:23:48Z",
       "side": 1,
       "message": "Nit: const",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7200d3fc_16f3a68a",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done and added more const.",
+      "parentUuid": "9501a833_0107ae33",
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -190,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "e0dd5a62_adaf2518",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5120ce40_e269cb2c",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1545cc0b_9bb2ed68",
         "filename": "src/regexp/regexp-ast.h",
         "patchSetId": 1
@@ -204,6 +276,24 @@
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ad7a27_f99b672c",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1545cc0b_9bb2ed68",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +314,24 @@
     },
     {
       "key": {
+        "uuid": "1ed9b48d_d8067c90",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "077e3c6f_738b113f",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d6b7cce_370db943",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 1
@@ -241,6 +349,24 @@
     },
     {
       "key": {
+        "uuid": "5bbdc100_caab6df3",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6b7cce_370db943",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e8db5e_6d4a2634",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 1
@@ -252,6 +378,24 @@
       "writtenOn": "2017-07-18T16:23:48Z",
       "side": 1,
       "message": "Do we need to store flags in both the builder and the state? Could we set the builder flags in the cloning RegExpParserState ctor?",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7ed51f_1b566c83",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Only store it in the state now.",
+      "parentUuid": "b4e8db5e_6d4a2634",
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -275,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "80d3f572_e7752143",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10fca739_0f06e9db",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c979d62_644f72a0",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 1
@@ -289,6 +451,24 @@
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b21b21_a2ca86e7",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c979d62_644f72a0",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -309,6 +489,24 @@
     },
     {
       "key": {
+        "uuid": "cd756f1e_c6a177b0",
+        "filename": "src/regexp/regexp-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762f2acc_1f608082",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab5a247a_b76f919a",
         "filename": "src/regexp/regexp-parser.h",
         "patchSetId": 1
@@ -320,6 +518,24 @@
       "writtenOn": "2017-07-18T16:23:48Z",
       "side": 1,
       "message": "Nit: flags is unused.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccba1578_cb730a67",
+        "filename": "src/regexp/regexp-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "The whole constructor was removed.\n\nMuch more const added in this class.",
+      "parentUuid": "ab5a247a_b76f919a",
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -340,6 +556,24 @@
       "revId": "03c8c3755e04def3205584159315a510fcfe553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bc0f36_ca3581b8",
+        "filename": "test/mjsunit/regexp-modifiers-dotall.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001642
+      },
+      "writtenOn": "2017-09-20T18:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8191a5a9_c794aa59",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
