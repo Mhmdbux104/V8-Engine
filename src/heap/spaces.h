@@ -33,7 +33,9 @@ namespace heap {
 class HeapTester;
 class TestCodeRangeScope;
 }  // namespace heap
-
+namespace wasm {
+class WasmHeap;
+}  // namespace wasm
 class AllocationInfo;
 class AllocationObserver;
 class CompactionSpace;
@@ -1003,9 +1005,7 @@ class MemoryChunkValidator {
 class CodeRange {
  public:
   explicit CodeRange(Isolate* isolate);
-  ~CodeRange() {
-    if (virtual_memory_.IsReserved()) virtual_memory_.Release();
-  }
+  ~CodeRange();
 
   // Reserves a range of virtual memory, but does not commit any of it.
   // Can only be called once, at heap initialization time.
@@ -1036,6 +1036,8 @@ class CodeRange {
   bool CommitRawMemory(Address start, size_t length);
   bool UncommitRawMemory(Address start, size_t length);
   void FreeRawMemory(Address buf, size_t length);
+
+  wasm::WasmHeap* wasm_heap() { return wasm_heap_.get(); }
 
  private:
   class FreeBlock {
@@ -1085,6 +1087,8 @@ class CodeRange {
   // The block at current_allocation_block_index_ is the current block.
   std::vector<FreeBlock> allocation_list_;
   size_t current_allocation_block_index_;
+
+  std::unique_ptr<wasm::WasmHeap> wasm_heap_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeRange);
 };
