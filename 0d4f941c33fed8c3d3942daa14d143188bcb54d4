@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4638fea_49baea52",
+        "filename": "src/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-20T16:58:23Z",
+      "side": 1,
+      "message": "nit: s/absolute/negative absolute/",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 199,
+        "endChar": 23
+      },
+      "revId": "0d4f941c33fed8c3d3942daa14d143188bcb54d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
