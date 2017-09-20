@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ff0c041_89569cbe",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2017-09-20T22:00:04Z",
+      "side": 1,
+      "message": "Can you use __has_builtin(__builtin_debugtrap) here instead of defined(__clang__)?\n\n(GCC may still not support __has_builtin, in which case you’d have to “#ifndef __has_builtin #define __has_builtin(x) 0 #endif”.)",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4a55ba_a13f27af",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2017-09-20T22:00:04Z",
+      "side": 1,
+      "message": "but why do you need this? Why isn’t the re-raise that follows sufficient?",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
