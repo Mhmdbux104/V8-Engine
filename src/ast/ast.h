@@ -98,7 +98,8 @@ namespace internal {
   V(UnaryOperation)             \
   V(VariableProxy)              \
   V(Yield)                      \
-  V(YieldStar)
+  V(YieldStar)                  \
+  V(InstanceFields)
 
 #define AST_NODE_LIST(V)                        \
   DECLARATION_NODE_LIST(V)                      \
@@ -109,6 +110,7 @@ namespace internal {
 class AstNodeFactory;
 class Declaration;
 class BreakableStatement;
+class ClassLiteralProperty;
 class Expression;
 class IterationStatement;
 class MaterializedLiteral;
@@ -2298,6 +2300,7 @@ class FunctionLiteral final : public Expression {
   void set_raw_name(const AstConsString* name) { raw_name_ = name; }
   DeclarationScope* scope() const { return scope_; }
   ZoneList<Statement*>* body() const { return body_; }
+  void set_body(ZoneList<Statement*>* body) { body_ = body; }
   void set_function_token_position(int pos) { function_token_position_ = pos; }
   int function_token_position() const { return function_token_position_; }
   int start_position() const;
@@ -2485,6 +2488,25 @@ class FunctionLiteral final : public Expression {
   int function_literal_id_;
   FeedbackSlot literal_feedback_slot_;
   ProducedPreParsedScopeData* produced_preparsed_scope_data_;
+};
+
+class InstanceFields final : public Expression {
+ public:
+  ZoneList<ClassLiteralProperty*>* fields() { return fields_; }
+  Scope* scope() const { return scope_; }
+
+  friend class AstNodeFactory;
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FunctionKind kind, FeedbackSlotCache* cache);
+
+  explicit InstanceFields(ZoneList<ClassLiteralProperty*>* fields, Scope* scope)
+    : Expression(kNoSourcePosition, kInstanceFields),
+      fields_(fields),
+      scope_(scope) {}
+
+ private:
+  ZoneList<ClassLiteralProperty*>* fields_;
+  Scope* scope_;
 };
 
 // Property is used for passing information
@@ -2958,6 +2980,10 @@ class AstNodeFactory final BASE_EMBEDDED {
   STATEMENT_WITH_LABELS(WhileStatement)
   STATEMENT_WITH_LABELS(ForStatement)
 #undef STATEMENT_WITH_LABELS
+
+  InstanceFields* NewInstanceFields(ZoneList<ClassLiteralProperty*>* fields, Scope* scope) {
+    return new (zone_) InstanceFields(fields, scope);
+  }
 
   SwitchStatement* NewSwitchStatement(ZoneList<const AstRawString*>* labels,
                                       Expression* tag, int pos) {

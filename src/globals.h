@@ -909,13 +909,14 @@ enum SmiCheckType {
 };
 
 enum ScopeType : uint8_t {
-  EVAL_SCOPE,      // The top-level scope for an eval source.
-  FUNCTION_SCOPE,  // The top-level scope for a function.
-  MODULE_SCOPE,    // The scope introduced by a module literal
-  SCRIPT_SCOPE,    // The top-level scope for a script or a top-level eval.
-  CATCH_SCOPE,     // The scope introduced by catch.
-  BLOCK_SCOPE,     // The scope introduced by a new block.
-  WITH_SCOPE       // The scope introduced by with.
+  EVAL_SCOPE,           // The top-level scope for an eval source.
+  FUNCTION_SCOPE,       // The top-level scope for a function.
+  MODULE_SCOPE,         // The scope introduced by a module literal
+  SCRIPT_SCOPE,         // The top-level scope for a script or a top-level eval.
+  CATCH_SCOPE,          // The scope introduced by catch.
+  BLOCK_SCOPE,          // The scope introduced by a new block.
+  WITH_SCOPE           // The scope introduced by with.
+    // INSTANCE_FIELDS_SCOPE // The scope introduced by class instance fields.
 };
 
 // AllocationSiteMode controls whether allocations are tracked by an allocation

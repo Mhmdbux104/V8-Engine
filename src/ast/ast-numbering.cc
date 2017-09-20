@@ -406,6 +406,12 @@ void AstNumberingVisitor::VisitForStatement(ForStatement* node) {
   node->set_suspend_count(suspend_count_ - node->first_suspend_id());
 }
 
+void AstNumberingVisitor::VisitInstanceFields(InstanceFields* node) {
+  for (int i = 0; i < node->fields()->length(); i++) {
+    VisitLiteralProperty(node->fields()->at(i));
+  }
+  ReserveFeedbackSlots(node);
+}
 
 void AstNumberingVisitor::VisitClassLiteral(ClassLiteral* node) {
   LanguageModeScope language_mode_scope(this, STRICT);

@@ -3155,11 +3155,11 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
     return;
   }
 
-  if (property->kind() == ClassLiteralProperty::FIELD) {
-    DCHECK(allow_harmony_class_fields());
-    // TODO(littledan): Implement class fields
+  if (kind == ClassLiteralProperty::FIELD && !is_static) {
+    class_info->instance_fields->Add(property, zone());
+  } else {
+    class_info->properties->Add(property, zone());
   }
-  class_info->properties->Add(property, zone());
 }
 
 // This method generates a ClassLiteral AST node.
@@ -3190,6 +3190,8 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
     class_info->variable->set_initializer_position(end_pos);
   }
 
+  RewriteClassFields(block_scope, class_info);
+
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->variable, class_info->extends,
       class_info->constructor, class_info->properties, pos, end_pos,
@@ -3199,6 +3201,46 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   AddFunctionForNameInference(class_info->constructor);
 
   return class_literal;
+}
+
+void Parser::RewriteClassFields(Scope* block_scope, ClassInfo* class_info) {
+  if (class_info->instance_fields->length() == 0) {
+    return;
+  }
+
+  Scope* instance_fields_scope =
+    NewScopeWithParent(class_info->constructor->scope(), BLOCK_SCOPE);
+  instance_fields_scope->set_is_hidden();
+
+  // TODO(gsathya): Refactor this to just use the Reparenter.
+  // Patches the scope from class scope to the constructor scope.
+  for (int i = 0; i < class_info->instance_fields->length(); i++) {
+    ClassLiteral::Property* property = class_info->instance_fields->at(i);
+
+    if (property->value()->IsFunctionLiteral()) {
+      FunctionLiteral* literal = property->value()->AsFunctionLiteral();
+      literal->scope()->ReplaceOuterScope(instance_fields_scope);
+    }
+
+    if (property->value()->IsVariableProxy()) {
+      auto proxy = property->value()->AsVariableProxy();
+      if (!proxy->is_resolved()) {
+        if (block_scope->RemoveUnresolved(proxy)) {
+          instance_fields_scope->AddUnresolved(proxy);
+        }
+      }
+    }
+  }
+
+  InstanceFields* instance_fields =
+    factory()->NewInstanceFields(class_info->instance_fields, instance_fields_scope);
+  Statement* instance_fields_statement =
+    factory()->NewExpressionStatement(instance_fields, kNoSourcePosition);
+  if (class_info->constructor->body() == nullptr) {
+    class_info->constructor->set_body(impl()->NewStatementList(1));
+  }
+  class_info->constructor->body()->InsertAt(
+      0, instance_fields_statement, zone());
 }
 
 Literal* Parser::GetLiteralUndefined(int position) {

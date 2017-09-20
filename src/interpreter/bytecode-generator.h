@@ -166,7 +166,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                   Register value_out);
   void VisitForInAssignment(Expression* expr, FeedbackSlot slot);
   void VisitModuleNamespaceImports();
-
+  void BuildClassField(Register receiver, ClassLiteral::Property* property);
   // Builds a logical OR/AND within a test context by rewiring the jumps based
   // on the expression values.
   void BuildLogicalTest(Token::Value token, Expression* left,

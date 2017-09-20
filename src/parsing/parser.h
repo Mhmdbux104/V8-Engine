@@ -372,6 +372,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                             const AstRawString* name,
                                             ClassInfo* class_info, int pos,
                                             int end_pos, bool* ok);
+  V8_INLINE void RewriteClassFields(Scope* block_scope, ClassInfo* class_info);
   V8_INLINE Statement* DeclareNative(const AstRawString* name, int pos,
                                      bool* ok);
 
