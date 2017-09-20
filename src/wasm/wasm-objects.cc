@@ -913,6 +913,21 @@ Handle<WasmCompiledModule> WasmCompiledModule::Clone(
     WasmCompiledModule::recreate_embedded_mem_size(ret, isolate->factory(),
                                                    ret->embedded_mem_size());
   }
+  // Clear any trap handler indices, since they are specific to each copy of the
+  // code.
+  // for (int i = 0; i < code_copy->length(); ++i) {
+  //  Handle<Code> code;
+  //  // This is sometimes undefined when we're called from cctests.
+  //  if (!code_copy->GetValue<Code>(isolate, i).ToHandle(&code)) {
+  //    continue;
+  //  }
+  //
+  //  if (code->kind() != Code::WASM_FUNCTION) {
+  //    continue;
+  //  }
+  //
+  //  code->set_trap_handler_index(Smi::FromInt(-1));
+  //}
   return ret;
 }
 
