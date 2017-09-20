@@ -77,7 +77,8 @@ bool IncrementalMarking::BaseRecordWrite(HeapObject* obj, Object* value) {
   const bool need_recording = marking_state()->IsBlack(obj);
 #endif
 
-  if (need_recording && WhiteToGreyAndPush(value_heap_obj)) {
+  if (need_recording && atomic_marking_state()->WhiteToGrey(value_heap_obj)) {
+    marking_worklist()->Push(value_heap_obj);
     RestartIfNotMarking();
   }
   return is_compacting_ && need_recording;

@@ -32,21 +32,22 @@ class StoreBuffer {
   static const intptr_t kDeletionTag = 1;
 
   V8_EXPORT_PRIVATE static int StoreBufferOverflow(Isolate* isolate);
+  V8_EXPORT_PRIVATE static int IncrementalMarkingStoreBufferOverflow(
+      Isolate* isolate);
 
-  explicit StoreBuffer(Heap* heap);
+  explicit StoreBuffer(Heap* heap, bool for_incremental_marking = false);
   void SetUp();
   void TearDown();
 
   // Used to add entries from generated code.
   inline Address* top_address() { return reinterpret_cast<Address*>(&top_); }
 
-  // Moves entries from a specific store buffer to the remembered set. This
-  // method takes a lock.
-  void MoveEntriesToRememberedSet(int index);
-
   // This method ensures that all used store buffer entries are transferred to
   // the remembered set.
   void MoveAllEntriesToRememberedSet();
+
+  // This method ensures that all used store buffer entries are processed.
+  void FlushAllEntries();
 
   inline bool IsDeletionAddress(Address address) const {
     return reinterpret_cast<intptr_t>(address) & kDeletionTag;
@@ -66,6 +67,7 @@ class StoreBuffer {
   // will be written into the second field. When processing the store buffer
   // the more efficient Remove method will be called in this case.
   void DeleteEntry(Address start, Address end = nullptr) {
+    DCHECK(!for_incremental_marking_);
     // Deletions coming from the GC are directly deleted from the remembered
     // set. Deletions coming from the runtime are added to the store buffer
     // to allow concurrent processing.
@@ -122,6 +124,7 @@ class StoreBuffer {
   }
 
   void InsertEntry(Address slot) {
+    DCHECK(!for_incremental_marking_);
     // Insertions coming from the GC are directly inserted into the remembered
     // set. Insertions coming from the runtime are added to the store buffer to
     // allow concurrent processing.
@@ -178,6 +181,14 @@ class StoreBuffer {
     DISALLOW_COPY_AND_ASSIGN(Task);
   };
 
+  void FlushAllEntries(int index);
+
+  // Moves entries from a specific store buffer to the remembered set. This
+  // method takes a lock.
+  void MoveEntriesToRememberedSet(int index);
+
+  void FlushIncrementalMarkingStoreBuffer(int index);
+
   StoreBufferMode mode() const { return mode_; }
 
   void FlipStoreBuffers();
@@ -199,6 +210,9 @@ class StoreBuffer {
 
   // We only want to have at most one concurrent processing tas running.
   bool task_running_;
+
+  // True if this store buffer is used for incremental marking barrier.
+  const bool for_incremental_marking_;
 
   // Points to the current buffer in use.
   int current_;
