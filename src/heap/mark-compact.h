@@ -486,9 +486,15 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     explicit MarkingWorklist(Heap* heap) {}
 
     void Push(HeapObject* object) {
+      base::LockGuard<base::Mutex> guard(&mutex_);
       bool success = shared_.Push(kMainThread, object);
       USE(success);
       DCHECK(success);
+    }
+
+    void PushWithLock(HeapObject* object) {
+
+      Push(object);
     }
 
     void PushBailout(HeapObject* object) {
@@ -498,6 +504,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     }
 
     HeapObject* Pop() {
+      base::LockGuard<base::Mutex> guard(&mutex_);
       HeapObject* result;
 #ifdef V8_CONCURRENT_MARKING
       if (bailout_.Pop(kMainThread, &result)) return result;
@@ -567,6 +574,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     }
     ConcurrentMarkingWorklist shared_;
     ConcurrentMarkingWorklist bailout_;
+    base::Mutex mutex_;
   };
 
   class RootMarkingVisitor;
