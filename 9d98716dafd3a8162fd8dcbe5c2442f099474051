@@ -16,6 +16,24 @@
       "revId": "9d98716dafd3a8162fd8dcbe5c2442f099474051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914fe68b_43ffe4d4",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2776,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-21T20:46:45Z",
+      "side": 1,
+      "message": "We could, yes. But given the pending spec change (https://tc39.github.io/proposal-template-literal-revision), it probably doesn\u0027t make sense to put a lot of effort into this for now, since in the near future we\u0027ll have to cache per call-site, which means we\u0027ll just have a slot in the FeedbackVector here, we is trivial in Ignition.",
+      "parentUuid": "d2f86a4d_f28dc838",
+      "revId": "9d98716dafd3a8162fd8dcbe5c2442f099474051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
