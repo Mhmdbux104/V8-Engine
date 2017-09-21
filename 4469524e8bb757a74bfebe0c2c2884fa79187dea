@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "4ea74aee_50450411",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-21T23:10:09Z",
+      "side": 1,
+      "message": "I now better-understand what\u0027s happening here. The only advantage of using the expression classifier to carry this bit would be some sort of \"conceptual simplicity\", but I don\u0027t think that\u0027s a big deal for just this one bit of data. So I\u0027m fine with this approach (it\u0027d be easy enough to refactor into the other approach once we have it covered by tests).",
+      "parentUuid": "6a8c2837_a06e73b5",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0c2b5b_73335e56",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3278,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-21T23:10:09Z",
+      "side": 1,
+      "message": "This can just call the two-arg version of ParseArguments().",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35036ce9_c52955f8",
         "filename": "test/mjsunit/skipping-inner-functions.js",
         "patchSetId": 2
