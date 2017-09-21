@@ -18,7 +18,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-#define BUILD(r, ...)                      \
+#define _BUILD(r, ...)                     \
   do {                                     \
     byte code[] = {__VA_ARGS__};           \
     r.Build(code, code + arraysize(code)); \
@@ -98,7 +98,7 @@ void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc, double a,
 
 WASM_EXEC_TEST(Run_Int32Sub_jswrapped) {
   WasmRunner<int, int, int> r(execution_mode);
-  BUILD(r, WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
+  _BUILD(r, WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
   EXPECT_CALL(33, jsfunc, 44, 11);
@@ -107,7 +107,7 @@ WASM_EXEC_TEST(Run_Int32Sub_jswrapped) {
 
 WASM_EXEC_TEST(Run_Float32Div_jswrapped) {
   WasmRunner<float, float, float> r(execution_mode);
-  BUILD(r, WASM_F32_DIV(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
+  _BUILD(r, WASM_F32_DIV(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
   EXPECT_CALL(92, jsfunc, 46, 0.5);
@@ -116,7 +116,7 @@ WASM_EXEC_TEST(Run_Float32Div_jswrapped) {
 
 WASM_EXEC_TEST(Run_Float64Add_jswrapped) {
   WasmRunner<double, double, double> r(execution_mode);
-  BUILD(r, WASM_F64_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
+  _BUILD(r, WASM_F64_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
   EXPECT_CALL(3, jsfunc, 2, 1);
@@ -125,7 +125,7 @@ WASM_EXEC_TEST(Run_Float64Add_jswrapped) {
 
 WASM_EXEC_TEST(Run_I32Popcount_jswrapped) {
   WasmRunner<int, int> r(execution_mode);
-  BUILD(r, WASM_I32_POPCNT(WASM_GET_LOCAL(0)));
+  _BUILD(r, WASM_I32_POPCNT(WASM_GET_LOCAL(0)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
   EXPECT_CALL(2, jsfunc, 9, 0);
@@ -140,7 +140,7 @@ WASM_EXEC_TEST(Run_CallJS_Add_jswrapped) {
       r.main_isolate()->factory()->NewFixedArray(2, TENURED);
   uint32_t js_index = r.builder().AddJsFunction(
       sigs.i_i(), "(function(a) { return a + 99; })", js_imports_table);
-  BUILD(r, WASM_CALL_FUNCTION(js_index, WASM_GET_LOCAL(0)));
+  _BUILD(r, WASM_CALL_FUNCTION(js_index, WASM_GET_LOCAL(0)));
 
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
@@ -239,7 +239,7 @@ void RunWASMSelectTest(WasmExecutionMode mode, int which) {
 
     WasmRunner<void> r(mode);
     WasmFunctionCompiler& t = r.NewFunction(&sig);
-    BUILD(t, WASM_GET_LOCAL(which));
+    _BUILD(t, WASM_GET_LOCAL(which));
     Handle<JSFunction> jsfunc = r.builder().WrapCode(t.function_index());
 
     Handle<Object> args[] = {
@@ -312,7 +312,7 @@ void RunWASMSelectAlignTest(WasmExecutionMode mode, int num_args,
   for (int which = 0; which < num_params; which++) {
     WasmRunner<void> r(mode);
     WasmFunctionCompiler& t = r.NewFunction(&sig);
-    BUILD(t, WASM_GET_LOCAL(which));
+    _BUILD(t, WASM_GET_LOCAL(which));
     Handle<JSFunction> jsfunc = r.builder().WrapCode(t.function_index());
 
     Handle<Object> args[] = {isolate->factory()->NewNumber(inputs.arg_d(0)),
@@ -514,7 +514,7 @@ WASM_EXEC_TEST(Run_JSSelectAlign_10) {
   RunJSSelectAlignTest(execution_mode, 10, 10);
 }
 
-#undef BUILD
+#undef _BUILD
 #undef ADD_CODE
 
 }  // namespace wasm
