@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "53c24fc3_750b9bf9",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2017-09-21T18:17:07Z",
+      "side": 1,
+      "message": "\u003e The problem is that as far as I know in gdb and lldb you can\u0027t tell it to only break on SEGV if the signal handler does not handle it. So every time a SEGV happens the debugger breaks before we get a chance to recover it. Some of our tests may do hundreds of out of bounds accesses, so it\u0027s tricky to find the SEGV we didn\u0027t expect amongst all the intentional ones.\n\nYou might be able to get cute here with conditional breakpoints and a little bit of external state, but as a debugging technique, pasting in a bit of local code to help you out is just fine too. I’m glad that we agree that this doesn’t need to be checked in.",
+      "parentUuid": "acc1aad2_db26eaf1",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96cd540a_57f497a8",
         "filename": "src/trap-handler/handler-outside.cc",
         "patchSetId": 5
