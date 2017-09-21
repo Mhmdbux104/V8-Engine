@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f68d01e0_502dbde0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T19:37:42Z",
+      "side": 1,
+      "message": "nit: ++(*index), here and elsewhere",
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d009d272_64e87401",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T19:37:42Z",
+      "side": 1,
+      "message": "Ah, making this function const is probably going to be hard because I doubt Handle takes a const Isolate*.",
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79cadc9_69af6ea7",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T19:37:42Z",
+      "side": 1,
+      "message": "Could this be made to refer to one of the constants in runtime-wasm.cc?",
+      "range": {
+        "startLine": 97,
+        "startChar": 72,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f7cad1_d9d08c0f",
+        "filename": "src/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T19:37:42Z",
+      "side": 1,
+      "message": "Can this still be const?",
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
