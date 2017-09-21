@@ -48,6 +48,7 @@ class V8Debugger : public v8::debug::DebugDelegate {
   void breakProgram(int targetContextGroupId);
   void continueProgram(int targetContextGroupId);
   void breakProgramOnAssert(int targetContextGroupId);
+  void terminateProgram(int targetContextGroupId);
 
   void setPauseOnNextStatement(bool, int targetContextGroupId);
   void stepIntoStatement(int targetContextGroupId);

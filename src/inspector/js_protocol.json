@@ -593,6 +593,10 @@
                 "description": "Stops on the next JavaScript statement."
             },
             {
+                "name": "terminate",
+                "description": "Terminates execution of the paused JavaScript."
+            },
+            {
                 "name": "scheduleStepIntoAsync",
                 "description": "Steps into next scheduled async task if any is scheduled before next pause. Returns success when async task is actually scheduled, returns error if no task were scheduled or another scheduleStepIntoAsync was called.",
                 "experimental": true

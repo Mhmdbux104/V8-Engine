@@ -84,6 +84,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
                            String16* scriptSource) override;
   Response pause() override;
   Response resume() override;
+  Response terminate() override;
   Response stepOver() override;
   Response stepInto() override;
   Response stepOut() override;

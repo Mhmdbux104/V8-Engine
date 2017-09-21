@@ -285,6 +285,12 @@ void V8Debugger::breakProgramOnAssert(int targetContextGroupId) {
   v8::debug::BreakRightNow(m_isolate);
 }
 
+void V8Debugger::terminateProgram(int targetContextGroupId) {
+  if (!isPaused()) return;
+  if (m_pausedContextGroupId != targetContextGroupId) return;
+  m_isolate->TerminateExecution();
+}
+
 void V8Debugger::stepIntoStatement(int targetContextGroupId) {
   DCHECK(isPaused());
   DCHECK(targetContextGroupId);
