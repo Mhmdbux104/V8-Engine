@@ -16,8 +16,12 @@
 namespace v8 {
 namespace internal {
 
-StoreBuffer::StoreBuffer(Heap* heap)
-    : heap_(heap), top_(nullptr), current_(0), mode_(NOT_IN_GC) {
+StoreBuffer::StoreBuffer(Heap* heap, bool for_incremental_marking)
+    : heap_(heap),
+      top_(nullptr),
+      for_incremental_marking_(for_incremental_marking),
+      current_(0),
+      mode_(NOT_IN_GC) {
   for (int i = 0; i < kStoreBuffers; i++) {
     start_[i] = nullptr;
     limit_[i] = nullptr;
@@ -84,19 +88,61 @@ int StoreBuffer::StoreBufferOverflow(Isolate* isolate) {
   return 0;
 }
 
+int StoreBuffer::IncrementalMarkingStoreBufferOverflow(Isolate* isolate) {
+  isolate->heap()->incremental_marking_store_buffer()->FlipStoreBuffers();
+  isolate->counters()
+      ->incremental_marking_store_buffer_overflows()
+      ->Increment();
+  // Called by RecordWriteCodeStubAssembler, which doesnt accept void type
+  return 0;
+}
+
+void StoreBuffer::FlushIncrementalMarkingStoreBuffer(int index) {
+  if (!lazy_top_[index]) return;
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, kStoreBuffers);
+  for (Address* current = start_[index]; current < lazy_top_[index];
+       current++) {
+    Address addr = *current;
+    DCHECK(!IsDeletionAddress(addr));
+    Page* obj_page = Page::FromAnyPointerAddress(heap_, addr);
+    Object** slot = reinterpret_cast<Object**>(addr);
+    Page* value_page = Page::FromAddress(reinterpret_cast<Address>(*slot));
+    auto value = HeapObject::cast(*slot);
+    if (value->IsHeapObject()) {
+      auto incremental_marking = heap_->incremental_marking();
+      // Assuming obj is black; maintain tri-color invariant.
+      if (incremental_marking->WhiteToGreyAndPush(value)) {
+        incremental_marking->RestartIfNotMarking();
+      }
+      if (value_page->IsEvacuationCandidate<AccessMode::ATOMIC>() &&
+        !obj_page->ShouldSkipEvacuationSlotRecording<AccessMode::ATOMIC>()) {
+        RememberedSet<OLD_TO_OLD>::Insert(obj_page, addr);
+      }
+    }
+  }
+  lazy_top_[index] = nullptr;
+}
+
 void StoreBuffer::FlipStoreBuffers() {
   base::LockGuard<base::Mutex> guard(&mutex_);
   int other = (current_ + 1) % kStoreBuffers;
-  MoveEntriesToRememberedSet(other);
+  if (for_incremental_marking_) {
+    FlushIncrementalMarkingStoreBuffer(other);
+  } else {
+    MoveEntriesToRememberedSet(other);
+  }
   lazy_top_[current_] = top_;
   current_ = other;
   top_ = start_[current_];
 
-  if (!task_running_ && FLAG_concurrent_store_buffer) {
-    task_running_ = true;
-    Task* task = new Task(heap_->isolate(), this);
-    V8::GetCurrentPlatform()->CallOnBackgroundThread(
-        task, v8::Platform::kShortRunningTask);
+  if (!for_incremental_marking_) {
+    if (!task_running_ && FLAG_concurrent_store_buffer) {
+      task_running_ = true;
+      Task* task = new Task(heap_->isolate(), this);
+      V8::GetCurrentPlatform()->CallOnBackgroundThread(
+              task, v8::Platform::kShortRunningTask);
+    }
   }
 }
 
@@ -132,7 +178,18 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
   lazy_top_[index] = nullptr;
 }
 
+
+void StoreBuffer::FlushIncrementalMarkingStoreBuffer() {
+  base::LockGuard<base::Mutex> guard(&mutex_);
+  int other = (current_ + 1) % kStoreBuffers;
+  FlushIncrementalMarkingStoreBuffer(other);
+  lazy_top_[current_] = top_;
+  FlushIncrementalMarkingStoreBuffer(current_);
+  top_ = start_[current_];
+}
+
 void StoreBuffer::MoveAllEntriesToRememberedSet() {
+  DCHECK(!for_incremental_marking_);
   base::LockGuard<base::Mutex> guard(&mutex_);
   int other = (current_ + 1) % kStoreBuffers;
   MoveEntriesToRememberedSet(other);
@@ -144,6 +201,7 @@ void StoreBuffer::MoveAllEntriesToRememberedSet() {
 void StoreBuffer::ConcurrentlyProcessStoreBuffer() {
   base::LockGuard<base::Mutex> guard(&mutex_);
   int other = (current_ + 1) % kStoreBuffers;
+  DCHECK(!for_incremental_marking_);
   MoveEntriesToRememberedSet(other);
   task_running_ = false;
 }
