@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a8c2837_a06e73b5",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-21T03:59:05Z",
+      "side": 1,
+      "message": "This seems like conceptually the wrong place to be recording this fact. Do you understand why it\u0027s not getting recorded during the actual parsing of the parameter list? From a first glance it looks like this should be handled here:\n\nhttps://cs.chromium.org/chromium/src/v8/src/parsing/parser-base.h?rcl\u003dec37390b2ba2b4051f46f153a8cc179ed4656f5d\u0026l\u003d1941",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35036ce9_c52955f8",
+        "filename": "test/mjsunit/skipping-inner-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-21T03:59:05Z",
+      "side": 1,
+      "message": "Nit: 80 cols.",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab43c33_d7b7cba8",
+        "filename": "test/mjsunit/skipping-inner-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-21T03:59:05Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
