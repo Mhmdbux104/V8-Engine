@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4620ae6_5e1fecca",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-21T21:01:52Z",
+      "side": 1,
+      "message": "Good point. Fixing.",
+      "parentUuid": "f68d01e0_502dbde0",
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d009d272_64e87401",
         "filename": "src/isolate-inl.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98b8808_f3a8e44d",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-21T21:01:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d009d272_64e87401",
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "941a62d2_ba7a6405",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-21T21:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79cadc9_69af6ea7",
+      "range": {
+        "startLine": 97,
+        "startChar": 72,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6f7cad1_d9d08c0f",
         "filename": "src/isolate.h",
         "patchSetId": 3
@@ -70,6 +130,24 @@
       "writtenOn": "2017-09-21T19:37:42Z",
       "side": 1,
       "message": "Can this still be const?",
+      "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d71222_aa309a9d",
+        "filename": "src/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-21T21:01:52Z",
+      "side": 1,
+      "message": "To create the handle, it can\u0027t be constant.",
+      "parentUuid": "a6f7cad1_d9d08c0f",
       "revId": "c2430cd9399e4df3a616efc1d2562e1034457e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
