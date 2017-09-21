@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2f86a4d_f28dc838",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2776,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-21T20:14:54Z",
+      "side": 1,
+      "message": "Can we avoid the runtime call when the template is cached?",
+      "revId": "9d98716dafd3a8162fd8dcbe5c2442f099474051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
