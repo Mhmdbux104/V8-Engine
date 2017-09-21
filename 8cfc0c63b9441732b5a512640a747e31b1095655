@@ -16,6 +16,24 @@
       "revId": "8cfc0c63b9441732b5a512640a747e31b1095655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "519e7af2_cfa4d48c",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-09-21T12:19:58Z",
+      "side": 1,
+      "message": "Re 1: cctest isn\u0027t built in jumbo mode yet.  This CL (or alternative fix) is a prerequisite.\n\nRe 2: I didn\u0027t notice the duplicate macro, I will test if we can simply drop this, I just need to juggle some things and update my workspace to confirm.",
+      "parentUuid": "2cfd415f_093b2015",
+      "revId": "8cfc0c63b9441732b5a512640a747e31b1095655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
