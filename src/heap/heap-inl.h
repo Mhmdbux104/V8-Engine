@@ -448,6 +448,10 @@ Address* Heap::store_buffer_top_address() {
   return store_buffer()->top_address();
 }
 
+Address* Heap::incremental_marking_store_buffer_top_address() {
+  return incremental_marking_store_buffer()->top_address();
+}
+
 void Heap::CopyBlock(Address dst, Address src, int byte_size) {
   CopyWords(reinterpret_cast<Object**>(dst), reinterpret_cast<Object**>(src),
             static_cast<size_t>(byte_size / kPointerSize));

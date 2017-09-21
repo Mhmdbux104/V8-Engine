@@ -294,17 +294,16 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void InsertToStoreBufferAndGoto(Node* isolate, Node* slot, Label* next) {
-    Node* store_buffer_top_addr =
-        ExternalConstant(ExternalReference::store_buffer_top(this->isolate()));
+  void InsertToStoreBufferAndGoto(Node* top_address,
+      Node* overflow_function, Node* isolate, Node* slot, Label* next) {
     Node* store_buffer_top =
-        Load(MachineType::Pointer(), store_buffer_top_addr);
+        Load(MachineType::Pointer(), top_address);
     StoreNoWriteBarrier(MachineType::PointerRepresentation(), store_buffer_top,
                         slot);
     Node* new_store_buffer_top =
         IntPtrAdd(store_buffer_top, IntPtrConstant(kPointerSize));
     StoreNoWriteBarrier(MachineType::PointerRepresentation(),
-                        store_buffer_top_addr, new_store_buffer_top);
+                        top_address, new_store_buffer_top);
 
     Node* test = WordAnd(new_store_buffer_top,
                          IntPtrConstant(StoreBuffer::kStoreBufferMask));
@@ -314,10 +313,8 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
 
     BIND(&overflow);
     {
-      Node* function = ExternalConstant(
-          ExternalReference::store_buffer_overflow_function(this->isolate()));
       CallCFunction1WithCallerSavedRegisters(
-          MachineType::Int32(), MachineType::Pointer(), function, isolate);
+          MachineType::Int32(), MachineType::Pointer(), overflow_function, isolate);
       Goto(next);
     }
   }
@@ -359,10 +356,22 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   }
 
   BIND(&store_buffer_exit);
-  { InsertToStoreBufferAndGoto(isolate, slot, &exit); }
+  {
+    Node* top_address =
+        ExternalConstant(ExternalReference::store_buffer_top(this->isolate()));
+    Node* overflow_function = ExternalConstant(
+        ExternalReference::store_buffer_overflow_function(this->isolate()));
+    InsertToStoreBufferAndGoto(top_address, overflow_function, isolate, slot, &exit);
+  }
 
   BIND(&store_buffer_incremental_wb);
-  { InsertToStoreBufferAndGoto(isolate, slot, &incremental_wb); }
+  {
+    Node* top_address =
+        ExternalConstant(ExternalReference::store_buffer_top(this->isolate()));
+    Node* overflow_function = ExternalConstant(
+        ExternalReference::store_buffer_overflow_function(this->isolate()));
+    InsertToStoreBufferAndGoto(top_address, overflow_function, isolate, slot, &incremental_wb);
+  }
 
   BIND(&incremental_wb);
   {
@@ -388,13 +397,13 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
     BIND(&call_incremental_wb);
     {
-      Node* function = ExternalConstant(
-          ExternalReference::incremental_marking_record_write_function(
-              this->isolate()));
-      CallCFunction3WithCallerSavedRegisters(
-          MachineType::Int32(), MachineType::Pointer(), MachineType::Pointer(),
-          MachineType::Pointer(), function, object, slot, isolate);
-      Goto(&exit);
+      Node* top_address = ExternalConstant(
+              ExternalReference::incremental_marking_store_buffer_top(
+                this->isolate()));
+      Node* overflow_function = ExternalConstant(
+          ExternalReference::incremental_marking_store_buffer_overflow_function(this->isolate()));
+      InsertToStoreBufferAndGoto(top_address, overflow_function,
+          isolate, slot, &exit);
     }
   }
 
