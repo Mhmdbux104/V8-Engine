@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62c7a470_39349e5c",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-21T17:27:12Z",
+      "side": 1,
+      "message": "Could you put some illegal value here, e.g., the hole, so that we crash if the value leaks somewhere?",
+      "range": {
+        "startLine": 898,
+        "startChar": 42,
+        "endLine": 898,
+        "endChar": 57
+      },
+      "revId": "a6182ba7e29f1cb88b3f13795768923fcad0f9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
