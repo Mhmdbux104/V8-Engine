@@ -52,6 +52,24 @@
       "revId": "8cfc0c63b9441732b5a512640a747e31b1095655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8a43fc_588b986a",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-09-21T14:55:22Z",
+      "side": 1,
+      "message": "The first error that appears is:\ntest/cctest/wasm/test-run-wasm-relocation.cc:64:14: error: use of undeclared identifier \u0027BUILD\u0027\nFOREACH_TYPE(LOAD_SET_GLOBAL_TEST_BODY)\n\nThe order of processing seems to be:\nwasm-run-utils.h (macro defined)\ntest-run-wasm-js.cc (macro redefined without error, then undefined)\ntest-run-wasm-relocation.cc (macro use triggers error)\n\nWhen processing test-run-wasm-js.cc BUILD is defined immediately before it is redefined, so we should expect a macro redefinition warning.\n\nDigging a little deeper, we can add -frewrite-includes -E flags and redirect to a temp file for inspection.  It\u0027s 430,465 lines so too much to scan through manually.  Grepping a bit also suggests that we should expect an error:\n\n$ grep -w BUILD /tmp/preprocessed | grep \\# \n#define BUILD(r, ...)                      \\\n#define BUILD(r, ...)                      \\\n#undef BUILD\n    BUILD(r, WASM_SET_LOCAL(zero, WASM_SIMD_I##format##_SPLAT(WASM_ZERO)),     \\\n\nWe could try bisecting the -W flags, but I\u0027m tired and simply removing the BUILD define + undef from this file works, so I will upload that change.",
+      "parentUuid": "fea4ac78_6faee6a6",
+      "revId": "8cfc0c63b9441732b5a512640a747e31b1095655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
