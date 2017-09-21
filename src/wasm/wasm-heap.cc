@@ -4,15 +4,30 @@
 
 #include "src/wasm/wasm-heap.h"
 
+#include "src/assembler-inl.h"
+#include "src/base/atomic-utils.h"
+#include "src/base/macros.h"
+#include "src/base/platform/platform.h"
+#include "src/codegen.h"
+#include "src/disassembler.h"
+#include "src/globals.h"
+#include "src/objects-inl.h"
+#include "src/wasm/wasm-objects.h"
+
 namespace v8 {
 namespace internal {
 namespace wasm {
+
+namespace {
+size_t spec_ids = 0;
+const size_t kWasmGrowFactor = 3;
+}  // namespace
 
 DisjointAllocationPool::DisjointAllocationPool(Address start, Address end) {
   ranges_.push_back({start, end});
 }
 
-void DisjointAllocationPool::Release(DisjointAllocationPool&& other) {
+void DisjointAllocationPool::Merge(DisjointAllocationPool&& other) {
   auto dest_it = ranges_.begin();
   auto dest_end = ranges_.end();
 
@@ -90,10 +105,149 @@ DisjointAllocationPool DisjointAllocationPool::Extract(size_t size,
     }
   }
   if (size > 0) {
-    Release(std::move(ret));
+    Merge(std::move(ret));
     return {};
   }
   return ret;
+}
+
+WasmSpecialization::WasmSpecialization(const WasmModule* module,
+                                       DisjointAllocationPool&& mem,
+                                       WasmHeap* heap)
+    : code_table(module->functions.size()),
+      function_tables(module->function_tables.size()),
+      signature_tables(module->function_tables.size()),
+      empty_function_tables(module->function_tables.size()),
+      empty_signature_tables(module->function_tables.size()),
+      num_imported_functions(module->num_imported_functions),
+      instance_id(spec_ids++),
+      free_memory_(std::move(mem)),
+      wasm_heap_(heap) {
+  owned_code_.reserve(module->functions.size());
+}
+
+WasmCode* WasmSpecialization::AddCode(const CodeDesc& desc, uint32_t index) {
+  Address executable_buffer = AllocateForCode(desc.instr_size);
+  if (!executable_buffer) return nullptr;
+
+  memcpy(executable_buffer, desc.buffer, desc.instr_size);
+  std::unique_ptr<byte[]> reloc_info;
+  if (desc.reloc_size) {
+    reloc_info.reset(new byte[desc.reloc_size]);
+    memcpy(reloc_info.get(), desc.buffer + desc.buffer_size - desc.reloc_size,
+           desc.reloc_size);
+  }
+  std::unique_ptr<WasmCode> code(
+      new WasmCode({executable_buffer, static_cast<size_t>(desc.instr_size)},
+                   std::move(reloc_info), static_cast<size_t>(desc.reloc_size),
+                   this, index, WasmCode::Function));
+
+  WasmCode* ret = code.get();
+  code_table[index] = ret;
+  owned_code_.push_back(std::move(code));
+  // TODO(mtrofin): this is a copy and paste from Code::CopyFrom.
+  int mode_mask = RelocInfo::kCodeTargetMask |
+                  RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
+                  RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY) |
+                  RelocInfo::kApplyMask;
+  // Needed to find target_object and runtime_entry on X64
+  TurboAssembler* origin = reinterpret_cast<TurboAssembler*>(desc.origin);
+  AllowDeferredHandleDereference embedding_raw_address;
+  for (RelocIterator it(ret, mode_mask); !it.done(); it.next()) {
+    RelocInfo::Mode mode = it.rinfo()->rmode();
+    if (mode == RelocInfo::EMBEDDED_OBJECT) {
+      Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
+      it.rinfo()->set_target_object(*p, SKIP_WRITE_BARRIER);
+    } else if (RelocInfo::IsCodeTarget(mode)) {
+      // rewrite code handles to direct pointers to the first instruction in the
+      // code object
+      Handle<Object> p = it.rinfo()->target_object_handle(origin);
+      Code* code = Code::cast(*p);
+      it.rinfo()->set_target_address(
+          origin->isolate(), code->instruction_start(), SKIP_WRITE_BARRIER);
+    } else if (RelocInfo::IsRuntimeEntry(mode)) {
+      Address p = it.rinfo()->target_runtime_entry(origin);
+      it.rinfo()->set_target_runtime_entry(origin->isolate(), p,
+                                           SKIP_WRITE_BARRIER);
+    } else {
+      intptr_t delta = ret->instructions().start() - desc.buffer;
+      it.rinfo()->apply(delta);
+    }
+  }
+  return ret;
+}
+
+Address WasmSpecialization::AllocateForCode(size_t size) {
+  DisjointAllocationPool mem = free_memory_.Allocate(size);
+  if (mem.IsEmpty()) {
+    free_memory_.Merge(wasm_heap_->RequestMoreMemory(this, size));
+    mem = free_memory_.Allocate(size);
+    if (mem.IsEmpty()) return nullptr;
+  }
+  Address ret = mem.ranges().front().first;
+  allocated_memory_.Merge(std::move(mem));
+  return ret;
+}
+
+WasmSpecialization::~WasmSpecialization() {
+  free_memory_.Merge(std::move(allocated_memory_));
+  wasm_heap_->OnSpecializationCleanup(this);
+}
+
+WasmHeap::WasmHeap(base::VirtualMemory* vmem)
+    : free_memory_(reinterpret_cast<Address>(vmem->address()),
+                   reinterpret_cast<Address>(vmem->end())) {
+  vmem_.TakeControl(vmem);
+}
+
+DisjointAllocationPool WasmHeap::RequestMoreMemory(WasmSpecialization* spec,
+                                                   size_t min_size) {
+  size_t size = RoundUp(min_size, base::OS::AllocateAlignment());
+  DisjointAllocationPool mem = free_memory_.AllocatePool(size);
+  if (!mem.IsEmpty()) {
+    CommitAndAssignRanges(mem, spec);
+  }
+  return mem;
+}
+
+void WasmHeap::CommitAndAssignRanges(const DisjointAllocationPool& mem,
+                                     WasmSpecialization* spec) {
+  for (auto& range : mem.ranges()) {
+    lookup_map_.insert(
+        std::make_pair(reinterpret_cast<Address>(range.first), spec));
+    vmem_.Commit(range.first, range.second - range.first, true);
+  }
+}
+
+std::unique_ptr<WasmSpecialization> WasmHeap::NewSpecialization(
+    const WasmModule* module) {
+  size_t code_size = 0;
+  for (const WasmFunction& fct : module->functions) {
+    code_size += fct.code.length();
+  }
+  code_size *= kWasmGrowFactor;
+  code_size = RoundUp(code_size, base::OS::AllocateAlignment());
+  DisjointAllocationPool mem = free_memory_.AllocatePool(code_size);
+  if (!mem.IsEmpty()) {
+    std::unique_ptr<WasmSpecialization> ret(
+        new WasmSpecialization(module, std::move(mem), this));
+    CommitAndAssignRanges(ret->free_memory_, ret.get());
+    return ret;
+  }
+
+  return nullptr;
+}
+
+void WasmHeap::OnSpecializationCleanup(WasmSpecialization* spec) {
+  for (const WasmCode* code : spec->code_table) {
+    // if we delete the spec before it was fully compiled.
+    if (!code) continue;
+    lookup_map_.erase(code->instructions().start());
+  }
+  for (auto range : spec->free_memory_.ranges()) {
+    vmem_.Uncommit(range.first, range.second - range.first);
+  }
+  free_memory_.Merge(std::move(spec->free_memory_));
 }
 
 }  // namespace wasm
