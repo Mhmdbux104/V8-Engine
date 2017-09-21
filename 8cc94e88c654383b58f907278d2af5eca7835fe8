@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ad66364_2e0479b7",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-21T21:06:12Z",
+      "side": 1,
+      "message": "IsDisjoint",
+      "revId": "8cc94e88c654383b58f907278d2af5eca7835fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae5abd2_3eb72e99",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-21T21:06:12Z",
+      "side": 1,
+      "message": "this is rather Verify, because Ensure would suggest you\u0027re making them so.",
+      "revId": "8cc94e88c654383b58f907278d2af5eca7835fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
