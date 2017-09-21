@@ -47,12 +47,12 @@ bool Isolate::has_pending_exception() {
   return !thread_local_top_.pending_exception_->IsTheHole(this);
 }
 
-Object* Isolate::get_wasm_caught_exception() const {
-  return thread_local_top_.wasm_caught_exception_;
+Handle<Object> Isolate::get_wasm_caught_exception() {
+  return Handle<Object>(thread_local_top_.wasm_caught_exception_, this);
 }
 
-void Isolate::set_wasm_caught_exception(Object* exception_obj) {
-  thread_local_top_.wasm_caught_exception_ = exception_obj;
+void Isolate::set_wasm_caught_exception(Object* exception) {
+  thread_local_top_.wasm_caught_exception_ = exception;
 }
 
 void Isolate::clear_wasm_caught_exception() {
@@ -92,8 +92,9 @@ bool Isolate::is_catchable_by_wasm(Object* exception) {
     return false;
   HandleScope scope(this);
   Handle<Object> exception_handle(exception, this);
-  return JSReceiver::HasProperty(Handle<JSReceiver>::cast(exception_handle),
-                                 factory()->WasmExceptionTag_string())
+  return JSReceiver::HasProperty(
+             Handle<JSReceiver>::cast(exception_handle),
+             factory()->InternalizeUtf8String("WasmExceptionRuntimeId"))
       .IsJust();
 }
 
