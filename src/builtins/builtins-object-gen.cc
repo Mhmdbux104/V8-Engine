@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-object-gen.h"
+#include "src/builtins/builtins-proxy-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/code-stub-assembler.h"
@@ -11,19 +13,6 @@
 namespace v8 {
 namespace internal {
 
-// -----------------------------------------------------------------------------
-// ES6 section 19.1 Object Objects
-
-typedef compiler::Node Node;
-
-class ObjectBuiltinsAssembler : public CodeStubAssembler {
- public:
-  explicit ObjectBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
-
- protected:
-  void ReturnToStringFormat(Node* context, Node* string);
-};
 
 void ObjectBuiltinsAssembler::ReturnToStringFormat(Node* context,
                                                    Node* string) {
@@ -687,6 +676,72 @@ TF_BUILTIN(CreateGeneratorObject, ObjectBuiltinsAssembler) {
     Return(CallRuntime(Runtime::kCreateJSGeneratorObject, context, closure,
                        receiver));
   }
+}
+
+TF_BUILTIN(ObjectGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
+  Label is_jsobject(this), is_proxy(this);
+
+  Node* context = Parameter(Descriptor::kContext);
+  Node* obj = Parameter(Descriptor::kObject);
+  Node* key = Parameter(Descriptor::kName);
+
+  // 1. Let obj be ? ToObject(O).
+  Node* object = CallBuiltin(Builtins::kToObject, context, obj);
+
+  // 2. Let key be ? ToPropertyKey(P).
+  Node* name = ToName(context, key);
+
+  // 3. Let desc be ? obj.[[GetOwnProperty]](key).
+
+  GotoIfNot(IsJSProxy(object), &is_jsobject);
+  Branch(TaggedIsSmi(name), &is_jsobject, &is_proxy);
+
+  BIND(&is_jsobject);
+  Return(CallRuntime(Runtime::kObjectGetOwnPropertyDescriptor, context, object,
+                     name));
+
+  BIND(&is_proxy);
+  ProxiesCodeStubAssembler proxy_asm(state());
+  Return(proxy_asm.ProxyGetOwnPropertyDescriptor(context, object, name));
+}
+
+Node* ObjectBuiltinsAssembler::GetOwnPropertyDescriptor(Node* context,
+                                                        Node* receiver,
+                                                        Node* name) {
+  VARIABLE(var_desc, MachineRepresentation::kTagged);
+
+  Label get_from_runtime(this, Label::kDeferred), desc_obtained(this);
+
+  // VARIABLE(var_value, MachineRepresentation::kTagged);
+  // VARIABLE(var_details, MachineRepresentation::kWord32);
+  // VARIABLE(var_raw_value, MachineRepresentation::kTagged);
+
+  // Label if_found_value(this), if_not_found(this);
+
+  // Node* map = LoadMap(target);
+  // Node* instance_type = LoadInstanceType(target);
+  // TryGetOwnProperty(context, target, target, map, instance_type, name,
+  //                   &if_found_value, &var_value, &var_details,
+  //                   &var_raw_value, &if_not_found, call_runtime);
+
+  // BIND(&if_found_value);
+  // TODO(mslekova): convert the Word32 into an object
+
+  // BIND(&if_not_found);
+  // var_desc.Bind(UndefinedConstant());
+
+  Goto(&get_from_runtime);
+
+  BIND(&get_from_runtime);
+  {
+    var_desc.Bind(CallRuntime(Runtime::kGetOwnPropertyDescriptor, context,
+                              receiver, name));
+
+    Goto(&desc_obtained);
+  }
+
+  BIND(&desc_obtained);
+  return var_desc.value();
 }
 
 }  // namespace internal
