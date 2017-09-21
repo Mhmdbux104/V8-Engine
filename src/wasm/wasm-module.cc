@@ -317,6 +317,11 @@ void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
       continue;
     }
 
+    if (code->trap_handler_index()->value() != -1) {
+      // This function has already been registered.
+      continue;
+    }
+
     const intptr_t base = reinterpret_cast<intptr_t>(code->entry());
 
     Zone zone(isolate->allocator(), "Wasm Module");
