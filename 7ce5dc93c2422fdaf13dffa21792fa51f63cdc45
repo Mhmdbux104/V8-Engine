@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8060ad4e_4389566a",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T18:10:28Z",
+      "side": 1,
+      "message": "I\u0027ve decided to remove this. See my comments to Mark Mentovai below.",
+      "parentUuid": "cfcbdc0c_5987a466",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4a55ba_a13f27af",
         "filename": "src/trap-handler/handler-inside.cc",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2017-09-20T22:00:04Z",
       "side": 1,
       "message": "but why do you need this? Why isn’t the re-raise that follows sufficient?",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc1aad2_db26eaf1",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T18:10:28Z",
+      "side": 1,
+      "message": "I\u0027m going to remove this section. It\u0027s best left as a debugging hack rather than a permanent part of the code base.\n\nThe problem is that as far as I know in gdb and lldb you can\u0027t tell it to only break on SEGV if the signal handler does not handle it. So every time a SEGV happens the debugger breaks before we get a chance to recover it. Some of our tests may do hundreds of out of bounds accesses, so it\u0027s tricky to find the SEGV we didn\u0027t expect amongst all the intentional ones.",
+      "parentUuid": "4a4a55ba_a13f27af",
       "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "9438673a_c3b1f0bd",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T18:10:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96cd540a_57f497a8",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ef2f076_bcc7bb31",
         "filename": "src/trap-handler/handler-outside.cc",
         "patchSetId": 5
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "d29ab24f_20ac3687",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T18:10:28Z",
+      "side": 1,
+      "message": "\u003e It\u0027s rather difficult to figure out what this is doing -- there\u0027s a lot of magic increments and decrements.  (This data structure is more complicated than I remember.  It looks like CodeProtectionInfoListEntry was added in the initial signal handler change after I reviewed it.)\n\u003e\n\u003e Are you adding this \"no cycles\" check because you found a bug, or just in case it catches a bug?\n\nThis case was me being defensive and trying to check every invariant I expect to hold about this data structure. So far the only one I\u0027ve seen fail is the disjointness check.\n\n\u003e Is there a way to simplify this or make it easier to understand?  e.g. Initialise the free list non-lazily, and remove the need for the \"+1\"s and \"-1\"s?\n\nThis seems reasonable. Alternatively, I could factor the next-index-computation code into a heavily commented function so we don\u0027t have so many stray +1 and -1s.\n\nAt first I avoided eager initialization so we wouldn\u0027t have to touch every newly allocated entry when we resize the array. Upon further reflection, we zero the memory anyway, so we\u0027re paying a similar cost already. In the interest of simplicity, it\u0027s probably worth doing the eager initialization.",
+      "parentUuid": "8ef2f076_bcc7bb31",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4168578f_cd462588",
         "filename": "src/trap-handler/handler-outside.cc",
         "patchSetId": 5
@@ -98,6 +170,24 @@
       "writtenOn": "2017-09-20T22:00:55Z",
       "side": 1,
       "message": "There\u0027s getting to be more instances of magic constants like -1 in the code.  How about adding a kInvalidIndex constant instead?",
+      "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55cd85b8_a1092bb7",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-21T18:10:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4168578f_cd462588",
       "revId": "7ce5dc93c2422fdaf13dffa21792fa51f63cdc45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
