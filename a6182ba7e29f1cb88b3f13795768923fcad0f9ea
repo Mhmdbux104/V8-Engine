@@ -22,6 +22,30 @@
       "revId": "a6182ba7e29f1cb88b3f13795768923fcad0f9ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4c04cf_611035b4",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-09-21T18:19:45Z",
+      "side": 1,
+      "message": "Ross asked for this to be undefined to match the InterpreterEntryTrampoline, where all register stack slots, including the padding slot, are initialized to undefined. I\u0027m not sure which is best.",
+      "parentUuid": "62c7a470_39349e5c",
+      "range": {
+        "startLine": 898,
+        "startChar": 42,
+        "endLine": 898,
+        "endChar": 57
+      },
+      "revId": "a6182ba7e29f1cb88b3f13795768923fcad0f9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
