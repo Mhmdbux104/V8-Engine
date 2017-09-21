@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f194803_db94b00c",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-21T23:58:15Z",
+      "side": 1,
+      "message": "If we don\u0027t need the hint, then we can eliminate the \u0027hint\u0027 parameter.",
+      "range": {
+        "startLine": 291,
+        "startChar": 11,
+        "endLine": 291,
+        "endChar": 15
+      },
+      "revId": "6b44707c1e9cab13472b9204a2b70c4b81f5df21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631e8ace_4609e151",
+        "filename": "src/base/platform/platform-openbsd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-21T23:58:15Z",
+      "side": 1,
+      "message": "Note behavior change (hint was nullptr). See comment for platform-linux.cc.",
+      "range": {
+        "startLine": 217,
+        "startChar": 11,
+        "endLine": 217,
+        "endChar": 15
+      },
+      "revId": "6b44707c1e9cab13472b9204a2b70c4b81f5df21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f62afa_29d12dc2",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-21T23:58:15Z",
+      "side": 1,
+      "message": "If we don\u0027t need a randomized hint here and below, we can eliminate the added \u0027hint\u0027 parameter.",
+      "range": {
+        "startLine": 228,
+        "startChar": 34,
+        "endLine": 228,
+        "endChar": 38
+      },
+      "revId": "6b44707c1e9cab13472b9204a2b70c4b81f5df21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a572e64_a54b951d",
+        "filename": "src/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-21T23:58:15Z",
+      "side": 1,
+      "message": "Note change in behavior on POSIX. Do we need a randomized hint address here?",
+      "range": {
+        "startLine": 1548,
+        "startChar": 12,
+        "endLine": 1548,
+        "endChar": 19
+      },
+      "revId": "6b44707c1e9cab13472b9204a2b70c4b81f5df21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

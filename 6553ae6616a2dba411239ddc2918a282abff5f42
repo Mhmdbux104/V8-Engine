@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d205576c_d98c630d",
+        "filename": "src/base/platform/platform-openbsd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-21T23:58:15Z",
+      "side": 1,
+      "message": "Note behavior change here.",
+      "range": {
+        "startLine": 217,
+        "startChar": 11,
+        "endLine": 217,
+        "endChar": 15
+      },
+      "revId": "6553ae6616a2dba411239ddc2918a282abff5f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4103cb59_acb2a616",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-21T23:58:15Z",
+      "side": 1,
+      "message": "Note behavior change - This won\u0027t be randomized like before. Does it matter? Alternative is to generate a random addr here.",
+      "range": {
+        "startLine": 1547,
+        "startChar": 12,
+        "endLine": 1547,
+        "endChar": 19
+      },
+      "revId": "6553ae6616a2dba411239ddc2918a282abff5f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
