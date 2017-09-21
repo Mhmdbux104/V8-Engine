@@ -875,6 +875,12 @@ Response V8DebuggerAgentImpl::resume() {
   return Response::OK();
 }
 
+Response V8DebuggerAgentImpl::terminate() {
+  if (!isPaused()) return Response::Error(kDebuggerNotPaused);
+  m_debugger->terminateProgram(m_session->contextGroupId());
+  return Response::OK();
+}
+
 Response V8DebuggerAgentImpl::stepOver() {
   if (!isPaused()) return Response::Error(kDebuggerNotPaused);
   m_session->releaseObjectGroup(kBacktraceObjectGroup);
