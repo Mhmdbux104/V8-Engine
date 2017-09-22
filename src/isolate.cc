@@ -3713,6 +3713,10 @@ void Isolate::PrintWithTimestamp(const char* format, ...) {
   va_end(arguments);
 }
 
+wasm::WasmHeap* Isolate::wasm_heap() {
+  return heap()->memory_allocator()->code_range()->wasm_heap();
+}
+
 bool StackLimitCheck::JsHasOverflowed(uintptr_t gap) const {
   StackGuard* stack_guard = isolate_->stack_guard();
 #ifdef USE_SIMULATOR
