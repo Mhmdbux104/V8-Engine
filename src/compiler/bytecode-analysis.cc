@@ -273,7 +273,7 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
       // instruction is considered part of the loop, set loop end accordingly.
       int loop_end = current_offset + iterator.current_bytecode_size();
       int loop_header = iterator.GetJumpTargetOffset();
-      PushLoop(loop_header, loop_end);
+      PushLoop(loop_header, current_offset, loop_end);
 
       if (current_offset == osr_loop_end_offset) {
         osr_entry_point_ = loop_header;
@@ -394,7 +394,7 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
   DCHECK(LivenessIsValid());
 }
 
-void BytecodeAnalysis::PushLoop(int loop_header, int loop_end) {
+void BytecodeAnalysis::PushLoop(int loop_header, int back_edge, int loop_end) {
   DCHECK(loop_header < loop_end);
   DCHECK(loop_stack_.top().header_offset < loop_header);
   DCHECK(end_to_header_.find(loop_end) == end_to_header_.end());
@@ -404,8 +404,9 @@ void BytecodeAnalysis::PushLoop(int loop_header, int loop_end) {
 
   end_to_header_.insert({loop_end, loop_header});
   auto it = header_to_info_.insert(
-      {loop_header, LoopInfo(parent_offset, bytecode_array_->parameter_count(),
-                             bytecode_array_->register_count(), zone_)});
+      {loop_header,
+       LoopInfo(parent_offset, back_edge, bytecode_array_->parameter_count(),
+                bytecode_array_->register_count(), zone_)});
   // Get the loop info pointer from the output of insert.
   LoopInfo* loop_info = &it.first->second;
 
@@ -447,6 +448,14 @@ int BytecodeAnalysis::GetLoopOffsetFor(int offset) const {
   DCHECK(header_to_info_.upper_bound(offset) != header_to_info_.end());
 
   return header_to_info_.upper_bound(offset)->second.parent_offset();
+}
+
+int BytecodeAnalysis::FindNextHeader(int offset) const {
+  auto header_it = header_to_info_.upper_bound(offset);
+  if (header_it == header_to_info_.end()) {
+    return -1;
+  }
+  return header_it->first;
 }
 
 const LoopInfo& BytecodeAnalysis::GetLoopInfoFor(int header_offset) const {

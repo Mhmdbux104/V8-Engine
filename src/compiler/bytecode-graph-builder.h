@@ -39,13 +39,9 @@ class BytecodeGraphBuilder {
 
  private:
   class Environment;
-  class OsrIteratorState;
   struct SubEnvironment;
 
   void RemoveMergeEnvironmentsBeforeOffset(int limit_offset);
-  void AdvanceToOsrEntryAndPeelLoops(
-      interpreter::BytecodeArrayIterator* iterator,
-      SourcePositionTableIterator* source_position_iterator);
 
   void VisitSingleBytecode(
       SourcePositionTableIterator* source_position_iterator);
@@ -347,6 +343,10 @@ class BytecodeGraphBuilder {
     needs_eager_checkpoint_ = value;
   }
 
+  void BuildEntryDispatchTable(int loop_id);
+
+  Node* GetOrCreateOsrValue(int i);
+
 #define DECLARE_VISIT_BYTECODE(name, ...) void Visit##name();
   BYTECODE_LIST(DECLARE_VISIT_BYTECODE)
 #undef DECLARE_VISIT_BYTECODE
@@ -391,6 +391,9 @@ class BytecodeGraphBuilder {
   ZoneVector<Node*> exit_controls_;
 
   StateValuesCache state_values_cache_;
+
+  // Prepared OSR values for the environment.
+  ZoneMap<int, Node*> osr_value_cache_;
 
   // The source position table, to be populated.
   SourcePositionTable* source_positions_;

@@ -70,6 +70,9 @@ class BytecodeGraphBuilder::Environment : public ZoneObject {
   Node* Context() const { return context_; }
   void SetContext(Node* new_context) { context_ = new_context; }
 
+  Node* OsrEntryId() const { return osr_entry_id_; }
+  void SetOsrEntryId(Node* entry_id) { osr_entry_id_ = entry_id; }
+
   Environment* Copy();
   void Merge(Environment* other, const BytecodeLivenessState* liveness);
 
@@ -106,6 +109,7 @@ class BytecodeGraphBuilder::Environment : public ZoneObject {
   Node* control_dependency_;
   Node* effect_dependency_;
   NodeVector values_;
+  Node* osr_entry_id_;
   Node* parameters_state_values_;
   int register_base_;
   int accumulator_base_;
@@ -137,6 +141,7 @@ BytecodeGraphBuilder::Environment::Environment(
       control_dependency_(control_dependency),
       effect_dependency_(control_dependency),
       values_(builder->local_zone()),
+      osr_entry_id_(nullptr),
       parameters_state_values_(nullptr) {
   // The layout of values_ is:
   //
@@ -189,6 +194,7 @@ BytecodeGraphBuilder::Environment::Environment(
       control_dependency_(other->control_dependency_),
       effect_dependency_(other->effect_dependency_),
       values_(other->zone()),
+      osr_entry_id_(other->osr_entry_id_),
       parameters_state_values_(other->parameters_state_values_),
       register_base_(other->register_base_),
       accumulator_base_(other->accumulator_base_) {
@@ -284,6 +290,11 @@ void BytecodeGraphBuilder::Environment::Merge(
   // Introduce Phi nodes for values that are live and have differing inputs at
   // the merge point, potentially extending an existing Phi node if possible.
   context_ = builder()->MergeValue(context_, other->context_, control);
+  if (osr_entry_id_) {
+    DCHECK_NOT_NULL(other->osr_entry_id_);
+    osr_entry_id_ =
+        builder()->MergeValue(osr_entry_id_, other->osr_entry_id_, control);
+  }
   for (int i = 0; i < parameter_count(); i++) {
     values_[i] = builder()->MergeValue(values_[i], other->values_[i], control);
   }
@@ -329,6 +340,9 @@ void BytecodeGraphBuilder::Environment::PrepareForLoop(
   // Create Phis for any values that are live on entry to the loop and may be
   // updated by the end of the loop.
   context_ = builder()->NewPhi(1, context_, control);
+  if (osr_entry_id_) {
+    osr_entry_id_ = builder()->NewPhi(1, osr_entry_id_, control);
+  }
   for (int i = 0; i < parameter_count(); i++) {
     if (assignments.ContainsParameter(i)) {
       values_[i] = builder()->NewPhi(1, values_[i], control);
@@ -351,18 +365,76 @@ void BytecodeGraphBuilder::Environment::PrepareForLoop(
 }
 
 void BytecodeGraphBuilder::Environment::FillWithOsrValues() {
-  Node* start = graph()->start();
-
   // Create OSR values for each environment value.
-  SetContext(graph()->NewNode(
-      common()->OsrValue(Linkage::kOsrContextSpillSlotIndex), start));
+  SetContext(builder_->GetOrCreateOsrValue(Linkage::kOsrContextSpillSlotIndex));
   int size = static_cast<int>(values()->size());
   for (int i = 0; i < size; i++) {
     int idx = i;  // Indexing scheme follows {StandardFrame}, adapt accordingly.
     if (i >= register_base()) idx += InterpreterFrameConstants::kExtraSlotCount;
     if (i >= accumulator_base()) idx = Linkage::kOsrAccumulatorRegisterIndex;
-    values()->at(i) = graph()->NewNode(common()->OsrValue(idx), start);
+    values()->at(i) = builder_->GetOrCreateOsrValue(idx);
   }
+}
+
+Node* BytecodeGraphBuilder::GetOrCreateOsrValue(int index) {
+  auto insertion_result =
+      osr_value_cache_.insert(std::make_pair(index, nullptr));
+  auto it = insertion_result.first;
+  if (insertion_result.second) {
+    // Element was inserted, create and fill in the right value.
+    it->second = graph()->NewNode(common()->OsrValue(index), graph()->start());
+  }
+  // Return the value.
+  return it->second;
+}
+
+void BytecodeGraphBuilder::BuildEntryDispatchTable(int loop_id) {
+  // Find the end of the loop.
+  int end_offset = std::numeric_limits<int>::max();
+  if (loop_id != -1) {
+    end_offset =
+        bytecode_analysis()->GetLoopInfoFor(loop_id).back_edge_offset();
+  }
+
+  // Iterate over sub-loops of this loop and create dispatches
+  // to those loops.
+  int current_loop = bytecode_analysis()->FindNextHeader(loop_id);
+  // {immediate_subloop} will refer to the current immediate subloop
+  // of the loop {loop_id}. This is useful because to get into  nested
+  // loops, we must jump to the immediate sub-loop, which then in turn does
+  // the dispatch again until we bubble down to the target loop.
+  int immediate_subloop = -1;
+  int immediate_subloop_back_edge = -1;
+  while (current_loop > loop_id && current_loop < end_offset) {
+    int current_back_edge =
+        bytecode_analysis()->GetLoopInfoFor(current_loop).back_edge_offset();
+    if (current_loop > immediate_subloop_back_edge) {
+      // We are beyond the end of the last immediate sub-loop, so the
+      // current loop is the next immediate sub-loop.
+      immediate_subloop = current_loop;
+      immediate_subloop_back_edge = current_back_edge;
+    }
+
+    Node* is_current =
+        NewNode(simplified()->NumberEqual(), environment()->OsrEntryId(),
+                jsgraph()->Constant(current_back_edge));
+    NewBranch(is_current);
+    {
+      SubEnvironment sub_environment(this);
+      NewIfTrue();
+      environment()->FillWithOsrValues();
+      MergeIntoSuccessorEnvironment(immediate_subloop);
+    }
+    NewIfFalse();
+
+    // Move to the next loop.
+    current_loop = bytecode_analysis()->FindNextHeader(current_loop);
+  }
+
+  // If we fall through the conditionals, we either arrived to the right loop
+  // or we are not dispatching anymore. In any case, we set the target
+  // entry to -1 so that we do not perform the dispatch jumps any more.
+  environment()->SetOsrEntryId(jsgraph()->Constant(-1));
 }
 
 bool BytecodeGraphBuilder::Environment::StateValuesRequireUpdate(
@@ -504,6 +576,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       needs_eager_checkpoint_(true),
       exit_controls_(local_zone),
       state_values_cache_(jsgraph),
+      osr_value_cache_(local_zone),
       source_positions_(source_positions),
       start_position_(shared_info->start_position(), inlining_id) {}
 
@@ -610,111 +683,6 @@ void BytecodeGraphBuilder::PrepareFrameState(Node* node,
   }
 }
 
-// Stores the state of the SourcePosition iterator, and the index to the
-// current exception handlers stack. We need, during the OSR graph generation,
-// to backup the states of these iterators at the LoopHeader offset of each
-// outer loop which contains the OSR loop. The iterators are then restored when
-// peeling the loops, so that both exception handling and synchronisation with
-// the source position can be achieved.
-class BytecodeGraphBuilder::OsrIteratorState {
- public:
-  OsrIteratorState(interpreter::BytecodeArrayIterator* iterator,
-                   SourcePositionTableIterator* source_position_iterator,
-                   BytecodeGraphBuilder* graph_builder)
-      : iterator_(iterator),
-        source_position_iterator_(source_position_iterator),
-        graph_builder_(graph_builder),
-        saved_states_(graph_builder->local_zone()) {}
-
-  void ProcessOsrPrelude() {
-    ZoneVector<int> outer_loop_offsets(graph_builder_->local_zone());
-
-    const BytecodeAnalysis& bytecode_analysis =
-        *(graph_builder_->bytecode_analysis());
-    int osr_offset = bytecode_analysis.osr_entry_point();
-
-    // We find here the outermost loop which contains the OSR loop.
-    int outermost_loop_offset = osr_offset;
-    while ((outermost_loop_offset =
-                bytecode_analysis.GetLoopInfoFor(outermost_loop_offset)
-                    .parent_offset()) != -1) {
-      outer_loop_offsets.push_back(outermost_loop_offset);
-    }
-    outermost_loop_offset =
-        outer_loop_offsets.empty() ? osr_offset : outer_loop_offsets.back();
-
-    // We will not processs any bytecode before the outermost_loop_offset, but
-    // the source_position_iterator needs to be advanced step by step through
-    // the bytecode.
-    for (; iterator_->current_offset() != outermost_loop_offset;
-         iterator_->Advance()) {
-      graph_builder_->UpdateSourcePosition(source_position_iterator_,
-                                           iterator_->current_offset());
-    }
-
-    // We save some iterators states at the offsets of the loop headers of the
-    // outer loops (the ones containing the OSR loop). They will be used for
-    // jumping back in the bytecode.
-    for (ZoneVector<int>::const_reverse_iterator it =
-             outer_loop_offsets.crbegin();
-         it != outer_loop_offsets.crend(); ++it) {
-      int next_loop_offset = *it;
-      for (; iterator_->current_offset() != next_loop_offset;
-           iterator_->Advance()) {
-        graph_builder_->UpdateSourcePosition(source_position_iterator_,
-                                             iterator_->current_offset());
-      }
-      graph_builder_->ExitThenEnterExceptionHandlers(
-          iterator_->current_offset());
-      saved_states_.push(
-          IteratorsStates(graph_builder_->current_exception_handler(),
-                          source_position_iterator_->GetState()));
-    }
-
-    // Finishing by advancing to the OSR entry
-    for (; iterator_->current_offset() != osr_offset; iterator_->Advance()) {
-      graph_builder_->UpdateSourcePosition(source_position_iterator_,
-                                           iterator_->current_offset());
-    }
-
-    // Enters all remaining exception handler which end before the OSR loop
-    // so that on next call of VisitSingleBytecode they will get popped from
-    // the exception handlers stack.
-    graph_builder_->ExitThenEnterExceptionHandlers(osr_offset);
-    graph_builder_->set_currently_peeled_loop_offset(
-        bytecode_analysis.GetLoopInfoFor(osr_offset).parent_offset());
-  }
-
-  void RestoreState(int target_offset, int new_parent_offset) {
-    iterator_->SetOffset(target_offset);
-    // In case of a return, we must not build loop exits for
-    // not-yet-built outer loops.
-    graph_builder_->set_currently_peeled_loop_offset(new_parent_offset);
-    IteratorsStates saved_state = saved_states_.top();
-    source_position_iterator_->RestoreState(saved_state.source_iterator_state_);
-    graph_builder_->set_current_exception_handler(
-        saved_state.exception_handler_index_);
-    saved_states_.pop();
-  }
-
- private:
-  struct IteratorsStates {
-    int exception_handler_index_;
-    SourcePositionTableIterator::IndexAndPosition source_iterator_state_;
-
-    IteratorsStates(
-        int exception_handler_index,
-        SourcePositionTableIterator::IndexAndPosition source_iterator_state)
-        : exception_handler_index_(exception_handler_index),
-          source_iterator_state_(source_iterator_state) {}
-  };
-
-  interpreter::BytecodeArrayIterator* iterator_;
-  SourcePositionTableIterator* source_position_iterator_;
-  BytecodeGraphBuilder* graph_builder_;
-  ZoneStack<IteratorsStates> saved_states_;
-};
-
 void BytecodeGraphBuilder::RemoveMergeEnvironmentsBeforeOffset(
     int limit_offset) {
   if (!merge_environments_.empty()) {
@@ -723,76 +691,6 @@ void BytecodeGraphBuilder::RemoveMergeEnvironmentsBeforeOffset(
     while (it != stop_it && it->first <= limit_offset) {
       it = merge_environments_.erase(it);
     }
-  }
-}
-
-// We will iterate through the OSR loop, then its parent, and so on
-// until we have reached the outmost loop containing the OSR loop. We do
-// not generate nodes for anything before the outermost loop.
-void BytecodeGraphBuilder::AdvanceToOsrEntryAndPeelLoops(
-    interpreter::BytecodeArrayIterator* iterator,
-    SourcePositionTableIterator* source_position_iterator) {
-  const BytecodeAnalysis& analysis = *(bytecode_analysis());
-  int osr_offset = analysis.osr_entry_point();
-  OsrIteratorState iterator_states(iterator, source_position_iterator, this);
-
-  iterator_states.ProcessOsrPrelude();
-  DCHECK_EQ(iterator->current_offset(), osr_offset);
-
-  environment()->FillWithOsrValues();
-
-  // Suppose we have n nested loops, loop_0 being the outermost one, and
-  // loop_n being the OSR loop. We start iterating the bytecode at the header
-  // of loop_n (the OSR loop), and then we peel the part of the the body of
-  // loop_{n-1} following the end of loop_n. We then rewind the iterator to
-  // the header of loop_{n-1}, and so on until we have partly peeled loop 0.
-  // The full loop_0 body will be generating with the rest of the function,
-  // outside the OSR generation.
-
-  // To do so, if we are visiting a loop, we continue to visit what's left
-  // of its parent, and then when reaching the parent's JumpLoop, we do not
-  // create any jump for that but rewind the bytecode iterator to visit the
-  // parent loop entirely, and so on.
-
-  int current_parent_offset =
-      analysis.GetLoopInfoFor(osr_offset).parent_offset();
-  while (current_parent_offset != -1) {
-    LoopInfo current_parent_loop =
-        analysis.GetLoopInfoFor(current_parent_offset);
-    // We iterate until the back edge of the parent loop, which we detect by
-    // the offset that the JumpLoop targets.
-    for (; !iterator->done(); iterator->Advance()) {
-      if (iterator->current_bytecode() == interpreter::Bytecode::kJumpLoop &&
-          iterator->GetJumpTargetOffset() == current_parent_offset) {
-        // Reached the end of the current parent loop.
-        break;
-      }
-      VisitSingleBytecode(source_position_iterator);
-    }
-    DCHECK(!iterator->done());  // Should have found the loop's jump target.
-
-    // We also need to take care of the merge environments and exceptions
-    // handlers here because the omitted JumpLoop bytecode can still be the
-    // target of jumps or the first bytecode after a try block.
-    ExitThenEnterExceptionHandlers(iterator->current_offset());
-    SwitchToMergeEnvironment(iterator->current_offset());
-
-    // This jump is the jump of our parent loop, which is not yet created.
-    // So we do not build the jump nodes, but restore the bytecode and the
-    // SourcePosition iterators to the values they had when we were visiting
-    // the offset pointed at by the JumpLoop we've just reached.
-    // We have already built nodes for inner loops, but now we will
-    // iterate again over them and build new nodes corresponding to the same
-    // bytecode offsets. Any jump or reference to this inner loops must now
-    // point to the new nodes we will build, hence we clear the relevant part
-    // of the environment.
-    // Completely clearing the environment is not possible because merge
-    // environments for forward jumps out of the loop need to be preserved
-    // (e.g. a return or a labeled break in the middle of a loop).
-    RemoveMergeEnvironmentsBeforeOffset(iterator->current_offset());
-    iterator_states.RestoreState(current_parent_offset,
-                                 current_parent_loop.parent_offset());
-    current_parent_offset = current_parent_loop.parent_offset();
   }
 }
 
@@ -850,7 +748,13 @@ void BytecodeGraphBuilder::VisitBytecodes() {
     // leave the nodes corresponding to the whole outermost loop (including
     // the last copies of the loops it contains) to be generated by the normal
     // bytecode iteration below.
-    AdvanceToOsrEntryAndPeelLoops(&iterator, &source_position_iterator);
+
+    CHECK(!osr_offset_.IsNone());
+    Node* osr_entry_id = jsgraph()->Constant(osr_offset_.ToInt());
+    environment()->FillWithOsrValues();
+    environment()->SetOsrEntryId(osr_entry_id);
+
+    BuildEntryDispatchTable(-1);
   }
 
   for (; !iterator.done(); iterator.Advance()) {
@@ -2811,6 +2715,11 @@ void BytecodeGraphBuilder::BuildLoopHeaderEnvironment(int current_offset) {
     // Store a copy of the environment so we can connect merged back edge inputs
     // to the loop header.
     merge_environments_[current_offset] = environment()->Copy();
+
+    // If we are compiling for OSR, insert the loop dispatch.
+    if (bytecode_analysis()->HasOsrEntryPoint()) {
+      BuildEntryDispatchTable(current_offset);
+    }
   }
 }
 
