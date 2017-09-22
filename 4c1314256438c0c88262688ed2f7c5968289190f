@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "743e84fb_5f8d61f0",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-22T16:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "363aac51_142ed634",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14f904cc_71298d21",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6f8c8d_08a60172",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-22T16:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f904cc_71298d21",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d69a8c27_7f5f3572",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-22T16:58:48Z",
+      "side": 1,
+      "message": "The problem is that the code that calls these two functions are in class WasmDecoder, and that class implements both decoding and compilation in different derived classes.\n\nI could return the value from one and pass it to the other, but that violates the assumption of macro INTERFACE_FUNCTIONS.\n\nOK. I see, I could add an out-parameter to CatchException() and pass the result to SetCaughtValue. Fixing.",
+      "parentUuid": "0e93e86e_a7130043",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3d48336_d69b2fb6",
         "filename": "src/wasm/wasm-exception-atts.h",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2017-09-22T13:06:15Z",
       "side": 1,
       "message": "Please try to avoid adding another header. Especially since this is included in isolate-inl.h, which again has lots of includes.\nMaybe we can put all functions which need these values (seems to be just two) in wasm-module.h/.cc, and just call them. wasm-module.h is already included in isolate.cc, so if you move the {is_catchable_by_wasm} method out of the inline header, you can just call the functions defined in wasm-module.h.",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3a57f7_e14d82a6",
+        "filename": "src/wasm/wasm-exception-atts.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-22T16:58:48Z",
+      "side": 1,
+      "message": "Ok. Moved the runtime strings into class WasmException (in wasm-module.h/cc).",
+      "parentUuid": "c3d48336_d69b2fb6",
       "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
