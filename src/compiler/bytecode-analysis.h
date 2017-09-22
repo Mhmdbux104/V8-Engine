@@ -41,12 +41,14 @@ class V8_EXPORT_PRIVATE BytecodeLoopAssignments {
 
 struct V8_EXPORT_PRIVATE LoopInfo {
  public:
-  LoopInfo(int parent_offset, int parameter_count, int register_count,
-           Zone* zone)
+  LoopInfo(int parent_offset, int back_edge_offset, int parameter_count,
+           int register_count, Zone* zone)
       : parent_offset_(parent_offset),
+        back_edge_offset_(back_edge_offset),
         assignments_(parameter_count, register_count, zone) {}
 
   int parent_offset() const { return parent_offset_; }
+  int back_edge_offset() const { return back_edge_offset_; }
 
   BytecodeLoopAssignments& assignments() { return assignments_; }
   const BytecodeLoopAssignments& assignments() const { return assignments_; }
@@ -54,6 +56,7 @@ struct V8_EXPORT_PRIVATE LoopInfo {
  private:
   // The offset to the parent loop, or -1 if there is no parent.
   int parent_offset_;
+  int back_edge_offset_;
   BytecodeLoopAssignments assignments_;
 };
 
@@ -77,6 +80,9 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
   int GetLoopOffsetFor(int offset) const;
   // Get the loop info of the loop header at {header_offset}.
   const LoopInfo& GetLoopInfoFor(int header_offset) const;
+  // Find the offset of the next loop header. The returned offset is either
+  // greater than {offset}, or -1 (if there is no loop following the offset.
+  int FindNextHeader(int offset) const;
 
   // True if the current analysis has an OSR entry point.
   bool HasOsrEntryPoint() const { return osr_entry_point_ != -1; }
@@ -96,7 +102,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
     LoopInfo* loop_info;
   };
 
-  void PushLoop(int loop_header, int loop_end);
+  void PushLoop(int loop_header, int back_edge, int loop_end);
 
 #if DEBUG
   bool LivenessIsValid();
