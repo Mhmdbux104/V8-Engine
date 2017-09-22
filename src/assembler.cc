@@ -68,6 +68,7 @@
 #include "src/snapshot/serializer-common.h"
 #include "src/string-search.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "src/wasm/wasm-heap.h"
 
 // Include native regexp-macro-assembler.
 #ifndef V8_INTERPRETED_REGEXP
@@ -604,6 +605,18 @@ RelocIterator::RelocIterator(const CodeDesc& desc, int mode_mask) {
   // Relocation info is read backwards.
   pos_ = desc.buffer + desc.buffer_size;
   end_ = pos_ - desc.reloc_size;
+  done_ = false;
+  mode_mask_ = mode_mask;
+  if (mode_mask_ == 0) pos_ = end_;
+  next();
+}
+
+RelocIterator::RelocIterator(const wasm::WasmCode* code, int mode_mask) {
+  rinfo_.pc_ = code->instructions().start();
+  rinfo_.data_ = 0;
+  // Relocation info is read backwards.
+  pos_ = code->reloc_info().start() + code->reloc_info().size();
+  end_ = code->reloc_info().start();
   done_ = false;
   mode_mask_ = mode_mask;
   if (mode_mask_ == 0) pos_ = end_;
