@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3aca82e1_8927df1a",
+        "filename": "src/objects/template-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-22T09:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e7e316_e6cf1d91",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b82b383e_ccf9ac3d",
         "filename": "src/objects/template-objects.h",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "af90e029_24c02473",
+        "filename": "src/objects/template-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-22T09:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82b383e_ccf9ac3d",
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aabed6a9_f68aafff",
         "filename": "src/objects/template-objects.h",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79ff684_24a982e5",
+        "filename": "src/objects/template-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-22T09:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aabed6a9_f68aafff",
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "1d582f6e_67ea97f3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-22T09:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7ef8b8_428cb899",
+      "range": {
+        "startLine": 3455,
+        "startChar": 4,
+        "endLine": 3455,
+        "endChar": 17
+      },
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41367113_92407e16",
         "filename": "src/parsing/parser.h",
         "patchSetId": 3
@@ -93,6 +177,30 @@
       "writtenOn": "2017-09-22T07:42:40Z",
       "side": 1,
       "message": "If you remove this const (and the one below), and make this a non-const method, you can avoid the const_cast business in parser.cc",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 501,
+        "endChar": 9
+      },
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0a86ac_eaff89cc",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-22T09:58:04Z",
+      "side": 1,
+      "message": "There\u0027s more yak shaving required then. I\u0027d rather leave it like this for now.",
+      "parentUuid": "41367113_92407e16",
       "range": {
         "startLine": 501,
         "startChar": 4,
