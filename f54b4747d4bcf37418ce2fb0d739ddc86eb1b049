@@ -16,6 +16,24 @@
       "revId": "f54b4747d4bcf37418ce2fb0d739ddc86eb1b049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712fd61b_2d5d7b59",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-22T19:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920fc085_2de10134",
+      "revId": "f54b4747d4bcf37418ce2fb0d739ddc86eb1b049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
