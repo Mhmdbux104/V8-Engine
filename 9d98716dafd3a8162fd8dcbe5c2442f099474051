@@ -34,6 +34,24 @@
       "revId": "9d98716dafd3a8162fd8dcbe5c2442f099474051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "632439e3_1a862fb1",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2776,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-22T14:18:35Z",
+      "side": 1,
+      "message": "The proposal which changes caching behaviour is just a pull request (https://github.com/tc39/ecma262/pull/890). https://tc39.github.io/proposal-template-literal-revision relates to parsing only, as far as I can tell.\n\nI don\u0027t know that the caching change will be ratified.",
+      "parentUuid": "914fe68b_43ffe4d4",
+      "revId": "9d98716dafd3a8162fd8dcbe5c2442f099474051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
