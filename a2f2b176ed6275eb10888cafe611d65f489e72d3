@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63e7e316_e6cf1d91",
+        "filename": "src/objects/template-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-22T07:42:40Z",
+      "side": 1,
+      "message": "I think we generally only use this on things that return a Maybe and might throw. Same goes below.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82b383e_ccf9ac3d",
+        "filename": "src/objects/template-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-22T07:42:40Z",
+      "side": 1,
+      "message": "Please add a comment here, indicating how the return value works. Without a comment my first guess when I see MaybeHandle is that this could throw (but of course that\u0027s not the case here).",
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aabed6a9_f68aafff",
+        "filename": "src/objects/template-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-22T07:42:40Z",
+      "side": 1,
+      "message": "Please add a comment here, documenting the fact that this expects the key to not be in the map when it\u0027s called.",
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7ef8b8_428cb899",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-22T07:42:40Z",
+      "side": 1,
+      "message": "Nit: this ordering is not used in parser/ or ast/, we say \"const int32_t\". Not sure why this ended up differing across the codebase, but it reads funny  to me here.",
+      "range": {
+        "startLine": 3455,
+        "startChar": 4,
+        "endLine": 3455,
+        "endChar": 17
+      },
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41367113_92407e16",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-22T07:42:40Z",
+      "side": 1,
+      "message": "If you remove this const (and the one below), and make this a non-const method, you can avoid the const_cast business in parser.cc",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 501,
+        "endChar": 9
+      },
+      "revId": "a2f2b176ed6275eb10888cafe611d65f489e72d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
