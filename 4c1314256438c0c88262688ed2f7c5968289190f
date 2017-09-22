@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "363aac51_142ed634",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-22T13:06:15Z",
+      "side": 1,
+      "message": "All other methods on Isolate just return raw pointers. We should do the same here, and wrap it in a Handle in the caller code.",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f904cc_71298d21",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-22T13:06:15Z",
+      "side": 1,
+      "message": "You can use the {DefaultValue} method, which contains essentially the same switch:\nvalue-\u003enode \u003d DefaultValue(value-\u003etype)",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e93e86e_a7130043",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-22T13:06:15Z",
+      "side": 1,
+      "message": "Is it needed to add this to the global state?\nIf this field is only used to pass a value from {CatchException} to {SetCaughtValue}, you should just pass that value directly.",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d48336_d69b2fb6",
+        "filename": "src/wasm/wasm-exception-atts.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-22T13:06:15Z",
+      "side": 1,
+      "message": "Please try to avoid adding another header. Especially since this is included in isolate-inl.h, which again has lots of includes.\nMaybe we can put all functions which need these values (seems to be just two) in wasm-module.h/.cc, and just call them. wasm-module.h is already included in isolate.cc, so if you move the {is_catchable_by_wasm} method out of the inline header, you can just call the functions defined in wasm-module.h.",
+      "revId": "4c1314256438c0c88262688ed2f7c5968289190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
