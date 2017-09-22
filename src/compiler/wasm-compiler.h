@@ -327,8 +327,8 @@ class WasmGraphBuilder {
 
   Node* Simd8x16ShuffleOp(const uint8_t shuffle[16], Node* const* inputs);
 
-  Node* AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
-                 wasm::WasmCodePosition position);
+  Node* AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs, uint32_t offset,
+                 uint32_t alignment, wasm::WasmCodePosition position);
 
   bool has_simd() const { return has_simd_; }
 
