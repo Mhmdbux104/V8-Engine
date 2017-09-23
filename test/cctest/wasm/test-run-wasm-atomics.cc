@@ -13,12 +13,18 @@ namespace internal {
 namespace wasm {
 
 #define WASM_ATOMICS_OP(op) kAtomicPrefix, static_cast<byte>(op)
-#define WASM_ATOMICS_BINOP(op, x, y) x, y, WASM_ATOMICS_OP(op)
-#define WASM_ATOMICS_TERNARY_OP(op, x, y, z) x, y, z, WASM_ATOMICS_OP(op)
+#define WASM_ATOMICS_BINOP(op, x, y, type)                             \
+  x, y, WASM_ATOMICS_OP(op), ElementSizeLog2Of(type.representation()), \
+      ZERO_OFFSET
+#define WASM_ATOMICS_TERNARY_OP(op, x, y, z, type)                        \
+  x, y, z, WASM_ATOMICS_OP(op), ElementSizeLog2Of(type.representation()), \
+      ZERO_OFFSET
 
 typedef uint32_t (*Uint32BinOp)(uint32_t, uint32_t);
 typedef uint16_t (*Uint16BinOp)(uint16_t, uint16_t);
 typedef uint8_t (*Uint8BinOp)(uint8_t, uint8_t);
+
+enum { kU8Align, kU16Align, kU32Align };
 
 template <typename T>
 T Add(T a, T b) {
@@ -62,7 +68,8 @@ void RunU32BinOp(WasmOpcode wasm_op, Uint32BinOp expected_op) {
   uint32_t* memory = r.builder().AddMemoryElems<uint32_t>(8);
   r.builder().SetHasSharedMemory();
 
-  BUILD(r, WASM_ATOMICS_BINOP(wasm_op, WASM_I32V_1(0), WASM_GET_LOCAL(0)));
+  BUILD(r, WASM_ATOMICS_BINOP(wasm_op, WASM_I32V_1(0), WASM_GET_LOCAL(0),
+                              MachineType::Uint32()));
 
   FOR_UINT32_INPUTS(i) {
     uint32_t initial = *i;
@@ -88,7 +95,8 @@ void RunU16BinOp(WasmOpcode wasm_op, Uint16BinOp expected_op) {
   r.builder().SetHasSharedMemory();
   uint16_t* memory = r.builder().AddMemoryElems<uint16_t>(8);
 
-  BUILD(r, WASM_ATOMICS_BINOP(wasm_op, WASM_I32V_1(0), WASM_GET_LOCAL(0)));
+  BUILD(r, WASM_ATOMICS_BINOP(wasm_op, WASM_I32V_1(0), WASM_GET_LOCAL(0),
+                              MachineType::Uint16()));
 
   FOR_UINT16_INPUTS(i) {
     uint16_t initial = *i;
@@ -114,7 +122,8 @@ void RunU8BinOp(WasmOpcode wasm_op, Uint8BinOp expected_op) {
   r.builder().SetHasSharedMemory();
   uint8_t* memory = r.builder().AddMemoryElems<uint8_t>(8);
 
-  BUILD(r, WASM_ATOMICS_BINOP(wasm_op, WASM_I32V_1(0), WASM_GET_LOCAL(0)));
+  BUILD(r, WASM_ATOMICS_BINOP(wasm_op, WASM_I32V_1(0), WASM_GET_LOCAL(0),
+                              MachineType::Uint8()));
 
   FOR_UINT8_INPUTS(i) {
     uint8_t initial = *i;
@@ -139,9 +148,9 @@ TEST(I32AtomicCompareExchange) {
   WasmRunner<uint32_t, uint32_t, uint32_t> r(kExecuteCompiled);
   r.builder().SetHasSharedMemory();
   uint32_t* memory = r.builder().AddMemoryElems<uint32_t>(8);
-  BUILD(r,
-        WASM_ATOMICS_TERNARY_OP(kExprI32AtomicCompareExchange, WASM_I32V_1(0),
-                                WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
+  BUILD(r, WASM_ATOMICS_TERNARY_OP(kExprI32AtomicCompareExchange,
+                                   WASM_I32V_1(0), WASM_GET_LOCAL(0),
+                                   WASM_GET_LOCAL(1), MachineType::Uint32()));
 
   FOR_UINT32_INPUTS(i) {
     uint32_t initial = *i;
@@ -161,7 +170,7 @@ TEST(I32AtomicCompareExchange16U) {
   uint16_t* memory = r.builder().AddMemoryElems<uint16_t>(8);
   BUILD(r, WASM_ATOMICS_TERNARY_OP(kExprI32AtomicCompareExchange16U,
                                    WASM_I32V_1(0), WASM_GET_LOCAL(0),
-                                   WASM_GET_LOCAL(1)));
+                                   WASM_GET_LOCAL(1), MachineType::Uint16()));
 
   FOR_UINT16_INPUTS(i) {
     uint16_t initial = *i;
@@ -179,9 +188,9 @@ TEST(I32AtomicCompareExchange8U) {
   WasmRunner<uint32_t, uint32_t, uint32_t> r(kExecuteCompiled);
   r.builder().SetHasSharedMemory();
   uint8_t* memory = r.builder().AddMemoryElems<uint8_t>(8);
-  BUILD(r,
-        WASM_ATOMICS_TERNARY_OP(kExprI32AtomicCompareExchange8U, WASM_I32V_1(0),
-                                WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
+  BUILD(r, WASM_ATOMICS_TERNARY_OP(kExprI32AtomicCompareExchange8U,
+                                   WASM_I32V_1(0), WASM_GET_LOCAL(0),
+                                   WASM_GET_LOCAL(1), MachineType::Uint8()));
 
   FOR_UINT8_INPUTS(i) {
     uint8_t initial = *i;
