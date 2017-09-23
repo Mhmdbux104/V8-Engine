@@ -22,6 +22,30 @@
       "revId": "71f0deb51b8c97850be4ad6c5ebd2fb9c8ece9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d2c45c9_2839fb3f",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-23T19:04:09Z",
+      "side": 1,
+      "message": "Added that for clarity, fixed to use representation.",
+      "parentUuid": "7480ff21_4af54454",
+      "range": {
+        "startLine": 18,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "71f0deb51b8c97850be4ad6c5ebd2fb9c8ece9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
