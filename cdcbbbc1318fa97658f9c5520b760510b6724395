@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f546abaa_29f0b8fc",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-25T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a69120d3_60ab80f5",
+      "revId": "cdcbbbc1318fa97658f9c5520b760510b6724395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55c02f3a_4f92180b",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "cdcbbbc1318fa97658f9c5520b760510b6724395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae74c10_67b5d694",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-25T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c02f3a_4f92180b",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "cdcbbbc1318fa97658f9c5520b760510b6724395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
