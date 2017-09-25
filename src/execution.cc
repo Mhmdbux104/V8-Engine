@@ -121,9 +121,11 @@ MUST_USE_RESULT MaybeHandle<Object> Invoke(
                                      Object* receiver, int argc,
                                      Object*** args);
 
-  Handle<Code> code = is_construct
-      ? isolate->factory()->js_construct_entry_code()
-      : isolate->factory()->js_entry_code();
+  Handle<Code> code =
+      is_construct ? isolate->factory()->js_construct_entry_code()
+                   : *target == *BUILTIN_CODE(isolate, RunMicrotasks)
+                         ? isolate->factory()->js_run_microtasks_entry_code()
+                         : isolate->factory()->js_entry_code();
 
   {
     // Save and restore context around invocation and block the

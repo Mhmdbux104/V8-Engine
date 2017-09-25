@@ -15,6 +15,9 @@ namespace internal {
 
 template<typename T> class Vector;
 
+template <typename List>
+class ListOffsets;
+
 // ----------------------------------------------------------------------------
 // The list is a template for very light-weight lists. We are not
 // using the STL because we want full control over space and speed of
@@ -175,6 +178,7 @@ class List {
   }
 
  private:
+  friend class ListOffsets<List>;
   T* data_;
   int capacity_;
   int length_;
@@ -198,6 +202,18 @@ class List {
   void Resize(int new_capacity, AllocationPolicy allocator);
 
   DISALLOW_COPY_AND_ASSIGN(List);
+};
+
+// Helper for CSA access to Lists
+template <class List>
+class ListOffsets {
+ public:
+  enum Offsets { kLength = offsetof(List, length_) };
+
+  ListOffsets() = delete;
+  ListOffsets(const ListOffsets&) = delete;
+  ListOffsets(ListOffsets&&) = delete;
+  ~ListOffsets() = delete;
 };
 
 }  // namespace internal
