@@ -644,7 +644,7 @@ AstPrinter::AstPrinter(Isolate* isolate)
 }
 
 AstPrinter::~AstPrinter() {
-  DCHECK(indent_ == 0);
+  DCHECK_EQ(0, indent_);
   DeleteArray(output_);
 }
 
