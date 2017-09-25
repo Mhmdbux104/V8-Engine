@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6844566_39f5f72d",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "Are these changes necessary for tests to pass? How did this work before?",
+      "range": {
+        "startLine": 1915,
+        "startChar": 30,
+        "endLine": 1915,
+        "endChar": 40
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac8982f_e7a38c5b",
+        "filename": "test/cctest/compiler/code-assembler-tester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "This comment and the one above seem to state the obvious. I\u0027m in favor of deleting them.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ab9b31_097d0411",
+        "filename": "test/cctest/compiler/code-assembler-tester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "s/only use if necessary/for testing only.\n\nAlso consider renaming the accessor to raw_assembler_for_testing or something similar.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4302411f_49efe1df",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "I forget if I asked this. Could you replace this function with MachineType::TypeForRepresentation?\n\nhttps://cs.chromium.org/chromium/src/v8/src/machine-type.h?sq\u003dpackage:chromium\u0026l\u003d187",
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8df538d_606aac68",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "Nit: tester?",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0eb9849_1c9cfba0",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "Tagged values are pointers. Also, AssembleMove and AssembleSwap are only used by the GapResolver, which just generates moves of registers and slots. Registers and slots can only hold f32, f64, w32, or tagged (pointer) values.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcc09b2_aff34b6a",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "AssembleMove should never generate moves where the source and destination have different representations.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3511aedc_ee5982f8",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "std::unique_ptr to manage this.",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 42
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496d8398_42e9e26d",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "It\u0027s possible for there to be 32 double and 32 float registers on ARM, making the doubling below reference non-existent registers. AssembleMove and AssembleSwap generate code to handle that though.",
+      "range": {
+        "startLine": 314,
+        "startChar": 24,
+        "endLine": 314,
+        "endChar": 44
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ad6c1a_09ad5580",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "Tagged values are pointers, aren\u0027t they?",
+      "range": {
+        "startLine": 370,
+        "startChar": 45,
+        "endLine": 370,
+        "endChar": 51
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1b63f6_6580836c",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-25T18:30:59Z",
+      "side": 1,
+      "message": "Is this true?",
+      "range": {
+        "startLine": 379,
+        "startChar": 4,
+        "endLine": 381,
+        "endChar": 20
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
