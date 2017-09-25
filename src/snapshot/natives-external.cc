@@ -161,7 +161,7 @@ void SetNativesFromFile(StartupData* natives_blob) {
   DCHECK(!natives_blob_);
   DCHECK(natives_blob);
   DCHECK(natives_blob->data);
-  DCHECK(natives_blob->raw_size > 0);
+  DCHECK_LT(0, natives_blob->raw_size);
 
   natives_blob_ = natives_blob;
   ReadNatives();
