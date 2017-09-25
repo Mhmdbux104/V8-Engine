@@ -588,6 +588,8 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   if (type() == StackFrame::CONSTRUCT_ENTRY) {
     __ Call(BUILTIN_CODE(isolate(), JSConstructEntryTrampoline),
             RelocInfo::CODE_TARGET);
+  } else if (mode() == kRunMicrotasks) {
+    __ Call(BUILTIN_CODE(isolate(), RunMicrotasks), RelocInfo::CODE_TARGET);
   } else {
     __ Call(BUILTIN_CODE(isolate(), JSEntryTrampoline), RelocInfo::CODE_TARGET);
   }

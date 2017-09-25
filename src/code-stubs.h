@@ -789,10 +789,12 @@ class CEntryStub : public PlatformCodeStub {
 
 class JSEntryStub : public PlatformCodeStub {
  public:
-  JSEntryStub(Isolate* isolate, StackFrame::Type type)
+  enum Mode { kNone = 0, kRunMicrotasks };
+
+  JSEntryStub(Isolate* isolate, StackFrame::Type type, Mode mode = kNone)
       : PlatformCodeStub(isolate) {
     DCHECK(type == StackFrame::ENTRY || type == StackFrame::CONSTRUCT_ENTRY);
-    minor_key_ = StackFrameTypeBits::encode(type);
+    minor_key_ = StackFrameTypeBits::encode(type) | ModeBits::encode(mode);
   }
 
  private:
@@ -807,7 +809,10 @@ class JSEntryStub : public PlatformCodeStub {
     return StackFrameTypeBits::decode(minor_key_);
   }
 
+  Mode mode() const { return ModeBits::decode(minor_key_); }
+
   class StackFrameTypeBits : public BitField<StackFrame::Type, 0, 5> {};
+  class ModeBits : public BitField<Mode, StackFrameTypeBits::kNext, 1> {};
 
   int handler_offset_;
 
