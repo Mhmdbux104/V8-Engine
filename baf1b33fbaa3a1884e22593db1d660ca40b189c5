@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4302ad1_4966dcc8",
+        "filename": "testing/test.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-25T11:55:11Z",
+      "side": 1,
+      "message": "Fork of https://chromium.googlesource.com/chromium/src/+/654ffec610219dad73aca9c5fc7c8fd666af7551/testing/test.gni\n\nHopefully only a short-term solution until https://crbug.com/768338 is resolved.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "baf1b33fbaa3a1884e22593db1d660ca40b189c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
