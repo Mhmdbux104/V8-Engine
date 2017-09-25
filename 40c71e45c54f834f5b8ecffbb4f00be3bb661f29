@@ -16,6 +16,24 @@
       "revId": "40c71e45c54f834f5b8ecffbb4f00be3bb661f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5510e616_88b0b54e",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-25T16:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e097db62_72d89d6f",
+      "revId": "40c71e45c54f834f5b8ecffbb4f00be3bb661f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
