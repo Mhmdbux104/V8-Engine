@@ -175,10 +175,16 @@ MODES = {
   },
 }
 
-GC_STRESS_FLAGS = ["--gc-interval=500", "--stress-compaction",
-                   "--concurrent-recompilation-queue-length=64",
-                   "--concurrent-recompilation-delay=500",
+GC_INTERVALL = random.choice(xrange(300, 700))
+QUEUE_LENGTH = random.choice(xrange(32, 127))
+C_DELAY = random.choice(xrange(200, 900))
+
+GC_STRESS_FLAGS = ["--gc-interval=%d" % GC_INTERVALL, "--stress-compaction",
+                   "--concurrent-recompilation-queue-length=%d" % QUEUE_LENGTH,
+                   "--concurrent-recompilation-delay=%d" % C_DELAY,
                    "--concurrent-recompilation"]
+
+print 'Using GC flags %s' % GC_STRESS_FLAGS
 
 SUPPORTED_ARCHS = ["android_arm",
                    "android_arm64",
