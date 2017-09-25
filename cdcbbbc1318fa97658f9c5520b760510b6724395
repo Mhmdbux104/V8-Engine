@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69120d3_60ab80f5",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-25T13:05:08Z",
+      "side": 1,
+      "message": "Please rename this to \"kRuntimeIdStr\". This is how we name constants.\nAlso, you can make this constexpr and initialize it here. In the cc file, just add the definition without repeating the value, like:\nconstexpr const char* WasmException::kRuntimeIdStr.\nThat definition is only needed if someone passes a reference to this thing (so probably not needed in this case), but it\u0027s good practice to add it anyway.",
+      "revId": "cdcbbbc1318fa97658f9c5520b760510b6724395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c02f3a_4f92180b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-25T13:05:08Z",
+      "side": 1,
+      "message": "This should be \"kRuntimeValuesStr\".",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "cdcbbbc1318fa97658f9c5520b760510b6724395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
