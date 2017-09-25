@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9603f2db_14a39370",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-25T05:32:15Z",
+      "side": 1,
+      "message": "Recording my convincing attempts here:\n\n- \"why this was not detected\", afaics, is the missing check in ParseArguments, which I\u0027m now adding.\n- And one level deeper, the \"why is this recorded\" is because parsearguments calls parseassignmentexpression directly, instead of parsexpressioncovergrammar (which would do the recording). Changing that seems invasive.\n- I *could* just do classifier()-\u003eRecordNonSimpleParams there but it would be the wrong classifier, since we\u0027re off-by-one classifier when parsing async(\u003chere\u003e) \u003d\u003e vs (\u003chere\u003e) \u003d\u003e, so I\u0027d need to anyway migrate the info to the right classifier (the one where we try to later check it from).",
+      "parentUuid": "4ea74aee_50450411",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de0c2b5b_73335e56",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b160bd_ee85e1ba",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3278,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-25T05:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0c2b5b_73335e56",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "4f3f8390_fe826fc0",
+        "filename": "test/mjsunit/skipping-inner-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-25T05:32:15Z",
+      "side": 1,
+      "message": "Done (umm, weird that git cl format didn\u0027t take care of this!)",
+      "parentUuid": "35036ce9_c52955f8",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ab43c33_d7b7cba8",
         "filename": "test/mjsunit/skipping-inner-functions.js",
         "patchSetId": 2
@@ -85,6 +139,24 @@
       "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473aec21_b8227e30",
+        "filename": "test/mjsunit/skipping-inner-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-25T05:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab43c33_d7b7cba8",
+      "revId": "4469524e8bb757a74bfebe0c2c2884fa79187dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
