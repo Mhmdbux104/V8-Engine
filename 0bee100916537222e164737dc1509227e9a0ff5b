@@ -97,6 +97,24 @@
       "revId": "0bee100916537222e164737dc1509227e9a0ff5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc7e08b_2be93f67",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-25T15:01:36Z",
+      "side": 1,
+      "message": "Ok, done",
+      "parentUuid": "e0bae199_d01bb32d",
+      "revId": "0bee100916537222e164737dc1509227e9a0ff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
