@@ -27,6 +27,7 @@ base::Atomic32 g_locker_was_ever_used_ = 0;
 // Once the Locker is initialized, the current thread will be guaranteed to have
 // the lock for a given isolate.
 void Locker::Initialize(v8::Isolate* isolate) {
+  printf("Locker::Initialize\n");
   DCHECK(isolate != NULL);
   has_lock_ = false;
   top_level_ = true;
@@ -65,6 +66,7 @@ bool Locker::IsActive() {
 
 
 Locker::~Locker() {
+  printf("Locker::~Locker\n");
   DCHECK(isolate_->thread_manager()->IsLockedByCurrentThread());
   if (has_lock_) {
     if (top_level_) {
@@ -78,6 +80,7 @@ Locker::~Locker() {
 
 
 void Unlocker::Initialize(v8::Isolate* isolate) {
+  printf("Unlocker::Initialize\n");
   DCHECK(isolate != NULL);
   isolate_ = reinterpret_cast<i::Isolate*>(isolate);
   DCHECK(isolate_->thread_manager()->IsLockedByCurrentThread());
@@ -87,6 +90,7 @@ void Unlocker::Initialize(v8::Isolate* isolate) {
 
 
 Unlocker::~Unlocker() {
+  printf("Unlocker::~Unlocker\n");
   DCHECK(!isolate_->thread_manager()->IsLockedByCurrentThread());
   isolate_->thread_manager()->Lock();
   isolate_->thread_manager()->RestoreThread();
@@ -97,6 +101,7 @@ namespace internal {
 
 
 bool ThreadManager::RestoreThread() {
+  printf("ThreadManager::RestoreThread\n");
   DCHECK(IsLockedByCurrentThread());
   // First check whether the current thread has been 'lazily archived', i.e.
   // not archived at all.  If that is the case we put the state storage we
@@ -126,12 +131,14 @@ bool ThreadManager::RestoreThread() {
   Isolate::PerIsolateThreadData* per_thread =
       isolate_->FindPerThreadDataForThisThread();
   if (per_thread == NULL || per_thread->thread_state() == NULL) {
+    printf("NEW thread\n");
     // This is a new thread.
     isolate_->stack_guard()->InitThread(access);
     return false;
   }
   ThreadState* state = per_thread->thread_state();
   char* from = state->data();
+  printf("handle_scope_implementer()->RestoreThread\n");
   from = isolate_->handle_scope_implementer()->RestoreThread(from);
   from = isolate_->RestoreThread(from);
   from = Relocatable::RestoreState(isolate_, from);
@@ -267,6 +274,7 @@ void ThreadManager::DeleteThreadStateList(ThreadState* anchor) {
 
 
 void ThreadManager::ArchiveThread() {
+  printf("ThreadManager::ArchiveThread\n");
   DCHECK(lazily_archived_thread_.Equals(ThreadId::Invalid()));
   DCHECK(!IsArchived());
   DCHECK(IsLockedByCurrentThread());
@@ -284,6 +292,7 @@ void ThreadManager::ArchiveThread() {
 
 
 void ThreadManager::EagerlyArchiveThread() {
+  printf("ThreadManager::EagerlyArchiveThread\n");
   DCHECK(IsLockedByCurrentThread());
   ThreadState* state = lazily_archived_thread_state_;
   state->LinkInto(ThreadState::IN_USE_LIST);
@@ -303,6 +312,7 @@ void ThreadManager::EagerlyArchiveThread() {
 
 
 void ThreadManager::FreeThreadResources() {
+  printf("ThreadManager::FreeThreadResources\n");
   DCHECK(!isolate_->has_pending_exception());
   DCHECK(!isolate_->external_caught_exception());
   DCHECK(isolate_->try_catch_handler() == NULL);
