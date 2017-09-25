@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94dcbebb_4e1d5a93",
+        "filename": "test/mjsunit/asm/math-max.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-25T12:21:06Z",
+      "side": 1,
+      "message": "Done. Switched to integer values.",
+      "parentUuid": "c7cf39d8_7e279d3d",
+      "revId": "21502dc3b01d9c5b38411bbbe15055cdc93f0298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "990e6fef_951f652c",
         "filename": "test/mjsunit/asm/math-min.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "21502dc3b01d9c5b38411bbbe15055cdc93f0298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44343fb9_28f21d82",
+        "filename": "test/mjsunit/asm/math-min.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-25T12:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990e6fef_951f652c",
+      "revId": "21502dc3b01d9c5b38411bbbe15055cdc93f0298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
