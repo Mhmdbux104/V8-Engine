@@ -5,7 +5,7 @@
 #ifndef V8_LIST_INL_H_
 #define V8_LIST_INL_H_
 
-#include "src/list.h"
+#include "src/zone/zone.h"
 
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
@@ -114,33 +114,6 @@ T List<T, P>::Remove(int i) {
   return element;
 }
 
-
-template<typename T, class P>
-bool List<T, P>::RemoveElement(const T& elm) {
-  for (int i = 0; i < length_; i++) {
-    if (data_[i] == elm) {
-      Remove(i);
-      return true;
-    }
-  }
-  return false;
-}
-
-template <typename T, class P>
-void List<T, P>::Swap(List<T, P>* list) {
-  std::swap(data_, list->data_);
-  std::swap(length_, list->length_);
-  std::swap(capacity_, list->capacity_);
-}
-
-template<typename T, class P>
-void List<T, P>::Allocate(int length, P allocator) {
-  DeleteData(data_);
-  Initialize(length, allocator);
-  length_ = length;
-}
-
-
 template<typename T, class P>
 void List<T, P>::Clear() {
   DeleteData(data_);
@@ -158,21 +131,6 @@ void List<T, P>::Rewind(int pos) {
   length_ = pos;
 }
 
-
-template<typename T, class P>
-void List<T, P>::Trim(P alloc) {
-  if (length_ < capacity_ / 4) {
-    Resize(capacity_ / 2, alloc);
-  }
-}
-
-
-template<typename T, class P>
-void List<T, P>::Iterate(void (*callback)(T* x)) {
-  for (int i = 0; i < length_; i++) callback(&data_[i]);
-}
-
-
 template<typename T, class P>
 template<class Visitor>
 void List<T, P>::Iterate(Visitor* visitor) {
@@ -189,46 +147,16 @@ bool List<T, P>::Contains(const T& elm) const {
   return false;
 }
 
-
-template<typename T, class P>
-int List<T, P>::CountOccurrences(const T& elm, int start, int end) const {
-  int result = 0;
-  for (int i = start; i <= end; i++) {
-    if (data_[i] == elm) ++result;
-  }
-  return result;
-}
-
-
 template <typename T, class P>
 template <typename CompareFunction>
 void List<T, P>::Sort(CompareFunction cmp) {
-  Sort(cmp, 0, length_);
-}
-
-
-template <typename T, class P>
-template <typename CompareFunction>
-void List<T, P>::Sort(CompareFunction cmp, size_t s, size_t l) {
-  ToVector().Sort(cmp, s, l);
+  ToVector().Sort(cmp, 0, length_);
 #ifdef DEBUG
-  for (size_t i = s + 1; i < l; i++) DCHECK(cmp(&data_[i - 1], &data_[i]) <= 0);
+  for (int i = 1; i < length_; i++) {
+    DCHECK(cmp(&data_[i - 1], &data_[i]) <= 0);
+  }
 #endif
 }
-
-
-template<typename T, class P>
-void List<T, P>::Sort() {
-  ToVector().Sort();
-}
-
-
-template <typename T, class P>
-template <typename CompareFunction>
-void List<T, P>::StableSort(CompareFunction cmp) {
-  StableSort(cmp, 0, length_);
-}
-
 
 template <typename T, class P>
 template <typename CompareFunction>
@@ -237,12 +165,6 @@ void List<T, P>::StableSort(CompareFunction cmp, size_t s, size_t l) {
 #ifdef DEBUG
   for (size_t i = s + 1; i < l; i++) DCHECK(cmp(&data_[i - 1], &data_[i]) <= 0);
 #endif
-}
-
-
-template <typename T, class P>
-void List<T, P>::StableSort() {
-  ToVector().StableSort();
 }
 
 }  // namespace internal
