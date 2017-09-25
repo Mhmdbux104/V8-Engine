@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2da2ae5_e1caa36d",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-25T15:39:55Z",
+      "side": 1,
+      "message": "Please add a blank line here and then \n// 3. Let desc be ? obj.[[GetOwnProperty]](key).",
+      "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a2600b_6cadb003",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-25T15:39:55Z",
+      "side": 1,
+      "message": "It would be nice to move these SelectBooleanConstants here and below to ConstrucuctXXX functions.",
+      "range": {
+        "startLine": 881,
+        "startChar": 8,
+        "endLine": 881,
+        "endChar": 29
+      },
+      "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124e41d9_a1f5380f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-25T15:39:55Z",
+      "side": 1,
+      "message": "While you are here, I guess we can remove this var_raw_value parameter in favor of the |mode| argument.",
+      "range": {
+        "startLine": 6226,
+        "startChar": 37,
+        "endLine": 6226,
+        "endChar": 50
+      },
+      "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
