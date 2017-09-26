@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7f65fab_91f8dc25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-26T09:02:44Z",
+      "side": 1,
+      "message": "Is this output by our merge tool? Or is this hand-made? Please use full-length git hashes, as otherwise some of our release script can\u0027t detect the relation between commits well.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "8d102858830a0af8c4b21515b0db86588cef7da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
