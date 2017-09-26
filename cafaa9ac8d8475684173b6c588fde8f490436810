@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3628b6f4_7f1ed280",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-26T11:26:17Z",
+      "side": 1,
+      "message": "I think you can get rid of one of these temp variables, and use the stack instead to store the value:\n\ntee_local\nget_local\ni32.const 31\ni32.shr_s\ntee_local\nxor\nget_local\ni32.sub",
+      "revId": "cafaa9ac8d8475684173b6c588fde8f490436810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
