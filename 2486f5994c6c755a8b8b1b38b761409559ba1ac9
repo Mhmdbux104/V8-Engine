@@ -343,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "bf026386_d43e6d08",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-26T16:49:14Z",
+      "side": 1,
+      "message": "That being said, I just realised that this code is not very useful. I thought it would be a good idea to check the result is a Smi or a HeapNumber here, but in fact, we also do it later in `CheckState()` (\nhttps://chromium-review.googlesource.com/c/v8/v8/+/677398/3/test/cctest/compiler/test-code-generator.cc#520).\n\n\nI\u0027ll reduce this to:\n```\n// (...)\ncase MachineRepresentation::kTagged:\n  __ StoreFixedArrayElement(result_array, i, param);\n  break;\n// (...)\n```",
+      "parentUuid": "828877c9_72580026",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3511aedc_ee5982f8",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 3
