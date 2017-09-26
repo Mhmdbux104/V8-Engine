@@ -28,20 +28,116 @@ class VariableContextAllocatedField
 
 const int kMagicValue = 0xc0de0de;
 
-enum SkippableFunctionDataOffsets {
-  kStartPosition,
-  kEndPosition,
-  kNumParameters,
-  kNumInnerFunctions,
-  kLanguageAndSuper,
-  kSize
-};
+#ifdef DEBUG
+const size_t kUint32Size = 5;
+const size_t kUint8Size = 2;
+#else
+const size_t kUint32Size = 4;
+const size_t kUint8Size = 1;
+#endif
+
+const int kSkippableFunctionDataSize = 4 * kUint32Size + 1 * kUint8Size;
 
 STATIC_ASSERT(LANGUAGE_END == 2);
 class LanguageField : public BitField<int, 0, 1> {};
 class UsesSuperField : public BitField<bool, LanguageField::kNext, 1> {};
 
 }  // namespace
+
+// FIXME: add a unit test for this
+class ProducedByteData {
+ public:
+  explicit ProducedByteData(Zone* zone) : backing_store_(zone) {}
+
+  void WriteUint32(int32_t data) {
+#ifdef DEBUG
+    // Save expected item size in debug mode.
+    backing_store_.push_back(kUint32Size);
+#endif
+    const uint8_t* d = reinterpret_cast<uint8_t*>(&data);
+    for (int i = 0; i < 4; ++i) {
+      backing_store_.push_back(*d++);
+    }
+  }
+
+  void WriteUint8(uint8_t data) {
+#ifdef DEBUG
+    // Save expected item size in debug mode.
+    backing_store_.push_back(kUint8Size);
+#endif
+    backing_store_.push_back(data);
+  }
+
+  // For reading the underlying bytes.
+  size_t size() const { return backing_store_.size(); }
+
+  ZoneDeque<uint8_t>::const_iterator begin() const {
+    return backing_store_.begin();
+  }
+
+  ZoneDeque<uint8_t>::const_iterator end() const {
+    return backing_store_.end();
+  }
+
+ private:
+  ZoneDeque<uint8_t> backing_store_;
+};
+
+class ConsumedByteData {
+ public:
+  ConsumedByteData() : data_(nullptr), ix_(0) {}
+
+  // For ensuring that we have a DisallowHeapAllocation in place whenever
+  // ConsumedByteData holds a raw pointer into the heap.
+  class NoGCScope {
+   public:
+    NoGCScope(ConsumedByteData* consumed_data, PodArray<uint8_t>* data)
+        : consumed_data_(consumed_data) {
+      consumed_data->data_ = data;
+    }
+    ~NoGCScope() { consumed_data_->data_ = nullptr; }
+
+   private:
+    ConsumedByteData* consumed_data_;
+    DisallowHeapAllocation no_gc;
+  };
+
+  void SetPosition(int position) { ix_ = position; }
+
+  int32_t ReadUint32() {
+    DCHECK_NOT_NULL(data_);
+    DCHECK_GE(RemainingBytes(), kUint32Size);
+#ifdef DEBUG
+    // Check that there indeed is an integer following.
+    DCHECK_EQ(data_->get(ix_++), kUint32Size);
+#endif
+    int32_t result = 0;
+    byte* p = reinterpret_cast<byte*>(&result);
+    for (int i = 0; i < 4; ++i) {
+      *p++ = data_->get(ix_++);
+    }
+    return result;
+  }
+
+  uint8_t ReadUint8() {
+    DCHECK_NOT_NULL(data_);
+    DCHECK_GE(RemainingBytes(), kUint8Size);
+#ifdef DEBUG
+    // Check that there indeed is a byte following.
+    DCHECK_EQ(data_->get(ix_++), kUint8Size);
+#endif
+    return data_->get(ix_++);
+  }
+
+  size_t RemainingBytes() const {
+    DCHECK_NOT_NULL(data_);
+    return data_->length() - ix_;
+  }
+
+ private:
+  PodArray<uint8_t>* data_;
+  int ix_;
+};
 
 /*
 
@@ -104,6 +200,29 @@ class UsesSuperField : public BitField<bool, LanguageField::kNext, 1> {};
 
  */
 
+ProducedPreParsedScopeData::ProducedPreParsedScopeData(
+    Zone* zone, ProducedPreParsedScopeData* parent)
+    : parent_(parent),
+      byte_data_(new ProducedByteData(zone)),
+      data_for_inner_functions_(zone),
+      scope_data_start_(-1),
+      bailed_out_(false) {
+  if (parent != nullptr) {
+    parent->data_for_inner_functions_.push_back(this);
+  }
+}
+
+// Create a ProducedPreParsedScopeData which is just a proxy for a previous
+// produced PreParsedScopeData.
+ProducedPreParsedScopeData::ProducedPreParsedScopeData(
+    Handle<PreParsedScopeData> data, Zone* zone)
+    : parent_(nullptr),
+      byte_data_(new ProducedByteData(zone)),
+      data_for_inner_functions_(zone),
+      scope_data_start_(-1),
+      bailed_out_(false),
+      previously_produced_preparsed_scope_data_(data) {}
+
 ProducedPreParsedScopeData::DataGatheringScope::DataGatheringScope(
     DeclarationScope* function_scope, PreParser* preparser)
     : function_scope_(function_scope),
@@ -152,24 +271,15 @@ void ProducedPreParsedScopeData::AddSkippableFunction(
     return;
   }
 
-  size_t current_size = backing_store_.size();
-  backing_store_.resize(current_size + SkippableFunctionDataOffsets::kSize);
-  backing_store_[current_size + SkippableFunctionDataOffsets::kStartPosition] =
-      start_position;
-  backing_store_[current_size + SkippableFunctionDataOffsets::kEndPosition] =
-      end_position;
-  backing_store_[current_size + SkippableFunctionDataOffsets::kNumParameters] =
-      num_parameters;
-  backing_store_[current_size +
-                 SkippableFunctionDataOffsets::kNumInnerFunctions] =
-      num_inner_functions;
+  byte_data_->WriteUint32(start_position);
+  byte_data_->WriteUint32(end_position);
+  byte_data_->WriteUint32(num_parameters);
+  byte_data_->WriteUint32(num_inner_functions);
 
   uint32_t language_and_super = LanguageField::encode(language_mode) |
                                 UsesSuperField::encode(uses_super_property);
 
-  backing_store_[current_size +
-                 SkippableFunctionDataOffsets::kLanguageAndSuper] =
-      language_and_super;
+  byte_data_->WriteUint8(language_and_super);
 }
 
 void ProducedPreParsedScopeData::SaveScopeAllocationData(
@@ -177,23 +287,23 @@ void ProducedPreParsedScopeData::SaveScopeAllocationData(
   DCHECK(FLAG_preparser_scope_analysis);
   DCHECK(previously_produced_preparsed_scope_data_.is_null());
   DCHECK_EQ(scope_data_start_, -1);
-  DCHECK_EQ(backing_store_.size() % SkippableFunctionDataOffsets::kSize, 0);
+  DCHECK_EQ(byte_data_->size() % kSkippableFunctionDataSize, 0);
 
   if (bailed_out_) {
     return;
   }
 
-  scope_data_start_ = static_cast<int>(backing_store_.size());
+  scope_data_start_ = static_cast<int>(byte_data_->size());
 
   // If there are no skippable inner functions, we don't need to save anything.
-  if (backing_store_.size() == 0) {
+  if (scope_data_start_ == 0) {
     return;
   }
 
   // For sanity checks.
-  backing_store_.push_back(kMagicValue);
-  backing_store_.push_back(scope->start_position());
-  backing_store_.push_back(scope->end_position());
+  byte_data_->WriteUint32(kMagicValue);
+  byte_data_->WriteUint32(scope->start_position());
+  byte_data_->WriteUint32(scope->end_position());
 
   // For a data integrity check, write a value between data about skipped inner
   // funcs and data about variables.
@@ -204,7 +314,6 @@ MaybeHandle<PreParsedScopeData> ProducedPreParsedScopeData::Serialize(
     Isolate* isolate) const {
   if (!previously_produced_preparsed_scope_data_.is_null()) {
     DCHECK(!bailed_out_);
-    DCHECK_EQ(backing_store_.size(), 0);
     DCHECK_EQ(data_for_inner_functions_.size(), 0);
     return previously_produced_preparsed_scope_data_;
   }
@@ -214,22 +323,36 @@ MaybeHandle<PreParsedScopeData> ProducedPreParsedScopeData::Serialize(
 
   DCHECK(!ThisOrParentBailedOut());
 
-  // FIXME(marja): save space by using a byte array and converting
-  // function data to bytes.
-  size_t length = backing_store_.size();
+  size_t length = byte_data_->size();
   if (length == 0) {
     return MaybeHandle<PreParsedScopeData>();
   }
 
-  Handle<PodArray<uint32_t>> data_array =
-      PodArray<uint32_t>::New(isolate, static_cast<int>(length + 1), TENURED);
+  // The first 4 bytes (in debug mode, 5 bytes) are scope_data_start_.
+  length += 4;
+
+#ifdef DEBUG
+  ++length;
+#endif
+
+  Handle<PodArray<uint8_t>> scope_data_array =
+      PodArray<uint8_t>::New(isolate, static_cast<int>(length), TENURED);
 
   DCHECK_GE(scope_data_start_, 0);
-  data_array->set(0, scope_data_start_);
   {
-    int i = 1;
-    for (const auto& item : backing_store_) {
-      data_array->set(i++, item);
+    // Write scope_data_start
+    int i = 0;
+#ifdef DEBUG
+    scope_data_array->set(i++, kUint32Size);
+#endif
+    const uint8_t* d = reinterpret_cast<const uint8_t*>(&scope_data_start_);
+    for (int j = 0; j < 4; ++j) {
+      scope_data_array->set(i++, *d++);
+    }
+
+    // Write the actual data in the backing store.
+    for (const auto& item : *byte_data_) {
+      scope_data_array->set(i++, item);
     }
   }
 
@@ -256,7 +379,7 @@ MaybeHandle<PreParsedScopeData> ProducedPreParsedScopeData::Serialize(
     data->set_child_data(*child_array);
   }
 
-  data->set_scope_data(*data_array);
+  data->set_scope_data(*scope_data_array);
   return data;
 }
 
@@ -310,7 +433,7 @@ void ProducedPreParsedScopeData::SaveDataForScope(Scope* scope) {
   }
 
 #ifdef DEBUG
-  backing_store_.push_back(scope->scope_type());
+  byte_data_->WriteUint8(scope->scope_type());
 #endif
 
   uint32_t eval =
@@ -318,7 +441,7 @@ void ProducedPreParsedScopeData::SaveDataForScope(Scope* scope) {
           scope->is_declaration_scope() &&
           scope->AsDeclarationScope()->calls_sloppy_eval()) |
       InnerScopeCallsEvalField::encode(scope->inner_scope_calls_eval());
-  backing_store_.push_back(eval);
+  byte_data_->WriteUint8(eval);
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
     Variable* function = scope->AsDeclarationScope()->function_var();
@@ -341,9 +464,9 @@ void ProducedPreParsedScopeData::SaveDataForVariable(Variable* var) {
   // Store the variable name in debug mode; this way we can check that we
   // restore data to the correct variable.
   const AstRawString* name = var->raw_name();
-  backing_store_.push_back(name->length());
+  byte_data_->WriteUint32(name->length());
   for (int i = 0; i < name->length(); ++i) {
-    backing_store_.push_back(name->raw_data()[i]);
+    byte_data_->WriteUint8(name->raw_data()[i]);
   }
 #endif
   // FIXME(marja): Only 3 bits needed, not a full byte.
@@ -353,7 +476,7 @@ void ProducedPreParsedScopeData::SaveDataForVariable(Variable* var) {
                        VariableContextAllocatedField::encode(
                            var->has_forced_context_allocation());
 
-  backing_store_.push_back(variable_data);
+  byte_data_->WriteUint8(variable_data);
 }
 
 void ProducedPreParsedScopeData::SaveDataForInnerScopes(Scope* scope) {
@@ -377,15 +500,16 @@ void ProducedPreParsedScopeData::SaveDataForInnerScopes(Scope* scope) {
   }
 }
 
+ConsumedPreParsedScopeData::ConsumedPreParsedScopeData()
+    : scope_data_(new ConsumedByteData()), child_index_(0) {}
+
+ConsumedPreParsedScopeData::~ConsumedPreParsedScopeData() {}
+
 void ConsumedPreParsedScopeData::SetData(Handle<PreParsedScopeData> data) {
   DCHECK(data->IsPreParsedScopeData());
   data_ = data;
-#ifdef DEBUG
-  DisallowHeapAllocation no_gc;
-  PodArray<uint32_t>* scope_data = data_->scope_data();
-  DCHECK_GT(scope_data->length(), 2);
-  DCHECK_EQ(scope_data->get(scope_data->get(0) + 1), kMagicValue);
-#endif
+  // The first data item is scope_data_start. Skip over it.
+  scope_data_->SetPosition(kUint32Size);
 }
 
 ProducedPreParsedScopeData*
@@ -393,30 +517,22 @@ ConsumedPreParsedScopeData::GetDataForSkippableFunction(
     Zone* zone, int start_position, int* end_position, int* num_parameters,
     int* num_inner_functions, bool* uses_super_property,
     LanguageMode* language_mode) {
-  DisallowHeapAllocation no_gc;
-  PodArray<uint32_t>* scope_data = data_->scope_data();
-
   // The skippable function *must* be the next function in the data. Use the
   // start position as a sanity check.
-  CHECK_GE(scope_data->length(), index_ + SkippableFunctionDataOffsets::kSize);
-  int start_position_from_data =
-      scope_data->get(index_ + SkippableFunctionDataOffsets::kStartPosition);
+  ConsumedByteData::NoGCScope no_gc_scope(scope_data_.get(),
+                                          data_->scope_data());
+  CHECK_GE(scope_data_->RemainingBytes(), kSkippableFunctionDataSize);
+  int start_position_from_data = scope_data_->ReadUint32();
   CHECK_EQ(start_position, start_position_from_data);
 
-  *end_position =
-      scope_data->get(index_ + SkippableFunctionDataOffsets::kEndPosition);
+  *end_position = scope_data_->ReadUint32();
   DCHECK_GT(*end_position, start_position);
-  *num_parameters =
-      scope_data->get(index_ + SkippableFunctionDataOffsets::kNumParameters);
-  *num_inner_functions = scope_data->get(
-      index_ + SkippableFunctionDataOffsets::kNumInnerFunctions);
+  *num_parameters = scope_data_->ReadUint32();
+  *num_inner_functions = scope_data_->ReadUint32();
 
-  int language_and_super =
-      scope_data->get(index_ + SkippableFunctionDataOffsets::kLanguageAndSuper);
+  uint8_t language_and_super = scope_data_->ReadUint8();
   *language_mode = LanguageMode(LanguageField::decode(language_and_super));
   *uses_super_property = UsesSuperField::decode(language_and_super);
-
-  index_ += SkippableFunctionDataOffsets::kSize;
 
   // Retrieve the corresponding PreParsedScopeData and associate it to the
   // skipped function. If the skipped functions contains inner functions, those
@@ -438,34 +554,33 @@ void ConsumedPreParsedScopeData::RestoreScopeAllocationData(
   DCHECK_EQ(scope->scope_type(), ScopeType::FUNCTION_SCOPE);
   DCHECK(!data_.is_null());
 
-  DisallowHeapAllocation no_gc;
-  PodArray<uint32_t>* scope_data = data_->scope_data();
-  int magic_value_from_data = scope_data->get(index_++);
+  ConsumedByteData::NoGCScope no_gc_scope(scope_data_.get(),
+                                          data_->scope_data());
+
+  int magic_value_from_data = scope_data_->ReadUint32();
   // Check that we've consumed all inner function data.
   CHECK_EQ(magic_value_from_data, kMagicValue);
 
-  int start_position_from_data = scope_data->get(index_++);
-  int end_position_from_data = scope_data->get(index_++);
+  int start_position_from_data = scope_data_->ReadUint32();
+  int end_position_from_data = scope_data_->ReadUint32();
   CHECK_EQ(start_position_from_data, scope->start_position());
   CHECK_EQ(end_position_from_data, scope->end_position());
 
-  RestoreData(scope, scope_data);
+  RestoreData(scope);
 
   // Check that we consumed all scope data.
-  DCHECK_EQ(index_, scope_data->length());
+  DCHECK_EQ(scope_data_->RemainingBytes(), 0);
 }
 
 void ConsumedPreParsedScopeData::SkipFunctionDataForTesting() {
-  DCHECK_EQ(index_, 1);
-  DisallowHeapAllocation no_gc;
-  PodArray<uint32_t>* scope_data = data_->scope_data();
-  DCHECK_GT(scope_data->length(), 2);
-  index_ = scope_data->get(0) + 1;
-  DCHECK_EQ(scope_data->get(index_), kMagicValue);
+  ConsumedByteData::NoGCScope no_gc_scope(scope_data_.get(),
+                                          data_->scope_data());
+  scope_data_->SetPosition(0);
+  uint32_t scope_data_start = scope_data_->ReadUint32();
+  scope_data_->SetPosition(scope_data_start + kUint32Size);
 }
 
-void ConsumedPreParsedScopeData::RestoreData(Scope* scope,
-                                             PodArray<uint32_t>* scope_data) {
+void ConsumedPreParsedScopeData::RestoreData(Scope* scope) {
   if (scope->is_declaration_scope() &&
       scope->AsDeclarationScope()->is_skipped_function()) {
     return;
@@ -478,19 +593,18 @@ void ConsumedPreParsedScopeData::RestoreData(Scope* scope,
     return;
   }
 
-  if (scope_data->length() < index_ + 1) {
+  if (scope_data_->RemainingBytes() < kUint8Size) {
     // Temporary debugging code for detecting inconsistent data. Write debug
     // information on the stack, then crash.
-    scope_data->GetIsolate()->PushStackTraceAndDie(0xc0defee, nullptr, nullptr,
-                                                   0xc0defee);
+    data_->GetIsolate()->PushStackTraceAndDie(0xc0defee, nullptr, nullptr,
+                                              0xc0defee);
   }
 
   // scope_type is stored only in debug mode.
-  CHECK_GE(scope_data->length(), index_ + 1);
-  DCHECK_GE(scope_data->length(), index_ + 2);
-  DCHECK_EQ(scope_data->get(index_++), scope->scope_type());
+  CHECK_GE(scope_data_->RemainingBytes(), kUint8Size);
+  DCHECK_EQ(scope_data_->ReadUint8(), scope->scope_type());
 
-  uint32_t eval = scope_data->get(index_++);
+  uint32_t eval = scope_data_->ReadUint8();
   if (ScopeCallsSloppyEvalField::decode(eval)) {
     scope->RecordEvalCall();
   }
@@ -501,31 +615,29 @@ void ConsumedPreParsedScopeData::RestoreData(Scope* scope,
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
     Variable* function = scope->AsDeclarationScope()->function_var();
     if (function != nullptr) {
-      RestoreDataForVariable(function, scope_data);
+      RestoreDataForVariable(function);
     }
   }
 
   for (Variable* var : *scope->locals()) {
     if (IsDeclaredVariableMode(var->mode())) {
-      RestoreDataForVariable(var, scope_data);
+      RestoreDataForVariable(var);
     }
   }
 
-  RestoreDataForInnerScopes(scope, scope_data);
+  RestoreDataForInnerScopes(scope);
 }
 
-void ConsumedPreParsedScopeData::RestoreDataForVariable(
-    Variable* var, PodArray<uint32_t>* scope_data) {
+void ConsumedPreParsedScopeData::RestoreDataForVariable(Variable* var) {
 #ifdef DEBUG
   const AstRawString* name = var->raw_name();
-  DCHECK_GT(scope_data->length(), index_ + name->length());
-  DCHECK_EQ(scope_data->get(index_++), static_cast<uint32_t>(name->length()));
+  DCHECK_EQ(scope_data_->ReadUint32(), static_cast<uint32_t>(name->length()));
   for (int i = 0; i < name->length(); ++i) {
-    DCHECK_EQ(scope_data->get(index_++), name->raw_data()[i]);
+    DCHECK_EQ(scope_data_->ReadUint8(), name->raw_data()[i]);
   }
 #endif
-  CHECK_GT(scope_data->length(), index_);
-  byte variable_data = scope_data->get(index_++);
+  CHECK_GE(scope_data_->RemainingBytes(), kUint8Size);
+  uint8_t variable_data = scope_data_->ReadUint8();
   if (VariableIsUsedField::decode(variable_data)) {
     var->set_is_used();
   }
@@ -537,15 +649,14 @@ void ConsumedPreParsedScopeData::RestoreDataForVariable(
   }
 }
 
-void ConsumedPreParsedScopeData::RestoreDataForInnerScopes(
-    Scope* scope, PodArray<uint32_t>* scope_data) {
+void ConsumedPreParsedScopeData::RestoreDataForInnerScopes(Scope* scope) {
   std::vector<Scope*> scopes;
   for (Scope* inner = scope->inner_scope(); inner != nullptr;
        inner = inner->sibling()) {
     scopes.push_back(inner);
   }
   for (auto it = scopes.rbegin(); it != scopes.rend(); ++it) {
-    RestoreData(*it, scope_data);
+    RestoreData(*it);
   }
 }
 

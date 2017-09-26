@@ -65,31 +65,17 @@ class PreParsedScopeData;
 
  */
 
+class ProducedByteData;
+
 class ProducedPreParsedScopeData : public ZoneObject {
  public:
   // Create a ProducedPreParsedScopeData object which will collect data as we
   // parse.
-  explicit ProducedPreParsedScopeData(Zone* zone,
-                                      ProducedPreParsedScopeData* parent)
-      : parent_(parent),
-        backing_store_(zone),
-        data_for_inner_functions_(zone),
-        scope_data_start_(-1),
-        bailed_out_(false) {
-    if (parent != nullptr) {
-      parent->data_for_inner_functions_.push_back(this);
-    }
-  }
+  ProducedPreParsedScopeData(Zone* zone, ProducedPreParsedScopeData* parent);
 
   // Create a ProducedPreParsedScopeData which is just a proxy for a previous
   // produced PreParsedScopeData.
-  ProducedPreParsedScopeData(Handle<PreParsedScopeData> data, Zone* zone)
-      : parent_(nullptr),
-        backing_store_(zone),
-        data_for_inner_functions_(zone),
-        scope_data_start_(-1),
-        bailed_out_(false),
-        previously_produced_preparsed_scope_data_(data) {}
+  ProducedPreParsedScopeData(Handle<PreParsedScopeData> data, Zone* zone);
 
   ProducedPreParsedScopeData* parent() const { return parent_; }
 
@@ -160,9 +146,7 @@ class ProducedPreParsedScopeData : public ZoneObject {
 
   ProducedPreParsedScopeData* parent_;
 
-  // TODO(marja): Make the backing store more efficient once we know exactly
-  // what data is needed.
-  ZoneDeque<uint32_t> backing_store_;
+  std::unique_ptr<ProducedByteData> byte_data_;
   ZoneDeque<ProducedPreParsedScopeData*> data_for_inner_functions_;
   // The backing store contains data about inner functions and then data about
   // this scope's (and its subscopes') variables. scope_data_start_ marks where
@@ -179,12 +163,12 @@ class ProducedPreParsedScopeData : public ZoneObject {
   DISALLOW_COPY_AND_ASSIGN(ProducedPreParsedScopeData);
 };
 
+class ConsumedByteData;
+
 class ConsumedPreParsedScopeData {
  public:
-  // Real data starts from index 1 (see data format description in the .cc
-  // file).
-  ConsumedPreParsedScopeData() : index_(1), child_index_(0) {}
-  ~ConsumedPreParsedScopeData() {}
+  ConsumedPreParsedScopeData();
+  ~ConsumedPreParsedScopeData();
 
   void SetData(Handle<PreParsedScopeData> data);
 
@@ -205,14 +189,14 @@ class ConsumedPreParsedScopeData {
   void SkipFunctionDataForTesting();
 
  private:
-  void RestoreData(Scope* scope, PodArray<uint32_t>* scope_data);
-  void RestoreDataForVariable(Variable* var, PodArray<uint32_t>* scope_data);
-  void RestoreDataForInnerScopes(Scope* scope, PodArray<uint32_t>* scope_data);
+  void RestoreData(Scope* scope);
+  void RestoreDataForVariable(Variable* var);
+  void RestoreDataForInnerScopes(Scope* scope);
 
   Handle<PreParsedScopeData> data_;
+  std::unique_ptr<ConsumedByteData> scope_data_;
   // When consuming the data, these indexes point to the data we're going to
   // consume next.
-  int index_;
   int child_index_;
 
   DISALLOW_COPY_AND_ASSIGN(ConsumedPreParsedScopeData);
