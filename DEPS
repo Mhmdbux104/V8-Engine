@@ -8,7 +8,7 @@ vars = {
 
 deps = {
   "v8/build":
-    Var("chromium_url") + "/chromium/src/build.git" + "@" + "e7d7f7845a87885e02e316501e6b09f7793db672",
+    Var("chromium_url") + "/chromium/src/build.git" + "@" + "156ba982d749902e3403c242e23ded87fd316494",
   "v8/tools/gyp":
     Var("chromium_url") + "/external/gyp.git" + "@" + "d61a9397e668fa9843c4aa7da9e79460fe590bfb",
   "v8/third_party/icu":
