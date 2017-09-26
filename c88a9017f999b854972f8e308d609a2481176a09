@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c70996d7_54edaf85",
+        "filename": "src/code-stubs.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-26T04:39:46Z",
+      "side": 1,
+      "message": "Please just use Mode as minor key, with three different modes: kCall, kConstruct and kRunMicrotasks.",
+      "revId": "c88a9017f999b854972f8e308d609a2481176a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
