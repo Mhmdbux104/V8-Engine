@@ -749,14 +749,14 @@ Handle<Object> AsmJsWasmStackFrame::GetFunction() const {
 
 Handle<Object> AsmJsWasmStackFrame::GetFileName() {
   Handle<Script> script =
-      wasm::GetScript(Handle<JSObject>::cast(wasm_instance_));
+      Handle<WasmInstanceObject>::cast(wasm_instance_)->script();
   DCHECK(script->IsUserJavaScript());
   return handle(script->name(), isolate_);
 }
 
 Handle<Object> AsmJsWasmStackFrame::GetScriptNameOrSourceUrl() {
   Handle<Script> script =
-      wasm::GetScript(Handle<JSObject>::cast(wasm_instance_));
+      Handle<WasmInstanceObject>::cast(wasm_instance_)->script();
   DCHECK_EQ(Script::TYPE_NORMAL, script->type());
   return ScriptNameOrSourceUrl(script, isolate_);
 }
@@ -775,7 +775,7 @@ int AsmJsWasmStackFrame::GetPosition() const {
 int AsmJsWasmStackFrame::GetLineNumber() {
   DCHECK_LE(0, GetPosition());
   Handle<Script> script =
-      wasm::GetScript(Handle<JSObject>::cast(wasm_instance_));
+      Handle<WasmInstanceObject>::cast(wasm_instance_)->script();
   DCHECK(script->IsUserJavaScript());
   return Script::GetLineNumber(script, GetPosition()) + 1;
 }
@@ -783,7 +783,7 @@ int AsmJsWasmStackFrame::GetLineNumber() {
 int AsmJsWasmStackFrame::GetColumnNumber() {
   DCHECK_LE(0, GetPosition());
   Handle<Script> script =
-      wasm::GetScript(Handle<JSObject>::cast(wasm_instance_));
+      Handle<WasmInstanceObject>::cast(wasm_instance_)->script();
   DCHECK(script->IsUserJavaScript());
   return Script::GetColumnNumber(script, GetPosition()) + 1;
 }
