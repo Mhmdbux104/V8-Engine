@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6f338275_66902a57",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-26T16:03:08Z",
+      "side": 1,
+      "message": "Oh, I see there\u0027s now a fix up for this (https://chromium-review.googlesource.com/c/v8/v8/+/684738), I\u0027ll wait until it\u0027s merged and I\u0027ll rebase.",
+      "parentUuid": "8631876d_a5e5e08d",
+      "range": {
+        "startLine": 1915,
+        "startChar": 30,
+        "endLine": 1915,
+        "endChar": 40
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eac8982f_e7a38c5b",
         "filename": "test/cctest/compiler/code-assembler-tester.h",
         "patchSetId": 3
