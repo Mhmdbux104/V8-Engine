@@ -953,6 +953,10 @@ void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
   emit_code_target(target, rmode);
 }
 
+void Assembler::near_call(Address addr, RelocInfo::Mode rmode) {
+  RecordRelocInfo(rmode);
+  call(addr);
+}
 
 void Assembler::call(Register adr) {
   EnsureSpace ensure_space(this);

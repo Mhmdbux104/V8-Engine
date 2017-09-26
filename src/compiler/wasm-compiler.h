@@ -36,6 +36,8 @@ class SignatureMap;
 // Expose {Node} and {Graph} opaquely as {wasm::TFNode} and {wasm::TFGraph}.
 typedef compiler::Node TFNode;
 typedef compiler::JSGraph TFGraph;
+class WasmCode;
+class WasmSpecialization;
 }  // namespace wasm
 
 namespace compiler {
@@ -98,10 +100,17 @@ class WasmCompilationUnit final {
 
   void ExecuteCompilation();
   MaybeHandle<Code> FinishCompilation(wasm::ErrorThrower* thrower);
+  wasm::WasmCode* CreateWasmCode(wasm::WasmSpecialization* specialization,
+                                 wasm::ErrorThrower* thrower);
 
   static MaybeHandle<Code> CompileWasmFunction(
       wasm::ErrorThrower* thrower, Isolate* isolate,
       const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
+      const wasm::WasmFunction* function);
+
+  static V8_EXPORT_PRIVATE wasm::WasmCode* CompileWasmFunctionOnNativeHeap(
+      wasm::WasmSpecialization* specialization, wasm::ErrorThrower* thrower,
+      Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
       const wasm::WasmFunction* function);
 
   void set_memory_cost(size_t memory_cost) { memory_cost_ = memory_cost; }
