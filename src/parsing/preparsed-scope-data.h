@@ -67,29 +67,31 @@ class PreParsedScopeData;
 
 class ProducedPreParsedScopeData : public ZoneObject {
  public:
+  class ByteData {
+   public:
+    explicit ByteData(Zone* zone) : backing_store_(zone) {}
+
+    void WriteUint32(uint32_t data);
+    void WriteUint8(uint8_t data);
+
+    // For overwriting previously written data.
+    void WriteUint32AtPosition(uint32_t data, size_t position);
+
+    Handle<PodArray<uint8_t>> Serialize(Isolate* isolate) const;
+
+    size_t size() const { return backing_store_.size(); }
+
+   private:
+    ZoneDeque<uint8_t> backing_store_;
+  };
+
   // Create a ProducedPreParsedScopeData object which will collect data as we
   // parse.
-  explicit ProducedPreParsedScopeData(Zone* zone,
-                                      ProducedPreParsedScopeData* parent)
-      : parent_(parent),
-        backing_store_(zone),
-        data_for_inner_functions_(zone),
-        scope_data_start_(-1),
-        bailed_out_(false) {
-    if (parent != nullptr) {
-      parent->data_for_inner_functions_.push_back(this);
-    }
-  }
+  ProducedPreParsedScopeData(Zone* zone, ProducedPreParsedScopeData* parent);
 
   // Create a ProducedPreParsedScopeData which is just a proxy for a previous
   // produced PreParsedScopeData.
-  ProducedPreParsedScopeData(Handle<PreParsedScopeData> data, Zone* zone)
-      : parent_(nullptr),
-        backing_store_(zone),
-        data_for_inner_functions_(zone),
-        scope_data_start_(-1),
-        bailed_out_(false),
-        previously_produced_preparsed_scope_data_(data) {}
+  ProducedPreParsedScopeData(Handle<PreParsedScopeData> data, Zone* zone);
 
   ProducedPreParsedScopeData* parent() const { return parent_; }
 
@@ -160,9 +162,7 @@ class ProducedPreParsedScopeData : public ZoneObject {
 
   ProducedPreParsedScopeData* parent_;
 
-  // TODO(marja): Make the backing store more efficient once we know exactly
-  // what data is needed.
-  ZoneDeque<uint32_t> backing_store_;
+  std::unique_ptr<ByteData> byte_data_;
   ZoneDeque<ProducedPreParsedScopeData*> data_for_inner_functions_;
   // The backing store contains data about inner functions and then data about
   // this scope's (and its subscopes') variables. scope_data_start_ marks where
@@ -181,10 +181,43 @@ class ProducedPreParsedScopeData : public ZoneObject {
 
 class ConsumedPreParsedScopeData {
  public:
-  // Real data starts from index 1 (see data format description in the .cc
-  // file).
-  ConsumedPreParsedScopeData() : index_(1), child_index_(0) {}
-  ~ConsumedPreParsedScopeData() {}
+  class ByteData {
+   public:
+    ByteData() : data_(nullptr), ix_(0) {}
+
+    // Reading from the ByteData is only allowed when a ReadingScope is on the
+    // stack. This ensures that we have a DisallowHeapAllocation in place
+    // whenever ByteData holds a raw pointer into the heap.
+    class ReadingScope {
+     public:
+      ReadingScope(ByteData* consumed_data, PodArray<uint8_t>* data)
+          : consumed_data_(consumed_data) {
+        consumed_data->data_ = data;
+      }
+      ~ReadingScope() { consumed_data_->data_ = nullptr; }
+
+     private:
+      ByteData* consumed_data_;
+      DisallowHeapAllocation no_gc;
+    };
+
+    void SetPosition(int position) { ix_ = position; }
+
+    int32_t ReadUint32();
+    uint8_t ReadUint8();
+
+    size_t RemainingBytes() const {
+      DCHECK_NOT_NULL(data_);
+      return data_->length() - ix_;
+    }
+
+    // private:
+    PodArray<uint8_t>* data_;
+    int ix_;
+  };
+
+  ConsumedPreParsedScopeData();
+  ~ConsumedPreParsedScopeData();
 
   void SetData(Handle<PreParsedScopeData> data);
 
@@ -205,14 +238,14 @@ class ConsumedPreParsedScopeData {
   void SkipFunctionDataForTesting();
 
  private:
-  void RestoreData(Scope* scope, PodArray<uint32_t>* scope_data);
-  void RestoreDataForVariable(Variable* var, PodArray<uint32_t>* scope_data);
-  void RestoreDataForInnerScopes(Scope* scope, PodArray<uint32_t>* scope_data);
+  void RestoreData(Scope* scope);
+  void RestoreDataForVariable(Variable* var);
+  void RestoreDataForInnerScopes(Scope* scope);
 
   Handle<PreParsedScopeData> data_;
+  std::unique_ptr<ByteData> scope_data_;
   // When consuming the data, these indexes point to the data we're going to
   // consume next.
-  int index_;
   int child_index_;
 
   DISALLOW_COPY_AND_ASSIGN(ConsumedPreParsedScopeData);
