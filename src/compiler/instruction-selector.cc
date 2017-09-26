@@ -753,6 +753,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
               : g.UseRegister(callee));
       break;
     case CallDescriptor::kCallAddress:
+    case CallDescriptor::kCallWasmFunction:
       buffer->instruction_args.push_back(
           (call_address_immediate &&
            callee->opcode() == IrOpcode::kExternalConstant)
@@ -2581,6 +2582,9 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
       break;
     case CallDescriptor::kCallJSFunction:
       opcode = kArchCallJSFunction | MiscField::encode(flags);
+      break;
+    case CallDescriptor::kCallWasmFunction:
+      opcode = kArchCallWasmFunction;
       break;
   }
 
