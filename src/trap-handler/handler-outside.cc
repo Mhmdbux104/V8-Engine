@@ -47,6 +47,60 @@ constexpr size_t HandlerDataSize(size_t num_protected_instructions) {
          num_protected_instructions * sizeof(ProtectedInstructionData);
 }
 
+#ifdef DEBUG
+namespace {
+bool IsDisjoint(const CodeProtectionInfo* a, const CodeProtectionInfo* b) {
+  if (a == nullptr || b == nullptr) {
+    return true;
+  }
+
+  const auto a_base = reinterpret_cast<uintptr_t>(a->base);
+  const auto b_base = reinterpret_cast<uintptr_t>(b->base);
+
+  return a_base >= b_base + b->size || b_base >= a_base + a->size;
+}
+
+// Verify that the code range does not overlap any that have already been
+// registered.
+void VerifyCodeRangeIsDisjoint(const CodeProtectionInfo* code_info) {
+  for (size_t i = 0; i < gNumCodeObjects; ++i) {
+    DCHECK(IsDisjoint(code_info, gCodeObjects[i].code_info));
+  }
+}
+
+void ValidateCodeObjects() {
+  // Sanity-check the code objects
+  for (unsigned i = 0; i < gNumCodeObjects; ++i) {
+    const auto* data = gCodeObjects[i].code_info;
+
+    if (data == nullptr) continue;
+
+    // Do some sanity checks on the protected instruction data
+    for (unsigned i = 0; i < data->num_protected_instructions; ++i) {
+      DCHECK_GT(data->instructions[i].instr_offset, 0);
+      DCHECK_LT(data->instructions[i].instr_offset, data->size);
+      DCHECK_GT(data->instructions[i].landing_offset, 0);
+      DCHECK_LT(data->instructions[i].landing_offset, data->size);
+      DCHECK_GT(data->instructions[i].landing_offset,
+                data->instructions[i].instr_offset);
+    }
+  }
+
+  // Make sure the next code object pointers make a linked list with no cycles
+  std::vector<bool> visited(gNumCodeObjects, false);
+  for (size_t i = gNextCodeObject; i != gNumCodeObjects;
+       i = gCodeObjects[i].next_free) {
+    DCHECK(!visited[i]);
+    visited[i] = true;
+  }
+  // Make sure all free code objects are reachable
+  for (size_t i = 0; i < gNumCodeObjects; ++i) {
+    DCHECK(visited[i] || gCodeObjects[i].code_info != nullptr);
+  }
+}
+}  // namespace
+#endif
+
 CodeProtectionInfo* CreateHandlerData(
     void* base, size_t size, size_t num_protected_instructions,
     ProtectedInstructionData* protected_instructions) {
@@ -91,6 +145,10 @@ int RegisterHandlerData(void* base, size_t size,
 
   MetadataLock lock;
 
+#ifdef DEBUG
+  VerifyCodeRangeIsDisjoint(data);
+#endif
+
   size_t i = gNextCodeObject;
 
   // Explicitly convert std::numeric_limits<int>::max() to unsigned to avoid
@@ -125,24 +183,24 @@ int RegisterHandlerData(void* base, size_t size,
 
     memset(gCodeObjects + gNumCodeObjects, 0,
            sizeof(*gCodeObjects) * (new_size - gNumCodeObjects));
+    for (size_t i = gNumCodeObjects; i < new_size; ++i) {
+      gCodeObjects[i].next_free = i + 1;
+    }
     gNumCodeObjects = new_size;
   }
 
   DCHECK(gCodeObjects[i].code_info == nullptr);
 
   // Find out where the next entry should go.
-  if (gCodeObjects[i].next_free == 0) {
-    // if this is a fresh entry, use the next one.
-    gNextCodeObject = i + 1;
-    DCHECK(gNextCodeObject == gNumCodeObjects ||
-           (gCodeObjects[gNextCodeObject].code_info == nullptr &&
-            gCodeObjects[gNextCodeObject].next_free == 0));
-  } else {
-    gNextCodeObject = gCodeObjects[i].next_free - 1;
-  }
+  gNextCodeObject = gCodeObjects[i].next_free;
 
   if (i <= int_max) {
     gCodeObjects[i].code_info = data;
+
+#ifdef DEBUG
+    ValidateCodeObjects();
+#endif
+
     return static_cast<int>(i);
   } else {
     return kInvalidIndex;
@@ -164,12 +222,17 @@ void ReleaseHandlerData(int index) {
     gCodeObjects[index].code_info = nullptr;
 
     // +1 because we reserve {next_entry == 0} to indicate a fresh list entry.
-    gCodeObjects[index].next_free = gNextCodeObject + 1;
+    gCodeObjects[index].next_free = gNextCodeObject;
     gNextCodeObject = index;
   }
   // TODO(eholk): on debug builds, ensure there are no more copies in
   // the list.
+  DCHECK_NOT_NULL(data);  // make sure we're releasing legitimate handler data.
   free(data);
+
+#ifdef DEBUG
+  ValidateCodeObjects();
+#endif
 }
 
 bool RegisterDefaultSignalHandler() {
