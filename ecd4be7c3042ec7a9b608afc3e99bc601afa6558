@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf94c7d_887ee7ca",
+        "filename": "src/unicode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-26T09:43:07Z",
+      "side": 1,
+      "message": "We should probably never call this method for normal ascii characters.\n\nDCHECK_LE(str[0], kMaxOneByteChar);",
+      "revId": "ecd4be7c3042ec7a9b608afc3e99bc601afa6558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ebf864_b8aca59d",
+        "filename": "src/unicode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-26T09:43:07Z",
+      "side": 1,
+      "message": "can you postpone this operation to after the error checking block.",
+      "revId": "ecd4be7c3042ec7a9b608afc3e99bc601afa6558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181f2517_7778a6b9",
+        "filename": "src/unicode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-26T09:43:07Z",
+      "side": 1,
+      "message": "here and below.\n\n *cursor +\u003d 1;",
+      "revId": "ecd4be7c3042ec7a9b608afc3e99bc601afa6558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30790bda_23c550e2",
+        "filename": "src/unicode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-26T09:43:07Z",
+      "side": 1,
+      "message": "*cursor +\u003d count;",
+      "revId": "ecd4be7c3042ec7a9b608afc3e99bc601afa6558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
