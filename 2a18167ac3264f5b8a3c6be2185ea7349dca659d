@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2febfce_c538e251",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-26T15:22:39Z",
+      "side": 1,
+      "message": "1) The cast is not needed (wasm_instance_ is already a Handle\u003cWasmInstanceObject\u003e).\n2) You can just call {this-\u003eGetScript()}.",
+      "range": {
+        "startLine": 752,
+        "startChar": 6,
+        "endLine": 752,
+        "endChar": 38
+      },
+      "revId": "2a18167ac3264f5b8a3c6be2185ea7349dca659d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8eb5f64_a12acfd1",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-26T15:22:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2a18167ac3264f5b8a3c6be2185ea7349dca659d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae9b41b_77921b90",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-26T15:22:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2a18167ac3264f5b8a3c6be2185ea7349dca659d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0716caaa_8df1fa4a",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-26T15:22:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2a18167ac3264f5b8a3c6be2185ea7349dca659d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9455ff71_c7f131df",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-26T15:22:39Z",
+      "side": 1,
+      "message": "Is it worth introducing such a method? I thought we want to get rid of these \"forwarding functions\"?",
+      "revId": "2a18167ac3264f5b8a3c6be2185ea7349dca659d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
