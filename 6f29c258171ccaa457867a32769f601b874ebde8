@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ea130aa_a83cde30",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-09-26T09:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2da2ae5_e1caa36d",
+      "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0a2600b_6cadb003",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "bbcd8115_79143881",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-09-26T09:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a2600b_6cadb003",
+      "range": {
+        "startLine": 881,
+        "startChar": 8,
+        "endLine": 881,
+        "endChar": 29
+      },
+      "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "124e41d9_a1f5380f",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac43ed43_895101c0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6226,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-09-26T09:20:52Z",
+      "side": 1,
+      "message": "We decided to leave this for a separate CL.",
+      "parentUuid": "124e41d9_a1f5380f",
+      "range": {
+        "startLine": 6226,
+        "startChar": 37,
+        "endLine": 6226,
+        "endChar": 50
+      },
+      "revId": "6f29c258171ccaa457867a32769f601b874ebde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
