@@ -1128,7 +1128,6 @@
         'layout-descriptor.cc',
         'layout-descriptor.h',
         'list-inl.h',
-        'list.h',
         'locked-queue-inl.h',
         'locked-queue.h',
         'log-inl.h',
