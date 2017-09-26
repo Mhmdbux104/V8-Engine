@@ -1748,7 +1748,6 @@ v8_source_set("v8_base") {
     "src/layout-descriptor.cc",
     "src/layout-descriptor.h",
     "src/list-inl.h",
-    "src/list.h",
     "src/locked-queue-inl.h",
     "src/locked-queue.h",
     "src/log-inl.h",
