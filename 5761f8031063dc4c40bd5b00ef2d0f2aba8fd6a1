@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0790362c_88ad03e9",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-26T06:25:17Z",
+      "side": 1,
+      "message": "Should this be DCHECK_GE?  An offset of 0 should be OK in principle.  It might even happen in practice for a leaf function with no prologue.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "revId": "5761f8031063dc4c40bd5b00ef2d0f2aba8fd6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adcb6b0f_7cd34a87",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-26T06:25:17Z",
+      "side": 1,
+      "message": "I think you can do this check without allocating:\n\n // Check the validity of the free list.\n size_t free_count \u003d 0;\n for (size_t i \u003d gNextCodeObject; i !\u003d gNumCodeObjects;\n      i \u003d gCodeObjects[i].next_free) {\n   DCHECK_LT(i, gNumCodeObjects);\n   ++free_count;\n   // This check will fail if we encounter a cycle.\n   DCHECK_LE(free_count, gNumCodeObjects);\n }\n\n // Check that all free entries are reachable via the free list.\n size_t free_count2 \u003d 0;\n for (size_t i \u003d 0; i \u003c gNumCodeObjects; ++i) {\n   if (gCodeObjects[i].code_info !\u003d nullptr) {\n     ++free_count2;\n   }\n }\n DCHECK_EQ(free_count, free_count2);",
+      "revId": "5761f8031063dc4c40bd5b00ef2d0f2aba8fd6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b827ad5b_a99a693a",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-26T06:25:17Z",
+      "side": 1,
+      "message": "It would be better to avoid shadowing \u0027i\u0027 here.",
+      "revId": "5761f8031063dc4c40bd5b00ef2d0f2aba8fd6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49e27d65_12b5e93d",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-26T06:25:17Z",
+      "side": 1,
+      "message": "Suggestion: You could do the conditionalisation like this:\n\n#if defined(DEBUG)\n  const bool kEnableDebug \u003d true;\n#else\n  const bool kEnableDebug \u003d false;\n#endif\n...\n  if (kEnableDebug)\n    ValidateCodeObjects();\n  // or check kEnableDebug in ValidateCodeObjects().\n\nThat way you don\u0027t need to use \"#ifdef DEBUG\", and the code will get compile-tested in all builds.",
+      "revId": "5761f8031063dc4c40bd5b00ef2d0f2aba8fd6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe1bfe5d_74a128d5",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-26T06:25:17Z",
+      "side": 1,
+      "message": "Don\u0027t forget to update this comment.",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 17
+      },
+      "revId": "5761f8031063dc4c40bd5b00ef2d0f2aba8fd6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9415d60d_5875ffe0",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-09-26T06:25:17Z",
+      "side": 1,
+      "message": "This should be moved into the MetadataLock block.",
+      "revId": "5761f8031063dc4c40bd5b00ef2d0f2aba8fd6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
