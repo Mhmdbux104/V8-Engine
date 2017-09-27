@@ -539,6 +539,15 @@
   'harness/detachArrayBuffer': [SKIP],
   'harness/detachArrayBuffer-host-detachArrayBuffer': [SKIP],
 
+  # The following tests are invalid due to a spec change
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6861
+  'language/statements/class/async-gen-method-static-yield-star-async-next': [FAIL],
+  'language/expressions/class/async-gen-method-yield-star-async-next': [FAIL],
+  'language/expressions/object/method-definition/async-gen-yield-star-async-next': [FAIL],
+  'language/statements/for-of/iterator-next-reference': [FAIL],
+  'language/expressions/async-generator/named-yield-star-async-next': [FAIL],
+  'language/statements/async-generator/yield-star-async-next': [FAIL],
+
   ############################ SKIPPED TESTS #############################
 
   # These tests take a looong time to run.
