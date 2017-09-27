@@ -36,6 +36,74 @@
     },
     {
       "key": {
+        "uuid": "3c358202_9d96aaf9",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-27T14:34:19Z",
+      "side": 1,
+      "message": "uint8_t eval \u003d ...",
+      "revId": "a3980656bc86d7d459af48407047983b3e66f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abcdfbd_054d4c80",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-27T14:34:19Z",
+      "side": 1,
+      "message": "ByteData::ReadingScope reading_scope(this)",
+      "revId": "a3980656bc86d7d459af48407047983b3e66f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2deb721_9008c075",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-27T14:34:19Z",
+      "side": 1,
+      "message": "that\u0027s already d-checked in ReadUint32",
+      "revId": "a3980656bc86d7d459af48407047983b3e66f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d2d6a75_26a4b946",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-27T14:34:19Z",
+      "side": 1,
+      "message": "that\u0027s already d-checked in ReadUint32",
+      "revId": "a3980656bc86d7d459af48407047983b3e66f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02ca5ce8_d7a49d17",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 6
