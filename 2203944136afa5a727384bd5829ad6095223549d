@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e986b35_bad1a169",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "indent odd here.",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b6b287_9711da9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Trailing line",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c64d97e_61f930e1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Maybe comment here or header that nullptr means out of address space?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a45f0dce_85b5fe16",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4476,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Why is this off?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ef02f4_c2af6770",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "why micro-optimize for the zero reloc case?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37aae2a3_0a0dbf11",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Maybe think about waiting on this until its hooked up?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5211b44f_8f92a492",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "As this purely generic, maybe move to its own .h + .cc ?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b325423d_90bcbf1f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "How about NativeModule?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc34c126_431e77fc",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Why not private?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd30f11d_10282212",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Lookup on WasmHeap is confusing, LookupCode ?",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6247bb3c_2377d354",
+        "filename": "test/unittests/wasm/wasm-heap-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-27T22:58:11Z",
+      "side": 1,
+      "message": "Maybe land the rename as as separate change?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
