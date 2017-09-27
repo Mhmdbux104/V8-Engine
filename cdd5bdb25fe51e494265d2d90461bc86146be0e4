@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d32ae55_0505b770",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-27T14:57:23Z",
+      "side": 1,
+      "message": "Could you add a comment to explaining that we use uint32_t because Wasm code objects cannot be larger than 2GB? Normally intptr_t would be the right thing to use here because it\u0027s a pointer offset, so we should explain why we aren\u0027t doing that.",
+      "revId": "cdd5bdb25fe51e494265d2d90461bc86146be0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c2ab7b_ce041752",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-27T14:57:23Z",
+      "side": 1,
+      "message": "I\u0027m nervous about the possibility of underflow. Maybe add a DCHECK_LE(pc(), base)?",
+      "revId": "cdd5bdb25fe51e494265d2d90461bc86146be0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
