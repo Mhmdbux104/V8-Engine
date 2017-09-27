@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "974a144b_59a52391",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3965,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-27T16:37:25Z",
+      "side": 1,
+      "message": "The operation parameter \u0027Load\u0027 seems unnecessary. Also \u0027Store\u0027 below.",
+      "range": {
+        "startLine": 3965,
+        "startChar": 22,
+        "endLine": 3965,
+        "endChar": 26
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce15f44_952e8c59",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-27T16:37:25Z",
+      "side": 1,
+      "message": "expected\n\nhere and below",
+      "range": {
+        "startLine": 273,
+        "startChar": 13,
+        "endLine": 273,
+        "endChar": 15
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4ea1fb_8e0fadd7",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-27T16:37:25Z",
+      "side": 1,
+      "message": "extra parens\n\nhere and below",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d828d3b9_3f371116",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-27T16:37:25Z",
+      "side": 1,
+      "message": "nit remove space",
+      "range": {
+        "startLine": 391,
+        "startChar": 3,
+        "endLine": 391,
+        "endChar": 4
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
