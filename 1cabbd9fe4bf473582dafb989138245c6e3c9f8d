@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d28df472_1c9466c0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3965,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-27T17:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "974a144b_59a52391",
+      "range": {
+        "startLine": 3965,
+        "startChar": 22,
+        "endLine": 3965,
+        "endChar": 26
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ce15f44_952e8c59",
         "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31da77d5_fd5927bd",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-27T17:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce15f44_952e8c59",
+      "range": {
+        "startLine": 273,
+        "startChar": 13,
+        "endLine": 273,
+        "endChar": 15
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3ffb87d5_d4fd85df",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-27T17:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de4ea1fb_8e0fadd7",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d828d3b9_3f371116",
         "filename": "test/mjsunit/wasm/atomics.js",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844ea492_41effbf1",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-27T17:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d828d3b9_3f371116",
+      "range": {
+        "startLine": 391,
+        "startChar": 3,
+        "endLine": 391,
+        "endChar": 4
+      },
+      "revId": "1cabbd9fe4bf473582dafb989138245c6e3c9f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
