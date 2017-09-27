@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9729adf_376f01d9",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-27T22:51:03Z",
+      "side": 1,
+      "message": "This should be v_ii, store doesn\u0027t return a value.",
+      "revId": "4d3e3e03897ccf55f9b0d79e17155b43a89cc9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
