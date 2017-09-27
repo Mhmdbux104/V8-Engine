@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b089e58d_6369bd88",
+        "filename": "src/compiler/dead-code-elimination.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-27T06:47:35Z",
+      "side": 1,
+      "message": "Nit: This should go into braces.",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "074e5ee0ee7fd94c00b2e8bbc00a33e32562c44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f642f36a_982b6e16",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-27T06:47:35Z",
+      "side": 1,
+      "message": "Sentinal -\u003e Sentinel",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 14
+      },
+      "revId": "074e5ee0ee7fd94c00b2e8bbc00a33e32562c44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d584bd_40292965",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-27T06:47:35Z",
+      "side": 1,
+      "message": "Please explain in a comment what you are doing here (for consistency with the rest of the code here).",
+      "range": {
+        "startLine": 383,
+        "startChar": 8,
+        "endLine": 383,
+        "endChar": 53
+      },
+      "revId": "074e5ee0ee7fd94c00b2e8bbc00a33e32562c44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942b4627_f1b1ff81",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-27T06:47:35Z",
+      "side": 1,
+      "message": "Comment, please.",
+      "range": {
+        "startLine": 557,
+        "startChar": 2,
+        "endLine": 557,
+        "endChar": 45
+      },
+      "revId": "074e5ee0ee7fd94c00b2e8bbc00a33e32562c44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

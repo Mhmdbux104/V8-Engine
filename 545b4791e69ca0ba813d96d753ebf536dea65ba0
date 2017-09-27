@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "562bfc67_8c6068c5",
+        "filename": "src/compiler/dead-code-elimination.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-27T06:47:35Z",
+      "side": 1,
+      "message": "Thanks for updating the comment, this is super-helpful!",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "545b4791e69ca0ba813d96d753ebf536dea65ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
