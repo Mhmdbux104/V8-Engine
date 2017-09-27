@@ -46,6 +46,30 @@
       "revId": "1d84eba14867aba1ec3bb7d970b6421519ac6745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39a6ae95_bb3fd436",
+        "filename": "src/accessors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-27T08:01:57Z",
+      "side": 1,
+      "message": "Done. As discussed offline, I fixed the comment to be less confusing.",
+      "parentUuid": "c072f1d2_2950616a",
+      "range": {
+        "startLine": 1048,
+        "startChar": 7,
+        "endLine": 1048,
+        "endChar": 43
+      },
+      "revId": "1d84eba14867aba1ec3bb7d970b6421519ac6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
