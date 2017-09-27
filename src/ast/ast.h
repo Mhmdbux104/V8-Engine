@@ -646,11 +646,13 @@ class ForInStatement final : public ForEachStatement {
 class ForOfStatement final : public ForEachStatement {
  public:
   void Initialize(Statement* body, Variable* iterator,
-                  Expression* assign_iterator, Expression* next_result,
-                  Expression* result_done, Expression* assign_each) {
+                  Expression* assign_iterator, Expression* assign_next,
+                  Expression* next_result, Expression* result_done,
+                  Expression* assign_each) {
     ForEachStatement::Initialize(body);
     iterator_ = iterator;
     assign_iterator_ = assign_iterator;
+    assign_next_ = assign_next;
     next_result_ = next_result;
     result_done_ = result_done;
     assign_each_ = assign_each;
@@ -664,6 +666,9 @@ class ForOfStatement final : public ForEachStatement {
   Expression* assign_iterator() const {
     return assign_iterator_;
   }
+
+  // iteratorRecord.next = iterator.next
+  Expression* assign_next() const { return assign_next_; }
 
   // result = iterator.next()  // with type check
   Expression* next_result() const {
@@ -681,6 +686,7 @@ class ForOfStatement final : public ForEachStatement {
   }
 
   void set_assign_iterator(Expression* e) { assign_iterator_ = e; }
+  void set_assign_next(Expression* e) { assign_next_ = e; }
   void set_next_result(Expression* e) { next_result_ = e; }
   void set_result_done(Expression* e) { result_done_ = e; }
   void set_assign_each(Expression* e) { assign_each_ = e; }
@@ -698,6 +704,7 @@ class ForOfStatement final : public ForEachStatement {
 
   Variable* iterator_;
   Expression* assign_iterator_;
+  Expression* assign_next_;
   Expression* next_result_;
   Expression* result_done_;
   Expression* assign_each_;
@@ -1648,9 +1655,13 @@ class Property final : public Expression {
 class Call final : public Expression {
  public:
   Expression* expression() const { return expression_; }
+  // if receiver() is non-null, `expression` must be a VariableProxy. This is
+  // used for desugaring due to out-performing Runtime::kInlineCall.
+  Expression* receiver() const { return receiver_; }
   ZoneList<Expression*>* arguments() const { return arguments_; }
 
   void set_expression(Expression* e) { expression_ = e; }
+  void set_receiver(Expression* e) { receiver_ = e; }
 
   // Type feedback information.
   void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
@@ -1692,6 +1703,7 @@ class Call final : public Expression {
        PossiblyEval possibly_eval)
       : Expression(pos, kCall),
         expression_(expression),
+        receiver_(nullptr),
         arguments_(arguments) {
     bit_field_ |=
         IsPossiblyEvalField::encode(possibly_eval == IS_POSSIBLY_EVAL);
@@ -1702,6 +1714,7 @@ class Call final : public Expression {
 
   FeedbackSlot ic_slot_;
   Expression* expression_;
+  Expression* receiver_;
   ZoneList<Expression*>* arguments_;
 };
 
@@ -3196,6 +3209,14 @@ class AstNodeFactory final BASE_EMBEDDED {
   Call* NewCall(Expression* expression, ZoneList<Expression*>* arguments,
                 int pos, Call::PossiblyEval possibly_eval = Call::NOT_EVAL) {
     return new (zone_) Call(expression, arguments, pos, possibly_eval);
+  }
+
+  Call* NewCall(Expression* callee, Expression* receiver,
+                ZoneList<Expression*>* arguments, int pos,
+                Call::PossiblyEval possibly_eval = Call::NOT_EVAL) {
+    Call* call = NewCall(callee, arguments, pos, possibly_eval);
+    call->set_receiver(receiver);
+    return call;
   }
 
   CallNew* NewCallNew(Expression* expression,
