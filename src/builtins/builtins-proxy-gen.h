@@ -16,12 +16,6 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   explicit ProxiesCodeStubAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  void BranchIfAccessorPair(Node* value, Label* if_accessor_pair,
-                            Label* if_not_accessor_pair) {
-    GotoIf(TaggedIsSmi(value), if_not_accessor_pair);
-    Branch(IsAccessorPair(value), if_accessor_pair, if_not_accessor_pair);
-  }
-
   // ES6 section 9.5.8 [[Get]] ( P, Receiver )
   // name should not be an index.
   Node* ProxyGetProperty(Node* context, Node* proxy, Node* name,
@@ -31,6 +25,10 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   // name should not be an index.
   Node* ProxySetProperty(Node* context, Node* proxy, Node* name, Node* value,
                          Node* receiver);
+
+  // ES6 section 9.5.5 [[GetOwnProperty]] ( P )
+  // name should not be an index.
+  Node* ProxyGetOwnPropertyDescriptor(Node* context, Node* proxy, Node* name);
 
  protected:
   void GotoIfRevokedProxy(Node* object, Label* if_proxy_revoked);
@@ -44,6 +42,10 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   void CheckGetSetTrapResult(Node* context, Node* target, Node* proxy,
                              Node* name, Node* trap_result, Label* if_not_found,
                              JSProxy::AccessKind access_kind);
+
+  void CheckGetOwnPropertyTrapResult(Node* context, Node* target,
+                                     Node* target_details, Node* name);
+  Node* IsExtensible(Node* context, Node* object);
 };
 
 }  // namespace internal

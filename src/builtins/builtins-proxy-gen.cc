@@ -478,6 +478,142 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
   ThrowTypeError(context, MessageTemplate::kProxyRevoked, "set");
 }
 
+Node* ProxiesCodeStubAssembler::ProxyGetOwnPropertyDescriptor(Node* context,
+                                                              Node* proxy,
+                                                              Node* name) {
+  CSA_ASSERT(this, IsJSProxy(proxy));
+
+  // 1. Assert: IsPropertyKey(P) is true.
+  CSA_ASSERT(this, TaggedIsNotSmi(name));
+  CSA_ASSERT(this, IsName(name));
+
+  Label throw_proxy_handler_revoked(this, Label::kDeferred),
+      trap_undefined(this), result_invalid(this, Label::kDeferred),
+      continue_checks(this), return_property(this),
+      private_symbol(this, Label::kDeferred);
+
+  GotoIf(IsPrivateSymbol(name), &private_symbol);
+
+  VARIABLE(property, MachineRepresentation::kTagged);
+
+  // 2. Let handler be O.[[ProxyHandler]].
+  Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
+
+  // 3. If handler is null, throw a TypeError exception.
+  GotoIf(IsNull(handler), &throw_proxy_handler_revoked);
+
+  // 4. Assert: Type(handler) is Object.
+  CSA_ASSERT(this, IsJSReceiver(handler));
+
+  // 5. Let target be O.[[ProxyTarget]].
+  Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
+
+  // 6. Let trap be ? GetMethod(handler, "get").
+  // 7. If trap is undefined, then (see 7.a below).
+  Handle<Name> trap_name = factory()->getOwnPropertyDescriptor_string();
+  Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
+
+  // 8. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
+  Node* trap_result_obj = CallJS(
+      CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
+      context, trap, handler, target, name);
+
+  // 9. If Type(trapResultObj) is neither Object nor Undefined,
+  // throw a TypeError exception.
+  GotoIf(TaggedIsSmi(trap_result_obj), &result_invalid);
+  GotoIf(IsUndefined(trap_result_obj), &continue_checks);
+  Branch(IsJSReceiver(trap_result_obj), &continue_checks, &result_invalid);
+
+  BIND(&continue_checks);
+  {
+    // 10. Let targetDesc be ? target.[[GetOwnProperty]](P).
+    Label continuation(this), throw_descr_incompatible(this, Label::kDeferred);
+    Node* target_desc =
+        CallBuiltin(Builtins::kGetOwnPropertyDescriptor, context, target, name);
+    Print("target_desc", target_desc);
+
+    // 11. If trapResultObj is undefined, then (see below).
+    GotoIfNot(IsUndefined(trap_result_obj), &continuation);
+    CheckGetOwnPropertyTrapResult(context, target, target_desc, name);
+
+    BIND(&continuation);
+
+    // 12. Let extensibleTarget be ? IsExtensible(target).
+    Node* target_extensible = IsExtensible(context, target);
+
+    // 13. Let resultDesc be ? ToPropertyDescriptor(trapResultObj).
+    // 14. Call CompletePropertyDescriptor(resultDesc).
+    // TODO(mslekova)
+    Node* result_desc = CallRuntime(Runtime::kCompletePropertyDescriptor,
+                                    context, trap_result_obj);
+
+    // 15. Let valid be IsCompatiblePropertyDescriptor(extensibleTarget,
+    // resultDesc, targetDesc).
+    // TODO(mslekova)
+    Node* valid =
+        CallRuntime(Runtime::kIsCompatiblePropertyDescriptor, context,
+                    target_extensible, result_desc, target_desc, name);
+
+    // 16. If valid is false, throw a TypeError exception.
+    GotoIf(IsUndefined(valid), &throw_descr_incompatible);
+    GotoIfNot(WordEqual(valid, TrueConstant()), &throw_descr_incompatible);
+
+    Label bind_result(this), check_target_desc(this, Label::kDeferred),
+        throw_target_desc_undefined(this, Label::kDeferred);
+
+    // 17. If resultDesc.[[Configurable]] is false, then
+    BranchIfToBooleanIsTrue(
+        GetProperty(context, result_desc, StringConstant("configurable")),
+        &bind_result, &check_target_desc);
+
+    // 17.a. If targetDesc is undefined or targetDesc.[[Configurable]] is true,
+    // then
+    BIND(&check_target_desc);
+    GotoIf(IsUndefined(target_desc), &throw_target_desc_undefined);
+    BranchIfToBooleanIsTrue(
+        GetProperty(context, target_desc, StringConstant("configurable")),
+        &throw_target_desc_undefined, &bind_result);
+
+    // 17.a.i. Throw a TypeError exception.
+    BIND(&throw_target_desc_undefined);
+    ThrowTypeError(context,
+                   MessageTemplate::kProxyGetOwnPropertyDescriptorUndefined,
+                   name);
+
+    // 18. Return resultDesc.
+    BIND(&bind_result);
+    property.Bind(result_desc);
+    Goto(&return_property);
+
+    BIND(&throw_descr_incompatible);
+    ThrowTypeError(context,
+                   MessageTemplate::kProxyGetOwnPropertyDescriptorIncompatible,
+                   name);
+  }
+
+  BIND(&trap_undefined);
+  {
+    // 7.a. Return ? target.[[GetOwnProperty]](P).
+    property.Bind(CallBuiltin(Builtins::kGetOwnPropertyDescriptor, context,
+                              target, name));
+    Goto(&return_property);
+  }
+
+  BIND(&private_symbol);
+  // TODO(mslekova): maybe pass language mode
+  Return(UndefinedConstant());
+
+  BIND(&throw_proxy_handler_revoked);
+  ThrowTypeError(context, MessageTemplate::kProxyRevoked, "getOwnProperty");
+
+  BIND(&result_invalid);
+  ThrowTypeError(context,
+                 MessageTemplate::kProxyGetOwnPropertyDescriptorInvalid, name);
+
+  BIND(&return_property);
+  return property.value();
+}
+
 void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
     Node* context, Node* target, Node* proxy, Node* name, Node* trap_result,
     Label* check_passed, JSProxy::AccessKind access_kind) {
@@ -614,6 +750,79 @@ void ProxiesCodeStubAssembler::CheckHasTrapResult(Node* context, Node* target,
 
   BIND(&throw_non_extensible);
   { ThrowTypeError(context, MessageTemplate::kProxyHasNonExtensible, name); }
+}
+
+void ProxiesCodeStubAssembler::CheckGetOwnPropertyTrapResult(
+    Node* context, Node* target, Node* target_details, Node* name) {
+  Label throw_target_not_extensible(this, Label::kDeferred),
+      throw_target_desc_nonconf(this, Label::kDeferred), return_undefined(this),
+      continuation(this);
+  // 11.a. If targetDesc is undefined, return undefined.
+  GotoIf(IsUndefined(target_details), &return_undefined);
+
+  // 11.b. If targetDesc.[[Configurable]] is false, throw a TypeError exception.
+  BranchIfToBooleanIsTrue(
+      GetProperty(context, target_details, StringConstant("configurable")),
+      &continuation, &throw_target_desc_nonconf);
+
+  BIND(&continuation);
+  {
+    // 11.c. Let extensibleTarget be ? IsExtensible(target).
+    Node* extensible_target = IsExtensible(context, target);
+    Branch(WordEqual(extensible_target, TrueConstant()), &return_undefined,
+           &throw_target_not_extensible);
+
+    // 11.d. Assert: Type(extensibleTarget) is Boolean.
+    // 11.e. If extensibleTarget is false, throw a TypeError exception.
+    // 11.f. Return undefined.
+  }
+
+  BIND(&return_undefined);
+  Return(UndefinedConstant());
+
+  BIND(&throw_target_not_extensible);
+  ThrowTypeError(context,
+                 MessageTemplate::kProxyGetOwnPropertyDescriptorNonExtensible,
+                 name);
+
+  BIND(&throw_target_desc_nonconf);
+  ThrowTypeError(context,
+                 MessageTemplate::kProxyGetOwnPropertyDescriptorNonConfigurable,
+                 name);
+}
+
+Node* ProxiesCodeStubAssembler::IsExtensible(Node* context, Node* object) {
+  VARIABLE(target_extensible, MachineRepresentation::kTagged);
+
+  Label if_jsobject(this), if_proxy(this), return_result(this);
+
+  Branch(IsJSProxy(object), &if_proxy, &if_jsobject);
+
+  BIND(&if_proxy);
+  {
+    target_extensible.Bind(
+        CallRuntime(Runtime::kIsExtensible, context, object));
+    Goto(&return_result);
+  }
+
+  BIND(&if_jsobject);
+  {
+    Node* map = LoadMap(object);
+    Label bind_true(this), bind_false(this);
+
+    Branch(IsExtensibleMap(map), &bind_true, &bind_false);
+
+    BIND(&bind_true);
+    target_extensible.Bind(TrueConstant());
+    Goto(&return_result);
+
+    BIND(&bind_false);
+    target_extensible.Bind(FalseConstant());
+    Goto(&return_result);
+  }
+
+  BIND(&return_result);
+  return target_extensible.value();
 }
 
 }  // namespace internal

@@ -40,6 +40,8 @@ var proxy_without_handler = new Proxy(target, {});
 
 // Checking basic functionality:
 
+print('------------');
+%DebugPrint(Object.getOwnPropertyDescriptor(proxy, "configurable"));
 assertEquals(configurable_desc,
              Object.getOwnPropertyDescriptor(proxy, "configurable"));
 assertEquals(nonconfigurable_desc,
