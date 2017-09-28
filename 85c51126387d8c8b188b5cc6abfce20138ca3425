@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd12de4_c2ff0155",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-28T13:25:33Z",
+      "side": 1,
+      "message": "nit: s/ic/IC/ here and throughout the file for consistency.",
+      "range": {
+        "startLine": 970,
+        "startChar": 41,
+        "endLine": 970,
+        "endChar": 43
+      },
+      "revId": "85c51126387d8c8b188b5cc6abfce20138ca3425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
