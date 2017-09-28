@@ -492,6 +492,11 @@ void AstTraversalVisitor<Subclass>::VisitGetIterator(GetIterator* expr) {
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitIteratorNext(IteratorNext* expr) {
+  PROCESS_EXPRESSION(expr);
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitGetTemplateObject(
     GetTemplateObject* expr) {
   PROCESS_EXPRESSION(expr);
