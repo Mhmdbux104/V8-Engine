@@ -16,6 +16,24 @@
       "revId": "4d3e3e03897ccf55f9b0d79e17155b43a89cc9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f1134c2_3974174b",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-09-28T01:20:16Z",
+      "side": 1,
+      "message": "I\u0027ve mimicked what we do for regular stores here, which is wrong, but adding a separate v_ii signature type + additional fixing up to make it work for regular stores as well as atomic stores doesn\u0027t work yet. I\u0027m working on a follow up CL to fix up the signature types, and another to clean up the decode flow for atomic ops. Regarding the signature issue, there\u0027s a default assumption somewhere that crashes when building the nodes with void return types that I\u0027m still debugging. I\u0027d like to scope this CL down to just the Load/Store implementation. I\u0027ve fixed the return flow for stores for now to get rid of the kExprDrops in the test.",
+      "parentUuid": "c9729adf_376f01d9",
+      "revId": "4d3e3e03897ccf55f9b0d79e17155b43a89cc9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
