@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2276035a_07998976",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-28T05:30:47Z",
+      "side": 1,
+      "message": "Same thing here: looks like the only difference to DecodeAtomicOpcode below is that this doesn\u0027t have a result. Probably is simpler to set result to nullptr for store instructions below instead.",
+      "revId": "c1f20b2502c80cfe1263a63b0039a51a3465bb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db40192f_80d934ac",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-28T05:30:47Z",
+      "side": 1,
+      "message": "Since AtomicStoreOp is the same as AtomicOp, just without the last line, can you just pass in a nullptr result to AtomicOp instead of adding this function?",
+      "revId": "c1f20b2502c80cfe1263a63b0039a51a3465bb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
