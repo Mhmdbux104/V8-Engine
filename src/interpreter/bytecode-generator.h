@@ -141,11 +141,21 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void BuildAwait(int suspend_id);
 
+  struct IteratorRecord {
+    explicit IteratorRecord(Register iter_reg) : iterator(iter_reg) {}
+    Register iterator;
+    Register next;
+  };
   void BuildGetIterator(Expression* iterable, IteratorType hint,
                         FeedbackSlot load_slot, FeedbackSlot call_slot,
                         FeedbackSlot async_load_slot,
                         FeedbackSlot async_call_slot);
-
+  void BuildGetIteratorRecord(IteratorRecord& record, Expression* iterable,
+                              IteratorType hint, FeedbackSlot load_slot,
+                              FeedbackSlot call_slot,
+                              FeedbackSlot async_load_slot,
+                              FeedbackSlot async_call_slot,
+                              FeedbackSlot load_next_slot);
   void AllocateTopLevelRegisters();
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
