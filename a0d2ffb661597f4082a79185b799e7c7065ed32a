@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "003f6c84_b03a451d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-28T12:36:44Z",
+      "side": 0,
+      "message": "Why did you move this definition? Isn\u0027t it part of the static representation of a wasm module, hence it belongs in this header?",
+      "revId": "a0d2ffb661597f4082a79185b799e7c7065ed32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

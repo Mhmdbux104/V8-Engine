@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c99812f_eab53635",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-28T12:36:44Z",
+      "side": 1,
+      "message": "Hm, since declaration and definition of this class is now in the same file anyway, does it make sense to inline the definitions? Not totally sure about this, but I think I have a slight preference for inlining it.",
+      "revId": "9ef3944dd6b6e070a9f930f76e55528896fc733f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
