@@ -4,9 +4,26 @@
 
 #include "src/wasm/wasm-heap.h"
 
+#include "src/assembler-inl.h"
+#include "src/base/atomic-utils.h"
+#include "src/base/macros.h"
+#include "src/base/platform/platform.h"
+#include "src/codegen.h"
+#include "src/disassembler.h"
+#include "src/globals.h"
+#include "src/objects-inl.h"
+#include "src/wasm/wasm-module.h"
+#include "src/wasm/wasm-objects.h"
+
 namespace v8 {
 namespace internal {
 namespace wasm {
+
+namespace {
+size_t native_module_ids = 0;
+const size_t kWasmGrowFactor = 3;
+
+}  // namespace
 
 DisjointAllocationPool::DisjointAllocationPool(Address start, Address end) {
   ranges_.push_back({start, end});
@@ -94,6 +111,168 @@ DisjointAllocationPool DisjointAllocationPool::Extract(size_t size,
     return {};
   }
   return ret;
+}
+
+NativeModule::NativeModule(const WasmModule* module,
+                           DisjointAllocationPool&& mem, WasmHeap* heap)
+    : instance_id(native_module_ids++),
+      module_(module),
+      code_table_(
+          std::make_unique<WasmCode* []>(module->num_declared_functions)),
+      import_table_(
+          std::make_unique<Address[]>(module->num_imported_functions)),
+      free_memory_(std::move(mem)),
+      wasm_heap_(heap) {
+  owned_code_.reserve(module->functions.size());
+}
+
+const Vector<WasmCode*> NativeModule::declared_code() const {
+  return {code_table_.get(), module_->num_declared_functions};
+}
+
+Address NativeModule::GetAddress(uint32_t index) const {
+  return index < module_->num_imported_functions
+             ? import_table_[index]
+             : code_table_.get()[index - module_->num_imported_functions]
+                   ->instructions()
+                   .start();
+}
+
+void NativeModule::AddOwnedCode(std::unique_ptr<WasmCode>&& code) {
+  DCHECK(code);
+  auto insert_before = std::upper_bound(owned_code_.begin(), owned_code_.end(),
+                                        code, owned_code_comparer_);
+  owned_code_.insert(insert_before, std::move(code));
+}
+
+WasmCode* NativeModule::AddCode(const CodeDesc& desc, uint32_t index) {
+  Address executable_buffer = AllocateForCode(desc.instr_size);
+  if (!executable_buffer) return nullptr;
+
+  memcpy(executable_buffer, desc.buffer, desc.instr_size);
+  std::unique_ptr<byte[]> reloc_info;
+  if (desc.reloc_size) {
+    reloc_info.reset(new byte[desc.reloc_size]);
+    memcpy(reloc_info.get(), desc.buffer + desc.buffer_size - desc.reloc_size,
+           desc.reloc_size);
+  }
+  std::unique_ptr<WasmCode> code(
+      new WasmCode({executable_buffer, static_cast<size_t>(desc.instr_size)},
+                   std::move(reloc_info), static_cast<size_t>(desc.reloc_size),
+                   this, index, WasmCode::Function));
+
+  WasmCode* ret = code.get();
+  AddOwnedCode(std::move(code));
+  code_table_.get()[index - module_->num_imported_functions] = ret;
+  return ret;
+}
+
+Address NativeModule::AllocateForCode(size_t size) {
+  DisjointAllocationPool mem = free_memory_.Allocate(size);
+  if (mem.IsEmpty()) {
+    free_memory_.Merge(wasm_heap_->RequestMoreMemory(this, size));
+    mem = free_memory_.Allocate(size);
+    if (mem.IsEmpty()) return nullptr;
+  }
+  Address ret = mem.ranges().front().first;
+  allocated_memory_.Merge(std::move(mem));
+  return ret;
+}
+
+WasmCode* NativeModule::Lookup(Address pc) {
+  if (owned_code_.empty()) return nullptr;
+  // Make a fake WasmCode temp, to look into owned_code_
+  std::unique_ptr<WasmCode> temp(new WasmCode(pc));
+  auto iter = std::upper_bound(owned_code_.begin(), owned_code_.end(), temp,
+                               owned_code_comparer_);
+  if (iter == owned_code_.begin()) return nullptr;
+  --iter;
+  WasmCode* candidate = (*iter).get();
+  DCHECK_NOT_NULL(candidate);
+  if (candidate->instructions().start() <= pc &&
+      pc < candidate->instructions().start() +
+               candidate->instructions().size()) {
+    return candidate;
+  }
+  return nullptr;
+}
+
+NativeModule::~NativeModule() {
+  free_memory_.Merge(std::move(allocated_memory_));
+  wasm_heap_->OnCleanup(this);
+}
+
+WasmHeap::WasmHeap(VirtualMemory* vmem)
+    : free_memory_(reinterpret_cast<Address>(vmem->address()),
+                   reinterpret_cast<Address>(vmem->end())) {
+  vmem_.TakeControl(vmem);
+}
+
+DisjointAllocationPool WasmHeap::RequestMoreMemory(NativeModule* native_module,
+                                                   size_t min_size) {
+  size_t size = RoundUp(min_size, base::OS::AllocateAlignment());
+  DisjointAllocationPool mem = free_memory_.AllocatePool(size);
+  if (!mem.IsEmpty()) {
+    CommitAndAssignRanges(mem, native_module);
+  }
+  return mem;
+}
+
+void WasmHeap::CommitAndAssignRanges(const DisjointAllocationPool& mem,
+                                     NativeModule* native_module) {
+  for (auto& range : mem.ranges()) {
+    lookup_map_.insert(
+        std::make_pair(reinterpret_cast<Address>(range.first),
+                       std::make_pair(reinterpret_cast<Address>(range.second),
+                                      native_module)));
+    vmem_.Commit(range.first, range.second - range.first, true);
+  }
+}
+
+std::unique_ptr<NativeModule> WasmHeap::NewNativeModule(
+    const WasmModule* module) {
+  size_t code_size = 0;
+  for (const WasmFunction& fct : module->functions) {
+    code_size += fct.code.length();
+  }
+  code_size *= kWasmGrowFactor;
+  code_size = RoundUp(code_size, base::OS::AllocateAlignment());
+  DisjointAllocationPool mem = free_memory_.AllocatePool(code_size);
+  if (!mem.IsEmpty()) {
+    std::unique_ptr<NativeModule> ret(
+        new NativeModule(module, std::move(mem), this));
+    CommitAndAssignRanges(ret->free_memory_, ret.get());
+    return ret;
+  }
+
+  return nullptr;
+}
+
+void WasmHeap::OnCleanup(NativeModule* native_module) {
+  for (auto& range : native_module->free_memory_.ranges()) {
+    lookup_map_.erase(range.first);
+  }
+  for (auto range : native_module->free_memory_.ranges()) {
+    vmem_.Uncommit(range.first, range.second - range.first);
+  }
+  free_memory_.Merge(std::move(native_module->free_memory_));
+}
+
+WasmCode* WasmHeap::LookupCode(Address pc) const {
+  if (lookup_map_.empty()) return nullptr;
+
+  auto iter = lookup_map_.upper_bound(pc);
+  if (iter == lookup_map_.begin()) return nullptr;
+  --iter;
+  Address range_start = iter->first;
+  Address range_end = iter->second.first;
+  NativeModule* candidate = iter->second.second;
+
+  DCHECK_NOT_NULL(candidate);
+  if (range_start <= pc && pc < range_end) {
+    return candidate->Lookup(pc);
+  }
+  return nullptr;
 }
 
 }  // namespace wasm
