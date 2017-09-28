@@ -38,7 +38,7 @@ class DetachableVector {
   // Clear our reference to the backing store. Does not delete it!
   void detach() { vector_ = nullptr; }
 
-  T& at(size_t i) const { return vector_->at(i); }
+  T& at(typename std::vector<T>::size_type i) const { return vector_->at(i); }
 
   T& back() const { return vector_->back(); }
 
@@ -46,7 +46,7 @@ class DetachableVector {
 
   void pop_back() { vector_->pop_back(); }
 
-  size_t size() const {
+  typename std::vector<T>::size_type size() const {
     if (vector_) return vector_->size();
     return 0;
   }
