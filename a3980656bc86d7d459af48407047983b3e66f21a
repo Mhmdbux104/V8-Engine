@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "72f261ae_1b27a277",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-28T08:48:24Z",
+      "side": 1,
+      "message": "uint8_t",
+      "revId": "a3980656bc86d7d459af48407047983b3e66f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c358202_9d96aaf9",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 6
