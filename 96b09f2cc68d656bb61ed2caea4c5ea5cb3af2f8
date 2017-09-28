@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebc24ca0_9859aa17",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-28T05:10:01Z",
+      "side": 1,
+      "message": "Maybe there\u0027s a less hackish way that I could make this a CallProperty0 with a specific receiver, instead of adding a \"receiver\" field to the Call AST node?",
+      "revId": "96b09f2cc68d656bb61ed2caea4c5ea5cb3af2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
