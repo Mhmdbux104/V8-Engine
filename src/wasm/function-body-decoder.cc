@@ -463,6 +463,13 @@ class WasmGraphBuildingInterface {
     if (result) result->node = node;
   }
 
+  void AtomicStoreOp(Decoder* decoder, WasmOpcode opcode, Vector<Value> args,
+                     const MemoryAccessOperand<true>& operand) {
+    TFNode** inputs = GetNodes(args);
+    BUILD(AtomicOp, opcode, inputs, operand.alignment, operand.offset,
+          decoder->position());
+  }
+
  private:
   SsaEnv* ssa_env_;
   TFBuilder* builder_;
