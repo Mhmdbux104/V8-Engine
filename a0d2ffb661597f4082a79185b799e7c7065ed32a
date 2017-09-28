@@ -16,6 +16,24 @@
       "revId": "a0d2ffb661597f4082a79185b799e7c7065ed32a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd3b696_c1e51ec7",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-28T13:04:46Z",
+      "side": 0,
+      "message": "I see it as a lower level concept, like the decoder. It is used in wasm-objects.h, which I wanted to decouple from wasm-module.h. decoder.h isn\u0027t the optimal place for it, but overall this reduces the amount of includes needed to use wasm-objects.h.",
+      "parentUuid": "003f6c84_b03a451d",
+      "revId": "a0d2ffb661597f4082a79185b799e7c7065ed32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

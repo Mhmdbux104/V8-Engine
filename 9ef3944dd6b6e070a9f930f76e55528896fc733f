@@ -16,6 +16,24 @@
       "revId": "9ef3944dd6b6e070a9f930f76e55528896fc733f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1df654_8a65dc64",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-28T13:04:46Z",
+      "side": 1,
+      "message": "I do as well, but I decided that we can do all of this inlining in a follow up CL. I only inlined the very simplest classes in this CL.",
+      "parentUuid": "9c99812f_eab53635",
+      "revId": "9ef3944dd6b6e070a9f930f76e55528896fc733f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
