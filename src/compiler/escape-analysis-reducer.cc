@@ -31,6 +31,8 @@ EscapeAnalysisReducer::EscapeAnalysisReducer(
       object_id_cache_(zone),
       node_cache_(jsgraph->graph(), zone),
       arguments_elements_(zone),
+      object_allocations_(zone),
+      object_phis_(zone),
       zone_(zone) {}
 
 Node* EscapeAnalysisReducer::MaybeGuard(Node* original, Node* replacement) {
@@ -56,9 +58,14 @@ Node* SkipTypeGuards(Node* node) {
   return node;
 }
 
+FieldAccess FieldAccessFor(int offset, MachineType machine_type) {
+  return {kTaggedBase, offset,       MaybeHandle<Name>(), MaybeHandle<Map>(),
+          Type::Any(), machine_type, kFullWriteBarrier};
+}
+
 }  // namespace
 
-Node* EscapeAnalysisReducer::ObjectIdNode(const VirtualObject* vobject) {
+Node* EscapeAnalysisReducer::ObjectIdNode(VirtualObject* vobject) {
   VirtualObject::Id id = vobject->id();
   if (id >= object_id_cache_.size()) object_id_cache_.resize(id + 1);
   if (!object_id_cache_[id]) {
@@ -67,6 +74,83 @@ Node* EscapeAnalysisReducer::ObjectIdNode(const VirtualObject* vobject) {
     object_id_cache_[id] = node;
   }
   return object_id_cache_[id];
+}
+
+// Get a node representing the materialized object for the specified effect
+// input edge of {location}.
+Node* EscapeAnalysisReducer::MaterializedObjectForEffectEdge(
+    VirtualObject* vobject, Node* node, int effect_input) {
+  Node* original_input =
+      analysis_result().OriginalEffectInput(node, effect_input);
+  Materialization materialzed_at_input =
+      analysis_result().MaterializationOf(vobject, original_input);
+  if (materialzed_at_input != Materialization::Dematerialized()) {
+    Node* materialization_location;
+    bool success =
+        materialzed_at_input.IsMaterialized(&materialization_location);
+    CHECK(success);
+    return MaterializedObjectAfterNode(vobject, materialization_location);
+  }
+  DCHECK_EQ(Materialization::Materialized(node),
+            analysis_result().MaterializationOf(vobject, node));
+  Node*& result =
+      object_allocations_[std::make_tuple(vobject, node, effect_input)];
+  if (result) return result;
+  Graph* graph = jsgraph()->graph();
+  CommonOperatorBuilder* common = jsgraph()->common();
+  result = graph->NewNode(common->Dead());
+  Node* effect = NodeProperties::GetEffectInput(node, effect_input);
+  Node* control = NodeProperties::GetControlInput(node);
+  if (node->opcode() == IrOpcode::kEffectPhi)
+    control = NodeProperties::GetControlInput(control, effect_input);
+  effect = graph->NewNode(
+      common->BeginRegion(RegionObservability::kNotObservable), effect);
+  Node* allocation = effect =
+      graph->NewNode(vobject->allocation()->op(),
+                     vobject->allocation()->InputAt(0), effect, control);
+  Type* type = NodeProperties::GetType(vobject->allocation());
+  NodeProperties::SetType(allocation, type);
+  for (int offset = 0; offset < vobject->size(); offset += kPointerSize) {
+    if (FieldState field = analysis_result().GetVirtualObjectField(
+            vobject, offset, original_input)) {
+      if (field.node->opcode() != IrOpcode::kDead) {
+        DCHECK_NE(field.machine_type, MachineType::None());
+        effect = graph->NewNode(jsgraph()->simplified()->StoreField(
+                                    FieldAccessFor(offset, field.machine_type)),
+                                allocation, field.node, effect, control);
+      }
+    }
+  }
+  result->AppendInput(graph->zone(), allocation);
+  result->AppendInput(graph->zone(), effect);
+  NodeProperties::SetType(result, type);
+  NodeProperties::ChangeOp(result, common->FinishRegion());
+  effect = result;
+  NodeProperties::ReplaceEffectInput(node, effect, effect_input);
+  return result;
+}
+
+Node* EscapeAnalysisReducer::MaterializedObjectAfterNode(VirtualObject* vobject,
+                                                         Node* node) {
+  int effect_inputs = node->op()->EffectInputCount();
+  DCHECK_GE(effect_inputs, 1);
+  if (effect_inputs == 1) {
+    return MaterializedObjectForEffectEdge(vobject, node, 0);
+  }
+  DCHECK_EQ(IrOpcode::kEffectPhi, node->opcode());
+  Node*& phi = object_phis_[std::make_pair(vobject, node)];
+  if (phi) return phi;
+  // A sentinel node to make the recursion terminate.
+  phi = jsgraph()->graph()->NewNode(jsgraph()->common()->Dead());
+  for (int i = 0; i < effect_inputs; ++i) {
+    phi->AppendInput(jsgraph()->zone(),
+                     MaterializedObjectForEffectEdge(vobject, node, i));
+  }
+  NodeProperties::SetType(phi, Type::Any());
+  NodeProperties::ChangeOp(
+      phi, jsgraph()->common()->Phi(MachineRepresentation::kTaggedPointer,
+                                    effect_inputs));
+  return phi;
 }
 
 Reduction EscapeAnalysisReducer::Reduce(Node* node) {
@@ -80,11 +164,10 @@ Reduction EscapeAnalysisReducer::Reduce(Node* node) {
     RelaxEffectsAndControls(node);
     return Replace(replacement);
   }
-
   switch (node->opcode()) {
     case IrOpcode::kAllocate: {
-      const VirtualObject* vobject = analysis_result().GetVirtualObject(node);
-      if (vobject && !vobject->HasEscaped()) {
+      if (VirtualObject* vobject =
+              analysis_result().GetVirtualObject(node, node)) {
         RelaxEffectsAndControls(node);
       }
       return NoChange();
@@ -100,15 +183,11 @@ Reduction EscapeAnalysisReducer::Reduce(Node* node) {
     case IrOpcode::kNewArgumentsElements:
       arguments_elements_.insert(node);
       return NoChange();
-    default: {
-      // TODO(sigurds): Change this to GetFrameStateInputCount once
-      // it is working. For now we use EffectInputCount > 0 to determine
-      // whether a node might have a frame state input.
-      if (node->op()->EffectInputCount() > 0) {
-        ReduceFrameStateInputs(node);
+    default:
+      if (node->op()->EffectInputCount() == 1) {
+        ReplaceInputs(node);
       }
       return NoChange();
-    }
   }
 }
 
@@ -117,7 +196,7 @@ Reduction EscapeAnalysisReducer::Reduce(Node* node) {
 class Deduplicator {
  public:
   explicit Deduplicator(Zone* zone) : is_duplicate_(zone) {}
-  bool SeenBefore(const VirtualObject* vobject) {
+  bool SeenBefore(VirtualObject* vobject) {
     VirtualObject::Id id = vobject->id();
     if (id >= is_duplicate_.size()) {
       is_duplicate_.resize(id + 1);
@@ -131,14 +210,23 @@ class Deduplicator {
   ZoneVector<bool> is_duplicate_;
 };
 
-void EscapeAnalysisReducer::ReduceFrameStateInputs(Node* node) {
-  DCHECK_GE(node->op()->EffectInputCount(), 1);
-  for (int i = 0; i < node->InputCount(); ++i) {
-    Node* input = node->InputAt(i);
+void EscapeAnalysisReducer::ReplaceInputs(Node* node) {
+  TRACE("ReplaceInputs(%s#%d)\n", node->op()->mnemonic(), node->id());
+  DCHECK_EQ(1, node->op()->EffectInputCount());
+  Node* effect_input = analysis_result().OriginalEffectInput(node, 0);
+  for (Edge edge : node->input_edges()) {
+    Node* input = edge.to();
     if (input->opcode() == IrOpcode::kFrameState) {
       Deduplicator deduplicator(zone());
       if (Node* ret = ReduceDeoptState(input, node, &deduplicator)) {
-        node->ReplaceInput(i, ret);
+        node->ReplaceInput(edge.index(), ret);
+      }
+    } else if (NodeProperties::IsValueEdge(edge) ||
+               NodeProperties::IsContextEdge(edge)) {
+      if (VirtualObject* vobject =
+              analysis_result().GetVirtualObject(input, effect_input)) {
+        node->ReplaceInput(edge.index(),
+                           MaterializedObjectForEffectEdge(vobject, node, 0));
       }
     }
   }
@@ -167,16 +255,16 @@ Node* EscapeAnalysisReducer::ReduceDeoptState(Node* node, Node* effect,
                                  i);
     }
     return new_node.Get();
-  } else if (const VirtualObject* vobject =
-                 analysis_result().GetVirtualObject(SkipTypeGuards(node))) {
-    if (vobject->HasEscaped()) return node;
+  } else if (VirtualObject* vobject = analysis_result().GetVirtualObject(
+                 SkipTypeGuards(node), effect)) {
     if (deduplicator->SeenBefore(vobject)) {
       return ObjectIdNode(vobject);
     } else {
       std::vector<Node*> inputs;
       for (int offset = 0; offset < vobject->size(); offset += kPointerSize) {
-        Node* field =
-            analysis_result().GetVirtualObjectField(vobject, offset, effect);
+        Node* field = analysis_result()
+                          .GetVirtualObjectField(vobject, offset, effect)
+                          .node;
         CHECK_NOT_NULL(field);
         if (field != jsgraph()->Dead()) {
           inputs.push_back(ReduceDeoptState(field, effect, deduplicator));
@@ -198,13 +286,10 @@ void EscapeAnalysisReducer::VerifyReplacement() const {
   AllNodes all(zone(), jsgraph()->graph());
   for (Node* node : all.reachable) {
     if (node->opcode() == IrOpcode::kAllocate) {
-      if (const VirtualObject* vobject =
-              analysis_result().GetVirtualObject(node)) {
-        if (!vobject->HasEscaped()) {
-          V8_Fatal(__FILE__, __LINE__,
-                   "Escape analysis failed to remove node %s#%d\n",
-                   node->op()->mnemonic(), node->id());
-        }
+      if (analysis_result().GetVirtualObject(node, node)) {
+        V8_Fatal(__FILE__, __LINE__,
+                 "Escape analysis failed to remove node %s#%d\n",
+                 node->op()->mnemonic(), node->id());
       }
     }
   }
