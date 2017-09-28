@@ -498,7 +498,6 @@ using WasmInstanceMap =
 
 Handle<Code> UnwrapExportOrCompileImportWrapper(
     Isolate* isolate, int index, FunctionSig* sig, Handle<JSReceiver> target,
-    Handle<String> module_name, MaybeHandle<String> import_name,
     ModuleOrigin origin, WasmInstanceMap* imported_instances,
     Handle<FixedArray> js_imports_table) {
   WasmFunction* other_func = GetWasmFunctionForExport(isolate, target);
@@ -514,8 +513,7 @@ Handle<Code> UnwrapExportOrCompileImportWrapper(
   }
   // No wasm function or being debugged. Compile a new wrapper for the new
   // signature.
-  return compiler::CompileWasmToJSWrapper(isolate, target, sig, index,
-                                          module_name, import_name, origin,
+  return compiler::CompileWasmToJSWrapper(isolate, target, sig, index, origin,
                                           js_imports_table);
 }
 
@@ -1412,8 +1410,8 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
 
         Handle<Code> import_code = UnwrapExportOrCompileImportWrapper(
             isolate_, index, module_->functions[import.index].sig,
-            Handle<JSReceiver>::cast(value), module_name, import_name,
-            module_->origin(), &imported_wasm_instances, js_imports_table);
+            Handle<JSReceiver>::cast(value), module_->origin(),
+            &imported_wasm_instances, js_imports_table);
         if (import_code.is_null()) {
           ReportLinkError("imported function does not match the expected type",
                           index, module_name, import_name);
