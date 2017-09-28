@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "49accd75_a507f1d6",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f338275_66902a57",
+      "range": {
+        "startLine": 1915,
+        "startChar": 30,
+        "endLine": 1915,
+        "endChar": 40
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac8982f_e7a38c5b",
         "filename": "test/cctest/compiler/code-assembler-tester.h",
         "patchSetId": 3
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "eac8982f_e7a38c5b",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db48e0d5_97409961",
+        "filename": "test/cctest/compiler/code-assembler-tester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "853f7dd8_92c6704b",
       "range": {
         "startLine": 43,
         "startChar": 2,
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "23d4f9bf_672211cb",
+        "filename": "test/cctest/compiler/code-assembler-tester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2a2daf9_4dc6e0fb",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4302411f_49efe1df",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 3
@@ -196,6 +268,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "4302411f_49efe1df",
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc01a6b2_9e64cdfc",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9946773e_d7cb7664",
       "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -237,6 +327,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "f8df538d_606aac68",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ec43bf_453b43c0",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "456b9183_86b359c3",
       "range": {
         "startLine": 74,
         "startChar": 22,
@@ -367,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "bb5674c8_a07559a2",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf026386_d43e6d08",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3511aedc_ee5982f8",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 3
@@ -402,6 +540,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "3511aedc_ee5982f8",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 42
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aa344b9_7f90945d",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4148263_69efebed",
       "range": {
         "startLine": 301,
         "startChar": 4,
@@ -461,6 +623,30 @@
     },
     {
       "key": {
+        "uuid": "52c21f8d_4ba16e95",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8642fe0_8953c761",
+      "range": {
+        "startLine": 314,
+        "startChar": 24,
+        "endLine": 314,
+        "endChar": 44
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74ad6c1a_09ad5580",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 3
@@ -508,6 +694,30 @@
     },
     {
       "key": {
+        "uuid": "6e9fb696_ac25c8b1",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Done. I\u0027ve changed the comment to say \"Smi\" to avoid confusion.",
+      "parentUuid": "147ab2cd_7de4cf86",
+      "range": {
+        "startLine": 370,
+        "startChar": 45,
+        "endLine": 370,
+        "endChar": 51
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1b63f6_6580836c",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 3
@@ -528,6 +738,30 @@
       "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3293325d_0fab09de",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-09-28T15:54:26Z",
+      "side": 1,
+      "message": "Yes, as far as I can tell the code generator may allocate a new HeapNumber and place its address in a general purpose slot or register. However, while I can see cases in JavaScript where we move a Float64 constant to a tagged location, because a `NumberConstant(...)` node lowers to a Float64 constant, I\u0027m not sure about Float32.",
+      "parentUuid": "0a1b63f6_6580836c",
+      "range": {
+        "startLine": 379,
+        "startChar": 4,
+        "endLine": 381,
+        "endChar": 20
+      },
+      "revId": "2486f5994c6c755a8b8b1b38b761409559ba1ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
