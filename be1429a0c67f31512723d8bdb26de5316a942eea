@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d2eaba2_f3c6a499",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-28T09:17:32Z",
+      "side": 1,
+      "message": "You don\u0027t need this builder, and it adds a bit of overhead. Just use \"new (jsgraph()-\u003ezone()) MachineSignature sig(0, 0, nullptr);\".",
+      "revId": "be1429a0c67f31512723d8bdb26de5316a942eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
