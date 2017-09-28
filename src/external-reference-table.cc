@@ -215,6 +215,10 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
       "wasm::word32_popcnt");
   Add(ExternalReference::wasm_word64_popcnt(isolate).address(),
       "wasm::word64_popcnt");
+  Add(ExternalReference::wasm_set_thread_in_wasm_flag(isolate).address(),
+      "wasm::set_thread_in_wasm_flag");
+  Add(ExternalReference::wasm_clear_thread_in_wasm_flag(isolate).address(),
+      "wasm::clear_thread_in_wasm_flag");
   Add(ExternalReference::f64_acos_wrapper_function(isolate).address(),
       "f64_acos_wrapper");
   Add(ExternalReference::f64_asin_wrapper_function(isolate).address(),
