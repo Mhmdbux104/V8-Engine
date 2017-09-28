@@ -238,28 +238,26 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
 
   DisallowHeapAllocation no_gc;
 
-  // Run through the JavaScript frames and collect them. If we already
-  // have a sample of the function, we mark it for optimizations
-  // (eagerly or lazily).
-  int frame_count = 0;
-  int frame_count_limit = FLAG_frame_count;
-  for (JavaScriptFrameIterator it(isolate_);
-       frame_count++ < frame_count_limit && !it.done();
-       it.Advance()) {
+  JavaScriptFrameIterator it(isolate_);
+  if (!it.done()) {
     JavaScriptFrame* frame = it.frame();
-    if (frame->is_optimized()) continue;
+    if (!frame->is_optimized()) {
+      JSFunction* function = frame->function();
+      DCHECK(function->shared()->is_compiled());
+      if (function->shared()->IsInterpreted()) {
+        MaybeOptimize(function, frame);
 
-    JSFunction* function = frame->function();
-    DCHECK(function->shared()->is_compiled());
-    if (!function->shared()->IsInterpreted()) continue;
+        // TODO(leszeks): Move this increment to before the maybe optimize
+        // checks, and update the tests to assume the increment has already
+        // happened.
+        int ticks = function->feedback_vector()->profiler_ticks();
+        if (ticks < Smi::kMaxValue) {
+          function->feedback_vector()->set_profiler_ticks(ticks + 1);
+        }
 
-    MaybeOptimize(function, frame);
-
-    // TODO(leszeks): Move this increment to before the maybe optimize checks,
-    // and update the tests to assume the increment has already happened.
-    int ticks = function->feedback_vector()->profiler_ticks();
-    if (ticks < Smi::kMaxValue) {
-      function->feedback_vector()->set_profiler_ticks(ticks + 1);
+        function->shared()->bytecode_array()->set_interrupt_budget(
+            interpreter::Interpreter::kInterruptBudget);
+      }
     }
   }
   any_ic_changed_ = false;

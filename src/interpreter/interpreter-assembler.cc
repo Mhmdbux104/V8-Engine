@@ -1047,7 +1047,6 @@ void InterpreterAssembler::UpdateInterruptBudget(Node* weight, bool backward) {
   CSA_ASSERT(this, Int32GreaterThanOrEqual(weight, Int32Constant(0)));
 
   // Update budget by |weight| and check if it reaches zero.
-  Variable new_budget(this, MachineRepresentation::kWord32);
   Node* old_budget =
       Load(MachineType::Int32(), BytecodeArrayTaggedPointer(), budget_offset);
   // Make sure we include the current bytecode in the budget calculation.
@@ -1055,10 +1054,13 @@ void InterpreterAssembler::UpdateInterruptBudget(Node* weight, bool backward) {
       Int32Sub(old_budget, Int32Constant(CurrentBytecodeSize()));
 
   if (backward) {
-    new_budget.Bind(Int32Sub(budget_after_bytecode, weight));
+    Node* new_budget = Int32Sub(budget_after_bytecode, weight);
+    // Update budget.
+    StoreNoWriteBarrier(MachineRepresentation::kWord32,
+                        BytecodeArrayTaggedPointer(), budget_offset,
+                        new_budget);
 
-    Node* condition =
-        Int32GreaterThanOrEqual(new_budget.value(), Int32Constant(0));
+    Node* condition = Int32GreaterThanOrEqual(new_budget, Int32Constant(0));
     Label ok(this), interrupt_check(this, Label::kDeferred);
     Branch(condition, &ok, &interrupt_check);
 
@@ -1066,7 +1068,6 @@ void InterpreterAssembler::UpdateInterruptBudget(Node* weight, bool backward) {
     BIND(&interrupt_check);
     {
       CallRuntime(Runtime::kInterrupt, GetContext());
-      new_budget.Bind(Int32Constant(Interpreter::kInterruptBudget));
       Goto(&ok);
     }
 
@@ -1074,13 +1075,12 @@ void InterpreterAssembler::UpdateInterruptBudget(Node* weight, bool backward) {
   } else {
     // For a forward jump, we know we only increase the interrupt budget, so
     // no need to check if it's below zero.
-    new_budget.Bind(Int32Add(budget_after_bytecode, weight));
+    Node* new_budget = Int32Add(budget_after_bytecode, weight);
+    // Update budget.
+    StoreNoWriteBarrier(MachineRepresentation::kWord32,
+                        BytecodeArrayTaggedPointer(), budget_offset,
+                        new_budget);
   }
-
-  // Update budget.
-  StoreNoWriteBarrier(MachineRepresentation::kWord32,
-                      BytecodeArrayTaggedPointer(), budget_offset,
-                      new_budget.value());
   Comment("] UpdateInterruptBudget");
 }
 
