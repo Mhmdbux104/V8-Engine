@@ -417,6 +417,9 @@ void CallPrinter::VisitGetIterator(GetIterator* node) {
   }
 }
 
+void CallPrinter::VisitIteratorNext(IteratorNext* node) {
+}
+
 void CallPrinter::VisitGetTemplateObject(GetTemplateObject* node) {}
 
 void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
@@ -1250,6 +1253,16 @@ void AstPrinter::VisitEmptyParentheses(EmptyParentheses* node) {
 void AstPrinter::VisitGetIterator(GetIterator* node) {
   IndentedScope indent(this, "GET-ITERATOR", node->position());
   Visit(node->iterable());
+}
+
+void AstPrinter::VisitIteratorNext(IteratorNext* node) {
+  EmbeddedVector<char, 128> buf;
+  FormatSlotNode(&buf, node, "ITERATOR-NEXT", node->CallFeedbackSlot());
+  IndentedScope indent(this, buf.start());
+
+  Visit(node->iterator());
+  Visit(node->method());
+  if (node->value() != nullptr) Visit(node->value());
 }
 
 void AstPrinter::VisitGetTemplateObject(GetTemplateObject* node) {

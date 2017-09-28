@@ -85,6 +85,7 @@ namespace internal {
   V(EmptyParentheses)           \
   V(FunctionLiteral)            \
   V(GetIterator)                \
+  V(IteratorNext)               \
   V(GetTemplateObject)          \
   V(ImportCallExpression)       \
   V(Literal)                    \
@@ -646,11 +647,13 @@ class ForInStatement final : public ForEachStatement {
 class ForOfStatement final : public ForEachStatement {
  public:
   void Initialize(Statement* body, Variable* iterator,
-                  Expression* assign_iterator, Expression* next_result,
-                  Expression* result_done, Expression* assign_each) {
+                  Expression* assign_iterator, Expression* assign_next,
+                  Expression* next_result, Expression* result_done,
+                  Expression* assign_each) {
     ForEachStatement::Initialize(body);
     iterator_ = iterator;
     assign_iterator_ = assign_iterator;
+    assign_next_ = assign_next;
     next_result_ = next_result;
     result_done_ = result_done;
     assign_each_ = assign_each;
@@ -664,6 +667,9 @@ class ForOfStatement final : public ForEachStatement {
   Expression* assign_iterator() const {
     return assign_iterator_;
   }
+
+  // iteratorRecord.next = iterator.next
+  Expression* assign_next() const { return assign_next_; }
 
   // result = iterator.next()  // with type check
   Expression* next_result() const {
@@ -681,6 +687,7 @@ class ForOfStatement final : public ForEachStatement {
   }
 
   void set_assign_iterator(Expression* e) { assign_iterator_ = e; }
+  void set_assign_next(Expression* e) { assign_next_ = e; }
   void set_next_result(Expression* e) { next_result_ = e; }
   void set_result_done(Expression* e) { result_done_ = e; }
   void set_assign_each(Expression* e) { assign_each_ = e; }
@@ -698,6 +705,7 @@ class ForOfStatement final : public ForEachStatement {
 
   Variable* iterator_;
   Expression* assign_iterator_;
+  Expression* assign_next_;
   Expression* next_result_;
   Expression* result_done_;
   Expression* assign_each_;
@@ -2764,6 +2772,36 @@ class GetIterator final : public Expression {
   FeedbackSlot async_iterator_call_feedback_slot_;
 };
 
+class IteratorNext final : public Expression {
+ public:
+  Expression* iterator() const { return iterator_; }
+  Expression* method() const { return method_; }
+  Expression* value() const { return value_; }
+
+  FeedbackSlot CallFeedbackSlot() const { return call_feedback_slot_; }
+
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FunctionKind kind, FeedbackSlotCache* cache) {
+    call_feedback_slot_ = spec->AddCallICSlot();
+  }
+
+ private:
+  friend class AstNodeFactory;
+
+  IteratorNext(Expression* iterator, Expression* method, Expression* value,
+               int pos)
+      : Expression(pos, kIteratorNext),
+        iterator_(iterator),
+        method_(method),
+        value_(value) {}
+
+  Expression* iterator_;
+  Expression* method_;
+  Expression* value_;
+
+  FeedbackSlot call_feedback_slot_;
+};
+
 // Represents the spec operation `GetTemplateObject(templateLiteral)`
 // (defined at https://tc39.github.io/ecma262/#sec-gettemplateobject).
 class GetTemplateObject final : public Expression {
@@ -3399,6 +3437,16 @@ class AstNodeFactory final BASE_EMBEDDED {
   GetIterator* NewGetIterator(Expression* iterable, IteratorType hint,
                               int pos) {
     return new (zone_) GetIterator(iterable, hint, pos);
+  }
+
+  IteratorNext* NewIteratorNext(Expression* iterator, Expression* method,
+                                int pos = kNoSourcePosition) {
+    return new (zone_) IteratorNext(iterator, method, nullptr, pos);
+  }
+  IteratorNext* NewIteratorNext(Expression* iterator, Expression* method,
+                                Expression* value,
+                                int pos = kNoSourcePosition) {
+    return new (zone_) IteratorNext(iterator, method, value, pos);
   }
 
   GetTemplateObject* NewGetTemplateObject(ZoneList<Literal*>* cooked_strings,
