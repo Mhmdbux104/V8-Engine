@@ -16,6 +16,24 @@
       "revId": "be1429a0c67f31512723d8bdb26de5316a942eea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0759e5ee_cb021a82",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-28T14:36:26Z",
+      "side": 1,
+      "message": "Might be worth caching that signature",
+      "parentUuid": "9d2eaba2_f3c6a499",
+      "revId": "be1429a0c67f31512723d8bdb26de5316a942eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
