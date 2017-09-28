@@ -109,6 +109,7 @@ class Interpreter;
 
 namespace wasm {
 class CompilationManager;
+class WasmHeap;
 }
 
 #define RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate) \
@@ -899,6 +900,7 @@ class Isolate {
   }
   StackGuard* stack_guard() { return &stack_guard_; }
   Heap* heap() { return &heap_; }
+  V8_EXPORT_PRIVATE wasm::WasmHeap* wasm_heap();
   StubCache* load_stub_cache() { return load_stub_cache_; }
   StubCache* store_stub_cache() { return store_stub_cache_; }
   DeoptimizerData* deoptimizer_data() { return deoptimizer_data_; }
