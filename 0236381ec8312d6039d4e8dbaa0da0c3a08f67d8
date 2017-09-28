@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f1b780_06cd3773",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-28T15:53:02Z",
+      "side": 1,
+      "message": "Turning this %_Call() into a CallProperty0 node seems to have made the difference between a regression test failing and not failing.\n\nIt\u0027s probably cleaner to get rid of `assign_iterator` and `assign_next` from ForOf statements, and just do that desugaring in BytecodeGenerator instead. I think you\u0027d get a similar effect that way? Then you avoid a new AST node, anyway. `assign_each` seems to do the work in the destructuring case, so it shouldn\u0027t cause any problems that I know of.",
+      "revId": "0236381ec8312d6039d4e8dbaa0da0c3a08f67d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
