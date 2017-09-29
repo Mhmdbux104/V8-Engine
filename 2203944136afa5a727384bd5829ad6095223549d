@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "7014ffcb_013d193f",
+        "filename": "src/assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-29T17:41:06Z",
+      "side": 1,
+      "message": "True; it\u0027ll be a bit unpleasant passing all that everywhere we create a RelocInfo. I suppose we can simplify that by having a member on WasmCode, like \"GetRelocIterator\"; or, to keep both wasm and reloc somewhat decoupled, we could define a little struct in assembler.h; that\u0027s what  RelocIterator takes as a parameter, and then we have WasmCode produce such struct (we can also have Code, eventually, do that, if we continue reusing RelocInfo and the RelocIterator)\n\nWDYT?",
+      "parentUuid": "df050945_50880a30",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c64d97e_61f930e1",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 13
