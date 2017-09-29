@@ -2,10 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "test/common/wasm/test-signatures.h"
+#include "test/common/wasm/wasm-macro-gen.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
+#include "src/code-stubs.h"
+#include "src/compiler/wasm-compiler.h"
+#include "src/heap/spaces.h"
+#include "src/isolate.h"
+#include "src/objects-inl.h"
+#include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-heap.h"
+#include "src/wasm/wasm-js.h"
+#include "src/wasm/wasm-module-builder.h"
 
 namespace v8 {
 namespace internal {
@@ -149,6 +159,189 @@ TEST_F(DisjointAllocationPoolTest, MergingSkipLargerSrcWithGap) {
   DisjointAllocationPool a = Make({{10, 15}, {20, 25}, {30, 35}});
   a.Merge(Make({{25, 30}, {36, 40}}));
   CheckLooksLike(a, {{10, 15}, {20, 35}, {36, 40}});
+}
+
+class WasmCodegenTest : public TestWithIsolateAndZone {
+ public:
+  WasmCodegenTest() : thrower_(isolate(), "WasmCodegenTest"), buffer_(zone()) {
+    builder_ = new (zone()) WasmModuleBuilder(zone());
+  }
+
+  static void SetUpTestCase() {
+    old_flag_ = i::FLAG_wasm_native_heap;
+    i::FLAG_wasm_native_heap = true;
+    TestWithIsolate::SetUpTestCase();
+  }
+
+  static void TearDownTestCase() {
+    TestWithIsolate::TearDownTestCase();
+    i::FLAG_wasm_native_heap = old_flag_;
+  }
+  WasmHeap* heap() const { return isolate()->wasm_heap(); }
+  WasmModuleBuilder* builder() const { return builder_; }
+  TestSignatures& sigs() { return sigs_; }
+  ErrorThrower* thrower() { return &thrower_; }
+  WasmSpecialization* spec() const { return spec_.get(); }
+  WasmModule* module() const { return module_; }
+  std::unique_ptr<WasmSpecialization> ClearAndAquireSpec() {
+    buffer_.Truncate(0);
+    builder_ = new (zone()) WasmModuleBuilder(zone());
+    return std::move(spec_);
+  }
+
+  void EmitCodeWithEnd(WasmFunctionBuilder* b, const byte* code,
+                       uint32_t code_size) {
+    b->EmitCode(code, code_size);
+    b->Emit(kExprEnd);
+  }
+
+  void Finish() {
+    builder()->WriteTo(buffer_);
+    ModuleResult result = SyncDecodeWasmModule(
+        isolate(), buffer_.begin(), buffer_.end(), false, kWasmOrigin);
+    CHECK(result.ok());
+    module_ = result.val.release();
+    spec_ = heap()->NewSpecialization(module_);
+    compiler::ModuleEnv env = {
+        module_, {}, {}, {}, {}, BUILTIN_CODE(isolate(), Illegal), 0};
+    wasm::ModuleWireBytes wire_bytes(buffer_.begin(), buffer_.end());
+    for (size_t i = 0; i < module_->functions.size(); ++i) {
+      const WasmFunction* func = &env.module->functions[i];
+      wasm::WasmCode* code =
+          compiler::WasmCompilationUnit::CompileWasmFunctionOnNativeHeap(
+              spec_.get(), thrower(), isolate(), wire_bytes, &env, func);
+      CHECK_NOT_NULL(code);
+    }
+    spec()->Link();
+  }
+
+  Address GetInsidePtr(size_t function_index) const {
+    WasmCode* code = spec()->code_table[function_index];
+    const auto& instructions = code->instructions();
+    return instructions.start() +
+           (instructions.end() - instructions.start()) / 2;
+  }
+
+ private:
+  static bool old_flag_;
+  WasmModuleBuilder* builder_ = nullptr;
+  TestSignatures sigs_;
+  ErrorThrower thrower_;
+  ZoneBuffer buffer_;
+  WasmModule* module_ = nullptr;
+  std::unique_ptr<WasmSpecialization> spec_;
+};
+
+bool WasmCodegenTest::old_flag_ = false;
+
+TEST_F(WasmCodegenTest, CompileOneFunction) {
+  WasmFunctionBuilder* f1 = builder()->AddFunction(sigs().i_ii());
+  uint16_t param1 = 0;
+  uint16_t param2 = 1;
+  byte code1[] = {WASM_I32_ADD(WASM_GET_LOCAL(param1), WASM_GET_LOCAL(param2))};
+  EmitCodeWithEnd(f1, code1, sizeof(code1));
+
+  builder()->AddExport(CStrVector("main"), f1);
+  Finish();
+  CHECK_EQ(spec()->code_table.size(), 1);
+  CHECK_NOT_NULL(spec()->code_table[0]);
+}
+
+TEST_F(WasmCodegenTest, LookupOneSpec) {
+  WasmFunctionBuilder* f1 = builder()->AddFunction(sigs().i_ii());
+  uint16_t param1 = 0;
+  uint16_t param2 = 1;
+  byte code1[] = {WASM_I32_ADD(WASM_GET_LOCAL(param1), WASM_GET_LOCAL(param2))};
+  EmitCodeWithEnd(f1, code1, sizeof(code1));
+  WasmFunctionBuilder* f2 = builder()->AddFunction(sigs().i_ii());
+  EmitCodeWithEnd(f2, code1, sizeof(code1));
+  Finish();
+  CHECK_NOT_NULL(spec()->code_table[0]);
+  CHECK_NOT_NULL(spec()->code_table[1]);
+
+  Address inside1 = GetInsidePtr(0);
+  Address inside2 = GetInsidePtr(1);
+
+  WasmCode* find1 = heap()->Lookup(inside1);
+  CHECK_EQ(find1, spec()->code_table[0]);
+  WasmCode* find2 = heap()->Lookup(inside2);
+  CHECK_EQ(find2, spec()->code_table[1]);
+}
+
+TEST_F(WasmCodegenTest, LookupTwoSpecs) {
+  WasmFunctionBuilder* f1 = builder()->AddFunction(sigs().i_ii());
+  uint16_t param1 = 0;
+  uint16_t param2 = 1;
+  byte code1[] = {WASM_I32_ADD(WASM_GET_LOCAL(param1), WASM_GET_LOCAL(param2))};
+  EmitCodeWithEnd(f1, code1, sizeof(code1));
+  WasmFunctionBuilder* f2 = builder()->AddFunction(sigs().i_ii());
+  EmitCodeWithEnd(f2, code1, sizeof(code1));
+  Finish();
+
+  Address inside1_1 = GetInsidePtr(0);
+  Address inside1_2 = GetInsidePtr(1);
+
+  std::unique_ptr<WasmSpecialization> spec1 = ClearAndAquireSpec();
+  CHECK_NOT_NULL(spec1->code_table[0]);
+  CHECK_NOT_NULL(spec1->code_table[1]);
+
+  f1 = builder()->AddFunction(sigs().i_ii());
+  EmitCodeWithEnd(f1, code1, sizeof(code1));
+  Finish();
+
+  Address inside2_1 = GetInsidePtr(0);
+
+  WasmCode* find1_1 = heap()->Lookup(inside1_1);
+  CHECK_EQ(find1_1, spec1->code_table[0]);
+  WasmCode* find1_2 = heap()->Lookup(inside1_2);
+  CHECK_EQ(find1_2, spec1->code_table[1]);
+  WasmCode* find2_1 = heap()->Lookup(inside2_1);
+  CHECK_EQ(find2_1, spec()->code_table[0]);
+  spec1.reset();
+  CHECK_NULL(heap()->Lookup(inside1_1));
+  CHECK_NULL(heap()->Lookup(inside1_2));
+  CHECK_NOT_NULL(heap()->Lookup(inside2_1));
+}
+
+TEST_F(WasmCodegenTest, DirectCalls) {
+  WasmFunctionBuilder* f0 = builder()->AddFunction(sigs().i_i());
+  uint16_t param1 = 0;
+  byte code0[] = {WASM_CALL_FUNCTION(1, WASM_GET_LOCAL(param1))};
+  EmitCodeWithEnd(f0, code0, sizeof(code0));
+  WasmFunctionBuilder* f1 = builder()->AddFunction(sigs().i_i());
+  byte code1[] = {WASM_GET_LOCAL(param1)};
+  EmitCodeWithEnd(f1, code1, sizeof(code1));
+  Finish();
+  {
+    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate());
+    v8::HandleScope handle_scope(v8_isolate);
+    v8::Context::New(v8_isolate)->Enter();
+    Address start = spec()->code_table[0]->instructions().start();
+    Handle<Code> call_f0 = compiler::CompileJSToWasmWrapper(
+        isolate(), module(), {.address = start}, 0, nullptr);
+    Handle<Object> undefined = isolate()->factory()->undefined_value();
+    Handle<String> name =
+        isolate()
+            ->factory()
+            ->NewStringFromOneByte({reinterpret_cast<const uint8_t*>("a"), 1})
+            .ToHandleChecked();
+    Handle<SharedFunctionInfo> shared =
+        isolate()->factory()->NewSharedFunctionInfo(name, call_f0, false);
+    shared->set_length(1);
+    shared->set_internal_formal_parameter_count(1);
+    Handle<JSFunction> js_function = isolate()->factory()->NewFunction(
+        isolate()->sloppy_function_map(), name, call_f0);
+
+    js_function->set_shared(*shared);
+    // Call the JS function.
+    Handle<Object> params[1] = {Handle<Object>(Smi::FromInt(1), isolate())};
+    MaybeHandle<Object> maybe_retval =
+        Execution::Call(isolate(), js_function, undefined, 1, params);
+    Handle<Object> retval;
+    CHECK(maybe_retval.ToHandle(&retval));
+    CHECK(retval->IsSmi());
+    CHECK_EQ(Smi::cast(*retval)->value(), 1);
+  }
 }
 
 }  // namespace wasm_heap_unittest
