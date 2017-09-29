@@ -13,6 +13,7 @@
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
 #include "src/compiler/access-builder.h"
+#include "src/compiler/code-generator.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/diamond.h"
@@ -32,6 +33,7 @@
 #include "src/isolate-inl.h"
 #include "src/log-inl.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/wasm-heap.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -4709,6 +4711,53 @@ MaybeHandle<Code> WasmCompilationUnit::FinishCompilation(
   return code;
 }
 
+wasm::WasmCode* WasmCompilationUnit::CreateWasmCode(
+    wasm::NativeModule* native_module, wasm::ErrorThrower* thrower) {
+  if (!ok_) {
+    if (graph_construction_result_.failed()) {
+      // Add the function as another context for the exception
+      ScopedVector<char> buffer(128);
+      if (func_name_.start() == nullptr) {
+        SNPrintF(buffer, "Compiling wasm function #%d failed", func_index_);
+      } else {
+        SNPrintF(buffer, "Compiling wasm function #%d:%.*s failed", func_index_,
+                 func_name_.length(), func_name_.start());
+      }
+      thrower->CompileFailed(buffer.start(), graph_construction_result_);
+    }
+
+    return nullptr;
+  }
+  base::ElapsedTimer codegen_timer;
+  if (FLAG_trace_wasm_decode_time) {
+    codegen_timer.Start();
+  }
+  CodeDesc desc;
+  job_->code_generator()->tasm()->GetCode(isolate_, &desc);
+  wasm::WasmCode* code = native_module->AddCode(desc, func_index_);
+  if (!code) {
+    return code;
+  }
+
+  if (isolate_->logger()->is_logging_code_events() ||
+      isolate_->is_profiling()) {
+    // TODO(mtrofin): RecordFunctionCompilation for WasmCode, e.g:
+    // RecordFunctionCompilation(CodeEventListener::FUNCTION_TAG, isolate_,
+    // code,
+    //                           "WASM_function", func_index_,
+    //                           wasm::WasmName("module"), func_name_);
+  }
+
+  if (FLAG_trace_wasm_decode_time) {
+    double codegen_ms = codegen_timer.Elapsed().InMillisecondsF();
+    PrintF("wasm-code-generation ok: %u bytes, %0.3f ms code generation\n",
+           static_cast<unsigned>(func_body_.end - func_body_.start),
+           codegen_ms);
+  }
+
+  return code;
+}
+
 // static
 MaybeHandle<Code> WasmCompilationUnit::CompileWasmFunction(
     wasm::ErrorThrower* thrower, Isolate* isolate,
@@ -4723,6 +4772,22 @@ MaybeHandle<Code> WasmCompilationUnit::CompileWasmFunction(
       function->func_index, CEntryStub(isolate, 1).GetCode());
   unit.ExecuteCompilation();
   return unit.FinishCompilation(thrower);
+}
+
+// static
+wasm::WasmCode* WasmCompilationUnit::CompileWasmFunctionOnNativeHeap(
+    wasm::NativeModule* native_module, wasm::ErrorThrower* thrower,
+    Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
+    const wasm::WasmFunction* function) {
+  wasm::FunctionBody function_body{
+      function->sig, function->code.offset(),
+      wire_bytes.start() + function->code.offset(),
+      wire_bytes.start() + function->code.end_offset()};
+  WasmCompilationUnit unit(
+      isolate, env, function_body, wire_bytes.GetNameOrNull(function),
+      function->func_index, CEntryStub(isolate, 1).GetCode());
+  unit.ExecuteCompilation();
+  return unit.CreateWasmCode(native_module, thrower);
 }
 
 #undef WASM_64
