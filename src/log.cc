@@ -1770,7 +1770,10 @@ void Logger::LogAccessorCallbacks() {
 
 static void AddIsolateIdIfNeeded(std::ostream& os,  // NOLINT
                                  Isolate* isolate) {
-  if (FLAG_logfile_per_isolate) os << "isolate-" << isolate << "-";
+  if (FLAG_logfile_per_isolate) {
+    os << "isolate-" << base::OS::GetCurrentProcessId() << "-" << isolate
+       << "-";
+  }
 }
 
 
