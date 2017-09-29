@@ -1393,6 +1393,7 @@
         'transitions-inl.h',
         'transitions.cc',
         'transitions.h',
+        'trap-handler/handler-inside.cc',
         'trap-handler/handler-outside.cc',
         'trap-handler/handler-shared.cc',
         'trap-handler/trap-handler.h',
@@ -1705,7 +1706,15 @@
           ],
         }],
         ['v8_target_arch=="x64" and OS=="linux"', {
-            'sources': ['trap-handler/handler-inside.cc']
+          'sources': [
+            'trap-handler/handler-inside-linux.cc',
+            'trap-handler/handler-outside-linux.cc'
+          ]
+        }],
+        ['v8_target_arch=="x64" and OS=="win"', {
+          'sources': [
+            'trap-handler/handler-outside-win.cc'
+          ]
         }],
         ['v8_target_arch=="ppc" or v8_target_arch=="ppc64"', {
           'sources': [  ### gcmole(arch:ppc) ###
