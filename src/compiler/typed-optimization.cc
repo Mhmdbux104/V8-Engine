@@ -81,6 +81,8 @@ Reduction TypedOptimization::Reduce(Node* node) {
       return ReduceCheckMaps(node);
     case IrOpcode::kCheckNumber:
       return ReduceCheckNumber(node);
+    case IrOpcode::kCheckNumberOrOddball:
+      return ReduceCheckNumberOrOddball(node);
     case IrOpcode::kCheckString:
       return ReduceCheckString(node);
     case IrOpcode::kCheckSeqString:
@@ -171,6 +173,16 @@ Reduction TypedOptimization::ReduceCheckNumber(Node* node) {
   Node* const input = NodeProperties::GetValueInput(node, 0);
   Type* const input_type = NodeProperties::GetType(input);
   if (input_type->Is(Type::Number())) {
+    ReplaceWithValue(node, input);
+    return Replace(input);
+  }
+  return NoChange();
+}
+
+Reduction TypedOptimization::ReduceCheckNumberOrOddball(Node* node) {
+  Node* const input = NodeProperties::GetValueInput(node, 0);
+  Type* const input_type = NodeProperties::GetType(input);
+  if (input_type->Is(Type::NumberOrOddball())) {
     ReplaceWithValue(node, input);
     return Replace(input);
   }

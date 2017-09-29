@@ -1059,6 +1059,10 @@ Type* OperationTyper::CheckNumber(Type* type) {
   return Type::Intersect(type, Type::Number(), zone());
 }
 
+Type* OperationTyper::CheckNumberOrOddball(Type* type) {
+  return Type::Intersect(type, Type::NumberOrOddball(), zone());
+}
+
 Type* OperationTyper::TypeTypeGuard(const Operator* sigma_op, Type* input) {
   return Type::Intersect(input, TypeGuardTypeOf(sigma_op), zone());
 }

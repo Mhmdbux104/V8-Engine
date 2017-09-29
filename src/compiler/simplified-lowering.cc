@@ -473,6 +473,12 @@ class RepresentationSelector {
             info->restriction_type(), graph_zone());
         break;
 
+      case IrOpcode::kCheckNumberOrOddball:
+        new_type = Type::Intersect(
+            op_typer_.CheckNumberOrOddball(FeedbackTypeOf(node->InputAt(0))),
+            info->restriction_type(), graph_zone());
+        break;
+
       case IrOpcode::kPhi: {
         new_type = TypePhi(node);
         if (type != nullptr) {
@@ -2443,6 +2449,15 @@ class RepresentationSelector {
       case IrOpcode::kCheckNumber: {
         Type* const input_type = TypeOf(node->InputAt(0));
         if (input_type->Is(Type::Number())) {
+          VisitNoop(node, truncation);
+        } else {
+          VisitUnop(node, UseInfo::AnyTagged(), MachineRepresentation::kTagged);
+        }
+        return;
+      }
+      case IrOpcode::kCheckNumberOrOddball: {
+        Type* const input_type = TypeOf(node->InputAt(0));
+        if (input_type->Is(Type::NumberOrOddball())) {
           VisitNoop(node, truncation);
         } else {
           VisitUnop(node, UseInfo::AnyTagged(), MachineRepresentation::kTagged);

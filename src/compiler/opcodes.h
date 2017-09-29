@@ -332,6 +332,7 @@
   V(CheckIf)                        \
   V(CheckMaps)                      \
   V(CheckNumber)                    \
+  V(CheckNumberOrOddball)           \
   V(CheckInternalizedString)        \
   V(CheckReceiver)                  \
   V(CheckString)                    \

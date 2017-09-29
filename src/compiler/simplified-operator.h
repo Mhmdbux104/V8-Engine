@@ -407,6 +407,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* CheckHeapObject();
   const Operator* CheckInternalizedString();
   const Operator* CheckNumber();
+  const Operator* CheckNumberOrOddball();
   const Operator* CheckSmi();
   const Operator* CheckString();
   const Operator* CheckSeqString();
