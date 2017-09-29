@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1212e1dd_30177369",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-29T19:32:34Z",
+      "side": 1,
+      "message": "IMO this would be more intuitive / less surprising if the params were the other way around.",
+      "range": {
+        "startLine": 467,
+        "startChar": 15,
+        "endLine": 467,
+        "endChar": 26
+      },
+      "revId": "07af258178e150fe498010a97ac57d802a37ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5e7a23_4c18cb0d",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-29T19:32:34Z",
+      "side": 1,
+      "message": "This comment is useless :)",
+      "range": {
+        "startLine": 804,
+        "startChar": 9,
+        "endLine": 804,
+        "endChar": 15
+      },
+      "revId": "07af258178e150fe498010a97ac57d802a37ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09d683d_efcfdb12",
+        "filename": "src/unicode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-29T19:32:34Z",
+      "side": 1,
+      "message": "I think you should delete this code now; and move the comment above to Scanner::IsLineTerminator. It\u0027s unnecessary and misleading to have two IsLineTerminator functions. And as we don\u0027t use caching or anything for this any more, it\u0027s natural to have this live in Scanner only.",
+      "range": {
+        "startLine": 201,
+        "startChar": 15,
+        "endLine": 201,
+        "endChar": 31
+      },
+      "revId": "07af258178e150fe498010a97ac57d802a37ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a2210b_db9be422",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-29T19:32:34Z",
+      "side": 1,
+      "message": "You should use nullptr instead of NULL in new code (here and below)",
+      "range": {
+        "startLine": 4039,
+        "startChar": 46,
+        "endLine": 4039,
+        "endChar": 50
+      },
+      "revId": "07af258178e150fe498010a97ac57d802a37ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d485c96_4624d196",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4057,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-29T19:32:34Z",
+      "side": 1,
+      "message": "You can just write // Foo here normally, instead of hex.",
+      "range": {
+        "startLine": 4057,
+        "startChar": 14,
+        "endLine": 4057,
+        "endChar": 38
+      },
+      "revId": "07af258178e150fe498010a97ac57d802a37ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
