@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "c9884e06_a1fcec93",
+        "filename": "src/assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-29T14:12:54Z",
+      "side": 1,
+      "message": "It also needs the constant pool (not shown in this change).",
+      "parentUuid": "3ff1ad76_6d92dbbc",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c64d97e_61f930e1",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 13
@@ -221,6 +239,24 @@
       "writtenOn": "2017-09-29T12:06:33Z",
       "side": 1,
       "message": "I would rather not have a WasmCode concept exposed at all. I think rather this should be hidden completely behind a facade. The reason for this is that WasmCode objects are not a unit of reuse the rest of the system should know about; the bytes of code and relocation information associated with a function should be contained within a module\u0027s whole code region. I.e. we should not be asking individual questions of code objects.",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80bd1ac_e393df85",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-29T14:12:54Z",
+      "side": 1,
+      "message": "My strategy right now is to try and mimick what we have, as much as possible, to reduce surprises/risk. I\u0027d prefer we first got off the heap, then explored alternative designs. Wdyt?",
+      "parentUuid": "62486291_724c009c",
       "revId": "2203944136afa5a727384bd5829ad6095223549d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
