@@ -39,6 +39,7 @@ class V8_EXPORT_PRIVATE TypedOptimization final
   Reduction ReduceCheckHeapObject(Node* node);
   Reduction ReduceCheckMaps(Node* node);
   Reduction ReduceCheckNumber(Node* node);
+  Reduction ReduceCheckNumberOrOddball(Node* node);
   Reduction ReduceCheckString(Node* node);
   Reduction ReduceCheckSeqString(Node* node);
   Reduction ReduceLoadField(Node* node);

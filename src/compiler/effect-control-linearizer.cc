@@ -635,6 +635,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kCheckNumber:
       result = LowerCheckNumber(node, frame_state);
       break;
+    case IrOpcode::kCheckNumberOrOddball:
+      result = LowerCheckNumberOrOddball(node, frame_state);
+      break;
     case IrOpcode::kCheckReceiver:
       result = LowerCheckReceiver(node, frame_state);
       break;
@@ -1323,6 +1326,33 @@ Node* EffectControlLinearizer::LowerCheckNumber(Node* node, Node* frame_state) {
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* check1 = __ WordEqual(value_map, __ HeapNumberMapConstant());
   __ DeoptimizeIfNot(DeoptimizeReason::kNotAHeapNumber, check1, frame_state);
+  __ Goto(&done);
+
+  __ Bind(&done);
+  return value;
+}
+
+Node* EffectControlLinearizer::LowerCheckNumberOrOddball(Node* node,
+                                                         Node* frame_state) {
+  Node* value = node->InputAt(0);
+
+  auto if_not_smi = __ MakeDeferredLabel();
+  auto done = __ MakeLabel();
+
+  Node* check0 = ObjectIsSmi(value);
+  __ GotoIfNot(check0, &if_not_smi);
+  __ Goto(&done);
+
+  __ Bind(&if_not_smi);
+  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* check1 = __ WordEqual(value_map, __ HeapNumberMapConstant());
+  __ GotoIf(check1, &done);
+  Node* value_instance_type =
+      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+  Node* check2 =
+      __ Word32Equal(value_instance_type, __ Int32Constant(ODDBALL_TYPE));
+  __ DeoptimizeIfNot(DeoptimizeReason::kNotANumberOrOddball, check2,
+                     frame_state);
   __ Goto(&done);
 
   __ Bind(&done);

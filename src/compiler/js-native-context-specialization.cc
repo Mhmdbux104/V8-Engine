@@ -2130,9 +2130,11 @@ JSNativeContextSpecialization::BuildElementAccess(
         UNREACHABLE();
         break;
       case AccessMode::kStore: {
-        // Ensure that the {value} is actually a Number.
-        value = effect = graph()->NewNode(simplified()->CheckNumber(), value,
-                                          effect, control);
+        // Ensure that the {value} is actually a Number or an Oddball,
+        // and truncate it to a Number appropriately.
+        value = effect = graph()->NewNode(simplified()->CheckNumberOrOddball(),
+                                          value, effect, control);
+        value = graph()->NewNode(simplified()->PlainPrimitiveToNumber(), value);
 
         // Introduce the appropriate truncation for {value}. Currently we
         // only need to do this for ClamedUint8Array {receiver}s, as the
