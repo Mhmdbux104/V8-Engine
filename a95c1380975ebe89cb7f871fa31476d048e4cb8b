@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdb08306_eb132cfb",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-29T07:59:28Z",
+      "side": 1,
+      "message": "nit: Lets also adapt this comment.",
+      "range": {
+        "startLine": 22,
+        "startChar": 20,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "a95c1380975ebe89cb7f871fa31476d048e4cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f31418_b7f93b5f",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-29T07:59:28Z",
+      "side": 1,
+      "message": "nit: Comment no longer applies, lets drop it.",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 69
+      },
+      "revId": "a95c1380975ebe89cb7f871fa31476d048e4cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
