@@ -243,15 +243,11 @@ class FixedDoubleArray::BodyDescriptor final : public BodyDescriptorBase {
 
 class FixedTypedArrayBase::BodyDescriptor final : public BodyDescriptorBase {
  public:
-  static bool IsValidSlot(HeapObject* obj, int offset) {
-    return offset == kBasePointerOffset;
-  }
+  static bool IsValidSlot(HeapObject* obj, int offset) { return false; }
 
   template <typename ObjectVisitor>
   static inline void IterateBody(HeapObject* obj, int object_size,
-                                 ObjectVisitor* v) {
-    IteratePointer(obj, kBasePointerOffset, v);
-  }
+                                 ObjectVisitor* v) {}
 
   static inline int SizeOf(Map* map, HeapObject* object) {
     return FixedTypedArrayBase::cast(object)->size();

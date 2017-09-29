@@ -3435,19 +3435,13 @@ class FreeSpace: public HeapObject {
 
 class FixedTypedArrayBase: public FixedArrayBase {
  public:
-  // [base_pointer]: Either points to the FixedTypedArrayBase itself or nullptr.
-  DECL_ACCESSORS(base_pointer, Object)
-
-  // [external_pointer]: Contains the offset between base_pointer and the start
-  // of the data. If the base_pointer is a nullptr, the external_pointer
-  // therefore points to the actual backing store.
+  // [external_pointer]: Points to the actual backing store.
   DECL_ACCESSORS(external_pointer, void)
 
   // Dispatched behavior.
   DECL_CAST(FixedTypedArrayBase)
 
-  static const int kBasePointerOffset = FixedArrayBase::kHeaderSize;
-  static const int kExternalPointerOffset = kBasePointerOffset + kPointerSize;
+  static const int kExternalPointerOffset = FixedArrayBase::kHeaderSize;
   static const int kHeaderSize =
       DOUBLE_POINTER_ALIGN(kExternalPointerOffset + kPointerSize);
 
