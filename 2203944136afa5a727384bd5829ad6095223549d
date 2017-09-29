@@ -54,6 +54,23 @@
     },
     {
       "key": {
+        "uuid": "3ff1ad76_6d92dbbc",
+        "filename": "src/assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-29T12:06:33Z",
+      "side": 1,
+      "message": "Why make this take a WasmCode? Just take a byte start and end.",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c64d97e_61f930e1",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 13
@@ -187,6 +204,23 @@
       "side": 1,
       "message": "Maybe; it\u0027s not actually that generic, because it\u0027s designed for the Wasm scenario (i.e. assumptions about what the likely allocation/deallocation may look like). It is generic wrt dependencies, though.",
       "parentUuid": "5211b44f_8f92a492",
+      "revId": "2203944136afa5a727384bd5829ad6095223549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62486291_724c009c",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-29T12:06:33Z",
+      "side": 1,
+      "message": "I would rather not have a WasmCode concept exposed at all. I think rather this should be hidden completely behind a facade. The reason for this is that WasmCode objects are not a unit of reuse the rest of the system should know about; the bytes of code and relocation information associated with a function should be contained within a module\u0027s whole code region. I.e. we should not be asking individual questions of code objects.",
       "revId": "2203944136afa5a727384bd5829ad6095223549d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
