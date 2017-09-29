@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "7db52655_1e978422",
+        "filename": "src/unicode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-29T19:46:49Z",
+      "side": 1,
+      "message": "This comment makes no sense, as this is used in other places than Scanner.",
+      "parentUuid": "b09d683d_efcfdb12",
+      "range": {
+        "startLine": 201,
+        "startChar": 15,
+        "endLine": 201,
+        "endChar": 31
+      },
+      "revId": "07af258178e150fe498010a97ac57d802a37ee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a2210b_db9be422",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 4
