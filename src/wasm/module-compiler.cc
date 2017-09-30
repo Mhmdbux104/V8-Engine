@@ -250,7 +250,7 @@ class JSToWasmWrapperCache {
     }
 
     Handle<Code> code = compiler::CompileJSToWasmWrapper(
-        isolate, module, wasm_code, index, context_address_);
+        isolate, module, {wasm_code}, index, context_address_);
     uint32_t new_cache_idx = sig_map_.FindOrInsert(func->sig);
     DCHECK_EQ(code_cache_.size(), new_cache_idx);
     USE(new_cache_idx);
@@ -1366,7 +1366,7 @@ Handle<Code> UnwrapExportOrCompileImportWrapper(
     Address new_wasm_context =
         reinterpret_cast<Address>(imported_instance->wasm_context());
     Handle<Code> wrapper_code = compiler::CompileWasmToWasmWrapper(
-        isolate, wasm_code, sig, index, new_wasm_context);
+        isolate, {wasm_code}, sig, index, new_wasm_context);
     // Set the deoptimization data for the WasmToWasm wrapper.
     // TODO(wasm): Remove the deoptimization data when we will use tail calls
     // for WasmToWasm wrappers.

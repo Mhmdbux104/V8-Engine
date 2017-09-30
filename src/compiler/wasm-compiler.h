@@ -36,6 +36,8 @@ class SignatureMap;
 // Expose {Node} and {Graph} opaquely as {wasm::TFNode} and {wasm::TFGraph}.
 typedef compiler::Node TFNode;
 typedef compiler::JSGraph TFGraph;
+class NativeModule;
+class WasmCode;
 }  // namespace wasm
 
 namespace compiler {
@@ -94,10 +96,17 @@ class WasmCompilationUnit final {
 
   void ExecuteCompilation();
   MaybeHandle<Code> FinishCompilation(wasm::ErrorThrower* thrower);
+  wasm::WasmCode* CreateWasmCode(wasm::NativeModule* native_module,
+                                 wasm::ErrorThrower* thrower);
 
   static MaybeHandle<Code> CompileWasmFunction(
       wasm::ErrorThrower* thrower, Isolate* isolate,
       const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
+      const wasm::WasmFunction* function);
+
+  static V8_EXPORT_PRIVATE wasm::WasmCode* CompileWasmFunctionOnNativeHeap(
+      wasm::NativeModule* native_module, wasm::ErrorThrower* thrower,
+      Isolate* isolate, const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
       const wasm::WasmFunction* function);
 
   void set_memory_cost(size_t memory_cost) { memory_cost_ = memory_cost; }
@@ -141,15 +150,21 @@ Handle<Code> CompileWasmToJSWrapper(Isolate* isolate, Handle<JSReceiver> target,
                                     wasm::FunctionSig* sig, uint32_t index,
                                     wasm::ModuleOrigin origin,
                                     Handle<FixedArray> global_js_imports_table);
+union CodeHandleOrAddress {
+  Handle<Code> code;
+  Address address;
+};
 
 // Wraps a given wasm code object, producing a code object.
 Handle<Code> CompileJSToWasmWrapper(Isolate* isolate, wasm::WasmModule* module,
-                                    Handle<Code> wasm_code, uint32_t index,
+                                    CodeHandleOrAddress wasm_code,
+                                    uint32_t index,
                                     Address wasm_context_address);
 
 // Wraps a wasm function, producing a code object that can be called from other
 // wasm instances (the WasmContext address must be changed).
-Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate, Handle<Code> target,
+Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate,
+                                      CodeHandleOrAddress target,
                                       wasm::FunctionSig* sig, uint32_t index,
                                       Address new_wasm_context_address);
 
@@ -269,8 +284,7 @@ class WasmGraphBuilder {
   Node* CallIndirect(uint32_t index, Node** args, Node*** rets,
                      wasm::WasmCodePosition position);
 
-  void BuildJSToWasmWrapper(Handle<Code> wasm_code,
-                            Address wasm_context_address);
+  void BuildJSToWasmWrapper(Node* wasm_code, Address wasm_context_address);
   enum ImportDataType {
     kFunction = 1,
     kGlobalProxy = 2,
@@ -282,8 +296,7 @@ class WasmGraphBuilder {
   bool BuildWasmToJSWrapper(Handle<JSReceiver> target,
                             Handle<FixedArray> global_js_imports_table,
                             int index);
-  void BuildWasmToWasmWrapper(Handle<Code> target,
-                              Address new_wasm_context_address);
+  void BuildWasmToWasmWrapper(Node* target, Address new_wasm_context_address);
   void BuildWasmInterpreterEntry(uint32_t func_index,
                                  Handle<WasmInstanceObject> instance);
   void BuildCWasmEntry(Address wasm_context_address);
@@ -511,7 +524,7 @@ class WasmGraphBuilder {
   int AddParameterNodes(Node** args, int pos, int param_count,
                         wasm::FunctionSig* sig);
 
-  void SetNeedsStackCheck() { needs_stack_check_ = true; }
+  void SetNeedsStackCheck() { needs_stack_check_ = !FLAG_wasm_native_heap; }
 
   //-----------------------------------------------------------------------
   // Operations involving the CEntryStub, a dependency we want to remove
