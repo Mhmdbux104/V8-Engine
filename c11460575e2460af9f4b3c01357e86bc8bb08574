@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8098ade3_2d467207",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-02T07:03:31Z",
+      "side": 1,
+      "message": "Have Jaro review this simplified lowering stuff, thx!",
+      "revId": "c11460575e2460af9f4b3c01357e86bc8bb08574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
