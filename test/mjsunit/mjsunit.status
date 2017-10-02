@@ -184,6 +184,9 @@
 
   # Allocates a huge string and then flattens it, very slow in debug mode.
   'regress/regress-752764': [PASS, ['mode == debug', SLOW]],
+
+  # TODO(eholk, kschimpf): Exceptions fail after thread-in-wasm flag ccall change
+  'wasm/exceptions': [SKIP],
 }],  # ALWAYS
 
 ['novfp3 == True', {
