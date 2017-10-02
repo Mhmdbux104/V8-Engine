@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/api.h"
 #include "src/factory.h"
 #include "src/handles-inl.h"
 #include "src/handles.h"
@@ -60,8 +61,8 @@ TEST(NoSideEffectsToString) {
   CheckObject(isolate, factory->null_value(), "null");
 
   CheckObject(isolate, factory->error_to_string(), "[object Error]");
-  CheckObject(isolate, factory->stack_trace_symbol(),
-              "Symbol(stack_trace_symbol)");
+  CheckObject(isolate, factory->unscopables_symbol(),
+              "Symbol(Symbol.unscopables)");
   CheckObject(isolate, factory->NewError(isolate->error_function(),
                                          factory->empty_string()),
               "Error");

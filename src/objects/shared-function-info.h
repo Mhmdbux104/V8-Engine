@@ -19,7 +19,7 @@ class DebugInfo;
 
 class PreParsedScopeData : public Struct {
  public:
-  DECL_ACCESSORS(scope_data, PodArray<uint32_t>)
+  DECL_ACCESSORS(scope_data, PodArray<uint8_t>)
   DECL_ACCESSORS(child_data, FixedArray)
 
   static const int kScopeDataOffset = Struct::kHeaderSize;
@@ -57,9 +57,6 @@ class SharedFunctionInfo : public HeapObject {
   // as function->shared()->IsInterpreted() because the closure might have been
   // optimized.
   inline bool IsInterpreted() const;
-
-  inline void ReplaceCode(Code* code);
-  inline bool HasBaselineCode() const;
 
   // Set up the link between shared function info and the script. The shared
   // function info is added to the list on the script.
@@ -167,6 +164,7 @@ class SharedFunctionInfo : public HeapObject {
   // mainly used during optimization).
   inline bool HasLazyDeserializationBuiltinId() const;
   inline int lazy_deserialization_builtin_id() const;
+  inline void set_lazy_deserialization_builtin_id(int builtin_id);
 
   // [function identifier]: This field holds an additional identifier for the
   // function.
@@ -301,9 +299,6 @@ class SharedFunctionInfo : public HeapObject {
   // null passed as the receiver should not be translated to the
   // global object.
   DECL_BOOLEAN_ACCESSORS(native)
-
-  // Indicate that this function should always be inlined in optimized code.
-  DECL_BOOLEAN_ACCESSORS(force_inline)
 
   // Whether this function was created from a FunctionDeclaration.
   DECL_BOOLEAN_ACCESSORS(is_declaration)
@@ -473,7 +468,6 @@ class SharedFunctionInfo : public HeapObject {
   V(AllowLazyCompilationBit, bool, 1, _)   \
   V(UsesArgumentsBit, bool, 1, _)          \
   V(NeedsHomeObjectBit, bool, 1, _)        \
-  V(ForceInlineBit, bool, 1, _)            \
   V(IsDeclarationBit, bool, 1, _)          \
   V(IsAsmWasmBrokenBit, bool, 1, _)        \
   V(FunctionMapIndexBits, int, 5, _)       \

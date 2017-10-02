@@ -68,6 +68,11 @@ namespace internal {
   F(AtomicsNumWaitersForTesting, 2, 1)          \
   F(SetAllowAtomicsWait, 1, 1)
 
+#define FOR_EACH_INTRINSIC_BIGINT(F) \
+  F(BigIntEqual, 2, 1)               \
+  F(BigIntToBoolean, 1, 1)           \
+  F(BigIntBinaryOp, 3, 1)
+
 #define FOR_EACH_INTRINSIC_CLASSES(F)        \
   F(ThrowUnsupportedSuperError, 0, 1)        \
   F(ThrowConstructorNonCallableError, 1, 1)  \
@@ -222,7 +227,6 @@ namespace internal {
   F(SetCode, 2, 1)                         \
   F(SetNativeFlag, 1, 1)                   \
   F(IsConstructor, 1, 1)                   \
-  F(SetForceInlineFlag, 1, 1)              \
   F(Call, -1 /* >= 2 */, 1)                \
   F(ConvertReceiver, 1, 1)                 \
   F(IsFunction, 1, 1)                      \
@@ -326,7 +330,8 @@ namespace internal {
   F(ThrowUndefinedOrNullToObject, 1, 1)                              \
   F(Typeof, 1, 1)                                                    \
   F(UnwindAndFindExceptionHandler, 0, 1)                             \
-  F(AllowDynamicFunction, 1, 1)
+  F(AllowDynamicFunction, 1, 1)                                      \
+  F(GetTemplateObject, 1, 1)
 
 #define FOR_EACH_INTRINSIC_LITERALS(F) \
   F(CreateRegExpLiteral, 4, 1)         \
@@ -423,7 +428,8 @@ namespace internal {
   F(HasInPrototypeChain, 2, 1)                                  \
   F(CreateIterResultObject, 2, 1)                               \
   F(CreateDataProperty, 3, 1)                                   \
-  F(IterableToListCanBeElided, 1, 1)
+  F(IterableToListCanBeElided, 1, 1)                            \
+  F(GetOwnPropertyDescriptor, 2, 1)
 
 #define FOR_EACH_INTRINSIC_OPERATORS(F) \
   F(Multiply, 2, 1)                     \
@@ -516,13 +522,14 @@ namespace internal {
   F(GetSubstitution, 5, 1)                \
   F(StringReplaceOneCharWithString, 3, 1) \
   F(StringIncludes, 3, 1)                 \
+  F(StringTrim, 2, 1)                     \
   F(StringIndexOf, 3, 1)                  \
   F(StringIndexOfUnchecked, 3, 1)         \
   F(StringLastIndexOf, 2, 1)              \
   F(SubString, 3, 1)                      \
   F(StringAdd, 2, 1)                      \
   F(InternalizeString, 1, 1)              \
-  F(StringCharCodeAtRT, 2, 1)             \
+  F(StringCharCodeAt, 2, 1)               \
   F(StringCompare, 2, 1)                  \
   F(StringBuilderConcat, 3, 1)            \
   F(StringBuilderJoin, 3, 1)              \
@@ -536,7 +543,6 @@ namespace internal {
   F(StringNotEqual, 2, 1)                 \
   F(FlattenString, 1, 1)                  \
   F(StringCharFromCode, 1, 1)             \
-  F(StringCharCodeAt, 2, 1)               \
   F(StringMaxLength, 0, 1)
 
 #define FOR_EACH_INTRINSIC_SYMBOL(F) \
@@ -605,6 +611,8 @@ namespace internal {
   F(DeserializeWasmModule, 2, 1)              \
   F(IsAsmWasmCode, 1, 1)                      \
   F(IsWasmCode, 1, 1)                         \
+  F(IsWasmTrapHandlerEnabled, 0, 1)           \
+  F(GetWasmRecoveredTrapCount, 0, 1)          \
   F(DisallowCodegenFromStrings, 0, 1)         \
   F(ValidateWasmInstancesChain, 2, 1)         \
   F(ValidateWasmModuleState, 1, 1)            \
@@ -613,7 +621,8 @@ namespace internal {
   F(SetWasmInstantiateControls, 0, 1)         \
   F(HeapObjectVerify, 1, 1)                   \
   F(WasmNumInterpretedCalls, 1, 1)            \
-  F(RedirectToWasmInterpreter, 2, 1)
+  F(RedirectToWasmInterpreter, 2, 1)          \
+  F(WasmTraceMemory, 4, 1)
 
 #define FOR_EACH_INTRINSIC_TYPEDARRAY(F) \
   F(ArrayBufferGetByteLength, 1, 1)      \
@@ -625,28 +634,27 @@ namespace internal {
   F(TypedArrayGetLength, 1, 1)           \
   F(TypedArrayGetBuffer, 1, 1)           \
   F(TypedArraySortFast, 1, 1)            \
-  F(TypedArrayMaxSizeInHeap, 0, 1)       \
   F(IsTypedArray, 1, 1)                  \
   F(IsSharedTypedArray, 1, 1)            \
   F(IsSharedIntegerTypedArray, 1, 1)     \
   F(IsSharedInteger32TypedArray, 1, 1)   \
   F(TypedArraySpeciesCreateByLength, 2, 1)
 
-#define FOR_EACH_INTRINSIC_WASM(F)     \
-  F(WasmGrowMemory, 1, 1)              \
-  F(WasmMemorySize, 0, 1)              \
-  F(ThrowWasmError, 2, 1)              \
-  F(ThrowWasmErrorFromTrapIf, 1, 1)    \
-  F(ThrowWasmStackOverflow, 0, 1)      \
-  F(WasmThrowTypeError, 0, 1)          \
-  F(WasmThrow, 1, 1)                   \
-  F(WasmRethrow, 0, 1)                 \
-  F(WasmGetExceptionTag, 1, 1)         \
-  F(WasmSetCaughtExceptionValue, 1, 1) \
-  F(WasmRunInterpreter, 3, 1)          \
-  F(WasmStackGuard, 0, 1)              \
-  F(SetThreadInWasm, 0, 1)             \
-  F(ClearThreadInWasm, 0, 1)           \
+#define FOR_EACH_INTRINSIC_WASM(F)   \
+  F(WasmGrowMemory, 1, 1)            \
+  F(ThrowWasmError, 2, 1)            \
+  F(ThrowWasmErrorFromTrapIf, 1, 1)  \
+  F(ThrowWasmStackOverflow, 0, 1)    \
+  F(WasmThrowTypeError, 0, 1)        \
+  F(WasmThrowCreate, 2, 1)           \
+  F(WasmThrow, 0, 1)                 \
+  F(WasmGetExceptionRuntimeId, 0, 1) \
+  F(WasmExceptionSetElement, 2, 1)   \
+  F(WasmExceptionGetElement, 1, 1)   \
+  F(WasmRunInterpreter, 3, 1)        \
+  F(WasmStackGuard, 0, 1)            \
+  F(SetThreadInWasm, 0, 1)           \
+  F(ClearThreadInWasm, 0, 1)         \
   F(WasmCompileLazy, 0, 1)
 
 #define FOR_EACH_INTRINSIC_RETURN_PAIR(F) \
@@ -673,6 +681,7 @@ namespace internal {
   FOR_EACH_INTRINSIC_IC(F)                  \
   FOR_EACH_INTRINSIC_ARRAY(F)               \
   FOR_EACH_INTRINSIC_ATOMICS(F)             \
+  FOR_EACH_INTRINSIC_BIGINT(F)              \
   FOR_EACH_INTRINSIC_CLASSES(F)             \
   FOR_EACH_INTRINSIC_COLLECTIONS(F)         \
   FOR_EACH_INTRINSIC_COMPILER(F)            \

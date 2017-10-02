@@ -103,8 +103,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
-  // Functions marked with %SetForceInlineFlag are immediately inlined.
-  bool can_inline = false, force_inline = true, small_inline = true;
+  bool can_inline = false, small_inline = true;
   candidate.total_size = 0;
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
   FrameStateInfo const& frame_info = OpParameter<FrameStateInfo>(frame_state);
@@ -114,9 +113,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
         candidate.functions[i].is_null()
             ? candidate.shared_info
             : handle(candidate.functions[i]->shared());
-    if (!shared->force_inline()) {
-      force_inline = false;
-    }
     candidate.can_inline_function[i] = CanInlineFunction(shared);
     // Do not allow direct recursion i.e. f() -> f(). We still allow indirect
     // recurion like f() -> g() -> f(). The indirect recursion is helpful in
@@ -141,7 +137,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       small_inline = false;
     }
   }
-  if (force_inline) return InlineCandidate(candidate, true);
   if (!can_inline) return NoChange();
 
   // Stop inlining once the maximum allowed level is reached.
@@ -193,8 +188,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
 
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // small_inline is set only when all functions are small.
-  if (small_inline &&
-      cumulative_count_ <= FLAG_max_inlined_bytecode_size_absolute) {
+  if (small_inline) {
     TRACE("Inlining small function(s) at call site #%d:%s\n", node->id(),
           node->op()->mnemonic());
     return InlineCandidate(candidate, true);
@@ -353,6 +347,88 @@ bool JSInliningHeuristic::TryReuseDispatch(Node* node, Node* callee,
   DCHECK_EQ(IrOpcode::kPhi, callee->opcode());
   DCHECK_EQ(num_calls, callee->op()->ValueInputCount());
 
+  // We are trying to match the following pattern:
+  //
+  //         C1     C2
+  //          .     .
+  //          |     |
+  //         Merge(merge)  <-----------------+
+  //           ^    ^                        |
+  //  V1  V2   |    |         E1  E2         |
+  //   .  .    |    +----+     .  .          |
+  //   |  |    |         |     |  |          |
+  //  Phi(callee)      EffectPhi(effect_phi) |
+  //     ^                    ^              |
+  //     |                    |              |
+  //     +----+               |              |
+  //     |    |               |              |
+  //     |   StateValues      |              |
+  //     |       ^            |              |
+  //     +----+  |            |              |
+  //     |    |  |            |              |
+  //     |    FrameState      |              |
+  //     |           ^        |              |
+  //     |           |        |          +---+
+  //     |           |        |          |   |
+  //     +----+     Checkpoint(checkpoint)   |
+  //     |    |           ^                  |
+  //     |    StateValues |    +-------------+
+  //     |        |       |    |
+  //     +-----+  |       |    |
+  //     |     |  |       |    |
+  //     |     FrameState |    |
+  //     |             ^  |    |
+  //     +-----------+ |  |    |
+  //                  Call(node)
+  //                   |
+  //                   |
+  //                   .
+  //
+  // The {callee} here is a phi that merges the possible call targets, {node}
+  // is the actual call that we will try to duplicate and connect to the
+  // control that comes into {merge}. There can be a {checkpoint} between
+  // the call and the calle phi.
+  //
+  // The idea is to get rid of the merge, effect phi and phi, then duplicate
+  // the call (with all the frame states and such), and connect the duplicated
+  // calls and states directly to the inputs of the ex-phi, ex-effect-phi and
+  // ex-merge. The tricky part is to make sure that there is no interference
+  // from the outside. In particular, there should not be any unaccounted uses
+  // of the  phi, effect-phi and merge because we will remove them from
+  // the graph.
+  //
+  //     V1              E1   C1  V2   E2               C2
+  //     .                .    .  .    .                .
+  //     |                |    |  |    |                |
+  //     +----+           |    |  +----+                |
+  //     |    |           |    |  |    |                |
+  //     |   StateValues  |    |  |   StateValues       |
+  //     |       ^        |    |  |       ^             |
+  //     +----+  |        |    |  +----+  |             |
+  //     |    |  |        |    |  |    |  |             |
+  //     |    FrameState  |    |  |    FrameState       |
+  //     |           ^    |    |  |           ^         |
+  //     |           |    |    |  |           |         |
+  //     |           |    |    |  |           |         |
+  //     +----+     Checkpoint |  +----+     Checkpoint |
+  //     |    |           ^    |  |    |           ^    |
+  //     |    StateValues |    |  |    StateValues |    |
+  //     |        |       |    |  |        |       |    |
+  //     +-----+  |       |    |  +-----+  |       |    |
+  //     |     |  |       |    |  |     |  |       |    |
+  //     |     FrameState |    |  |     FrameState |    |
+  //     |              ^ |    |  |              ^ |    |
+  //     +-------------+| |    |  +-------------+| |    |
+  //                   Call----+                Call----+
+  //                     |                       |
+  //                     +-------+  +------------+
+  //                             |  |
+  //                             Merge
+  //                             EffectPhi
+  //                             Phi
+  //                              |
+  //                             ...
+
   // If there is a control node between the callee computation
   // and the call, bail out.
   Node* merge = NodeProperties::GetControlInput(callee);
@@ -372,6 +448,20 @@ bool JSInliningHeuristic::TryReuseDispatch(Node* node, Node* callee,
   if (effect->opcode() != IrOpcode::kEffectPhi) return false;
   if (NodeProperties::GetControlInput(effect) != merge) return false;
   Node* effect_phi = effect;
+
+  // The effect phi, the callee, the call and the checkpoint must be the only
+  // users of the merge.
+  for (Node* merge_use : merge->uses()) {
+    if (merge_use != effect_phi && merge_use != callee && merge_use != node &&
+        merge_use != checkpoint) {
+      return false;
+    }
+  }
+
+  // The effect phi must be only used by the checkpoint or the call.
+  for (Node* effect_phi_use : effect_phi->uses()) {
+    if (effect_phi_use != node && effect_phi_use != checkpoint) return false;
+  }
 
   // We must replace the callee phi with the appropriate constant in
   // the entire subgraph reachable by inputs from the call (terminating
@@ -518,7 +608,7 @@ void JSInliningHeuristic::CreateOrReuseDispatch(Node* node, Node* callee,
 }
 
 Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
-                                               bool force_inline) {
+                                               bool small_function) {
   int const num_calls = candidate.num_functions;
   Node* const node = candidate.node;
   if (num_calls == 1) {
@@ -589,7 +679,7 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   for (int i = 0; i < num_calls; ++i) {
     Handle<JSFunction> function = candidate.functions[i];
     Node* node = calls[i];
-    if (force_inline ||
+    if (small_function ||
         (candidate.can_inline_function[i] &&
          cumulative_count_ < FLAG_max_inlined_bytecode_size_cumulative)) {
       Reduction const reduction = inliner_.ReduceJSCall(node);
@@ -653,6 +743,8 @@ CommonOperatorBuilder* JSInliningHeuristic::common() const {
 SimplifiedOperatorBuilder* JSInliningHeuristic::simplified() const {
   return jsgraph()->simplified();
 }
+
+#undef TRACE
 
 }  // namespace compiler
 }  // namespace internal

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "src/api.h"
 #include "src/asmjs/asm-js.h"
 #include "src/assembler-inl.h"
 #include "src/ast/ast-numbering.h"
@@ -201,6 +202,7 @@ Isolate* CompilationJob::isolate() const {
 namespace {
 
 void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
+                               Handle<Script> script,
                                CompilationInfo* compilation_info) {
   // Log the code generation. If source information is available include
   // script name and line number. Check explicitly whether logging is
@@ -208,7 +210,6 @@ void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
   if (compilation_info->isolate()->logger()->is_logging_code_events() ||
       compilation_info->isolate()->is_profiling()) {
     Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
-    Handle<Script> script = compilation_info->script();
     Handle<AbstractCode> abstract_code =
         compilation_info->has_bytecode_array()
             ? Handle<AbstractCode>::cast(compilation_info->bytecode_array())
@@ -287,7 +288,7 @@ void InstallUnoptimizedCode(CompilationInfo* compilation_info) {
   }
 
   DCHECK(!compilation_info->code().is_null());
-  shared->ReplaceCode(*compilation_info->code());
+  shared->set_code(*compilation_info->code());
   if (compilation_info->has_bytecode_array()) {
     DCHECK(!shared->HasBytecodeArray());  // Only compiled once.
     DCHECK(!compilation_info->has_asm_wasm_data());
@@ -298,8 +299,7 @@ void InstallUnoptimizedCode(CompilationInfo* compilation_info) {
 
   // Install coverage info on the shared function info.
   if (compilation_info->has_coverage_info()) {
-    DCHECK(FLAG_block_coverage &&
-           compilation_info->isolate()->is_block_code_coverage());
+    DCHECK(compilation_info->isolate()->is_block_code_coverage());
     compilation_info->isolate()->debug()->InstallCoverageInfo(
         compilation_info->shared_info(), compilation_info->coverage_info());
   }
@@ -351,7 +351,7 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(CompilationJob* job) {
       log_tag = parse_info->lazy_compile() ? CodeEventListener::LAZY_COMPILE_TAG
                                            : CodeEventListener::FUNCTION_TAG;
     }
-    RecordFunctionCompilation(log_tag, compilation_info);
+    RecordFunctionCompilation(log_tag, parse_info->script(), compilation_info);
     job->RecordUnoptimizedCompilationStats();
   }
   return status;
@@ -549,7 +549,7 @@ bool GetOptimizedCodeNow(CompilationJob* job) {
   DCHECK(!isolate->has_pending_exception());
   InsertCodeIntoOptimizedCodeCache(compilation_info);
   RecordFunctionCompilation(CodeEventListener::LAZY_COMPILE_TAG,
-                            compilation_info);
+                            job->parse_info()->script(), compilation_info);
   return true;
 }
 
@@ -726,14 +726,14 @@ CompilationJob::Status FinalizeOptimizedCompilationJob(CompilationJob* job) {
     } else if (job->FinalizeJob() == CompilationJob::SUCCEEDED) {
       job->RecordOptimizedCompilationStats();
       RecordFunctionCompilation(CodeEventListener::LAZY_COMPILE_TAG,
-                                compilation_info);
+                                job->parse_info()->script(), compilation_info);
       InsertCodeIntoOptimizedCodeCache(compilation_info);
       if (FLAG_trace_opt) {
         PrintF("[completed optimizing ");
         compilation_info->closure()->ShortPrint();
         PrintF("]\n");
       }
-      compilation_info->closure()->ReplaceCode(*compilation_info->code());
+      compilation_info->closure()->set_code(*compilation_info->code());
       return CompilationJob::SUCCEEDED;
     }
   }
@@ -745,7 +745,7 @@ CompilationJob::Status FinalizeOptimizedCompilationJob(CompilationJob* job) {
     PrintF(" because: %s]\n",
            GetBailoutReason(compilation_info->bailout_reason()));
   }
-  compilation_info->closure()->ReplaceCode(shared->code());
+  compilation_info->closure()->set_code(shared->code());
   // Clear the InOptimizationQueue marker, if it exists.
   if (compilation_info->closure()->IsInOptimizationQueue()) {
     compilation_info->closure()->ClearOptimizationMarker();
@@ -951,7 +951,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag) {
   }
 
   // Install code on closure.
-  function->ReplaceCode(*code);
+  function->set_code(*code);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
@@ -977,7 +977,7 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
   }
 
   // Install code on closure.
-  function->ReplaceCode(*code);
+  function->set_code(*code);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
@@ -1005,7 +1005,7 @@ MaybeHandle<JSArray> Compiler::CompileForLiveEdit(Handle<Script> script) {
 
   // Start a compilation.
   ParseInfo parse_info(script);
-  parse_info.set_is_debug();
+  parse_info.set_eager();
 
   // TODO(635): support extensions.
   Handle<JSArray> infos;
@@ -1158,6 +1158,11 @@ bool ContainsAsmModule(Handle<Script> script) {
   return false;
 }
 
+bool ShouldProduceCodeCache(ScriptCompiler::CompileOptions options) {
+  return options == ScriptCompiler::kProduceCodeCache ||
+         options == ScriptCompiler::kProduceFullCodeCache;
+}
+
 }  // namespace
 
 bool Compiler::CodeGenerationFromStringsAllowed(Isolate* isolate,
@@ -1214,7 +1219,7 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
   if (compile_options == ScriptCompiler::kNoCompileOptions) {
     cached_data = NULL;
   } else if (compile_options == ScriptCompiler::kProduceParserCache ||
-             compile_options == ScriptCompiler::kProduceCodeCache) {
+             ShouldProduceCodeCache(compile_options)) {
     DCHECK(cached_data && !*cached_data);
     DCHECK(extension == NULL);
     DCHECK(!isolate->debug()->is_loaded());
@@ -1239,7 +1244,7 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     InfoVectorPair pair = compilation_cache->LookupScript(
         source, script_name, line_offset, column_offset, resource_options,
         context, language_mode);
-    if (!pair.has_shared() && FLAG_serialize_toplevel &&
+    if (!pair.has_shared() &&
         compile_options == ScriptCompiler::kConsumeCodeCache &&
         !isolate->debug()->is_loaded()) {
       // Then check cached code provided by embedder.
@@ -1274,14 +1279,11 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
   }
 
   base::ElapsedTimer timer;
-  if (FLAG_profile_deserialization && FLAG_serialize_toplevel &&
-      compile_options == ScriptCompiler::kProduceCodeCache) {
+  if (FLAG_profile_deserialization && ShouldProduceCodeCache(compile_options)) {
     timer.Start();
   }
 
-  if (result.is_null() ||
-      (FLAG_serialize_toplevel &&
-       compile_options == ScriptCompiler::kProduceCodeCache)) {
+  if (result.is_null() || ShouldProduceCodeCache(compile_options)) {
     // No cache entry found, or embedder wants a code cache. Compile the script.
 
     // Create a script object describing the script to be compiled.
@@ -1321,9 +1323,10 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     if (!context->IsNativeContext()) {
       parse_info.set_outer_scope_info(handle(context->scope_info()));
     }
-    if (FLAG_serialize_toplevel &&
-        compile_options == ScriptCompiler::kProduceCodeCache) {
+    if (ShouldProduceCodeCache(compile_options)) {
       parse_info.set_will_serialize();
+      parse_info.set_eager(compile_options ==
+                           ScriptCompiler::kProduceFullCodeCache);
     }
 
     parse_info.set_language_mode(
@@ -1337,8 +1340,7 @@ Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
       vector = isolate->factory()->NewCell(feedback_vector);
       compilation_cache->PutScript(source, context, language_mode, result,
                                    vector);
-      if (FLAG_serialize_toplevel &&
-          compile_options == ScriptCompiler::kProduceCodeCache &&
+      if (ShouldProduceCodeCache(compile_options) &&
           !ContainsAsmModule(script)) {
         HistogramTimerScope histogram_timer(
             isolate->counters()->compile_serialize());
@@ -1504,7 +1506,7 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
       // Caching of optimized code enabled and optimized code found.
       DCHECK(!code->marked_for_deoptimization());
       DCHECK(function->shared()->is_compiled());
-      function->ReplaceCode(code);
+      function->set_code(code);
     }
   }
 }

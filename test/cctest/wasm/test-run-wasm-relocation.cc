@@ -15,6 +15,7 @@
 namespace v8 {
 namespace internal {
 namespace wasm {
+namespace test_run_wasm_relocation {
 
 #define FOREACH_TYPE(TEST_BODY)    \
   TEST_BODY(int32_t, WASM_I32_ADD) \
@@ -23,8 +24,8 @@ namespace wasm {
   TEST_BODY(double, WASM_F64_ADD)
 
 #define LOAD_SET_GLOBAL_TEST_BODY(C_TYPE, ADD)                                 \
-  TEST(WasmRelocateGlobal_##C_TYPE) {                                          \
-    WasmRunner<C_TYPE, C_TYPE> r(kExecuteCompiled);                            \
+  WASM_EXEC_TEST(WasmRelocateGlobal_##C_TYPE) {                                \
+    WasmRunner<C_TYPE, C_TYPE> r(execution_mode);                              \
     Isolate* isolate = CcTest::i_isolate();                                    \
                                                                                \
     r.builder().AddGlobal<C_TYPE>();                                           \
@@ -62,6 +63,10 @@ namespace wasm {
 
 FOREACH_TYPE(LOAD_SET_GLOBAL_TEST_BODY)
 
+#undef FOREACH_TYPE
+#undef LOAD_SET_GLOBAL_TEST_BODY
+
+}  // namespace test_run_wasm_relocation
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

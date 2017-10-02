@@ -8,6 +8,7 @@
 #include "src/base/division-by-constant.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/bootstrapper.h"
+#include "src/callable.h"
 #include "src/codegen.h"
 #include "src/counters.h"
 #include "src/debug/debug.h"
@@ -26,6 +27,15 @@ namespace internal {
 MacroAssembler::MacroAssembler(Isolate* isolate, void* buffer, int size,
                                CodeObjectRequired create_code_object)
     : TurboAssembler(isolate, buffer, size, create_code_object) {}
+
+TurboAssembler::TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
+                               CodeObjectRequired create_code_object)
+    : Assembler(isolate, buffer, buffer_size), isolate_(isolate) {
+  if (create_code_object == CodeObjectRequired::kYes) {
+    code_object_ =
+        Handle<HeapObject>::New(isolate->heap()->undefined_value(), isolate);
+  }
+}
 
 static const int64_t kInvalidRootRegisterDelta = -1;
 
@@ -76,7 +86,7 @@ void MacroAssembler::Load(Register destination, ExternalReference source) {
     }
   }
   // Safe code.
-  if (destination.is(rax)) {
+  if (destination == rax) {
     load_rax(source);
   } else {
     Move(kScratchRegister, source);
@@ -94,7 +104,7 @@ void MacroAssembler::Store(ExternalReference destination, Register source) {
     }
   }
   // Safe code.
-  if (source.is(rax)) {
+  if (source == rax) {
     store_rax(destination);
   } else {
     Move(kScratchRegister, destination);
@@ -200,7 +210,7 @@ void MacroAssembler::RememberedSetHelper(Register object,  // For debug tests.
   // Load store buffer top.
   ExternalReference store_buffer =
       ExternalReference::store_buffer_top(isolate());
-  DCHECK(!scratch.is(kScratchRegister));
+  DCHECK(scratch != kScratchRegister);
   Move(kScratchRegister, store_buffer);
   movp(scratch, Operand(kScratchRegister, 0));
   // Store pointer to buffer.
@@ -287,22 +297,73 @@ void MacroAssembler::RecordWriteField(
   }
 }
 
+void TurboAssembler::SaveRegisters(RegList registers) {
+  DCHECK(NumRegs(registers) > 0);
+  for (int i = 0; i < Register::kNumRegisters; ++i) {
+    if ((registers >> i) & 1u) {
+      pushq(Register::from_code(i));
+    }
+  }
+}
+
+void TurboAssembler::RestoreRegisters(RegList registers) {
+  DCHECK(NumRegs(registers) > 0);
+  for (int i = Register::kNumRegisters - 1; i >= 0; --i) {
+    if ((registers >> i) & 1u) {
+      popq(Register::from_code(i));
+    }
+  }
+}
+
+void TurboAssembler::CallRecordWriteStub(
+    Register object, Register address,
+    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtins::kRecordWrite);
+  RegList registers = callable.descriptor().allocatable_registers();
+
+  SaveRegisters(registers);
+
+  Register object_parameter(callable.descriptor().GetRegisterParameter(
+      RecordWriteDescriptor::kObject));
+  Register slot_parameter(
+      callable.descriptor().GetRegisterParameter(RecordWriteDescriptor::kSlot));
+  Register isolate_parameter(callable.descriptor().GetRegisterParameter(
+      RecordWriteDescriptor::kIsolate));
+  Register remembered_set_parameter(callable.descriptor().GetRegisterParameter(
+      RecordWriteDescriptor::kRememberedSet));
+  Register fp_mode_parameter(callable.descriptor().GetRegisterParameter(
+      RecordWriteDescriptor::kFPMode));
+
+  pushq(object);
+  pushq(address);
+
+  popq(slot_parameter);
+  popq(object_parameter);
+
+  LoadAddress(isolate_parameter, ExternalReference::isolate_address(isolate()));
+  Move(remembered_set_parameter, Smi::FromEnum(remembered_set_action));
+  Move(fp_mode_parameter, Smi::FromEnum(fp_mode));
+  Call(callable.code(), RelocInfo::CODE_TARGET);
+
+  RestoreRegisters(registers);
+}
 
 void MacroAssembler::RecordWriteForMap(Register object,
                                        Register map,
                                        Register dst,
                                        SaveFPRegsMode fp_mode) {
-  DCHECK(!object.is(kScratchRegister));
-  DCHECK(!object.is(map));
-  DCHECK(!object.is(dst));
-  DCHECK(!map.is(dst));
+  DCHECK(object != kScratchRegister);
+  DCHECK(object != map);
+  DCHECK(object != dst);
+  DCHECK(map != dst);
   AssertNotSmi(object);
 
   if (emit_debug_code()) {
     Label ok;
-    if (map.is(kScratchRegister)) pushq(map);
+    if (map == kScratchRegister) pushq(map);
     CompareMap(map, isolate()->factory()->meta_map());
-    if (map.is(kScratchRegister)) popq(map);
+    if (map == kScratchRegister) popq(map);
     j(equal, &ok, Label::kNear);
     int3();
     bind(&ok);
@@ -314,9 +375,9 @@ void MacroAssembler::RecordWriteForMap(Register object,
 
   if (emit_debug_code()) {
     Label ok;
-    if (map.is(kScratchRegister)) pushq(map);
+    if (map == kScratchRegister) pushq(map);
     cmpp(map, FieldOperand(object, HeapObject::kMapOffset));
-    if (map.is(kScratchRegister)) popq(map);
+    if (map == kScratchRegister) popq(map);
     j(equal, &ok, Label::kNear);
     int3();
     bind(&ok);
@@ -367,9 +428,9 @@ void MacroAssembler::RecordWrite(
     RememberedSetAction remembered_set_action,
     SmiCheck smi_check,
     PointersToHereCheck pointers_to_here_check_for_value) {
-  DCHECK(!object.is(value));
-  DCHECK(!object.is(address));
-  DCHECK(!value.is(address));
+  DCHECK(object != value);
+  DCHECK(object != address);
+  DCHECK(value != address);
   AssertNotSmi(object);
 
   if (remembered_set_action == OMIT_REMEMBERED_SET &&
@@ -410,9 +471,13 @@ void MacroAssembler::RecordWrite(
                 &done,
                 Label::kNear);
 
+#ifdef V8_CSA_WRITE_BARRIER
+  CallRecordWriteStub(object, address, remembered_set_action, fp_mode);
+#else
   RecordWriteStub stub(isolate(), object, value, address, remembered_set_action,
                        fp_mode);
   CallStub(&stub);
+#endif
 
   bind(&done);
 
@@ -563,17 +628,10 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
   jmp(ces.GetCode(), RelocInfo::CODE_TARGET);
 }
 
-#define REG(Name) \
-  { Register::kCode_##Name }
+static constexpr Register saved_regs[] = {rax, rcx, rdx, rbx, rbp, rsi,
+                                          rdi, r8,  r9,  r10, r11};
 
-static const Register saved_regs[] = {
-  REG(rax), REG(rcx), REG(rdx), REG(rbx), REG(rbp), REG(rsi), REG(rdi), REG(r8),
-  REG(r9), REG(r10), REG(r11)
-};
-
-#undef REG
-
-static const int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
+static constexpr int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
 
 int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
                                                     Register exclusion1,
@@ -582,14 +640,14 @@ int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
   int bytes = 0;
   for (int i = 0; i < kNumberOfSavedRegs; i++) {
     Register reg = saved_regs[i];
-    if (!reg.is(exclusion1) && !reg.is(exclusion2) && !reg.is(exclusion3)) {
+    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
       bytes += kPointerSize;
     }
   }
 
   // R12 to r15 are callee save on all platforms.
   if (fp_mode == kSaveFPRegs) {
-    bytes += kDoubleSize * XMMRegister::kMaxNumRegisters;
+    bytes += kDoubleSize * XMMRegister::kNumRegisters;
   }
 
   return bytes;
@@ -603,7 +661,7 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   int bytes = 0;
   for (int i = 0; i < kNumberOfSavedRegs; i++) {
     Register reg = saved_regs[i];
-    if (!reg.is(exclusion1) && !reg.is(exclusion2) && !reg.is(exclusion3)) {
+    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
       pushq(reg);
       bytes += kPointerSize;
     }
@@ -611,9 +669,9 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
 
   // R12 to r15 are callee save on all platforms.
   if (fp_mode == kSaveFPRegs) {
-    int delta = kDoubleSize * XMMRegister::kMaxNumRegisters;
+    int delta = kDoubleSize * XMMRegister::kNumRegisters;
     subp(rsp, Immediate(delta));
-    for (int i = 0; i < XMMRegister::kMaxNumRegisters; i++) {
+    for (int i = 0; i < XMMRegister::kNumRegisters; i++) {
       XMMRegister reg = XMMRegister::from_code(i);
       Movsd(Operand(rsp, i * kDoubleSize), reg);
     }
@@ -627,18 +685,18 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                    Register exclusion2, Register exclusion3) {
   int bytes = 0;
   if (fp_mode == kSaveFPRegs) {
-    for (int i = 0; i < XMMRegister::kMaxNumRegisters; i++) {
+    for (int i = 0; i < XMMRegister::kNumRegisters; i++) {
       XMMRegister reg = XMMRegister::from_code(i);
       Movsd(reg, Operand(rsp, i * kDoubleSize));
     }
-    int delta = kDoubleSize * XMMRegister::kMaxNumRegisters;
-    addp(rsp, Immediate(kDoubleSize * XMMRegister::kMaxNumRegisters));
+    int delta = kDoubleSize * XMMRegister::kNumRegisters;
+    addp(rsp, Immediate(kDoubleSize * XMMRegister::kNumRegisters));
     bytes += delta;
   }
 
   for (int i = kNumberOfSavedRegs - 1; i >= 0; i--) {
     Register reg = saved_regs[i];
-    if (!reg.is(exclusion1) && !reg.is(exclusion2) && !reg.is(exclusion3)) {
+    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
       popq(reg);
       bytes += kPointerSize;
     }
@@ -967,7 +1025,7 @@ void TurboAssembler::Move(Register dst, Smi* source) {
 
 void MacroAssembler::Integer32ToSmi(Register dst, Register src) {
   STATIC_ASSERT(kSmiTag == 0);
-  if (!dst.is(src)) {
+  if (dst != src) {
     movl(dst, src);
   }
   shlp(dst, Immediate(kSmiShift));
@@ -975,7 +1033,7 @@ void MacroAssembler::Integer32ToSmi(Register dst, Register src) {
 
 void TurboAssembler::SmiToInteger32(Register dst, Register src) {
   STATIC_ASSERT(kSmiTag == 0);
-  if (!dst.is(src)) {
+  if (dst != src) {
     movp(dst, src);
   }
 
@@ -1000,7 +1058,7 @@ void TurboAssembler::SmiToInteger32(Register dst, const Operand& src) {
 
 void MacroAssembler::SmiToInteger64(Register dst, Register src) {
   STATIC_ASSERT(kSmiTag == 0);
-  if (!dst.is(src)) {
+  if (dst != src) {
     movp(dst, src);
   }
   sarp(dst, Immediate(kSmiShift));
@@ -1042,7 +1100,7 @@ void MacroAssembler::SmiCompare(Register dst, Smi* src) {
 
 
 void MacroAssembler::Cmp(Register dst, Smi* src) {
-  DCHECK(!dst.is(kScratchRegister));
+  DCHECK(dst != kScratchRegister);
   if (src->value() == 0) {
     testp(dst, dst);
   } else {
@@ -1094,7 +1152,7 @@ void MacroAssembler::PositiveSmiTimesPowerOfTwoToInteger64(Register dst,
     SmiToInteger64(dst, src);
     return;
   }
-  if (!dst.is(src)) {
+  if (dst != src) {
     movp(dst, src);
   }
   if (power < kSmiShift) {
@@ -1117,7 +1175,7 @@ Condition TurboAssembler::CheckSmi(const Operand& src) {
 }
 
 Condition MacroAssembler::CheckBothSmi(Register first, Register second) {
-  if (first.is(second)) {
+  if (first == second) {
     return CheckSmi(first);
   }
   STATIC_ASSERT(kSmiTag == 0 && kHeapObjectTag == 1 && kHeapObjectTagMask == 3);
@@ -1136,13 +1194,13 @@ Condition MacroAssembler::CheckBothSmi(Register first, Register second) {
 Condition MacroAssembler::CheckEitherSmi(Register first,
                                          Register second,
                                          Register scratch) {
-  if (first.is(second)) {
+  if (first == second) {
     return CheckSmi(first);
   }
-  if (scratch.is(second)) {
+  if (scratch == second) {
     andl(scratch, first);
   } else {
-    if (!scratch.is(first)) {
+    if (scratch != first) {
       movl(scratch, first);
     }
     andl(scratch, second);
@@ -1181,12 +1239,12 @@ void MacroAssembler::JumpIfNotBothSmi(Register src1,
 
 void MacroAssembler::SmiAddConstant(Register dst, Register src, Smi* constant) {
   if (constant->value() == 0) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       movp(dst, src);
     }
     return;
-  } else if (dst.is(src)) {
-    DCHECK(!dst.is(kScratchRegister));
+  } else if (dst == src) {
+    DCHECK(dst != kScratchRegister);
     Register constant_reg = GetSmiConstant(constant);
     addp(dst, constant_reg);
   } else {
@@ -1213,11 +1271,11 @@ void MacroAssembler::SmiAddConstant(Register dst, Register src, Smi* constant,
                                     Label* bailout_label,
                                     Label::Distance near_jump) {
   if (constant->value() == 0) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       movp(dst, src);
     }
-  } else if (dst.is(src)) {
-    DCHECK(!dst.is(kScratchRegister));
+  } else if (dst == src) {
+    DCHECK(dst != kScratchRegister);
     Move(kScratchRegister, constant);
     addp(dst, kScratchRegister);
     if (constraints & SmiOperationConstraint::kBailoutOnNoOverflow) {
@@ -1249,11 +1307,11 @@ void MacroAssembler::SmiAddConstant(Register dst, Register src, Smi* constant,
 
 void MacroAssembler::SmiSubConstant(Register dst, Register src, Smi* constant) {
   if (constant->value() == 0) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       movp(dst, src);
     }
-  } else if (dst.is(src)) {
-    DCHECK(!dst.is(kScratchRegister));
+  } else if (dst == src) {
+    DCHECK(dst != kScratchRegister);
     Register constant_reg = GetSmiConstant(constant);
     subp(dst, constant_reg);
   } else {
@@ -1275,11 +1333,11 @@ void MacroAssembler::SmiSubConstant(Register dst, Register src, Smi* constant,
                                     Label* bailout_label,
                                     Label::Distance near_jump) {
   if (constant->value() == 0) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       movp(dst, src);
     }
-  } else if (dst.is(src)) {
-    DCHECK(!dst.is(kScratchRegister));
+  } else if (dst == src) {
+    DCHECK(dst != kScratchRegister);
     Move(kScratchRegister, constant);
     subp(dst, kScratchRegister);
     if (constraints & SmiOperationConstraint::kBailoutOnNoOverflow) {
@@ -1304,7 +1362,7 @@ void MacroAssembler::SmiSubConstant(Register dst, Register src, Smi* constant,
     DCHECK(constraints & SmiOperationConstraint::kPreserveSourceRegister);
     DCHECK(constraints & SmiOperationConstraint::kBailoutOnOverflow);
     if (constant->value() == Smi::kMinValue) {
-      DCHECK(!dst.is(kScratchRegister));
+      DCHECK(dst != kScratchRegister);
       movp(dst, src);
       Move(kScratchRegister, constant);
       subp(dst, kScratchRegister);
@@ -1325,7 +1383,7 @@ static void SmiAddHelper(MacroAssembler* masm,
                          T src2,
                          Label* on_not_smi_result,
                          Label::Distance near_jump) {
-  if (dst.is(src1)) {
+  if (dst == src1) {
     Label done;
     masm->addp(dst, src2);
     masm->j(no_overflow, &done, Label::kNear);
@@ -1347,7 +1405,7 @@ void MacroAssembler::SmiAdd(Register dst,
                             Label* on_not_smi_result,
                             Label::Distance near_jump) {
   DCHECK_NOT_NULL(on_not_smi_result);
-  DCHECK(!dst.is(src2));
+  DCHECK(dst != src2);
   SmiAddHelper<Register>(this, dst, src1, src2, on_not_smi_result, near_jump);
 }
 
@@ -1367,7 +1425,7 @@ void MacroAssembler::SmiAdd(Register dst,
                             Register src2) {
   // No overflow checking. Use only when it's known that
   // overflowing is impossible.
-  if (!dst.is(src1)) {
+  if (dst != src1) {
     if (emit_debug_code()) {
       movp(kScratchRegister, src1);
       addp(kScratchRegister, src2);
@@ -1388,7 +1446,7 @@ static void SmiSubHelper(MacroAssembler* masm,
                          T src2,
                          Label* on_not_smi_result,
                          Label::Distance near_jump) {
-  if (dst.is(src1)) {
+  if (dst == src1) {
     Label done;
     masm->subp(dst, src2);
     masm->j(no_overflow, &done, Label::kNear);
@@ -1409,7 +1467,7 @@ void MacroAssembler::SmiSub(Register dst,
                             Label* on_not_smi_result,
                             Label::Distance near_jump) {
   DCHECK_NOT_NULL(on_not_smi_result);
-  DCHECK(!dst.is(src2));
+  DCHECK(dst != src2);
   SmiSubHelper<Register>(this, dst, src1, src2, on_not_smi_result, near_jump);
 }
 
@@ -1430,7 +1488,7 @@ static void SmiSubNoOverflowHelper(MacroAssembler* masm,
                                    T src2) {
   // No overflow checking. Use only when it's known that
   // overflowing is impossible (e.g., subtracting two positive smis).
-  if (!dst.is(src1)) {
+  if (dst != src1) {
     masm->movp(dst, src1);
   }
   masm->subp(dst, src2);
@@ -1439,7 +1497,7 @@ static void SmiSubNoOverflowHelper(MacroAssembler* masm,
 
 
 void MacroAssembler::SmiSub(Register dst, Register src1, Register src2) {
-  DCHECK(!dst.is(src2));
+  DCHECK(dst != src2);
   SmiSubNoOverflowHelper<Register>(this, dst, src1, src2);
 }
 
@@ -1455,11 +1513,11 @@ void MacroAssembler::SelectNonSmi(Register dst,
                                   Register src2,
                                   Label* on_not_smis,
                                   Label::Distance near_jump) {
-  DCHECK(!dst.is(kScratchRegister));
-  DCHECK(!src1.is(kScratchRegister));
-  DCHECK(!src2.is(kScratchRegister));
-  DCHECK(!dst.is(src1));
-  DCHECK(!dst.is(src2));
+  DCHECK(dst != kScratchRegister);
+  DCHECK(src1 != kScratchRegister);
+  DCHECK(src2 != kScratchRegister);
+  DCHECK(dst != src1);
+  DCHECK(dst != src2);
   // Both operands must not be smis.
 #ifdef DEBUG
   Condition not_both_smis = NegateCondition(CheckBothSmi(src1, src2));
@@ -1494,7 +1552,7 @@ SmiIndex MacroAssembler::SmiToIndex(Register dst,
     DCHECK(is_uint6(shift));
     // There is a possible optimization if shift is in the range 60-63, but that
     // will (and must) never happen.
-    if (!dst.is(src)) {
+    if (dst != src) {
       movp(dst, src);
     }
     if (shift < kSmiShift) {
@@ -1506,7 +1564,7 @@ SmiIndex MacroAssembler::SmiToIndex(Register dst,
   } else {
     DCHECK(SmiValuesAre31Bits());
     DCHECK(shift >= times_1 && shift <= (static_cast<int>(times_8) + 1));
-    if (!dst.is(src)) {
+    if (dst != src) {
       movp(dst, src);
     }
     // We have to sign extend the index register to 64-bit as the SMI might
@@ -1630,7 +1688,7 @@ void MacroAssembler::JumpIfNotUniqueNameInstanceType(Register reg,
 }
 
 void TurboAssembler::Move(Register dst, Register src) {
-  if (!dst.is(src)) {
+  if (dst != src) {
     movp(dst, src);
   }
 }
@@ -2106,7 +2164,7 @@ void MacroAssembler::Pop(const Operand& dst) {
     movp(scratch, Operand(rsp, 0));
     movp(dst, scratch);
     leal(rsp, Operand(rsp, 4));
-    if (scratch.is(kRootRegister)) {
+    if (scratch == kRootRegister) {
       // Restore kRootRegister.
       InitializeRootRegister();
     }
@@ -2164,7 +2222,7 @@ void TurboAssembler::Call(ExternalReference ext) {
   LoadAddress(kScratchRegister, ext);
   call(kScratchRegister);
 #ifdef DEBUG
-  CHECK_EQ(end_position, pc_offset());
+  DCHECK_EQ(end_position, pc_offset());
 #endif
 }
 
@@ -2184,7 +2242,7 @@ void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
   Move(kScratchRegister, destination, rmode);
   call(kScratchRegister);
 #ifdef DEBUG
-  CHECK_EQ(pc_offset(), end_position);
+  DCHECK_EQ(pc_offset(), end_position);
 #endif
 }
 
@@ -2195,7 +2253,7 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   call(code_object, rmode);
 #ifdef DEBUG
-  CHECK_EQ(end_position, pc_offset());
+  DCHECK_EQ(end_position, pc_offset());
 #endif
 }
 
@@ -2610,7 +2668,7 @@ void MacroAssembler::AssertFixedArray(Register object) {
 
 void TurboAssembler::AssertZeroExtended(Register int32_register) {
   if (emit_debug_code()) {
-    DCHECK(!int32_register.is(kScratchRegister));
+    DCHECK(int32_register != kScratchRegister);
     movq(kScratchRegister, V8_INT64_C(0x0000000100000000));
     cmpq(kScratchRegister, int32_register);
     Check(above_equal, k32BitValueInRegisterIsNotZeroExtended);
@@ -2820,7 +2878,7 @@ void MacroAssembler::InvokeFunction(Register function, Register new_target,
                                     const ParameterCount& expected,
                                     const ParameterCount& actual,
                                     InvokeFlag flag) {
-  DCHECK(function.is(rdi));
+  DCHECK(function == rdi);
   movp(rsi, FieldOperand(function, JSFunction::kContextOffset));
   InvokeFunctionCode(rdi, new_target, expected, actual, flag);
 }
@@ -2831,8 +2889,8 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
                                         InvokeFlag flag) {
   // You can't call a function without a valid frame.
   DCHECK(flag == JUMP_FUNCTION || has_frame());
-  DCHECK(function.is(rdi));
-  DCHECK_IMPLIES(new_target.is_valid(), new_target.is(rdx));
+  DCHECK(function == rdi);
+  DCHECK_IMPLIES(new_target.is_valid(), new_target == rdx);
 
   // On function call, call into the debugger if necessary.
   CheckDebugHook(function, new_target, expected, actual);
@@ -2896,14 +2954,14 @@ void MacroAssembler::InvokePrologue(const ParameterCount& expected,
       Set(rax, actual.immediate());
       cmpp(expected.reg(), Immediate(actual.immediate()));
       j(equal, &invoke, Label::kNear);
-      DCHECK(expected.reg().is(rbx));
-    } else if (!expected.reg().is(actual.reg())) {
+      DCHECK(expected.reg() == rbx);
+    } else if (expected.reg() != actual.reg()) {
       // Both expected and actual are in (different) registers. This
       // is the case when we invoke functions using call and apply.
       cmpp(expected.reg(), actual.reg());
       j(equal, &invoke, Label::kNear);
-      DCHECK(actual.reg().is(rax));
-      DCHECK(expected.reg().is(rbx));
+      DCHECK(actual.reg() == rax);
+      DCHECK(expected.reg() == rbx);
     } else {
       definitely_matches = true;
       Move(rax, actual.reg());
@@ -3063,7 +3121,7 @@ void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space,
 #endif
   // Optionally save all XMM registers.
   if (save_doubles) {
-    int space = XMMRegister::kMaxNumRegisters * kDoubleSize +
+    int space = XMMRegister::kNumRegisters * kDoubleSize +
                 arg_stack_space * kRegisterSize;
     subp(rsp, Immediate(space));
     int offset = -ExitFrameConstants::kFixedFrameSizeFromFp;
@@ -3214,7 +3272,7 @@ void MacroAssembler::MakeSureDoubleAlignedHelper(Register result,
     DCHECK(kPointerAlignment * 2 == kDoubleAlignment);
     // Make sure scratch is not clobbered by this function as it might be
     // used in UpdateAllocationTopHelper later.
-    DCHECK(!scratch.is(kScratchRegister));
+    DCHECK(scratch != kScratchRegister);
     Label aligned;
     testl(result, Immediate(kDoubleAlignmentMask));
     j(zero, &aligned, Label::kNear);
@@ -3275,7 +3333,7 @@ void MacroAssembler::Allocate(int object_size,
     jmp(gc_required);
     return;
   }
-  DCHECK(!result.is(result_end));
+  DCHECK(result != result_end);
 
   // Load address of new object into result.
   LoadAllocationTopHelper(result, scratch, flags);
@@ -3290,7 +3348,7 @@ void MacroAssembler::Allocate(int object_size,
 
   Register top_reg = result_end.is_valid() ? result_end : result;
 
-  if (!top_reg.is(result)) {
+  if (top_reg != result) {
     movp(top_reg, result);
   }
   addp(top_reg, Immediate(object_size));
@@ -3300,7 +3358,7 @@ void MacroAssembler::Allocate(int object_size,
 
   UpdateAllocationTopHelper(top_reg, scratch, flags);
 
-  if (top_reg.is(result)) {
+  if (top_reg == result) {
     subp(result, Immediate(object_size - kHeapObjectTag));
   } else {
     // Tag the result.
@@ -3312,9 +3370,9 @@ void MacroAssembler::Allocate(int object_size,
 void MacroAssembler::AllocateJSValue(Register result, Register constructor,
                                      Register value, Register scratch,
                                      Label* gc_required) {
-  DCHECK(!result.is(constructor));
-  DCHECK(!result.is(scratch));
-  DCHECK(!result.is(value));
+  DCHECK(result != constructor);
+  DCHECK(result != scratch);
+  DCHECK(result != value);
 
   // Allocate JSValue in new space.
   Allocate(JSValue::kSize, result, scratch, no_reg, gc_required,
@@ -3466,7 +3524,7 @@ void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,
                                    Condition cc, Label* condition_met,
                                    Label::Distance condition_met_distance) {
   DCHECK(cc == zero || cc == not_zero);
-  if (scratch.is(object)) {
+  if (scratch == object) {
     andp(scratch, Immediate(~Page::kPageAlignmentMask));
   } else {
     movp(scratch, Immediate(~Page::kPageAlignmentMask));

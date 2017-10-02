@@ -213,6 +213,7 @@ void AstNumberingVisitor::VisitUnaryOperation(UnaryOperation* node) {
   } else {
     Visit(node->expression());
   }
+  ReserveFeedbackSlots(node);
 }
 
 
@@ -344,6 +345,8 @@ void AstNumberingVisitor::VisitGetIterator(GetIterator* node) {
   ReserveFeedbackSlots(node);
 }
 
+void AstNumberingVisitor::VisitGetTemplateObject(GetTemplateObject* node) {}
+
 void AstNumberingVisitor::VisitImportCallExpression(
     ImportCallExpression* node) {
   Visit(node->argument());
@@ -410,9 +413,6 @@ void AstNumberingVisitor::VisitClassLiteral(ClassLiteral* node) {
   LanguageModeScope language_mode_scope(this, STRICT);
   if (node->extends()) Visit(node->extends());
   if (node->constructor()) Visit(node->constructor());
-  if (node->class_variable_proxy()) {
-    VisitVariableProxy(node->class_variable_proxy());
-  }
   for (int i = 0; i < node->properties()->length(); i++) {
     VisitLiteralProperty(node->properties()->at(i));
   }

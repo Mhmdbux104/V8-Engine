@@ -25,8 +25,8 @@ var InnerArrayJoin;
 var InnerArraySort;
 var InnerArrayToLocaleString;
 var InternalArray = utils.InternalArray;
-var MaxSimple;
-var MinSimple;
+var MathMax = global.Math.max;
+var MathMin = global.Math.min;
 var iteratorSymbol = utils.ImportNow("iterator_symbol");
 var speciesSymbol = utils.ImportNow("species_symbol");
 var toStringTagSymbol = utils.ImportNow("to_string_tag_symbol");
@@ -59,8 +59,6 @@ utils.Import(function(from) {
   InnerArrayJoin = from.InnerArrayJoin;
   InnerArraySort = from.InnerArraySort;
   InnerArrayToLocaleString = from.InnerArrayToLocaleString;
-  MaxSimple = from.MaxSimple;
-  MinSimple = from.MinSimple;
 });
 
 // ES2015 7.3.20
@@ -208,15 +206,15 @@ function NAMESubArray(begin, end) {
   }
 
   if (beginInt < 0) {
-    beginInt = MaxSimple(0, srcLength + beginInt);
+    beginInt = MathMax(0, srcLength + beginInt);
   } else {
-    beginInt = MinSimple(beginInt, srcLength);
+    beginInt = MathMin(beginInt, srcLength);
   }
 
   if (endInt < 0) {
-    endInt = MaxSimple(0, srcLength + endInt);
+    endInt = MathMax(0, srcLength + endInt);
   } else {
-    endInt = MinSimple(endInt, srcLength);
+    endInt = MathMin(endInt, srcLength);
   }
 
   if (endInt < beginInt) {
@@ -247,18 +245,7 @@ TYPED_ARRAYS(TYPED_ARRAY_SUBARRAY_CASE)
                         "get %TypedArray%.prototype.subarray", this);
   }
 );
-%SetForceInlineFlag(GlobalTypedArray.prototype.subarray);
 
-
-DEFINE_METHOD(
-  GlobalTypedArray.prototype,
-  get [toStringTagSymbol]() {
-    if (!IS_TYPEDARRAY(this)) return;
-    var name = %_ClassOf(this);
-    if (IS_UNDEFINED(name)) return;
-    return name;
-  }
-);
 
 // The following functions cannot be made efficient on sparse arrays while
 // preserving the semantics, since the calls to the receiver function can add
@@ -332,6 +319,10 @@ DEFINE_METHOD(
   GlobalTypedArray.prototype,
   sort(comparefn) {
     ValidateTypedArray(this, "%TypedArray%.prototype.sort");
+
+    if (!IS_UNDEFINED(comparefn) && !IS_CALLABLE(comparefn)) {
+      throw %make_type_error(kBadSortComparisonFunction, comparefn);
+    }
 
     var length = %_TypedArrayGetLength(this);
 

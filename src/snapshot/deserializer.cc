@@ -43,7 +43,7 @@ void Deserializer::RegisterDeserializedObjectsForBlackAllocation() {
 bool Deserializer::ReserveSpace() {
 #ifdef DEBUG
   for (int i = NEW_SPACE; i < kNumberOfSpaces; ++i) {
-    CHECK(reservations_[i].size() > 0);
+    DCHECK(reservations_[i].size() > 0);
   }
 #endif  // DEBUG
   DCHECK(allocated_maps_.empty());
@@ -159,18 +159,22 @@ void Deserializer::SortMapDescriptors() {
   }
 }
 
+bool Deserializer::IsLazyDeserializationEnabled() const {
+  return FLAG_lazy_deserialization && !isolate()->serializer_enabled();
+}
+
 Deserializer::~Deserializer() {
 #ifdef DEBUG
   // Do not perform checks if we aborted deserialization.
   if (source_.position() == 0) return;
   // Check that we only have padding bytes remaining.
-  while (source_.HasMore()) CHECK_EQ(kNop, source_.Get());
+  while (source_.HasMore()) DCHECK_EQ(kNop, source_.Get());
   for (int space = 0; space < kNumberOfPreallocatedSpaces; space++) {
     int chunk_index = current_chunk_[space];
-    CHECK_EQ(reservations_[space].size(), chunk_index + 1);
-    CHECK_EQ(reservations_[space][chunk_index].end, high_water_[space]);
+    DCHECK_EQ(reservations_[space].size(), chunk_index + 1);
+    DCHECK_EQ(reservations_[space][chunk_index].end, high_water_[space]);
   }
-  CHECK_EQ(allocated_maps_.size(), next_map_index_);
+  DCHECK_EQ(allocated_maps_.size(), next_map_index_);
 #endif  // DEBUG
 }
 
@@ -332,7 +336,7 @@ HeapObject* Deserializer::PostProcessNewObject(HeapObject* obj, int space) {
 
 int Deserializer::MaybeReplaceWithDeserializeLazy(int builtin_id) {
   DCHECK(Builtins::IsBuiltinId(builtin_id));
-  return (FLAG_lazy_deserialization && Builtins::IsLazy(builtin_id) &&
+  return (IsLazyDeserializationEnabled() && Builtins::IsLazy(builtin_id) &&
           !deserializing_builtins_)
              ? Builtins::kDeserializeLazy
              : builtin_id;
@@ -451,7 +455,7 @@ Address Deserializer::Allocate(int space_index, int size) {
     // Assert that the current reserved chunk is still big enough.
     const Heap::Reservation& reservation = reservations_[space_index];
     int chunk_index = current_chunk_[space_index];
-    CHECK_LE(high_water_[space_index], reservation[chunk_index].end);
+    DCHECK_LE(high_water_[space_index], reservation[chunk_index].end);
 #endif
     if (space_index == CODE_SPACE) SkipList::Update(address, size);
     return address;
@@ -649,6 +653,17 @@ bool Deserializer::ReadData(Object** current, Object** limit, int source_space,
         int size_in_bytes = source_.GetInt();
         byte* raw_data_out = reinterpret_cast<byte*>(current);
         source_.CopyRaw(raw_data_out, size_in_bytes);
+        current = reinterpret_cast<Object**>(
+            reinterpret_cast<intptr_t>(current) + size_in_bytes);
+        break;
+      }
+
+      // Deserialize raw code directly into the body of the code object.
+      // Do not move current.
+      case kVariableRawCode: {
+        int size_in_bytes = source_.GetInt();
+        source_.CopyRaw(current_object_address + Code::kDataStart,
+                        size_in_bytes);
         break;
       }
 
@@ -816,9 +831,7 @@ Object** Deserializer::ReadDataCase(Isolate* isolate, Object** current,
     } else {
       DCHECK(where == kBuiltin);
       int builtin_id = MaybeReplaceWithDeserializeLazy(source_.GetInt());
-      DCHECK(Builtins::IsBuiltinId(builtin_id));
-      Builtins::Name name = static_cast<Builtins::Name>(builtin_id);
-      new_object = isolate->builtins()->builtin(name);
+      new_object = isolate->builtins()->builtin(builtin_id);
       emit_write_barrier = false;
     }
     if (within == kInnerPointer) {

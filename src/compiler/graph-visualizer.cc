@@ -22,7 +22,7 @@
 #include "src/compiler/schedule.h"
 #include "src/compiler/scheduler.h"
 #include "src/interpreter/bytecodes.h"
-#include "src/objects-inl.h"
+#include "src/objects/script-inl.h"
 #include "src/ostreams.h"
 
 namespace v8 {
@@ -46,8 +46,9 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(CompilationInfo* info,
   }
   EmbeddedVector<char, 256> source_file(0);
   bool source_available = false;
-  if (FLAG_trace_file_names && !info->script().is_null()) {
-    Object* source_name = info->script()->name();
+  if (FLAG_trace_file_names && info->has_shared_info() &&
+      info->shared_info()->script()->IsScript()) {
+    Object* source_name = Script::cast(info->shared_info()->script())->name();
     if (source_name->IsString()) {
       String* str = String::cast(source_name);
       if (str->length() > 0) {
@@ -291,7 +292,7 @@ class GraphC1Visualizer {
       visualizer_->indent_--;
       visualizer_->PrintIndent();
       visualizer_->os_ << "end_" << name_ << "\n";
-      DCHECK(visualizer_->indent_ >= 0);
+      DCHECK_LE(0, visualizer_->indent_);
     }
 
    private:
@@ -789,7 +790,7 @@ void PrintScheduledGraph(std::ostream& os, const Schedule* schedule) {
       }
       os << std::endl;
     } else {
-      DCHECK(current->control_input() == nullptr);
+      DCHECK_NULL(current->control_input());
     }
   }
 }

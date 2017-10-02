@@ -88,13 +88,7 @@ enum TargetAddressStorageMode {
 class TurboAssembler : public Assembler {
  public:
   TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                 CodeObjectRequired create_code_object)
-      : Assembler(isolate, buffer, buffer_size), isolate_(isolate) {
-    if (create_code_object == CodeObjectRequired::kYes) {
-      code_object_ =
-          Handle<HeapObject>::New(isolate->heap()->undefined_value(), isolate);
-    }
-  }
+                 CodeObjectRequired create_code_object);
 
   void set_has_frame(bool value) { has_frame_ = value; }
   bool has_frame() const { return has_frame_; }
@@ -209,7 +203,7 @@ class TurboAssembler : public Assembler {
 
   // Pop two registers. Pops rightmost register first (from lower address).
   void Pop(Register src1, Register src2, Condition cond = al) {
-    DCHECK(!src1.is(src2));
+    DCHECK(src1 != src2);
     if (src1.code() > src2.code()) {
       ldm(ia_w, sp, src1.bit() | src2.bit(), cond);
     } else {
@@ -399,6 +393,13 @@ class TurboAssembler : public Assembler {
   // Z condition flag: Z==0 if d16-d31 available, Z==1 otherwise.
   void CheckFor32DRegs(Register scratch);
 
+  void SaveRegisters(RegList registers);
+  void RestoreRegisters(RegList registers);
+
+  void CallRecordWriteStub(Register object, Register address,
+                           RememberedSetAction remembered_set_action,
+                           SaveFPRegsMode fp_mode);
+
   // Does a runtime check for 16/32 FP registers. Either way, pushes 32 double
   // values to location, saving [d0..(d15|d31)].
   void SaveFPRegs(Register location, Register scratch);
@@ -433,7 +434,7 @@ class TurboAssembler : public Assembler {
   // NaNs or +/-0.0, are expected to be rare and are handled in out-of-line
   // code. The specific behaviour depends on supported instructions.
   //
-  // These functions assume (and assert) that !left.is(right). It is permitted
+  // These functions assume (and assert) that left!=right. It is permitted
   // for the result to alias either input register.
   void FloatMax(SwVfpRegister result, SwVfpRegister left, SwVfpRegister right,
                 Label* out_of_line);
@@ -468,7 +469,7 @@ class TurboAssembler : public Assembler {
   void Move(Register dst, Register src, Condition cond = al);
   void Move(Register dst, const Operand& src, SBit sbit = LeaveCC,
             Condition cond = al) {
-    if (!src.IsRegister() || !src.rm().is(dst) || sbit != LeaveCC) {
+    if (!src.IsRegister() || src.rm() != dst || sbit != LeaveCC) {
       mov(dst, src, sbit, cond);
     }
   }
@@ -1001,9 +1002,6 @@ class MacroAssembler : public TurboAssembler {
   void DecodeField(Register reg) {
     DecodeField<Field>(reg, reg);
   }
-
-  void EnterBuiltinFrame(Register context, Register target, Register argc);
-  void LeaveBuiltinFrame(Register context, Register target, Register argc);
 
  private:
   // Helper functions for generating invokes.

@@ -157,15 +157,7 @@ inline MemOperand CFunctionArgumentOperand(int index) {
 class TurboAssembler : public Assembler {
  public:
   TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                 CodeObjectRequired create_code_object)
-      : Assembler(isolate, buffer, buffer_size),
-        isolate_(isolate),
-        has_double_zero_reg_set_(false) {
-    if (create_code_object == CodeObjectRequired::kYes) {
-      code_object_ =
-          Handle<HeapObject>::New(isolate->heap()->undefined_value(), isolate);
-    }
-  }
+                 CodeObjectRequired create_code_object);
 
   void set_has_frame(bool value) { has_frame_ = value; }
   bool has_frame() const { return has_frame_; }
@@ -398,6 +390,13 @@ class TurboAssembler : public Assembler {
     Sd(src, MemOperand(sp, 0));
   }
 
+  void SaveRegisters(RegList registers);
+  void RestoreRegisters(RegList registers);
+
+  void CallRecordWriteStub(Register object, Register address,
+                           RememberedSetAction remembered_set_action,
+                           SaveFPRegsMode fp_mode);
+
   // Push multiple registers on the stack.
   // Registers are saved in numerical order, with higher numbered registers
   // saved in higher memory addresses.
@@ -430,7 +429,7 @@ class TurboAssembler : public Assembler {
 
   // Pop two registers. Pops rightmost register first (from lower address).
   void Pop(Register src1, Register src2) {
-    DCHECK(!src1.is(src2));
+    DCHECK(src1 != src2);
     Ld(src2, MemOperand(sp, 0 * kPointerSize));
     Ld(src1, MemOperand(sp, 1 * kPointerSize));
     Daddu(sp, sp, 2 * kPointerSize);
@@ -677,7 +676,7 @@ class TurboAssembler : public Assembler {
   // handled in out-of-line code. The specific behaviour depends on supported
   // instructions.
   //
-  // These functions assume (and assert) that !src1.is(src2). It is permitted
+  // These functions assume (and assert) that src1!=src2. It is permitted
   // for the result to alias either input register.
   void Float32Max(FPURegister dst, FPURegister src1, FPURegister src2,
                   Label* out_of_line);
@@ -702,7 +701,7 @@ class TurboAssembler : public Assembler {
   inline void Move(Register dst, Smi* smi) { li(dst, Operand(smi)); }
 
   inline void Move(Register dst, Register src) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       mov(dst, src);
     }
   }
@@ -738,13 +737,13 @@ class TurboAssembler : public Assembler {
   }
 
   inline void Move_d(FPURegister dst, FPURegister src) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       mov_d(dst, src);
     }
   }
 
   inline void Move_s(FPURegister dst, FPURegister src) {
-    if (!dst.is(src)) {
+    if (dst != src) {
       mov_s(dst, src);
     }
   }
@@ -1251,11 +1250,6 @@ class MacroAssembler : public TurboAssembler {
   void GetObjectType(Register function,
                      Register map,
                      Register type_reg);
-
-  void GetInstanceType(Register object_map, Register object_instance_type) {
-    Lbu(object_instance_type,
-        FieldMemOperand(object_map, Map::kInstanceTypeOffset));
-  }
 
   // Compare an object's map with the specified map and its transitioned
   // elements maps if mode is ALLOW_ELEMENT_TRANSITION_MAPS. Jumps to

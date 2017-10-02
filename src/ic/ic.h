@@ -60,10 +60,6 @@ class IC {
            IsKeyedStoreIC();
   }
 
-  // The ICs that don't pass slot and vector through the stack have to
-  // save/restore them in the dispatcher.
-  static bool ShouldPushPopSlotAndVector(Code::Kind kind);
-
   static inline bool IsHandler(Object* object);
 
   // Nofity the IC system that a feedback has changed.
@@ -87,6 +83,11 @@ class IC {
                                               Address address);
 
   bool is_vector_set() { return vector_set_; }
+  bool vector_needs_update() {
+    return (!vector_set_ &&
+            (state() != MEGAMORPHIC ||
+             Smi::ToInt(nexus()->GetFeedbackExtra()) != ELEMENT));
+  }
 
   // Configure for most states.
   void ConfigureVectorState(IC::State new_state, Handle<Object> key);
@@ -135,14 +136,7 @@ class IC {
   bool IsStoreOwnIC() const { return IsStoreOwnICKind(kind_); }
   bool IsKeyedStoreIC() const { return IsKeyedStoreICKind(kind_); }
   bool is_keyed() const { return IsKeyedLoadIC() || IsKeyedStoreIC(); }
-  Code::Kind handler_kind() const {
-    if (IsAnyLoad()) return Code::LOAD_IC;
-    DCHECK(IsAnyStore());
-    return Code::STORE_IC;
-  }
   bool ShouldRecomputeHandler(Handle<String> name);
-
-  ExtraICState extra_ic_state() const { return extra_ic_state_; }
 
   Handle<Map> receiver_map() { return receiver_map_; }
   void update_receiver_map(Handle<Object> receiver) {
@@ -209,7 +203,6 @@ class IC {
   Handle<Map> receiver_map_;
   MaybeHandle<Object> maybe_handler_;
 
-  ExtraICState extra_ic_state_;
   MapHandles target_maps_;
   bool target_maps_set_;
 
@@ -265,19 +258,6 @@ class LoadIC : public IC {
  private:
   // Creates a data handler that represents a load of a field by given index.
   static Handle<Smi> SimpleFieldLoad(Isolate* isolate, FieldIndex index);
-
-  // Creates a data handler that represents a prototype chain check followed
-  // by given Smi-handler that encoded a load from the holder.
-  // Can be used only if GetPrototypeCheckCount() returns non negative value.
-  Handle<Object> LoadFromPrototype(Handle<Map> receiver_map,
-                                   Handle<JSReceiver> holder, Handle<Name> name,
-                                   Handle<Smi> smi_handler);
-
-  // Creates a data handler that represents a load of a non-existent property.
-  // {holder} is the object from which the property is loaded. If no holder is
-  // needed (e.g., for "nonexistent"), null_value() may be passed in.
-  Handle<Object> LoadFullChain(Handle<Map> receiver_map, Handle<Object> holder,
-                               Handle<Name> name, Handle<Smi> smi_handler);
 
   friend class IC;
   friend class NamedLoadHandlerCompiler;
@@ -355,13 +335,6 @@ class StoreIC : public IC {
   Handle<Code> CompileHandler(LookupIterator* lookup) override;
 
  private:
-  Handle<Object> StoreTransition(Handle<Map> receiver_map,
-                                 Handle<JSObject> holder,
-                                 Handle<Map> transition, Handle<Name> name);
-
-  Handle<Object> StoreProxy(Handle<Map> receiver_map, Handle<JSProxy> proxy,
-                            Handle<JSReceiver> receiver, Handle<Name> name);
-
   friend class IC;
 
   bool created_new_transition_ = false;

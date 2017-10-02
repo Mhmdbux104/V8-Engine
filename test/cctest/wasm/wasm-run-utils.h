@@ -30,6 +30,7 @@
 #include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-opcodes.h"
 #include "src/zone/accounting-allocator.h"
 #include "src/zone/zone.h"
@@ -76,8 +77,8 @@ using compiler::Node;
 // the interpreter.
 class TestingModuleBuilder {
  public:
-  explicit TestingModuleBuilder(Zone* zone,
-                                WasmExecutionMode mode = kExecuteCompiled);
+  TestingModuleBuilder(Zone*, WasmExecutionMode,
+                       compiler::RuntimeExceptionSupport);
 
   void ChangeOriginToAsmjs() { test_module_.set_origin(kAsmJsOrigin); }
 
@@ -101,7 +102,7 @@ class TestingModuleBuilder {
   byte AddSignature(FunctionSig* sig) {
     test_module_.signatures.push_back(sig);
     size_t size = test_module_.signatures.size();
-    CHECK(size < 127);
+    CHECK_GT(127, size);
     return static_cast<byte>(size - 1);
   }
 
@@ -155,11 +156,17 @@ class TestingModuleBuilder {
 
   void SetMaxMemPages(uint32_t maximum_pages) {
     test_module_.maximum_pages = maximum_pages;
+    if (instance_object()->has_memory_object()) {
+      instance_object()->memory_object()->set_maximum_pages(maximum_pages);
+    }
   }
+
+  void SetHasSharedMemory() { test_module_.has_shared_memory = true; }
 
   uint32_t AddFunction(FunctionSig* sig, Handle<Code> code, const char* name);
 
-  uint32_t AddJsFunction(FunctionSig* sig, const char* source);
+  uint32_t AddJsFunction(FunctionSig* sig, const char* source,
+                         Handle<FixedArray> js_imports_table);
 
   Handle<JSFunction> WrapCode(uint32_t index);
 
@@ -190,6 +197,10 @@ class TestingModuleBuilder {
 
   compiler::ModuleEnv CreateModuleEnv();
 
+  compiler::RuntimeExceptionSupport runtime_exception_support() const {
+    return runtime_exception_support_;
+  }
+
  private:
   WasmModule test_module_;
   WasmModule* test_module_ptr_;
@@ -203,17 +214,18 @@ class TestingModuleBuilder {
   V8_ALIGNED(8) byte globals_data_[kMaxGlobalsSize];
   WasmInterpreter* interpreter_;
   Handle<WasmInstanceObject> instance_object_;
+  compiler::RuntimeExceptionSupport runtime_exception_support_;
 
   const WasmGlobal* AddGlobal(ValueType type);
 
   Handle<WasmInstanceObject> InitInstanceObject();
 };
 
-void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
-                       compiler::ModuleEnv* module, FunctionSig* sig,
-                       compiler::SourcePositionTable* source_position_table,
-                       const byte* start, const byte* end,
-                       bool runtime_exception_support = false);
+void TestBuildingGraph(
+    Zone* zone, compiler::JSGraph* jsgraph, compiler::ModuleEnv* module,
+    FunctionSig* sig, compiler::SourcePositionTable* source_position_table,
+    const byte* start, const byte* end,
+    compiler::RuntimeExceptionSupport runtime_exception_support);
 
 class WasmFunctionWrapper : private compiler::GraphAndBuilders {
  public:
@@ -236,12 +248,24 @@ class WasmFunctionWrapper : private compiler::GraphAndBuilders {
                                        common()->HeapConstant(code_handle));
   }
 
+  const compiler::Operator* IntPtrConstant(intptr_t value) {
+    return machine()->Is32()
+               ? common()->Int32Constant(static_cast<int32_t>(value))
+               : common()->Int64Constant(static_cast<int64_t>(value));
+  }
+
+  void SetContextAddress(Address value) {
+    compiler::NodeProperties::ChangeOp(
+        context_address_, IntPtrConstant(reinterpret_cast<uintptr_t>(value)));
+  }
+
   Handle<Code> GetWrapperCode();
 
   Signature<MachineType>* signature() const { return signature_; }
 
  private:
   Node* inner_code_node_;
+  Node* context_address_;
   Handle<Code> code_;
   Signature<MachineType>* signature_;
 };
@@ -251,6 +275,8 @@ class WasmFunctionWrapper : private compiler::GraphAndBuilders {
 // interpretation (by adding to the interpreter manually).
 class WasmFunctionCompiler : public compiler::GraphAndBuilders {
  public:
+  ~WasmFunctionCompiler();
+
   Isolate* isolate() { return builder_->isolate(); }
   CallDescriptor* descriptor() {
     if (descriptor_ == nullptr) {
@@ -275,22 +301,17 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
   friend class WasmRunnerBase;
 
   WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
-                       TestingModuleBuilder* builder, const char* name,
-                       bool runtime_exception_support);
-
-  Handle<Code> Compile();
+                       TestingModuleBuilder* builder, const char* name);
 
   compiler::JSGraph jsgraph;
   FunctionSig* sig;
   // The call descriptor is initialized when the function is compiled.
   CallDescriptor* descriptor_;
   TestingModuleBuilder* builder_;
-  Vector<const char> debug_name_;
   WasmFunction* function_;
   LocalDeclEncoder local_decls;
   compiler::SourcePositionTable source_position_table_;
   WasmInterpreter* interpreter_;
-  bool runtime_exception_support_ = false;
 };
 
 // A helper class to build a module around Wasm bytecode, generate machine
@@ -298,11 +319,10 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
 class WasmRunnerBase : public HandleAndZoneScope {
  public:
   WasmRunnerBase(WasmExecutionMode execution_mode, int num_params,
-                 bool runtime_exception_support)
+                 compiler::RuntimeExceptionSupport runtime_exception_support)
       : zone_(&allocator_, ZONE_NAME),
-        builder_(&zone_, execution_mode),
-        wrapper_(&zone_, num_params),
-        runtime_exception_support_(runtime_exception_support) {}
+        builder_(&zone_, execution_mode, runtime_exception_support),
+        wrapper_(&zone_, num_params) {}
 
   // Builds a graph from the given Wasm code and generates the machine
   // code and call wrapper for that graph. This method must not be called
@@ -325,8 +345,8 @@ class WasmRunnerBase : public HandleAndZoneScope {
   // Returns the index of the previously built function.
   WasmFunctionCompiler& NewFunction(FunctionSig* sig,
                                     const char* name = nullptr) {
-    functions_.emplace_back(new WasmFunctionCompiler(
-        &zone_, sig, &builder_, name, runtime_exception_support_));
+    functions_.emplace_back(
+        new WasmFunctionCompiler(&zone_, sig, &builder_, name));
     return *functions_.back();
   }
 
@@ -367,7 +387,6 @@ class WasmRunnerBase : public HandleAndZoneScope {
   WasmFunctionWrapper wrapper_;
   bool compiled_ = false;
   bool possible_nondeterminism_ = false;
-  bool runtime_exception_support_ = false;
 
  public:
   // This field has to be static. Otherwise, gcc complains about the use in
@@ -380,7 +399,8 @@ class WasmRunner : public WasmRunnerBase {
  public:
   WasmRunner(WasmExecutionMode execution_mode,
              const char* main_fn_name = "main",
-             bool runtime_exception_support = false)
+             compiler::RuntimeExceptionSupport runtime_exception_support =
+                 compiler::kNoRuntimeExceptionSupport)
       : WasmRunnerBase(execution_mode, sizeof...(ParamTypes),
                        runtime_exception_support) {
     NewFunction<ReturnType, ParamTypes...>(main_fn_name);
@@ -402,6 +422,10 @@ class WasmRunner : public WasmRunnerBase {
     set_trap_callback_for_testing(trap_callback);
 
     wrapper_.SetInnerCode(builder_.GetFunctionCode(0));
+    if (builder().instance_object()->has_memory_object()) {
+      wrapper_.SetContextAddress(reinterpret_cast<Address>(
+          builder().instance_object()->wasm_context()));
+    }
     compiler::CodeRunner<int32_t> runner(CcTest::InitIsolateOnce(),
                                          wrapper_.GetWrapperCode(),
                                          wrapper_.signature());

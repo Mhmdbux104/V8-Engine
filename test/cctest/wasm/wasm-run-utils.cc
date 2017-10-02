@@ -4,17 +4,25 @@
 
 #include "test/cctest/wasm/wasm-run-utils.h"
 
+#include "src/api.h"
+#include "src/assembler-inl.h"
+#include "src/wasm/wasm-memory.h"
+#include "src/wasm/wasm-objects-inl.h"
+
 namespace v8 {
 namespace internal {
 namespace wasm {
 
-TestingModuleBuilder::TestingModuleBuilder(Zone* zone, WasmExecutionMode mode)
+TestingModuleBuilder::TestingModuleBuilder(
+    Zone* zone, WasmExecutionMode mode,
+    compiler::RuntimeExceptionSupport exception_support)
     : test_module_ptr_(&test_module_),
       isolate_(CcTest::InitIsolateOnce()),
       global_offset(0),
       mem_start_(nullptr),
       mem_size_(0),
-      interpreter_(nullptr) {
+      interpreter_(nullptr),
+      runtime_exception_support_(exception_support) {
   WasmJs::Install(isolate_, true);
   test_module_.globals_size = kMaxGlobalsSize;
   memset(globals_data_, 0, sizeof(globals_data_));
@@ -29,6 +37,7 @@ byte* TestingModuleBuilder::AddMemory(uint32_t size) {
   CHECK_NULL(mem_start_);
   CHECK_EQ(0, mem_size_);
   DCHECK(!instance_object_->has_memory_buffer());
+  DCHECK(!instance_object_->has_memory_object());
   test_module_.has_memory = true;
   bool enable_guard_regions = EnableGuardRegions() && test_module_.is_wasm();
   uint32_t alloc_size =
@@ -41,20 +50,21 @@ byte* TestingModuleBuilder::AddMemory(uint32_t size) {
   mem_size_ = size;
   CHECK(size == 0 || mem_start_);
   memset(mem_start_, 0, size);
-  Handle<WasmCompiledModule> compiled_module =
-      handle(instance_object_->compiled_module());
-  Factory* factory = CcTest::i_isolate()->factory();
-  // It's not really necessary we recreate the Number objects,
-  // if we happened to have one, but this is a reasonable inefficiencly,
-  // given this is test.
-  WasmCompiledModule::recreate_embedded_mem_size(compiled_module, factory,
-                                                 mem_size_);
-  WasmCompiledModule::recreate_embedded_mem_start(
-      compiled_module, factory, reinterpret_cast<size_t>(mem_start_));
 
   if (interpreter_) {
     interpreter_->UpdateMemory(mem_start_, mem_size_);
   }
+  // Create the WasmMemoryObject.
+  Handle<WasmMemoryObject> memory_object = WasmMemoryObject::New(
+      isolate_, new_buffer,
+      (test_module_.maximum_pages != 0) ? test_module_.maximum_pages : -1);
+  instance_object_->set_memory_object(*memory_object);
+  WasmMemoryObject::AddInstance(isolate_, memory_object, instance_object_);
+  // TODO(wasm): Delete the following two lines when test-run-wasm will use a
+  // multiple of kPageSize as memory size. At the moment, the effect of these
+  // two lines is used to shrink the memory for testing purposes.
+  instance_object_->wasm_context()->mem_start = mem_start_;
+  instance_object_->wasm_context()->mem_size = mem_size_;
   return mem_start_;
 }
 
@@ -81,14 +91,14 @@ uint32_t TestingModuleBuilder::AddFunction(FunctionSig* sig, Handle<Code> code,
   return index;
 }
 
-uint32_t TestingModuleBuilder::AddJsFunction(FunctionSig* sig,
-                                             const char* source) {
+uint32_t TestingModuleBuilder::AddJsFunction(
+    FunctionSig* sig, const char* source, Handle<FixedArray> js_imports_table) {
   Handle<JSFunction> jsfunc = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(CompileRun(source))));
   uint32_t index = AddFunction(sig, Handle<Code>::null(), nullptr);
+  js_imports_table->set(0, *isolate_->native_context());
   Handle<Code> code = compiler::CompileWasmToJSWrapper(
-      isolate_, jsfunc, sig, index, Handle<String>::null(),
-      Handle<String>::null(), test_module_.origin());
+      isolate_, jsfunc, sig, index, test_module_.origin(), js_imports_table);
   function_code_[index] = code;
   return index;
 }
@@ -96,8 +106,12 @@ uint32_t TestingModuleBuilder::AddJsFunction(FunctionSig* sig,
 Handle<JSFunction> TestingModuleBuilder::WrapCode(uint32_t index) {
   // Wrap the code so it can be called as a JS function.
   Handle<Code> code = function_code_[index];
-  Handle<Code> ret_code =
-      compiler::CompileJSToWasmWrapper(isolate_, &test_module_, code, index);
+  byte* context_address =
+      test_module_.has_memory
+          ? reinterpret_cast<byte*>(instance_object_->wasm_context())
+          : nullptr;
+  Handle<Code> ret_code = compiler::CompileJSToWasmWrapper(
+      isolate_, &test_module_, code, index, context_address);
   Handle<JSFunction> ret = WasmExportedFunction::New(
       isolate_, instance_object(), MaybeHandle<String>(),
       static_cast<int>(index),
@@ -188,8 +202,6 @@ compiler::ModuleEnv TestingModuleBuilder::CreateModuleEnv() {
       signature_maps,
       function_code_,
       Handle<Code>::null(),
-      reinterpret_cast<uintptr_t>(mem_start_),
-      mem_size_,
       reinterpret_cast<uintptr_t>(globals_data_),
   };
 }
@@ -236,15 +248,14 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
   return WasmInstanceObject::New(isolate_, compiled_module);
 }
 
-void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
-                       compiler::ModuleEnv* module, FunctionSig* sig,
-                       compiler::SourcePositionTable* source_position_table,
-                       const byte* start, const byte* end,
-                       bool runtime_exception_support) {
+void TestBuildingGraph(
+    Zone* zone, compiler::JSGraph* jsgraph, compiler::ModuleEnv* module,
+    FunctionSig* sig, compiler::SourcePositionTable* source_position_table,
+    const byte* start, const byte* end,
+    compiler::RuntimeExceptionSupport runtime_exception_support) {
   compiler::WasmGraphBuilder builder(
       module, zone, jsgraph, CEntryStub(jsgraph->isolate(), 1).GetCode(), sig,
-      source_position_table);
-  builder.SetRuntimeExceptionSupport(runtime_exception_support);
+      source_position_table, runtime_exception_support);
 
   DecodeResult result =
       BuildTFGraph(zone->allocator(), &builder, sig, start, end);
@@ -268,7 +279,10 @@ void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
 }
 
 WasmFunctionWrapper::WasmFunctionWrapper(Zone* zone, int num_params)
-    : GraphAndBuilders(zone), inner_code_node_(nullptr), signature_(nullptr) {
+    : GraphAndBuilders(zone),
+      inner_code_node_(nullptr),
+      context_address_(nullptr),
+      signature_(nullptr) {
   // One additional parameter for the pointer to the return value memory.
   Signature<MachineType>::Builder sig_builder(zone, 1, num_params + 1);
 
@@ -287,15 +301,19 @@ void WasmFunctionWrapper::Init(CallDescriptor* descriptor,
 
   // Create the TF graph for the wrapper.
 
-  // Function, effect, and control.
-  Node** parameters = zone()->NewArray<Node*>(param_types.length() + 3);
-  graph()->SetStart(graph()->NewNode(common()->Start(6)));
+  // Function, context_address, effect, and control.
+  Node** parameters = zone()->NewArray<Node*>(param_types.length() + 4);
+  graph()->SetStart(graph()->NewNode(common()->Start(7)));
   Node* effect = graph()->start();
   int parameter_count = 0;
 
   // Dummy node which gets replaced in SetInnerCode.
   inner_code_node_ = graph()->NewNode(common()->Int32Constant(0));
   parameters[parameter_count++] = inner_code_node_;
+
+  // Dummy node that gets replaced in SetContextAddress.
+  context_address_ = graph()->NewNode(IntPtrConstant(0));
+  parameters[parameter_count++] = context_address_;
 
   int param_idx = 0;
   for (MachineType t : param_types) {
@@ -352,7 +370,7 @@ Handle<Code> WasmFunctionWrapper::GetWrapperCode() {
     }
 
     CompilationInfo info(ArrayVector("testing"), isolate, graph()->zone(),
-                         Code::ComputeFlags(Code::STUB));
+                         Code::STUB);
     code_ = compiler::Pipeline::GenerateCodeForTesting(&info, descriptor,
                                                        graph(), nullptr);
     CHECK(!code_.is_null());
@@ -391,16 +409,47 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
     interpreter_->SetFunctionCodeForTesting(function_, start, end);
   }
 
-  // Build the TurboFan graph.
+  Handle<WasmCompiledModule> compiled_module(
+      builder_->instance_object()->compiled_module(), isolate());
+  Handle<SeqOneByteString> wire_bytes(compiled_module->module_bytes(),
+                                      isolate());
+
   compiler::ModuleEnv module_env = builder_->CreateModuleEnv();
-  TestBuildingGraph(zone(), &jsgraph, &module_env, sig, &source_position_table_,
-                    start, end, runtime_exception_support_);
-  Handle<Code> code = Compile();
+  ErrorThrower thrower(isolate(), "WasmFunctionCompiler::Build");
+  ScopedVector<uint8_t> func_wire_bytes(function_->code.length());
+  memcpy(func_wire_bytes.start(),
+         wire_bytes->GetChars() + function_->code.offset(),
+         func_wire_bytes.length());
+  ScopedVector<char> func_name(function_->name.length());
+  memcpy(func_name.start(), wire_bytes->GetChars() + function_->name.offset(),
+         func_name.length());
+
+  FunctionBody func_body{function_->sig, function_->code.offset(),
+                         func_wire_bytes.start(), func_wire_bytes.end()};
+  compiler::WasmCompilationUnit unit(
+      isolate(), &module_env, func_body, func_name, function_->func_index,
+      CEntryStub(isolate(), 1).GetCode(), isolate()->counters(),
+      builder_->runtime_exception_support());
+  unit.ExecuteCompilation();
+  Handle<Code> code = unit.FinishCompilation(&thrower).ToHandleChecked();
+  CHECK(!thrower.error());
+
+  // Manually add the deoptimization info that would otherwise be added
+  // during instantiation. Deopt data holds <WeakCell<wasm_instance>,
+  // func_index>.
+  DCHECK_EQ(0, code->deoptimization_data()->length());
+  Handle<FixedArray> deopt_data =
+      isolate()->factory()->NewFixedArray(2, TENURED);
+  Handle<Object> weak_instance =
+      isolate()->factory()->NewWeakCell(builder_->instance_object());
+  deopt_data->set(0, *weak_instance);
+  deopt_data->set(1, Smi::FromInt(static_cast<int>(function_index())));
+  code->set_deoptimization_data(*deopt_data);
+
+  // Build the TurboFan graph.
   builder_->SetFunctionCode(function_index(), code);
 
   // Add to code table.
-  Handle<WasmCompiledModule> compiled_module(
-      builder_->instance_object()->compiled_module(), isolate());
   Handle<FixedArray> code_table = compiled_module->code_table();
   if (static_cast<int>(function_index()) >= code_table->length()) {
     Handle<FixedArray> new_arr = isolate()->factory()->NewFixedArray(
@@ -419,8 +468,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
 
 WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
                                            TestingModuleBuilder* builder,
-                                           const char* name,
-                                           bool runtime_exception_support)
+                                           const char* name)
     : GraphAndBuilders(zone),
       jsgraph(builder->isolate(), this->graph(), this->common(), nullptr,
               nullptr, this->machine()),
@@ -429,51 +477,20 @@ WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
       builder_(builder),
       local_decls(zone, sig),
       source_position_table_(this->graph()),
-      interpreter_(builder->interpreter()),
-      runtime_exception_support_(runtime_exception_support) {
+      interpreter_(builder->interpreter()) {
   // Get a new function from the testing module.
   int index = builder->AddFunction(sig, Handle<Code>::null(), name);
   function_ = builder_->GetFunctionAt(index);
 }
 
-Handle<Code> WasmFunctionCompiler::Compile() {
-  CallDescriptor* desc = descriptor();
-  if (kPointerSize == 4) {
-    desc = compiler::GetI32WasmCallDescriptor(this->zone(), desc);
+WasmFunctionCompiler::~WasmFunctionCompiler() {
+  if (trap_handler::UseTrapHandler() &&
+      !builder_->GetFunctionCode(function_index()).is_null()) {
+    const int handler_index = builder_->GetFunctionCode(function_index())
+                                  ->trap_handler_index()
+                                  ->value();
+    trap_handler::ReleaseHandlerData(handler_index);
   }
-  EmbeddedVector<char, 16> comp_name;
-  int comp_name_len = SNPrintF(comp_name, "wasm#%u", this->function_index());
-  comp_name.Truncate(comp_name_len);
-  CompilationInfo info(comp_name, this->isolate(), this->zone(),
-                       Code::ComputeFlags(Code::WASM_FUNCTION));
-  std::unique_ptr<CompilationJob> job(compiler::Pipeline::NewWasmCompilationJob(
-      &info, &jsgraph, desc, &source_position_table_, nullptr,
-      ModuleOrigin::kAsmJsOrigin));
-  if (job->ExecuteJob() != CompilationJob::SUCCEEDED ||
-      job->FinalizeJob() != CompilationJob::SUCCEEDED)
-    return Handle<Code>::null();
-
-  Handle<Code> code = info.code();
-
-  // Deopt data holds <WeakCell<wasm_instance>, func_index>.
-  DCHECK(code->deoptimization_data() == nullptr ||
-         code->deoptimization_data()->length() == 0);
-  Handle<FixedArray> deopt_data =
-      isolate()->factory()->NewFixedArray(2, TENURED);
-  Handle<Object> weak_instance =
-      isolate()->factory()->NewWeakCell(builder_->instance_object());
-  deopt_data->set(0, *weak_instance);
-  deopt_data->set(1, Smi::FromInt(static_cast<int>(function_index())));
-  code->set_deoptimization_data(*deopt_data);
-
-#ifdef ENABLE_DISASSEMBLER
-  if (FLAG_print_opt_code) {
-    OFStream os(stdout);
-    code->Disassemble("wasm code", os);
-  }
-#endif
-
-  return code;
 }
 
 FunctionSig* WasmRunnerBase::CreateSig(MachineType return_type,

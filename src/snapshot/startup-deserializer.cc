@@ -4,6 +4,7 @@
 
 #include "src/snapshot/startup-deserializer.h"
 
+#include "src/api.h"
 #include "src/assembler-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/snapshot/builtin-deserializer.h"
@@ -15,8 +16,7 @@ namespace internal {
 void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   Initialize(isolate);
 
-  BuiltinDeserializer builtin_deserializer(builtin_data_);
-  builtin_deserializer.Initialize(isolate);
+  BuiltinDeserializer builtin_deserializer(isolate, builtin_data_);
 
   if (!Deserializer::ReserveSpace(this, &builtin_deserializer)) {
     V8::FatalProcessOutOfMemory("StartupDeserializer");
@@ -25,7 +25,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   // No active threads.
   DCHECK_NULL(isolate->thread_manager()->FirstThreadStateInUse());
   // No active handles.
-  DCHECK(isolate->handle_scope_implementer()->blocks()->is_empty());
+  DCHECK(isolate->handle_scope_implementer()->blocks()->empty());
   // Partial snapshot cache is not yet populated.
   DCHECK(isolate->partial_snapshot_cache()->empty());
   // Builtins are not yet created.
@@ -40,11 +40,15 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
     isolate->heap()->RepairFreeListsAfterDeserialization();
     isolate->heap()->IterateWeakRoots(this, VISIT_ALL);
     DeserializeDeferredObjects();
-    FlushICacheForNewIsolate();
     RestoreExternalReferenceRedirectors(accessor_infos());
 
-    // Deserialize eager builtins from the builtin snapshot.
+    // Deserialize eager builtins from the builtin snapshot. Note that deferred
+    // objects must have been deserialized prior to this.
     builtin_deserializer.DeserializeEagerBuiltins();
+
+    // Flush the instruction cache for the entire code-space. Must happen after
+    // builtins deserialization.
+    FlushICacheForNewIsolate();
   }
 
   isolate->heap()->set_native_contexts_list(isolate->heap()->undefined_value());
