@@ -3694,6 +3694,11 @@ class V8_EXPORT Function : public Object {
   int GetScriptColumnNumber() const;
 
   /**
+   * Returns whether the function is deserialized from cache.
+   */
+  bool Deserialized() const;
+
+  /**
    * Tells whether this function is builtin.
    */
   V8_DEPRECATED("this should no longer be used.", bool IsBuiltin() const);

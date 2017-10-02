@@ -5224,6 +5224,19 @@ int Function::GetScriptColumnNumber() const {
 }
 
 
+bool Function::Deserialized() const {
+  auto self = Utils::OpenHandle(this);
+  if (!self->IsJSFunction()) {
+    return false;
+  }
+  auto func = i::Handle<i::JSFunction>::cast(self);
+  if (func->shared()->script()->IsScript()) {
+    return func->shared()->deserialized();
+  }
+  return false;
+}
+
+
 bool Function::IsBuiltin() const {
   auto self = Utils::OpenHandle(this);
   if (!self->IsJSFunction()) {
