@@ -92,7 +92,7 @@ class WasmCompilationUnit final {
 
   int func_index() const { return func_index_; }
 
-  void ExecuteCompilation();
+  void ExecuteCompilation(bool lower_simd = false);
   MaybeHandle<Code> FinishCompilation(wasm::ErrorThrower* thrower);
 
   static MaybeHandle<Code> CompileWasmFunction(
@@ -104,7 +104,8 @@ class WasmCompilationUnit final {
   size_t memory_cost() const { return memory_cost_; }
 
  private:
-  SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms);
+  SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms,
+                                                 bool lower_simd = false);
 
   Isolate* isolate_;
   ModuleEnv* env_;
