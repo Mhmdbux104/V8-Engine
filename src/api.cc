@@ -10829,14 +10829,20 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
                          handle_scope_data_.next);
   }
 
-  DetachableVector<Context*>* context_lists[2] = {&saved_contexts_,
-                                                  &entered_contexts_};
+  DetachableVector<Context*>* context_lists[] = {&saved_contexts_};
   for (unsigned i = 0; i < arraysize(context_lists); i++) {
     if (context_lists[i]->empty()) continue;
     Object** start = reinterpret_cast<Object**>(&context_lists[i]->front());
     v->VisitRootPointers(Root::kHandleScope, start,
                          start + context_lists[i]->size());
   }
+
+  if (!entered_contexts_.is_empty()) {
+    Object** start = reinterpret_cast<Object**>(entered_contexts_.start());
+    Object** end = start + entered_contexts_.size();
+    v->VisitRootPointers(Root::kHandleScope, start, end);
+  }
+
   if (microtask_context_) {
     v->VisitRootPointer(Root::kHandleScope,
                         reinterpret_cast<Object**>(&microtask_context_));
