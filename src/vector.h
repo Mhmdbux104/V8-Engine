@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+template <typename T>
+class GrowableVector;
 
 template <typename T>
 class Vector {
@@ -149,8 +151,11 @@ class Vector {
 
  protected:
   void set_start(T* start) { start_ = start; }
+  void set_length(int length) { length_ = length; }
 
  private:
+  friend class VectorOffsets;
+  friend class GrowableVector<T>;
   T* start_;
   size_t length_;
 
@@ -167,6 +172,89 @@ class Vector {
   };
 };
 
+template <typename T>
+class GrowableVector : protected Vector<T> {
+ private:
+  using Vector<T>::start_;
+  using Vector<T>::length_;
+
+ public:
+  using Vector<T>::operator==;
+  using Vector<T>::first;
+  using Vector<T>::last;
+  using typename Vector<T>::iterator;
+  using Vector<T>::begin;
+  using Vector<T>::end;
+  using Vector<T>::at;
+  using Vector<T>::is_empty;
+  using Vector<T>::size;
+  using Vector<T>::length;
+  using Vector<T>::operator[];
+  using Vector<T>::start;
+
+  GrowableVector() : Vector<T>(), capacity_(0) {}
+  ~GrowableVector() { free(); }
+
+  void reserve(size_t new_cap) {
+    // Reserve chunks of 8 elements
+    new_cap = (new_cap + 7) & ~7;
+    if (capacity_ >= new_cap) return;
+    T* new_buf = NewArray<T>(new_cap);
+    MemCopy(new_buf, start_, length_);
+    std::swap(start_, new_buf);
+    std::swap(capacity_, new_cap);
+    if (new_buf) DeleteArray<T>(new_buf);
+  }
+
+  void push_back(T value) {
+    reserve(length_ + 1);
+    start_[length_++] = std::move(value);
+  }
+
+  void pop_back() {
+    DCHECK_GT(length(), 0);
+    start_[--length_].~T();
+  }
+
+  void clear() {
+    for (T* x : *this) x->~T();
+    length_ = 0;
+  }
+
+  void free() {
+    if (start()) {
+      DeleteArray<T>(start());
+      start_ = nullptr;
+      length_ = capacity_ = 0;
+    } else {
+      DCHECK_EQ(capacity_, 0);
+      DCHECK_EQ(size(), 0);
+    }
+  }
+
+  // Clear our reference to the backing store. Does not delete it (required for
+  // HandleScopeImplementer::ArchiveThread)
+  void detach() {
+    start_ = nullptr;
+    length_ = capacity_ = 0;
+  }
+
+ private:
+  size_t capacity_;
+};
+
+class VectorOffsets final {
+ public:
+  enum Offsets {
+    kStart = offsetof(Vector<void*>, start_),
+    kLength = offsetof(Vector<void*>, length_)
+  };
+
+  VectorOffsets() = delete;
+  VectorOffsets(const VectorOffsets&) = delete;
+  VectorOffsets(VectorOffsets&&) = delete;
+  ~VectorOffsets() = delete;
+};
 
 template <typename T>
 class ScopedVector : public Vector<T> {
