@@ -47,7 +47,11 @@ namespace wasm {
 constexpr uint32_t kMaxFunctions = 10;
 constexpr uint32_t kMaxGlobalsSize = 128;
 
-enum WasmExecutionMode { kExecuteInterpreted, kExecuteCompiled };
+enum WasmExecutionMode {
+  kExecuteInterpreted,
+  kExecuteCompiled,
+  kExecuteSimdLowered
+};
 
 using compiler::CallDescriptor;
 using compiler::MachineTypeForC;
@@ -301,7 +305,8 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
   friend class WasmRunnerBase;
 
   WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
-                       TestingModuleBuilder* builder, const char* name);
+                       TestingModuleBuilder* builder, const char* name,
+                       bool lower_simd = false);
 
   compiler::JSGraph jsgraph;
   FunctionSig* sig;
@@ -312,6 +317,7 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
   LocalDeclEncoder local_decls;
   compiler::SourcePositionTable source_position_table_;
   WasmInterpreter* interpreter_;
+  bool lower_simd_;
 };
 
 // A helper class to build a module around Wasm bytecode, generate machine
@@ -322,7 +328,8 @@ class WasmRunnerBase : public HandleAndZoneScope {
                  compiler::RuntimeExceptionSupport runtime_exception_support)
       : zone_(&allocator_, ZONE_NAME),
         builder_(&zone_, execution_mode, runtime_exception_support),
-        wrapper_(&zone_, num_params) {}
+        wrapper_(&zone_, num_params),
+        lower_simd_(execution_mode == kExecuteSimdLowered) {}
 
   // Builds a graph from the given Wasm code and generates the machine
   // code and call wrapper for that graph. This method must not be called
@@ -346,7 +353,7 @@ class WasmRunnerBase : public HandleAndZoneScope {
   WasmFunctionCompiler& NewFunction(FunctionSig* sig,
                                     const char* name = nullptr) {
     functions_.emplace_back(
-        new WasmFunctionCompiler(&zone_, sig, &builder_, name));
+        new WasmFunctionCompiler(&zone_, sig, &builder_, name, lower_simd_));
     return *functions_.back();
   }
 
@@ -387,6 +394,7 @@ class WasmRunnerBase : public HandleAndZoneScope {
   WasmFunctionWrapper wrapper_;
   bool compiled_ = false;
   bool possible_nondeterminism_ = false;
+  bool lower_simd_;
 
  public:
   // This field has to be static. Otherwise, gcc complains about the use in

@@ -4584,7 +4584,7 @@ Handle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig,
 }
 
 SourcePositionTable* WasmCompilationUnit::BuildGraphForWasmFunction(
-    double* decode_ms) {
+    double* decode_ms, bool lower_simd) {
 #if DEBUG
   if (env_) {
     size_t tables_size = env_->module->function_tables.size();
@@ -4619,7 +4619,8 @@ SourcePositionTable* WasmCompilationUnit::BuildGraphForWasmFunction(
 
   builder.LowerInt64();
 
-  if (builder.has_simd() && !CpuFeatures::SupportsWasmSimd128()) {
+  if (builder.has_simd() &&
+      (!CpuFeatures::SupportsWasmSimd128() || lower_simd)) {
     SimdScalarLowering(jsgraph_, func_body_.sig).LowerGraph();
   }
 
@@ -4666,7 +4667,7 @@ WasmCompilationUnit::WasmCompilationUnit(
       func_index_(index),
       runtime_exception_support_(exception_support) {}
 
-void WasmCompilationUnit::ExecuteCompilation() {
+void WasmCompilationUnit::ExecuteCompilation(bool lower_simd) {
   auto timed_histogram = env_->module->is_wasm()
                              ? counters()->wasm_compile_wasm_function_time()
                              : counters()->wasm_compile_asm_function_time();
@@ -4695,7 +4696,7 @@ void WasmCompilationUnit::ExecuteCompilation() {
             InstructionSelector::SupportedMachineOperatorFlags(),
             InstructionSelector::AlignmentRequirements()));
     SourcePositionTable* source_positions =
-        BuildGraphForWasmFunction(&decode_ms);
+        BuildGraphForWasmFunction(&decode_ms, lower_simd);
 
     if (graph_construction_result_.failed()) {
       ok_ = false;
