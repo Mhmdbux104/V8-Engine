@@ -430,7 +430,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
       isolate(), &module_env, func_body, func_name, function_->func_index,
       CEntryStub(isolate(), 1).GetCode(), isolate()->counters(),
       builder_->runtime_exception_support());
-  unit.ExecuteCompilation();
+  unit.ExecuteCompilation(lower_simd_);
   Handle<Code> code = unit.FinishCompilation(&thrower).ToHandleChecked();
   CHECK(!thrower.error());
 
@@ -468,7 +468,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
 
 WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
                                            TestingModuleBuilder* builder,
-                                           const char* name)
+                                           const char* name, bool lower_simd)
     : GraphAndBuilders(zone),
       jsgraph(builder->isolate(), this->graph(), this->common(), nullptr,
               nullptr, this->machine()),
@@ -477,7 +477,8 @@ WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
       builder_(builder),
       local_decls(zone, sig),
       source_position_table_(this->graph()),
-      interpreter_(builder->interpreter()) {
+      interpreter_(builder->interpreter()),
+      lower_simd_(lower_simd) {
   // Get a new function from the testing module.
   int index = builder->AddFunction(sig, Handle<Code>::null(), name);
   function_ = builder_->GetFunctionAt(index);
