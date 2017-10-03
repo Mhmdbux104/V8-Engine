@@ -29,8 +29,11 @@ MacroAssembler::MacroAssembler(Isolate* isolate, void* buffer, int size,
     : TurboAssembler(isolate, buffer, size, create_code_object) {}
 
 TurboAssembler::TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                               CodeObjectRequired create_code_object)
-    : Assembler(isolate, buffer, buffer_size), isolate_(isolate) {
+                               CodeObjectRequired create_code_object,
+                               bool far_code_calls)
+    : Assembler(isolate, buffer, buffer_size),
+      isolate_(isolate),
+      far_code_calls_(far_code_calls) {
   if (create_code_object == CodeObjectRequired::kYes) {
     code_object_ =
         Handle<HeapObject>::New(isolate->heap()->undefined_value(), isolate);
@@ -2247,14 +2250,21 @@ void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
 }
 
 void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
+  if (far_code_calls_) {
+    DCHECK(Heap::IsImmovable(*code_object));
+    Move(kScratchRegister, code_object->instruction_start(),
+         RelocInfo::JS_TO_WASM_CALL);
+    call(kScratchRegister);
+  } else {
 #ifdef DEBUG
-  int end_position = pc_offset() + CallSize(code_object);
+    int end_position = pc_offset() + CallSize(code_object);
 #endif
-  DCHECK(RelocInfo::IsCodeTarget(rmode));
-  call(code_object, rmode);
+    DCHECK(RelocInfo::IsCodeTarget(rmode));
+    call(code_object, rmode);
 #ifdef DEBUG
-  DCHECK_EQ(end_position, pc_offset());
+    DCHECK_EQ(end_position, pc_offset());
 #endif
+  }
 }
 
 void TurboAssembler::Pextrd(Register dst, XMMRegister src, int8_t imm8) {

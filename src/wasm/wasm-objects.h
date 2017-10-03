@@ -404,7 +404,9 @@ class WasmCompiledModule : public FixedArray {
   MACRO(WEAK_LINK, WasmCompiledModule, next_instance)         \
   MACRO(WEAK_LINK, WasmCompiledModule, prev_instance)         \
   MACRO(WEAK_LINK, JSObject, owning_instance)                 \
-  MACRO(WEAK_LINK, WasmModuleObject, wasm_module)
+  MACRO(WEAK_LINK, WasmModuleObject, wasm_module)             \
+  MACRO(OBJECT, FixedArray, handler_table)                    \
+  MACRO(OBJECT, FixedArray, source_positions)
 
 #if DEBUG
 #define DEBUG_ONLY_TABLE(MACRO) MACRO(SMALL_CONST_NUMBER, uint32_t, instance_id)

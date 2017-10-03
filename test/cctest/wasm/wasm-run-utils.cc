@@ -111,7 +111,7 @@ Handle<JSFunction> TestingModuleBuilder::WrapCode(uint32_t index) {
           ? reinterpret_cast<byte*>(instance_object_->wasm_context())
           : nullptr;
   Handle<Code> ret_code = compiler::CompileJSToWasmWrapper(
-      isolate_, &test_module_, code, index, context_address);
+      isolate_, &test_module_, code.address(), index, context_address);
   Handle<JSFunction> ret = WasmExportedFunction::New(
       isolate_, instance_object(), MaybeHandle<String>(),
       static_cast<int>(index),
