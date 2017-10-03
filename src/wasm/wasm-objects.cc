@@ -884,6 +884,12 @@ Handle<WasmCompiledModule> WasmCompiledModule::New(
   compiled_module->set_native_context(isolate->native_context());
   compiled_module->set_code_table(code_table);
   compiled_module->set_export_wrappers(export_wrappers);
+
+  int function_count = static_cast<int>(shared->module()->functions.size());
+  compiled_module->set_handler_table(
+      isolate->factory()->NewFixedArray(function_count, TENURED));
+  compiled_module->set_source_positions(
+      isolate->factory()->NewFixedArray(function_count, TENURED));
   // TODO(mtrofin): we copy these because the order of finalization isn't
   // reliable, and we need these at Reset (which is called at
   // finalization). If the order were reliable, and top-down, we could instead
