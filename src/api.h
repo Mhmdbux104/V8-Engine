@@ -403,6 +403,7 @@ class HandleScopeImplementer {
  public:
   explicit HandleScopeImplementer(Isolate* isolate)
       : isolate_(isolate),
+        entered_contexts_(),
         microtask_context_(nullptr),
         spare_(NULL),
         call_depth_(0),
@@ -506,7 +507,7 @@ class HandleScopeImplementer {
 
   void Free() {
     DCHECK(blocks_.empty());
-    DCHECK(entered_contexts_.empty());
+    DCHECK(entered_contexts_.is_empty());
     DCHECK(saved_contexts_.empty());
     DCHECK(!microtask_context_);
 
@@ -526,7 +527,7 @@ class HandleScopeImplementer {
   Isolate* isolate_;
   DetachableVector<Object**> blocks_;
   // Used as a stack to keep track of entered contexts.
-  DetachableVector<Context*> entered_contexts_;
+  GrowableVector<Context*> entered_contexts_;
   // Used as a stack to keep track of saved contexts.
   DetachableVector<Context*> saved_contexts_;
   Context* microtask_context_;
@@ -589,16 +590,19 @@ void HandleScopeImplementer::EnterContext(Handle<Context> context) {
   entered_contexts_.push_back(*context);
 }
 
-void HandleScopeImplementer::LeaveContext() { entered_contexts_.pop_back(); }
+void HandleScopeImplementer::LeaveContext() {
+  DCHECK(!entered_contexts_.is_empty());
+  entered_contexts_.pop_back();
+}
 
 bool HandleScopeImplementer::LastEnteredContextWas(Handle<Context> context) {
-  return !entered_contexts_.empty() && entered_contexts_.back() == *context;
+  return !entered_contexts_.is_empty() && entered_contexts_.last() == *context;
 }
 
 
 Handle<Context> HandleScopeImplementer::LastEnteredContext() {
-  if (entered_contexts_.empty()) return Handle<Context>::null();
-  return Handle<Context>(entered_contexts_.back());
+  if (entered_contexts_.is_empty()) return Handle<Context>::null();
+  return Handle<Context>(entered_contexts_.last());
 }
 
 void HandleScopeImplementer::EnterMicrotaskContext(Handle<Context> context) {
