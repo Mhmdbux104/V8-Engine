@@ -226,6 +226,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   compiler::Node* TruncateTaggedToWord32WithFeedback(
       compiler::Node* context, compiler::Node* value,
       Variable* var_type_feedback);
+  compiler::Node* TaggedToWord32OrBigIntWithFeedback(
+      Node* context, Node* value, Variable* var_type_feedback, Label* bigint,
+      Variable* var_bigint_result);
 
   // Abort with the given bailout reason.
   void Abort(BailoutReason bailout_reason);
