@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90298b7_9f5d74c5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4623,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-04T23:10:33Z",
+      "side": 1,
+      "message": "lower_simd_",
+      "range": {
+        "startLine": 4623,
+        "startChar": 46,
+        "endLine": 4623,
+        "endChar": 56
+      },
+      "revId": "b8cea89d2c6a021a124a23496a9deb6e83cdc0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1fc058_79845352",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-04T23:10:33Z",
+      "side": 1,
+      "message": "Make this the last param and default to false.",
+      "range": {
+        "startLine": 90,
+        "startChar": 64,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "b8cea89d2c6a021a124a23496a9deb6e83cdc0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda76cda_3528b93c",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-04T23:10:33Z",
+      "side": 1,
+      "message": "You don\u0027t need this now.",
+      "range": {
+        "startLine": 109,
+        "startChar": 54,
+        "endLine": 109,
+        "endChar": 64
+      },
+      "revId": "b8cea89d2c6a021a124a23496a9deb6e83cdc0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
