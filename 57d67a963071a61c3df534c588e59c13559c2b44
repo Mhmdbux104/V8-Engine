@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "970e1f05_aa5441a5",
+        "filename": "src/vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-04T11:29:08Z",
+      "side": 1,
+      "message": "It might be possible (license-wise) to just use wtf::Vector from WebKit, and this should be pretty close to par performance for std::vector, and has some optional nice features like inline storage (but this is probably bad for the \"detachable\" use case).\n\nThoughts? It probably improves other uses of Vector\u003cT\u003e in v8 in addition to making GrowableVector less bad.\n\n---\n\nUnfortunately, looking at the license header from https://trac.webkit.org/browser/webkit/trunk/Source/WTF/wtf/Vector.h, it\u0027s licensed as GPLv2, which I think is a non-starter as I believe it\u0027s incompatible with v8 (per v8\u0027s LICENSE). But, I am not a lawyer.",
+      "revId": "57d67a963071a61c3df534c588e59c13559c2b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
