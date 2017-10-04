@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0721b9b6_4663593e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T19:17:07Z",
+      "side": 1,
+      "message": "Please extend the documentation to say what the given args array should look like. Also, please add a TODO to refactor this.\nI am imagining a \"CallArgs\" object which is templatized in the number of arguments; it would contain the buffer with holes at the right spots (1 before the args, 2 after it) and would be passed to the Build*Call functions as pointer to some non-templatized base class. I would actually prefer to do this refactoring before landing this CL, because too often we forget to clean up these things afterwards.\nBut if you want to land this ASAP, I am also fine with landing this now and cleaning up later.",
+      "revId": "caa085c8a86aae57ca13752af2fb4796b59d8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c659ad2b_9cc1d57a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
