@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94442813_47af843d",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-10-04T13:03:27Z",
+      "side": 1,
+      "message": "maybe add a comment on what you\u0027re doing here.",
+      "revId": "b08e130de3aeab5303a32820c2b089e3e9db12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ca21dd_b0d88b95",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5799,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-10-04T13:03:27Z",
+      "side": 1,
+      "message": "I just realized that FLAG_unbox_double_fields is a compile-time constant by now since I accidentally baked it into EmitCreateShallowObjectLiteral.",
+      "revId": "b08e130de3aeab5303a32820c2b089e3e9db12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
