@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "55b3ad34_ce3d948a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:34:42Z",
+      "side": 1,
+      "message": "It took me a while to find the Reify call. Maybe move the whole error thrower down a few lines, just before Reify is being called?",
+      "parentUuid": "62908546_eae60395",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d923ad40_cffc082a",
         "filename": "test/mjsunit/wasm/disallow-codegen.js",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "This was intentional, so that when you run the test at the command line, it prints out the exception that was caught.",
       "parentUuid": "6cc30adf_a973b2aa",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff5a6bd_2a0f4696",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:34:42Z",
+      "side": 1,
+      "message": "If the exception is not the expected one, assertThrows should also print anything interesting. If it is the expected one, where is the point in printing it?\nYou can even check the error message with assertThrows, and it will print it if it does not match.",
+      "parentUuid": "25f9ee96_ab2fb139",
       "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
