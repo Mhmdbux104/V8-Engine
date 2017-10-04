@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5886f4_89a41a7d",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T12:45:55Z",
+      "side": 1,
+      "message": "I think you can use the {byte_offset} method of the {FrameSummary}. It returns a function-relative offset IIANM.",
+      "revId": "94e65cc028528f768a1a7304456555f1e247c5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
