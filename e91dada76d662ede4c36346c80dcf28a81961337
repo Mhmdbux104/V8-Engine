@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c223866_a399d970",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-04T19:44:03Z",
+      "side": 1,
+      "message": "nit: trailing full stop please. (Again for 3 more comments below.)",
+      "range": {
+        "startLine": 534,
+        "startChar": 71,
+        "endLine": 534,
+        "endChar": 76
+      },
+      "revId": "e91dada76d662ede4c36346c80dcf28a81961337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7562b55_4a655ea8",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2798,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-04T19:44:03Z",
+      "side": 1,
+      "message": "How about a few tests mixing Smis and HeapNumbers? (Doesn\u0027t have to be exhaustive, maybe just ft_min(smi_2, double_a) and ft_max(double_a, smi_2).)",
+      "range": {
+        "startLine": 2798,
+        "startChar": 0,
+        "endLine": 2798,
+        "endChar": 1
+      },
+      "revId": "e91dada76d662ede4c36346c80dcf28a81961337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
