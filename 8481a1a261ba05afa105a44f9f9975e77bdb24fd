@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97d337c1_a8103c2c",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-04T01:51:20Z",
+      "side": 1,
+      "message": "It would be nice to unify this with the InterpreterAssembler, but that\u0027s a larger refactoring.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "8481a1a261ba05afa105a44f9f9975e77bdb24fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3b253af_053e674b",
+        "filename": "test/mjsunit/harmony/bigint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-04T01:51:20Z",
+      "side": 1,
+      "message": "Specifically, the commented-out tests are waiting for https://chromium-review.googlesource.com/c/v8/v8/+/699420 and https://chromium-review.googlesource.com/c/v8/v8/+/699635 to land.\n\n(I will also write/generate many more tests for the operations themselves.)",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 20
+      },
+      "revId": "8481a1a261ba05afa105a44f9f9975e77bdb24fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

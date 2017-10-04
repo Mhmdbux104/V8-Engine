@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e74cbf31_9d9f783b",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-04T01:51:20Z",
+      "side": 0,
+      "message": "I think we trust \"ChangeInt32ToTagged\" by now to produce only Smis or HeapNumbers :-)",
+      "range": {
+        "startLine": 989,
+        "startChar": 4,
+        "endLine": 989,
+        "endChar": 24
+      },
+      "revId": "f701d99ba93d28ecbf8771ed818f371dc092e841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
