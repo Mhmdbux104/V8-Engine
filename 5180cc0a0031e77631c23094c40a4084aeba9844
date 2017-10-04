@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "483abc3d_c97f5115",
+        "filename": "src/objects/map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-04T11:26:31Z",
+      "side": 1,
+      "message": "The code cache is gone by now.",
+      "revId": "5180cc0a0031e77631c23094c40a4084aeba9844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
