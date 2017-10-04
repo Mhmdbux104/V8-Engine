@@ -84,7 +84,8 @@ WasmGraphBuilder::WasmGraphBuilder(
       cur_bufsize_(kDefaultBufferSize),
       runtime_exception_support_(exception_support),
       sig_(sig),
-      source_position_table_(source_position_table) {
+      source_position_table_(source_position_table),
+      sig_cache_(zone) {
   for (size_t i = sig->parameter_count(); i > 0 && !has_simd_; --i) {
     if (sig->GetParam(i - 1) == wasm::kWasmS128) has_simd_ = true;
   }
@@ -1462,14 +1463,10 @@ Node* WasmGraphBuilder::BuildBitCountingCall(Node* input, ExternalReference ref,
       graph()->NewNode(store_op, stack_slot_param, jsgraph()->Int32Constant(0),
                        input, *effect_, *control_);
 
-  MachineSignature::Builder sig_builder(jsgraph()->zone(), 1, 1);
-  sig_builder.AddReturn(MachineType::Int32());
-  sig_builder.AddParam(MachineType::Pointer());
-
   Node* function = graph()->NewNode(jsgraph()->common()->ExternalConstant(ref));
   Node* args[] = {function, stack_slot_param};
 
-  return BuildCCall(sig_builder.Build(), args);
+  return BuildCCall(sig_cache_.i_p(), args);
 }
 
 Node* WasmGraphBuilder::BuildI32Ctz(Node* input) {
@@ -1620,13 +1617,14 @@ Node* WasmGraphBuilder::BuildCFuncInstruction(ExternalReference ref,
     ++input_count;
   }
 
-  Signature<MachineType>::Builder sig_builder(jsgraph()->zone(), 0,
-                                              input_count);
-  sig_builder.AddParam(MachineType::Pointer());
-  if (input1 != nullptr) {
-    sig_builder.AddParam(MachineType::Pointer());
+  MachineSignature* sig = nullptr;
+  DCHECK(input_count == 1 || input_count == 2);
+  if (input_count == 1) {
+    sig = sig_cache_.v_p();
+  } else if (input_count == 2) {
+    sig = sig_cache_.v_pp();
   }
-  BuildCCall(sig_builder.Build(), args);
+  BuildCCall(sig, args);
 
   const Operator* load_op = jsgraph()->machine()->Load(type);
 
@@ -1673,12 +1671,9 @@ Node* WasmGraphBuilder::BuildIntToFloatConversionInstruction(
   *effect_ =
       graph()->NewNode(store_op, stack_slot_param, jsgraph()->Int32Constant(0),
                        input, *effect_, *control_);
-  MachineSignature::Builder sig_builder(jsgraph()->zone(), 0, 2);
-  sig_builder.AddParam(MachineType::Pointer());
-  sig_builder.AddParam(MachineType::Pointer());
   Node* function = graph()->NewNode(jsgraph()->common()->ExternalConstant(ref));
   Node* args[] = {function, stack_slot_param, stack_slot_result};
-  BuildCCall(sig_builder.Build(), args);
+  BuildCCall(sig_cache_.v_pp(), args);
   const Operator* load_op = jsgraph()->machine()->Load(result_type);
   Node* load =
       graph()->NewNode(load_op, stack_slot_result, jsgraph()->Int32Constant(0),
@@ -1772,14 +1767,10 @@ Node* WasmGraphBuilder::BuildFloatToIntConversionInstruction(
   *effect_ =
       graph()->NewNode(store_op, stack_slot_param, jsgraph()->Int32Constant(0),
                        input, *effect_, *control_);
-  MachineSignature::Builder sig_builder(jsgraph()->zone(), 1, 2);
-  sig_builder.AddReturn(MachineType::Int32());
-  sig_builder.AddParam(MachineType::Pointer());
-  sig_builder.AddParam(MachineType::Pointer());
   Node* function = graph()->NewNode(jsgraph()->common()->ExternalConstant(ref));
   Node* args[] = {function, stack_slot_param, stack_slot_result};
   ZeroCheck32(wasm::kTrapFloatUnrepresentable,
-              BuildCCall(sig_builder.Build(), args), position);
+              BuildCCall(sig_cache_.i_pp(), args), position);
   const Operator* load_op = jsgraph()->machine()->Load(result_type);
   Node* load =
       graph()->NewNode(load_op, stack_slot_result, jsgraph()->Int32Constant(0),
@@ -2282,15 +2273,10 @@ Node* WasmGraphBuilder::BuildDiv64Call(Node* left, Node* right,
       graph()->NewNode(store_op, stack_slot_src, jsgraph()->Int32Constant(0),
                        right, *effect_, *control_);
 
-  MachineSignature::Builder sig_builder(jsgraph()->zone(), 1, 2);
-  sig_builder.AddReturn(MachineType::Int32());
-  sig_builder.AddParam(MachineType::Pointer());
-  sig_builder.AddParam(MachineType::Pointer());
-
   Node* function = graph()->NewNode(jsgraph()->common()->ExternalConstant(ref));
   Node* args[] = {function, stack_slot_dst, stack_slot_src};
 
-  Node* call = BuildCCall(sig_builder.Build(), args);
+  Node* call = BuildCCall(sig_cache_.i_pp(), args);
 
   ZeroCheck32(static_cast<wasm::TrapReason>(trap_zero), call, position);
   TrapIfEq32(wasm::kTrapDivUnrepresentable, call, -1, position);
@@ -2831,9 +2817,8 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
     args[pos++] = *control_;
 
     // We only need a dummy call descriptor.
-    wasm::FunctionSig::Builder dummy_sig_builder(jsgraph()->zone(), 0, 0);
     CallDescriptor* desc =
-        GetWasmCallDescriptor(jsgraph()->zone(), dummy_sig_builder.Build());
+        GetWasmCallDescriptor(jsgraph()->zone(), sig_cache_.wasm_v_v());
     *effect_ = graph()->NewNode(jsgraph()->common()->Call(desc), pos, args);
     Return(jsgraph()->UndefinedConstant());
     return;
@@ -3298,11 +3283,10 @@ Node* WasmGraphBuilder::BuildModifyThreadInWasmFlag(bool new_value) {
                       jsgraph()->isolate())
                 : ExternalReference::wasm_clear_thread_in_wasm_flag(
                       jsgraph()->isolate());
-  MachineSignature::Builder sig_builder(jsgraph()->zone(), 0, 0);
   Node* args[] = {graph()->NewNode(jsgraph()->common()->ExternalConstant(ref)),
                   nullptr,  // Extra space for CCall effect and control inputs
                   nullptr};
-  return BuildCCallWithBuffer(sig_builder.Build(), args, arraysize(args));
+  return BuildCCallWithBuffer(sig_cache_.v_v(), args, arraysize(args));
 }
 
 // Only call this function for code which is not reused across instantiations,
