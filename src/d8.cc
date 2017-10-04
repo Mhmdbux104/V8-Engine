@@ -3241,7 +3241,7 @@ int Shell::Main(int argc, char* argv[]) {
 
   if (i::trap_handler::UseTrapHandler()) {
     if (!v8::V8::RegisterDefaultSignalHandler()) {
-      fprintf(stderr, "Could not register signal handler");
+      fprintf(stderr, "Could not register trap handler");
       exit(1);
     }
   }
