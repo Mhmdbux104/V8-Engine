@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7aea367_0cdbe964",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-04T11:12:28Z",
+      "side": 1,
+      "message": "This could use some explanation. It would already help to give the constant a descriptive name.",
+      "revId": "5ff558bedc16b5075b78995658b7f03ca607535a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
