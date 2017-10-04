@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21a71c57_c1d0071c",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-10-04T22:32:08Z",
+      "side": 1,
+      "message": "scriptHash",
+      "range": {
+        "startLine": 530,
+        "startChar": 31,
+        "endLine": 530,
+        "endChar": 35
+      },
+      "revId": "98e0b5d20e6a78af0e36dbeef4d5ae96154126e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a5f184_7e470c28",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-10-04T22:32:08Z",
+      "side": 1,
+      "message": "Use enum class BreakpointSelector.",
+      "revId": "98e0b5d20e6a78af0e36dbeef4d5ae96154126e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e37ed93_9cd153ad",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-10-04T22:32:08Z",
+      "side": 1,
+      "message": "Do a switch here.",
+      "revId": "98e0b5d20e6a78af0e36dbeef4d5ae96154126e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb811ca8_7a6ea524",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-10-04T22:32:08Z",
+      "side": 1,
+      "message": "Oh my. These could clash. We should prepend u, r or h to every breakpoint id to avoid that.",
+      "revId": "98e0b5d20e6a78af0e36dbeef4d5ae96154126e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b46d9e3_6f8c670d",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-10-04T22:32:08Z",
+      "side": 1,
+      "message": "This is so inefficient. We should have separate values for different breakpoint types, so we can lookup in a map by hash/url instantly instead of iterating over all breakpoints.",
+      "revId": "98e0b5d20e6a78af0e36dbeef4d5ae96154126e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
