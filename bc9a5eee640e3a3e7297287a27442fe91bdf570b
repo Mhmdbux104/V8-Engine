@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2600fc4e_f6aabfae",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-04T13:02:46Z",
+      "side": 1,
+      "message": "Nit: how about this:\n\n    if (node-\u003eopcode() \u003d\u003d IrOpcode::kJSConstruct \u0026\u0026 inputs[1] \u003d\u003d inputs[0]) {\n      inputs[1] \u003d target;\n    }",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 5
+      },
+      "revId": "bc9a5eee640e3a3e7297287a27442fe91bdf570b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
