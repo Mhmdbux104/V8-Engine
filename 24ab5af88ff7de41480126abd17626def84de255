@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96e85cdf_2983da75",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T14:28:19Z",
+      "side": 1,
+      "message": "Sorry for another comment here, but since we are in an async function here, we actually don\u0027t need assertPromiseResult. We can just do\n\nlet module \u003d await WebAssembly.compile(buffer);\nassertInstanceOf(module, WebAssembly.Module);\n\nSo it\u0027s very similar to the sync code.",
+      "revId": "24ab5af88ff7de41480126abd17626def84de255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
