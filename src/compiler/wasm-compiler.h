@@ -172,6 +172,91 @@ enum CWasmEntryParameters {
 Handle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig,
                                Address wasm_context_address);
 
+// We use a small number of signatures for CCalls. Rather than rebuilding these
+// each time, we keep one copy in a cache.
+class MachineSignatureCache {
+ public:
+  explicit MachineSignatureCache(Zone* zone) : zone_(zone) {}
+
+  // The naming scheme is Return_ParamParam..., where return is v if there is
+  // no return, and param is v if the function takes no parameters.
+  //
+  // Type abbreviations:
+  // v - void
+  // i - MachineType::Int32
+  // p - MachineType::Pointer
+  //
+  // By default these are MachineSignature, but if a wasm::FunctionSig is needed
+  // the name will be prefixed by wasm_.
+
+  MachineSignature* v_v() {
+    return v_v_.get(zone_, 0, 0, [](MachineSignature::Builder*) {});
+  }
+
+  MachineSignature* i_p() {
+    return i_p_.get(zone_, 1, 1, [](MachineSignature::Builder* builder) {
+      builder->AddReturn(MachineType::Int32());
+      builder->AddParam(MachineType::Pointer());
+    });
+  }
+
+  MachineSignature* v_p() {
+    return v_p_.get(zone_, 0, 1, [](MachineSignature::Builder* builder) {
+      builder->AddParam(MachineType::Pointer());
+    });
+  }
+
+  MachineSignature* v_pp() {
+    return v_pp_.get(zone_, 0, 2, [](MachineSignature::Builder* builder) {
+      builder->AddParam(MachineType::Pointer());
+      builder->AddParam(MachineType::Pointer());
+    });
+  }
+
+  MachineSignature* i_pp() {
+    return i_pp_.get(zone_, 1, 2, [](MachineSignature::Builder* builder) {
+      builder->AddReturn(MachineType::Int32());
+      builder->AddParam(MachineType::Pointer());
+      builder->AddParam(MachineType::Pointer());
+    });
+  }
+
+  wasm::FunctionSig* wasm_v_v() {
+    return wasm_v_v_.get(zone_, 0, 0, [](wasm::FunctionSig::Builder*) {});
+  }
+
+ private:
+  template <class SigType>
+  class CachedSignature {
+   public:
+    inline SigType* get(
+        Zone* zone, size_t num_returns, size_t num_params,
+        std::function<void(typename SigType::Builder*)> initializer) {
+      if (sig_ == nullptr) {
+        typename SigType::Builder builder(zone, num_returns, num_params);
+        initializer(&builder);
+        sig_ = builder.Build();
+      }
+      return sig_;
+    }
+
+   private:
+    SigType* sig_ = nullptr;
+  };
+
+  CachedSignature<MachineSignature> v_v_;
+  CachedSignature<MachineSignature> v_p_;
+  CachedSignature<MachineSignature> v_pp_;
+  CachedSignature<MachineSignature> i_p_;
+  CachedSignature<MachineSignature> i_pp_;
+
+  CachedSignature<wasm::FunctionSig> wasm_v_v_;
+
+  Zone* zone_;
+
+  DISALLOW_COPY_AND_ASSIGN(MachineSignatureCache);
+};
+
 // Abstracts details of building TurboFan graph nodes for wasm to separate
 // the wasm decoder from the internal details of TurboFan.
 typedef ZoneVector<Node*> NodeVector;
@@ -386,6 +471,8 @@ class WasmGraphBuilder {
   SetOncePointer<const Operator> allocate_heap_number_operator_;
 
   compiler::SourcePositionTable* source_position_table_ = nullptr;
+
+  MachineSignatureCache sig_cache_;
 
   // Internal helper methods.
   JSGraph* jsgraph() { return jsgraph_; }
