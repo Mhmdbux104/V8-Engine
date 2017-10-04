@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b21936f_4c43d520",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-04T20:07:43Z",
+      "side": 1,
+      "message": "Would it be faster if we call DebugPromiseReject from PromiseHookResolve and avoid two separate runtime call?",
+      "revId": "81b96a45f4412b2ffa45298b565183f4258d9cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
