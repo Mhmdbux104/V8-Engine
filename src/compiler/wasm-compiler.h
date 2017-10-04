@@ -172,6 +172,38 @@ enum CWasmEntryParameters {
 Handle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig,
                                Address wasm_context_address);
 
+class MachineSignatureCache {
+ public:
+  MachineSignatureCache() {}
+
+  // The naming scheme is return_param_param..., where return is v if there is
+  // no return, and param is v if the function takes no parameters.
+  MachineSignature* v_v(Zone* zone) {
+    return v_v_.get([zone]() {
+      MachineSignature::Builder sig_builder(zone, 0, 0);
+      return sig_builder.Build();
+    });
+  }
+
+ private:
+  class CachedSignature {
+   public:
+    MachineSignature* get(std::function<MachineSignature*()> initializer) {
+      if (sig_ == nullptr) {
+        sig_ = initializer();
+      }
+      return sig_;
+    }
+
+   private:
+    MachineSignature* sig_ = nullptr;
+  };
+
+  CachedSignature v_v_;
+
+  DISALLOW_COPY_AND_ASSIGN(MachineSignatureCache);
+};
+
 // Abstracts details of building TurboFan graph nodes for wasm to separate
 // the wasm decoder from the internal details of TurboFan.
 typedef ZoneVector<Node*> NodeVector;
@@ -387,6 +419,8 @@ class WasmGraphBuilder {
 
   compiler::SourcePositionTable* source_position_table_ = nullptr;
 
+  MachineSignatureCache sig_cache_;
+
   // Internal helper methods.
   JSGraph* jsgraph() { return jsgraph_; }
   Graph* graph();
@@ -405,9 +439,8 @@ class WasmGraphBuilder {
   Node* MaskShiftCount32(Node* node);
   Node* MaskShiftCount64(Node* node);
 
-  Node* BuildCCall(MachineSignature* sig, Node* const* args);
-  Node* BuildCCallWithBuffer(MachineSignature* sig, Node** args,
-                             size_t args_len);
+  template <typename... Args>
+  Node* BuildCCall(MachineSignature* sig, Node* function, Args... args);
   Node* BuildWasmCall(wasm::FunctionSig* sig, Node** args, Node*** rets,
                       wasm::WasmCodePosition position);
 
