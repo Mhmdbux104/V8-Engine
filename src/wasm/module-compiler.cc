@@ -763,7 +763,7 @@ void LazyCompilationOrchestrator::CompileFunction(
   ErrorThrower thrower(isolate, "WasmLazyCompile");
   compiler::WasmCompilationUnit unit(isolate, &module_env, body,
                                      CStrVector(func_name.c_str()), func_index,
-                                     CEntryStub(isolate, 1).GetCode());
+                                     CEntryStub(isolate, 1).GetCode(), false);
   unit.ExecuteCompilation();
   MaybeHandle<Code> maybe_code = unit.FinishCompilation(&thrower);
 

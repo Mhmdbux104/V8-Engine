@@ -22,13 +22,16 @@ TestingModuleBuilder::TestingModuleBuilder(
       mem_start_(nullptr),
       mem_size_(0),
       interpreter_(nullptr),
-      runtime_exception_support_(exception_support) {
+      runtime_exception_support_(exception_support),
+      lower_simd_(false) {
   WasmJs::Install(isolate_, true);
   test_module_.globals_size = kMaxGlobalsSize;
   memset(globals_data_, 0, sizeof(globals_data_));
   instance_object_ = InitInstanceObject();
   if (mode == kExecuteInterpreted) {
     interpreter_ = WasmDebugInfo::SetupForTesting(instance_object_);
+  } else if (mode == kExecuteSimdLowered) {
+    lower_simd_ = true;
   }
 }
 
@@ -428,8 +431,8 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
                          func_wire_bytes.start(), func_wire_bytes.end()};
   compiler::WasmCompilationUnit unit(
       isolate(), &module_env, func_body, func_name, function_->func_index,
-      CEntryStub(isolate(), 1).GetCode(), isolate()->counters(),
-      builder_->runtime_exception_support());
+      CEntryStub(isolate(), 1).GetCode(), builder_->lower_simd(),
+      isolate()->counters(), builder_->runtime_exception_support());
   unit.ExecuteCompilation();
   Handle<Code> code = unit.FinishCompilation(&thrower).ToHandleChecked();
   CHECK(!thrower.error());

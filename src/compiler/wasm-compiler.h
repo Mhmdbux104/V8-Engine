@@ -87,7 +87,8 @@ class WasmCompilationUnit final {
   // If no such pointer is passed, Isolate::counters() will be called. This is
   // only allowed to happen on the foreground thread.
   WasmCompilationUnit(Isolate*, ModuleEnv*, wasm::FunctionBody, wasm::WasmName,
-                      int index, Handle<Code> centry_stub, Counters* = nullptr,
+                      int index, Handle<Code> centry_stub, bool lower_simd,
+                      Counters* = nullptr,
                       RuntimeExceptionSupport = kRuntimeExceptionSupport);
 
   int func_index() const { return func_index_; }
@@ -104,7 +105,8 @@ class WasmCompilationUnit final {
   size_t memory_cost() const { return memory_cost_; }
 
  private:
-  SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms);
+  SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms,
+                                                 bool lower_simd = false);
 
   Isolate* isolate_;
   ModuleEnv* env_;
@@ -127,6 +129,7 @@ class WasmCompilationUnit final {
   RuntimeExceptionSupport runtime_exception_support_;
   bool ok_ = true;
   size_t memory_cost_ = 0;
+  bool lower_simd_;
 
   Counters* counters() { return counters_; }
 

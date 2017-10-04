@@ -4584,7 +4584,7 @@ Handle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig,
 }
 
 SourcePositionTable* WasmCompilationUnit::BuildGraphForWasmFunction(
-    double* decode_ms) {
+    double* decode_ms, bool lower_simd) {
 #if DEBUG
   if (env_) {
     size_t tables_size = env_->module->function_tables.size();
@@ -4619,7 +4619,8 @@ SourcePositionTable* WasmCompilationUnit::BuildGraphForWasmFunction(
 
   builder.LowerInt64();
 
-  if (builder.has_simd() && !CpuFeatures::SupportsWasmSimd128()) {
+  if (builder.has_simd() &&
+      (!CpuFeatures::SupportsWasmSimd128() || lower_simd)) {
     SimdScalarLowering(jsgraph_, func_body_.sig).LowerGraph();
   }
 
@@ -4655,7 +4656,7 @@ Vector<const char> GetDebugName(Zone* zone, wasm::WasmName name, int index) {
 
 WasmCompilationUnit::WasmCompilationUnit(
     Isolate* isolate, ModuleEnv* env, wasm::FunctionBody body,
-    wasm::WasmName name, int index, Handle<Code> centry_stub,
+    wasm::WasmName name, int index, Handle<Code> centry_stub, bool lower_simd,
     Counters* counters, RuntimeExceptionSupport exception_support)
     : isolate_(isolate),
       env_(env),
@@ -4664,7 +4665,8 @@ WasmCompilationUnit::WasmCompilationUnit(
       counters_(counters ? counters : isolate->counters()),
       centry_stub_(centry_stub),
       func_index_(index),
-      runtime_exception_support_(exception_support) {}
+      runtime_exception_support_(exception_support),
+      lower_simd_(lower_simd) {}
 
 void WasmCompilationUnit::ExecuteCompilation() {
   auto timed_histogram = env_->module->is_wasm()
@@ -4695,7 +4697,7 @@ void WasmCompilationUnit::ExecuteCompilation() {
             InstructionSelector::SupportedMachineOperatorFlags(),
             InstructionSelector::AlignmentRequirements()));
     SourcePositionTable* source_positions =
-        BuildGraphForWasmFunction(&decode_ms);
+        BuildGraphForWasmFunction(&decode_ms, lower_simd_);
 
     if (graph_construction_result_.failed()) {
       ok_ = false;
@@ -4803,7 +4805,7 @@ MaybeHandle<Code> WasmCompilationUnit::CompileWasmFunction(
       wire_bytes.start() + function->code.end_offset()};
   WasmCompilationUnit unit(
       isolate, env, function_body, wire_bytes.GetNameOrNull(function),
-      function->func_index, CEntryStub(isolate, 1).GetCode());
+      function->func_index, CEntryStub(isolate, 1).GetCode(), false);
   unit.ExecuteCompilation();
   return unit.FinishCompilation(thrower);
 }
