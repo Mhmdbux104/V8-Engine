@@ -22,6 +22,30 @@
       "revId": "bc9a5eee640e3a3e7297287a27442fe91bdf570b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c8d18e_10da013b",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-10-04T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2600fc4e_f6aabfae",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 5
+      },
+      "revId": "bc9a5eee640e3a3e7297287a27442fe91bdf570b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
