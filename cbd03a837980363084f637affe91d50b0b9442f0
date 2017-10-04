@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a6eba23_eaa36593",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-04T15:06:41Z",
+      "side": 1,
+      "message": "I have no preference here, but there seemed to be previous guideline to use the enum - are we changing that? Should we yank the enum, too?",
+      "revId": "cbd03a837980363084f637affe91d50b0b9442f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
