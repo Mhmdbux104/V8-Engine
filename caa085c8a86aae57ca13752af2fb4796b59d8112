@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc9f7f65_787df414",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-04T15:52:06Z",
+      "side": 1,
+      "message": "This DCHECK failed. The reason is that args is allocated from Buffer(), and BuildModifyThreadInWasmFlag also ultimate uses Buffer(), which led to the first argument being overwritten.\n\nI\u0027ll remove these DCHECKs though, since they are basically debugging code that I added.",
+      "parentUuid": "c659ad2b_9cc1d57a",
+      "revId": "caa085c8a86aae57ca13752af2fb4796b59d8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84d00ca9_e1601e5a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "3b8560eb_00102aba",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-04T15:52:06Z",
+      "side": 1,
+      "message": "BuildCCall will overwrite the buffer that is already in use higher up the stack. For example, see BuildJSToWasmCall, where args is allocated by Buffer, but after the arguments have been converted we modify the thread_in_wasm flag.\n\nBuffer needs to be refactored, but that\u0027s for another CL.",
+      "parentUuid": "84d00ca9_e1601e5a",
+      "range": {
+        "startLine": 3305,
+        "startChar": 9,
+        "endLine": 3305,
+        "endChar": 29
+      },
+      "revId": "caa085c8a86aae57ca13752af2fb4796b59d8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b036c563_e0b1ee94",
         "filename": "test/cctest/wasm/test-run-wasm-module.cc",
         "patchSetId": 9
@@ -56,6 +98,24 @@
       "revId": "caa085c8a86aae57ca13752af2fb4796b59d8112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eacbaba_29aa18f6",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-04T15:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b036c563_e0b1ee94",
+      "revId": "caa085c8a86aae57ca13752af2fb4796b59d8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
