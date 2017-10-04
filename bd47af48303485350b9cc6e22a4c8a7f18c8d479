@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1847376b_0e11c351",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:08:05Z",
+      "side": 1,
+      "message": "Hm, this ErrorThrower is used differently than usual. Can we either just create the error \"manually\", or at least scope the error thrower (construct, CompileError, Reify, destruct), such that it\u0027s clear that nothing happens in its destructor?",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d923ad40_cffc082a",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:08:05Z",
+      "side": 1,
+      "message": "Alexey once told me that for longer function bodies I should just use a real function instead of an arrow function.",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc30adf_a973b2aa",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:08:05Z",
+      "side": 1,
+      "message": "You can just use assertThrows here:\nassertThrows(() \u003d\u003e new WebAssembly.Module(buffer), WebAssembly.CompileError);",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7c6cb6_ab690921",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:08:05Z",
+      "side": 1,
+      "message": "This does not check anything. Use \"module \u003d\u003e assertInstanceof(module, WebAssembly.Module)\".",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bcdf51_96e1b5dd",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:08:05Z",
+      "side": 1,
+      "message": "Interesting. Is the promise rejected, and the await turns this into an exception?\nWould it be easier to use assertPromiseResult here?",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b957e9_de22f090",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-04T13:08:05Z",
+      "side": 1,
+      "message": "This must use assertInstanceOf again.",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
