@@ -146,6 +146,11 @@ class BigInt : public HeapObject {
   static Handle<BigInt> SpecialLeftShift(Handle<BigInt> x, int shift,
                                          SpecialLeftShiftMode mode);
 
+  // Specialized helpers for shift operations.
+  static Handle<BigInt> LeftShiftByInt(Handle<BigInt> x, int shift);
+  static Handle<BigInt> RightShiftByInt(Handle<BigInt> x, int shift);
+  static int ToIntSaturate(Handle<BigInt> x);
+
   static MaybeHandle<String> ToStringBasePowerOfTwo(Handle<BigInt> x,
                                                     int radix);
 

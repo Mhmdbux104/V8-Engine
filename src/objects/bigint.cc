@@ -137,16 +137,25 @@ Handle<BigInt> BigInt::Subtract(Handle<BigInt> x, Handle<BigInt> y) {
 }
 
 Handle<BigInt> BigInt::LeftShift(Handle<BigInt> x, Handle<BigInt> y) {
-  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+  if (y->is_zero() || x->is_zero()) return x;
+  STATIC_ASSERT(BigInt::kMaxLength * kDigitBits <= kMaxInt);
+  int shift = ToIntSaturate(y);
+  if (y->sign()) return RightShiftByInt(x, shift);
+  return LeftShiftByInt(x, shift);
 }
 
 Handle<BigInt> BigInt::SignedRightShift(Handle<BigInt> x, Handle<BigInt> y) {
-  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+  if (y->is_zero() || x->is_zero()) return x;
+  STATIC_ASSERT(BigInt::kMaxLength * kDigitBits <= kMaxInt);
+  int shift = ToIntSaturate(y);
+  if (y->sign()) return LeftShiftByInt(x, shift);
+  return RightShiftByInt(x, shift);
 }
 
 MaybeHandle<BigInt> BigInt::UnsignedRightShift(Handle<BigInt> x,
                                                Handle<BigInt> y) {
-  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+  THROW_NEW_ERROR(x->GetIsolate(), NewTypeError(MessageTemplate::kBigIntShr),
+                  BigInt);
 }
 
 bool BigInt::LessThan(Handle<BigInt> x, Handle<BigInt> y) {
@@ -768,6 +777,115 @@ Handle<BigInt> BigInt::SpecialLeftShift(Handle<BigInt> x, int shift,
     DCHECK(carry == 0);
   }
   return result;
+}
+
+Handle<BigInt> BigInt::LeftShiftByInt(Handle<BigInt> x, int shift) {
+  DCHECK(shift >= 0);
+  int digit_shift = shift / kDigitBits;
+  int bits_shift = shift % kDigitBits;
+  int length = x->length();
+  int result_length = length + digit_shift + 1;
+  Handle<BigInt> result =
+      x->GetIsolate()->factory()->NewBigIntRaw(result_length);
+  if (bits_shift == 0) {
+    int i = 0;
+    for (; i < digit_shift; i++) result->set_digit(i, 0ul);
+    for (; i < result_length; i++) {
+      result->set_digit(i, x->digit(i - digit_shift));
+    }
+  } else {
+    digit_t carry = 0;
+    int i = 0;
+    for (; i < digit_shift; i++) result->set_digit(i, 0ul);
+    for (; i < length; i++) {
+      digit_t d = x->digit(i);
+      result->set_digit(i + digit_shift, (d << bits_shift) | carry);
+      carry = d >> (kDigitBits - bits_shift);
+    }
+    result->set_digit(length + digit_shift, carry);
+  }
+  result->set_sign(x->sign());
+  return result;
+}
+
+Handle<BigInt> BigInt::RightShiftByInt(Handle<BigInt> x, int shift) {
+  DCHECK(shift >= 0);
+  Isolate* isolate = x->GetIsolate();
+  int digit_shift = shift / kDigitBits;
+  int bits_shift = shift % kDigitBits;
+  int length = x->length();
+  bool sign = x->sign();
+  int result_length = length - digit_shift;
+  if (result_length <= 0) {
+    if (x->sign()) {
+      // Return -1n.
+      Handle<BigInt> result = isolate->factory()->NewBigInt(1);
+      result->set_digit(0, 1);
+      result->set_sign(true);
+    } else {
+      return isolate->factory()->NewBigInt(0);
+    }
+  }
+  // For negative numbers, round down if any bit was shifted out. Check
+  // now whether this will happen and whether it can cause overflow into
+  // a new digit. If we allocate the result large enough up front, it
+  // avoids having to do a second allocation later.
+  bool must_round_down = false;
+  if (sign) {
+    do {
+      if ((x->digit(digit_shift) & ((1 << bits_shift) - 1)) != 0) {
+        must_round_down = true;
+        break;
+      }
+      for (int i = 0; i < digit_shift; i++) {
+        if (x->digit(i) != 0) {
+          must_round_down = true;
+          break;
+        }
+      }
+    } while (false);
+  }
+  // If bits_shift is non-zero, it frees up bits, preventing overflow.
+  if (must_round_down && bits_shift == 0) {
+    // Overflow cannot happen if the most significant digit has unset bits.
+    digit_t msd = x->digit(length - 1);
+    bool rounding_can_overflow = digit_ismax(msd);
+    if (rounding_can_overflow) result_length++;
+  }
+
+  Handle<BigInt> result = isolate->factory()->NewBigIntRaw(result_length);
+  if (bits_shift == 0) {
+    for (int i = digit_shift; i < length; i++) {
+      result->set_digit(i - digit_shift, x->digit(i));
+    }
+  } else {
+    digit_t carry = x->digit(digit_shift) >> bits_shift;
+    int last = length - digit_shift - 1;
+    for (int i = 0; i < last; i++) {
+      digit_t d = x->digit(i + digit_shift + 1);
+      result->set_digit(i, (d << (kDigitBits - bits_shift)) | carry);
+      carry = d >> bits_shift;
+    }
+    result->set_digit(last, carry);
+  }
+
+  if (sign) {
+    result->set_sign(true);
+    if (must_round_down) {
+      // Since the result is negative, rounding down means adding one to
+      // its absolute value.
+      result = AbsoluteAddOne(result, true, *result);
+    }
+  }
+  result->RightTrim();
+  return result;
+}
+
+// Converts the absolute value of {x} to an int, clamped to kMaxInt.
+int BigInt::ToIntSaturate(Handle<BigInt> x) {
+  digit_t digit = x->digit(0);
+  if (digit > kMaxInt) return kMaxInt;
+  return static_cast<int>(digit);
 }
 
 Handle<BigInt> BigInt::Copy(Handle<BigInt> source) {
