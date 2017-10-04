@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "538a4c6f_06b127e5",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T16:28:25Z",
+      "side": 1,
+      "message": "How would you feel about giving this a more specific name, like \"DeclareCatchVariableName\" (and removing the second argument)? That seems straightforward, since it only has a single caller. I\u0027d like either that or a comment explaining what it\u0027s for.",
+      "revId": "c043605a11e94bf6ea7808cc632728ba0585ae04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
