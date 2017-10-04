@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58ac23cf_e6e67940",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-04T22:27:45Z",
+      "side": 1,
+      "message": "I added a comment. I will follow up with a refactoring CL.",
+      "parentUuid": "0721b9b6_4663593e",
+      "revId": "caa085c8a86aae57ca13752af2fb4796b59d8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c659ad2b_9cc1d57a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
