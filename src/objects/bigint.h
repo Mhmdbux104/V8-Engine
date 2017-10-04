@@ -104,11 +104,9 @@ class BigInt : public HeapObject {
                                        BigInt* result_storage);
   static Handle<BigInt> AbsoluteSubOne(Handle<BigInt> x, int result_length);
 
-  enum ExtraDigitsHandling { kCopy, kSkip };
   static inline Handle<BigInt> AbsoluteBitwiseOp(
-      Handle<BigInt> x, Handle<BigInt> y, BigInt* result_storage,
-      ExtraDigitsHandling extra_digits,
-      std::function<digit_t(digit_t, digit_t)> op);
+      Handle<BigInt> x, Handle<BigInt> y, BigInt* result_storage, int op_length,
+      int copy_x_length, std::function<digit_t(digit_t, digit_t)> op);
   static Handle<BigInt> AbsoluteAnd(Handle<BigInt> x, Handle<BigInt> y,
                                     BigInt* result_storage = nullptr);
   static Handle<BigInt> AbsoluteAndNot(Handle<BigInt> x, Handle<BigInt> y,
@@ -144,6 +142,11 @@ class BigInt : public HeapObject {
   };
   static Handle<BigInt> SpecialLeftShift(Handle<BigInt> x, int shift,
                                          SpecialLeftShiftMode mode);
+
+  // Specialized helpers for shift operations.
+  static Handle<BigInt> LeftShiftByInt(Handle<BigInt> x, int shift);
+  static Handle<BigInt> RightShiftByInt(Handle<BigInt> x, int shift);
+  static int ToIntSaturate(Handle<BigInt> x);
 
   static MaybeHandle<String> ToStringBasePowerOfTwo(Handle<BigInt> x,
                                                     int radix);

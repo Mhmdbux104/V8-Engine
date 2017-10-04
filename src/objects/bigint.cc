@@ -137,16 +137,25 @@ Handle<BigInt> BigInt::Subtract(Handle<BigInt> x, Handle<BigInt> y) {
 }
 
 Handle<BigInt> BigInt::LeftShift(Handle<BigInt> x, Handle<BigInt> y) {
-  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+  if (y->is_zero() || x->is_zero()) return x;
+  STATIC_ASSERT(BigInt::kMaxLength * kDigitBits <= kMaxInt);
+  int shift = ToIntSaturate(y);
+  if (y->sign()) return RightShiftByInt(x, shift);
+  return LeftShiftByInt(x, shift);
 }
 
 Handle<BigInt> BigInt::SignedRightShift(Handle<BigInt> x, Handle<BigInt> y) {
-  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+  if (y->is_zero() || x->is_zero()) return x;
+  STATIC_ASSERT(BigInt::kMaxLength * kDigitBits <= kMaxInt);
+  int shift = ToIntSaturate(y);
+  if (y->sign()) return LeftShiftByInt(x, shift);
+  return RightShiftByInt(x, shift);
 }
 
 MaybeHandle<BigInt> BigInt::UnsignedRightShift(Handle<BigInt> x,
                                                Handle<BigInt> y) {
-  UNIMPLEMENTED();  // TODO(jkummerow): Implement.
+  THROW_NEW_ERROR(x->GetIsolate(), NewTypeError(MessageTemplate::kBigIntShr),
+                  BigInt);
 }
 
 bool BigInt::LessThan(Handle<BigInt> x, Handle<BigInt> y) {
@@ -321,17 +330,32 @@ Handle<BigInt> BigInt::AbsoluteSub(Handle<BigInt> x, Handle<BigInt> y,
   return result;
 }
 
-// Adds 1 to the absolute value of {x}, stores the result in {result_storage}
-// and sets its sign to {sign}.
+// Adds 1 to the absolute value of {x} and sets the result's sign to {sign}.
+// {result_storage} is optional; if present, it will be used to store the
+// result, otherwise a new BigInt will be allocated for the result.
 // {result_storage} and {x} may refer to the same BigInt for in-place
 // modification.
 Handle<BigInt> BigInt::AbsoluteAddOne(Handle<BigInt> x, bool sign,
                                       BigInt* result_storage) {
-  DCHECK(result_storage != nullptr);
   int input_length = x->length();
-  int result_length = result_storage->length();
+  int result_length = input_length;
+  // Overflow cannot happen if there is any digit that's not at maximum.
+  bool can_overflow = true;
+  for (int i = 0; i < input_length; i++) {
+    if (!digit_ismax(x->digit(i))) {
+      can_overflow = false;
+      break;
+    }
+  }
+  if (can_overflow) result_length++;
   Isolate* isolate = x->GetIsolate();
   Handle<BigInt> result(result_storage, isolate);
+  DCHECK(*result == result_storage);
+  if (result_storage == nullptr) {
+    result = isolate->factory()->NewBigIntRaw(result_length);
+  } else {
+    DCHECK(result->length() >= result_length);
+  }
   digit_t carry = 1;
   for (int i = 0; i < input_length; i++) {
     digit_t new_carry = 0;
@@ -339,7 +363,7 @@ Handle<BigInt> BigInt::AbsoluteAddOne(Handle<BigInt> x, bool sign,
     carry = new_carry;
   }
   if (result_length > input_length) {
-    result->set_digit(input_length, carry);
+    result->set_digit(result_length - 1, carry);
   } else {
     DCHECK(carry == 0);
   }
@@ -370,50 +394,46 @@ Handle<BigInt> BigInt::AbsoluteSubOne(Handle<BigInt> x, int result_length) {
 }
 
 // Helper for Absolute{And,AndNot,Or,Xor}.
-// Performs the given binary {op} on digit pairs of {x} and {y}; when the
-// end of the shorter of the two is reached, {extra_digits} configures how
-// remaining digits in the longer input are handled: copied to the result
-// or ignored.
-// If {result_storage} is non-nullptr, it will be used for the result and
-// any extra digits in it will be zeroed out, otherwise a new BigInt (with
-// the same length as the longer input) will be allocated.
+// Performs the given binary {op} on {op_length} digit pairs of {x} and {y},
+// then copies {x}'s digits up to index {copy_x_length} into the result.
+// Any result digits beyond {copy_x_length} will be zeroed out.
+// If {result_storage} is non-nullptr, it will be used for the result,
+// otherwise a new BigInt (of length {copy_x_length} will be allocated.
 // {result_storage} may alias {x} or {y} for in-place modification.
 // Example:
-//              y:             [ y2 ][ y1 ][ y0 ]
-//              x:       [ x3 ][ x2 ][ x1 ][ x0 ]
-//                          |     |     |     |
-//                      (kCopy)  (op)  (op)  (op)
-//                          |     |     |     |
-//                          v     v     v     v
-// result_storage: [  0 ][ x3 ][ r2 ][ r1 ][ r0 ]
+//                                          <-- op_length -->
+//                             <------ copy_x_length ------->
+//                 <------- result_storage->length() ------->
+//              y:                   [ y3 ][ y2 ][ y1 ][ y0 ]
+//              x:       [ x5 ][ x4 ][ x3 ][ x2 ][ x1 ][ x0 ]
+//                                |     |     |     |     |
+//                                |     |   (op)  (op)  (op)
+//                                |     |     |     |     |
+//                                v     v     v     v     v
+// result_storage: [  0 ][  0 ][ x4 ][ x3 ][ r2 ][ r1 ][ r0 ]
 inline Handle<BigInt> BigInt::AbsoluteBitwiseOp(
-    Handle<BigInt> x, Handle<BigInt> y, BigInt* result_storage,
-    ExtraDigitsHandling extra_digits,
-    std::function<digit_t(digit_t, digit_t)> op) {
-  int x_length = x->length();
-  int y_length = y->length();
-  if (x_length < y_length) {
-    return AbsoluteBitwiseOp(y, x, result_storage, extra_digits, op);
-  }
+    Handle<BigInt> x, Handle<BigInt> y, BigInt* result_storage, int op_length,
+    int copy_x_length, std::function<digit_t(digit_t, digit_t)> op) {
+  DCHECK(y->length() >= op_length);
+  DCHECK(copy_x_length >= op_length);
+  DCHECK(x->length() >= copy_x_length);
+  DCHECK_IMPLIES(result_storage != nullptr,
+                 result_storage->length() >= copy_x_length);
   Isolate* isolate = x->GetIsolate();
   Handle<BigInt> result(result_storage, isolate);
-  int result_length = extra_digits == kCopy ? x_length : y_length;
+  int result_length = copy_x_length;
   if (result_storage == nullptr) {
     result = isolate->factory()->NewBigIntRaw(result_length);
   } else {
-    DCHECK(result_storage->length() >= result_length);
     result_length = result_storage->length();
   }
-  int i = 0;
-  for (; i < y_length; i++) {
+  for (int i = 0; i < op_length; i++) {
     result->set_digit(i, op(x->digit(i), y->digit(i)));
   }
-  if (extra_digits == kCopy) {
-    for (; i < x_length; i++) {
-      result->set_digit(i, x->digit(i));
-    }
+  for (int i = op_length; i < copy_x_length; i++) {
+    result->set_digit(i, x->digit(i));
   }
-  for (; i < result_length; i++) {
+  for (int i = copy_x_length; i < result_length; i++) {
     result->set_digit(i, 0);
   }
   return result;
@@ -424,7 +444,10 @@ inline Handle<BigInt> BigInt::AbsoluteBitwiseOp(
 // {result_storage} may alias {x} or {y} for in-place modification.
 Handle<BigInt> BigInt::AbsoluteAnd(Handle<BigInt> x, Handle<BigInt> y,
                                    BigInt* result_storage) {
-  return AbsoluteBitwiseOp(x, y, result_storage, kSkip,
+  int x_length = x->length();
+  int y_length = y->length();
+  int input_length = Min(x_length, y_length);
+  return AbsoluteBitwiseOp(x, y, result_storage, input_length, input_length,
                            [](digit_t a, digit_t b) { return a & b; });
 }
 
@@ -433,7 +456,10 @@ Handle<BigInt> BigInt::AbsoluteAnd(Handle<BigInt> x, Handle<BigInt> y,
 // {result_storage} may alias {x} or {y} for in-place modification.
 Handle<BigInt> BigInt::AbsoluteAndNot(Handle<BigInt> x, Handle<BigInt> y,
                                       BigInt* result_storage) {
-  return AbsoluteBitwiseOp(x, y, result_storage, kCopy,
+  int x_length = x->length();
+  int y_length = y->length();
+  int op_length = Min(x_length, y_length);
+  return AbsoluteBitwiseOp(x, y, result_storage, op_length, x_length,
                            [](digit_t a, digit_t b) { return a & ~b; });
 }
 
@@ -442,7 +468,10 @@ Handle<BigInt> BigInt::AbsoluteAndNot(Handle<BigInt> x, Handle<BigInt> y,
 // {result_storage} may alias {x} or {y} for in-place modification.
 Handle<BigInt> BigInt::AbsoluteOr(Handle<BigInt> x, Handle<BigInt> y,
                                   BigInt* result_storage) {
-  return AbsoluteBitwiseOp(x, y, result_storage, kCopy,
+  int x_length = x->length();
+  int y_length = y->length();
+  if (x_length < y_length) return AbsoluteOr(y, x, result_storage);
+  return AbsoluteBitwiseOp(x, y, result_storage, y_length, x_length,
                            [](digit_t a, digit_t b) { return a | b; });
 }
 
@@ -451,7 +480,10 @@ Handle<BigInt> BigInt::AbsoluteOr(Handle<BigInt> x, Handle<BigInt> y,
 // {result_storage} may alias {x} or {y} for in-place modification.
 Handle<BigInt> BigInt::AbsoluteXor(Handle<BigInt> x, Handle<BigInt> y,
                                    BigInt* result_storage) {
-  return AbsoluteBitwiseOp(x, y, result_storage, kCopy,
+  int x_length = x->length();
+  int y_length = y->length();
+  if (x_length < y_length) return AbsoluteXor(y, x, result_storage);
+  return AbsoluteBitwiseOp(x, y, result_storage, y_length, x_length,
                            [](digit_t a, digit_t b) { return a ^ b; });
 }
 
@@ -757,6 +789,115 @@ Handle<BigInt> BigInt::SpecialLeftShift(Handle<BigInt> x, int shift,
     DCHECK(carry == 0);
   }
   return result;
+}
+
+Handle<BigInt> BigInt::LeftShiftByInt(Handle<BigInt> x, int shift) {
+  DCHECK(shift >= 0);
+  int digit_shift = shift / kDigitBits;
+  int bits_shift = shift % kDigitBits;
+  int length = x->length();
+  int result_length = length + digit_shift + 1;
+  Handle<BigInt> result =
+      x->GetIsolate()->factory()->NewBigIntRaw(result_length);
+  if (bits_shift == 0) {
+    int i = 0;
+    for (; i < digit_shift; i++) result->set_digit(i, 0ul);
+    for (; i < result_length; i++) {
+      result->set_digit(i, x->digit(i - digit_shift));
+    }
+  } else {
+    digit_t carry = 0;
+    int i = 0;
+    for (; i < digit_shift; i++) result->set_digit(i, 0ul);
+    for (; i < length; i++) {
+      digit_t d = x->digit(i);
+      result->set_digit(i + digit_shift, (d << bits_shift) | carry);
+      carry = d >> (kDigitBits - bits_shift);
+    }
+    result->set_digit(length + digit_shift, carry);
+  }
+  result->set_sign(x->sign());
+  return result;
+}
+
+Handle<BigInt> BigInt::RightShiftByInt(Handle<BigInt> x, int shift) {
+  DCHECK(shift >= 0);
+  Isolate* isolate = x->GetIsolate();
+  int digit_shift = shift / kDigitBits;
+  int bits_shift = shift % kDigitBits;
+  int length = x->length();
+  bool sign = x->sign();
+  int result_length = length - digit_shift;
+  if (result_length <= 0) {
+    if (x->sign()) {
+      // Return -1n.
+      Handle<BigInt> result = isolate->factory()->NewBigInt(1);
+      result->set_digit(0, 1);
+      result->set_sign(true);
+    } else {
+      return isolate->factory()->NewBigInt(0);
+    }
+  }
+  // For negative numbers, round down if any bit was shifted out. Check
+  // now whether this will happen and whether it can cause overflow into
+  // a new digit. If we allocate the result large enough up front, it
+  // avoids having to do a second allocation later.
+  bool must_round_down = false;
+  if (sign) {
+    do {
+      if ((x->digit(digit_shift) & ((1 << bits_shift) - 1)) != 0) {
+        must_round_down = true;
+        break;
+      }
+      for (int i = 0; i < digit_shift; i++) {
+        if (x->digit(i) != 0) {
+          must_round_down = true;
+          break;
+        }
+      }
+    } while (false);
+  }
+  // If bits_shift is non-zero, it frees up bits, preventing overflow.
+  if (must_round_down && bits_shift == 0) {
+    // Overflow cannot happen if the most significant digit has unset bits.
+    digit_t msd = x->digit(length - 1);
+    bool rounding_can_overflow = digit_ismax(msd);
+    if (rounding_can_overflow) result_length++;
+  }
+
+  Handle<BigInt> result = isolate->factory()->NewBigIntRaw(result_length);
+  if (bits_shift == 0) {
+    for (int i = digit_shift; i < length; i++) {
+      result->set_digit(i - digit_shift, x->digit(i));
+    }
+  } else {
+    digit_t carry = x->digit(digit_shift) >> bits_shift;
+    int last = length - digit_shift - 1;
+    for (int i = 0; i < last; i++) {
+      digit_t d = x->digit(i + digit_shift + 1);
+      result->set_digit(i, (d << (kDigitBits - bits_shift)) | carry);
+      carry = d >> bits_shift;
+    }
+    result->set_digit(last, carry);
+  }
+
+  if (sign) {
+    result->set_sign(true);
+    if (must_round_down) {
+      // Since the result is negative, rounding down means adding one to
+      // its absolute value.
+      result = AbsoluteAddOne(result, true, *result);
+    }
+  }
+  result->RightTrim();
+  return result;
+}
+
+// Converts the absolute value of {x} to an int, clamped to kMaxInt.
+int BigInt::ToIntSaturate(Handle<BigInt> x) {
+  digit_t digit = x->digit(0);
+  if (digit > kMaxInt) return kMaxInt;
+  return static_cast<int>(digit);
 }
 
 Handle<BigInt> BigInt::Copy(Handle<BigInt> source) {
