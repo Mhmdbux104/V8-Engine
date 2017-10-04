@@ -22,6 +22,30 @@
       "revId": "9316cb677af57494ceb8e1bb00e9bec4a3d025ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acf6beb_7376c554",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1246185
+      },
+      "writtenOn": "2017-10-04T14:53:32Z",
+      "side": 1,
+      "message": "Yes, I accidentally copy-pasted the wrong issue number. I\u0027ve updated it now to 771428, please check if I\u0027ve done it correctly in all places :)",
+      "parentUuid": "afce8437_49b019b2",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "9316cb677af57494ceb8e1bb00e9bec4a3d025ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
