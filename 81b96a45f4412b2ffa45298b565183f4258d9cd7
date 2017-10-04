@@ -16,6 +16,24 @@
       "revId": "81b96a45f4412b2ffa45298b565183f4258d9cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092489b4_b132b51f",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-04T21:14:27Z",
+      "side": 1,
+      "message": "Yep, definitely. There\u0027s a bunch of other places that could benefit from folding runtime calls as well\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/builtins-promise-gen.cc?sq\u003dpackage:chromium\u0026q\u003dpromise-g+file:%5Esrc/v8/+package:%5Echromium$\u0026l\u003d595\n\nFiled https://bugs.chromium.org/p/v8/issues/detail?id\u003d6888 to track this",
+      "parentUuid": "7b21936f_4c43d520",
+      "revId": "81b96a45f4412b2ffa45298b565183f4258d9cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
