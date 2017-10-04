@@ -805,7 +805,11 @@ void CodeGenerator::BailoutIfDeoptimized() {
   int offset = Code::kKindSpecificFlags1Offset - (Code::kHeaderSize + pc);
   __ Ld(a2, MemOperand(ra, offset));
   __ pop(ra);
+#if defined(V8_TARGET_LITTLE_ENDIAN)
   __ And(a2, a2, Operand(1 << Code::kMarkedForDeoptimizationBit));
+#elif defined(V8_TARGET_BIG_ENDIAN)
+  __ And(a2, a2, Operand(1l << (Code::kMarkedForDeoptimizationBit + 32)));
+#endif
   Handle<Code> code = isolate()->builtins()->builtin_handle(
       Builtins::kCompileLazyDeoptimizedCode);
   __ Jump(code, RelocInfo::CODE_TARGET, ne, a2, Operand(zero_reg));
