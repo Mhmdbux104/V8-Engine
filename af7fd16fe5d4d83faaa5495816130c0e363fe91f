@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ad0244_4d57a0d8",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "More precisely, this is only needed if bits_shift !\u003d 0, correct? Given that you already special-case that below, you could do it here too (and at least make this \"1\" look less magic). Or you could be even more exact by looking at the mask of the top digit. But see below, I\u0027m not clear that this is a fast path we need now.",
+      "range": {
+        "startLine": 794,
+        "startChar": 42,
+        "endLine": 794,
+        "endChar": 46
+      },
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904ca1cc_2dc73c6d",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "It\u0027s not obvious to me that this is a common enough case to merit the duplication. Was there more motivation here than optimization?",
+      "range": {
+        "startLine": 800,
+        "startChar": 6,
+        "endLine": 800,
+        "endChar": 21
+      },
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4acdc070_60216849",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"i - digit_shift\"?",
+      "range": {
+        "startLine": 811,
+        "startChar": 27,
+        "endLine": 811,
+        "endChar": 28
+      },
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca6986e_cb6d8b51",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "And this just i?",
+      "range": {
+        "startLine": 812,
+        "startChar": 24,
+        "endLine": 812,
+        "endChar": 39
+      },
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70aeb855_b0c0848a",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "Just |sign|",
+      "range": {
+        "startLine": 830,
+        "startChar": 8,
+        "endLine": 830,
+        "endChar": 17
+      },
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13578278_d15973a8",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "Maybe add a TODO here for having this as a constant on the heap?",
+      "range": {
+        "startLine": 831,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 20
+      },
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0837de_0b2c5dde",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "Same TODO suggestion here, I can imagine we\u0027ll have various uses of 0.",
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65ce6ce_d325a553",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "I think this would read better without the do { } while (false), i.e.:\n\nif (...) {\n  must_round_down \u003d true;\n} else {\n  for (...) {\n  }\n}",
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0d7f83_ff8193a3",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-04T22:14:17Z",
+      "side": 1,
+      "message": "Can you add a brief comment explaining what this does? It\u0027s _fairly_ straightforward, but I find the code not crystal-clear thanks to STATIC_ASSERTs and Nothings.",
+      "revId": "af7fd16fe5d4d83faaa5495816130c0e363fe91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
