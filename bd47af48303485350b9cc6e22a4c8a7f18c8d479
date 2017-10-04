@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62908546_eae60395",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-04T13:25:55Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use the ErrorThrower so that we don\u0027t duplicate the error creation mechanism. As for scoping, the only thing that happens after the .Reify() call is the CHECK, then a return, so a tighter scope would only be 2 lines less.",
+      "parentUuid": "1847376b_0e11c351",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d923ad40_cffc082a",
         "filename": "test/mjsunit/wasm/disallow-codegen.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "25cb3e97_cecda4a0",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-04T13:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d923ad40_cffc082a",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cc30adf_a973b2aa",
         "filename": "test/mjsunit/wasm/disallow-codegen.js",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-10-04T13:08:05Z",
       "side": 1,
       "message": "You can just use assertThrows here:\nassertThrows(() \u003d\u003e new WebAssembly.Module(buffer), WebAssembly.CompileError);",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f9ee96_ab2fb139",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-04T13:25:55Z",
+      "side": 1,
+      "message": "This was intentional, so that when you run the test at the command line, it prints out the exception that was caught.",
+      "parentUuid": "6cc30adf_a973b2aa",
       "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "07933120_478811f9",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-04T13:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7c6cb6_ab690921",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36bcdf51_96e1b5dd",
         "filename": "test/mjsunit/wasm/disallow-codegen.js",
         "patchSetId": 1
@@ -87,6 +165,24 @@
       "writtenOn": "2017-10-04T13:08:05Z",
       "side": 1,
       "message": "Interesting. Is the promise rejected, and the await turns this into an exception?\nWould it be easier to use assertPromiseResult here?",
+      "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98e8196_6e719147",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-04T13:25:55Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "36bcdf51_96e1b5dd",
       "revId": "bd47af48303485350b9cc6e22a4c8a7f18c8d479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
