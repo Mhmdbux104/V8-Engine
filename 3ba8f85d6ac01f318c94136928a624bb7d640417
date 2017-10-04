@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c60844f5_f8f5a81a",
+        "filename": "AUTHORS",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-04T14:56:44Z",
+      "side": 1,
+      "message": "For the record, I checked the list of CLA signers and there is a signed CLA (with this email address). All good, moving on. :)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "3ba8f85d6ac01f318c94136928a624bb7d640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
