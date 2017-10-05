@@ -571,8 +571,11 @@ IGNITION_HANDLER(LdaNamedProperty, InterpreterAssembler) {
 
   // Load the name.
   // TODO(jgruber): Not needed for monomorphic smi handler constant/field case.
-  Node* constant_index = BytecodeOperandIdx(1);
-  Node* name = LoadConstantPoolEntry(constant_index);
+  auto getName = [=]() {
+    Node* constant_index = BytecodeOperandIdx(1);
+    Node* name = LoadConstantPoolEntry(constant_index);
+    return name;
+  };
 
   Node* context = GetContext();
 
@@ -580,8 +583,8 @@ IGNITION_HANDLER(LdaNamedProperty, InterpreterAssembler) {
   Variable var_result(this, MachineRepresentation::kTagged);
   ExitPoint exit_point(this, &done, &var_result);
 
-  AccessorAssembler::LoadICParameters params(context, recv, name, smi_slot,
-                                             feedback_vector);
+  AccessorAssembler::LoadNamedICParameters params(context, recv, getName,
+                                                  smi_slot, feedback_vector);
   AccessorAssembler accessor_asm(state());
   accessor_asm.LoadIC_BytecodeHandler(&params, &exit_point);
 
