@@ -3500,6 +3500,11 @@ Node* CodeStubAssembler::ThrowIfNotInstanceType(Node* context, Node* value,
   return var_value_map.value();
 }
 
+void CodeStubAssembler::ThrowCalledNonCallable(Node* context, Node* object) {
+  CallRuntime(Runtime::kThrowCalledNonCallable, context, object);
+  Unreachable();
+}
+
 void CodeStubAssembler::ThrowTypeError(Node* context,
                                        MessageTemplate::Template message,
                                        char const* arg0, char const* arg1) {
