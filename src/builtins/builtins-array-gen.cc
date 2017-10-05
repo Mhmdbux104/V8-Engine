@@ -399,8 +399,7 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     ThrowTypeError(context(), MessageTemplate::kCalledOnNullOrUndefined, name);
 
     BIND(&type_exception);
-    ThrowTypeError(context(), MessageTemplate::kCalledNonCallable,
-                   callbackfn());
+    ThrowCalledNonCallable(context(), callbackfn());
 
     BIND(&done);
 
@@ -476,7 +475,7 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     ThrowTypeError(context_, MessageTemplate::kDetachedOperation, name_);
 
     BIND(&throw_not_callable);
-    ThrowTypeError(context_, MessageTemplate::kCalledNonCallable, callbackfn_);
+    ThrowCalledNonCallable(context_, callbackfn_);
 
     Label unexpected_instance_type(this);
     BIND(&unexpected_instance_type);
