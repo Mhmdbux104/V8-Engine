@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23e733e0_efe6d259",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-05T09:31:02Z",
+      "side": 1,
+      "message": "Is it necessary that these are per platform? I think we should just do this unconditionally.",
+      "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4a96e6_eeb3b957",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-05T09:31:02Z",
+      "side": 1,
+      "message": "You should simply call JSMin() for this.\n(I think float-\u003edouble promotion should preserve the behavior here).",
+      "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7dc58b0_f34d49aa",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-05T09:31:02Z",
+      "side": 1,
+      "message": "You can just do lower_simd_(mode \u003d\u003d kExecuteSimdLowered)",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
