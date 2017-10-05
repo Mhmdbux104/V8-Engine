@@ -488,6 +488,10 @@ void RuntimeCallStats::Enter(RuntimeCallStats* stats, RuntimeCallTimer* timer,
 // static
 void RuntimeCallStats::Leave(RuntimeCallStats* stats, RuntimeCallTimer* timer) {
   DCHECK(ThreadId::Current().Equals(stats->thread_id()));
+  if (stats->current_timer_.Value() != timer) {
+    fprintf(stderr, "ERROR: Leaving counter '%s', stack top '%s'.\n",
+            timer->name(), stats->current_timer_.Value()->name());
+  }
   CHECK(stats->current_timer_.Value() == timer);
   stats->current_timer_.SetValue(timer->Stop());
   RuntimeCallTimer* cur_timer = stats->current_timer_.Value();
