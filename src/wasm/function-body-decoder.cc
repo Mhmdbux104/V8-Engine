@@ -136,6 +136,12 @@ class WasmGraphBuildingInterface {
     // The continue environment is the inner environment.
     SetEnv(PrepareForLoop(decoder, finish_try_env));
     ssa_env_->SetNotMerged();
+    if (!decoder->ok()) return;
+    // Wrap input merge into phis.
+    for (unsigned i = 0; i < block->merge[kMergeStart].arity; ++i) {
+      Value& val = block->merge[kMergeStart][i];
+      val.node = builder_->Phi(val.type, 1, &val.node, block->end_env->control);
+    }
   }
 
   void Try(Decoder* decoder, Control* block) {
@@ -165,7 +171,7 @@ class WasmGraphBuildingInterface {
   }
 
   void FallThruTo(Decoder* decoder, Control* c) {
-    MergeValuesInto(decoder, c);
+    MergeValuesInto(decoder, c, kMergeEnd);
     SetEnv(c->end_env);
   }
 
@@ -259,11 +265,7 @@ class WasmGraphBuildingInterface {
 
   void BreakTo(Decoder* decoder, uint32_t depth) {
     Control* target = decoder->control_at(depth);
-    if (target->is_loop()) {
-      Goto(decoder, ssa_env_, target->end_env);
-    } else {
-      MergeValuesInto(decoder, target);
-    }
+    MergeValuesInto(decoder, target, target->br_merge());
   }
 
   void BrIf(Decoder* decoder, const Value& cond, uint32_t depth) {
@@ -523,7 +525,7 @@ class WasmGraphBuildingInterface {
     }
   }
 
-  void MergeValuesInto(Decoder* decoder, Control* c) {
+  void MergeValuesInto(Decoder* decoder, Control* c, MergeKind kind) {
     if (!ssa_env_->go()) return;
 
     SsaEnv* target = c->end_env;
@@ -532,10 +534,11 @@ class WasmGraphBuildingInterface {
 
     uint32_t avail =
         decoder->stack_size() - decoder->control_at(0)->stack_depth;
-    uint32_t start = avail >= c->merge.arity ? 0 : c->merge.arity - avail;
-    for (uint32_t i = start; i < c->merge.arity; ++i) {
-      auto& val = decoder->GetMergeValueFromStack(c, i);
-      auto& old = c->merge[i];
+    uint32_t start =
+        avail >= c->merge[kind].arity ? 0 : c->merge[kind].arity - avail;
+    for (uint32_t i = start; i < c->merge[kind].arity; ++i) {
+      auto& val = decoder->GetMergeValueFromStack(c, kind, i);
+      auto& old = c->merge[kind][i];
       DCHECK_NOT_NULL(val.node);
       DCHECK(val.type == old.type || val.type == kWasmVar);
       old.node = first ? val.node
@@ -900,8 +903,8 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
       case kExprTry: {
         BlockTypeOperand<false> operand(&i, i.pc());
         os << "   // @" << i.pc_offset();
-        for (unsigned i = 0; i < operand.arity; i++) {
-          os << " " << WasmOpcodes::TypeName(operand.read_entry(i));
+        for (unsigned i = 0; i < operand.out_arity(); i++) {
+          os << " " << WasmOpcodes::TypeName(operand.out_type(i));
         }
         control_depth++;
         break;
