@@ -53,6 +53,23 @@ class AccessorAssembler : public CodeStubAssembler {
     return StubCacheSecondaryOffset(name, map);
   }
 
+  struct LoadNamedICParameters {
+    LoadNamedICParameters(Node* context, Node* receiver,
+                          std::function<Node*()> getName, Node* slot,
+                          Node* vector)
+        : context(context),
+          receiver(receiver),
+          getName(getName),
+          slot(slot),
+          vector(vector) {}
+
+    Node* context;
+    Node* receiver;
+    std::function<Node*()> getName;
+    Node* slot;
+    Node* vector;
+  };
+
   struct LoadICParameters {
     LoadICParameters(Node* context, Node* receiver, Node* name, Node* slot,
                      Node* vector)
@@ -79,7 +96,8 @@ class AccessorAssembler : public CodeStubAssembler {
 
   // Specialized LoadIC for inlined bytecode handler, hand-tuned to omit frame
   // construction on common paths.
-  void LoadIC_BytecodeHandler(const LoadICParameters* p, ExitPoint* exit_point);
+  void LoadIC_BytecodeHandler(const LoadNamedICParameters* p,
+                              ExitPoint* exit_point);
 
  protected:
   struct StoreICParameters : public LoadICParameters {
@@ -133,7 +151,17 @@ class AccessorAssembler : public CodeStubAssembler {
       const LoadICParameters* p, Node* handler, Label* miss,
       ExitPoint* exit_point, ElementSupport support_elements = kOnlyProperties);
 
+  void HandleLoadICHandlerCase(
+      const LoadNamedICParameters* p, Node* handler, Label* miss,
+      ExitPoint* exit_point, ElementSupport support_elements = kOnlyProperties);
+
   void HandleLoadICSmiHandlerCase(const LoadICParameters* p, Node* holder,
+                                  Node* smi_handler, Label* miss,
+                                  ExitPoint* exit_point,
+                                  bool throw_reference_error_if_nonexistent,
+                                  ElementSupport support_elements);
+
+  void HandleLoadICSmiHandlerCase(const LoadNamedICParameters* p, Node* holder,
                                   Node* smi_handler, Label* miss,
                                   ExitPoint* exit_point,
                                   bool throw_reference_error_if_nonexistent,
