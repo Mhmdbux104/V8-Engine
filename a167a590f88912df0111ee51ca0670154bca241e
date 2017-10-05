@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b136673_382fea26",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-05T00:06:31Z",
+      "side": 1,
+      "message": "While you\u0027re here, could you move this up with the other private function?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 44
+      },
+      "revId": "a167a590f88912df0111ee51ca0670154bca241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
