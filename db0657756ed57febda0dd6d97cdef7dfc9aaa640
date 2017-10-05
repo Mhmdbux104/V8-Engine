@@ -22,6 +22,30 @@
       "revId": "db0657756ed57febda0dd6d97cdef7dfc9aaa640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a62cac_ca28a1b4",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-05T13:37:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b16628_5512ea6e",
+      "range": {
+        "startLine": 553,
+        "startChar": 30,
+        "endLine": 553,
+        "endChar": 36
+      },
+      "revId": "db0657756ed57febda0dd6d97cdef7dfc9aaa640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
