@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c0a93b26_3ca59a10",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-10-05T20:23:13Z",
+      "side": 1,
+      "message": "They are added per platform so that the compiler doesn\u0027t complain about unused functions on platforms that haven\u0027t implemented f32x4 yet (X64 and IA32).\nAnyways, with JSMin, removed the whole thing.",
+      "parentUuid": "23e733e0_efe6d259",
+      "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a4a96e6_eeb3b957",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd4ad578_202426d4",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-10-05T20:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4a96e6_eeb3b957",
+      "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3ebacc_e1d8172b",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-10-05T20:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7dc58b0_f34d49aa",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "8361a8ad2151dd7a4127ec3b03d610b1a346915e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
