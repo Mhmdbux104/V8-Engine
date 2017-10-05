@@ -1937,7 +1937,12 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   // Unpack and notify signal handler of protected instructions.
   //--------------------------------------------------------------------------
   if (trap_handler::UseTrapHandler()) {
-    UnpackAndRegisterProtectedInstructions(isolate_, code_table);
+    const void* guarded_base = memory_.is_null()
+                                   ? nullptr
+                                   : memory_.ToHandleChecked()->backing_store();
+    size_t guarded_size = guarded_base == nullptr ? 0 : kTotalGuardRegionSize;
+    UnpackAndRegisterProtectedInstructions(isolate_, code_table, guarded_base,
+                                           guarded_size);
   }
 
   //--------------------------------------------------------------------------

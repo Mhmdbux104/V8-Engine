@@ -97,9 +97,10 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
     sigaddset(&sigs, SIGSEGV);
     SigUnmaskStack unmask(sigs);
 
-    uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    const uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    const uintptr_t data_addr = reinterpret_cast<uintptr_t>(info->si_addr);
     uintptr_t landing_pad = 0;
-    if (TryFindLandingPad(fault_addr, &landing_pad)) {
+    if (TryFindLandingPad(fault_addr, data_addr, &landing_pad)) {
       // Tell the caller to return to the landing pad.
       context->uc_mcontext.gregs[REG_RIP] = landing_pad;
       return true;
@@ -114,7 +115,8 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
 
 // This function contains the platform independent portions of fault
 // classification.
-bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
+bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t data_addr,
+                       uintptr_t* landing_pad) {
   // TODO(eholk): broad code range check
 
   // Taking locks in a signal handler is risky because a fault in the signal
@@ -130,16 +132,26 @@ bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
     if (data == nullptr) {
       continue;
     }
-    const uintptr_t base = reinterpret_cast<uintptr_t>(data->base);
+    const uintptr_t code_base = reinterpret_cast<uintptr_t>(data->code_base);
 
-    if (fault_addr >= base && fault_addr < base + data->size) {
+    if (fault_addr >= code_base && fault_addr < code_base + data->code_size) {
+      // Check to make sure the address we tried to read or write is associated
+      // with this code object.
+      const uintptr_t guarded_base =
+          reinterpret_cast<uintptr_t>(data->guarded_base);
+      if (data->guarded_size != 0 &&
+          (data_addr < guarded_base ||
+           data_addr >= guarded_base + data->guarded_size)) {
+        continue;
+      }
+
       // Hurray, we found the code object. Check for protected addresses.
-      const ptrdiff_t offset = fault_addr - base;
+      const ptrdiff_t offset = fault_addr - code_base;
 
       for (unsigned i = 0; i < data->num_protected_instructions; ++i) {
         if (data->instructions[i].instr_offset == offset) {
           // Hurray again, we found the actual instruction.
-          *landing_pad = data->instructions[i].landing_offset + base;
+          *landing_pad = data->instructions[i].landing_offset + code_base;
 
           gRecoveredTrapCount.store(
               gRecoveredTrapCount.load(std::memory_order_relaxed) + 1,

@@ -55,7 +55,13 @@ constexpr const char* WasmException::kRuntimeIdStr;
 constexpr const char* WasmException::kRuntimeValuesStr;
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table) {
+                                            Handle<FixedArray> code_table,
+                                            const void* guarded_base,
+                                            size_t guarded_size) {
+  if (!trap_handler::UseTrapHandler()) {
+    return;
+  }
+
   DisallowHeapAllocation no_gc;
   std::vector<trap_handler::ProtectedInstructionData> unpacked;
 
@@ -87,15 +93,15 @@ void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
       DCHECK_EQ(it.rinfo()->pc() - base, data.landing_offset);
       unpacked.emplace_back(data);
     }
-    if (unpacked.empty()) continue;
-
-    int size = code->CodeSize();
-    const int index = RegisterHandlerData(reinterpret_cast<void*>(base), size,
-                                          unpacked.size(), &unpacked[0]);
-    unpacked.clear();
-    // TODO(eholk): if index is negative, fail.
-    DCHECK_LE(0, index);
-    code->set_trap_handler_index(Smi::FromInt(index));
+    if (unpacked.size() > 0) {
+      int size = code->CodeSize();
+      const int index =
+          RegisterHandlerData(reinterpret_cast<void*>(base), size, guarded_base,
+                              guarded_size, unpacked.size(), &unpacked[0]);
+      // TODO(eholk): if index is negative, fail.
+      DCHECK(index >= 0);
+      code->set_trap_handler_index(Smi::FromInt(index));
+    }
   }
 }
 

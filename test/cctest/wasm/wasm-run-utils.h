@@ -88,6 +88,8 @@ class TestingModuleBuilder {
 
   byte* AddMemory(uint32_t size);
 
+  inline bool HasMemory() const { return mem_start_ != nullptr; }
+
   size_t CodeTableLength() const { return function_code_.size(); }
 
   template <typename T>

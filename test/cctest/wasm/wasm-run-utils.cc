@@ -462,9 +462,12 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
   DCHECK(code_table->get(static_cast<int>(function_index()))
              ->IsUndefined(isolate()));
   code_table->set(static_cast<int>(function_index()), *code);
-  if (trap_handler::UseTrapHandler()) {
-    UnpackAndRegisterProtectedInstructions(isolate(), code_table);
-  }
+
+  const void* guarded_base =
+      builder_->HasMemory() ? builder_->raw_mem_start<void>() : nullptr;
+  const size_t guarded_size = builder_->HasMemory() ? kTotalGuardRegionSize : 0;
+  UnpackAndRegisterProtectedInstructions(isolate(), code_table, guarded_base,
+                                         guarded_size);
 }
 
 WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
