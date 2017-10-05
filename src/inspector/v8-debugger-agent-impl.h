@@ -47,8 +47,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   Response setSkipAllPauses(bool skip) override;
   Response setBreakpointByUrl(
       int lineNumber, Maybe<String16> optionalURL,
-      Maybe<String16> optionalURLRegex, Maybe<int> optionalColumnNumber,
-      Maybe<String16> optionalCondition, String16*,
+      Maybe<String16> optionalURLRegex, Maybe<String16> optionalScriptHash,
+      Maybe<int> optionalColumnNumber, Maybe<String16> optionalCondition,
+      String16*,
       std::unique_ptr<protocol::Array<protocol::Debugger::Location>>* locations)
       override;
   Response setBreakpoint(
@@ -183,6 +184,20 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   ScriptsMap m_scripts;
   BreakpointIdToDebuggerBreakpointIdsMap m_breakpointIdToDebuggerBreakpointIds;
   DebugServerBreakpointToBreakpointIdAndSourceMap m_serverBreakpoints;
+
+  using SelectorToBreakpointMap =
+      protocol::HashMap<String16,
+                        protocol::HashSet<protocol::DictionaryValue*>>;
+
+  enum class BreakpointSelector { kUrl, kRegex, kScriptHash };
+  SelectorToBreakpointMap& selectorToBreakpointMap(BreakpointSelector type);
+
+  SelectorToBreakpointMap m_breakpointByRegex;
+  SelectorToBreakpointMap m_breakpointByUrl;
+  SelectorToBreakpointMap m_breakpointByScriptHash;
+
+  bool matches(V8InspectorImpl* inspector, V8DebuggerScript* script,
+               const String16& selector, BreakpointSelector selectorType);
 
   using BreakReason =
       std::pair<String16, std::unique_ptr<protocol::DictionaryValue>>;

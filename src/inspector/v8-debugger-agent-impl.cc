@@ -45,8 +45,8 @@ static const char debuggerEnabled[] = "debuggerEnabled";
 static const char skipAllPauses[] = "skipAllPauses";
 
 // Breakpoint properties.
-static const char url[] = "url";
-static const char isRegex[] = "isRegex";
+static const char selector[] = "selector";
+static const char selectorType[] = "selectorType";
 static const char lineNumber[] = "lineNumber";
 static const char columnNumber[] = "columnNumber";
 static const char condition[] = "condition";
@@ -428,53 +428,82 @@ Response V8DebuggerAgentImpl::setSkipAllPauses(bool skip) {
 }
 
 static std::unique_ptr<protocol::DictionaryValue>
-buildObjectForBreakpointCookie(const String16& url, int lineNumber,
-                               int columnNumber, const String16& condition,
-                               bool isRegex, const String16& hint) {
+buildObjectForBreakpointCookie(const String16& selector, int selectorType,
+                               int lineNumber, int columnNumber,
+                               const String16& condition,
+                               const String16& hint) {
   std::unique_ptr<protocol::DictionaryValue> breakpointObject =
       protocol::DictionaryValue::create();
-  breakpointObject->setString(DebuggerAgentState::url, url);
+  breakpointObject->setString(DebuggerAgentState::selector, selector);
+  breakpointObject->setInteger(DebuggerAgentState::selectorType, selectorType);
   breakpointObject->setInteger(DebuggerAgentState::lineNumber, lineNumber);
   breakpointObject->setInteger(DebuggerAgentState::columnNumber, columnNumber);
   breakpointObject->setString(DebuggerAgentState::condition, condition);
-  breakpointObject->setBoolean(DebuggerAgentState::isRegex, isRegex);
   if (!hint.isEmpty()) {
     breakpointObject->setString(DebuggerAgentState::hint, hint);
   }
   return breakpointObject;
 }
 
-static bool matches(V8InspectorImpl* inspector, const String16& url,
-                    const String16& pattern, bool isRegex) {
-  if (isRegex) {
-    V8Regex regex(inspector, pattern, true);
-    return regex.match(url) != -1;
+bool V8DebuggerAgentImpl::matches(V8InspectorImpl* inspector,
+                                  V8DebuggerScript* script,
+                                  const String16& selector,
+                                  BreakpointSelector selectorType) {
+  switch (selectorType) {
+    case BreakpointSelector::kRegex: {
+      V8Regex regex(inspector, selector, true);
+      return regex.match(script->sourceURL()) != -1;
+    }
+    case BreakpointSelector::kScriptHash:
+      return script->hash() == selector;
+    case BreakpointSelector::kUrl:
+      return script->sourceURL() == selector;
   }
-  return url == pattern;
+  UNREACHABLE();
 }
 
 Response V8DebuggerAgentImpl::setBreakpointByUrl(
     int lineNumber, Maybe<String16> optionalURL,
-    Maybe<String16> optionalURLRegex, Maybe<int> optionalColumnNumber,
-    Maybe<String16> optionalCondition, String16* outBreakpointId,
+    Maybe<String16> optionalURLRegex, Maybe<String16> optionalScriptHash,
+    Maybe<int> optionalColumnNumber, Maybe<String16> optionalCondition,
+    String16* outBreakpointId,
     std::unique_ptr<protocol::Array<protocol::Debugger::Location>>* locations) {
   *locations = Array<protocol::Debugger::Location>::create();
-  if (optionalURL.isJust() == optionalURLRegex.isJust())
-    return Response::Error("Either url or urlRegex must be specified.");
+  int specified = (optionalURL.isJust() ? 1 : 0) +
+                  (optionalURLRegex.isJust() ? 1 : 0) +
+                  (optionalScriptHash.isJust() ? 1 : 0);
+  if (specified != 1) {
+    return Response::Error("Either url or urlRegex or hash must be specified.");
+  }
 
-  String16 url = optionalURL.isJust() ? optionalURL.fromJust()
-                                      : optionalURLRegex.fromJust();
   int columnNumber = 0;
   if (optionalColumnNumber.isJust()) {
     columnNumber = optionalColumnNumber.fromJust();
     if (columnNumber < 0) return Response::Error("Incorrect column number");
   }
-  String16 condition = optionalCondition.fromMaybe("");
-  bool isRegex = optionalURLRegex.isJust();
 
-  String16 breakpointId = (isRegex ? "/" + url + "/" : url) + ":" +
-                          String16::fromInteger(lineNumber) + ":" +
-                          String16::fromInteger(columnNumber);
+  String16 selector;
+  BreakpointSelector type = BreakpointSelector::kUrl;
+  String16 breakpointId;
+  if (optionalURL.isJust()) {
+    selector = optionalURL.fromJust();
+    breakpointId = "u" + selector;
+    type = BreakpointSelector::kUrl;
+  } else if (optionalURLRegex.isJust()) {
+    selector = optionalURLRegex.fromJust();
+    breakpointId = "r" + selector;
+    type = BreakpointSelector::kRegex;
+  } else {
+    selector = optionalScriptHash.fromJust();
+    breakpointId = "h" + selector;
+    type = BreakpointSelector::kScriptHash;
+  }
+  breakpointId = breakpointId + String16(":") +
+                 String16::fromInteger(lineNumber) + ":" +
+                 String16::fromInteger(columnNumber);
+
+  String16 condition = optionalCondition.fromMaybe("");
+
   protocol::DictionaryValue* breakpointsCookie =
       m_state->getObject(DebuggerAgentState::javaScriptBreakpoints);
   if (!breakpointsCookie) {
@@ -490,19 +519,20 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
   String16 hint;
   ScriptBreakpoint breakpoint(String16(), lineNumber, columnNumber, condition);
   for (const auto& script : m_scripts) {
-    if (!matches(m_inspector, script.second->sourceURL(), url, isRegex))
-      continue;
+    if (!matches(m_inspector, script.second.get(), selector, type)) continue;
     breakpoint.script_id = script.first;
     std::unique_ptr<protocol::Debugger::Location> location =
         resolveBreakpoint(breakpointId, breakpoint, UserBreakpointSource, hint);
-    if (!isRegex) hint = breakpointHint(*script.second, breakpoint);
+    if (type == BreakpointSelector::kUrl)
+      hint = breakpointHint(*script.second, breakpoint);
     if (location) (*locations)->addItem(std::move(location));
   }
 
-  breakpointsCookie->setObject(
-      breakpointId,
-      buildObjectForBreakpointCookie(url, lineNumber, columnNumber, condition,
-                                     isRegex, hint));
+  std::unique_ptr<protocol::DictionaryValue> breakpointCookie =
+      buildObjectForBreakpointCookie(selector, static_cast<int>(type),
+                                     lineNumber, columnNumber, condition, hint);
+  selectorToBreakpointMap(type)[selector].insert(breakpointCookie.get());
+  breakpointsCookie->setObject(breakpointId, std::move(breakpointCookie));
 
   *outBreakpointId = breakpointId;
   return Response::OK();
@@ -533,7 +563,25 @@ Response V8DebuggerAgentImpl::removeBreakpoint(const String16& breakpointId) {
   if (!enabled()) return Response::Error(kDebuggerNotEnabled);
   protocol::DictionaryValue* breakpointsCookie =
       m_state->getObject(DebuggerAgentState::javaScriptBreakpoints);
-  if (breakpointsCookie) breakpointsCookie->remove(breakpointId);
+  if (breakpointsCookie) {
+    protocol::DictionaryValue* breakpointObject =
+        breakpointsCookie->getObject(breakpointId);
+    if (breakpointObject) {
+      int rawSelectorType = 0;
+      breakpointObject->getInteger(DebuggerAgentState::selectorType,
+                                   &rawSelectorType);
+      BreakpointSelector selectorType =
+          static_cast<BreakpointSelector>(rawSelectorType);
+      String16 selector;
+      breakpointObject->getString(DebuggerAgentState::selector, &selector);
+      SelectorToBreakpointMap& map = selectorToBreakpointMap(selectorType);
+      map[selector].erase(breakpointObject);
+      if (map[selector].empty()) {
+        map.erase(selector);
+      }
+      breakpointsCookie->remove(breakpointId);
+    }
+  }
   removeBreakpointImpl(breakpointId);
   return Response::OK();
 }
@@ -719,6 +767,7 @@ V8DebuggerAgentImpl::resolveBreakpoint(const String16& breakpointId,
 
   m_breakpointIdToDebuggerBreakpointIds[breakpointId].push_back(
       debuggerBreakpointId);
+
   return buildProtocolLocation(translatedBreakpoint.script_id, actualLineNumber,
                                actualColumnNumber);
 }
@@ -1247,21 +1296,47 @@ void V8DebuggerAgentImpl::didParseSource(
         static_cast<int>(scriptRef->source().length()), std::move(stackTrace));
   }
 
-  if (scriptURL.isEmpty() || !success) return;
+  if (!success) return;
 
   protocol::DictionaryValue* breakpointsCookie =
       m_state->getObject(DebuggerAgentState::javaScriptBreakpoints);
   if (!breakpointsCookie) return;
 
-  for (size_t i = 0; i < breakpointsCookie->size(); ++i) {
-    auto cookie = breakpointsCookie->at(i);
-    protocol::DictionaryValue* breakpointObject =
-        protocol::DictionaryValue::cast(cookie.second);
-    bool isRegex;
-    breakpointObject->getBoolean(DebuggerAgentState::isRegex, &isRegex);
-    String16 url;
-    breakpointObject->getString(DebuggerAgentState::url, &url);
-    if (!matches(m_inspector, scriptURL, url, isRegex)) continue;
+  std::vector<protocol::DictionaryValue*> breakpoints;
+  String16 sourceURL = scriptRef->sourceURL();
+  if (!sourceURL.isEmpty()) {
+    auto it = m_breakpointByUrl.find(sourceURL);
+    if (it != m_breakpointByUrl.end()) {
+      for (auto breakpoint : it->second) {
+        breakpoints.push_back(breakpoint);
+      }
+    }
+    for (it = m_breakpointByRegex.begin(); it != m_breakpointByRegex.end();
+         ++it) {
+      if (matches(m_inspector, scriptRef, it->first,
+                  BreakpointSelector::kRegex)) {
+        for (auto breakpoint : it->second) {
+          breakpoints.push_back(breakpoint);
+        }
+      }
+    }
+  }
+
+  auto it = m_breakpointByScriptHash.find(scriptRef->hash());
+  if (it != m_breakpointByScriptHash.end()) {
+    for (auto breakpoint : it->second) {
+      breakpoints.push_back(breakpoint);
+    }
+  }
+
+  for (auto breakpointObject : breakpoints) {
+    int rawSelectorType = 0;
+    breakpointObject->getInteger(DebuggerAgentState::selectorType,
+                                 &rawSelectorType);
+    BreakpointSelector selectorType =
+        static_cast<BreakpointSelector>(rawSelectorType);
+    String16 selector;
+    breakpointObject->getString(DebuggerAgentState::selector, &selector);
     ScriptBreakpoint breakpoint;
     breakpoint.script_id = scriptId;
     breakpointObject->getInteger(DebuggerAgentState::lineNumber,
@@ -1272,15 +1347,27 @@ void V8DebuggerAgentImpl::didParseSource(
                                 &breakpoint.condition);
     String16 hint;
     bool hasHint = breakpointObject->getString(DebuggerAgentState::hint, &hint);
+    String16 breakpointId;
+    switch (selectorType) {
+      case BreakpointSelector::kUrl:
+        breakpointId = "u" + selector;
+        break;
+      case BreakpointSelector::kRegex:
+        breakpointId = "r" + selector;
+        break;
+      case BreakpointSelector::kScriptHash:
+        breakpointId = "h" + selector;
+        break;
+    }
     std::unique_ptr<protocol::Debugger::Location> location =
-        resolveBreakpoint(cookie.first, breakpoint, UserBreakpointSource, hint);
+        resolveBreakpoint(breakpointId, breakpoint, UserBreakpointSource, hint);
     if (!hasHint) {
       hint = breakpointHint(*scriptRef, breakpoint);
       if (!hint.isEmpty())
         breakpointObject->setString(DebuggerAgentState::hint, hint);
     }
     if (location)
-      m_frontend.breakpointResolved(cookie.first, std::move(location));
+      m_frontend.breakpointResolved(breakpointId, std::move(location));
   }
 }
 
@@ -1426,6 +1513,18 @@ void V8DebuggerAgentImpl::reset() {
   resetBlackboxedStateCache();
   m_scripts.clear();
   m_breakpointIdToDebuggerBreakpointIds.clear();
+}
+
+V8DebuggerAgentImpl::SelectorToBreakpointMap&
+V8DebuggerAgentImpl::selectorToBreakpointMap(BreakpointSelector type) {
+  switch (type) {
+    case BreakpointSelector::kUrl:
+      return m_breakpointByUrl;
+    case BreakpointSelector::kRegex:
+      return m_breakpointByRegex;
+    case BreakpointSelector::kScriptHash:
+      return m_breakpointByScriptHash;
+  }
 }
 
 }  // namespace v8_inspector
