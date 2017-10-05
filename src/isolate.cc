@@ -2631,6 +2631,13 @@ Isolate::~Isolate() {
   simulator_i_cache_ = nullptr;
   simulator_redirection_ = nullptr;
 #endif
+
+  if (wasm_empty_guard_region_ != nullptr) {
+    DCHECK(array_buffer_allocator());
+    array_buffer_allocator()->Free(
+        wasm_empty_guard_region_, wasm::GuardRegionSize(),
+        v8::ArrayBuffer::Allocator::AllocationMode::kReservation);
+  }
 }
 
 

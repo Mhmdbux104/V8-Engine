@@ -8,6 +8,7 @@
 #include "src/flags.h"
 #include "src/handles.h"
 #include "src/objects.h"
+#include "src/wasm/wasm-limits.h"
 
 namespace v8 {
 namespace internal {
@@ -22,6 +23,10 @@ const bool kGuardRegionsSupported = false;
 inline bool EnableGuardRegions() {
   return FLAG_wasm_guard_pages && kGuardRegionsSupported &&
          !FLAG_experimental_wasm_threads;
+}
+
+inline size_t GuardRegionSize() {
+  return RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize());
 }
 
 Handle<JSArrayBuffer> NewArrayBuffer(
