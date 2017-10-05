@@ -2781,11 +2781,8 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     }
   }
 
-// On x64 Linux we want to enable the Wasm trap handler by default. Setting
-// the flag here allows the command line argument to still override it.
-#if V8_OS_LINUX && V8_TARGET_ARCH_X64
-  SetFlagsFromString("--wasm-trap-handler");
-#endif
+  // Force traps off by default.
+  SetFlagsFromString("--no-wasm-trap-handler");
 
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
 
