@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ae9cb560_ace34a3f",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T22:09:08Z",
+      "side": 1,
+      "message": "I think you want an IMPLICATION that turns on dynamic import when using import meta",
+      "revId": "752d1da8f0f0a77e48e224c3395b84ff20f10680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "046c4051_24e1714f",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -13,6 +30,41 @@
       "writtenOn": "2017-10-05T19:05:21Z",
       "side": 1,
       "message": "This is now doing the peek ahead in cases where it previously wasn\u0027t since it isn\u0027t guarded by `allow_harmony_dynamic_import`. I could guard this with another flag check if that\u0027s a concern.",
+      "revId": "752d1da8f0f0a77e48e224c3395b84ff20f10680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091decfd_4ec9e32f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T22:09:08Z",
+      "side": 1,
+      "message": "I think it\u0027s fine since we are shipping dynamic import soon.",
+      "parentUuid": "046c4051_24e1714f",
+      "revId": "752d1da8f0f0a77e48e224c3395b84ff20f10680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3029ce5c_b6640e8c",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8323,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T22:09:08Z",
+      "side": 1,
+      "message": "You can split this into two tests - ImportMetaFailure, ImportMetaSuccess.\n\nfailures -\nvar import.meta\nlet import.meta\nconst import.meta\nvar [import.meta] \u003d [1]\n([import.meta] \u003d [1])\n({import.meta} \u003d {1})\nvar {new.target \u003d 1 } \u003d 1\nfor(var import.meta of [1]) {}\n\nsuccess -\nimport.meta()\nnew import.meta\nt \u003d [...import.meta]\nf \u003d {...import.meta}\ndelete new.target\n\nAdditionally, can you add import.meta to all the destructuring tests (like all the places we test new.target)?",
       "revId": "752d1da8f0f0a77e48e224c3395b84ff20f10680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
