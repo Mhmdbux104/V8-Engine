@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccba450b_60f8e104",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8372,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T23:41:11Z",
+      "side": 1,
+      "message": "Can you run the tests as scripts without flags as well?",
+      "revId": "d398f1f188b039bb484ac6d98ea5e1a5f6c4482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c4ff68_e3c7addd",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8402,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T23:41:11Z",
+      "side": 1,
+      "message": "I think you want import.meta here",
+      "revId": "d398f1f188b039bb484ac6d98ea5e1a5f6c4482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be50694d_ec099ad8",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8407,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T23:41:11Z",
+      "side": 1,
+      "message": "It might be nicer to add { \"var\", \"\" }, \"{\"for (var\", \"of [1])\"}, etc to the context data (like in DestructuringAssingmentNegativeTests) and then have bad_data hold just the values like \"import.meta\".",
+      "revId": "d398f1f188b039bb484ac6d98ea5e1a5f6c4482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1520c04b_4b41964c",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8417,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-05T23:41:11Z",
+      "side": 1,
+      "message": "Can you run the tests without the flags in both script and module mode to make sure they fail as well? Also, run the test in script mode with the flags to make sure they fail.",
+      "revId": "d398f1f188b039bb484ac6d98ea5e1a5f6c4482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
