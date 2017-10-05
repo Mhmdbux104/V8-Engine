@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "287c8fee_a3780b92",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3486,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-05T18:39:58Z",
+      "side": 1,
+      "message": "Yeah. I had a version that allowed them to be independent but it got relatively hard to follow eventually. Given that `import()` is at least staged, it felt like a reasonable trade-off.",
+      "parentUuid": "8a01be94_98567c97",
+      "revId": "b8983dc7d98809e10a6b131f4758eb6e26976b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e85d6843_ee087285",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "b8983dc7d98809e10a6b131f4758eb6e26976b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400375e4_25adcfd7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3502,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-05T18:39:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e85d6843_ee087285",
+      "revId": "b8983dc7d98809e10a6b131f4758eb6e26976b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "3c6ef466_636b9196",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8321,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-05T18:39:58Z",
+      "side": 1,
+      "message": "Adding test cases for invalid meta properties. Any others I should keep in mind (other than parsing w/o the flag and using import.meta w/ script parse goal).",
+      "parentUuid": "8eefc2dc_0140e632",
+      "revId": "b8983dc7d98809e10a6b131f4758eb6e26976b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1136bc07_e9eaa30b",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 1
@@ -84,6 +138,24 @@
       "revId": "b8983dc7d98809e10a6b131f4758eb6e26976b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece0c163_3bb11bb0",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8367,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-05T18:39:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1136bc07_e9eaa30b",
+      "revId": "b8983dc7d98809e10a6b131f4758eb6e26976b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
