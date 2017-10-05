@@ -12,8 +12,8 @@ namespace internal {
 namespace wasm {
 
 void* TryAllocateBackingStore(Isolate* isolate, size_t size,
-                              bool enable_guard_regions, void*& allocation_base,
-                              size_t& allocation_length) {
+                              bool enable_guard_regions, void** allocation_base,
+                              size_t* allocation_length) {
   // TODO(eholk): Right now enable_guard_regions has no effect on 32-bit
   // systems. It may be safer to fail instead, given that other code might do
   // things that would be unsafe if they expected guard pages where there
@@ -24,17 +24,19 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     // We always allocate the largest possible offset into the heap, so the
     // addressable memory after the guard page can be made inaccessible.
-    allocation_length = RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize());
+    *allocation_length = GuardRegionSize();
     DCHECK_EQ(0, size % base::OS::CommitPageSize());
 
     // AllocateGuarded makes the whole region inaccessible by default.
-    allocation_base =
-        isolate->array_buffer_allocator()->Reserve(allocation_length);
+    *allocation_base =
+        size == 0
+            ? isolate->wasm_empty_guard_region()
+            : isolate->array_buffer_allocator()->Reserve(*allocation_length);
     if (allocation_base == nullptr) {
       return nullptr;
     }
 
-    void* memory = allocation_base;
+    void* const memory = *allocation_base;
 
     // Make the part we care about accessible.
     isolate->array_buffer_allocator()->SetProtection(
@@ -45,10 +47,10 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     return memory;
   } else {
-    void* memory =
+    void* const memory =
         size == 0 ? nullptr : isolate->array_buffer_allocator()->Allocate(size);
-    allocation_base = memory;
-    allocation_length = size;
+    *allocation_base = memory;
+    *allocation_length = size;
     return memory;
   }
 }
@@ -88,11 +90,11 @@ Handle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
 
   void* allocation_base = nullptr;  // Set by TryAllocateBackingStore
   size_t allocation_length = 0;     // Set by TryAllocateBackingStore
-  // Do not reserve memory till non zero memory is encountered.
-  void* memory =
-      (size == 0) ? nullptr
-                  : TryAllocateBackingStore(isolate, size, enable_guard_regions,
-                                            allocation_base, allocation_length);
+  // Normally we would avoid calling TryAllocateBackingStore at all for
+  // zero-sized memories. This is tricky with guard pages. Instead, this logic
+  // for when to allocate lives inside TryAllocateBackingStore.
+  void* memory = TryAllocateBackingStore(isolate, size, enable_guard_regions,
+                                         &allocation_base, &allocation_length);
 
   if (size > 0 && memory == nullptr) {
     return Handle<JSArrayBuffer>::null();

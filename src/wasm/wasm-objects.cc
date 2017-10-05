@@ -331,14 +331,15 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   const bool enable_guard_regions = old_buffer.is_null()
                                         ? wasm::EnableGuardRegions()
                                         : old_buffer->has_guard_region();
-  size_t new_size =
-      static_cast<size_t>(old_pages + pages) * WasmModule::kPageSize;
+  const uint32_t size_increase = pages * WasmModule::kPageSize;
+  const uint32_t new_size = old_size + size_increase;
   if (enable_guard_regions && old_size != 0) {
     DCHECK_NOT_NULL(old_buffer->backing_store());
     if (new_size > FLAG_wasm_max_mem_pages * WasmModule::kPageSize ||
         new_size > kMaxInt) {
       return Handle<JSArrayBuffer>::null();
     }
+    DCHECK(old_mem_start != isolate->wasm_empty_guard_region());
     isolate->array_buffer_allocator()->SetProtection(
         old_mem_start, new_size,
         v8::ArrayBuffer::Allocator::Protection::kReadWrite);
@@ -346,6 +347,10 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
         ->AdjustAmountOfExternalAllocatedMemory(pages * WasmModule::kPageSize);
     Handle<Object> length_obj = isolate->factory()->NewNumberFromSize(new_size);
     old_buffer->set_byte_length(*length_obj);
+    if (!old_buffer->is_external()) {
+      isolate->heap()->TrackIncreasedArrayBufferSize(*old_buffer,
+                                                     size_increase);
+    }
     return old_buffer;
   } else {
     Handle<JSArrayBuffer> new_buffer;

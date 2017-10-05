@@ -25,6 +25,7 @@
 #include "src/messages.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/runtime/runtime.h"
+#include "src/wasm/wasm-memory.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
@@ -1235,6 +1236,16 @@ class Isolate {
     return wasm_compilation_manager_.get();
   }
 
+  void* wasm_empty_guard_region() {
+    DCHECK(array_buffer_allocator());
+
+    if (wasm_empty_guard_region_ == nullptr) {
+      wasm_empty_guard_region_ =
+          array_buffer_allocator()->Reserve(wasm::GuardRegionSize());
+    }
+    return wasm_empty_guard_region_;
+  }
+
   const AstStringConstants* ast_string_constants() const {
     return ast_string_constants_;
   }
@@ -1596,6 +1607,8 @@ class Isolate {
   CancelableTaskManager* cancelable_task_manager_;
 
   std::unique_ptr<wasm::CompilationManager> wasm_compilation_manager_;
+
+  void* wasm_empty_guard_region_ = nullptr;
 
   debug::ConsoleDelegate* console_delegate_ = nullptr;
 
