@@ -219,6 +219,11 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
 
   void StartCodeSection(size_t num_functions) {
     if (!ok_) return;
+    if (code_section_started_) {
+      Error("Only one code section is allowed");
+      return;
+    }
+    code_section_started_ = true;
     // The offset passed to {ProcessCodeSectionHeader} is an error offset and
     // not the start offset of a buffer. Therefore we need the -1 here.
     ok_ &= processor_->ProcessCodeSectionHeader(num_functions,
@@ -241,6 +246,7 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   std::vector<std::unique_ptr<SectionBuffer>> section_buffers_;
   uint32_t module_offset_ = 0;
   size_t total_size_ = 0;
+  bool code_section_started_ = false;
 
   DISALLOW_COPY_AND_ASSIGN(StreamingDecoder);
 };
