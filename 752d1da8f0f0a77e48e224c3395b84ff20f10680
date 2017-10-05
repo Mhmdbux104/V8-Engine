@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046c4051_24e1714f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-05T19:05:21Z",
+      "side": 1,
+      "message": "This is now doing the peek ahead in cases where it previously wasn\u0027t since it isn\u0027t guarded by `allow_harmony_dynamic_import`. I could guard this with another flag check if that\u0027s a concern.",
+      "revId": "752d1da8f0f0a77e48e224c3395b84ff20f10680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
