@@ -88,7 +88,8 @@ class WasmCompilationUnit final {
   // only allowed to happen on the foreground thread.
   WasmCompilationUnit(Isolate*, ModuleEnv*, wasm::FunctionBody, wasm::WasmName,
                       int index, Handle<Code> centry_stub, Counters* = nullptr,
-                      RuntimeExceptionSupport = kRuntimeExceptionSupport);
+                      RuntimeExceptionSupport = kRuntimeExceptionSupport,
+                      bool lower_simd = false);
 
   int func_index() const { return func_index_; }
 
@@ -127,6 +128,7 @@ class WasmCompilationUnit final {
   RuntimeExceptionSupport runtime_exception_support_;
   bool ok_ = true;
   size_t memory_cost_ = 0;
+  bool lower_simd_;
 
   Counters* counters() { return counters_; }
 
