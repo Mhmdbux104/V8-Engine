@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7965c189_7da12e51",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8399,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-06T00:28:24Z",
+      "side": 1,
+      "message": "Trying to verify that this is just a side effect of using a null literal as the fake-parse result or a deeper issue.",
+      "revId": "f8cc2b8211a3a315d27b644344469a6289993907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
