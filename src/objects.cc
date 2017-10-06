@@ -18810,10 +18810,13 @@ void JSArrayBuffer::FreeBackingStore() {
   if (allocation_base() == nullptr) {
     return;
   }
-  using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
-  const size_t length = allocation_length();
-  const AllocationMode mode = allocation_mode();
-  GetIsolate()->array_buffer_allocator()->Free(allocation_base(), length, mode);
+  Isolate* isolate = GetIsolate();
+  if (allocation_base() != isolate->wasm_empty_guard_region()) {
+    using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
+    const size_t length = allocation_length();
+    const AllocationMode mode = allocation_mode();
+    isolate->array_buffer_allocator()->Free(allocation_base(), length, mode);
+  }
 
   // Zero out the backing store and allocation base to avoid dangling
   // pointers.
