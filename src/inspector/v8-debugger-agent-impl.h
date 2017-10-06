@@ -16,8 +16,6 @@
 namespace v8_inspector {
 
 struct ScriptBreakpoint;
-class JavaScriptCallFrame;
-class PromiseTracker;
 class V8Debugger;
 class V8DebuggerScript;
 class V8InspectorImpl;
@@ -151,7 +149,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   void setPauseOnExceptionsImpl(int);
 
   std::unique_ptr<protocol::Debugger::Location> resolveBreakpoint(
-      const String16& breakpointId, const ScriptBreakpoint&, BreakpointSource,
+      const String16& breakpointId, const ScriptBreakpoint&,
       const String16& hint);
   void removeBreakpointImpl(const String16& breakpointId);
   void clearBreakDetails();
@@ -168,21 +166,23 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
       protocol::HashMap<String16, std::unique_ptr<V8DebuggerScript>>;
   using BreakpointIdToDebuggerBreakpointIdsMap =
       protocol::HashMap<String16, std::vector<v8::debug::BreakpointId>>;
-  using DebugServerBreakpointToBreakpointIdAndSourceMap =
-      protocol::HashMap<v8::debug::BreakpointId,
-                        std::pair<String16, BreakpointSource>>;
-  using MuteBreakpoins = protocol::HashMap<String16, std::pair<String16, int>>;
+  using DebuggerBreakpointIdToBreakpointIdMap =
+      protocol::HashMap<v8::debug::BreakpointId, String16>;
 
   V8InspectorImpl* m_inspector;
   V8Debugger* m_debugger;
   V8InspectorSessionImpl* m_session;
   bool m_enabled;
   protocol::DictionaryValue* m_state;
+
+  protocol::DictionaryValue* getOrCreateObject(
+      protocol::DictionaryValue* object, const String16& key);
+
   protocol::Debugger::Frontend m_frontend;
   v8::Isolate* m_isolate;
   ScriptsMap m_scripts;
   BreakpointIdToDebuggerBreakpointIdsMap m_breakpointIdToDebuggerBreakpointIds;
-  DebugServerBreakpointToBreakpointIdAndSourceMap m_serverBreakpoints;
+  DebuggerBreakpointIdToBreakpointIdMap m_debugBreakpointIdToBreakpointId;
 
   using BreakReason =
       std::pair<String16, std::unique_ptr<protocol::DictionaryValue>>;
