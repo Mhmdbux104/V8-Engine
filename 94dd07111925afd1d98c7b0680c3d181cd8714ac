@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55065dea_ade2e01a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-06T14:34:11Z",
+      "side": 1,
+      "message": "PRIuS as %zu apparently segfaults on some exotic archs.",
+      "range": {
+        "startLine": 1179,
+        "startChar": 39,
+        "endLine": 1179,
+        "endChar": 43
+      },
+      "revId": "94dd07111925afd1d98c7b0680c3d181cd8714ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1e505a_28100dfc",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-06T14:34:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1185,
+        "startChar": 30,
+        "endLine": 1185,
+        "endChar": 34
+      },
+      "revId": "94dd07111925afd1d98c7b0680c3d181cd8714ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
