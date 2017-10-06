@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed32bd5_5573048c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-06T15:59:44Z",
+      "side": 0,
+      "message": "We don\u0027t need signature matching anymore?",
+      "revId": "87e1b8dfdb0cf28eced7c05c514a6b36234025a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

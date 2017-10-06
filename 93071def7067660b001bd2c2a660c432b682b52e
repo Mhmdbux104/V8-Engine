@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d9b49fd_c223c158",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4412,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-06T15:59:44Z",
+      "side": 1,
+      "message": "Nit - mind leaving the index here, I need it for off-the-GC?",
+      "revId": "93071def7067660b001bd2c2a660c432b682b52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf613ef1_b2e0a1d9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-06T15:59:44Z",
+      "side": 1,
+      "message": "Here, too (the index).",
+      "revId": "93071def7067660b001bd2c2a660c432b682b52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
