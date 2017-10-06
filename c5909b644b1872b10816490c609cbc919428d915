@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80327704_6c29804f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-06T20:50:06Z",
+      "side": 1,
+      "message": "Are we concerned about the added `PeekAhead` overhead w/o import.meta flag? Or is this primarily about turning it into a positive check for LPAREN? Going to assume the latter. :)",
+      "parentUuid": "6bde4e7b_ce48ced7",
+      "revId": "c5909b644b1872b10816490c609cbc919428d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8942121f_4dfba31e",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "c5909b644b1872b10816490c609cbc919428d915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0d5f46_a83737a4",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1118159
+      },
+      "writtenOn": "2017-10-06T20:50:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8942121f_4dfba31e",
+      "revId": "c5909b644b1872b10816490c609cbc919428d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
