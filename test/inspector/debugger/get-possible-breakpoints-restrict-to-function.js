@@ -79,7 +79,7 @@ function checkBreakpoint(message) {
     return;
   }
   var id_data = message.result.breakpointId.split(':');
-  if (parseInt(id_data[1]) !== message.result.actualLocation.lineNumber || parseInt(id_data[2]) !== message.result.actualLocation.columnNumber) {
+  if (parseInt(id_data[2]) !== message.result.actualLocation.lineNumber || parseInt(id_data[3]) !== message.result.actualLocation.columnNumber) {
     InspectorTest.log('FAIL: possible breakpoint was resolved in another location');
   }
 }
