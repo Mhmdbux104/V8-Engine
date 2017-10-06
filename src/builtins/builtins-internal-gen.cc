@@ -94,6 +94,66 @@ TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
   TailCallRuntime(Runtime::kGrowArrayElements, context, object, key);
 }
 
+// TODO(bmeurer): Temporary builtin, will disappear soon.
+TF_BUILTIN(NewFastDoubleElements_NotTenured, CodeStubAssembler) {
+  Node* length = Parameter(Descriptor::kLength);
+
+  Node* const zero = IntPtrConstant(0);
+  Node* const length_intptr = SmiUntag(length);
+  ElementsKind const elements_kind = PACKED_DOUBLE_ELEMENTS;
+
+  Node* const elements =
+      AllocateFixedArray(elements_kind, length, SMI_PARAMETERS);
+  FillFixedArrayWithValue(elements_kind, elements, zero, length_intptr,
+                          Heap::kTheHoleValueRootIndex);
+  Return(elements);
+}
+
+// TODO(bmeurer): Temporary builtin, will disappear soon.
+TF_BUILTIN(NewFastDoubleElements_Tenured, CodeStubAssembler) {
+  Node* length = Parameter(Descriptor::kLength);
+
+  Node* const zero = IntPtrConstant(0);
+  Node* const length_intptr = SmiUntag(length);
+  ElementsKind const elements_kind = PACKED_DOUBLE_ELEMENTS;
+
+  Node* const elements =
+      AllocateFixedArray(elements_kind, length, SMI_PARAMETERS, kPretenured);
+  FillFixedArrayWithValue(elements_kind, elements, zero, length_intptr,
+                          Heap::kTheHoleValueRootIndex);
+  Return(elements);
+}
+
+// TODO(bmeurer): Temporary builtin, will disappear soon.
+TF_BUILTIN(NewFastSmiOrObjectElements_NotTenured, CodeStubAssembler) {
+  Node* length = Parameter(Descriptor::kLength);
+
+  Node* const zero = IntPtrConstant(0);
+  Node* const length_intptr = SmiUntag(length);
+  ElementsKind const elements_kind = PACKED_ELEMENTS;
+
+  Node* const elements =
+      AllocateFixedArray(elements_kind, length, SMI_PARAMETERS);
+  FillFixedArrayWithValue(elements_kind, elements, zero, length_intptr,
+                          Heap::kTheHoleValueRootIndex);
+  Return(elements);
+}
+
+// TODO(bmeurer): Temporary builtin, will disappear soon.
+TF_BUILTIN(NewFastSmiOrObjectElements_Tenured, CodeStubAssembler) {
+  Node* length = Parameter(Descriptor::kLength);
+
+  Node* const zero = IntPtrConstant(0);
+  Node* const length_intptr = SmiUntag(length);
+  ElementsKind const elements_kind = PACKED_ELEMENTS;
+
+  Node* const elements =
+      AllocateFixedArray(elements_kind, length, SMI_PARAMETERS, kPretenured);
+  FillFixedArrayWithValue(elements_kind, elements, zero, length_intptr,
+                          Heap::kTheHoleValueRootIndex);
+  Return(elements);
+}
+
 TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
   Node* frame = Parameter(Descriptor::kFrame);
   Node* length = SmiToWord(Parameter(Descriptor::kLength));
