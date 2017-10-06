@@ -2446,6 +2446,8 @@ class Heap {
   friend class IncrementalMarking;
   friend class IncrementalMarkingJob;
   friend class LargeObjectSpace;
+  template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+  friend class MainMarkingVisitor;
   friend class MarkCompactCollector;
   friend class MarkCompactCollectorBase;
   friend class MinorMarkCompactCollector;
