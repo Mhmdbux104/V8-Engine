@@ -3217,8 +3217,8 @@ void WasmGraphBuilder::BuildCWasmEntry(Address wasm_context_address) {
 }
 
 // This function is used by WasmFullDecoder to create a node that loads the
-// mem_start variable from the WasmContext. It should not be used directly by
-// the WasmGraphBuilder. The WasmGraphBuilder should directly use mem_start_,
+// {mem_start} variable from the WasmContext. It should not be used directly by
+// the WasmGraphBuilder. The WasmGraphBuilder should directly use {mem_start_},
 // which will always contain the correct node (stored in the SsaEnv).
 Node* WasmGraphBuilder::LoadMemStart() {
   DCHECK_NOT_NULL(wasm_context_);
@@ -3232,11 +3232,11 @@ Node* WasmGraphBuilder::LoadMemStart() {
 }
 
 // This function is used by WasmFullDecoder to create a node that loads the
-// mem_size variable from the WasmContext. It should not be used directly by
-// the WasmGraphBuilder. The WasmGraphBuilder should directly use mem_size_,
+// {mem_size} variable from the WasmContext. It should not be used directly by
+// the WasmGraphBuilder. The WasmGraphBuilder should directly use {mem_size_},
 // which will always contain the correct node (stored in the SsaEnv).
 Node* WasmGraphBuilder::LoadMemSize() {
-  // Load mem_size from the memory_context location at runtime.
+  // Load mem_size from the WasmContext at runtime.
   DCHECK_NOT_NULL(wasm_context_);
   Node* mem_size = graph()->NewNode(
       jsgraph()->machine()->Load(MachineType::Uint32()), wasm_context_,
@@ -3245,6 +3245,25 @@ Node* WasmGraphBuilder::LoadMemSize() {
       *effect_, *control_);
   *effect_ = mem_size;
   return mem_size;
+}
+
+Node* WasmGraphBuilder::LoadGlobalsStart() {
+  // Load mem_size from the WasmContext at runtime.
+  DCHECK_NOT_NULL(wasm_context_);
+  if (globals_start == nullptr) {
+    globals_start = graph()->NewNode(
+        jsgraph()->machine()->Load(MachineType::UintPtr()), wasm_context_,
+        jsgraph()->Int32Constant(
+            static_cast<int32_t>(offsetof(WasmContext, globals_start))),
+        *effect_, *control_);
+  }
+  // TODO(wasm): we currently generate only one load of the {globals_start}
+  // start per graph, which means it can be placed anywhere by the scheduler.
+  // This is legal because the globals_start should never change.
+  // However, it is slightly inefficient to spill this value on the stack
+  // across calls when it could as well be reloaded from {wasm_context_}.
+  // (This would essentially be mem2reg for a read-only, thread-local value).
+  return globals_start;
 }
 
 Node* WasmGraphBuilder::MemBuffer(uint32_t offset) {
@@ -3369,13 +3388,11 @@ Node* WasmGraphBuilder::BuildCallToRuntime(Runtime::FunctionId f,
 Node* WasmGraphBuilder::GetGlobal(uint32_t index) {
   MachineType mem_type =
       wasm::WasmOpcodes::MachineTypeFor(env_->module->globals[index].type);
-  uintptr_t global_addr =
-      env_->globals_start + env_->module->globals[index].offset;
-  Node* addr = jsgraph()->RelocatableIntPtrConstant(
-      global_addr, RelocInfo::WASM_GLOBAL_REFERENCE);
+  Node* base = LoadGlobalsStart();
+  auto offset = env_->module->globals[index].offset;
   const Operator* op = jsgraph()->machine()->Load(mem_type);
-  Node* node = graph()->NewNode(op, addr, jsgraph()->Int32Constant(0), *effect_,
-                                *control_);
+  Node* node = graph()->NewNode(op, base, jsgraph()->Int32Constant(offset),
+                                *effect_, *control_);
   *effect_ = node;
   return node;
 }
@@ -3383,13 +3400,11 @@ Node* WasmGraphBuilder::GetGlobal(uint32_t index) {
 Node* WasmGraphBuilder::SetGlobal(uint32_t index, Node* val) {
   MachineType mem_type =
       wasm::WasmOpcodes::MachineTypeFor(env_->module->globals[index].type);
-  uintptr_t global_addr =
-      env_->globals_start + env_->module->globals[index].offset;
-  Node* addr = jsgraph()->RelocatableIntPtrConstant(
-      global_addr, RelocInfo::WASM_GLOBAL_REFERENCE);
+  Node* base = LoadGlobalsStart();
+  auto offset = env_->module->globals[index].offset;
   const Operator* op = jsgraph()->machine()->Store(
       StoreRepresentation(mem_type.representation(), kNoWriteBarrier));
-  Node* node = graph()->NewNode(op, addr, jsgraph()->Int32Constant(0), val,
+  Node* node = graph()->NewNode(op, base, jsgraph()->Int32Constant(offset), val,
                                 *effect_, *control_);
   *effect_ = node;
   return node;
@@ -4197,13 +4212,14 @@ Handle<Code> CompileJSToWasmWrapper(Isolate* isolate, wasm::WasmModule* module,
   Node* effect = nullptr;
 
   // TODO(titzer): compile JS to WASM wrappers without a {ModuleEnv}.
-  ModuleEnv env = {module,
-                   std::vector<Address>(),              // function_tables
-                   std::vector<Address>(),              // signature_tables
-                   std::vector<wasm::SignatureMap*>(),  // signature_maps
-                   std::vector<Handle<Code>>(),         // function_code
-                   BUILTIN_CODE(isolate, Illegal),      // default_function_code
-                   0};
+  ModuleEnv env = {
+      module,                              // module itself
+      std::vector<Address>(),              // function_tables
+      std::vector<Address>(),              // signature_tables
+      std::vector<wasm::SignatureMap*>(),  // signature_maps
+      std::vector<Handle<Code>>(),         // function_code
+      BUILTIN_CODE(isolate, Illegal)       // default_function_code
+  };
 
   WasmGraphBuilder builder(&env, &zone, &jsgraph,
                            CEntryStub(isolate, 1).GetCode(), func->sig);
@@ -4393,7 +4409,7 @@ Handle<Code> CompileWasmToJSWrapper(
 }
 
 Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate, Handle<Code> target,
-                                      wasm::FunctionSig* sig, uint32_t index,
+                                      wasm::FunctionSig* sig,
                                       Address new_wasm_context_address) {
   //----------------------------------------------------------------------------
   // Create the Graph
@@ -4452,7 +4468,7 @@ Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate, Handle<Code> target,
   }
   if (isolate->logger()->is_logging_code_events() || isolate->is_profiling()) {
     RecordFunctionCompilation(CodeEventListener::FUNCTION_TAG, isolate, code,
-                              "wasm-to-wasm#%d", index);
+                              "wasm-to-wasm");
   }
 
   return code;
