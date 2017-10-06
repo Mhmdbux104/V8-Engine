@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bde4e7b_ce48ced7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-06T02:43:15Z",
+      "side": 1,
+      "message": "nit: can this be allow_harmony_dynamic_import() \u0026\u0026 peek() \u003d\u003d Token::IMPORT \u0026\u0026 PeekAhead() \u003d\u003d Token::LPAREN ?",
+      "revId": "c5909b644b1872b10816490c609cbc919428d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8942121f_4dfba31e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-06T02:43:15Z",
+      "side": 1,
+      "message": "You need to fail for AssignmentPattern as well, so let\u0027s just do this instead of the BindingPatternUnexpectedToken --\n  classifier()-\u003eRecordPatternError(\n    scanner()-\u003elocation(), MessageTemplate::kInvalidDestructuringTarget);\n\nand get rid of the RecordAssignmentPatternError below.",
+      "revId": "c5909b644b1872b10816490c609cbc919428d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
