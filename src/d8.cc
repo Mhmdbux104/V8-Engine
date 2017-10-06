@@ -208,6 +208,39 @@ class PredictablePlatform : public Platform {
     DCHECK_NOT_NULL(platform_);
   }
 
+  void SetRandomMmapAddrSeed(int64_t seed) override {
+    platform_->SetRandomMmapAddrSeed(seed);
+  }
+
+  void* GetRandomMmapAddr() override { return platform_->GetRandomMmapAddr(); }
+
+  void* ReserveRegion(size_t size, void* hint) override {
+    return platform_->ReserveRegion(size, hint);
+  }
+
+  void* ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
+                             size_t* allocated) override {
+    return platform_->ReserveAlignedRegion(size, alignment, hint, allocated);
+  }
+
+  bool CommitRegion(void* address, size_t size, bool is_executable) override {
+    return platform_->CommitRegion(address, size, is_executable);
+  }
+
+  bool UncommitRegion(void* address, size_t size) override {
+    return platform_->UncommitRegion(address, size);
+  }
+
+  bool ReleaseRegion(void* address, size_t size) override {
+    return platform_->ReleaseRegion(address, size);
+  }
+
+  bool ReleasePartialRegion(void* address, size_t size) override {
+    return platform_->ReleasePartialRegion(address, size);
+  }
+
+  bool HasLazyCommits() override { return platform_->HasLazyCommits(); }
+
   void CallOnBackgroundThread(Task* task,
                               ExpectedRuntime expected_runtime) override {
     // It's not defined when background tasks are being executed, so we can just

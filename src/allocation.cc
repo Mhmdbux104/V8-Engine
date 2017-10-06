@@ -109,7 +109,11 @@ void AlignedFree(void *ptr) {
 VirtualMemory::VirtualMemory() : address_(nullptr), size_(0) {}
 
 VirtualMemory::VirtualMemory(size_t size, void* hint)
-    : address_(base::OS::ReserveRegion(size, hint)), size_(size) {
+    : address_(nullptr), size_(size) {
+  address_ = V8::GetCurrentPlatform()->ReserveRegion(size, hint);
+  if (address_ == nullptr) {
+    address_ = base::OS::ReserveRegion(size, hint);
+  }
 #if defined(LEAK_SANITIZER)
   __lsan_register_root_region(address_, size_);
 #endif
@@ -117,7 +121,11 @@ VirtualMemory::VirtualMemory(size_t size, void* hint)
 
 VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
     : address_(nullptr), size_(0) {
-  address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  address_ = V8::GetCurrentPlatform()->ReserveAlignedRegion(size, alignment,
+                                                            hint, &size_);
+  if (address_ == nullptr) {
+    address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  }
 #if defined(LEAK_SANITIZER)
   __lsan_register_root_region(address_, size_);
 #endif
@@ -125,7 +133,10 @@ VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    bool result = base::OS::ReleaseRegion(address(), size());
+    bool result = V8::GetCurrentPlatform()->ReleaseRegion(address(), size());
+    if (!result) {
+      result = base::OS::ReleaseRegion(address(), size());
+    }
     DCHECK(result);
     USE(result);
   }
@@ -138,12 +149,21 @@ void VirtualMemory::Reset() {
 
 bool VirtualMemory::Commit(void* address, size_t size, bool is_executable) {
   CHECK(InVM(address, size));
-  return base::OS::CommitRegion(address, size, is_executable);
+  bool result =
+      V8::GetCurrentPlatform()->CommitRegion(address, size, is_executable);
+  if (!result) {
+    result = base::OS::CommitRegion(address, size, is_executable);
+  }
+  return result;
 }
 
 bool VirtualMemory::Uncommit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  return base::OS::UncommitRegion(address, size);
+  bool result = V8::GetCurrentPlatform()->UncommitRegion(address, size);
+  if (!result) {
+    result = base::OS::UncommitRegion(address, size);
+  }
+  return result;
 }
 
 bool VirtualMemory::Guard(void* address) {
@@ -166,9 +186,13 @@ size_t VirtualMemory::ReleasePartial(void* free_start) {
   __lsan_unregister_root_region(address_, size_);
   __lsan_register_root_region(address_, size_ - free_size);
 #endif
-  const bool result = base::OS::ReleasePartialRegion(free_start, free_size);
-  USE(result);
+  bool result =
+      V8::GetCurrentPlatform()->ReleasePartialRegion(free_start, free_size);
+  if (!result) {
+    result = base::OS::ReleasePartialRegion(free_start, free_size);
+  }
   DCHECK(result);
+  USE(result);
   size_ -= free_size;
   return free_size;
 }
@@ -181,9 +205,12 @@ void VirtualMemory::Release() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-  bool result = base::OS::ReleaseRegion(address, size);
-  USE(result);
+  bool result = V8::GetCurrentPlatform()->ReleaseRegion(address, size);
+  if (!result) {
+    result = base::OS::ReleaseRegion(address, size);
+  }
   DCHECK(result);
+  USE(result);
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {
@@ -228,6 +255,8 @@ struct RNGInitializer {
     int64_t random_seed = FLAG_random_seed;
     if (random_seed) {
       rng->SetSeed(random_seed);
+      // Set the embedder's RNG seed as well.
+      V8::GetCurrentPlatform()->SetRandomMmapAddrSeed(random_seed);
     }
   }
 };
@@ -240,9 +269,15 @@ static base::LazyInstance<base::RandomNumberGenerator, RNGInitializer>::type
 void* GetRandomMmapAddr() {
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
     defined(THREAD_SANITIZER)
-  // Dynamic tools do not support custom mmap addresses.
-  return NULL;
+  // Dynamic tools don't work with custom mmap addresses.
+  // TODO(bbudge) Remove this when we override GetRandomMmapAddr in Chromium,
+  // which generates ranges that do work.
+  return nullptr;
 #endif
+
+  void* platform_addr = V8::GetCurrentPlatform()->GetRandomMmapAddr();
+  if (platform_addr != nullptr) return platform_addr;
+
   uintptr_t raw_addr;
   random_number_generator.Pointer()->NextBytes(&raw_addr, sizeof(raw_addr));
 #if V8_OS_POSIX

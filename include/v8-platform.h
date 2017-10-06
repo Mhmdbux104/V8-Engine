@@ -133,6 +133,70 @@ class Platform {
   virtual ~Platform() = default;
 
   /**
+   * Sets the state of the random number generator used by GetRandomMmapAddr to
+   * the given seed value, to generate a predictable sequence of addresses for
+   * testing or debugging. This may be a no-op in cases where security requires
+   * randomness.
+   */
+  virtual void SetRandomMmapAddrSeed(int64_t seed) {}
+
+  /**
+   * Returns a randomized address, suitable for memory allocation under ASLR.
+   * The address will be aligned to the host OS page size.
+   */
+  virtual void* GetRandomMmapAddr() { return nullptr; }
+
+  /**
+   * Reserves a range of address space, at the hint address if possible.
+   */
+  virtual void* ReserveRegion(size_t size, void* hint) { return nullptr; }
+
+  /**
+   * Reserves a range of address space, at the hint address if possible, and
+   * with the given alignment. Since the actual allocated size might differ
+   * from the request size, the actual size is returned in 'allocated'.
+   */
+  virtual void* ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
+                                     size_t* allocated) {
+    *allocated = 0;
+    return nullptr;
+  }
+
+  /**
+   * Commits a range of reserved address space, with read/write or read/write/
+   * execute permissions. Returns true on success, false on failure.
+   */
+  virtual bool CommitRegion(void* address, size_t size, bool is_executable) {
+    return false;
+  }
+
+  /**
+   * Uncommits a range of reserved address space. Returns true on success,
+   * false on failure.
+   */
+  virtual bool UncommitRegion(void* address, size_t size) { return false; }
+
+  /**
+   * Releases a range of reserved address space. Returns true on success, false
+   * on failure.
+   */
+  virtual bool ReleaseRegion(void* address, size_t size) { return false; }
+
+  /**
+   * Releases a range of address space that is inside a larger reservation
+   * region. Returns true on success, false on failure.
+   */
+  virtual bool ReleasePartialRegion(void* address, size_t size) {
+    return false;
+  }
+
+  /**
+   * Returns a value indicating if the embedder platform lazily commits
+   * memory.
+   */
+  virtual bool HasLazyCommits() { return false; }
+
+  /**
    * Enables the embedder to respond in cases where V8 can't allocate large
    * blocks of memory. V8 retries the failed allocation once after calling this
    * method. On success, execution continues; otherwise V8 exits with a fatal

@@ -655,6 +655,42 @@ class ManualGCScope {
 class TestPlatform : public v8::Platform {
  public:
   // v8::Platform implementation.
+  void SetRandomMmapAddrSeed(int64_t seed) override {
+    old_platform_->SetRandomMmapAddrSeed(seed);
+  }
+
+  void* GetRandomMmapAddr() override {
+    return old_platform_->GetRandomMmapAddr();
+  }
+
+  void* ReserveRegion(size_t size, void* hint) override {
+    return old_platform_->ReserveRegion(size, hint);
+  }
+
+  void* ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
+                             size_t* allocated) override {
+    return old_platform_->ReserveAlignedRegion(size, alignment, hint,
+                                               allocated);
+  }
+
+  bool CommitRegion(void* address, size_t size, bool is_executable) override {
+    return old_platform_->CommitRegion(address, size, is_executable);
+  }
+
+  bool UncommitRegion(void* address, size_t size) override {
+    return old_platform_->UncommitRegion(address, size);
+  }
+
+  bool ReleaseRegion(void* address, size_t size) override {
+    return old_platform_->ReleaseRegion(address, size);
+  }
+
+  bool ReleasePartialRegion(void* address, size_t size) override {
+    return old_platform_->ReleasePartialRegion(address, size);
+  }
+
+  bool HasLazyCommits() override { return old_platform_->HasLazyCommits(); }
+
   void OnCriticalMemoryPressure() override {
     old_platform_->OnCriticalMemoryPressure();
   }
