@@ -114,6 +114,29 @@
       "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc32962_0d5f475f",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-06T13:44:29Z",
+      "side": 1,
+      "message": "Assembly looks good. Wondering if we could add a test case that exercises this? Not sure how we only run this on x64...\n\nE.g. add your simple test program to test/mjsunit and make it pass the necessary flags in the // Flags: header, e.g. like:\nhttps://cs.chromium.org/chromium/src/v8/test/mjsunit/noopt.js?type\u003dcs\u0026q\u003dFlags:+file:%5Esrc/v8/test/mjsunit/+package:%5Echromium$\u0026l\u003d5\n\nYou can also use assertUnoptimized(f); to make sure that one of the deopt points was really hit.\n\nWe could make this test run only on x64 via the mjsunit.status file (and just skip it everywhere else). Or maybe test/cctest is a better fit?",
+      "range": {
+        "startLine": 2848,
+        "startChar": 2,
+        "endLine": 2848,
+        "endChar": 37
+      },
+      "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
