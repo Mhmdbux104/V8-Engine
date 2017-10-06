@@ -2320,6 +2320,13 @@ class VerboseAccountingAllocator : public AccountingAllocator {
   size_t allocation_sample_bytes_, pool_sample_bytes_;
 };
 
+#ifdef DEBUG
+
+base::Mutex Isolate::debug_mutex_;
+size_t Isolate::non_disposed_isolates_ = 0;
+
+#endif  // DEBUG
+
 Isolate::Isolate(bool enable_serializer)
     : embedder_data_(),
       entry_stack_(NULL),
@@ -2403,7 +2410,12 @@ Isolate::Isolate(bool enable_serializer)
 #ifdef DEBUG
   // heap_histograms_ initializes itself.
   memset(&js_spill_information_, 0, sizeof(js_spill_information_));
-#endif
+
+  {
+    base::LockGuard<base::Mutex> guard(&debug_mutex_);
+    non_disposed_isolates_++;
+  }
+#endif  // DEBUG
 
   handle_scope_data_.Initialize();
 
@@ -2443,6 +2455,13 @@ void Isolate::TearDown() {
     base::LockGuard<base::Mutex> lock_guard(thread_data_table_mutex_.Pointer());
     thread_data_table_->RemoveAllThreads(this);
   }
+
+#ifdef DEBUG
+  {
+    base::LockGuard<base::Mutex> guard(&debug_mutex_);
+    non_disposed_isolates_--;
+  }
+#endif  // DEBUG
 
   delete this;
 
