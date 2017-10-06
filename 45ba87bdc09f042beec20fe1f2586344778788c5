@@ -22,6 +22,29 @@
       "revId": "45ba87bdc09f042beec20fe1f2586344778788c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7650c5_03b21301",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-06T12:15:30Z",
+      "side": 1,
+      "message": "Here you might refer to the discussion we just had, that the topmost unit of optimization feedback vector could be a place for this kind of deopt-loop prevention.",
+      "range": {
+        "startLine": 478,
+        "startChar": 15,
+        "endLine": 478,
+        "endChar": 50
+      },
+      "revId": "45ba87bdc09f042beec20fe1f2586344778788c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
