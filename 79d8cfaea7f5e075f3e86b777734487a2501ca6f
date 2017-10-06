@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6593891a_f2a53e5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-06T13:34:21Z",
+      "side": 1,
+      "message": "nit: space after first :\nBug: v8:6900",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9560aab4_04551caa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-06T13:34:21Z",
+      "side": 1,
+      "message": "Maybe add in description that this adds the counter to x64 only.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d667d16a_29500574",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-06T13:34:21Z",
+      "side": 1,
+      "message": "This is missing for arm64",
+      "range": {
+        "startLine": 2651,
+        "startChar": 20,
+        "endLine": 2651,
+        "endChar": 43
+      },
+      "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4a02b9_2918d648",
+        "filename": "src/compiler/code-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-06T13:34:21Z",
+      "side": 1,
+      "message": "nit: End all comments with a dot.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 58
+      },
+      "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbba9694_48aaaaee",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-06T13:34:21Z",
+      "side": 1,
+      "message": "ArchDeopt",
+      "range": {
+        "startLine": 3364,
+        "startChar": 28,
+        "endLine": 3364,
+        "endChar": 32
+      },
+      "revId": "79d8cfaea7f5e075f3e86b777734487a2501ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
