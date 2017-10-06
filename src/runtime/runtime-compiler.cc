@@ -145,6 +145,11 @@ void MaterializeHeapObjectsAndDeleteDeoptimizer(Isolate* isolate,
   // Ensure the context register is updated for materialized objects.
   JavaScriptFrameIterator top_it(isolate);
   JavaScriptFrame* top_frame = top_it.frame();
+  // Javascript builtin continuation frames do not have context pointer.
+  if (top_frame->is_java_script_builtin_continuation()) {
+    top_it.Advance();
+    top_frame = top_it.frame();
+  }
   isolate->set_context(Context::cast(top_frame->context()));
 }
 
