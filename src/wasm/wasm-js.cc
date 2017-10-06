@@ -771,9 +771,10 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
   EXTRACT_THIS(receiver, WasmMemoryObject);
 
   int64_t delta_size = 0;
-  if (args.Length() < 1 || !args[0]->IntegerValue(context).To(&delta_size)) {
-    thrower.TypeError("Argument 0 required, must be numeric value of pages");
-    return;
+  if (args.Length() > 0) {
+    // Try to convert to integer. Everything which is not a number is 0
+    // implicitly, hence the return value can be ignored here.
+    USE(args[0]->IntegerValue(context).To(&delta_size));
   }
   int64_t max_size64 = receiver->maximum_pages();
   if (max_size64 < 0 ||
