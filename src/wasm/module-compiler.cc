@@ -729,6 +729,8 @@ compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
 
 void LazyCompilationOrchestrator::CompileFunction(
     Isolate* isolate, Handle<WasmInstanceObject> instance, int func_index) {
+  base::ElapsedTimer compilation_timer;
+  compilation_timer.Start();
   Handle<WasmCompiledModule> compiled_module(instance->compiled_module(),
                                              isolate);
   if (Code::cast(compiled_module->code_table()->get(func_index))->kind() ==
@@ -789,10 +791,18 @@ void LazyCompilationOrchestrator::CompileFunction(
   code_specialization.ApplyToWasmCode(*code, SKIP_ICACHE_FLUSH);
   Assembler::FlushICache(isolate, code->instruction_start(),
                          code->instruction_size());
+  double func_size_kb =
+      static_cast<double>(func->code.end_offset() - func->code.offset()) /
+      static_cast<double>(KB);
+  double compilation_time =
+      static_cast<double>(compilation_timer.Elapsed().InMicroseconds()) /
+      1000000.0;
   auto counters = isolate->counters();
   counters->wasm_lazily_compiled_functions()->Increment();
   counters->wasm_generated_code_size()->Increment(code->body_size());
   counters->wasm_reloc_size()->Increment(code->relocation_info()->length());
+  counters->wasm_lazy_compilation_throughput()->AddSample(
+      static_cast<int>(func_size_kb / compilation_time));
 }
 
 int AdvanceSourcePositionTableIterator(SourcePositionTableIterator& iterator,
