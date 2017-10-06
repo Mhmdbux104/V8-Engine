@@ -5,6 +5,7 @@
 let {session, contextGroup, Protocol} = InspectorTest.start('Checks that debugger agent uses source content to restore breakpoints.');
 
 Protocol.Debugger.enable();
+var finishedTests = 0;
 InspectorTest.runTestSuite([
   function testSameSource(next) {
     var source = 'function foo() {\nboo();\n}';
@@ -43,7 +44,6 @@ InspectorTest.runTestSuite([
   }
 ]);
 
-var finishedTests = 0;
 async function test(source, newSource, location, next) {
   var firstBreakpoint = true;
   Protocol.Debugger.onBreakpointResolved(message => {
