@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b047ca80_9dc1383a",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "If I understand correctly, the point of this is to handle NonNumericToNumeric, right? It seems like you\u0027re inlining extra logic you don\u0027t need (including the loop). It seems like all the logic you really need is:\n\nGotoIf(TaggedIsSmi(right), \u0026do_bigint_op);\nGotoIf(IsHeapNumber(right), \u0026do_bigint_op);\n// TODO: Use NonNumericToNumeric here.\nvar_right_bigint.Bind(CallBuiltin(kNonNumberToNumber, context, value));\nGoto(\u0026do_bigint_op);\n\nI realize that\u0027s a bit of code duplication, but it seems more straightforward to me (and avoids confusion over \"hmm, why are we doing work to convert to word32 before calling the runtime?).\n\nThoughts?",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f22479_ca30b3cc",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "Can you expand on this comment? TruncateTaggedToWord32 doesn\u0027t include any control flow, so I think slightly more explanation would be nice.",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703f782f_c9e26eac",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "arraysize(loop_vars), please",
+      "range": {
+        "startLine": 1268,
+        "startChar": 19,
+        "endLine": 1268,
+        "endChar": 20
+      },
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d15566_84e43bab",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "Why LoadMap (and LoadMapInstanceType) here and not in the number builtin? Yet another reason it\u0027d be nice to unify this code.",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d068e5c_4d919fe3",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "Same here, more comment please.",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe7ac7d_bf927257",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "Other code in this header uses compiler::Node, I feel like this should match that for consistency.",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff41158_0fb94877",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "Again, like in the other case, it seems like you\u0027re doing more work here than necessary. But maybe the code duplication is worse in this case because of the need for type feedback?",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81253973_2f4a6a82",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-06T01:06:14Z",
+      "side": 1,
+      "message": "Naive question: do we get value from updating the feedback in this error case?",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
