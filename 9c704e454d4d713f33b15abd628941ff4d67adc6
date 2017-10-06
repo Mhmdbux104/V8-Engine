@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64f7e9da_37e571d2",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "b047ca80_9dc1383a",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6f22479_ca30b3cc",
         "filename": "src/builtins/builtins-number-gen.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-06T01:06:14Z",
       "side": 1,
       "message": "Can you expand on this comment? TruncateTaggedToWord32 doesn\u0027t include any control flow, so I think slightly more explanation would be nice.",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc3e5a6_5f6292c4",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "I don\u0027t follow? I see control flow here: https://cs.chromium.org/chromium/src/v8/src/code-stub-assembler.cc?q\u003dTruncateTaggedToWord32\u0026sq\u003dpackage:chromium\u0026l\u003d3157",
+      "parentUuid": "b6f22479_ca30b3cc",
       "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e57ad20e_85cc4339",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "703f782f_c9e26eac",
+      "range": {
+        "startLine": 1268,
+        "startChar": 19,
+        "endLine": 1268,
+        "endChar": 20
+      },
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d15566_84e43bab",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7ff136_ed100502",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Unified. Loading map and instance type explicitly, while more verbose, is more efficient. \n\nAnd yes, it would be really nice to unify the feedback-collecting and non-feedback-collecting versions of this, but that\u0027s a separate cleanup (if it\u0027s feasible at all).",
+      "parentUuid": "a9d15566_84e43bab",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "123bcf0b_27bb7faa",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d068e5c_4d919fe3",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbe7ac7d_bf927257",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 2
@@ -107,6 +203,24 @@
       "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88c010e_d9f7e29f",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Done. [This whole file needs cleanup then ;-) ]",
+      "parentUuid": "cbe7ac7d_bf927257",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "7c7158bd_5fbad3a2",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Yeah, inlining the required code here would lead to quite a bit of duplication. At least we only waste effort in cases that will throw anyway...\nHow about we leave it like this for now, and I\u0027ll try to improve it in the Grand Unification Refactoring? I\u0027m thinking that if the shared generic implementation has a (template?) parameter to configure whether it collects type feedback or not, it could have another (template?) parameter to configure whether it performs number-to-int32 conversions or only cares about BigInts. Sound good?",
+      "parentUuid": "6ff41158_0fb94877",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81253973_2f4a6a82",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
@@ -141,6 +273,24 @@
       "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910a4634_939c576b",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-06T17:57:31Z",
+      "side": 1,
+      "message": "Yes, we are giving TF what it needs to avoid an endless deopt loop. We could probably get away with being less precise (e.g. just storing kAny), but I do think we should update it.",
+      "parentUuid": "81253973_2f4a6a82",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
