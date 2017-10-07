@@ -273,7 +273,8 @@ void WebAssemblyModuleCustomSections(
 
 MaybeLocal<Value> WebAssemblyInstantiateImpl(Isolate* isolate,
                                              Local<Value> module,
-                                             Local<Value> ffi) {
+                                             Local<Value> ffi,
+                                             Local<Value> memory) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
 
   i::MaybeHandle<i::Object> instance_object;
@@ -287,9 +288,13 @@ MaybeLocal<Value> WebAssemblyInstantiateImpl(Isolate* isolate,
     i::Handle<i::WasmModuleObject> module_obj =
         i::Handle<i::WasmModuleObject>::cast(
             Utils::OpenHandle(Object::Cast(*module)));
-    instance_object =
-        i::wasm::SyncInstantiate(i_isolate, &thrower, module_obj, maybe_imports,
-                                 i::MaybeHandle<i::JSArrayBuffer>());
+    i::Handle<i::JSArrayBuffer> heap = i::Handle<i::JSArrayBuffer>();
+    if (!memory->IsUndefined()) {
+      heap = i::Handle<i::JSArrayBuffer>::cast(
+          Utils::OpenHandle(Object::Cast(*memory)));
+    }
+    instance_object = i::wasm::SyncInstantiate(i_isolate, &thrower, module_obj,
+                                               maybe_imports, heap);
   }
 
   DCHECK_EQ(instance_object.is_null(), i_isolate->has_scheduled_exception());
@@ -310,7 +315,8 @@ void WebAssemblyInstantiateImplCallback(
   Local<Value> module = args[0];
   Local<Value> ffi = args.Data();
   Local<Value> instance;
-  if (WebAssemblyInstantiateImpl(isolate, module, ffi).ToLocal(&instance)) {
+  if (WebAssemblyInstantiateImpl(isolate, module, ffi, args[10])
+          .ToLocal(&instance)) {
     args.GetReturnValue().Set(instance);
   }
 }
@@ -330,7 +336,7 @@ void WebAssemblyInstantiateToPairCallback(
   const uint8_t* instance_str = reinterpret_cast<const uint8_t*>("instance");
   const uint8_t* module_str = reinterpret_cast<const uint8_t*>("module");
   Local<Value> instance;
-  if (!WebAssemblyInstantiateImpl(isolate, module, args.Data())
+  if (!WebAssemblyInstantiateImpl(isolate, module, args.Data(), args[10])
            .ToLocal(&instance)) {
     return;
   }
@@ -369,7 +375,8 @@ void WebAssemblyInstance(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Local<Value> data = args[1];
 
   Local<Value> instance;
-  if (WebAssemblyInstantiateImpl(isolate, args[0], data).ToLocal(&instance)) {
+  if (WebAssemblyInstantiateImpl(isolate, args[0], data, args[2])
+          .ToLocal(&instance)) {
     args.GetReturnValue().Set(instance);
   }
 }
