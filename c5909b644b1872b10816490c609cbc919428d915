@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1d095e30_6beef947",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-07T00:34:11Z",
+      "side": 1,
+      "message": "The latter :) I think it reads better to test for exactly what you want, rather than to test against what you don\u0027t want.",
+      "parentUuid": "80327704_6c29804f",
+      "revId": "c5909b644b1872b10816490c609cbc919428d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8942121f_4dfba31e",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5
