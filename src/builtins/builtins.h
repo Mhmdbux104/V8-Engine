@@ -130,6 +130,9 @@ class Builtins {
   static void Generate_Adaptor(MacroAssembler* masm, Address builtin_address,
                                ExitFrameType exit_frame_type);
 
+  static void Generate_CallTrampoline(MacroAssembler*, Address);
+  static void Generate_JumpTrampoline(MacroAssembler*, Address);
+
   static bool AllowDynamicFunction(Isolate* isolate, Handle<JSFunction> target,
                                    Handle<JSObject> target_global_proxy);
 

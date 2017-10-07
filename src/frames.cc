@@ -434,11 +434,32 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       }
     }
   } else {
-    // Look up the code object to figure out the type of the stack frame.
-    Code* code_obj =
-        GetContainingCode(iterator->isolate(), *(state->pc_address));
-    if (code_obj != nullptr) {
-      switch (code_obj->kind()) {
+    Address pc = *(state->pc_address);
+    wasm::WasmCode* wasm_code =
+        iterator->isolate()->wasm_heap()->LookupCode(pc);
+    if (wasm_code) {
+      switch (wasm_code->kind()) {
+      case wasm::WasmCode::InterpreterStub:
+        return WASM_INTERPRETER_ENTRY;
+      case wasm::WasmCode::Function:
+        return WASM_COMPILED;
+      case wasm::WasmCode::WasmToJsWrapper:
+      case wasm::WasmCode::WasmToWasmWrapper:
+        return WASM_TO_JS;
+      case wasm::WasmCode::LazyStub:
+        if (!StackFrame::IsTypeMarker(marker)) {
+          return BUILTIN;
+        } else {
+          break;
+        }
+      default:
+        UNREACHABLE();
+      }
+    } else {
+      // Look up the code object to figure out the type of the stack frame.
+      Code* code_obj = GetContainingCode(iterator->isolate(), pc);
+      if (code_obj != nullptr) {
+        switch (code_obj->kind()) {
         case Code::BUILTIN:
           if (StackFrame::IsTypeMarker(marker)) break;
           if (code_obj->is_interpreter_trampoline_builtin()) {
@@ -467,12 +488,12 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
         default:
           // All other types should have an explicit marker
           break;
+        }
+      } else {
+        return NONE;
       }
-    } else {
-      return NONE;
     }
   }
-
   DCHECK(StackFrame::IsTypeMarker(marker));
   StackFrame::Type candidate = StackFrame::MarkerToType(marker);
   switch (candidate) {
@@ -1220,24 +1241,34 @@ Handle<Context> FrameSummary::WasmFrameSummary::native_context() const {
 }
 
 FrameSummary::WasmCompiledFrameSummary::WasmCompiledFrameSummary(
-    Isolate* isolate, Handle<WasmInstanceObject> instance, Handle<Code> code,
-    int code_offset, bool at_to_number_conversion)
+    Isolate* isolate, Handle<WasmInstanceObject> instance,
+    const wasm::WasmCode* code, int code_offset, bool at_to_number_conversion)
     : WasmFrameSummary(isolate, WASM_COMPILED, instance,
                        at_to_number_conversion),
       code_(code),
       code_offset_(code_offset) {}
 
 uint32_t FrameSummary::WasmCompiledFrameSummary::function_index() const {
-  FixedArray* deopt_data = code()->deoptimization_data();
-  DCHECK_EQ(2, deopt_data->length());
-  DCHECK(deopt_data->get(1)->IsSmi());
-  int val = Smi::ToInt(deopt_data->get(1));
-  DCHECK_LE(0, val);
-  return static_cast<uint32_t>(val);
+  return code()->index();
+}
+
+int FrameSummary::WasmCompiledFrameSummary::GetWasmSourcePosition(
+    const wasm::WasmCode* code, int offset) {
+  int position = 0;
+  // Subtract one because the current PC is one instruction after the call site.
+  offset--;
+  Handle<ByteArray> source_position_table(ByteArray::cast(
+      code->owner()->compiled_module->source_positions()->get(code->index())));
+  for (SourcePositionTableIterator iterator(source_position_table);
+       !iterator.done() && iterator.code_offset() <= offset;
+       iterator.Advance()) {
+    position = iterator.source_position().ScriptOffset();
+  }
+  return position;
 }
 
 int FrameSummary::WasmCompiledFrameSummary::byte_offset() const {
-  return AbstractCode::cast(*code())->SourcePosition(code_offset());
+  return GetWasmSourcePosition(code_, code_offset());
 }
 
 FrameSummary::WasmInterpretedFrameSummary::WasmInterpretedFrameSummary(
@@ -1661,7 +1692,7 @@ Code* WasmCompiledFrame::unchecked_code() const {
 }
 
 void WasmCompiledFrame::Iterate(RootVisitor* v) const {
-  IterateCompiledFrame(v);
+  //  IterateCompiledFrame(v);
 }
 
 Address WasmCompiledFrame::GetCallerStackPointer() const {
@@ -1669,7 +1700,8 @@ Address WasmCompiledFrame::GetCallerStackPointer() const {
 }
 
 WasmInstanceObject* WasmCompiledFrame::wasm_instance() const {
-  WasmInstanceObject* obj = WasmInstanceObject::GetOwningInstance(LookupCode());
+  WasmInstanceObject* obj = WasmInstanceObject::GetOwningInstance(
+      isolate()->wasm_heap()->LookupCode(pc()));
   // This is a live stack frame; it must have a live instance.
   DCHECK_NOT_NULL(obj);
   return obj;
@@ -1689,9 +1721,11 @@ int WasmCompiledFrame::position() const {
 
 void WasmCompiledFrame::Summarize(std::vector<FrameSummary>* functions) const {
   DCHECK(functions->empty());
-  Handle<Code> code(LookupCode(), isolate());
-  int offset = static_cast<int>(pc() - code->instruction_start());
-  Handle<WasmInstanceObject> instance(wasm_instance(), isolate());
+  const wasm::WasmCode* code = isolate()->wasm_heap()->LookupCode(pc());
+  int offset = static_cast<int>(pc() - code->instructions().start());
+
+  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(
+      code->owner()->compiled_module->weak_owning_instance()->value()));
   FrameSummary::WasmCompiledFrameSummary summary(
       isolate(), instance, code, offset, at_to_number_conversion());
   functions->push_back(summary);
@@ -1701,10 +1735,12 @@ bool WasmCompiledFrame::at_to_number_conversion() const {
   // Check whether our callee is a WASM_TO_JS frame, and this frame is at the
   // ToNumber conversion call.
   Address callee_pc = reinterpret_cast<Address>(this->callee_pc());
-  Code* code = callee_pc ? isolate()->FindCodeObject(callee_pc) : nullptr;
-  if (!code || code->kind() != Code::WASM_TO_JS_FUNCTION) return false;
-  int offset = static_cast<int>(callee_pc - code->instruction_start());
-  int pos = AbstractCode::cast(code)->SourcePosition(offset);
+  wasm::WasmCode* code =
+      callee_pc ? isolate()->wasm_heap()->LookupCode(callee_pc) : nullptr;
+  if (!code || code->kind() != wasm::WasmCode::WasmToJsWrapper) return false;
+  int offset = static_cast<int>(callee_pc - code->instructions().start());
+  int pos = FrameSummary::WasmCompiledFrameSummary::GetWasmSourcePosition(
+      code, offset);
   DCHECK(pos == 0 || pos == 1);
   // The imported call has position 0, ToNumber has position 1.
   return !!pos;
@@ -1720,7 +1756,7 @@ int WasmCompiledFrame::LookupExceptionHandlerInTable(int* stack_slots) {
 }
 
 void WasmInterpreterEntryFrame::Iterate(RootVisitor* v) const {
-  IterateCompiledFrame(v);
+  // IterateCompiledFrame(v);
 }
 
 void WasmInterpreterEntryFrame::Print(StringStream* accumulator, PrintMode mode,
@@ -1751,7 +1787,8 @@ Code* WasmInterpreterEntryFrame::unchecked_code() const {
 }
 
 WasmInstanceObject* WasmInterpreterEntryFrame::wasm_instance() const {
-  WasmInstanceObject* ret = WasmInstanceObject::GetOwningInstance(LookupCode());
+  WasmInstanceObject* ret = WasmInstanceObject::GetOwningInstance(
+      isolate()->wasm_heap()->LookupCode(pc()));
   // This is a live stack frame, there must be a live wasm instance available.
   DCHECK_NOT_NULL(ret);
   return ret;

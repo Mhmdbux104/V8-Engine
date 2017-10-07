@@ -2668,6 +2668,21 @@ void Builtins::Generate_InterpreterOnStackReplacement(MacroAssembler* masm) {
   Generate_OnStackReplacementHelper(masm, true);
 }
 
+void Builtins::Generate_CallTrampoline(MacroAssembler* masm, Address target) {
+  // A call trampoline has a frame
+  __ pushq(rbp);
+  __ movq(rbp, rsp);
+  __ movq(kScratchRegister, reinterpret_cast<uint64_t>(target));
+  __ call(kScratchRegister);
+  __ popq(rbp);
+  __ ret(0);
+}
+
+void Builtins::Generate_JumpTrampoline(MacroAssembler* masm, Address target) {
+  __ movq(kScratchRegister, reinterpret_cast<uint64_t>(target));
+  __ jmp(kScratchRegister);
+}
+
 void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
@@ -2691,7 +2706,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     __ Move(rsi, Smi::kZero);
     __ CallRuntime(Runtime::kWasmCompileLazy);
     // Store returned instruction start in r11.
-    __ leap(r11, FieldOperand(rax, Code::kHeaderSize));
+    __ movq(r11, FieldOperand(rax, Foreign::kForeignAddressOffset));
 
     // Restore registers.
     for (int i = arraysize(xmm_regs) - 1; i >= 0; --i) {

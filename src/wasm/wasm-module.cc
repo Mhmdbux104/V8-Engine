@@ -21,6 +21,7 @@
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-code-specialization.h"
+#include "src/wasm/wasm-heap.h"
 #include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -55,26 +56,21 @@ constexpr const char* WasmException::kRuntimeIdStr;
 constexpr const char* WasmException::kRuntimeValuesStr;
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table) {
+                                            wasm::NativeModule* native_module) {
   DisallowHeapAllocation no_gc;
   std::vector<trap_handler::ProtectedInstructionData> unpacked;
 
-  for (int i = 0; i < code_table->length(); ++i) {
-    Object* maybe_code = code_table->get(i);
-    // This is sometimes undefined when we're called from cctests.
-    if (maybe_code->IsUndefined(isolate)) continue;
-    Code* code = Code::cast(maybe_code);
+  for (uint32_t i = 0, e = native_module->FunctionCount(); i < e;
+       ++i) {
+    wasm::WasmCode* code = native_module->GetCode(i);
 
-    if (code->kind() != Code::WASM_FUNCTION) {
+    if (code->kind() != wasm::WasmCode::Function) {
       continue;
     }
 
-    if (code->trap_handler_index()->value() != trap_handler::kInvalidIndex) {
-      // This function has already been registered.
-      continue;
-    }
+    CHECK(!code->HasTrapHandlerIndex());
 
-    byte* base = code->entry();
+    Address base = code->instructions().start();
 
     const int mode_mask =
         RelocInfo::ModeMask(RelocInfo::WASM_PROTECTED_INSTRUCTION_LANDING);
@@ -89,13 +85,13 @@ void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
     }
     if (unpacked.empty()) continue;
 
-    int size = code->CodeSize();
+    size_t size = code->instructions().size();
     const int index = RegisterHandlerData(reinterpret_cast<void*>(base), size,
                                           unpacked.size(), &unpacked[0]);
     unpacked.clear();
     // TODO(eholk): if index is negative, fail.
-    DCHECK_LE(0, index);
-    code->set_trap_handler_index(Smi::FromInt(index));
+    CHECK_LE(0, index);
+    code->set_trap_handler_index(static_cast<size_t>(index));
   }
 }
 
@@ -129,34 +125,26 @@ WasmFunction* GetWasmFunctionForExport(Isolate* isolate,
   return nullptr;
 }
 
-Handle<Code> UnwrapExportWrapper(Handle<JSFunction> export_wrapper) {
+Address UnwrapExportWrapper(Handle<JSFunction> export_wrapper) {
   Handle<Code> export_wrapper_code = handle(export_wrapper->code());
   DCHECK_EQ(export_wrapper_code->kind(), Code::JS_TO_WASM_FUNCTION);
-  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET);
+  int mask = RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL);
   for (RelocIterator it(*export_wrapper_code, mask);; it.next()) {
     DCHECK(!it.done());
-    Code* target = Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-    if (target->kind() != Code::WASM_FUNCTION &&
-        target->kind() != Code::WASM_TO_JS_FUNCTION &&
-        target->kind() != Code::WASM_INTERPRETER_ENTRY)
-      continue;
+    Address target = it.rinfo()->js_to_wasm_address();
 // There should only be this one call to wasm code.
 #ifdef DEBUG
     for (it.next(); !it.done(); it.next()) {
-      Code* code = Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-      DCHECK(code->kind() != Code::WASM_FUNCTION &&
-             code->kind() != Code::WASM_TO_JS_FUNCTION &&
-             code->kind() != Code::WASM_INTERPRETER_ENTRY);
+      DCHECK(false);
     }
 #endif
-    return handle(target);
+    return target;
   }
   UNREACHABLE();
 }
 
 void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
-                          int index, WasmFunction* function,
-                          Handle<Code> code) {
+                          int index, WasmFunction* function, Foreign* code) {
   DCHECK_EQ(0, dispatch_tables->length() % 4);
   for (int i = 0; i < dispatch_tables->length(); i += 4) {
     int table_index = Smi::ToInt(dispatch_tables->get(i + 1));
@@ -172,7 +160,7 @@ void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
       auto& func_table = instance->module()->function_tables[table_index];
       uint32_t sig_index = func_table.map.FindOrInsert(function->sig);
       signature_table->set(index, Smi::FromInt(static_cast<int>(sig_index)));
-      function_table->set(index, *code);
+      function_table->set(index, code);
     } else {
       signature_table->set(index, Smi::FromInt(-1));
       function_table->set(index, Smi::kZero);

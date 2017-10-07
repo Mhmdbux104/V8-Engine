@@ -84,8 +84,6 @@ class TestingModuleBuilder {
 
   byte* AddMemory(uint32_t size);
 
-  size_t CodeTableLength() const { return function_code_.size(); }
-
   template <typename T>
   T* AddMemoryElems(uint32_t count) {
     AddMemory(count * sizeof(T));
@@ -170,10 +168,6 @@ class TestingModuleBuilder {
 
   Handle<JSFunction> WrapCode(uint32_t index);
 
-  void SetFunctionCode(uint32_t index, Handle<Code> code) {
-    function_code_[index] = code;
-  }
-
   void AddIndirectFunctionTable(uint16_t* function_indexes,
                                 uint32_t table_size);
 
@@ -189,10 +183,6 @@ class TestingModuleBuilder {
   bool interpret() { return interpreter_ != nullptr; }
   Isolate* isolate() { return isolate_; }
   Handle<WasmInstanceObject> instance_object() { return instance_object_; }
-  Handle<Code> GetFunctionCode(int index) { return function_code_[index]; }
-  void SetFunctionCode(int index, Handle<Code> code) {
-    function_code_[index] = code;
-  }
   Address globals_start() { return reinterpret_cast<Address>(globals_data_); }
 
   compiler::ModuleEnv CreateModuleEnv();
@@ -208,7 +198,6 @@ class TestingModuleBuilder {
   uint32_t global_offset;
   byte* mem_start_;
   uint32_t mem_size_;
-  std::vector<Handle<Code>> function_code_;
   std::vector<GlobalHandleAddress> function_tables_;
   std::vector<GlobalHandleAddress> signature_tables_;
   V8_ALIGNED(8) byte globals_data_[kMaxGlobalsSize];
