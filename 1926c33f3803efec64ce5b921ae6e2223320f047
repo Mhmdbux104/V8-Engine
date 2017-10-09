@@ -186,6 +186,52 @@
       "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7118a2c_7d399c82",
+        "filename": "src/code-stubs.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-09T14:08:53Z",
+      "side": 1,
+      "message": "This new enum seems to combine two slightly unrelated concerns. Could we instead keep the old {StackFrame::Type} parameter and add a second {MicrotaskMode} (or similar name) with just two values?",
+      "range": {
+        "startLine": 792,
+        "startChar": 2,
+        "endLine": 792,
+        "endChar": 52
+      },
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54063ccb_f20137bf",
+        "filename": "src/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-09T14:08:53Z",
+      "side": 1,
+      "message": "Passing a Code object as the target is not intuitive. Lets add an additional enum to {Execution::TryCall} instead that specifies whether we want to drain the micro-task queue or not. We can pass {undefined} as the target instead and just not use it when micro-task draining ist requested.",
+      "range": {
+        "startLine": 3543,
+        "startChar": 12,
+        "endLine": 3543,
+        "endChar": 26
+      },
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
