@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20e1fa21_87ab6c76",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "This seems to have become a subclass of std::vector in the meantime. Looks like we may need a C call here :(",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b31d00_2aa3d142",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Nit: Increment(index)",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f70250f_5b4ed672",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Nit: STATIC_ASSERT",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e31eb7_c84d93dd",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Nit: Perhaps just LoadInstanceType(microtask)",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6945be08_f3d0f8a6",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Wdyt about doing this in the runtime function? It\u0027d simplify the builtin a bit and ClearScheduledException could be removed.",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f78503_bf1e9254",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Suggestion: Maybe refactor the setup \u0026 teardown sequence into helper functions?\n\nAFAIK common setup is:\n\n        SetCurrentContext(native_context);\n        EnterMicrotaskContext(microtask_context);\n\nCommon teardown:\n\n        LeaveMicrotaskContext();\n        SetCurrentContext(old_context);\n        Branch(IntPtrLessThan(index, num_tasks), \u0026loop, \u0026init_queue_loop);",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a2a620b_b8c8dcfb",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Do we handle termination exceptions here as in the original implementation?",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feef2571_217a340d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2aea649_e3cc43cd",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Just curious, was there a particular reason to inline this instead of calling a separate builtin like above?",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "524b1955_1be9f8ee",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Is it possible to assert the type of deferred_promises here? Does this path not require exception handling?",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365ba434_d80db972",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-09T13:42:37Z",
+      "side": 1,
+      "message": "Nit: Increment(inner_index)",
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
