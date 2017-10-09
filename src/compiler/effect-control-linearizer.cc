@@ -3593,82 +3593,159 @@ Node* EffectControlLinearizer::LowerLookupSigned32HashStorageIndex(Node* node) {
   Node* table = NodeProperties::GetValueInput(node, 0);
   Node* key = NodeProperties::GetValueInput(node, 1);
 
-  // See v8::internal::ComputeIntegerHash()
-  Node* hash = key;
-  hash = __ Int32Add(__ Word32Xor(hash, __ Int32Constant(0xffffffff)),
-                     __ Word32Shl(hash, __ Int32Constant(15)));
-  hash = __ Word32Xor(hash, __ Word32Shr(hash, __ Int32Constant(12)));
-  hash = __ Int32Add(hash, __ Word32Shl(hash, __ Int32Constant(2)));
-  hash = __ Word32Xor(hash, __ Word32Shr(hash, __ Int32Constant(4)));
-  hash = __ Int32Mul(hash, __ Int32Constant(2057));
-  hash = __ Word32Xor(hash, __ Word32Shr(hash, __ Int32Constant(16)));
-  hash = __ Word32And(hash, __ Int32Constant(0x3fffffff));
-  hash = ChangeUint32ToUintPtr(hash);
-
-  Node* number_of_buckets = ChangeSmiToIntPtr(__ LoadField(
-      AccessBuilder::ForOrderedHashTableBaseNumberOfBuckets(), table));
-  hash = __ WordAnd(hash, __ IntSub(number_of_buckets, __ IntPtrConstant(1)));
-  Node* first_entry = ChangeSmiToIntPtr(__ Load(
-      MachineType::TaggedSigned(), table,
-      __ IntAdd(__ WordShl(hash, __ IntPtrConstant(kPointerSizeLog2)),
-                __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset -
-                                  kHeapObjectTag))));
-
-  auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
+  Node* number_of_elements = ChangeSmiToIntPtr(__ LoadField(
+      AccessBuilder::ForOrderedHashTableBaseNumberOfElements(), table));
+  Node* number_of_deleted_elements = ChangeSmiToIntPtr(__ LoadField(
+      AccessBuilder::ForOrderedHashTableBaseNumberOfDeletedElements(), table));
+  Node* used_capacity =
+      __ IntAdd(number_of_elements, number_of_deleted_elements);
+  auto if_small = __ MakeLabel();
+  auto if_notsmall = __ MakeLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
-  __ Goto(&loop, first_entry);
-  __ Bind(&loop);
+
+  __ Branch(__ IntLessThan(used_capacity, __ IntPtrConstant(17)), &if_small,
+            &if_notsmall);
+
+  __ Bind(&if_small);
   {
-    Node* entry = loop.PhiAt(0);
-    Node* check =
-        __ WordEqual(entry, __ IntPtrConstant(OrderedHashTableBase::kNotFound));
-    __ GotoIf(check, &done, __ Int32Constant(-1));
+    Node* number_of_buckets = ChangeSmiToIntPtr(__ LoadField(
+        AccessBuilder::ForOrderedHashTableBaseNumberOfBuckets(), table));
+    Node* limit =
+        __ IntAdd(number_of_buckets,
+                  __ IntMul(used_capacity,
+                            __ IntPtrConstant(OrderedHashMap::kEntrySize)));
 
-    Node* entry_start = __ IntAdd(
-        __ IntMul(entry, __ IntPtrConstant(OrderedHashMap::kEntrySize)),
-        number_of_buckets);
-
-    Node* candidate_key = __ Load(
-        MachineType::AnyTagged(), table,
-        __ IntAdd(__ WordShl(entry_start, __ IntPtrConstant(kPointerSizeLog2)),
-                  __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset -
-                                    kHeapObjectTag)));
-
-    auto if_match = __ MakeLabel();
-    auto if_notmatch = __ MakeLabel();
-    auto if_notsmi = __ MakeDeferredLabel();
-    __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
-    __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
-              &if_notmatch);
-
-    __ Bind(&if_notsmi);
-    __ GotoIfNot(
-        __ WordEqual(__ LoadField(AccessBuilder::ForMap(), candidate_key),
-                     __ HeapNumberMapConstant()),
-        &if_notmatch);
-    __ Branch(__ Float64Equal(__ LoadField(AccessBuilder::ForHeapNumberValue(),
-                                           candidate_key),
-                              __ ChangeInt32ToFloat64(key)),
-              &if_match, &if_notmatch);
-
-    __ Bind(&if_match);
+    auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
+    __ Goto(&loop, number_of_buckets);
+    __ Bind(&loop);
     {
-      Node* index = ChangeIntPtrToInt32(__ IntAdd(
-          entry_start, __ IntPtrConstant(OrderedHashMap::kHashTableStartIndex +
-                                         OrderedHashMap::kValueOffset)));
-      __ Goto(&done, index);
+      Node* entry = loop.PhiAt(0);
+
+      Node* check = __ IntLessThan(entry, limit);
+      __ GotoIfNot(check, &done, __ Int32Constant(-1));
+
+      Node* candidate_key = __ Load(
+          MachineType::AnyTagged(), table,
+          __ IntAdd(__ WordShl(entry, __ IntPtrConstant(kPointerSizeLog2)),
+                    __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset -
+                                      kHeapObjectTag)));
+
+      auto if_match = __ MakeLabel();
+      auto if_notmatch = __ MakeLabel();
+      auto if_notsmi = __ MakeDeferredLabel();
+      __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
+      __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
+                &if_notmatch);
+
+      __ Bind(&if_notsmi);
+      __ GotoIfNot(
+          __ WordEqual(__ LoadField(AccessBuilder::ForMap(), candidate_key),
+                       __ HeapNumberMapConstant()),
+          &if_notmatch);
+      __ Branch(
+          __ Float64Equal(
+              __ LoadField(AccessBuilder::ForHeapNumberValue(), candidate_key),
+              __ ChangeInt32ToFloat64(key)),
+          &if_match, &if_notmatch);
+
+      __ Bind(&if_match);
+      {
+        Node* index = ChangeIntPtrToInt32(__ IntAdd(
+            entry, __ IntPtrConstant(OrderedHashMap::kHashTableStartIndex +
+                                     OrderedHashMap::kValueOffset)));
+        __ Goto(&done, index);
+      }
+
+      __ Bind(&if_notmatch);
+      {
+        Node* next_entry =
+            __ IntAdd(entry, __ IntPtrConstant(OrderedHashMap::kEntrySize));
+        __ Goto(&loop, next_entry);
+      }
     }
+  }
 
-    __ Bind(&if_notmatch);
+  __ Bind(&if_notsmall);
+  {
+    // See v8::internal::ComputeIntegerHash()
+    Node* hash = key;
+    hash = __ Int32Add(__ Word32Xor(hash, __ Int32Constant(0xffffffff)),
+                       __ Word32Shl(hash, __ Int32Constant(15)));
+    hash = __ Word32Xor(hash, __ Word32Shr(hash, __ Int32Constant(12)));
+    hash = __ Int32Add(hash, __ Word32Shl(hash, __ Int32Constant(2)));
+    hash = __ Word32Xor(hash, __ Word32Shr(hash, __ Int32Constant(4)));
+    hash = __ Int32Mul(hash, __ Int32Constant(2057));
+    hash = __ Word32Xor(hash, __ Word32Shr(hash, __ Int32Constant(16)));
+    hash = __ Word32And(hash, __ Int32Constant(0x3fffffff));
+    hash = ChangeUint32ToUintPtr(hash);
+
+    Node* number_of_buckets = ChangeSmiToIntPtr(__ LoadField(
+        AccessBuilder::ForOrderedHashTableBaseNumberOfBuckets(), table));
+    hash = __ WordAnd(hash, __ IntSub(number_of_buckets, __ IntPtrConstant(1)));
+    Node* first_entry = ChangeSmiToIntPtr(__ Load(
+        MachineType::TaggedSigned(), table,
+        __ IntAdd(__ WordShl(hash, __ IntPtrConstant(kPointerSizeLog2)),
+                  __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset -
+                                    kHeapObjectTag))));
+
+    auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
+    __ Goto(&loop, first_entry);
+    __ Bind(&loop);
     {
-      Node* next_entry = ChangeSmiToIntPtr(__ Load(
-          MachineType::TaggedSigned(), table,
+      Node* entry = loop.PhiAt(0);
+      Node* check = __ WordEqual(
+          entry, __ IntPtrConstant(OrderedHashTableBase::kNotFound));
+      __ GotoIf(check, &done, __ Int32Constant(-1));
+
+      Node* entry_start = __ IntAdd(
+          __ IntMul(entry, __ IntPtrConstant(OrderedHashMap::kEntrySize)),
+          number_of_buckets);
+
+      Node* candidate_key = __ Load(
+          MachineType::AnyTagged(), table,
           __ IntAdd(
               __ WordShl(entry_start, __ IntPtrConstant(kPointerSizeLog2)),
-              __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset +
-                                OrderedHashMap::kChainOffset * kPointerSize -
-                                kHeapObjectTag))));
-      __ Goto(&loop, next_entry);
+              __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset -
+                                kHeapObjectTag)));
+
+      auto if_match = __ MakeLabel();
+      auto if_notmatch = __ MakeLabel();
+      auto if_notsmi = __ MakeDeferredLabel();
+      __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
+      __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
+                &if_notmatch);
+
+      __ Bind(&if_notsmi);
+      __ GotoIfNot(
+          __ WordEqual(__ LoadField(AccessBuilder::ForMap(), candidate_key),
+                       __ HeapNumberMapConstant()),
+          &if_notmatch);
+      __ Branch(
+          __ Float64Equal(
+              __ LoadField(AccessBuilder::ForHeapNumberValue(), candidate_key),
+              __ ChangeInt32ToFloat64(key)),
+          &if_match, &if_notmatch);
+
+      __ Bind(&if_match);
+      {
+        Node* index = ChangeIntPtrToInt32(
+            __ IntAdd(entry_start,
+                      __ IntPtrConstant(OrderedHashMap::kHashTableStartIndex +
+                                        OrderedHashMap::kValueOffset)));
+        __ Goto(&done, index);
+      }
+
+      __ Bind(&if_notmatch);
+      {
+        Node* next_entry = ChangeSmiToIntPtr(__ Load(
+            MachineType::TaggedSigned(), table,
+            __ IntAdd(
+                __ WordShl(entry_start, __ IntPtrConstant(kPointerSizeLog2)),
+                __ IntPtrConstant(OrderedHashMap::kHashTableStartOffset +
+                                  OrderedHashMap::kChainOffset * kPointerSize -
+                                  kHeapObjectTag))));
+        __ Goto(&loop, next_entry);
+      }
     }
   }
 
