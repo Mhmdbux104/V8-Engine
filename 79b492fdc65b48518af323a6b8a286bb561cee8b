@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfbefaa2_f48e7843",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3427,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-09T16:37:20Z",
+      "side": 1,
+      "message": "Can you add an early return to the above if block and remove the else block?",
+      "revId": "79b492fdc65b48518af323a6b8a286bb561cee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
