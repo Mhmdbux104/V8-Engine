@@ -20,7 +20,7 @@ const bool kGuardRegionsSupported = false;
 #endif
 
 inline bool EnableGuardRegions() {
-  return FLAG_wasm_guard_pages && kGuardRegionsSupported &&
+  return FLAG_wasm_trap_handler && kGuardRegionsSupported &&
          !FLAG_experimental_wasm_threads;
 }
 
