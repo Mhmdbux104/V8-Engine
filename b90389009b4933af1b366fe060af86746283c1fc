@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ec87b5a_9d4a85e7",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2017-10-09T12:00:55Z",
+      "side": 1,
+      "message": "Nit: I think checkout_win is slightly better here (think cross compiling for win on Linux)",
+      "revId": "b90389009b4933af1b366fe060af86746283c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfea894_3867354a",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2017-10-09T12:00:55Z",
+      "side": 1,
+      "message": "Nit: remove this line, it\u0027s outdated",
+      "revId": "b90389009b4933af1b366fe060af86746283c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
