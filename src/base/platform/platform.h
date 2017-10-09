@@ -205,6 +205,10 @@ class V8_BASE_EXPORT OS {
   // Release part of a reserved address range.
   static bool ReleasePartialRegion(void* address, size_t size);
 
+  static bool WriteProtect(void* address, size_t size);
+
+  static bool WriteUnprotect(void* address, size_t size);
+
   static bool HasLazyCommits();
 
   // Sleep for a specified time interval.

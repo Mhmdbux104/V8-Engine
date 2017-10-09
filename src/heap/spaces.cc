@@ -1393,6 +1393,17 @@ bool PagedSpace::SetUp() { return true; }
 
 bool PagedSpace::HasBeenSetUp() { return true; }
 
+void PagedSpace::WriteProtect() {
+  for (Page* page : *this) {
+    base::OS::WriteProtect(page->address(), page->size());
+  }
+}
+
+void PagedSpace::WriteUnprotect() {
+  for (Page* page : *this) {
+    base::OS::WriteUnprotect(page->address(), page->size());
+  }
+}
 
 void PagedSpace::TearDown() {
   for (auto it = begin(); it != end();) {
