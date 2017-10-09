@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b727da_67b569d5",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-09T11:22:26Z",
+      "side": 1,
+      "message": "nit: indent for 80 char limit... also below",
+      "range": {
+        "startLine": 585,
+        "startChar": 74,
+        "endLine": 585,
+        "endChar": 100
+      },
+      "revId": "0f4a63f83093bc921e2ecc4f0188a681acab75db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe7e645_8ed2d815",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-09T11:22:26Z",
+      "side": 1,
+      "message": "please add:\narch !\u003d x64 or deopt_fuzzer\n\nLike that the tests will be skipped when using the deoopt fuzzer itself.",
+      "range": {
+        "startLine": 661,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 13
+      },
+      "revId": "0f4a63f83093bc921e2ecc4f0188a681acab75db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
