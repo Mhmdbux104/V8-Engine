@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06dc3123_2208f31c",
+        "filename": ".git-blame-ignore-revs",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-09T13:32:23Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/v8/v8/+/e89ec1aa0aaaba68c8730f15c3b24472aa546088 does not resolve to a valid commit.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "a4f8e7fc1481ca1235b8fff66a2402c19abd515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
