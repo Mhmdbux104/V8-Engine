@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a6ed6208_3417f316",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3426,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-09T18:48:23Z",
+      "side": 1,
+      "message": "Could you please explain in more details why it\u0027s important?\nAs far as I understand the order here can affect async stacks provided by inspector if embedder would like to implement async stacks by itself and call asyncStack* API on promise hooks but in this case we probably should add additional flag into setAsyncCallStackDepth protocol method - \u0027dontTrackPromises\u0027 and if it is passed - don\u0027t call debugger hook here.",
+      "revId": "79b492fdc65b48518af323a6b8a286bb561cee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfbefaa2_f48e7843",
         "filename": "src/isolate.cc",
         "patchSetId": 1
