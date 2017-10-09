@@ -214,6 +214,7 @@ class Logger : public CodeEventListener {
   void CurrentTimeEvent();
 
   void TimerEvent(StartEnd se, const char* name);
+  void TimerEvent(const char* name);
 
   static void EnterExternal(Isolate* isolate);
   static void LeaveExternal(Isolate* isolate);

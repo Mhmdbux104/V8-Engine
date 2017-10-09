@@ -125,6 +125,42 @@ static const char* StrNStr(const char* s1, const char* s2, int n) {
   return found != NULL ? s1 + (found - str.start()) : NULL;
 }
 
+// Look for a log line which starts with {prefix} and ends with {suffix}.
+static const char* FindLogLine(i::Vector<const char>* log, const char* prefix,
+                               const char* suffix) {
+  const char* start = log->start();
+  int length = log->length();
+  size_t prefixLength = strlen(prefix);
+  // Loop through the input until we find /{prefix}[^\n]+{suffix}/.
+  while (start < log->start() + length) {
+    const char* prefixResult = StrNStr(start, prefix, length);
+    if (!prefixResult) return NULL;
+    const char* suffixResult = StrNStr(prefixResult, suffix, length);
+    if (!suffixResult) return NULL;
+    // Check that there are no newlines in between the {prefix} and the {suffix}
+    // results.
+    const char* newlineResult = StrNStr(prefixResult, "\n", length);
+    if (!newlineResult) return prefixResult;
+    if (newlineResult > suffixResult) return prefixResult;
+    start = prefixResult + prefixLength;
+  }
+  return NULL;
+}
+
+TEST(FindLogLine) {
+  i::Vector<const char> log(
+      "prefix1, stuff,   suffix1\n"
+      "prefix2, stuff\n, suffix2\n"
+      "prefix3suffix3\n"
+      "prefix4 suffix4");
+  CHECK(FindLogLine(&log, "prefix1", "suffix1"));
+  CHECK(FindLogLine(&log, "prefix1", "suffix1"));
+  CHECK(!FindLogLine(&log, "prefix2", "suffix2"));
+  CHECK(!FindLogLine(&log, "prefix1", "suffix2"));
+  CHECK(!FindLogLine(&log, "prefix1", "suffix3"));
+  CHECK(FindLogLine(&log, "prefix3", "suffix3"));
+  CHECK(FindLogLine(&log, "prefix4", "suffix4"));
+}
 
 // BUG(913). Need to implement support for profiling multiple VM threads.
 #if 0
@@ -376,11 +412,9 @@ TEST(LogCallbacks) {
     ObjMethod1_entry = *FUNCTION_ENTRYPOINT_ADDRESS(ObjMethod1_entry);
 #endif
     i::EmbeddedVector<char, 100> ref_data;
-    i::SNPrintF(ref_data,
-                "code-creation,Callback,-2,-1,0x%" V8PRIxPTR ",1,\"method1\"",
+    i::SNPrintF(ref_data, ",0x%" V8PRIxPTR ",1,\"method1\"",
                 reinterpret_cast<intptr_t>(ObjMethod1_entry));
-
-    CHECK(StrNStr(log.start(), ref_data.start(), log.length()));
+    CHECK(FindLogLine(&log, "code-creation,Callback,-2,", ref_data.start()));
     log.Dispose();
   }
   isolate->Dispose();
@@ -429,30 +463,30 @@ TEST(LogAccessorCallbacks) {
     Prop1Getter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(Prop1Getter_entry);
 #endif
     EmbeddedVector<char, 100> prop1_getter_record;
-    i::SNPrintF(prop1_getter_record,
-                "code-creation,Callback,-2,-1,0x%" V8PRIxPTR ",1,\"get prop1\"",
+    i::SNPrintF(prop1_getter_record, ",0x%" V8PRIxPTR ",1,\"get prop1\"",
                 reinterpret_cast<intptr_t>(Prop1Getter_entry));
-    CHECK(StrNStr(log.start(), prop1_getter_record.start(), log.length()));
+    CHECK(FindLogLine(&log, "code-creation,Callback,-2,",
+                      prop1_getter_record.start()));
 
     Address Prop1Setter_entry = reinterpret_cast<Address>(Prop1Setter);
 #if USES_FUNCTION_DESCRIPTORS
     Prop1Setter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(Prop1Setter_entry);
 #endif
     EmbeddedVector<char, 100> prop1_setter_record;
-    i::SNPrintF(prop1_setter_record,
-                "code-creation,Callback,-2,-1,0x%" V8PRIxPTR ",1,\"set prop1\"",
+    i::SNPrintF(prop1_setter_record, ",0x%" V8PRIxPTR ",1,\"set prop1\"",
                 reinterpret_cast<intptr_t>(Prop1Setter_entry));
-    CHECK(StrNStr(log.start(), prop1_setter_record.start(), log.length()));
+    CHECK(FindLogLine(&log, "code-creation,Callback,-2,",
+                      prop1_setter_record.start()));
 
     Address Prop2Getter_entry = reinterpret_cast<Address>(Prop2Getter);
 #if USES_FUNCTION_DESCRIPTORS
     Prop2Getter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(Prop2Getter_entry);
 #endif
     EmbeddedVector<char, 100> prop2_getter_record;
-    i::SNPrintF(prop2_getter_record,
-                "code-creation,Callback,-2,-1,0x%" V8PRIxPTR ",1,\"get prop2\"",
+    i::SNPrintF(prop2_getter_record, ",0x%" V8PRIxPTR ",1,\"get prop2\"",
                 reinterpret_cast<intptr_t>(Prop2Getter_entry));
-    CHECK(StrNStr(log.start(), prop2_getter_record.start(), log.length()));
+    CHECK(FindLogLine(&log, "code-creation,Callback,-2,",
+                      prop2_getter_record.start()));
     log.Dispose();
   }
   isolate->Dispose();
