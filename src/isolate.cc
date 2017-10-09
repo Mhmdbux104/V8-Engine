@@ -54,6 +54,7 @@
 #include "src/visitors.h"
 #include "src/vm-state-inl.h"
 #include "src/wasm/compilation-manager.h"
+#include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/zone/accounting-allocator.h"
 
@@ -2631,6 +2632,13 @@ Isolate::~Isolate() {
   simulator_i_cache_ = nullptr;
   simulator_redirection_ = nullptr;
 #endif
+
+  if (wasm_empty_guard_region_ != nullptr) {
+    DCHECK(array_buffer_allocator());
+    array_buffer_allocator()->Free(
+        wasm_empty_guard_region_, wasm::GuardRegionSize(),
+        v8::ArrayBuffer::Allocator::AllocationMode::kReservation);
+  }
 }
 
 
@@ -3731,6 +3739,16 @@ void Isolate::PrintWithTimestamp(const char* format, ...) {
   va_start(arguments, format);
   base::OS::VPrint(format, arguments);
   va_end(arguments);
+}
+
+void* Isolate::GetWasmEmptyGuardRegionOrCreateIfNeeded() {
+  DCHECK(array_buffer_allocator());
+
+  if (wasm_empty_guard_region_ == nullptr) {
+    wasm_empty_guard_region_ =
+        array_buffer_allocator()->Reserve(wasm::GuardRegionSize());
+  }
+  return wasm_empty_guard_region_;
 }
 
 bool StackLimitCheck::JsHasOverflowed(uintptr_t gap) const {

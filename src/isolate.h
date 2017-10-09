@@ -1237,6 +1237,10 @@ class Isolate {
     return wasm_compilation_manager_.get();
   }
 
+  void* wasm_empty_guard_region() const { return wasm_empty_guard_region_; }
+
+  void* GetWasmEmptyGuardRegionOrCreateIfNeeded();
+
   const AstStringConstants* ast_string_constants() const {
     return ast_string_constants_;
   }
@@ -1598,6 +1602,8 @@ class Isolate {
   CancelableTaskManager* cancelable_task_manager_;
 
   std::unique_ptr<wasm::CompilationManager> wasm_compilation_manager_;
+
+  void* wasm_empty_guard_region_ = nullptr;
 
   debug::ConsoleDelegate* console_delegate_ = nullptr;
 
