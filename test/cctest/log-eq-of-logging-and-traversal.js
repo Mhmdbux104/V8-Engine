@@ -170,6 +170,8 @@ function RunTest() {
   return [equal, comparison];
 }
 
+
+console.log(_log);
 var result = RunTest();
 if (typeof result !== "string") {
   var out = [];
