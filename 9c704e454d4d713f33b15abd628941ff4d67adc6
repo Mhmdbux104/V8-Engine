@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "83b63918_b27d13e8",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-09T17:23:29Z",
+      "side": 1,
+      "message": "I meant that it takes a Label argument. The name \"bigint\" for the label wasn\u0027t immediately clear to me as meaning it\u0027ll jump to that in case of bigint (though it could be that I\u0027m just missing some background in this code).",
+      "parentUuid": "1dc3e5a6_5f6292c4",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "703f782f_c9e26eac",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -256,6 +274,24 @@
       "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d3b231_97100b76",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-09T17:23:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c7158bd_5fbad3a2",
+      "revId": "9c704e454d4d713f33b15abd628941ff4d67adc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
