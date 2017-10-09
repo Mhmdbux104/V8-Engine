@@ -22,6 +22,30 @@
       "revId": "a4f8e7fc1481ca1235b8fff66a2402c19abd515e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7a536a_5dc776d7",
+        "filename": ".git-blame-ignore-revs",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-09T14:03:38Z",
+      "side": 1,
+      "message": "That was local. Updated to what has landed.",
+      "parentUuid": "06dc3123_2208f31c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "a4f8e7fc1481ca1235b8fff66a2402c19abd515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
