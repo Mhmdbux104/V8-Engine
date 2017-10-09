@@ -607,6 +607,9 @@ CPU::CPU()
 
 #elif V8_HOST_ARCH_ARM64
 
+#ifdef V8_OS_FUCHSIA
+// TODO(fuchsia): Populate implementer, variant and part numbers.
+#else   // !V8_OS_FUCHSIA
   CPUInfo cpu_info;
 
   // Extract implementor from the "CPU implementer" field.
@@ -640,6 +643,7 @@ CPU::CPU()
     }
     delete[] part;
   }
+#endif  // !V8_OS_FUCHSIA
 
 #elif V8_HOST_ARCH_PPC
 
