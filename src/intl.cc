@@ -368,7 +368,11 @@ const char* ICUTimezoneCache::LocalTimezone(double time_ms) {
 
 icu::TimeZone* ICUTimezoneCache::GetTimeZone() {
   if (timezone_ == nullptr) {
-    timezone_ = icu::TimeZone::createDefault();
+    // By default ICU caches TZ info globaly once per app run which prevents us
+    // from detecting changes in long-living pre-spawned processes. We force
+    // re-detection of host's TZ during isolate creation to solve that.
+    timezone_ = icu::TimeZone::detectHostTimeZone();
+    if (timezone_) icu::TimeZone::setDefault(*timezone_);
   }
   return timezone_;
 }
