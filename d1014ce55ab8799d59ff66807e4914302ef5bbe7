@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46653a37_d09a1feb",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-09T08:28:05Z",
+      "side": 1,
+      "message": "Isn\u0027t this exactly the same computation as before, just with more operations, and using double instead of int values? Note that MB\u003d\u003d1000000.\nWas there anything wrong with the current implementation? It seems to be faster and simpler than the new one.\nMaybe just add one or two lines of comment to explain the units used there.",
+      "revId": "d1014ce55ab8799d59ff66807e4914302ef5bbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca13e89_62bd004e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-09T08:28:05Z",
+      "side": 1,
+      "message": "Also this computation can be done in the integer range directly.",
+      "revId": "d1014ce55ab8799d59ff66807e4914302ef5bbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
