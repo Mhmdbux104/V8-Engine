@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9405b030_a69e5089",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-10-09T19:04:34Z",
+      "side": 1,
+      "message": "MB is actually not 1000000. It is defined precisely in globals as 1024*1024. But I guess with buckets, it might not be useful to pay the cost to be that exact.",
+      "parentUuid": "46653a37_d09a1feb",
+      "revId": "d1014ce55ab8799d59ff66807e4914302ef5bbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aca13e89_62bd004e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d1014ce55ab8799d59ff66807e4914302ef5bbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e4f903_10fb2529",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-10-09T19:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca13e89_62bd004e",
+      "revId": "d1014ce55ab8799d59ff66807e4914302ef5bbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
