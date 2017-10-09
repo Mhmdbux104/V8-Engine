@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a122ad5c_25a582a8",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-09T13:29:19Z",
+      "side": 0,
+      "message": "How were these checked out into this location? Checked out manually, via some hook or were present in the repository itself?",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "b90389009b4933af1b366fe060af86746283c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
