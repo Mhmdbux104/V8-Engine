@@ -84,7 +84,8 @@ Segment* AccountingAllocator::GetSegment(size_t bytes) {
 Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
   void* memory = malloc(bytes);
   if (memory == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) manager->OnCriticalMemoryPressure();
     memory = malloc(bytes);
   }
   if (memory != nullptr) {
