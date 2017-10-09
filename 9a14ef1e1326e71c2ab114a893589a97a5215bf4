@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "272d7d69_beb1b289",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-09T12:01:42Z",
+      "side": 1,
+      "message": "usually we do either:\nfunction foo(\n    param1, param2, ...\n\nor\nfunction foo(param1,\n             param2,\n\nor\nfunction foo(\n    param1,\n    param2,\n    ...",
+      "revId": "9a14ef1e1326e71c2ab114a893589a97a5215bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
