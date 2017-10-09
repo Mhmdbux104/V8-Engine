@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d8690ed4_8ca6f8c0",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2852,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-09T11:26:01Z",
+      "side": 1,
+      "message": "I do not think you really need to push the flags here, but I guess this is safer.",
+      "range": {
+        "startLine": 2852,
+        "startChar": 4,
+        "endLine": 2852,
+        "endChar": 16
+      },
+      "revId": "0f4a63f83093bc921e2ecc4f0188a681acab75db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9b727da_67b569d5",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 5
@@ -13,6 +36,29 @@
       "writtenOn": "2017-10-09T11:22:26Z",
       "side": 1,
       "message": "nit: indent for 80 char limit... also below",
+      "range": {
+        "startLine": 585,
+        "startChar": 74,
+        "endLine": 585,
+        "endChar": 100
+      },
+      "revId": "0f4a63f83093bc921e2ecc4f0188a681acab75db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ab9363_800ef642",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-09T11:26:01Z",
+      "side": 1,
+      "message": "Max 80 columns, please. Also, spaces around \u003d.",
       "range": {
         "startLine": 585,
         "startChar": 74,
