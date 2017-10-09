@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2ace52_bceca439",
+        "filename": "src/counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2017-10-09T22:51:02Z",
+      "side": 1,
+      "message": "Are you sure that you need 100 buckets, or would 50 suffice?  The range of [1, 10000] is not very large, so I would expect 100 buckets to be overkill.  Note that buckets are spaced exponentially rather than linearly, so you\u0027ll get very fine-grained resolution for the low end of the histogram, and less fine-grained for the high end.  You can view chrome://histograms/V8.WasmLazyCompilationThroughput in a local build to see the exact boundaries, or otherwise locally play with the base/metrics/histogram.cc code to get a feel for the bucket spacing.",
+      "range": {
+        "startLine": 1036,
+        "startChar": 12,
+        "endLine": 1036,
+        "endChar": 15
+      },
+      "revId": "2cabdc2b714bfa8d5537d2694efbb65e5be56732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
