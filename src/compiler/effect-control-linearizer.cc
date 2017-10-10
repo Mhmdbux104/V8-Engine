@@ -88,6 +88,9 @@ void ConnectUnreachableToEnd(Node* effect, Node* control, JSGraph* jsgraph) {
   NodeProperties::MergeControlToEnd(graph, common, throw_node);
 }
 
+// To handle dead code, it is important that UpdateEffectPhi() is only executed
+// after the control inputs and the normal phis of the corresponding block have
+// been processed.
 void UpdateEffectPhi(Node* node, BasicBlock* block,
                      BlockEffectControlMap* block_effects, JSGraph* jsgraph) {
   // Update all inputs to an effect phi with the effects from the given
@@ -98,11 +101,11 @@ void UpdateEffectPhi(Node* node, BasicBlock* block,
   for (int i = 0; i < node->op()->EffectInputCount(); i++) {
     Node* input = node->InputAt(i);
     BasicBlock* predecessor = block->PredecessorAt(static_cast<size_t>(i));
-    const BlockEffectControlData& block_effect =
-        block_effects->For(predecessor, block);
-    Node* effect = block_effect.current_effect;
-    if (block_effect.dead) {
-      ConnectUnreachableToEnd(effect, block_effect.current_control, jsgraph);
+    BlockEffectControlData* block_effect =
+        &block_effects->For(predecessor, block);
+    Node* effect = block_effect->current_effect;
+    if (block_effect->dead) {
+      ConnectUnreachableToEnd(effect, block_effect->current_control, jsgraph);
       effect = jsgraph->Dead();
       Node* merge = NodeProperties::GetControlInput(node);
       NodeProperties::ReplaceControlInput(merge, jsgraph->Dead(), i);
