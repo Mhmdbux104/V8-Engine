@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "db50c4a4_e3099a7a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3426,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-10-10T04:26:04Z",
+      "side": 1,
+      "message": "\u003e but in this case we probably should add additional flag into setAsyncCallStackDepth protocol method - \u0027dontTrackPromises\u0027 and if it is passed - don\u0027t call debugger hook here.\n\nYes, that’s one alternative.\n\nThe reason I went with this approach is basically just personal experience from async stuff tracking in Node, which is that you basically always want everything to happen in mirrored order around an async task, even if those things do not interact (yet) or you don’t see how they’d interact.",
+      "parentUuid": "a6ed6208_3417f316",
+      "revId": "79b492fdc65b48518af323a6b8a286bb561cee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfbefaa2_f48e7843",
         "filename": "src/isolate.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-09T16:37:20Z",
       "side": 1,
       "message": "Can you add an early return to the above if block and remove the else block?",
+      "revId": "79b492fdc65b48518af323a6b8a286bb561cee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdb47be_88cd31a9",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3427,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-10-10T04:26:04Z",
+      "side": 1,
+      "message": "done – although I think it might be a bit less immediately obvious that the cases are mirroring each other now?",
+      "parentUuid": "dfbefaa2_f48e7843",
       "revId": "79b492fdc65b48518af323a6b8a286bb561cee8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
