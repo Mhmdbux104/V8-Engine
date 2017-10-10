@@ -220,13 +220,10 @@ Reduction DeadCodeElimination::ReduceEffectNode(Node* node) {
     Node* control = node->op()->ControlInputCount() == 1
                         ? NodeProperties::GetControlInput(node, 0)
                         : graph()->start();
-    node->TrimInputCount(0);
-    node->AppendInput(graph()->zone(), effect);
-    node->AppendInput(graph()->zone(), control);
+    Node* unreachable =
+        graph()->NewNode(common()->Unreachable(), effect, control);
     ReplaceWithValue(node, dead_value(), node, control);
-    NodeProperties::RemoveType(node);
-    NodeProperties::ChangeOp(node, common()->Unreachable());
-    return Changed(node);
+    return Replace(unreachable);
   }
 
   return NoChange();
