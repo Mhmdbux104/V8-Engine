@@ -36,7 +36,8 @@ template <typename T>
 T* NewArray(size_t size) {
   T* result = new (std::nothrow) T[size];
   if (result == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) manager->OnCriticalMemoryPressure();
     result = new (std::nothrow) T[size];
     if (result == nullptr) FatalProcessOutOfMemory("NewArray");
   }

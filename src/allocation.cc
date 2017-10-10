@@ -46,7 +46,8 @@ void* AlignedAllocInternal(size_t size, size_t alignment) {
 void* Malloced::New(size_t size) {
   void* result = malloc(size);
   if (result == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) manager->OnCriticalMemoryPressure();
     result = malloc(size);
     if (result == nullptr) {
       V8::FatalProcessOutOfMemory("Malloced operator new");
@@ -85,7 +86,8 @@ void* AlignedAlloc(size_t size, size_t alignment) {
   DCHECK(base::bits::IsPowerOfTwo(alignment));
   void* ptr = AlignedAllocInternal(size, alignment);
   if (ptr == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) manager->OnCriticalMemoryPressure();
     ptr = AlignedAllocInternal(size, alignment);
     if (ptr == nullptr) {
       V8::FatalProcessOutOfMemory("AlignedAlloc");
@@ -109,7 +111,13 @@ void AlignedFree(void *ptr) {
 VirtualMemory::VirtualMemory() : address_(nullptr), size_(0) {}
 
 VirtualMemory::VirtualMemory(size_t size, void* hint)
-    : address_(base::OS::ReserveRegion(size, hint)), size_(size) {
+    : address_(nullptr), size_(size) {
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    address_ = manager->ReserveRegion(size, hint);
+  } else {
+    address_ = base::OS::ReserveRegion(size, hint);
+  }
 #if defined(LEAK_SANITIZER)
   __lsan_register_root_region(address_, size_);
 #endif
@@ -117,7 +125,12 @@ VirtualMemory::VirtualMemory(size_t size, void* hint)
 
 VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
     : address_(nullptr), size_(0) {
-  address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    address_ = manager->ReserveAlignedRegion(size, alignment, hint, &size_);
+  } else {
+    address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  }
 #if defined(LEAK_SANITIZER)
   __lsan_register_root_region(address_, size_);
 #endif
@@ -125,7 +138,13 @@ VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    bool result = base::OS::ReleaseRegion(address(), size());
+    bool result;
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) {
+      result = manager->ReleaseRegion(address(), size());
+    } else {
+      result = base::OS::ReleaseRegion(address(), size());
+    }
     DCHECK(result);
     USE(result);
   }
@@ -138,12 +157,26 @@ void VirtualMemory::Reset() {
 
 bool VirtualMemory::Commit(void* address, size_t size, bool is_executable) {
   CHECK(InVM(address, size));
-  return base::OS::CommitRegion(address, size, is_executable);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    result = manager->CommitRegion(address, size, is_executable);
+  } else {
+    result = base::OS::CommitRegion(address, size, is_executable);
+  }
+  return result;
 }
 
 bool VirtualMemory::Uncommit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  return base::OS::UncommitRegion(address, size);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    result = manager->UncommitRegion(address, size);
+  } else {
+    result = base::OS::UncommitRegion(address, size);
+  }
+  return result;
 }
 
 bool VirtualMemory::Guard(void* address) {
@@ -166,9 +199,15 @@ size_t VirtualMemory::ReleasePartial(void* free_start) {
   __lsan_unregister_root_region(address_, size_);
   __lsan_register_root_region(address_, size_ - free_size);
 #endif
-  const bool result = base::OS::ReleasePartialRegion(free_start, free_size);
-  USE(result);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    result = manager->ReleasePartialRegion(free_start, free_size);
+  } else {
+    result = base::OS::ReleasePartialRegion(free_start, free_size);
+  }
   DCHECK(result);
+  USE(result);
   size_ -= free_size;
   return free_size;
 }
@@ -181,9 +220,15 @@ void VirtualMemory::Release() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-  bool result = base::OS::ReleaseRegion(address, size);
-  USE(result);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    result = manager->ReleaseRegion(address, size);
+  } else {
+    result = base::OS::ReleaseRegion(address, size);
+  }
   DCHECK(result);
+  USE(result);
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {
@@ -200,7 +245,8 @@ bool AllocVirtualMemory(size_t size, void* hint, VirtualMemory* result) {
     return true;
   }
 
-  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) manager->OnCriticalMemoryPressure();
   VirtualMemory second_try(size, hint);
   result->TakeControl(&second_try);
   return result->IsReserved();
@@ -214,7 +260,8 @@ bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
     return true;
   }
 
-  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) manager->OnCriticalMemoryPressure();
   VirtualMemory second_try(size, alignment, hint);
   result->TakeControl(&second_try);
   return result->IsReserved();
@@ -228,6 +275,9 @@ struct RNGInitializer {
     int64_t random_seed = FLAG_random_seed;
     if (random_seed) {
       rng->SetSeed(random_seed);
+      // Set the embedder's RNG seed as well.
+      MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+      if (manager != nullptr) manager->SetRandomMmapAddrSeed(random_seed);
     }
   }
 };
@@ -240,9 +290,15 @@ static base::LazyInstance<base::RandomNumberGenerator, RNGInitializer>::type
 void* GetRandomMmapAddr() {
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
     defined(THREAD_SANITIZER)
-  // Dynamic tools do not support custom mmap addresses.
-  return NULL;
+  // Dynamic tools don't work with custom mmap addresses.
+  // TODO(bbudge) Remove this when we override GetRandomMmapAddr in Chromium,
+  // which generates ranges that do work.
+  return nullptr;
 #endif
+
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) return manager->GetRandomMmapAddr();
+
   uintptr_t raw_addr;
   random_number_generator.Pointer()->NextBytes(&raw_addr, sizeof(raw_addr));
 #if V8_OS_POSIX
