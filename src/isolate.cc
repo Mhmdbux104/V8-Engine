@@ -431,6 +431,7 @@ class FrameArrayBuilder {
         // Handle a WASM compiled frame.
         //====================================================================
         const auto& summary = summ.AsWasmCompiled();
+        if (summary.code()->kind() != wasm::WasmCode::Function) continue;
         Handle<WasmInstanceObject> instance = summary.wasm_instance();
         int flags = 0;
         if (instance->compiled_module()->is_asm_js()) {
@@ -443,9 +444,8 @@ class FrameArrayBuilder {
         }
 
         elements_ = FrameArray::AppendWasmFrame(
-            elements_, instance, summary.function_index(),
-            Handle<AbstractCode>::cast(summary.code()), summary.code_offset(),
-            flags);
+            elements_, instance, summary.function_index(), summary.code(),
+            summary.code_offset(), flags);
       } else if (summ.IsWasmInterpreted()) {
         //====================================================================
         // Handle a WASM interpreted frame.
@@ -455,8 +455,8 @@ class FrameArrayBuilder {
         int flags = FrameArray::kIsWasmInterpretedFrame;
         DCHECK(!instance->compiled_module()->is_asm_js());
         elements_ = FrameArray::AppendWasmFrame(
-            elements_, instance, summary.function_index(),
-            Handle<AbstractCode>::null(), summary.byte_offset(), flags);
+            elements_, instance, summary.function_index(), nullptr,
+            summary.byte_offset(), flags);
       }
     }
   }
@@ -3724,6 +3724,8 @@ void Isolate::PrintWithTimestamp(const char* format, ...) {
   base::OS::VPrint(format, arguments);
   va_end(arguments);
 }
+
+wasm::WasmHeap* Isolate::wasm_heap() { return &wasm_heap_; }
 
 bool StackLimitCheck::JsHasOverflowed(uintptr_t gap) const {
   StackGuard* stack_guard = isolate_->stack_guard();

@@ -86,7 +86,8 @@ struct SmiIndex {
 class TurboAssembler : public Assembler {
  public:
   TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                 CodeObjectRequired create_code_object);
+                 CodeObjectRequired create_code_object,
+                 bool far_code_calls = false);
 
   void set_has_frame(bool value) { has_frame_ = value; }
   bool has_frame() const { return has_frame_; }
@@ -441,6 +442,9 @@ class TurboAssembler : public Assembler {
                      Register exclusion2 = no_reg,
                      Register exclusion3 = no_reg);
 
+  bool far_code_calls() const { return far_code_calls_; }
+  void set_far_code_calls(bool value) { far_code_calls_ = value; }
+
  protected:
   static const int kSmiShift = kSmiTagSize + kSmiShiftSize;
   int smi_count = 0;
@@ -459,6 +463,7 @@ class TurboAssembler : public Assembler {
   // This handle will be patched with the code object on installation.
   Handle<HeapObject> code_object_;
   Isolate* const isolate_;
+  bool far_code_calls_;
 };
 
 // MacroAssembler implements a collection of frequently used macros.
