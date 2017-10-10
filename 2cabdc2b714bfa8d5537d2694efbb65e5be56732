@@ -22,6 +22,30 @@
       "revId": "2cabdc2b714bfa8d5537d2694efbb65e5be56732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f29cb9_9c54285a",
+        "filename": "src/counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-10-10T19:37:26Z",
+      "side": 1,
+      "message": "Done. Reduced to 50. The maximum size is 1.5MB/s and that is at the top near 10MB/s range which would be very rare anyways. So, 50 should be good enough.",
+      "parentUuid": "6d2ace52_bceca439",
+      "range": {
+        "startLine": 1036,
+        "startChar": 12,
+        "endLine": 1036,
+        "endChar": 15
+      },
+      "revId": "2cabdc2b714bfa8d5537d2694efbb65e5be56732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
