@@ -3415,10 +3415,21 @@ void Isolate::SetPromiseHook(PromiseHook hook) {
 
 void Isolate::RunPromiseHook(PromiseHookType type, Handle<JSPromise> promise,
                              Handle<Object> parent) {
+  if (type == PromiseHookType::kAfter) {
+    // Run the debug promise hook and the API promise hook in the reverse order
+    // of the kBefore hook for the kAfter hook.
+    // This makes sure that async tasks are properly nested if an embedder
+    // employs its own tracking of asynchronous tasks.
+    if (promise_hook_ != nullptr)
+      promise_hook_(type, v8::Utils::PromiseToLocal(promise),
+                    v8::Utils::ToLocal(parent));
+    if (debug()->is_active()) debug()->RunPromiseHook(type, promise, parent);
+    return;
+  }
   if (debug()->is_active()) debug()->RunPromiseHook(type, promise, parent);
-  if (promise_hook_ == nullptr) return;
-  promise_hook_(type, v8::Utils::PromiseToLocal(promise),
-                v8::Utils::ToLocal(parent));
+  if (promise_hook_ != nullptr)
+    promise_hook_(type, v8::Utils::PromiseToLocal(promise),
+                  v8::Utils::ToLocal(parent));
 }
 
 void Isolate::SetPromiseRejectCallback(PromiseRejectCallback callback) {
