@@ -611,6 +611,8 @@ void Heap::GarbageCollectionPrologue() {
     retainer_.clear();
     retaining_root_.clear();
   }
+
+  code_space_->WriteProtectAndUnprotect();
 }
 
 size_t Heap::SizeOfObjects() {

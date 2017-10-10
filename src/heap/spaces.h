@@ -2187,6 +2187,9 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
   Address ComputeLimit(Address start, Address end, size_t size_in_bytes);
   void SetAllocationInfo(Address top, Address limit);
 
+  void WriteProtectAndUnprotect();
+  void WriteUnprotect();
+
  private:
   // Set space allocation info.
   void SetTopAndLimit(Address top, Address limit) {
