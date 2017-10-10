@@ -331,7 +331,6 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   const bool enable_guard_regions = old_buffer.is_null()
                                         ? trap_handler::UseTrapHandler()
                                         : old_buffer->has_guard_region();
-
   const uint32_t size_increase = pages * WasmModule::kPageSize;
   const uint32_t new_size = old_size + size_increase;
   if (enable_guard_regions && old_size != 0) {
@@ -340,6 +339,7 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
         new_size > kMaxInt) {
       return Handle<JSArrayBuffer>::null();
     }
+    DCHECK_NE(old_mem_start, isolate->wasm_empty_guard_region());
     isolate->array_buffer_allocator()->SetProtection(
         old_mem_start, new_size,
         v8::ArrayBuffer::Allocator::Protection::kReadWrite);
