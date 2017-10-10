@@ -655,8 +655,8 @@ class ManualGCScope {
 class TestPlatform : public v8::Platform {
  public:
   // v8::Platform implementation.
-  void OnCriticalMemoryPressure() override {
-    old_platform_->OnCriticalMemoryPressure();
+  v8::MemoryManager* GetMemoryManager() override {
+    return old_platform_->GetMemoryManager();
   }
 
   void CallOnBackgroundThread(v8::Task* task,
