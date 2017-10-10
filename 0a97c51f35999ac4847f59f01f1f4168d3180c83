@@ -16,6 +16,24 @@
       "revId": "0a97c51f35999ac4847f59f01f1f4168d3180c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43db7dcd_83ee3076",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-10T21:01:39Z",
+      "side": 1,
+      "message": "Unfortunately, I don\u0027t think gerrit will let me change it after the fact. I had entered a reason, but it got lost somehow. I\u0027ll be more careful in the future.\n\nThe reason was a build failure: https://build.chromium.org/p/client.v8/builders/V8%20Linux%20-%20shared/builds/20361\n\nThe problem was that RestoreOriginalSignalHandler was not being exported to the unittest that called it. I\u0027m not sure why the trybots didn\u0027t catch this, but I\u0027m following up to figure out why.",
+      "parentUuid": "5879a0a8_e0411cbd",
+      "revId": "0a97c51f35999ac4847f59f01f1f4168d3180c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
