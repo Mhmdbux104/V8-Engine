@@ -49,6 +49,7 @@ IncrementalMarking::IncrementalMarking(Heap* heap)
     : heap_(heap),
       marking_worklist_(nullptr),
       initial_old_generation_size_(0),
+      bytes_marked_concurrently_(0),
       bytes_marked_ahead_of_schedule_(0),
       unscanned_bytes_of_large_object_(0),
       idle_marking_delay_counter_(0),
@@ -484,6 +485,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   initial_old_generation_size_ = heap_->PromotedSpaceSizeOfObjects();
   old_generation_allocation_counter_ = heap_->OldGenerationAllocationCounter();
   bytes_allocated_ = 0;
+  bytes_marked_concurrently_ = 0;
   bytes_marked_ahead_of_schedule_ = 0;
   should_hurry_ = false;
   was_activated_ = true;
@@ -1098,20 +1100,28 @@ void IncrementalMarking::AdvanceIncrementalMarkingOnAllocation() {
         heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond());
     bytes_to_process = Min(bytes_to_process, max_step_size);
 
-    if (FLAG_concurrent_marking && marking_worklist()->IsBailoutEmpty()) {
-      // The number of background tasks + the main thread.
-      size_t tasks = heap()->concurrent_marking()->TaskCount() + 1;
-      bytes_to_process = Max(IncrementalMarking::kMinStepSizeInBytes,
-                             bytes_to_process / tasks);
+    if (FLAG_concurrent_marking) {
+      size_t new_bytes_marked_concurrently =
+          heap()->concurrent_marking()->TotalMarkedBytes();
+      if (bytes_marked_concurrently_ < new_bytes_marked_concurrently) {
+        bytes_marked_ahead_of_schedule_ +=
+            new_bytes_marked_concurrently - bytes_marked_concurrently_;
+        bytes_marked_concurrently_ = new_bytes_marked_concurrently;
+      }
     }
 
+    bool can_skip_step =
+        bytes_marked_ahead_of_schedule_ >= bytes_to_process &&
+        (!FLAG_concurrent_marking || marking_worklist()->IsBailoutEmpty());
+
     size_t bytes_processed = 0;
-    if (bytes_marked_ahead_of_schedule_ >= bytes_to_process) {
+    if (can_skip_step) {
       // Steps performed in tasks have put us ahead of schedule.
       // We skip processing of marking dequeue here and thus
       // shift marking time from inside V8 to standalone tasks.
       bytes_marked_ahead_of_schedule_ -= bytes_to_process;
       bytes_processed = bytes_to_process;
+      heap_->concurrent_marking()->RescheduleTasksIfNeeded();
     } else {
       HistogramTimerScope incremental_marking_scope(
           heap_->isolate()->counters()->gc_incremental_marking());
