@@ -1848,6 +1848,16 @@ class V8_EXPORT JSON {
  */
 class V8_EXPORT ValueSerializer {
  public:
+  /** Prescribes when a bundle item is available for deserialization.
+   *
+   * The reference version is made available by ValueSerializer::ItemVersion().
+   */
+  enum class VersionPredicate {
+    kAlways,
+    kIfVersionEquals,
+    kIfVersionDoesNotEqual,
+  };
+
   class V8_EXPORT Delegate {
    public:
     virtual ~Delegate() {}
@@ -1897,6 +1907,68 @@ class V8_EXPORT ValueSerializer {
      * Frees a buffer allocated with |ReallocateBufferMemory|.
      */
     virtual void FreeBufferMemory(void* buffer);
+
+    /**
+     * Called to serialize a set of large items. The items will be conditionally
+     * available on deserialization, based on whether the version of the
+     * bundle's data matches the return value of
+     * |ValueDeserializer::ItemVersion()|. Returns an ID used to read the bundle
+     * at deserialization time, or |Nothing()| if if the bundle cannot be
+     * created, most likely due to resource constraints.
+     *
+     * The Bundle API is intended for storing large data that does not require a
+     * continuous linear address space, such as WebAssembly modules. The
+     * conditional availability can be used to cache compilation output that
+     * depends on an ABI.
+     */
+    virtual Maybe<uint32_t> StartBundle(const uint8_t* image_version,
+                                        size_t version_size);
+
+    /**
+     * Called to serialize an item in a bundle. The item will only be available
+     * during deserialization if |predicate| is true given the bundle's version
+     * and |ValueDeserializer::ItemVersion()|. Returns an ID used to re-read the
+     * item, or |Nothing()| if the item can't be created, most likely due to
+     * resource constraints.
+     *
+     * The item is added to the bundle created by the last |StartBundle| call.
+     * The serializer is guaranteed to have called |StartBundle()| successfully.
+     */
+    virtual Maybe<uint32_t> StartItem(size_t item_size,
+                                      VersionPredicate predicate);
+
+    /**
+     * Returns a buffer that will be populated with item data by the serializer.
+     * The memory is owned by the delegate, and is only guaranteed to be valid
+     * until the next call to |ReleaseItemBuffer()|. The returned |size_t|
+     * represents the buffer size. The returned pointer is null if serialization
+     * cannot continue, most likely due to resource constraints.
+     *
+     * After having called |StartItem()| successfully, the serializer will
+     * repeatedly call |GetNextItemBuffer()| and |ReleaseItemBuffer()| to write
+     * the item's contents.
+     */
+    virtual std::pair<uint8_t*, size_t> NextItemBuffer();
+
+    /**
+     * Called after the serializer finished populating the buffer returned by
+     * the last |NextItemBuffer()| call. The serializer will no longer access
+     * the buffer.
+     */
+    virtual void ReleaseItemBuffer();
+
+    /**
+     * Called after the serializer finished writing the data of the item created
+     * by the last |StartItem()| call.
+     */
+    virtual void EndItem();
+
+    /**
+     * Called after the serializer finished adding items to the bundle created
+     * by the last |StartBundle()| call. Returns false if the bundle could not
+     * be committed, most likely due to resource constraints.
+     */
+    virtual bool EndBundle();
   };
 
   explicit ValueSerializer(Isolate* isolate);
@@ -1998,6 +2070,68 @@ class V8_EXPORT ValueDeserializer {
      */
     virtual MaybeLocal<WasmCompiledModule> GetWasmModuleFromId(
         Isolate* isolate, uint32_t transfer_id);
+
+    /**
+     * Starts reading a bundle of large values. |id| must match the return value
+     * of a |ValueSerializer::Delegate::OpenBundle()| call issued during
+     * serialization. Returns the version bytes passed to |OpenBundle()| during
+     * serialization. The returned pointer is null if the bundle cannot be
+     * accessed, which might be due to data corruption or to resource
+     * constraints.
+     */
+    virtual std::pair<const uint8_t*, size_t> OpenBundle(uint32_t bundle_id);
+
+    /**
+     * Starts reading a bundle item, and returns the number of bytes stored in
+     * the item. |id| mast match the return value of a
+     * |ValueSerializer::Delegate::OpenItem()| call issued while the current
+     * bundle was being serialized. The item's predicate must be true given the
+     * bundle's version and |ValueDeserializer::BundleItemVersion()|. Returns
+     * the number of bytes stored in the item, or |Nothing()| if the item cannot
+     * be accessed, which might be due to data corruption or to resource
+     * constraints.
+     *
+     * The serializer is guaranteed to have called |OpenBundle()| successfully.
+     */
+    virtual Maybe<size_t> OpenItem(uint32_t item_id);
+
+    /**
+     * Returns a buffer containing serialized data. The memory is owned by the
+     * delegate, and is only guaranteed to be valid until the next call to
+     * |ReleaseItemBuffer()|. The returned |size_t| represents the buffer size.
+     * The returned pointer is null if deserialization cannot continue, which
+     * might be due to data corruption or to resource constraints.
+     *
+     * After having called |OpenItem()| successfully, the deserializer will
+     * repeatedly call |GetNextItemBuffer()| and |ReleaseItemBuffer()| to read
+     * the item's contents.
+     */
+    virtual std::pair<const uint8_t*, size_t> NextItemBuffer();
+
+    /**
+     * Called after the serializer finished reading from the buffer returned by
+     * the last |NextItemBuffer()| call. The deserializer will no longer access
+     * the buffer.
+     *
+     * Each call corresponds to a previous successful |NextItemBuffer()| call.
+     */
+    virtual void ReleaseItemBuffer();
+
+    /**
+     * Called after the serializer finished reading the item referenced by the
+     * last |OpenItem()| call.
+     *
+     * Each call corresponds to a previous successful |OpenItem()| call.
+     */
+    virtual void CloseItem();
+
+    /**
+     * Called after the serializer finished reading the bundle referenced by the
+     * last |EndBundle()| call.
+     *
+     * Each call corresponds to a previous successful |OpenBundle()| call.
+     */
+    virtual void CloseBundle();
   };
 
   ValueDeserializer(Isolate* isolate, const uint8_t* data, size_t size);
@@ -2061,6 +2195,11 @@ class V8_EXPORT ValueDeserializer {
   V8_WARN_UNUSED_RESULT bool ReadUint64(uint64_t* value);
   V8_WARN_UNUSED_RESULT bool ReadDouble(double* value);
   V8_WARN_UNUSED_RESULT bool ReadRawBytes(size_t length, const void** data);
+
+  /**
+   * The reference version used to conditionally retrieve bundle items.
+   */
+  static std::pair<const uint8_t*, size_t> BundleItemVersion();
 
  private:
   ValueDeserializer(const ValueDeserializer&) = delete;
