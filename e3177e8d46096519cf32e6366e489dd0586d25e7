@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb49699a_48a32d1e",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-10-10T16:25:49Z",
+      "side": 1,
+      "message": "I\u0027d guess you don\u0027t actually want this line.",
+      "parentUuid": "7588c1b5_8a5c4ea4",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "e3177e8d46096519cf32e6366e489dd0586d25e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f3564f1_de7018a6",
         "filename": "DEPS",
         "patchSetId": 4
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Files are relatively small - 400MB for both files, thus the download process should only take 20-30 seconds in a Google office and it\u0027s only going to happen once (unless files or SHA are updated). However, if someone is working remotely (with limited bandwidth) or on a machine with limited space, it may become an issue. I\u0027d send an email and give developers 2-3 days of notice, then land this.",
       "parentUuid": "7f3564f1_de7018a6",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 93
+      },
+      "revId": "e3177e8d46096519cf32e6366e489dd0586d25e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c741c5a_f3addb31",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-10-10T16:25:49Z",
+      "side": 1,
+      "message": "I think it\u0027s actually ~500MB for both files, and that\u0027s a much bigger percentage of a v8 checkout than a chromium checkout.\n\nThat said, it\u0027s up to you if you want to follow the same policy we\u0027re going to follow in chromium: \"get everything the bots get by default\".\n\nYou might want to send a PSA first, at least.",
+      "parentUuid": "0519ea8e_dbe79ce9",
       "range": {
         "startLine": 14,
         "startChar": 57,
