@@ -187,6 +187,16 @@ bool OS::ReleasePartialRegion(void* address, size_t size) {
 }
 
 // static
+bool OS::WriteProtect(void* address, size_t size) {
+  return mprotect(address, size, PROT_READ | PROT_EXEC);
+}
+
+// static
+bool OS::WriteUnprotect(void* address, size_t size) {
+  return mprotect(address, size, PROT_READ | PROT_EXEC | PROT_WRITE);
+}
+
+// static
 bool OS::HasLazyCommits() { return true; }
 
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
