@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "efe104d4_60db6b71",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3426,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-10T17:08:31Z",
+      "side": 1,
+      "message": "Thanks!\n\nIt looks like it\u0027s important only in cases when embedder would like to implement own async stacks for promises otherwise asyncTaskStarted call is after kBefore and asyncTaskFinished is before kAfter since it\u0027s part of chained callback.\nIf we call async instrumentation in nested order here and embedder implements own async stacks for promises then we will get at least twice bigger overhead in memory consumption and cpu time. So I think that we should call only one instrumentation here and I prefer inspector one since it\u0027s faster and I was under impression that Node.js is not sending asyncTaskStarted and asyncTaskFinished for promises.\nIf Node.js would like to send own instrumentation then we need to figure out way to disable default inspector instrumentation, does Node.js run V8 with own flags, is it possible to add one more flag?",
+      "parentUuid": "db50c4a4_e3099a7a",
+      "revId": "79b492fdc65b48518af323a6b8a286bb561cee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfbefaa2_f48e7843",
         "filename": "src/isolate.cc",
         "patchSetId": 1
