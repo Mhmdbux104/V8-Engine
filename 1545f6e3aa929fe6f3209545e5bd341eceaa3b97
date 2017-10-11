@@ -34,6 +34,23 @@
       "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b803f734_335dda71",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-11T23:37:15Z",
+      "side": 1,
+      "message": "does the consumer care about immutability, or would it suffice for the consumer to receive a const Buffer{View|Span} - meaning, it\u0027s about readonly-ness",
+      "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
