@@ -22,6 +22,30 @@
       "revId": "7aa008a35af2ddafb5085e13e0128f792d863d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571fea84_643f14e7",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-11T13:41:11Z",
+      "side": 1,
+      "message": "Doesn\u0027t work because the base class casts to ConreteVisitor requiring a public interface.",
+      "parentUuid": "547a4499_62c68c41",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 58
+      },
+      "revId": "7aa008a35af2ddafb5085e13e0128f792d863d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
