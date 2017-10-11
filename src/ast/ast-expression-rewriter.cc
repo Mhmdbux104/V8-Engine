@@ -386,6 +386,10 @@ void AstExpressionRewriter::VisitGetTemplateObject(GetTemplateObject* node) {
   NOTHING();
 }
 
+void AstExpressionRewriter::VisitTaggedTemplate(TaggedTemplate* node) {
+  VisitCall(node->call());
+}
+
 void AstExpressionRewriter::VisitImportCallExpression(
     ImportCallExpression* node) {
   REWRITE_THIS(node);

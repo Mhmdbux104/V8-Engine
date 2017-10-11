@@ -347,6 +347,10 @@ void AstNumberingVisitor::VisitGetIterator(GetIterator* node) {
 
 void AstNumberingVisitor::VisitGetTemplateObject(GetTemplateObject* node) {}
 
+void AstNumberingVisitor::VisitTaggedTemplate(TaggedTemplate* node) {
+  VisitCall(node->call());
+}
+
 void AstNumberingVisitor::VisitImportCallExpression(
     ImportCallExpression* node) {
   Visit(node->argument());

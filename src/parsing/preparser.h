@@ -198,6 +198,11 @@ class PreParserExpression {
         ExpressionTypeField::encode(kSuperCallReference));
   }
 
+  static PreParserExpression TaggedTemplate() {
+    return PreParserExpression(TypeField::encode(kExpression) |
+                               ExpressionTypeField::encode(kTaggedTemplate));
+  }
+
   bool IsNull() const { return TypeField::decode(code_) == kNull; }
 
   bool IsIdentifier() const {
@@ -305,7 +310,8 @@ class PreParserExpression {
     kCallExpression,
     kCallEvalExpression,
     kSuperCallReference,
-    kAssignment
+    kAssignment,
+    kTaggedTemplate
   };
 
   explicit PreParserExpression(uint32_t expression_code,
@@ -941,7 +947,8 @@ class PreParser : public ParserBase<PreParser> {
                                  bool tail) {}
   V8_INLINE PreParserExpression CloseTemplateLiteral(
       TemplateLiteralState* state, int start, const PreParserExpression& tag) {
-    return PreParserExpression::Default();
+    if (tag.IsNull()) return PreParserExpression::Default();
+    return PreParserExpression::TaggedTemplate();
   }
   V8_INLINE void CheckConflictingVarDeclarations(Scope* scope, bool* ok) {}
 

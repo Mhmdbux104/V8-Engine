@@ -3830,6 +3830,13 @@ void BytecodeGenerator::VisitGetTemplateObject(GetTemplateObject* expr) {
   builder()->GetTemplateObject(entry);
 }
 
+void BytecodeGenerator::VisitTaggedTemplate(TaggedTemplate* expr) {
+  // TaggedTemplate AST nodes are currently only a thin wrapper over Call nodes
+  // in order to conditionally report an error at parse-time. Simply visit the
+  // call node.
+  Visit(expr->call());
+}
+
 void BytecodeGenerator::VisitThisFunction(ThisFunction* expr) {
   builder()->LoadAccumulatorWithRegister(Register::function_closure());
 }

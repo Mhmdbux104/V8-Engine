@@ -498,6 +498,12 @@ void AstTraversalVisitor<Subclass>::VisitGetTemplateObject(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitTaggedTemplate(TaggedTemplate* expr) {
+  PROCESS_EXPRESSION(expr);
+  RECURSE_EXPRESSION(Visit(expr->call()));
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitImportCallExpression(
     ImportCallExpression* expr) {
   PROCESS_EXPRESSION(expr);

@@ -4664,6 +4664,8 @@ ParserBase<Impl>::CheckAndRewriteReferenceExpression(
         is_strict(language_mode())
             ? v8::Isolate::kAssigmentExpressionLHSIsCallInStrict
             : v8::Isolate::kAssigmentExpressionLHSIsCallInSloppy);
+
+    // For ordinary calls, throw at runtime.
     ExpressionT error = impl()->NewThrowReferenceError(message, beg_pos);
     return factory()->NewProperty(expression, error, beg_pos);
   }
