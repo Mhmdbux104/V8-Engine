@@ -22,6 +22,30 @@
       "revId": "340db418b68b7fd501156e7bd71b619eed433c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79abd304_96eee823",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-11T09:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d9b928_bbe9f29a",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 8
+      },
+      "revId": "340db418b68b7fd501156e7bd71b619eed433c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
