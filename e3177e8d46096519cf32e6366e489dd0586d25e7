@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "baf50dda_440f61a7",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-11T13:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05b544bb_429e48f2",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "e3177e8d46096519cf32e6366e489dd0586d25e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f3564f1_de7018a6",
         "filename": "DEPS",
         "patchSetId": 4
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "I\u0027ll first change it in a way that doesn\u0027t change things for developers.\n\nNo need to have a general variable \"small\" or \"default\" for now. We have only very few switches in V8. Lets for now control each of them separately. I\u0027ll keep optional things off by default for now to not disturb developers. The bots will switch it explicitly on, just like they do it with GYP_DEFINES already. The extra maintenance burden of a few extra switches on infra-side is bearable.\n\nThis is prepared by:\nhttps://chromium-review.googlesource.com/c/chromium/tools/build/+/712036",
       "parentUuid": "5c741c5a_f3addb31",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 93
+      },
+      "revId": "e3177e8d46096519cf32e6366e489dd0586d25e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7843b01_ace42fae",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-11T13:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87111751_381ea50c",
       "range": {
         "startLine": 14,
         "startChar": 57,
