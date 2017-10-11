@@ -16,6 +16,24 @@
       "revId": "6b0065049dfb18ac212b45b34c6ffeb4e8b5e83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d765c84_296e7973",
+        "filename": "test/mjsunit/harmony/bigint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-11T16:35:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c331506c_7ba0030f",
+      "revId": "6b0065049dfb18ac212b45b34c6ffeb4e8b5e83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
