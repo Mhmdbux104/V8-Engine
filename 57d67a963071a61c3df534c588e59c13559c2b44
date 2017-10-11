@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "55fbf285_5f313ae8",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10833,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-11T07:52:43Z",
+      "side": 1,
+      "message": "We could simplify this whole thing by removing context_lists now that it only ever contains one list.",
+      "revId": "57d67a963071a61c3df534c588e59c13559c2b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "970e1f05_aa5441a5",
         "filename": "src/vector.h",
         "patchSetId": 6
@@ -13,6 +30,23 @@
       "writtenOn": "2017-10-04T11:29:08Z",
       "side": 1,
       "message": "It might be possible (license-wise) to just use wtf::Vector from WebKit, and this should be pretty close to par performance for std::vector, and has some optional nice features like inline storage (but this is probably bad for the \"detachable\" use case).\n\nThoughts? It probably improves other uses of Vector\u003cT\u003e in v8 in addition to making GrowableVector less bad.\n\n---\n\nUnfortunately, looking at the license header from https://trac.webkit.org/browser/webkit/trunk/Source/WTF/wtf/Vector.h, it\u0027s licensed as GPLv2, which I think is a non-starter as I believe it\u0027s incompatible with v8 (per v8\u0027s LICENSE). But, I am not a lawyer.",
+      "revId": "57d67a963071a61c3df534c588e59c13559c2b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1281107e_61963a9c",
+        "filename": "src/vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-11T07:52:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the overall interface here - it is kind of strange because it has parts from std::vector e.g. push_back, pop_back but other parts from Vector e.g. is_empty, first, last. I get that it reduces code-churn by this change, though.\n\nMaybe it would be worth picking one or the other - e.g. DetachableVector just threads through the parts of std::vector that are needed. Although we already have naming problems because DetachableVector is based on std::vector and GrowableVector is based on Vector... :D.\n\nMaybe we should just keep the interface as similar as possible to Vector and accept the churn to move away from the std::vector-ish interface?",
       "revId": "57d67a963071a61c3df534c588e59c13559c2b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
