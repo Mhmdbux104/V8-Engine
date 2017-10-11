@@ -7,10 +7,118 @@
 
 #include "src/base/bits.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/heap/remembered-set.h"
 
 namespace v8 {
 namespace internal {
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>::MainMarkingVisitor(
+    MarkCompactCollector* collector)
+    : Parent(collector->heap(), collector) {}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+void MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>::VisitPointer(
+    HeapObject* host, Object** p) {
+  MarkObjectByPointer(host, p);
+}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+void MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>::VisitPointers(
+    HeapObject* host, Object** start, Object** end) {
+  for (Object** p = start; p < end; p++) {
+    MarkObjectByPointer(host, p);
+  }
+}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+bool MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>::
+    MarkObjectWithoutPush(HeapObject* host, HeapObject* object) {
+  if (marking_state()->WhiteToBlack(object)) {
+    if (RETAINING_PATH && V8_UNLIKELY(FLAG_track_retaining_path)) {
+      this->heap_->AddRetainer(host, object);
+    }
+    return true;
+  }
+  return false;
+}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+void MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>::MarkObject(
+    HeapObject* host, HeapObject* object) {
+  if (marking_state()->WhiteToGrey(object)) {
+    this->collector_->marking_worklist()->Push(object);
+    if (RETAINING_PATH && V8_UNLIKELY(FLAG_track_retaining_path)) {
+      this->heap_->AddRetainer(host, object);
+    }
+  }
+}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+void MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY,
+                        RETAINING_PATH>::MarkObjectByPointer(HeapObject* host,
+                                                             Object** p) {
+  if (!(*p)->IsHeapObject()) return;
+  HeapObject* target_object = HeapObject::cast(*p);
+  this->collector_->RecordSlot(host, p, target_object);
+  MarkObject(host, target_object);
+}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+int MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY,
+                       RETAINING_PATH>::VisitFixedArray(Map* map,
+                                                        FixedArray* object) {
+  if (!INCREMENTAL_FIXED_ARRAY) {
+    return Parent::VisitFixedArray(map, object);
+  }
+  return VisitFixedArrayIncremental(map, object);
+}
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+int MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>::
+    VisitFixedArrayIncremental(Map* map, FixedArray* object) {
+  MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
+  int object_size = FixedArray::BodyDescriptor::SizeOf(map, object);
+  if (chunk->IsFlagSet(MemoryChunk::HAS_PROGRESS_BAR)) {
+    DCHECK(!FLAG_use_marking_progress_bar ||
+           chunk->owner()->identity() == LO_SPACE);
+    // When using a progress bar for large fixed arrays, scan only a chunk of
+    // the array and try to push it onto the marking deque again until it is
+    // fully scanned. Fall back to scanning it through to the end in case this
+    // fails because of a full deque.
+    int start_offset =
+        Max(FixedArray::BodyDescriptor::kStartOffset, chunk->progress_bar());
+    if (start_offset < object_size) {
+      // Ensure that the object is either grey or black before pushing it
+      // into marking worklist.
+      marking_state()->WhiteToGrey(object);
+      if (FLAG_concurrent_marking) {
+        marking_worklist()->PushBailout(object);
+      } else {
+        marking_worklist()->Push(object);
+      }
+      DCHECK(marking_state()->IsGrey(object) ||
+             marking_state()->IsBlack(object));
+
+      int end_offset =
+          Min(object_size, start_offset + kProgressBarScanningChunk);
+      int already_scanned_offset = start_offset;
+      VisitPointers(object, HeapObject::RawField(object, start_offset),
+                    HeapObject::RawField(object, end_offset));
+      start_offset = end_offset;
+      end_offset = Min(object_size, end_offset + kProgressBarScanningChunk);
+      chunk->set_progress_bar(start_offset);
+      if (start_offset < object_size) {
+        this->heap_->incremental_marking()->NotifyIncompleteScanOfObject(
+            object_size - (start_offset - already_scanned_offset));
+      }
+    }
+  } else {
+    FixedArray::BodyDescriptor::IterateBody(object, object_size, this);
+  }
+  return object_size;
+}
 
 void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
   if (atomic_marking_state()->WhiteToGrey(obj)) {
