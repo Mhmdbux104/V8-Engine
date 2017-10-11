@@ -16,6 +16,24 @@
       "revId": "7ac126832f9b9202239009a71b85dff05ee13c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9d21d2_882a38a0",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-11T10:00:57Z",
+      "side": 1,
+      "message": "I also vaguely remember that -- removed, and I\u0027ll see if any bots complain.",
+      "parentUuid": "5f18ac47_267b62ec",
+      "revId": "7ac126832f9b9202239009a71b85dff05ee13c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
