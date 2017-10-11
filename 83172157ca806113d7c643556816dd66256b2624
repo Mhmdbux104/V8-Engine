@@ -45,6 +45,30 @@
       "revId": "83172157ca806113d7c643556816dd66256b2624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d66074_eaf27cae",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-11T20:15:39Z",
+      "side": 1,
+      "message": "If concurrent marking is off, then this would be the place to start black allocation, no? The structure around these calls should probably change though.",
+      "parentUuid": "cf5dbe99_2fe10c5f",
+      "range": {
+        "startLine": 699,
+        "startChar": 6,
+        "endLine": 699,
+        "endChar": 27
+      },
+      "revId": "83172157ca806113d7c643556816dd66256b2624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
