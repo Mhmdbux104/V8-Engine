@@ -70,6 +70,23 @@
       "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "167ae8a4_7f8052e1",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-10-11T18:47:36Z",
+      "side": 0,
+      "message": "Would I be right in thinking that this is independent from the rest of the change?  It might be worth calling out somewhere why we\u0027d leave g_thread_in_wasm_code set to false.",
+      "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
