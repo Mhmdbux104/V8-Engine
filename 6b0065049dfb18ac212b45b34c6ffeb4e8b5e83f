@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c331506c_7ba0030f",
+        "filename": "test/mjsunit/harmony/bigint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-11T08:45:24Z",
+      "side": 1,
+      "message": "We should probably start to write some cctests/unittests.",
+      "revId": "6b0065049dfb18ac212b45b34c6ffeb4e8b5e83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
