@@ -2588,6 +2588,13 @@ class RepresentationSelector {
             NodeProperties::ChangeOp(node,
                                      simplified()->StoreSignedSmallElement());
           }
+        } else if (!value_type->Is(Type::Number())) {
+          if (lower()) {
+            Handle<Map> fast_map = FastMapParameterOf(node->op());
+            NodeProperties::ChangeOp(
+                node, simplified()->TransitionAndStoreNonNumberElement(
+                          fast_map, value_type));
+          }
         }
 
         ProcessRemainingInputs(node, 3);

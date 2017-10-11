@@ -1301,6 +1301,10 @@ void Verifier::Visitor::Check(Node* node) {
     case IrOpcode::kTransitionAndStoreElement:
       CheckNotTyped(node);
       break;
+    case IrOpcode::kTransitionAndStoreNonNumberElement:
+      // TODO(mvstanton): check that value type is not number.
+      CheckNotTyped(node);
+      break;
     case IrOpcode::kStoreSignedSmallElement:
       CheckValueInputIs(node, 1, Type::SignedSmall());
       CheckNotTyped(node);
