@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b32444cd_f4bb09d6",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-11T17:21:12Z",
+      "side": 1,
+      "message": "This seems like the wrong place - InterpreterAssembler is for things fundimental to the interpreter, this should instead be in a subclass in InterpreterGenerator.\n\nAlso, I\u0027m not keen on the bigint vs non-bigint return separation here. Could you describe why that\u0027s necessary rather than just returning a node that is either BigInt or number?",
+      "revId": "6267dd93ed1982c8d99b2ec2ec1d697cd9caf641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c89c4cc_dbdbaef4",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 4
