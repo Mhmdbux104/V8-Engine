@@ -454,16 +454,6 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   DCHECK(heap_->gc_state() == Heap::NOT_IN_GC);
   DCHECK(!heap_->isolate()->serializer_enabled());
 
-  Counters* counters = heap_->isolate()->counters();
-
-  counters->incremental_marking_reason()->AddSample(
-      static_cast<int>(gc_reason));
-  HistogramTimerScope incremental_marking_scope(
-      counters->gc_incremental_marking_start());
-  TRACE_EVENT0("v8", "V8.GCIncrementalMarkingStart");
-  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_START);
-  heap_->tracer()->NotifyIncrementalMarkingStart();
-
   start_time_ms_ = heap()->MonotonicallyIncreasingTimeInMs();
   initial_old_generation_size_ = heap_->PromotedSpaceSizeOfObjects();
   old_generation_allocation_counter_ = heap_->OldGenerationAllocationCounter();
