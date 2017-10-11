@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2ea6bf_2f1755f1",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-11T07:59:30Z",
+      "side": 1,
+      "message": "@fuchsia folks: How often is this revision expected to update in Chromium? We need to remember to bump it in V8 separately. It might be easier if the revision was stored in a file within src/build, since this is auto-rolled into V8.",
+      "range": {
+        "startLine": 293,
+        "startChar": 7,
+        "endLine": 293,
+        "endChar": 47
+      },
+      "revId": "db32c64dbefe3ee1291d3c32b6664a90bc4825f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
