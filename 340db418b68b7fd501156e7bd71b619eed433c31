@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77d9b928_bbe9f29a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-11T09:27:10Z",
+      "side": 1,
+      "message": "nit: Please add a comment block explaining why these cases have reinterpret_cast instead of ::cast().",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 8
+      },
+      "revId": "340db418b68b7fd501156e7bd71b619eed433c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
