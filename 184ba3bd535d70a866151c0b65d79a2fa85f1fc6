@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8cd6807_958ecfc8",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T00:59:49Z",
+      "side": 1,
+      "message": "Thank you for giving me two options!  I went for the 2nd one.",
+      "parentUuid": "c9ee2e60_1a5349b2",
+      "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1502eb36_1d45cb68",
         "filename": "include/v8.h",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6239480e_03df2e8d",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T00:59:49Z",
+      "side": 1,
+      "message": "V8\u0027s Vector looked promising (std::vector doesn\u0027t work because it insists on releasing its own memory), but I just noticed that Vector is in v8::internal.",
+      "parentUuid": "1502eb36_1d45cb68",
+      "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d458859_54ebea27",
         "filename": "include/v8.h",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "953c81b1_dc049366",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T00:59:49Z",
+      "side": 1,
+      "message": "Done.\n\nEither side can provide the ID. The side that does gets away with less bookkeeping, as the other side has to store a mapping of application IDs to implementation IDs (which are likely to be sequential integers). I initially had the V8 side store the mapping because I figured it can be represented in a more efficient manner -- for example, if you have two items (portable data, compiled data) the V8 side can store a 2-element vector [portable data ID, compiled data ID] either as a vector or as separate ints.\n\nHowever, if you expect to eventually have smaller items, or if we\u0027ll grow multiple bundle consumers, then it makes sense to add a bit more complexity to the embedder to keep the V8 side simpler.",
+      "parentUuid": "4d458859_54ebea27",
+      "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "b040e4f4_5548a3eb",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T00:59:49Z",
+      "side": 1,
+      "message": "I added min_size. Holding off on Vector because it\u0027s in v8::internal.",
+      "parentUuid": "e23e0235_44e90c20",
+      "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e738466e_9caada86",
         "filename": "include/v8.h",
         "patchSetId": 8
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "27aca44b_f6b5f398",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T00:59:49Z",
+      "side": 1,
+      "message": "Removed bundle_id. Didn\u0027t add Vector because it\u0027s in v8::internal.",
+      "parentUuid": "e738466e_9caada86",
+      "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae10af54_2a911ba0",
         "filename": "include/v8.h",
         "patchSetId": 8
@@ -119,6 +209,24 @@
       "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde22bce_a2af2686",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T00:59:49Z",
+      "side": 1,
+      "message": "I added an explanation. I agree, it\u0027s difficult to figure it out without the WASM-in-IndexedDB requirements and (to be written) design doc.",
+      "parentUuid": "ae10af54_2a911ba0",
+      "revId": "184ba3bd535d70a866151c0b65d79a2fa85f1fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
