@@ -50,6 +50,24 @@
       "revId": "57d67a963071a61c3df534c588e59c13559c2b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3a146d_a3f5de1a",
+        "filename": "src/vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-11T08:42:18Z",
+      "side": 1,
+      "message": "I\u0027m OK with making GrowableVector compatible with Vector, or making it compatible with std::vector, or replacing it with a third party high performance collection like wtf::Vector that will be consistent across platforms / libc++ implementations, and possible to modify easily for exposing member offsets to CSA. Whatever people prefer I guess :)",
+      "parentUuid": "1281107e_61963a9c",
+      "revId": "57d67a963071a61c3df534c588e59c13559c2b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
