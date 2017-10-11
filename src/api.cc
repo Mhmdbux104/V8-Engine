@@ -3347,6 +3347,25 @@ void ValueSerializer::Delegate::FreeBufferMemory(void* buffer) {
   return free(buffer);
 }
 
+bool ValueSerializer::Delegate::StartBundle(BufferView version) {
+  return false;
+}
+
+bool ValueSerializer::Delegate::StartItem(size_t item_id, size_t item_size,
+                                          VersionPredicate predicate) {
+  return false;
+}
+
+BufferSpan ValueSerializer::Delegate::NextItemBuffer(size_t min_size) {
+  return BufferSpan(nullptr, 0);
+}
+
+void ValueSerializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueSerializer::Delegate::EndItem() {}
+
+bool ValueSerializer::Delegate::EndBundle() { return false; }
+
 struct ValueSerializer::PrivateData {
   explicit PrivateData(i::Isolate* i, ValueSerializer::Delegate* delegate)
       : isolate(i), serializer(i, delegate) {}
@@ -3434,6 +3453,24 @@ MaybeLocal<WasmCompiledModule> ValueDeserializer::Delegate::GetWasmModuleFromId(
       i::MessageTemplate::kDataCloneDeserializationError));
   return MaybeLocal<WasmCompiledModule>();
 }
+
+BufferView ValueDeserializer::Delegate::OpenBundle() {
+  return BufferView(nullptr, 0);
+}
+
+Maybe<size_t> ValueDeserializer::Delegate::OpenItem(size_t item_id) {
+  return Nothing<size_t>();
+}
+
+BufferView ValueDeserializer::Delegate::NextItemBuffer() {
+  return BufferView(nullptr, 0);
+}
+
+void ValueDeserializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueDeserializer::Delegate::CloseItem() {}
+
+void ValueDeserializer::Delegate::CloseBundle() {}
 
 struct ValueDeserializer::PrivateData {
   PrivateData(i::Isolate* i, i::Vector<const uint8_t> data, Delegate* delegate)
