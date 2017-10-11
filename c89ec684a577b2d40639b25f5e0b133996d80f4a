@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82a961bc_77d4e1e5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-11T22:29:55Z",
+      "side": 1,
+      "message": "nit: \"var_start_index\" please, to be consistent. Also, you can move the initialization into the macro:\n\nVARIABLE(var_start_index, MachineType::PointerRepresentation(),\n         IntPtrConstant(StoreHandler::kFirstPrototypeIndex));",
+      "range": {
+        "startLine": 799,
+        "startChar": 13,
+        "endLine": 799,
+        "endChar": 24
+      },
+      "revId": "c89ec684a577b2d40639b25f5e0b133996d80f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
