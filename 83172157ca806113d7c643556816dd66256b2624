@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a543348_a6adc08c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-10-11T16:15:02Z",
+      "side": 1,
+      "message": "Remove the weak cell part in the comment.",
+      "range": {
+        "startLine": 689,
+        "startChar": 19,
+        "endLine": 689,
+        "endChar": 20
+      },
+      "revId": "83172157ca806113d7c643556816dd66256b2624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5dbe99_2fe10c5f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-10-11T16:15:02Z",
+      "side": 1,
+      "message": "You can also remove this piece. It is kind of dead.",
+      "range": {
+        "startLine": 699,
+        "startChar": 6,
+        "endLine": 699,
+        "endChar": 27
+      },
+      "revId": "83172157ca806113d7c643556816dd66256b2624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
