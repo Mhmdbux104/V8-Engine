@@ -213,6 +213,9 @@ bool AstValue::BooleanValue() const {
       return DoubleToBoolean(number_);
     case SMI:
       return smi_ != 0;
+    case BIGINT:
+      // TODO(adamk): Fix!
+      return strlen(bigint_buffer_) == 1 && bigint_buffer_[0] == '0';
     case BOOLEAN:
       return bool_;
     case NULL_TYPE:
@@ -246,6 +249,12 @@ void AstValue::Internalize(Isolate* isolate) {
       break;
     case SMI:
       set_value(handle(Smi::FromInt(smi_), isolate));
+      break;
+    case BIGINT:
+      // TODO(adamk): Don't check-fail on conversion failure; instead
+      // check for errors during parsing and throw at that point.
+      set_value(
+          StringToBigInt(isolate, bigint_buffer_).ToHandleChecked());
       break;
     case BOOLEAN:
       if (bool_) {
@@ -393,6 +402,11 @@ const AstValue* AstValueFactory::NewSmi(uint32_t number) {
 
   AstValue* value = new (zone_) AstValue(AstValue::SMI, number);
   if (cacheable_smi) smis_[number] = value;
+  return AddValue(value);
+}
+
+const AstValue* AstValueFactory::NewBigInt(const char* number) {
+  AstValue* value = new (zone_) AstValue(number);
   return AddValue(value);
 }
 
