@@ -353,3 +353,27 @@ const six = BigInt(6);
   assertThrows("three % zero", RangeError);
   assertThrows("three % 0", TypeError);
 }
+
+// Literals
+{
+  for (let suffix of ["n", "N"]) {
+    // Invalid literals
+    assertThrows("00" + suffix, SyntaxError);
+    assertThrows("01" + suffix, SyntaxError);
+    assertThrows("0b" + suffix, SyntaxError);
+    assertThrows("0o" + suffix, SyntaxError);
+    assertThrows("0x" + suffix, SyntaxError);
+    assertThrows("1." + suffix, SyntaxError);
+    assertThrows("1.0" + suffix, SyntaxError);
+    assertThrows("1e25" + suffix, SyntaxError);
+  }
+
+  assertTrue(12345n === BigInt(12345));
+  assertTrue(12345N === BigInt(12345));
+  assertTrue(0xabcden === BigInt(0xabcde));
+  assertTrue(0xAbCdEN === BigInt(0xabcde));
+  assertTrue(0o54321n === BigInt(0o54321));
+  assertTrue(0o54321N === BigInt(0o54321));
+  assertTrue(0b1010101n === BigInt(0b1010101));
+  assertTrue(0b1010101N === BigInt(0b1010101));
+}

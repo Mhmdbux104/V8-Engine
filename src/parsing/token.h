@@ -147,6 +147,7 @@ namespace internal {
   T(NUMBER, NULL, 0)                                                 \
   T(SMI, NULL, 0)                                                    \
   T(STRING, NULL, 0)                                                 \
+  T(BIGINT, NULL, 0)                                                 \
                                                                      \
   /* Identifiers (not keywords or future reserved words). */         \
   T(IDENTIFIER, NULL, 0)                                             \
