@@ -611,6 +611,8 @@ void Heap::GarbageCollectionPrologue() {
     retainer_.clear();
     retaining_root_.clear();
   }
+
+  code_space_->WriteProtectAndUnprotect();
 }
 
 size_t Heap::SizeOfObjects() {
@@ -3086,6 +3088,10 @@ AllocationResult Heap::AllocateCode(int object_size, bool immovable) {
       }
     }
   }
+
+  MemoryChunk* chunk = MemoryChunk::FromAddress(result->address());
+  chunk->WriteProtect();
+  chunk->WriteUnprotect();
 
   result->set_map_after_allocation(code_map(), SKIP_WRITE_BARRIER);
   Code* code = Code::cast(result);

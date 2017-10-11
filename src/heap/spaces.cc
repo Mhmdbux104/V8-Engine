@@ -576,6 +576,12 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   return chunk;
 }
 
+void MemoryChunk::WriteProtect() { base::OS::WriteProtect(address(), size()); }
+
+void MemoryChunk::WriteUnprotect() {
+  base::OS::WriteUnprotect(address(), size());
+}
+
 Page* PagedSpace::InitializePage(MemoryChunk* chunk, Executability executable) {
   Page* page = static_cast<Page*>(chunk);
   DCHECK_GE(Page::kAllocatableMemory, page->area_size());
@@ -1393,6 +1399,20 @@ bool PagedSpace::SetUp() { return true; }
 
 bool PagedSpace::HasBeenSetUp() { return true; }
 
+void PagedSpace::WriteProtectAndUnprotect() {
+  for (Page* page : *this) {
+    base::LockGuard<base::RecursiveMutex> guard(page->mutex());
+    page->WriteProtect();
+    page->WriteUnprotect();
+  }
+}
+
+void PagedSpace::WriteUnprotect() {
+  for (Page* page : *this) {
+    base::LockGuard<base::RecursiveMutex> guard(page->mutex());
+    base::OS::WriteUnprotect(page->address(), page->size());
+  }
+}
 
 void PagedSpace::TearDown() {
   for (auto it = begin(); it != end();) {
