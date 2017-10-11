@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "547a4499_62c68c41",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-11T11:39:26Z",
+      "side": 1,
+      "message": "Can all methods below be \"protected\"?",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 58
+      },
+      "revId": "7aa008a35af2ddafb5085e13e0128f792d863d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
