@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e59931cd_40aac7d4",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-11T23:01:03Z",
+      "side": 1,
+      "message": "Fixed in a later patchset, thanks for reading the spec :)",
+      "parentUuid": "94d92c61_5d32a699",
+      "range": {
+        "startLine": 1334,
+        "startChar": 47,
+        "endLine": 1334,
+        "endChar": 57
+      },
+      "revId": "a88f162618070f0f64ed80c0880a7c5073292182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81f11ede_5260c501",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a88f162618070f0f64ed80c0880a7c5073292182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af36b861_431b054c",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-11T23:01:03Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s anything we can easily point into here: the literal buffer gets recycled during parsing, and the source stream won\u0027t necessarily exist after parsing (Marja, correct me if I\u0027m wrong here).",
+      "parentUuid": "81f11ede_5260c501",
+      "range": {
+        "startLine": 1803,
+        "startChar": 2,
+        "endLine": 1803,
+        "endChar": 8
+      },
+      "revId": "a88f162618070f0f64ed80c0880a7c5073292182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
