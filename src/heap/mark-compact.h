@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "src/heap/marking.h"
+#include "src/heap/objects-visiting.h"
 #include "src/heap/spaces.h"
 #include "src/heap/worklist.h"
 
@@ -935,9 +936,52 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   friend class FullEvacuator;
   friend class Heap;
   friend class IncrementalMarkingMarkingVisitor;
-  friend class MarkCompactMarkingVisitor;
   friend class RecordMigratedSlotVisitor;
 };
+
+template <bool INCREMENTAL_FIXED_ARRAY, bool RETAINING_PATH>
+class MainMarkingVisitor final
+    : public MarkingVisitor<
+          MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>> {
+ public:
+  typedef MarkingVisitor<
+      MainMarkingVisitor<INCREMENTAL_FIXED_ARRAY, RETAINING_PATH>>
+      Parent;
+
+  V8_INLINE explicit MainMarkingVisitor(MarkCompactCollector* collector);
+
+  V8_INLINE void VisitPointer(HeapObject* host, Object** p) final;
+  V8_INLINE void VisitPointers(HeapObject* host, Object** start,
+                               Object** end) final;
+
+  V8_INLINE int VisitFixedArray(Map* map, FixedArray* object);
+
+  // Marks the object grey and pushes it on the marking work list.
+  V8_INLINE void MarkObject(HeapObject* host, HeapObject* obj);
+
+  // Marks the object black without pushing it on the marking work list. Returns
+  // true if the object needed marking and false otherwise.
+  V8_INLINE bool MarkObjectWithoutPush(HeapObject* host, HeapObject* object);
+
+ private:
+  // Granularity in which FixedArrays are scanned if INCREMENTAL_FIXED_ARRAY
+  // is true.
+  static const int kProgressBarScanningChunk = 32 * 1024;
+
+  V8_INLINE int VisitFixedArrayIncremental(Map* map, FixedArray* object);
+
+  MajorAtomicMarkingState* marking_state() {
+    return this->collector_->atomic_marking_state();
+  }
+
+  MarkCompactCollector::MarkingWorklist* marking_worklist() {
+    return this->heap_->incremental_marking()->marking_worklist();
+  }
+
+  V8_INLINE void MarkObjectByPointer(HeapObject* host, Object** p);
+};
+
+using MarkCompactMarkingVisitor = MainMarkingVisitor<false, true>;
 
 class EvacuationScope {
  public:
