@@ -111,7 +111,7 @@ Handle<JSFunction> TestingModuleBuilder::WrapCode(uint32_t index) {
           ? reinterpret_cast<byte*>(instance_object_->wasm_context())
           : nullptr;
   Handle<Code> ret_code = compiler::CompileJSToWasmWrapper(
-      isolate_, &test_module_, code, index, context_address);
+      isolate_, &test_module_, code.address(), index, context_address);
   Handle<JSFunction> ret = WasmExportedFunction::New(
       isolate_, instance_object(), MaybeHandle<String>(),
       static_cast<int>(index),
@@ -200,8 +200,6 @@ compiler::ModuleEnv TestingModuleBuilder::CreateModuleEnv() {
       function_tables_,
       signature_tables_,
       signature_maps,
-      function_code_,
-      Handle<Code>::null(),
       reinterpret_cast<uintptr_t>(globals_data_),
   };
 }
@@ -230,17 +228,14 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
   Handle<WasmSharedModuleData> shared_module_data =
       WasmSharedModuleData::New(isolate_, module_wrapper, empty_string, script,
                                 Handle<ByteArray>::null());
-  Handle<FixedArray> code_table = isolate_->factory()->NewFixedArray(0);
   Handle<FixedArray> export_wrappers = isolate_->factory()->NewFixedArray(0);
-  Handle<WasmCompiledModule> compiled_module = WasmCompiledModule::New(
-      isolate_, shared_module_data, code_table, export_wrappers,
-      function_tables_, signature_tables_);
+  Handle<WasmCompiledModule> compiled_module =
+      WasmCompiledModule::New(isolate_, shared_module_data, export_wrappers,
+                              function_tables_, signature_tables_);
+  compiled_module->GetNativeModule()->set_globals_start(globals_data_);
   // This method is called when we initialize TestEnvironment. We don't
   // have a memory yet, so we won't create it here. We'll update the
   // interpreter when we get a memory. We do have globals, though.
-  WasmCompiledModule::recreate_globals_start(
-      compiled_module, isolate_->factory(),
-      reinterpret_cast<size_t>(globals_data_));
   Handle<FixedArray> weak_exported = isolate_->factory()->NewFixedArray(0);
   compiled_module->set_weak_exported_functions(weak_exported);
   DCHECK(WasmCompiledModule::IsWasmCompiledModule(*compiled_module));
@@ -427,24 +422,13 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
   FunctionBody func_body{function_->sig, function_->code.offset(),
                          func_wire_bytes.start(), func_wire_bytes.end()};
   compiler::WasmCompilationUnit unit(
-      isolate(), &module_env, func_body, func_name, function_->func_index,
-      CEntryStub(isolate(), 1).GetCode(), isolate()->counters(),
-      builder_->runtime_exception_support());
+      isolate(), &module_env, compiled_module->GetNativeModule(), func_body,
+      func_name, function_->func_index, CEntryStub(isolate(), 1).GetCode(),
+      isolate()->counters(), builder_->runtime_exception_support());
   unit.ExecuteCompilation();
-  Handle<Code> code = unit.FinishCompilation(&thrower).ToHandleChecked();
+  wasm::WasmCode* code = unit.FinishCompilation(&thrower);
   CHECK(!thrower.error());
-
-  // Manually add the deoptimization info that would otherwise be added
-  // during instantiation. Deopt data holds <WeakCell<wasm_instance>,
-  // func_index>.
-  DCHECK_EQ(0, code->deoptimization_data()->length());
-  Handle<FixedArray> deopt_data =
-      isolate()->factory()->NewFixedArray(2, TENURED);
-  Handle<Object> weak_instance =
-      isolate()->factory()->NewWeakCell(builder_->instance_object());
-  deopt_data->set(0, *weak_instance);
-  deopt_data->set(1, Smi::FromInt(static_cast<int>(function_index())));
-  code->set_deoptimization_data(*deopt_data);
+  CHECK_NOT_NULL(code);
 
   // Build the TurboFan graph.
   builder_->SetFunctionCode(function_index(), code);
