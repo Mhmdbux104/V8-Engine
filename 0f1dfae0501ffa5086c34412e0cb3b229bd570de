@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f68af74_034e19d7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-11T16:00:53Z",
+      "side": 0,
+      "message": "Where does this flag get set now when transitioning from JS to Wasm? It seems like it\u0027s obviously being set somewhere, or else tests would be failing, but I don\u0027t see where.",
+      "range": {
+        "startLine": 3137,
+        "startChar": 2,
+        "endLine": 3137,
+        "endChar": 29
+      },
+      "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
