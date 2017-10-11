@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "89355fc1_e7fae720",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T23:51:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78dd1e48_bb50a41b",
+      "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b803f734_335dda71",
         "filename": "include/v8.h",
         "patchSetId": 10
@@ -51,6 +69,24 @@
       "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f08e77_7e497620",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-11T23:51:06Z",
+      "side": 1,
+      "message": "When serializing, the consumer is allowed to write into buffers (BufferSpan). When deserializing, the consumer should not touch the buffers (BufferView) -- this paves the world for a future where Blobs could be mmap-ed into the render.\n\nBufferSpan and BufferView are small enough to be passed as value types, so I don\u0027t it matters whether the consumer messes with the pointer/length inside them. I made them const here because I didn\u0027t see a good reason not to, and I figure it\u0027s easier to widen the API rather than narrow it in the future.",
+      "parentUuid": "b803f734_335dda71",
+      "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
