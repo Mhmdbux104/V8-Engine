@@ -22,6 +22,30 @@
       "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a52e16d6_44b02527",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-11T16:35:14Z",
+      "side": 0,
+      "message": "This is the c-wasm-entry, which is only being used by the interpreter. The interpreter sets the flag before calling this code.",
+      "parentUuid": "0f68af74_034e19d7",
+      "range": {
+        "startLine": 3137,
+        "startChar": 2,
+        "endLine": 3137,
+        "endChar": 29
+      },
+      "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
