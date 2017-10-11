@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e500b186_e9fa8bda",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-10-11T11:20:51Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense. We want to empty the list when we take coverage. The refresh function would not delete it, as coverage is still enabled.",
+      "parentUuid": "2a6228d3_4cc73466",
+      "range": {
+        "startLine": 388,
+        "startChar": 16,
+        "endLine": 388,
+        "endChar": 42
+      },
+      "revId": "9462f04724459b6626afa12a27c17dea2330111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "588a44b3_d62ac504",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a01c90f3_ee127dab",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-10-11T11:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588a44b3_d62ac504",
+      "range": {
+        "startLine": 393,
+        "startChar": 13,
+        "endLine": 393,
+        "endChar": 26
+      },
+      "revId": "9462f04724459b6626afa12a27c17dea2330111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3257539_552e6c8c",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "9462f04724459b6626afa12a27c17dea2330111a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051360c7_c918cb4c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-10-11T11:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3257539_552e6c8c",
+      "range": {
+        "startLine": 414,
+        "startChar": 33,
+        "endLine": 414,
+        "endChar": 44
+      },
+      "revId": "9462f04724459b6626afa12a27c17dea2330111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
