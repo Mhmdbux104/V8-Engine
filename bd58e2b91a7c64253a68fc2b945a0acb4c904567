@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a89de653_edb40d44",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-11T08:39:09Z",
+      "side": 1,
+      "message": "Hmm, this is probably wrong, as I only want to specialize if I know I\u0027ve got an object. The way I\u0027ve written it, won\u0027t Type::Any() fall into here? (yikes).",
+      "range": {
+        "startLine": 2591,
+        "startChar": 41,
+        "endLine": 2591,
+        "endChar": 47
+      },
+      "revId": "bd58e2b91a7c64253a68fc2b945a0acb4c904567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
