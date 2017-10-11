@@ -418,6 +418,9 @@ void CallPrinter::VisitGetIterator(GetIterator* node) {
 }
 
 void CallPrinter::VisitGetTemplateObject(GetTemplateObject* node) {}
+void CallPrinter::VisitTaggedTemplate(TaggedTemplate* node) {
+  VisitCall(node->call());
+}
 
 void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   Print("ImportCall(");
@@ -1254,6 +1257,10 @@ void AstPrinter::VisitGetIterator(GetIterator* node) {
 
 void AstPrinter::VisitGetTemplateObject(GetTemplateObject* node) {
   IndentedScope indent(this, "GET-TEMPLATE-OBJECT", node->position());
+}
+
+void AstPrinter::VisitTaggedTemplate(TaggedTemplate* node) {
+  VisitCall(node->call());
 }
 
 void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {

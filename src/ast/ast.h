@@ -94,6 +94,7 @@ namespace internal {
   V(Spread)                     \
   V(SuperCallReference)         \
   V(SuperPropertyReference)     \
+  V(TaggedTemplate)             \
   V(ThisFunction)               \
   V(Throw)                      \
   V(UnaryOperation)             \
@@ -2789,6 +2790,23 @@ class GetTemplateObject final : public Expression {
   int hash_;
 };
 
+// TaggedTemplate:
+// This node is used to distinguish foo`` from foo() in the parser, for error
+// reporting uses. As such, it only contains a Call. Later on, it may be worth
+// while to add more here.
+class TaggedTemplate final : public Expression {
+ public:
+  Call* call() const { return call_; }
+
+ private:
+  friend class AstNodeFactory;
+
+  explicit TaggedTemplate(Call* call)
+      : Expression(call->position(), kTaggedTemplate), call_(call) {}
+
+  Call* call_;
+};
+
 // ----------------------------------------------------------------------------
 // Basic visitor
 // Sub-class should parametrize AstVisitor with itself, e.g.:
@@ -3406,6 +3424,12 @@ class AstNodeFactory final BASE_EMBEDDED {
                                           int hash, int pos) {
     return new (zone_)
         GetTemplateObject(cooked_strings, raw_strings, hash, pos);
+  }
+
+  TaggedTemplate* NewTaggedTemplate(Expression* call) {
+    DCHECK_NOT_NULL(call);
+    DCHECK(call->IsCall());
+    return new (zone_) TaggedTemplate(call->AsCall());
   }
 
   ImportCallExpression* NewImportCallExpression(Expression* args, int pos) {

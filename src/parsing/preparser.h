@@ -270,6 +270,7 @@ class PreParserExpression {
   // At the moment PreParser doesn't track these expression types.
   bool IsFunctionLiteral() const { return false; }
   bool IsCallNew() const { return false; }
+  bool IsTaggedTemplate() const { return false; }
 
   bool IsSpread() const {
     return TypeField::decode(code_) == kSpreadExpression;
