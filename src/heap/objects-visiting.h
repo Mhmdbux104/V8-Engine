@@ -31,9 +31,11 @@ class BigInt;
   V(FixedFloat64Array)           \
   V(FixedTypedArrayBase)         \
   V(JSArrayBuffer)               \
+  V(JSDataView)                  \
   V(JSFunction)                  \
   V(JSObject)                    \
   V(JSRegExp)                    \
+  V(JSTypedArray)                \
   V(JSWeakCollection)            \
   V(Map)                         \
   V(Oddball)                     \

@@ -2913,9 +2913,6 @@ int BytecodeArray::SizeIncludingMetadata() {
   return size;
 }
 
-ACCESSORS(FixedTypedArrayBase, base_pointer, Object, kBasePointerOffset)
-
-
 void* FixedTypedArrayBase::external_pointer() const {
   intptr_t ptr = READ_INTPTR_FIELD(this, kExternalPointerOffset);
   return reinterpret_cast<void*>(ptr);
@@ -2928,13 +2925,7 @@ void FixedTypedArrayBase::set_external_pointer(void* value,
   WRITE_INTPTR_FIELD(this, kExternalPointerOffset, ptr);
 }
 
-
-void* FixedTypedArrayBase::DataPtr() {
-  return reinterpret_cast<void*>(
-      reinterpret_cast<intptr_t>(base_pointer()) +
-      reinterpret_cast<intptr_t>(external_pointer()));
-}
-
+void* FixedTypedArrayBase::DataPtr() { return external_pointer(); }
 
 int FixedTypedArrayBase::ElementSize(InstanceType type) {
   int element_size;
@@ -2952,10 +2943,7 @@ int FixedTypedArrayBase::ElementSize(InstanceType type) {
   return element_size;
 }
 
-int FixedTypedArrayBase::DataSize(InstanceType type) const {
-  if (base_pointer() == Smi::kZero) return 0;
-  return length() * ElementSize(type);
-}
+int FixedTypedArrayBase::DataSize(InstanceType type) const { return 0; }
 
 int FixedTypedArrayBase::DataSize() const {
   return DataSize(map()->instance_type());
@@ -5078,6 +5066,15 @@ void JSArrayBufferView::set_byte_length(Object* value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteLengthOffset, value, mode);
 }
 
+void* JSArrayBufferView::data_pointer() const {
+  intptr_t ptr = READ_INTPTR_FIELD(this, kDataPointerOffset);
+  return reinterpret_cast<void*>(ptr);
+}
+
+void JSArrayBufferView::set_data_pointer(void* value, WriteBarrierMode mode) {
+  intptr_t ptr = reinterpret_cast<intptr_t>(value);
+  WRITE_INTPTR_FIELD(this, kDataPointerOffset, ptr);
+}
 
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
 #ifdef VERIFY_HEAP
