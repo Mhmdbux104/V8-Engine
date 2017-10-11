@@ -3347,6 +3347,27 @@ void ValueSerializer::Delegate::FreeBufferMemory(void* buffer) {
   return free(buffer);
 }
 
+bool ValueSerializer::Delegate::StartBundle(
+    const uint8_t* image_version, size_t version_size) {
+  return false;
+}
+
+bool ValueSerializer::Delegate::StartItem(
+    size_t item_id, size_t item_size, VersionPredicate predicate) {
+  return false;
+}
+
+std::pair<uint8_t*, size_t> ValueSerializer::Delegate::NextItemBuffer(
+    size_t min_size) {
+  return std::make_pair(nullptr, 0);
+}
+
+void ValueSerializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueSerializer::Delegate::EndItem() {}
+
+bool ValueSerializer::Delegate::EndBundle() { return false; }
+
 struct ValueSerializer::PrivateData {
   explicit PrivateData(i::Isolate* i, ValueSerializer::Delegate* delegate)
       : isolate(i), serializer(i, delegate) {}
@@ -3434,6 +3455,25 @@ MaybeLocal<WasmCompiledModule> ValueDeserializer::Delegate::GetWasmModuleFromId(
       i::MessageTemplate::kDataCloneDeserializationError));
   return MaybeLocal<WasmCompiledModule>();
 }
+
+std::pair<const uint8_t*, size_t> ValueDeserializer::Delegate::OpenBundle() {
+  return std::make_pair(nullptr, 0);
+}
+
+Maybe<size_t> ValueDeserializer::Delegate::OpenItem(size_t item_id) {
+  return Nothing<size_t>();
+}
+
+std::pair<const uint8_t*, size_t>
+ValueDeserializer::Delegate::NextItemBuffer() {
+  return std::make_pair(nullptr, 0);
+}
+
+void ValueDeserializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueDeserializer::Delegate::CloseItem() {}
+
+void ValueDeserializer::Delegate::CloseBundle() {}
 
 struct ValueDeserializer::PrivateData {
   PrivateData(i::Isolate* i, i::Vector<const uint8_t> data, Delegate* delegate)
