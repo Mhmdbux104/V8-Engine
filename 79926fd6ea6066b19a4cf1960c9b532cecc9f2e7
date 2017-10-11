@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bde0873a_53a18399",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-11T13:34:31Z",
+      "side": 1,
+      "message": "We only pass the wasm_context for this DCHECK. We should remove that parameter, and potentially do the DCHECK in the caller.\nAlso, the MaybeHandle passed should really be just a Handle, because this code fails otherwise anyway.",
+      "revId": "79926fd6ea6066b19a4cf1960c9b532cecc9f2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97096cbc_45203943",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-11T13:34:31Z",
+      "side": 1,
+      "message": "Is this field being used?",
+      "revId": "79926fd6ea6066b19a4cf1960c9b532cecc9f2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
