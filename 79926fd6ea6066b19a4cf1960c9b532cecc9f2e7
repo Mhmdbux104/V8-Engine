@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f649cdc_f56766e9",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-11T16:59:47Z",
+      "side": 1,
+      "message": "I just inlined the function.",
+      "parentUuid": "bde0873a_53a18399",
+      "revId": "79926fd6ea6066b19a4cf1960c9b532cecc9f2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97096cbc_45203943",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-11T13:34:31Z",
       "side": 1,
       "message": "Is this field being used?",
+      "revId": "79926fd6ea6066b19a4cf1960c9b532cecc9f2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "519f5bb5_7160a277",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-11T16:59:47Z",
+      "side": 1,
+      "message": "Good catch. We only pass it along to the first thread.",
+      "parentUuid": "97096cbc_45203943",
       "revId": "79926fd6ea6066b19a4cf1960c9b532cecc9f2e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
