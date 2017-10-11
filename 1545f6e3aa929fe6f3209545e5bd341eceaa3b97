@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "551597fe_4c7a48e6",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-11T23:31:36Z",
+      "side": 1,
+      "message": "I like the idea of being able to swap this out later for the C++17 equivalent, but doesn\u0027t that require making this (and the below) private? Same goes for BufferSpan, below.",
+      "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
