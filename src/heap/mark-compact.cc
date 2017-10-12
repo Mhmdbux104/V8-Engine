@@ -2462,12 +2462,20 @@ void MinorMarkCompactCollector::EvacuatePrologue() {
   }
   new_space->Flip();
   new_space->ResetAllocationInfo();
+
+  if (FLAG_write_protect_code_memory) {
+    heap()->code_space()->WriteUnprotect();
+  }
 }
 
 void MinorMarkCompactCollector::EvacuateEpilogue() {
   heap()->new_space()->set_age_mark(heap()->new_space()->top());
   // Give pages that are queued to be freed back to the OS.
   heap()->memory_allocator()->unmapper()->FreeQueuedChunks();
+
+  if (FLAG_write_protect_code_memory) {
+    heap()->code_space()->WriteProtect();
+  }
 }
 
 void MinorMarkCompactCollector::Evacuate() {

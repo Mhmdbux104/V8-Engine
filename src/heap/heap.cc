@@ -1882,6 +1882,11 @@ class PageScavengingItem final : public ScavengingItem {
   void Process(Scavenger* scavenger) final {
     base::LockGuard<base::RecursiveMutex> guard(chunk_->mutex());
     scavenger->AnnounceLockedPage(chunk_);
+    bool write_unprotect = FLAG_write_protect_code_memory &&
+                           chunk_->IsFlagSet(MemoryChunk::IS_EXECUTABLE);
+
+    if (write_unprotect) chunk_->WriteUnprotect();
+
     RememberedSet<OLD_TO_NEW>::Iterate(
         chunk_,
         [this, scavenger](Address addr) {
@@ -1901,6 +1906,8 @@ class PageScavengingItem final : public ScavengingItem {
                     heap_, reinterpret_cast<Address>(addr));
               });
         });
+
+    if (write_unprotect) chunk_->WriteUnprotect();
   }
 
  private:

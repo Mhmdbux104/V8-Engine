@@ -528,6 +528,27 @@ void MemoryChunk::InitializationMemoryFence() {
 #endif
 }
 
+void MemoryChunk::WriteProtect() {
+  DCHECK(IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+  DCHECK(owner()->identity() == CODE_SPACE || owner()->identity() == LO_SPACE);
+  Address protect_start =
+      address() + MemoryAllocator::CodePageAreaStartOffset();
+  size_t protect_size = size() - MemoryAllocator::CodePageAreaStartOffset();
+  DCHECK(IsAddressAligned(protect_start, MemoryAllocator::GetCommitPageSize()));
+  CHECK(base::OS::WriteProtect(protect_start, protect_size));
+}
+
+void MemoryChunk::WriteUnprotect() {
+  DCHECK(IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+  DCHECK(owner()->identity() == CODE_SPACE || owner()->identity() == LO_SPACE);
+  Address unprotect_start =
+      address() + MemoryAllocator::CodePageAreaStartOffset();
+  size_t unprotect_size = size() - MemoryAllocator::CodePageAreaStartOffset();
+  DCHECK(
+      IsAddressAligned(unprotect_start, MemoryAllocator::GetCommitPageSize()));
+  CHECK(base::OS::WriteUnprotect(unprotect_start, unprotect_size));
+}
+
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
                                      Address area_start, Address area_end,
                                      Executability executable, Space* owner,
@@ -1729,6 +1750,20 @@ void PagedSpace::ReleasePage(Page* page) {
   AccountUncommitted(page->size());
   accounting_stats_.DecreaseCapacity(page->area_size());
   heap()->memory_allocator()->Free<MemoryAllocator::kPreFreeAndQueue>(page);
+}
+
+void PagedSpace::WriteProtect() {
+  DCHECK(identity() == CODE_SPACE);
+  for (Page* page : *this) {
+    page->WriteProtect();
+  }
+}
+
+void PagedSpace::WriteUnprotect() {
+  DCHECK(identity() == CODE_SPACE);
+  for (Page* page : *this) {
+    page->WriteUnprotect();
+  }
 }
 
 std::unique_ptr<ObjectIterator> PagedSpace::GetObjectIterator() {
