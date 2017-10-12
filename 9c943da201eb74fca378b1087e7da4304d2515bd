@@ -22,6 +22,30 @@
       "revId": "9c943da201eb74fca378b1087e7da4304d2515bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a068245_74b3bdd1",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-12T11:01:16Z",
+      "side": 1,
+      "message": "You\u0027re right, in the CL\u0027s current form, it\u0027s not needed.\n\nThere\u0027s a bit of a caveat:\n\nPreviously, the use counter for assigning to a function call was recorded for tagged templates, and now it\u0027s not.\n\nIf we want to keep recording it so the data is consistent with how it was before, we\u0027d enter the use counter branch with `IsCall() || IsTaggedTemplate()`, and only turn it into a runtime error if it\u0027s a Call().\n\nIf we don\u0027t care about keeping the use counter recordings consistent with how they were, then this isn\u0027t needed.",
+      "parentUuid": "49360ce9_45e039d8",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "9c943da201eb74fca378b1087e7da4304d2515bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
