@@ -1689,6 +1689,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!CheckHasMemory()) break;
             MemoryIndexOperand<validate> operand(this, this->pc_);
             auto* result = Push(kWasmI32);
+            if (!this->ok()) break;
             len = 1 + operand.length;
             IntfCurrentMemoryPagesIfReachable(result);
             break;
