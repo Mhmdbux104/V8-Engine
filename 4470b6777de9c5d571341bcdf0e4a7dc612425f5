@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f30b2c11_7d2b4942",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "I wonder if it wouldn\u0027t be simpler if this was of type Reachability as well. Then some confusing conversions would be avoided.",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d40458_1ef57851",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "Nit: The spec does not talk or care about reachability, so these comments are slightly off. Perhaps say something like:\n\nkIndirectUnreachable  // reachable code in unreachable block (implies normal validation)\nkUnreachable          // code unreachable in its own block (implies polymorphic validation)",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d895ead_f290fe4c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "Nit: Same here, \"Check whether the rest of the block is unreachable\"?",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a10918_a30ac105",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "Nit: \"different from\"",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04012eb_18cb8a5a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "This is the same logic as for NewControlReachability below, you could probably make that clearer by factoring it into a helper function\n\nReachability after(Reachability r) { return r \u003d\u003d kReachable ? kReachable : kIndirectUnreachable }\n\n(In fact, these conditions could be more elegant by witnessing the ordering on reachability and expressing all modifications as taking the minimum or maximum (glb and lub) of two reachability values.)",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5249bd12_bed932a0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be possible to move this into TypeCheckBreak and avoid the duplications below?",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2321746_5ce02fd9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "Don\u0027t you want to output the 3 possible states here?",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41c705e_defcac57",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "How about naming this InnerReachability()?",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47efd1d9_7b370cba",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-12T13:19:20Z",
+      "side": 1,
+      "message": "For example, with the suggestions above (assuming reached is generalised to reachability as suggested earlier), this does\n\nif (!control_.empty()) {\n  control_.back().reachability \u003d max(after(reached), control_.back().reachability))\n}",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
