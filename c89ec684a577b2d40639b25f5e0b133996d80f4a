@@ -22,6 +22,30 @@
       "revId": "c89ec684a577b2d40639b25f5e0b133996d80f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451451f5_5509a9b0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-12T08:30:40Z",
+      "side": 1,
+      "message": "Done here and in LoadICProtoArray case.",
+      "parentUuid": "82a961bc_77d4e1e5",
+      "range": {
+        "startLine": 799,
+        "startChar": 13,
+        "endLine": 799,
+        "endChar": 24
+      },
+      "revId": "c89ec684a577b2d40639b25f5e0b133996d80f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
