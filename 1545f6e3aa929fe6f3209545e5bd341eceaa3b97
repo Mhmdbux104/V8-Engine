@@ -123,6 +123,24 @@
       "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d266d6ce_7cd6f632",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-12T19:40:51Z",
+      "side": 1,
+      "message": "(capturing offline discussion) I realize I was unclear with what I meant, so to clarify my suggestion - below is what I had in mind. I\u0027ll leave it here in case the reviewers feel the pros outweigh the cons.\n\nJust 1 type:\n\nclass V8_EXPORT BufferView {\n public:\n  static const BufferView GetReadonlyView(const uint8_t* data, size_t size);\n  static BufferView GetWritableView(uint8_t* data, size_t size);\n\n  /** Buffer pointer accessor, for easy migration to std::basic_string_view. */\n  constexpr V8_INLINE const uint8_t* data() const { return data_; }\n  \n  /** Mutable variant */\n  uint8_t* data() { return data_; }\n\n  /** Size accessor, for easy migration to std::basic_string_view. */\n  constexpr V8_INLINE size_t size() const { return size_; }\n\n private:\n  constexpr V8_INLINE BufferView(uint8_t* data, size_t size)\n      : data_(data), size_(size) {}\n\n  uint8_t* const data_;\n  const size_t size_;\n};\n\nThis would have us add just 1 type, with the downsides that:\n- it\u0027d make migration to the C++17 types more tricky\n- the implementation has a wart - internally, we\u0027d need to const-cast in the implementation of GetReadonlyView, when assigning data_. const-ness is ensured because the return is const, and the only accessor available is const, but this would nevertheless be a wart",
+      "parentUuid": "766fe473_ab0fa2b5",
+      "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
