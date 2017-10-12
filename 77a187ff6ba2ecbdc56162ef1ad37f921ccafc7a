@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d778aa6c_90a227ac",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-12T20:53:01Z",
+      "side": 1,
+      "message": "You will need to create a js function and optimize it to test this. Something along the lines of :\n\n(note: --no-lazy to prevent lazy parsing because of https://bugs.chromium.org/p/v8/issues/detail?id\u003d6919)\n\n// Flags: --no-lazy --allow-natives-syntax\n\nfunction f() {\n  return import.meta.url;\n}\n\nf();\nf();\n%OptimizeFunctionOnNextCall(f);\nf();",
+      "revId": "77a187ff6ba2ecbdc56162ef1ad37f921ccafc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
