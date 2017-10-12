@@ -53,7 +53,6 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   set_end_position(shared->end_position());
   function_literal_id_ = shared->function_literal_id();
   set_language_mode(shared->language_mode());
-  set_module(shared->kind() == FunctionKind::kModule);
   set_asm_wasm_broken(shared->is_asm_wasm_broken());
 
   Handle<Script> script(Script::cast(shared->script()));
@@ -65,6 +64,10 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   if (!scope_info->IsTheHole(isolate) &&
       Handle<ScopeInfo>::cast(scope_info)->length() > 0) {
     set_outer_scope_info(Handle<ScopeInfo>::cast(scope_info));
+    set_module(Handle<ScopeInfo>::cast(scope_info)->IsModuleCode());
+  } else {
+    DCHECK_NE(shared->kind(), FunctionKind::kModule);
+    DCHECK(!is_module());
   }
 
   // CollectTypeProfile uses its own feedback slots. If we have existing

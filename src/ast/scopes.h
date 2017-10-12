@@ -416,6 +416,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // caring about the unresolved variables within.
   bool AllowsLazyParsingWithoutUnresolvedVariables(const Scope* outer) const;
 
+  bool IsModuleCode() const;
+
   // The number of contexts between this and scope; zero if this == scope.
   int ContextChainLength(Scope* scope) const;
 
@@ -438,9 +440,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Find the first (non-arrow) function or script scope.  This is where
   // 'this' is bound, and what determines the function kind.
   DeclarationScope* GetReceiverScope();
-
-  // Find the module scope, assuming there is one.
-  ModuleScope* GetModuleScope();
 
   // Find the innermost outer scope that needs a context.
   Scope* GetOuterScopeWithContext();
