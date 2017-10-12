@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6107ea4b_e16330e5",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-12T12:19:07Z",
+      "side": 1,
+      "message": "Would it make sense to use AstRawString as a backing store? Do you want to deduplicate these?",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 18
+      },
+      "revId": "390025bd7b524115fd4715e4afdce3c42a58e97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
