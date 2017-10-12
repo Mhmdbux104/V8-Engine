@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa0c9802_199f976a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T13:34:18Z",
+      "side": 1,
+      "message": "No, unfortunately that bug is very hard to catch. You need a specific revision of V8, a specific build (with custom snapshot) and need to build with debug code (details in the issue tracker).\nThis is because the bug requires a very specific GC timing which is hard to trigger.\nHowever, the GC stress bots got it several times (in the streaming-trap-locations test), so it\u0027s definitely something to fix, and it will fail again if this CL does not fix it.",
+      "parentUuid": "e3018159_cd86e158",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "76214b56185073b3b184098ea380bbf43f92691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c9964a_5471fa93",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -170,6 +194,30 @@
       "revId": "76214b56185073b3b184098ea380bbf43f92691a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31e853c_18ca7372",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T13:34:18Z",
+      "side": 1,
+      "message": "That\u0027s a good idea actually, done!",
+      "parentUuid": "2cad0de2_50397004",
+      "range": {
+        "startLine": 289,
+        "startChar": 41,
+        "endLine": 289,
+        "endChar": 0
+      },
+      "revId": "76214b56185073b3b184098ea380bbf43f92691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

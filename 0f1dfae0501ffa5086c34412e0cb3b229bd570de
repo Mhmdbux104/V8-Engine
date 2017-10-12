@@ -87,6 +87,24 @@
       "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d990c72_d8ff5826",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T13:34:18Z",
+      "side": 0,
+      "message": "This change is not totally independent. We definitely need to set the flag when returning to wasm code. Before, this was not needed, since wasm immediately calls a runtime function again, so the flag can just stay false. After this CL, the runtime function will try to clear the flag, and fail if we do not set it here.\n\nI added a comment why it\u0027s ok to leave it at false if the fault is not handled here.\nIt actually does not really matter, since a segfault which is *not* handled here will lead to program termination anyway. However, it\u0027s always safer to leave it at false.",
+      "parentUuid": "167ae8a4_7f8052e1",
+      "revId": "0f1dfae0501ffa5086c34412e0cb3b229bd570de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
