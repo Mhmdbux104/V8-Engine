@@ -18,7 +18,8 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
 
   BuiltinDeserializer builtin_deserializer(isolate, builtin_data_);
 
-  if (!Deserializer::ReserveSpace(this, &builtin_deserializer)) {
+  if (!DefaultDeserializerAllocator::ReserveSpace(this,
+                                                  &builtin_deserializer)) {
     V8::FatalProcessOutOfMemory("StartupDeserializer");
   }
 
@@ -108,7 +109,7 @@ void StartupDeserializer::Rehash() {
   isolate()->heap()->InitializeHashSeed();
   isolate()->heap()->string_table()->Rehash();
   isolate()->heap()->weak_object_to_code_table()->Rehash();
-  SortMapDescriptors();
+  allocator()->SortMapDescriptors();
 }
 
 }  // namespace internal

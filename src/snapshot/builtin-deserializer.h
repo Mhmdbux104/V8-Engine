@@ -14,7 +14,7 @@ namespace internal {
 class BuiltinSnapshotData;
 
 // Deserializes the builtins blob.
-class BuiltinDeserializer final : public Deserializer {
+class BuiltinDeserializer final : public Deserializer<> {
  public:
   BuiltinDeserializer(Isolate* isolate, const BuiltinSnapshotData* data);
 
@@ -63,7 +63,7 @@ class BuiltinDeserializer final : public Deserializer {
   //
   // Allocate simply returns the pre-allocated object prepared by
   // InitializeBuiltinsTable.
-  Address Allocate(int space_index, int size) override;
+  std::tuple<Address, HeapObject*> Allocate(int space_index, int size) override;
 
   // BuiltinDeserializer implements its own builtin iteration logic. Make sure
   // the RootVisitor API is not used accidentally.
