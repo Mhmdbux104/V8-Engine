@@ -1126,9 +1126,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
     DCHECK_EQ(0, this->local_types_->size());
     WasmDecoder<validate>::DecodeLocals(this, this->sig_, this->local_types_);
-    interface_.StartFunction(this);
+    IntfStartFunction();
     DecodeFunctionBody();
-    if (!this->failed()) interface_.FinishFunction(this);
+    if (!this->failed()) IntfFinishFunction();
 
     if (this->failed()) return this->TraceFailed();
 
@@ -1259,7 +1259,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               Value::New(this->pc_, this->sig_->GetReturn(i));
         }
       }
-      interface_.StartFunctionBody(this, c);
+      IntfStartFunctionBody(c);
     }
 
     while (this->pc_ < this->end_) {  // decoding loop.
@@ -1286,7 +1286,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             auto* block = PushBlock();
             SetBlockType(block, operand);
             len = 1 + operand.length;
-            interface_.Block(this, block);
+            IntfBlock(block);
             break;
           }
           case kExprRethrow: {
@@ -1302,7 +1302,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!this->Validate(this->pc_, operand)) break;
             std::vector<Value> args;
             PopArgs(operand.exception->ToFunctionSig(), &args);
-            interface_.Throw(this, operand, &control_.back(), vec2vec(args));
+            IntfThrowIfReachable(operand, &control_.back(), vec2vec(args));
             EndControl();
             break;
           }
@@ -1313,7 +1313,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             auto* try_block = PushTry();
             SetBlockType(try_block, operand);
             len = 1 + operand.length;
-            interface_.Try(this, try_block);
+            IntfTry(try_block);
             break;
           }
           case kExprCatch: {
@@ -1348,7 +1348,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
             Vector<Value> values(stack_.data() + c->stack_depth,
                                  sig->parameter_count());
-            interface_.CatchException(this, operand, c, values);
+            IntfCatchException(operand, c, values);
             c->reachability =
                 control_at(1)->reachable() ? kReachable : kIndirectUnreachable;
             break;
@@ -1362,21 +1362,20 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           case kExprLoop: {
             BlockTypeOperand<validate> operand(this, this->pc_);
             if (!LookupBlockType(&operand)) break;
-            // The continue environment is the inner environment.
             auto* block = PushLoop();
             SetBlockType(&control_.back(), operand);
             len = 1 + operand.length;
-            interface_.Loop(this, block);
+            IntfLoop(block);
             break;
           }
           case kExprIf: {
-            // Condition on top of stack. Split environments for branches.
             BlockTypeOperand<validate> operand(this, this->pc_);
             if (!LookupBlockType(&operand)) break;
             auto cond = Pop(0, kWasmI32);
+            if (!this->ok()) break;
             auto* if_block = PushIf();
             SetBlockType(if_block, operand);
-            interface_.If(this, cond, if_block);
+            IntfIf(cond, if_block);
             len = 1 + operand.length;
             break;
           }
@@ -1397,7 +1396,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             c->kind = kControlIfElse;
             FallThruTo(c);
             stack_.resize(c->stack_depth);
-            interface_.Else(this, c);
+            IntfElse(c);
             c->reachability =
                 control_at(1)->reachable() ? kReachable : kIndirectUnreachable;
             break;
@@ -1443,7 +1442,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               // The result of the block is the return value.
               TRACE("  @%-8d #xx:%-20s|", startrel(this->pc_),
                     "(implicit) return");
-              DoReturn(true);
+              DoReturn(c, true);
               TRACE("\n");
             }
 
@@ -1455,7 +1454,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             auto fval = Pop();
             auto tval = Pop(0, fval.type);
             auto* result = Push(tval.type == kWasmVar ? fval.type : tval.type);
-            interface_.Select(this, cond, fval, tval, result);
+            IntfSelectIfReachable(cond, fval, tval, result);
             break;
           }
           case kExprBr: {
@@ -1463,7 +1462,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!this->Validate(this->pc_, operand, control_.size())) break;
             Control* c = control_at(operand.depth);
             if (!TypeCheckBreak(c)) break;
-            interface_.BreakTo(this, c);
+            IntfBreakToIfReachable(c);
             if (control_.back().reachable()) c->merge.reached = true;
             len = 1 + operand.length;
             EndControl();
@@ -1475,7 +1474,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!this->Validate(this->pc_, operand, control_.size())) break;
             Control* c = control_at(operand.depth);
             if (!TypeCheckBreak(c)) break;
-            interface_.BrIf(this, cond, c);
+            IntfBrIfIfReachable(cond, c);
             if (control_.back().reachable()) c->merge.reached = true;
             len = 1 + operand.length;
             break;
@@ -1508,48 +1507,47 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               if (!TypeCheckBreak(c)) break;
               if (control_.back().reachable()) c->merge.reached = true;
             }
-            if (!VALIDATE(this->ok())) break;
 
-            interface_.BrTable(this, operand, key);
+            IntfBrTableIfReachable(operand, key);
 
             len = 1 + iterator.length();
             EndControl();
             break;
           }
           case kExprReturn: {
-            DoReturn(false);
+            DoReturn(&control_.back(), false);
             break;
           }
           case kExprUnreachable: {
-            interface_.Unreachable(this);
+            IntfUnreachableIfReachable();
             EndControl();
             break;
           }
           case kExprI32Const: {
             ImmI32Operand<validate> operand(this, this->pc_);
             auto* value = Push(kWasmI32);
-            interface_.I32Const(this, value, operand.value);
+            IntfI32ConstIfReachable(value, operand.value);
             len = 1 + operand.length;
             break;
           }
           case kExprI64Const: {
             ImmI64Operand<validate> operand(this, this->pc_);
             auto* value = Push(kWasmI64);
-            interface_.I64Const(this, value, operand.value);
+            IntfI64ConstIfReachable(value, operand.value);
             len = 1 + operand.length;
             break;
           }
           case kExprF32Const: {
             ImmF32Operand<validate> operand(this, this->pc_);
             auto* value = Push(kWasmF32);
-            interface_.F32Const(this, value, operand.value);
+            IntfF32ConstIfReachable(value, operand.value);
             len = 1 + operand.length;
             break;
           }
           case kExprF64Const: {
             ImmF64Operand<validate> operand(this, this->pc_);
             auto* value = Push(kWasmF64);
-            interface_.F64Const(this, value, operand.value);
+            IntfF64ConstIfReachable(value, operand.value);
             len = 1 + operand.length;
             break;
           }
@@ -1557,7 +1555,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             LocalIndexOperand<validate> operand(this, this->pc_);
             if (!this->Validate(this->pc_, operand)) break;
             auto* value = Push(operand.type);
-            interface_.GetLocal(this, value, operand);
+            IntfGetLocalIfReachable(value, operand);
             len = 1 + operand.length;
             break;
           }
@@ -1565,7 +1563,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             LocalIndexOperand<validate> operand(this, this->pc_);
             if (!this->Validate(this->pc_, operand)) break;
             auto value = Pop(0, local_type_vec_[operand.index]);
-            interface_.SetLocal(this, value, operand);
+            IntfSetLocalIfReachable(value, operand);
             len = 1 + operand.length;
             break;
           }
@@ -1574,13 +1572,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!this->Validate(this->pc_, operand)) break;
             auto value = Pop(0, local_type_vec_[operand.index]);
             auto* result = Push(value.type);
-            interface_.TeeLocal(this, value, result, operand);
+            IntfTeeLocalIfReachable(value, result, operand);
             len = 1 + operand.length;
             break;
           }
           case kExprDrop: {
             auto value = Pop();
-            interface_.Drop(this, value);
+            IntfDropIfReachable(value);
             break;
           }
           case kExprGetGlobal: {
@@ -1588,7 +1586,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             len = 1 + operand.length;
             if (!this->Validate(this->pc_, operand)) break;
             auto* result = Push(operand.type);
-            interface_.GetGlobal(this, result, operand);
+            IntfGetGlobalIfReachable(result, operand);
             break;
           }
           case kExprSetGlobal: {
@@ -1601,7 +1599,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               break;
             }
             auto value = Pop(0, operand.type);
-            interface_.SetGlobal(this, value, operand);
+            IntfSetGlobalIfReachable(value, operand);
             break;
           }
           case kExprI32LoadMem8S:
@@ -1684,7 +1682,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
             auto value = Pop(0, kWasmI32);
             auto* result = Push(kWasmI32);
-            interface_.GrowMemory(this, value, result);
+            IntfGrowMemoryIfReachable(value, result);
             break;
           }
           case kExprMemorySize: {
@@ -1692,7 +1690,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             MemoryIndexOperand<validate> operand(this, this->pc_);
             auto* result = Push(kWasmI32);
             len = 1 + operand.length;
-            interface_.CurrentMemoryPages(this, result);
+            IntfCurrentMemoryPagesIfReachable(result);
             break;
           }
           case kExprCallFunction: {
@@ -1703,7 +1701,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             std::vector<Value> args;
             PopArgs(operand.sig, &args);
             auto* returns = PushReturns(operand.sig);
-            interface_.CallDirect(this, operand, args.data(), returns);
+            IntfCallDirectIfReachable(operand, args.data(), returns);
             break;
           }
           case kExprCallIndirect: {
@@ -1715,7 +1713,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             std::vector<Value> args;
             PopArgs(operand.sig, &args);
             auto* returns = PushReturns(operand.sig);
-            interface_.CallIndirect(this, index, operand, args.data(), returns);
+            IntfCallIndirectIfReachable(index, operand, args.data(), returns);
             break;
           }
           case kSimdPrefix: {
@@ -1828,7 +1826,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     DCHECK(!control_.empty());
     auto* current = &control_.back();
     stack_.resize(current->stack_depth);
-    interface_.EndControl(this, current);
+    IntfEndControl(current);
     current->reachability = kUnreachable;
   }
 
@@ -1899,7 +1897,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   void PopControl(Control* c) {
     DCHECK_EQ(c, &control_.back());
-    interface_.PopControl(this, c);
+    IntfPopControl(c);
     bool reached = c->is_loop() ? c->reachable() : c->merge.reached;
     control_.pop_back();
     if (!control_.empty() && !reached && control_.back().reachable()) {
@@ -1914,7 +1912,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
     auto index = Pop(0, kWasmI32);
     auto* result = Push(type);
-    interface_.LoadMem(this, type, mem_type, operand, index, result);
+    IntfLoadMemIfReachable(type, mem_type, operand, index, result);
     return 1 + operand.length;
   }
 
@@ -1924,7 +1922,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         this, this->pc_, ElementSizeLog2Of(mem_type.representation()));
     auto value = Pop(1, type);
     auto index = Pop(0, kWasmI32);
-    interface_.StoreMem(this, type, mem_type, operand, index, value);
+    IntfStoreMemIfReachable(type, mem_type, operand, index, value);
     return 1 + operand.length;
   }
 
@@ -1935,7 +1933,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
     auto index = Pop(0, kWasmI32);
     auto* result = Push(type);
-    interface_.LoadMem(this, type, mem_type, operand, index, result);
+    IntfLoadMem(type, mem_type, operand, index, result);
     return operand.length;
   }
 
@@ -1945,7 +1943,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         this, this->pc_ + 1, ElementSizeLog2Of(mem_type.representation()));
     auto value = Pop(1, type);
     auto index = Pop(0, kWasmI32);
-    interface_.StoreMem(this, type, mem_type, operand, index, value);
+    IntfStoreMemIfReachable(type, mem_type, operand, index, value);
     return operand.length;
   }
 
@@ -1954,7 +1952,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     if (this->Validate(this->pc_, opcode, operand)) {
       Value inputs[] = {Pop(0, ValueType::kSimd128)};
       auto* result = Push(type);
-      interface_.SimdLaneOp(this, opcode, operand, ArrayVector(inputs), result);
+      IntfSimdLaneOpIfReachable(opcode, operand, ArrayVector(inputs), result);
     }
     return operand.length;
   }
@@ -1966,7 +1964,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       inputs[1] = Pop(1, type);
       inputs[0] = Pop(0, ValueType::kSimd128);
       auto* result = Push(ValueType::kSimd128);
-      interface_.SimdLaneOp(this, opcode, operand, ArrayVector(inputs), result);
+      IntfSimdLaneOpIfReachable(opcode, operand, ArrayVector(inputs), result);
     }
     return operand.length;
   }
@@ -1976,7 +1974,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     if (this->Validate(this->pc_, opcode, operand)) {
       auto input = Pop(0, ValueType::kSimd128);
       auto* result = Push(ValueType::kSimd128);
-      interface_.SimdShiftOp(this, opcode, operand, input, result);
+      IntfSimdShiftOpIfReachable(opcode, operand, input, result);
     }
     return operand.length;
   }
@@ -1987,7 +1985,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       auto input1 = Pop(1, ValueType::kSimd128);
       auto input0 = Pop(0, ValueType::kSimd128);
       auto* result = Push(ValueType::kSimd128);
-      interface_.Simd8x16ShuffleOp(this, operand, input0, input1, result);
+      IntfSimd8x16ShuffleOpIfReachable(operand, input0, input1, result);
     }
     return 16;
   }
@@ -2047,7 +2045,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         PopArgs(sig, &args);
         auto* result =
             sig->return_count() == 0 ? nullptr : Push(GetReturnType(sig));
-        interface_.SimdOp(this, opcode, vec2vec(args), result);
+        IntfSimdOpIfReachable(opcode, vec2vec(args), result);
       }
     }
     return len;
@@ -2091,14 +2089,14 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       auto result = ret_type == MachineRepresentation::kNone
                         ? nullptr
                         : Push(GetReturnType(sig));
-      interface_.AtomicOp(this, opcode, vec2vec(args), operand, result);
+      IntfAtomicOpIfReachable(opcode, vec2vec(args), operand, result);
     } else {
       this->error("invalid atomic opcode");
     }
     return len;
   }
 
-  void DoReturn(bool implicit) {
+  void DoReturn(Control* c, bool implicit) {
     // TODO(clemensh): Optimize memory usage here (it will be mostly 0 or 1
     // returned values).
     int return_count = static_cast<int>(this->sig_->return_count());
@@ -2109,7 +2107,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       values[i] = Pop(i, this->sig_->GetReturn(i));
     }
 
-    interface_.DoReturn(this, vec2vec(values), implicit);
+    if (this->ok() && (c->reachable() || (implicit && c->merge.reached))) {
+      IntfDoReturn(vec2vec(values), implicit);
+    }
+
     EndControl();
   }
 
@@ -2176,8 +2177,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     DCHECK(!c->is_loop());
     DCHECK_EQ(c, &control_.back());
     if (!TypeCheckFallThru(c)) return;
+    if (!c->reachable()) return;
 
-    interface_.FallThruTo(this, c);
+    IntfFallThruTo(c);
     c->merge.reached = true;
   }
 
@@ -2262,7 +2264,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   virtual void onFirstError() {
     this->end_ = this->pc_;  // Terminate decoding loop.
     TRACE(" !%s\n", this->error_msg_.c_str());
-    interface_.OnFirstError(this);
+    IntfOnFirstError();
   }
 
   inline void BuildSimpleOperator(WasmOpcode opcode, FunctionSig* sig) {
@@ -2271,7 +2273,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         auto val = Pop(0, sig->GetParam(0));
         auto* ret =
             sig->return_count() == 0 ? nullptr : Push(sig->GetReturn(0));
-        interface_.UnOp(this, opcode, sig, val, ret);
+        IntfUnOpIfReachable(opcode, sig, val, ret);
         break;
       }
       case 2: {
@@ -2279,13 +2281,28 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         auto lval = Pop(0, sig->GetParam(0));
         auto* ret =
             sig->return_count() == 0 ? nullptr : Push(sig->GetReturn(0));
-        interface_.BinOp(this, opcode, sig, lval, rval, ret);
+        IntfBinOpIfReachable(opcode, sig, lval, rval, ret);
         break;
       }
       default:
         UNREACHABLE();
     }
   }
+
+#define REACHABLE_INTERFACE_FUNCTION(name, ...)           \
+  template <typename... Args>                             \
+  inline void Intf##name(Args&&... args) {                \
+    interface_.name(this, std::forward<Args>(args)...);   \
+  }                                                       \
+  template <typename... Args>                             \
+  inline void Intf##name##IfReachable(Args&&... args) {   \
+    DCHECK(!control_.empty());                            \
+    if (this->ok() && control_.back().reachable()) {      \
+      interface_.name(this, std::forward<Args>(args)...); \
+    }                                                     \
+  }
+  INTERFACE_FUNCTIONS(REACHABLE_INTERFACE_FUNCTION)
+#undef REACHABLE_INTERFACE_FUNCTION
 };
 
 class EmptyInterface {
