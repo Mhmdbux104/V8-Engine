@@ -22,6 +22,30 @@
       "revId": "25e6874969549945c61857fdfc615f278d6a9a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92bdf47_05eb2844",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-12T15:19:11Z",
+      "side": 1,
+      "message": "I buy the name, because the perspective in this function is that we\u0027re importing functions from this instance.",
+      "parentUuid": "7c302875_b04d14c8",
+      "range": {
+        "startLine": 1341,
+        "startChar": 29,
+        "endLine": 1341,
+        "endChar": 46
+      },
+      "revId": "25e6874969549945c61857fdfc615f278d6a9a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
