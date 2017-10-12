@@ -3144,8 +3144,6 @@ VisitorId Map::GetVisitorId(Map* map) {
     case JS_GLOBAL_PROXY_TYPE:
     case JS_GLOBAL_OBJECT_TYPE:
     case JS_MESSAGE_OBJECT_TYPE:
-    case JS_TYPED_ARRAY_TYPE:
-    case JS_DATA_VIEW_TYPE:
     case JS_SET_TYPE:
     case JS_MAP_TYPE:
     case JS_SET_KEY_VALUE_ITERATOR_TYPE:
@@ -3181,6 +3179,12 @@ VisitorId Map::GetVisitorId(Map* map) {
 
     case BIGINT_TYPE:
       return kVisitBigInt;
+
+    case JS_DATA_VIEW_TYPE:
+      return kVisitJSDataView;
+
+    case JS_TYPED_ARRAY_TYPE:
+      return kVisitJSTypedArray;
 
     case FIXED_UINT8_ARRAY_TYPE:
     case FIXED_INT8_ARRAY_TYPE:
