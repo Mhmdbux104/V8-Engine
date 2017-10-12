@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb1ed959_876637c6",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-12T12:05:46Z",
+      "side": 1,
+      "message": "Marja, WDYT? It seems like this would require more machinery in PreParserExpression to encode the flag in Call nodes, and the changes in parser-base.h would be a tiny bit messier. That said, fewer AST nodes are better.",
+      "parentUuid": "d18d945b_7414fdb0",
+      "range": {
+        "startLine": 2797,
+        "startChar": 6,
+        "endLine": 2797,
+        "endChar": 20
+      },
+      "revId": "9c943da201eb74fca378b1087e7da4304d2515bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49360ce9_45e039d8",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 2
