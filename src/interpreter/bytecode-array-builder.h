@@ -107,6 +107,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   // the current context relative to the module context.
   BytecodeArrayBuilder& StoreModuleVariable(int cell_index, int depth);
 
+  // Load the import meta object for a module into the accumulator.
+  // |depth| is the depth of the current context relative to the module context.
+  BytecodeArrayBuilder& LoadImportMeta(int depth);
+
   // Register-accumulator transfers.
   BytecodeArrayBuilder& LoadAccumulatorWithRegister(Register reg);
   BytecodeArrayBuilder& StoreAccumulatorInRegister(Register reg);

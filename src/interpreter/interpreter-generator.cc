@@ -792,6 +792,38 @@ IGNITION_HANDLER(StaModuleVariable, InterpreterAssembler) {
   Dispatch();
 }
 
+// LdaImportMeta <depth>
+//
+// Load the import.meta object for a module into the accumulator. The first time
+// the meta object is accessed, this will initialize the import_meta slot.
+// <depth> is the depth of the current context relative to the module context.
+IGNITION_HANDLER(LdaImportMeta, InterpreterAssembler) {
+  Node* depth = BytecodeOperandUImm(0);
+  Node* the_hole_value = TheHoleConstant();
+
+  Node* module_context = GetContextAtDepth(GetContext(), depth);
+  Node* module = LoadContextElement(module_context, Context::EXTENSION_INDEX);
+  Node* import_meta = LoadObjectField(module, Module::kImportMetaOffset);
+
+  Label if_hole(this), if_existing(this), end(this);
+  Branch(WordEqual(import_meta, the_hole_value), &if_hole, &if_existing);
+
+  BIND(&if_hole);
+  {
+    SetAccumulator(CallRuntime(Runtime::kGetImportMetaObject, module_context));
+    Goto(&end);
+  }
+
+  BIND(&if_existing);
+  {
+    SetAccumulator(import_meta);
+    Goto(&end);
+  }
+
+  BIND(&end);
+  Dispatch();
+}
+
 // PushContext <context>
 //
 // Saves the current context in <context>, and pushes the accumulator as the

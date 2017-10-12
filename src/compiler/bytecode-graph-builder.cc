@@ -1382,6 +1382,8 @@ void BytecodeGraphBuilder::VisitStaModuleVariable() {
   NewNode(javascript()->StoreModule(cell_index), module, value);
 }
 
+void BytecodeGraphBuilder::VisitLdaImportMeta() { UNREACHABLE(); }
+
 void BytecodeGraphBuilder::VisitPushContext() {
   Node* new_context = environment()->LookupAccumulator();
   environment()->BindRegister(bytecode_iterator().GetRegisterOperand(0),

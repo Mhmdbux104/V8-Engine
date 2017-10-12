@@ -1279,6 +1279,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadModuleVariable(int cell_index,
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadImportMeta(int depth) {
+  OutputLdaImportMeta(depth);
+  return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::SuspendGenerator(
     Register generator, RegisterList registers, int suspend_id) {
   OutputSuspendGenerator(generator, registers, registers.register_count(),

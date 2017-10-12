@@ -19,6 +19,12 @@ assertEquals(42, import.meta.x);
 Object.assign(import.meta, { foo: "bar" })
 assertEquals("bar", import.meta.foo);
 
+// Broken right now, see: https://bugs.chromium.org/p/v8/issues/detail?id=6919
+// const loadImportMetaArrow = () => import.meta;
+// function loadImportMetaFn() { return import.meta; };
+// assertSame(loadImportMetaArrow(), import.meta);
+// assertSame(loadImportMetaFn(), import.meta);
+
 // PerformEval parses its argument for the goal symbol Script. So the following
 // should fail just as it does for every other Script context.
 //

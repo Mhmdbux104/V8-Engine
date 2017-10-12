@@ -91,6 +91,7 @@ namespace interpreter {
     OperandType::kUImm)                                                        \
   V(StaModuleVariable, AccumulatorUse::kRead, OperandType::kImm,               \
     OperandType::kUImm)                                                        \
+  V(LdaImportMeta, AccumulatorUse::kWrite, OperandType::kUImm)                 \
                                                                                \
   /* Propery stores (StoreIC) operations */                                    \
   V(StaNamedProperty, AccumulatorUse::kRead, OperandType::kReg,                \

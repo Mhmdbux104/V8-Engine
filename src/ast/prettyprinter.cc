@@ -425,6 +425,10 @@ void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   Print(")");
 }
 
+void CallPrinter::VisitImportMetaExpression(ImportMetaExpression* node) {
+  Print("import.meta");
+}
+
 void CallPrinter::VisitThisFunction(ThisFunction* node) {}
 
 
@@ -1259,6 +1263,10 @@ void AstPrinter::VisitGetTemplateObject(GetTemplateObject* node) {
 void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   IndentedScope indent(this, "IMPORT-CALL", node->position());
   Visit(node->argument());
+}
+
+void AstPrinter::VisitImportMetaExpression(ImportMetaExpression* node) {
+  IndentedScope indent(this, "IMPORT-META", node->position());
 }
 
 void AstPrinter::VisitThisFunction(ThisFunction* node) {
