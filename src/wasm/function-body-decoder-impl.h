@@ -413,13 +413,19 @@ struct Merge {
     Value first;
   } vals;  // Either multiple values or a single value.
 
+  // Tracks whether this merge was ever reached. Uses precise reachability, like
+  // Reachability::kReachable.
+  bool reached;
+
+  Merge(bool reached = false) : reached(reached) {}
+
   Value& operator[](uint32_t i) {
     DCHECK_GT(arity, i);
     return arity == 1 ? vals.first : vals.array[i];
   }
 };
 
-enum ControlKind {
+enum ControlKind : uint8_t {
   kControlIf,
   kControlIfElse,
   kControlBlock,
@@ -428,41 +434,60 @@ enum ControlKind {
   kControlTryCatch
 };
 
+enum Reachability : uint8_t {
+  kReachable,            // reachable code.
+  kIndirectUnreachable,  // unreachable code which is validated as reachable.
+  kUnreachable           // unreachable code according to the spec.
+};
+
 // An entry on the control stack (i.e. if, block, loop, or try).
 template <typename Value>
 struct ControlBase {
-  const byte* pc;
+  Reachability reachability;
   ControlKind kind;
   uint32_t stack_depth;  // stack height at the beginning of the construct.
-  bool unreachable;    // The current block has been ended.
+  const byte* pc;
 
   // Values merged into the end of this control construct.
   Merge<Value> merge;
 
-  inline bool is_if() const { return is_onearmed_if() || is_if_else(); }
-  inline bool is_onearmed_if() const { return kind == kControlIf; }
-  inline bool is_if_else() const { return kind == kControlIfElse; }
-  inline bool is_block() const { return kind == kControlBlock; }
-  inline bool is_loop() const { return kind == kControlLoop; }
-  inline bool is_try() const { return is_incomplete_try() || is_try_catch(); }
-  inline bool is_incomplete_try() const { return kind == kControlTry; }
-  inline bool is_try_catch() const { return kind == kControlTryCatch; }
+  // Check whether the current block is reachable.
+  bool reachable() const { return reachability == kReachable; }
+
+  // Check whether the current block is unreachable according to the spec.
+  // Note that this is different than {!reachable()}, as there is also the
+  // "indirect unreachable state", for which both {reachable()} and
+  // {unreachable()} return false.
+  bool unreachable() const { return reachability == kUnreachable; }
+
+  bool is_if() const { return is_onearmed_if() || is_if_else(); }
+  bool is_onearmed_if() const { return kind == kControlIf; }
+  bool is_if_else() const { return kind == kControlIfElse; }
+  bool is_block() const { return kind == kControlBlock; }
+  bool is_loop() const { return kind == kControlLoop; }
+  bool is_try() const { return is_incomplete_try() || is_try_catch(); }
+  bool is_incomplete_try() const { return kind == kControlTry; }
+  bool is_try_catch() const { return kind == kControlTryCatch; }
 
   // Named constructors.
-  static ControlBase Block(const byte* pc, size_t stack_depth) {
-    return {pc, kControlBlock, static_cast<uint32_t>(stack_depth), false, {}};
+  static ControlBase Block(const byte* pc, uint32_t stack_depth,
+                           Reachability reached) {
+    return {reached, kControlBlock, stack_depth, pc, {}};
   }
 
-  static ControlBase If(const byte* pc, size_t stack_depth) {
-    return {pc, kControlIf, static_cast<uint32_t>(stack_depth), false, {}};
+  static ControlBase If(const byte* pc, uint32_t stack_depth,
+                        Reachability reached) {
+    return {reached, kControlIf, stack_depth, pc, {}};
   }
 
-  static ControlBase Loop(const byte* pc, size_t stack_depth) {
-    return {pc, kControlLoop, static_cast<uint32_t>(stack_depth), false, {}};
+  static ControlBase Loop(const byte* pc, uint32_t stack_depth,
+                          Reachability reached) {
+    return {reached, kControlLoop, stack_depth, pc, {true}};
   }
 
-  static ControlBase Try(const byte* pc, size_t stack_depth) {
-    return {pc, kControlTry, static_cast<uint32_t>(stack_depth), false, {}};
+  static ControlBase Try(const byte* pc, uint32_t stack_depth,
+                         Reachability reached) {
+    return {reached, kControlTry, stack_depth, pc, {}};
   }
 };
 
@@ -1369,6 +1394,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             FallThruTo(c);
             stack_.resize(c->stack_depth);
             interface_.Else(this, c);
+            c->reachability =
+                control_at(1)->reachable() ? kReachable : kIndirectUnreachable;
             break;
           }
           case kExprEnd: {
@@ -1384,8 +1411,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               break;
             }
             if (c->is_onearmed_if()) {
+              // The merge point is reached if the if is not taken.
+              c->merge.reached = true;
               // End the true branch of a one-armed if.
-              if (!VALIDATE(c->unreachable ||
+              if (!VALIDATE(c->unreachable() ||
                             stack_.size() == c->stack_depth)) {
                 this->error("end of if expected empty stack");
                 stack_.resize(c->stack_depth);
@@ -1431,6 +1460,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             Control* c = control_at(operand.depth);
             if (!TypeCheckBreak(c)) break;
             interface_.BreakTo(this, c);
+            if (control_.back().reachable()) c->merge.reached = true;
             len = 1 + operand.length;
             EndControl();
             break;
@@ -1442,6 +1472,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             Control* c = control_at(operand.depth);
             if (!TypeCheckBreak(c)) break;
             interface_.BrIf(this, cond, c);
+            if (control_.back().reachable()) c->merge.reached = true;
             len = 1 + operand.length;
             break;
           }
@@ -1471,6 +1502,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                              i, br_arity, arity);
               }
               if (!TypeCheckBreak(c)) break;
+              if (control_.back().reachable()) c->merge.reached = true;
             }
             if (!VALIDATE(this->ok())) break;
 
@@ -1723,9 +1755,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 #if DEBUG
       if (FLAG_trace_wasm_decoder) {
         PrintF(" ");
-        for (size_t i = 0; i < control_.size(); ++i) {
-          Control* c = &control_[i];
-          switch (c->kind) {
+        for (Control& c : control_) {
+          switch (c.kind) {
             case kControlIf:
               PrintF("I");
               break;
@@ -1741,8 +1772,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             default:
               break;
           }
-          PrintF("%u", c->merge.arity);
-          if (c->unreachable) PrintF("*");
+          PrintF("%u", c.merge.arity);
+          if (c.reachability == kUnreachable) PrintF("*");
+        }
+        if (!control_.empty() &&
+            control_.back().reachability == kIndirectUnreachable) {
+          PrintF("#");
         }
         PrintF(" | ");
         for (size_t i = 0; i < stack_.size(); ++i) {
@@ -1789,8 +1824,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     DCHECK(!control_.empty());
     auto* current = &control_.back();
     stack_.resize(current->stack_depth);
-    current->unreachable = true;
     interface_.EndControl(this, current);
+    current->reachability = kUnreachable;
   }
 
   bool LookupBlockType(BlockTypeOperand<validate>* operand) {
@@ -1836,23 +1871,30 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return sig->return_count() == 0 ? kWasmStmt : sig->GetReturn();
   }
 
+  Reachability NewControlReachability() const {
+    return control_.empty() || control_.back().reachable()
+               ? kReachable
+               : kIndirectUnreachable;
+  }
+
   Control* PushBlock() {
-    control_.emplace_back(Control::Block(this->pc_, stack_.size()));
+    control_.emplace_back(
+        Control::Block(this->pc_, stack_size(), NewControlReachability()));
     return &control_.back();
   }
-
   Control* PushLoop() {
-    control_.emplace_back(Control::Loop(this->pc_, stack_.size()));
+    control_.emplace_back(
+        Control::Loop(this->pc_, stack_size(), NewControlReachability()));
     return &control_.back();
   }
-
   Control* PushIf() {
-    control_.emplace_back(Control::If(this->pc_, stack_.size()));
+    control_.emplace_back(
+        Control::If(this->pc_, stack_size(), NewControlReachability()));
     return &control_.back();
   }
-
   Control* PushTry() {
-    control_.emplace_back(Control::Try(this->pc_, stack_.size()));
+    control_.emplace_back(
+        Control::Try(this->pc_, stack_size(), NewControlReachability()));
     // current_catch_ = static_cast<int32_t>(control_.size() - 1);
     return &control_.back();
   }
@@ -1860,7 +1902,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   void PopControl(Control* c) {
     DCHECK_EQ(c, &control_.back());
     interface_.PopControl(this, c);
+    bool reached = c->is_loop() ? c->reachable() : c->merge.reached;
     control_.pop_back();
+    if (!control_.empty() && !reached && control_.back().reachable()) {
+      control_.back().reachability = kIndirectUnreachable;
+    }
   }
 
   int DecodeLoadMem(ValueType type, MachineType mem_type) {
@@ -2115,7 +2161,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     uint32_t limit = control_.back().stack_depth;
     if (stack_.size() <= limit) {
       // Popping past the current control start in reachable code.
-      if (!VALIDATE(control_.back().unreachable)) {
+      if (!VALIDATE(control_.back().unreachable())) {
         this->errorf(this->pc_, "%s found empty stack",
                      SafeOpcodeNameAt(this->pc_));
       }
@@ -2131,9 +2177,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   void FallThruTo(Control* c) {
     DCHECK_EQ(c, &control_.back());
     if (!TypeCheckFallThru(c)) return;
-    c->unreachable = false;
 
     interface_.FallThruTo(this, c);
+    if (!c->is_loop()) c->merge.reached = true;
   }
 
   bool TypeCheckMergeValues(Control* c) {
@@ -2201,7 +2247,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     if (V8_LIKELY(actual >= expected)) {
       return true;  // enough actual values are there.
     }
-    if (!VALIDATE(control_.back().unreachable)) {
+    if (!VALIDATE(control_.back().unreachable())) {
       // There aren't enough values on the stack.
       return false;
     }
