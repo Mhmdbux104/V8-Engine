@@ -55,8 +55,6 @@ class Deserializer : public SerializerDeserializer {
   void Initialize(Isolate* isolate);
   void DeserializeDeferredObjects();
 
-  virtual std::tuple<Address, HeapObject*> Allocate(int space_index, int size);
-
   // Deserializes into a single pointer and returns the resulting object.
   Object* ReadDataSingle();
 
