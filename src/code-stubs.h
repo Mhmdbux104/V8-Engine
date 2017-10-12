@@ -744,10 +744,11 @@ class CEntryStub : public PlatformCodeStub {
 
 class JSEntryStub : public PlatformCodeStub {
  public:
-  JSEntryStub(Isolate* isolate, StackFrame::Type type)
-      : PlatformCodeStub(isolate) {
-    DCHECK(type == StackFrame::ENTRY || type == StackFrame::CONSTRUCT_ENTRY);
-    minor_key_ = StackFrameTypeBits::encode(type);
+  enum Mode { kCall = 0, kConstruct, kRunMicrotasks };
+
+  JSEntryStub(Isolate* isolate, Mode mode) : PlatformCodeStub(isolate) {
+    DCHECK(mode == kCall || mode == kConstruct || mode == kRunMicrotasks);
+    minor_key_ = ModeBits::encode(mode);
   }
 
  private:
@@ -759,10 +760,38 @@ class JSEntryStub : public PlatformCodeStub {
   }
 
   StackFrame::Type type() const {
-    return StackFrameTypeBits::decode(minor_key_);
+    switch (mode()) {
+      case kConstruct:
+        return StackFrame::CONSTRUCT_ENTRY;
+
+      case kCall:
+      case kRunMicrotasks:
+        return StackFrame::ENTRY;
+
+      default:
+        UNREACHABLE();
+    }
   }
 
-  class StackFrameTypeBits : public BitField<StackFrame::Type, 0, 5> {};
+  Handle<Code> EntryTrampoline() {
+    switch (mode()) {
+      case kCall:
+        return BUILTIN_CODE(isolate(), JSEntryTrampoline);
+      case kConstruct:
+        return BUILTIN_CODE(isolate(), JSConstructEntryTrampoline);
+      case kRunMicrotasks:
+        return BUILTIN_CODE(isolate(), RunMicrotasks);
+      default:
+        break;
+    }
+
+    UNREACHABLE();
+    return Handle<Code>();
+  }
+
+  Mode mode() const { return ModeBits::decode(minor_key_); }
+
+  class ModeBits : public BitField<Mode, 0, 2> {};
 
   int handler_offset_;
 
