@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "670c51bb_7a3221cb",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-12T18:27:23Z",
+      "side": 1,
+      "message": "I don\u0027t understand in which situations we end up here in this else-branch. I\u0027m assuming that we never get here for a function defined in a module.",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
