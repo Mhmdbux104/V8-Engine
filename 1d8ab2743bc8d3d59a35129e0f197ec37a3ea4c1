@@ -22,6 +22,30 @@
       "revId": "1d8ab2743bc8d3d59a35129e0f197ec37a3ea4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134e89cb_ea3be0bd",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-12T12:46:43Z",
+      "side": 1,
+      "message": "I\u0027ve added an explicit initializer.",
+      "parentUuid": "c5c91da5_4793a35b",
+      "range": {
+        "startLine": 1702,
+        "startChar": 4,
+        "endLine": 1702,
+        "endChar": 14
+      },
+      "revId": "1d8ab2743bc8d3d59a35129e0f197ec37a3ea4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
