@@ -1446,14 +1446,17 @@ bool Scope::NeedsScopeInfo() const {
   return NeedsContext();
 }
 
-ModuleScope* Scope::GetModuleScope() {
-  Scope* scope = this;
-  DCHECK(!scope->is_script_scope());
-  while (!scope->is_module_scope()) {
+bool Scope::IsModuleCode() const {
+  const Scope* scope = this;
+  while (true) {
+    if (scope->is_module_scope()) return true;
+    if (scope->is_script_scope()) return false;
+    // Even though an eval scope can be nested inside a module scope, the eval
+    // code must be parsed as script code, not as a module code.
+    if (scope->is_eval_scope()) return false;
     scope = scope->outer_scope();
     DCHECK_NOT_NULL(scope);
   }
-  return scope->AsModuleScope();
 }
 
 DeclarationScope* Scope::GetReceiverScope() {

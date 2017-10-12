@@ -6100,6 +6100,8 @@ bool ScopeInfo::HasSimpleParameters() {
   return HasSimpleParametersField::decode(Flags());
 }
 
+bool ScopeInfo::IsModuleCode() { return IsModuleCodeField::decode(Flags()); }
+
 #define FIELD_ACCESSORS(name)                                                 \
   void ScopeInfo::Set##name(int value) { set(k##name, Smi::FromInt(value)); } \
   int ScopeInfo::name() {                                                     \

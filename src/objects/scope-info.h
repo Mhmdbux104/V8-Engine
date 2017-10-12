@@ -85,6 +85,8 @@ class ScopeInfo : public FixedArray {
   // Return if this is a function scope with "use asm".
   inline bool IsAsmModule();
 
+  inline bool IsModuleCode();
+
   inline bool HasSimpleParameters();
 
   // Return the function_name if present.
@@ -311,6 +313,8 @@ class ScopeInfo : public FixedArray {
       : public BitField<bool, FunctionKindField::kNext, 1> {};
   class IsDebugEvaluateScopeField
       : public BitField<bool, HasOuterScopeInfoField::kNext, 1> {};
+  class IsModuleCodeField
+      : public BitField<bool, IsDebugEvaluateScopeField::kNext, 1> {};
 
   // Properties of variables.
   class VariableModeField : public BitField<VariableMode, 0, 3> {};
