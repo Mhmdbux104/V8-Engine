@@ -33,6 +33,29 @@
       "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b3a3b5_61caad10",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-12T15:11:52Z",
+      "side": 1,
+      "message": "I assume this is to get a non-zero global offset below. In that case, maybe a comment to that effect?",
+      "range": {
+        "startLine": 2193,
+        "startChar": 0,
+        "endLine": 2193,
+        "endChar": 67
+      },
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
