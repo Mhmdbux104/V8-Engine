@@ -608,8 +608,6 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
                                               masm->isolate())));
     __ Ldr(cp, MemOperand(scratch));
 
-    __ InitializeRootRegister();
-
     // Push the function and the receiver onto the stack.
     __ Push(function, receiver);
 
