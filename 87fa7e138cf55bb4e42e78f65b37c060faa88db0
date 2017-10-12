@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c8a672_f633a65a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:24:42Z",
+      "side": 1,
+      "message": "This should not be here and is actually removed in the current version. Will wait with re-uploading until the previous CLs landed.",
+      "revId": "87fa7e138cf55bb4e42e78f65b37c060faa88db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
