@@ -54,6 +54,23 @@
     },
     {
       "key": {
+        "uuid": "fc40099e_8fdba95e",
+        "filename": "test/cctest/wasm/test-run-wasm-relocation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-12T18:50:56Z",
+      "side": 1,
+      "message": "I think the test would be easier to read if you define the old_context variables after the CHECKS in line 41/42.",
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7b3a3b5_61caad10",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 4
@@ -71,6 +88,23 @@
         "endLine": 2193,
         "endChar": 67
       },
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e898a177_7a26c882",
+        "filename": "test/mjsunit/wasm/globals.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-12T18:50:56Z",
+      "side": 1,
+      "message": "nit: you could add some padding globals here as well.",
       "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
