@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4aefe2ec_f5c1edab",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T10:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c90e75d_ebc855b5",
+      "revId": "d87b60bea84630fb8489844eb1f6e3575fb5359a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e728320_9ce2068c",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "d87b60bea84630fb8489844eb1f6e3575fb5359a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8d6355_f78db68b",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T10:28:00Z",
+      "side": 1,
+      "message": "Correct, and it\u0027s used by the graph builder in a subsequent CL where we don\u0027t call interface methods for unreachable code any more: https://chromium-review.googlesource.com/c/v8/v8/+/715638/1/src/wasm/function-body-decoder.cc",
+      "parentUuid": "4e728320_9ce2068c",
+      "revId": "d87b60bea84630fb8489844eb1f6e3575fb5359a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
