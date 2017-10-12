@@ -68,6 +68,7 @@
 #include "src/snapshot/serializer-common.h"
 #include "src/string-search.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "src/wasm/wasm-heap.h"
 
 // Include native regexp-macro-assembler.
 #ifndef V8_INTERPRETED_REGEXP
@@ -312,6 +313,13 @@ void RelocInfo::set_global_handle(Isolate* isolate, Address address,
   set_embedded_address(isolate, address, icache_flush_mode);
 }
 
+void RelocInfo::set_wasm_call_address(Isolate* isolate, Address address,
+                                      ICacheFlushMode icache_flush_mode) {
+  DCHECK_EQ(rmode_, WASM_CALL);
+  Assembler::set_target_address_at(isolate, pc_, constant_pool_, address,
+                                   icache_flush_mode);
+}
+
 Address RelocInfo::global_handle() const {
   DCHECK_EQ(rmode_, WASM_GLOBAL_HANDLE);
   return embedded_address();
@@ -353,7 +361,7 @@ void RelocInfo::update_wasm_function_table_size_reference(
 void RelocInfo::set_target_address(Isolate* isolate, Address target,
                                    WriteBarrierMode write_barrier_mode,
                                    ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_));
+  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
   Assembler::set_target_address_at(isolate, pc_, host_, target,
                                    icache_flush_mode);
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && host() != NULL &&
@@ -591,6 +599,19 @@ RelocIterator::RelocIterator(const CodeDesc& desc, int mode_mask) {
   next();
 }
 
+RelocIterator::RelocIterator(const wasm::WasmCode* code, int mode_mask) {
+  rinfo_.pc_ = code->instructions().start();
+  rinfo_.data_ = 0;
+  rinfo_.constant_pool_ = code->constant_pool();
+  // Relocation info is read backwards.
+  pos_ = code->reloc_info().start() + code->reloc_info().size();
+  end_ = code->reloc_info().start();
+  done_ = false;
+  mode_mask_ = mode_mask;
+  if (mode_mask_ == 0) pos_ = end_;
+  next();
+}
+
 // -----------------------------------------------------------------------------
 // Implementation of RelocInfo
 
@@ -650,6 +671,10 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "wasm protected instruction landing";
     case WASM_GLOBAL_HANDLE:
       return "global handle";
+    case WASM_CALL:
+      return "internal wasm call";
+    case JS_TO_WASM_CALL:
+      return "js to wasm call";
     case NUMBER_OF_MODES:
     case PC_JUMP:
       UNREACHABLE();
@@ -735,6 +760,8 @@ void RelocInfo::Verify(Isolate* isolate) {
     case WASM_GLOBAL_HANDLE:
     case WASM_PROTECTED_INSTRUCTION_LANDING:
     // TODO(eholk): make sure the protected instruction is in range.
+    case WASM_CALL:
+    case JS_TO_WASM_CALL:
     case NONE32:
     case NONE64:
       break;
