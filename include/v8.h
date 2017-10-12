@@ -7048,6 +7048,43 @@ class V8_EXPORT Isolate {
     kPromiseConstructorReturnedUndefined = 38,
     kConstructorNonUndefinedPrimitiveReturn = 39,
     kLabeledExpressionStatement = 40,
+    kJSClass = 42,
+    kArrowFunction = 43,
+    kAsyncFunction = 44,
+    kGeneratorFunction = 45,
+    kDestructuringAssignment = 46,
+    kDestructuringBinding = 46,  // TODO(littledan): Increment this
+    kPossibleDirectEval = 48,
+    kForOfLoop = 49,
+    kArraySpreadRest = 50,
+    kParameterSpreadRest = 51,
+    kObjectSpreadRest = 52,
+    kTemplateLiteral = 53,
+    kTaggedTemplate = 54,
+    kComputedPropertyName = 47,
+    kConciseMethod = 55,
+    kShorthandProperty = 56,
+    kClassField = 56,
+    kNewTarget = 57,
+    kSuperCall = 58,
+    kSuperProperty = 59,
+    kLet = 62,
+    kConst = 63,
+    kRegExpLookbehind = 64,  // TODO(littledan): plumbing to regexp-parser.cc
+    kRegExpUnicodeProperty =
+        65,                     // TODO(littledan): plumbing to regexp-parser.cc
+    kRegExpNamedCaptures = 66,  // TODO(littledan): plumbing to regexp-parser.cc
+    kRegExpDotAll = 67,         // TODO(littledan): plumbing to regexp-parser.cc
+    kRegExpUnicode = 68,        // TODO(littledan): plumbing to regexp-parser.cc
+    kAsyncGeneratorFunction = 69,
+    kForAwaitOfLoop = 70,
+    kDateTimeFormat = 71,
+    kNumberFormat = 72,
+    kCollator = 73,
+    kPluralRules = 74,
+    kDateTimeFormatToParts = 75,
+    kNumberFormatToParts = 76,
+    kExponentiation = 78,
 
     // If you add new values here, you'll also need to update Chromium's:
     // UseCounter.h, V8PerIsolateData.cpp, histograms.xml

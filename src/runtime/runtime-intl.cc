@@ -446,6 +446,8 @@ RUNTIME_FUNCTION(Runtime_InternalDateFormatToParts) {
   CONVERT_ARG_HANDLE_CHECKED(JSObject, date_format_holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(JSDate, date, 1);
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateTimeFormatToParts);
+
   Handle<Object> value;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value, Object::ToNumber(date));
 

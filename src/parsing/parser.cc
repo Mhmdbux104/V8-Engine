@@ -2011,6 +2011,8 @@ Statement* Parser::InitializeForOfStatement(
   const int nopos = kNoSourcePosition;
   auto avfactory = ast_value_factory();
 
+  CountUsage(v8::Isolate::kForOf);
+
   Variable* iterator = NewTemporary(avfactory->dot_iterator_string());
   Variable* result = NewTemporary(avfactory->dot_result_string());
   Variable* completion = NewTemporary(avfactory->empty_string());

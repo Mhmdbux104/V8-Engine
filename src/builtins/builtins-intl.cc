@@ -337,6 +337,8 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
   HandleScope handle_scope(isolate);
   CHECK_RECEIVER(JSObject, number_format_holder, method);
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateTimeFormatToParts);
+
   Handle<Symbol> marker = isolate->factory()->intl_initialized_marker_symbol();
   Handle<Object> tag =
       JSReceiver::GetDataProperty(number_format_holder, marker);
