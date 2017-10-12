@@ -2913,9 +2913,6 @@ int BytecodeArray::SizeIncludingMetadata() {
   return size;
 }
 
-ACCESSORS(FixedTypedArrayBase, base_pointer, Object, kBasePointerOffset)
-
-
 void* FixedTypedArrayBase::external_pointer() const {
   intptr_t ptr = READ_INTPTR_FIELD(this, kExternalPointerOffset);
   return reinterpret_cast<void*>(ptr);
@@ -2927,14 +2924,6 @@ void FixedTypedArrayBase::set_external_pointer(void* value,
   intptr_t ptr = reinterpret_cast<intptr_t>(value);
   WRITE_INTPTR_FIELD(this, kExternalPointerOffset, ptr);
 }
-
-
-void* FixedTypedArrayBase::DataPtr() {
-  return reinterpret_cast<void*>(
-      reinterpret_cast<intptr_t>(base_pointer()) +
-      reinterpret_cast<intptr_t>(external_pointer()));
-}
-
 
 int FixedTypedArrayBase::ElementSize(InstanceType type) {
   int element_size;
@@ -2952,10 +2941,7 @@ int FixedTypedArrayBase::ElementSize(InstanceType type) {
   return element_size;
 }
 
-int FixedTypedArrayBase::DataSize(InstanceType type) const {
-  if (base_pointer() == Smi::kZero) return 0;
-  return length() * ElementSize(type);
-}
+int FixedTypedArrayBase::DataSize(InstanceType type) const { return 0; }
 
 int FixedTypedArrayBase::DataSize() const {
   return DataSize(map()->instance_type());
@@ -3021,7 +3007,7 @@ typename Traits::ElementType FixedTypedArray<Traits>::get_scalar(int index) {
   // We don't use relaxed atomics here, as it is not a requirement of the
   // JavaScript memory model to have tear-free reads of overlapping accesses,
   // and using relaxed atomics may introduce overhead.
-  auto* ptr = reinterpret_cast<ElementType*>(DataPtr());
+  auto* ptr = reinterpret_cast<ElementType*>(external_pointer());
   TSAN_ANNOTATE_IGNORE_READS_BEGIN;
   auto result = ptr[index];
   TSAN_ANNOTATE_IGNORE_READS_END;
@@ -3033,7 +3019,7 @@ template <class Traits>
 void FixedTypedArray<Traits>::set(int index, ElementType value) {
   CHECK((index >= 0) && (index < this->length()));
   // See the comment in FixedTypedArray<Traits>::get_scalar.
-  auto* ptr = reinterpret_cast<ElementType*>(DataPtr());
+  auto* ptr = reinterpret_cast<ElementType*>(external_pointer());
   TSAN_ANNOTATE_IGNORE_WRITES_BEGIN;
   ptr[index] = value;
   TSAN_ANNOTATE_IGNORE_WRITES_END;
@@ -5078,6 +5064,15 @@ void JSArrayBufferView::set_byte_length(Object* value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteLengthOffset, value, mode);
 }
 
+void* JSArrayBufferView::data_pointer() const {
+  intptr_t ptr = READ_INTPTR_FIELD(this, kDataPointerOffset);
+  return reinterpret_cast<void*>(ptr);
+}
+
+void JSArrayBufferView::set_data_pointer(void* value, WriteBarrierMode mode) {
+  intptr_t ptr = reinterpret_cast<intptr_t>(value);
+  WRITE_INTPTR_FIELD(this, kDataPointerOffset, ptr);
+}
 
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
 #ifdef VERIFY_HEAP
