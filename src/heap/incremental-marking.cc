@@ -434,7 +434,14 @@ void IncrementalMarking::Deactivate() {
                                           RecordWriteStub::STORE_BUFFER_ONLY);
 }
 
-void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
+void IncrementalMarking::RequestStart(GarbageCollectionReason gc_reason) {
+  DCHECK(IsStopped());
+  gc_reason_ = gc_reason;
+  request_type_ = START_MARKING;
+  heap_->isolate()->stack_guard()->RequestGC();
+}
+
+void IncrementalMarking::Start() {
   if (FLAG_trace_incremental_marking) {
     int old_generation_size_mb =
         static_cast<int>(heap()->PromotedSpaceSizeOfObjects() / MB);
@@ -443,7 +450,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
     heap()->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Start (%s): old generation %dMB, limit %dMB, "
         "slack %dMB\n",
-        Heap::GarbageCollectionReasonToString(gc_reason),
+        Heap::GarbageCollectionReasonToString(gc_reason_),
         old_generation_size_mb, old_generation_limit_mb,
         Max(0, old_generation_limit_mb - old_generation_size_mb));
   }
@@ -455,7 +462,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   Counters* counters = heap_->isolate()->counters();
 
   counters->incremental_marking_reason()->AddSample(
-      static_cast<int>(gc_reason));
+      static_cast<int>(gc_reason_));
   HistogramTimerScope incremental_marking_scope(
       counters->gc_incremental_marking_start());
   TRACE_EVENT0("v8", "V8.GCIncrementalMarkingStart");

@@ -51,7 +51,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
 
   enum ForceCompletionAction { FORCE_COMPLETION, DO_NOT_FORCE_COMPLETION };
 
-  enum GCRequestType { NONE, COMPLETE_MARKING, FINALIZATION };
+  enum GCRequestType { NONE, START_MARKING, COMPLETE_MARKING, FINALIZATION };
 
 #ifdef V8_CONCURRENT_MARKING
   using MarkingState = IncrementalMarkingState;
@@ -172,6 +172,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
            (request_type_ == FINALIZATION || request_type_ == COMPLETE_MARKING);
   }
 
+  GarbageCollectionReason gc_reason() const { return gc_reason_; }
   GCRequestType request_type() const { return request_type_; }
 
   void reset_request_type() { request_type_ = NONE; }
@@ -180,7 +181,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
 
   bool WasActivated();
 
-  void Start(GarbageCollectionReason gc_reason);
+  void RequestStart(GarbageCollectionReason gc_reason);
+
+  void Start();
 
   void FinalizeIncrementally();
 
@@ -366,6 +369,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   bool trace_wrappers_toggle_;
   IncrementalMarkingJob incremental_marking_job_;
 
+  GarbageCollectionReason gc_reason_;
   GCRequestType request_type_;
 
   Observer new_generation_observer_;

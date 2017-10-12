@@ -5776,7 +5776,8 @@ HEAP_TEST(Regress670675) {
   }
   i::IncrementalMarking* marking = CcTest::heap()->incremental_marking();
   if (marking->IsStopped()) {
-    marking->Start(i::GarbageCollectionReason::kTesting);
+    heap->StartIncrementalMarkingForTesting(
+        i::GarbageCollectionReason::kTesting);
   }
   size_t array_length = Page::kPageSize / kPointerSize + 100;
   size_t n = heap->OldGenerationSpaceAvailable() / array_length;

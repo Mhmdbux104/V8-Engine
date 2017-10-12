@@ -985,6 +985,10 @@ void Heap::HandleGCRequest() {
     incremental_marking()->reset_request_type();
     CheckMemoryPressure();
   } else if (incremental_marking()->request_type() ==
+             IncrementalMarking::START_MARKING) {
+    incremental_marking()->reset_request_type();
+    incremental_marking()->Start();
+  } else if (incremental_marking()->request_type() ==
              IncrementalMarking::COMPLETE_MARKING) {
     incremental_marking()->reset_request_type();
     CollectAllGarbage(current_gc_flags_,
@@ -1286,7 +1290,13 @@ void Heap::StartIncrementalMarking(int gc_flags,
   DCHECK(incremental_marking()->IsStopped());
   set_current_gc_flags(gc_flags);
   current_gc_callback_flags_ = gc_callback_flags;
-  incremental_marking()->Start(gc_reason);
+  incremental_marking()->RequestStart(gc_reason);
+}
+
+void Heap::StartIncrementalMarkingForTesting(
+    GarbageCollectionReason gc_reason) {
+  StartIncrementalMarking(kNoGCFlags, gc_reason, kNoGCCallbackFlags);
+  HandleGCRequest();
 }
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(

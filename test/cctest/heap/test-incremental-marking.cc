@@ -66,7 +66,8 @@ TEST(IncrementalMarkingUsingTasks) {
   i::heap::SimulateFullSpace(CcTest::heap()->old_space());
   i::IncrementalMarking* marking = CcTest::heap()->incremental_marking();
   marking->Stop();
-  marking->Start(i::GarbageCollectionReason::kTesting);
+  CcTest::heap()->StartIncrementalMarkingForTesting(
+      i::GarbageCollectionReason::kTesting);
   CHECK(platform.PendingTask());
   while (platform.PendingTask()) {
     platform.PerformTask();

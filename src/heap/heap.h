@@ -1177,6 +1177,9 @@ class Heap {
       int gc_flags,
       GCCallbackFlags gc_callback_flags = GCCallbackFlags::kNoGCCallbackFlags);
 
+  // Immediately start incremental marking assuming that we are at a safepoint.
+  void StartIncrementalMarkingForTesting(GarbageCollectionReason gc_reason);
+
   void FinalizeIncrementalMarkingIfComplete(GarbageCollectionReason gc_reason);
 
   void RegisterDeserializedObjectsForBlackAllocation(
