@@ -1340,6 +1340,8 @@ class ParserBase {
       // the arrow function's scope.
       scope->RecordEvalCall();
 
+      impl()->CountUsage(v8::Isolate::kPossibleDirectEval);
+
       return Call::IS_POSSIBLY_EVAL;
     }
     return Call::NOT_EVAL;
@@ -1870,6 +1872,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePrimaryExpression(
     case Token::TEMPLATE_SPAN:
     case Token::TEMPLATE_TAIL:
       BindingPatternUnexpectedToken();
+      impl()->CountUsage(v8::Isolate::kTemplateLiteral);
       return ParseTemplateLiteral(impl()->NullExpression(), beg_pos, false, ok);
 
     case Token::MOD:
@@ -1931,6 +1934,7 @@ ParserBase<Impl>::ParseExpressionCoverGrammar(bool accept_IN, bool* ok) {
         *ok = false;
         return result;
       }
+      impl()->CountUsage(v8::Isolate::kParameterSpreadRest);
       ValidateBindingPattern(CHECK_OK);
       right = factory()->NewSpread(pattern, ellipsis_pos, pattern_pos);
     } else {
@@ -1988,6 +1992,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseArrayLiteral(
     } else if (peek() == Token::ELLIPSIS) {
       int start_pos = peek_position();
       Consume(Token::ELLIPSIS);
+      impl()->CountUsage(v8::Isolate::kArraySpreadRest);
       int expr_pos = peek_position();
       ExpressionT argument = ParseAssignmentExpression(true, CHECK_OK);
       elem = factory()->NewSpread(argument, start_pos, expr_pos);
@@ -2053,13 +2058,17 @@ bool ParserBase<Impl>::SetPropertyKindFromToken(Token::Value token,
     case Token::RBRACE:
     case Token::ASSIGN:
       *kind = PropertyKind::kShorthandProperty;
+      impl()->CountUsage(v8::Isolate::kShorthandProperty);
       return true;
     case Token::LPAREN:
       *kind = PropertyKind::kMethodProperty;
+      impl()->CountUsage(v8::Isolate::kConciseMethod);
+      return true;
       return true;
     case Token::MUL:
     case Token::SEMICOLON:
       *kind = PropertyKind::kClassField;
+      impl()->CountUsage(v8::Isolate::kClassField);
       return true;
     default:
       break;
@@ -2146,6 +2155,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
       break;
 
     case Token::LBRACK: {
+      impl()->CountUsage(v8::Isolate::kComputedPropertyName);
       *name = impl()->NullIdentifier();
       *is_computed_name = true;
       Consume(Token::LBRACK);
@@ -2162,6 +2172,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
           !*is_get && !*is_set) {
         *name = impl()->NullIdentifier();
         Consume(Token::ELLIPSIS);
+        impl()->CountUsage(v8::Isolate::kObjectSpreadRest);
         expression = ParseAssignmentExpression(true, CHECK_OK);
         *kind = PropertyKind::kSpreadProperty;
 
@@ -2685,6 +2696,7 @@ typename ParserBase<Impl>::ExpressionListT ParserBase<Impl>::ParseArguments(
       impl()->RewriteNonPattern(CHECK_OK_CUSTOM(NullExpressionList));
     }
     if (is_spread) {
+      impl()->CountUsage(v8::Isolate::kParameterSpreadRest);
       if (is_simple_parameter_list != nullptr) {
         *is_simple_parameter_list = false;
       }
@@ -2869,6 +2881,7 @@ ParserBase<Impl>::ParseAssignmentExpression(bool accept_IN, bool* ok) {
   }
 
   if (is_destructuring_assignment) {
+    impl()->CountUsage(v8::Isolate::kDestructuringAssignment);
     ValidateAssignmentPattern(CHECK_OK);
   } else {
     expression = CheckAndRewriteReferenceExpression(
@@ -3071,6 +3084,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseBinaryExpression(
           x = factory()->NewUnaryOperation(Token::NOT, x, pos);
         }
       } else if (op == Token::EXP) {
+        impl()->CountUsage(v8::Isolate::kExponentiation);
         x = impl()->RewriteExponentiation(x, y, pos);
       } else {
         // We have a "normal" binary operation.
@@ -3330,6 +3344,7 @@ ParserBase<Impl>::ParseLeftHandSideExpression(bool* ok) {
         impl()->RewriteNonPattern(CHECK_OK);
         BindingPatternUnexpectedToken();
         ArrowFormalParametersUnexpectedToken();
+        impl()->CountUsage(v8::Isolate::kTaggedTemplate);
         result = ParseTemplateLiteral(result, position(), true, CHECK_OK);
         break;
       }
@@ -3514,6 +3529,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseSuperExpression(
       IsClassConstructor(kind)) {
     if (peek() == Token::PERIOD || peek() == Token::LBRACK) {
       scope->RecordSuperPropertyUsage();
+      impl()->CountUsage(v8::Isolate::kSuperProperty);
       return impl()->NewSuperPropertyReference(pos);
     }
     // new super() is never allowed.
@@ -3521,6 +3537,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseSuperExpression(
     if (!is_new && peek() == Token::LPAREN && IsDerivedConstructor(kind)) {
       // TODO(rossberg): This might not be the correct FunctionState for the
       // method here.
+      impl()->CountUsage(v8::Isolate::kSuperCall);
       return impl()->NewSuperCallReference(pos);
     }
   }
@@ -3550,6 +3567,8 @@ typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseNewTargetExpression(bool* ok) {
   int pos = position();
   ExpectMetaProperty(Token::TARGET, "new.target", pos, CHECK_OK);
+
+  impl()->CountUsage(v8::Isolate::kNewTarget);
 
   classifier()->RecordAssignmentPatternError(
       Scanner::Location(pos, scanner()->location().end_pos),
@@ -3619,6 +3638,7 @@ ParserBase<Impl>::ParseMemberExpressionContinuation(ExpressionT expression,
             expression->AsFunctionLiteral()->SetShouldEagerCompile();
           }
         }
+        impl()->CountUsage(v8::Isolate::kTaggedTemplate);
         expression = ParseTemplateLiteral(expression, pos, true, CHECK_OK);
         break;
       }
@@ -3753,11 +3773,13 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
       Consume(Token::CONST);
       DCHECK(var_context != kStatement);
       parsing_result->descriptor.mode = CONST;
+      impl()->CountUsage(v8::Isolate::kConst);
       break;
     case Token::LET:
       Consume(Token::LET);
       DCHECK(var_context != kStatement);
       parsing_result->descriptor.mode = LET;
+      impl()->CountUsage(v8::Isolate::kLet);
       break;
     default:
       UNREACHABLE();  // by current callers
@@ -4085,10 +4107,13 @@ void ParserBase<Impl>::ParseFunctionBody(
     if (IsResumableFunction(kind)) impl()->PrepareGeneratorVariables();
 
     if (IsAsyncGeneratorFunction(kind)) {
+      impl()->CountUsage(v8::Isolate::kAsyncGeneratorFunction);
       impl()->ParseAndRewriteAsyncGeneratorFunctionBody(pos, kind, body, ok);
     } else if (IsGeneratorFunction(kind)) {
+      impl()->CountUsage(v8::Isolate::kGeneratorFunction);
       impl()->ParseAndRewriteGeneratorFunctionBody(pos, kind, body, ok);
     } else if (IsAsyncFunction(kind)) {
+      impl()->CountUsage(v8::Isolate::kAsyncFunction);
       ParseAsyncFunctionBody(inner_scope, body, CHECK_OK_VOID);
     } else {
       ParseStatementList(body, Token::RBRACE, CHECK_OK_VOID);
@@ -4246,6 +4271,8 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     return impl()->NullExpression();
   }
 
+  impl()->CountUsage(v8::Isolate::kArrowFunction);
+
   StatementListT body = impl()->NullStatementList();
   int expected_property_count = -1;
   int function_literal_id = GetNextFunctionLiteralId();
@@ -4365,6 +4392,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     bool name_is_strict_reserved, int class_token_pos, bool* ok) {
   bool is_anonymous = impl()->IsNull(name);
 
+  impl()->CountUsage(v8::Isolate::kJSClass);
+
   // All parts of a ClassDeclaration and ClassExpression are strict code.
   if (!is_anonymous) {
     if (name_is_strict_reserved) {
@@ -4450,6 +4479,7 @@ void ParserBase<Impl>::ParseSingleExpressionFunctionBody(StatementListT body,
 
   if (is_async) {
     BlockT block = factory()->NewBlock(1, true);
+    impl()->CountUsage(v8::Isolate::kAsyncFunction);
     impl()->RewriteAsyncFunctionBody(body, block, expression, CHECK_OK_VOID);
   } else {
     body->Add(BuildReturnStatement(expression, expression->position()), zone());
@@ -5667,6 +5697,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
     ExpressionClassifier classifier(this);
     enumerable = ParseAssignmentExpression(true, CHECK_OK);
     impl()->RewriteNonPattern(CHECK_OK);
+    CountUsage(v8::Isolate::kForOfLoop);
   } else {
     enumerable = ParseExpression(true, CHECK_OK);
   }
@@ -5858,6 +5889,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   // for await '(' ForDeclaration of AssignmentExpression ')'
   DCHECK(is_async_function());
   DCHECK(allow_harmony_async_iteration());
+
+  impl()->CountUsage(v8::Isolate::kForAwaitOfLoop);
 
   int stmt_pos = peek_position();
 

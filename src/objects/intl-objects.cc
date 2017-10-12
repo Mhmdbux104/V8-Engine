@@ -139,6 +139,8 @@ icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
     date_format = nullptr;
   }
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateTimeFormat);
+
   return date_format;
 }
 
@@ -352,6 +354,8 @@ icu::DecimalFormat* CreateICUNumberFormat(Isolate* isolate,
     number_format->setGroupingUsed(grouping);
   }
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kNumberFormat);
+
   return number_format;
 }
 
@@ -524,6 +528,8 @@ icu::Collator* CreateICUCollator(Isolate* isolate,
     }
   }
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kCollator);
+
   return collator;
 }
 
@@ -687,9 +693,10 @@ bool CreateICUPluralRules(Isolate* isolate, const icu::Locale& icu_locale,
   *pl = plural_rules;
   *nf = number_format;
 
+  // Set rounding mode.
   SetNumericSettings(isolate, number_format, options);
 
-  // Set rounding mode.
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kCollator);
 
   return true;
 }
