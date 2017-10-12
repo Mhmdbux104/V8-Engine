@@ -105,10 +105,11 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
       // Retrieve it from shared function info.
       info->set_language_mode(shared_info->language_mode());
     } else if (scope_info->scope_type() == MODULE_SCOPE) {
-      info->set_module();
+      DCHECK(scope_info->IsModuleCode());
     } else {
       DCHECK(scope_info->scope_type() == SCRIPT_SCOPE);
     }
+    info->set_module(scope_info->IsModuleCode());
   } else {
     // Inner function.
     info.reset(new ParseInfo(shared_info));
