@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "92b972d2_2209b137",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-12T15:02:16Z",
+      "side": 1,
+      "message": "Yeah I see Andreas point, but I think kSpecOnlyReachable is the least bad option and conveys the most meaning at first-glance reading.",
+      "parentUuid": "353e0114_652841ce",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11d40458_1ef57851",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
