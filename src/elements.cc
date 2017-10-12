@@ -2934,8 +2934,7 @@ class TypedElementsAccessor
     DCHECK_LE(end, array->length_value());
 
     DisallowHeapAllocation no_gc;
-    BackingStore* elements = BackingStore::cast(receiver->elements());
-    ctype* data = static_cast<ctype*>(elements->DataPtr());
+    ctype* data = static_cast<ctype*>(array->data_pointer());
     std::fill(data + start, data + end, value);
     return *array;
   }
@@ -3091,7 +3090,8 @@ class TypedElementsAccessor
     uint32_t len = elements->length();
     if (len == 0) return;
 
-    ctype* data = static_cast<ctype*>(elements->DataPtr());
+    ctype* data =
+        static_cast<ctype*>(JSTypedArray::cast(receiver)->data_pointer());
     std::reverse(data, data + len);
   }
 
@@ -3128,14 +3128,11 @@ class TypedElementsAccessor
       int64_t count = end - start;
 
       DisallowHeapAllocation no_gc;
-      BackingStore* src_elements = BackingStore::cast(receiver->elements());
-      BackingStore* result_elements =
-          BackingStore::cast(result_array->elements());
 
-      DCHECK_LE(count, result_elements->length());
+      DCHECK_LE(count, BackingStore::cast(result_array->elements())->length());
       uint8_t* src =
-          static_cast<uint8_t*>(src_elements->DataPtr()) + start * element_size;
-      uint8_t* result = static_cast<uint8_t*>(result_elements->DataPtr());
+          static_cast<uint8_t*>(array->data_pointer()) + start * element_size;
+      uint8_t* result = static_cast<uint8_t*>(result_array->data_pointer());
       if (array->buffer() != result_array->buffer()) {
         std::memcpy(result, src, count * element_size);
       } else {
@@ -3206,8 +3203,8 @@ class TypedElementsAccessor
     // We assume the source and destination don't overlap, even though they
     // can share the same buffer. This is always true for newly allocated
     // TypedArrays.
-    uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
-    uint8_t* dest_data = static_cast<uint8_t*>(destination_elements->DataPtr());
+    uint8_t* source_data = static_cast<uint8_t*>(source->data_pointer());
+    uint8_t* dest_data = static_cast<uint8_t*>(destination->data_pointer());
     size_t source_byte_length = NumberToSize(source->byte_length());
     size_t dest_byte_length = NumberToSize(destination->byte_length());
     CHECK(dest_data + dest_byte_length <= source_data ||

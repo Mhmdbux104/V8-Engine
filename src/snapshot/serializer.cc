@@ -389,7 +389,6 @@ void Serializer<AllocatorT>::ObjectSerializer::FixupIfNeutered() {
   if (!array->WasNeutered()) return;
 
   FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(array->elements());
-  DCHECK(fta->base_pointer() == nullptr);
   fta->set_external_pointer(Smi::kZero);
   fta->set_length(0);
 }
@@ -414,7 +413,7 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBuffer() {
 template <class AllocatorT>
 void Serializer<AllocatorT>::ObjectSerializer::SerializeFixedTypedArray() {
   FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(object_);
-  void* backing_store = fta->DataPtr();
+  void* backing_store = fta->external_pointer();
   // We cannot store byte_length larger than Smi range in the snapshot.
   CHECK(fta->ByteLength() < Smi::kMaxValue);
   int32_t byte_length = static_cast<int32_t>(fta->ByteLength());
@@ -424,7 +423,7 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeFixedTypedArray() {
   // but have no data to copy, so we skip the backing store here.
 
   // The embedder-allocated backing store only exists for the off-heap case.
-  if (byte_length > 0 && fta->base_pointer() == nullptr) {
+  if (byte_length > 0) {
     int32_t ref = SerializeBackingStore(backing_store, byte_length);
     fta->set_external_pointer(Smi::FromInt(ref));
   }
