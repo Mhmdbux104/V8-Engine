@@ -312,12 +312,10 @@ HeapObject* Deserializer::PostProcessNewObject(HeapObject* obj, int space) {
   } else if (obj->IsFixedTypedArrayBase()) {
     FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(obj);
     // Only fixup for the off-heap case.
-    if (fta->base_pointer() == nullptr) {
-      Smi* store_index = reinterpret_cast<Smi*>(fta->external_pointer());
-      void* backing_store = off_heap_backing_stores_[store_index->value()];
+    Smi* store_index = reinterpret_cast<Smi*>(fta->external_pointer());
+    void* backing_store = off_heap_backing_stores_[store_index->value()];
 
-      fta->set_external_pointer(backing_store);
-    }
+    fta->set_external_pointer(backing_store);
   }
   if (FLAG_rehash_snapshot && can_rehash_ && !deserializing_user_code()) {
     if (obj->IsString()) {
