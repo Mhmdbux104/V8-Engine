@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9495e851_5491717b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "This really only holds two states, and it\u0027s only being used in one single location (in PopControl()). Let\u0027s keep it a boolean.",
+      "parentUuid": "f30b2c11_7d2b4942",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11d40458_1ef57851",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291f1b4f_25b9613e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d40458_1ef57851",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2a3548af_2ea87c43",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d895ead_f290fe4c",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a10918_a30ac105",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094796ea_f39c0883",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a10918_a30ac105",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0513156e_8d87050f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Done: introduced function \"ControlBase::innerReachability\".",
+      "parentUuid": "b04012eb_18cb8a5a",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5249bd12_bed932a0",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47e85c6_ef464d49",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Two problems with that:\n1) the name \"TypeCheckBreak\" implies a read-only operation (which we already violate in unreachable code...)\n2) the interface could not determine whether this is the first break to that merge point (which is used in the baseline compiler).",
+      "parentUuid": "5249bd12_bed932a0",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "258cd27e_8fe50dbc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Indeed we should also output something for \"indirect unreachable\". That\u0027s done now.\nHowever, we still don\u0027t output anything any marker here for reachable blocks, as they are the default.",
+      "parentUuid": "d2321746_5ce02fd9",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f41c705e_defcac57",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "613b0af8_26c183c3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "This is merged now with ControlBase::innerReachability.",
+      "parentUuid": "f41c705e_defcac57",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47efd1d9_7b370cba",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -152,6 +296,24 @@
       "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3216d112_0d53705e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-12T14:05:45Z",
+      "side": 1,
+      "message": "Since this is the only occurrence of this pattern, I left it like this for now, but added two lines of comment to explain in which situation we switch to kIndirectUnreachable.",
+      "parentUuid": "47efd1d9_7b370cba",
+      "revId": "4470b6777de9c5d571341bcdf0e4a7dc612425f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
