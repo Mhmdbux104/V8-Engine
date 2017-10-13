@@ -351,6 +351,30 @@
       "revId": "2fc780a1e2a89e450caad602d602448acfb89b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0c7514_644350dd",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-10-13T10:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f818ff7_d244c3e5",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 19
+      },
+      "revId": "2fc780a1e2a89e450caad602d602448acfb89b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
