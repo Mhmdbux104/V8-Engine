@@ -681,3 +681,42 @@ Running test: testClear
         type : clear
     }
 }
+
+Running test: testDevToolsCommandLineAPI
+{
+    className : Object
+    description : Object
+    objectId : <objectId>
+    type : object
+}
+[
+    [0] : dir
+    [1] : dirxml
+    [2] : profile
+    [3] : profileEnd
+    [4] : clear
+    [5] : table
+    [6] : keys
+    [7] : values
+    [8] : debug
+    [9] : undebug
+    [10] : monitor
+    [11] : unmonitor
+    [12] : inspect
+    [13] : copy
+    [14] : queryObjects
+    [15] : $_
+    [16] : $0
+    [17] : $1
+    [18] : $2
+    [19] : $3
+    [20] : $4
+    [21] : DevToolsCommandLineAPI
+]
+{
+    className : ReferenceError
+    description : ReferenceError: DevToolsCommandLineAPI is not defined     at <anonymous>:1:1
+    objectId : <objectId>
+    subtype : error
+    type : object
+}

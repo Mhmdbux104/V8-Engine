@@ -730,6 +730,9 @@ v8::Local<v8::Object> V8Console::createCommandLineAPI(
                               &V8Console::call<&V8Console::inspectedObject3>);
   createBoundFunctionProperty(context, commandLineAPI, data, "$4",
                               &V8Console::call<&V8Console::inspectedObject4>);
+  createDataProperty(context, commandLineAPI,
+                     toV8StringInternalized(isolate, "DevToolsCommandLineAPI"),
+                     commandLineAPI);
 
   m_inspector->client()->installAdditionalCommandLineAPI(context,
                                                          commandLineAPI);
