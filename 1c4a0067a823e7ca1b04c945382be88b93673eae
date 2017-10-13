@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c23ce52_daeebce3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "This cast is not needed any more.",
+      "range": {
+        "startLine": 2422,
+        "startChar": 31,
+        "endLine": 2422,
+        "endChar": 48
+      },
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff6c7a3_8e9059eb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "Maybe add a comment that this will be -1 for unknown signatures, and that this is intended.",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4368e09e_6c78e2d7",
+        "filename": "src/wasm/signature-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "Better syntax: \"\u003d default\" like below.\nActually, it looks like you can remove both constructors and the DISALLOW_COPY_AND_ASSIGN, and use MOVE_ONLY_WITH_DEFAULT_CONSTRUCTORS(SignatureMap) instead.",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ea9751_45e02abe",
+        "filename": "src/wasm/signature-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "Better syntax: \"\u003d default\" like below.",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab951cf_ee006bed",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "Find returns int32_t. And in fact, this can be -1 if the signature is not known to this module, right?\nMight also be worth a comment.",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504f7a24_43bffce4",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "Can you add a comment that this is indexed by a signature index, not function index? Something like \"// Maps signature index to signature id.\". Or maybe you find a better naming to not confuse \"id\" and \"index\".",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae3c0087_fe4c414d",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 1,
+      "message": "Can you DCHECK that the size of {test_module_.signatures} matches the size of {test_module_.signature_ids}?",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

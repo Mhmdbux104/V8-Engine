@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "085e1275_51a5920a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T14:43:03Z",
+      "side": 0,
+      "message": "Why did you remove this DCHECK? Wouldn\u0027t it still be valid?",
+      "revId": "bb514c426b9438cfb1149d219ac4ec2d8d1c8458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
