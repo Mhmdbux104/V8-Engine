@@ -423,7 +423,9 @@ class ModuleDecoderImpl : public Decoder {
             static_cast<int>(pc_ - start_));
       FunctionSig* s = consume_sig(module_->signature_zone.get());
       module_->signatures.push_back(s);
+      module_->signature_ids.push_back(module_->signature_map.FindOrInsert(s));
     }
+    module_->signature_map.Freeze();
   }
 
   void DecodeImportSection() {
@@ -702,8 +704,6 @@ class ModuleDecoderImpl : public Decoder {
         if (!ok()) break;
         DCHECK_EQ(index, func->func_index);
         init->entries.push_back(index);
-        // Canonicalize signature indices during decoding.
-        table->map.FindOrInsert(func->sig);
       }
     }
   }
