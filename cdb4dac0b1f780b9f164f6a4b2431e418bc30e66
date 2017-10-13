@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dce6af67_187425b2",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-13T11:32:47Z",
+      "side": 1,
+      "message": "does this still generate the same code? I vaguely remember GotoIf and GotoIfNot generating different block orderings sometimes.",
+      "range": {
+        "startLine": 2083,
+        "startChar": 10,
+        "endLine": 2083,
+        "endChar": 26
+      },
+      "revId": "cdb4dac0b1f780b9f164f6a4b2431e418bc30e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
