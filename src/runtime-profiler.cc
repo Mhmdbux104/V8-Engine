@@ -34,7 +34,7 @@ static const int kOSRBytecodeSizeAllowancePerTick = 48;
 
 // Maximum size in bytes of generated code for a function to be optimized
 // the very first time it is seen on the stack.
-static const int kMaxBytecodeSizeForEarlyOpt = 90;
+static const int kMaxBytecodeSizeForEarlyOpt = 80;
 
 // Certain functions are simply too big to be worth optimizing.
 static const int kMaxBytecodeSizeForOpt = 60 * KB;
