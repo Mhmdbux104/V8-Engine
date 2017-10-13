@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5a91f13_b2e5a7cf",
+        "filename": "tools/testrunner/local/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-13T08:21:00Z",
+      "side": 1,
+      "message": "Maybe we didn\u0027t see the output because it was not flushed...",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "95ccd173c6d3d7f773a385f1429c078b5e6caa2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
