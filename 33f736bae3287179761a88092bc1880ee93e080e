@@ -16,6 +16,24 @@
       "revId": "33f736bae3287179761a88092bc1880ee93e080e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a013b81_c640d2ab",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-13T03:47:36Z",
+      "side": 1,
+      "message": "which check, the bool is_wasm one, or the allowed stub one?\n\nThe former could maybe go on Code (as in objects.{h|cc}). The latter - I\u0027m having trouble figuring where, because the other place it\u0027s used, in wasm-compiler, doesn\u0027t really share much with pipeline.cc",
+      "parentUuid": "922c3ce1_44fd4e00",
+      "revId": "33f736bae3287179761a88092bc1880ee93e080e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
