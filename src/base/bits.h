@@ -54,32 +54,30 @@ namespace bits {
     return Name##64(value);                                            \
   }
 
-// CountPopulation32(value) returns the number of bits set in |value|.
-inline unsigned CountPopulation32(uint32_t value) {
+// CountPopulation(value) returns the number of bits set in |value|.
+template <typename T, unsigned step = 0>
+constexpr inline
+    typename std::enable_if<std::is_unsigned<T>::value && sizeof(T) <= 8,
+                            unsigned>::type
+    CountPopulation(T value) {
 #if V8_HAS_BUILTIN_POPCOUNT
-  return __builtin_popcount(value);
+  return sizeof(T) == 8 ? __builtin_popcountll(static_cast<uint64_t>(value))
+                        : __builtin_popcount(static_cast<uint32_t>(value));
 #else
-  value = ((value >> 1) & 0x55555555) + (value & 0x55555555);
-  value = ((value >> 2) & 0x33333333) + (value & 0x33333333);
-  value = ((value >> 4) & 0x0f0f0f0f) + (value & 0x0f0f0f0f);
-  value = ((value >> 8) & 0x00ff00ff) + (value & 0x00ff00ff);
-  value = ((value >> 16) & 0x0000ffff) + (value & 0x0000ffff);
-  return static_cast<unsigned>(value);
+  constexpr uint64_t masks[] = {0x5555555555555555, 0x3333333333333333,
+                                0x0f0f0f0f0f0f0f0f, 0x00ff00ff00ff00ff,
+                                0x0000ffff0000ffff, 0x00000000ffffffff};
+  constexpr unsigned num_bits_combined = 1 << step;
+  constexpr bool is_finished = 8 * sizeof(T) == num_bits_combined;
+  // Avoid accessing oob or shifting too much, even in dead branches.
+  constexpr T mask = is_finished ? 0 : static_cast<T>(masks[step]);
+  constexpr unsigned next_step = is_finished ? step : step + 1;
+  constexpr unsigned value_shift = is_finished ? 0 : num_bits_combined;
+  return is_finished ? static_cast<unsigned>(value)
+                     : CountPopulation<T, next_step>(
+                           ((value >> value_shift) & mask) + (value & mask));
 #endif
 }
-
-
-// CountPopulation64(value) returns the number of bits set in |value|.
-inline unsigned CountPopulation64(uint64_t value) {
-#if V8_HAS_BUILTIN_POPCOUNT
-  return __builtin_popcountll(value);
-#else
-  return CountPopulation32(static_cast<uint32_t>(value)) +
-         CountPopulation32(static_cast<uint32_t>(value >> 32));
-#endif
-}
-
-DEFINE_32_64_OVERLOADS(CountPopulation)
 
 // CountLeadingZeros32(value) returns the number of zero bits following the most
 // significant 1 bit in |value| if |value| is non-zero, otherwise it returns 32.
@@ -96,7 +94,7 @@ inline unsigned CountLeadingZeros32(uint32_t value) {
   value = value | (value >> 4);
   value = value | (value >> 8);
   value = value | (value >> 16);
-  return CountPopulation32(~value);
+  return CountPopulation(~value);
 #endif
 }
 
@@ -113,7 +111,7 @@ inline unsigned CountLeadingZeros64(uint64_t value) {
   value = value | (value >> 8);
   value = value | (value >> 16);
   value = value | (value >> 32);
-  return CountPopulation64(~value);
+  return CountPopulation(~value);
 #endif
 }
 
