@@ -2096,7 +2096,7 @@ class JSReceiver: public HeapObject {
       PropertyDescriptor* current, Handle<Name> property_name,
       ShouldThrow should_throw);
   // ES6 9.1.6.3
-  // |it| can be NULL in cases where the ES spec passes |undefined| as the
+  // |it| can be nullptr in cases where the ES spec passes |undefined| as the
   // receiver. Exactly one of |it| and |property_name| must be provided.
   MUST_USE_RESULT static Maybe<bool> ValidateAndApplyPropertyDescriptor(
       Isolate* isolate, LookupIterator* it, bool extensible,
@@ -2962,7 +2962,7 @@ class WeakFixedArray : public FixedArray {
   // ensure this themselves if necessary.
   static Handle<WeakFixedArray> Add(Handle<Object> maybe_array,
                                     Handle<HeapObject> value,
-                                    int* assigned_index = NULL);
+                                    int* assigned_index = nullptr);
 
   // Returns true if an entry was found and removed.
   bool Remove(Handle<HeapObject> value);
@@ -2984,7 +2984,9 @@ class WeakFixedArray : public FixedArray {
 
   class Iterator {
    public:
-    explicit Iterator(Object* maybe_array) : list_(NULL) { Reset(maybe_array); }
+    explicit Iterator(Object* maybe_array) : list_(nullptr) {
+      Reset(maybe_array);
+    }
     void Reset(Object* maybe_array);
 
     template <class T>
@@ -3078,7 +3080,7 @@ enum SearchMode { ALL_ENTRIES, VALID_ENTRIES };
 
 template <SearchMode search_mode, typename T>
 inline int Search(T* array, Name* name, int valid_entries = 0,
-                  int* out_insertion_index = NULL);
+                  int* out_insertion_index = nullptr);
 
 // HandlerTable is a fixed array containing entries for exception handlers in
 // the code object it is associated with. The tables comes in two flavors:
@@ -3390,11 +3392,10 @@ class BytecodeArray : public FixedArrayBase {
   DISALLOW_IMPLICIT_CONSTRUCTORS(BytecodeArray);
 };
 
-
 // FreeSpace are fixed-size free memory blocks used by the heap and GC.
 // They look like heap objects (are heap object tagged and have a map) so that
 // the heap remains iterable.  They have a size and a next pointer.
-// The next pointer is the raw address of the next FreeSpace object (or NULL)
+// The next pointer is the raw address of the next FreeSpace object (or nullptr)
 // in the free list.
 class FreeSpace: public HeapObject {
  public:
