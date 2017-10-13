@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b403ae8_c924beaa",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T12:02:27Z",
+      "side": 1,
+      "message": "I think we can afford to spell this out:\n\nCALL_INTERFACE(name, ...)\n\nHere, and below.",
+      "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1d4725c_6f5c8109",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 5
