@@ -22,6 +22,30 @@
       "revId": "cdb4dac0b1f780b9f164f6a4b2431e418bc30e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cfd8b0a_4afb5386",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-10-13T12:39:39Z",
+      "side": 1,
+      "message": "It does shuffle code around.\nI just had a look at the generated code and previously it was immediately constructing a frame, with the next CL it defers the frame construction for the RT call.",
+      "parentUuid": "dce6af67_187425b2",
+      "range": {
+        "startLine": 2083,
+        "startChar": 10,
+        "endLine": 2083,
+        "endChar": 26
+      },
+      "revId": "cdb4dac0b1f780b9f164f6a4b2431e418bc30e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
