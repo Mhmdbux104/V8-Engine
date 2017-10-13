@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "149ef3cb_a691c741",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-13T15:59:11Z",
+      "side": 1,
+      "message": "nit: std::span\u003cconst uint8_t\u003e seems more natural than std::basic_string_view\u003cuint8_t\u003e (if the proposal gets adopted)",
+      "revId": "5c8ac1e5422f613760ad0fecfdd70f9d360720ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
