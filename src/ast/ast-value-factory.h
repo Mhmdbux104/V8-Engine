@@ -225,7 +225,7 @@ class AstValue : public ZoneObject {
   bool IsTrue() const { return type_ == BOOLEAN && bool_; }
   bool IsUndefined() const { return type_ == UNDEFINED; }
   bool IsTheHole() const { return type_ == THE_HOLE; }
-  bool IsNull() const { return type_ == NULL_TYPE; }
+  bool IsNull() const { return type_ == nullptr_TYPE; }
 
   void Internalize(Isolate* isolate);
 
@@ -250,7 +250,7 @@ class AstValue : public ZoneObject {
     NUMBER,
     SMI,
     BOOLEAN,
-    NULL_TYPE,
+    nullptr_TYPE,
     UNDEFINED,
     THE_HOLE
   };
@@ -273,7 +273,7 @@ class AstValue : public ZoneObject {
   explicit AstValue(bool b) : type_(BOOLEAN), next_(nullptr) { bool_ = b; }
 
   explicit AstValue(Type t) : type_(t), next_(nullptr) {
-    DCHECK(t == NULL_TYPE || t == UNDEFINED || t == THE_HOLE);
+    DCHECK(t == nullptr_TYPE || t == UNDEFINED || t == THE_HOLE);
   }
 
   Type type_;
@@ -468,7 +468,7 @@ class AstValueFactory {
   AstRawString* GetString(uint32_t hash, bool is_one_byte,
                           Vector<const byte> literal_bytes);
 
-  // All strings are copied here, one after another (no NULLs inbetween).
+  // All strings are copied here, one after another (no nullptrs inbetween).
   base::CustomMatcherHashMap string_table_;
   // For keeping track of all AstValues and AstRawStrings we've created (so that
   // they can be internalized later).
