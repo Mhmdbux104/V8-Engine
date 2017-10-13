@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a439e8_eeb059c3",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:48:20Z",
+      "side": 1,
+      "message": "Hmm, this seems suspicious. Why do we assume that Return happens only when the control stack has only one entry?",
+      "revId": "8b42dcbbb254ec18f85792e15de99677d014e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
