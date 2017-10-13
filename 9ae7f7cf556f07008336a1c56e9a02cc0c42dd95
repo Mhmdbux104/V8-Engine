@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ccc743b_4135b2cf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T12:21:24Z",
+      "side": 1,
+      "message": "Done (+10 lines)",
+      "parentUuid": "8b403ae8_c924beaa",
+      "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1d4725c_6f5c8109",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "48755b88_702eb2c3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T12:21:24Z",
+      "side": 1,
+      "message": "The idea was to always call the interface for control instructions, because it was not a problem yet, but I agree that this is inconsistent. Fixed this now to also exclude unreachable control instructions. This required an additional CALL_INTERFACE_IF_PARENT_REACHABLE macro (for \u0027else\u0027, \u0027catch\u0027 and \u0027end\u0027), but it\u0027s totally worth it IMO.\nThanks for the question/suggestion.",
+      "parentUuid": "e1d4725c_6f5c8109",
+      "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8b23a94_ce95e891",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b135aac_a71a0377",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T12:21:24Z",
+      "side": 1,
+      "message": "No, because there is a disjunction in that condition. Even if the current block is not reachable, we still want to call the interface function if this is an implicit return which is reachable via the merge of the function block.",
+      "parentUuid": "b8b23a94_ce95e891",
+      "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
