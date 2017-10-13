@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b163116d_10cbe4af",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-13T15:35:53Z",
+      "side": 1,
+      "message": "I wonder if there is an overflow risk we should check for, where we have so many signatures as to get \u0027-1\u0027 as a signature ID here.",
+      "revId": "22c7a455e43aa3e99300313670c35ee308757ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f6cf55_6094185a",
+        "filename": "src/wasm/signature-map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-13T15:35:53Z",
+      "side": 1,
+      "message": "..or maybe better to place such overflow checking here.... CHECK_LT(index, static_cast\u003cuint32_t\u003e(std::numeric_limits\u003cint32_t\u003e::max()))",
+      "revId": "22c7a455e43aa3e99300313670c35ee308757ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b14b56f_445219f2",
+        "filename": "src/wasm/signature-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-13T15:35:53Z",
+      "side": 1,
+      "message": "Nit: We can avoid the Freeze() API and the CHECK if WasmModule hid the signature map and just exposed a Find API. The decoder would either need to have friends access to WasmModule, or just use a set-once API in the WasmModule. That guy would have a CHECK, but that CHECK would be executed exactly once.",
+      "revId": "22c7a455e43aa3e99300313670c35ee308757ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
