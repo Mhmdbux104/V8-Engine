@@ -113,6 +113,8 @@ void MessageHandler::ReportMessage(Isolate* isolate, const MessageLocation* loc,
       }
 
       if (!maybe_stringified.ToHandle(&stringified)) {
+        DCHECK(isolate->has_pending_exception());
+        isolate->clear_pending_exception();
         stringified =
             isolate->factory()->NewStringFromAsciiChecked("exception");
       }
