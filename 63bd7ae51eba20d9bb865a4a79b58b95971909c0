@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7ddc01e_b4d05b76",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-13T11:10:43Z",
+      "side": 1,
+      "message": "Why not just use IsJSReceiver?",
+      "range": {
+        "startLine": 815,
+        "startChar": 9,
+        "endLine": 815,
+        "endChar": 33
+      },
+      "revId": "63bd7ae51eba20d9bb865a4a79b58b95971909c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6878315_6610441c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-13T11:10:43Z",
+      "side": 1,
+      "message": "IsJSObject?",
+      "range": {
+        "startLine": 822,
+        "startChar": 9,
+        "endLine": 822,
+        "endChar": 31
+      },
+      "revId": "63bd7ae51eba20d9bb865a4a79b58b95971909c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6999746_bee8340d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6542,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-13T11:10:43Z",
+      "side": 1,
+      "message": "IsJSReceiver?",
+      "range": {
+        "startLine": 6542,
+        "startChar": 11,
+        "endLine": 6542,
+        "endChar": 35
+      },
+      "revId": "63bd7ae51eba20d9bb865a4a79b58b95971909c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10d5bf7_9615b017",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9320,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-13T11:10:43Z",
+      "side": 1,
+      "message": "IsJSReceiver?",
+      "range": {
+        "startLine": 9320,
+        "startChar": 12,
+        "endLine": 9320,
+        "endChar": 36
+      },
+      "revId": "63bd7ae51eba20d9bb865a4a79b58b95971909c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
