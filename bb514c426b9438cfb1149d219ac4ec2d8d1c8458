@@ -16,6 +16,24 @@
       "revId": "bb514c426b9438cfb1149d219ac4ec2d8d1c8458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4a2bd8_9289c324",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T15:33:09Z",
+      "side": 0,
+      "message": "I noticed that I can use the signature_ids map and not have to do a lookup here. The signature_ids map is unsigned.",
+      "parentUuid": "085e1275_51a5920a",
+      "revId": "bb514c426b9438cfb1149d219ac4ec2d8d1c8458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

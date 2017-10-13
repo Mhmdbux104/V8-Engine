@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "deb0edc7_fe52b178",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T15:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff6c7a3_8e9059eb",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4368e09e_6c78e2d7",
         "filename": "src/wasm/signature-map.h",
         "patchSetId": 1
@@ -88,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "0b7cc8f1_3b8fe923",
+        "filename": "src/wasm/signature-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T15:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ea9751_45e02abe",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab951cf_ee006bed",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -102,6 +144,24 @@
       "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad89b0c0_d86b7b14",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T15:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab951cf_ee006bed",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "8b1f01c2_d85b99e0",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T15:33:09Z",
+      "side": 1,
+      "message": "Added comment. I wanted to add \"canonical\" in the name, but it seemed too long.",
+      "parentUuid": "504f7a24_43bffce4",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae3c0087_fe4c414d",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 1
@@ -136,6 +214,24 @@
       "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a18aca6_6dfc6afe",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T15:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3c0087_fe4c414d",
+      "revId": "1c4a0067a823e7ca1b04c945382be88b93673eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
