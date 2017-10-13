@@ -626,8 +626,8 @@ Token::Value Scanner::ScanHtmlComment() {
 }
 
 void Scanner::Scan() {
-  next_.literal_chars = NULL;
-  next_.raw_literal_chars = NULL;
+  next_.literal_chars = nullptr;
+  next_.raw_literal_chars = nullptr;
   next_.invalid_template_escape_message = MessageTemplate::kNone;
   Token::Value token;
   do {
@@ -1442,7 +1442,7 @@ uc32 Scanner::ScanUnicodeEscape() {
   KEYWORD_GROUP('n')                                        \
   KEYWORD("name", Token::NAME)                              \
   KEYWORD("new", Token::NEW)                                \
-  KEYWORD("null", Token::NULL_LITERAL)                      \
+  KEYWORD("null", Token::nullptr_LITERAL)                   \
   KEYWORD_GROUP('o')                                        \
   KEYWORD("of", Token::OF)                                  \
   KEYWORD_GROUP('p')                                        \

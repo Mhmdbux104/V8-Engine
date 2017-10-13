@@ -861,7 +861,7 @@ inline size_t hash_value(ConvertReceiverMode mode) {
 inline std::ostream& operator<<(std::ostream& os, ConvertReceiverMode mode) {
   switch (mode) {
     case ConvertReceiverMode::kNullOrUndefined:
-      return os << "NULL_OR_UNDEFINED";
+      return os << "nullptr_OR_UNDEFINED";
     case ConvertReceiverMode::kNotNullOrUndefined:
       return os << "NOT_NULL_OR_UNDEFINED";
     case ConvertReceiverMode::kAny:

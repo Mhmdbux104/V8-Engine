@@ -204,7 +204,7 @@ bool AstValue::IsPropertyName() const {
 bool AstValue::BooleanValue() const {
   switch (type_) {
     case STRING:
-      DCHECK(string_ != NULL);
+      DCHECK(string_ != nullptr);
       return !string_->IsEmpty();
     case SYMBOL:
       UNREACHABLE();
@@ -215,7 +215,7 @@ bool AstValue::BooleanValue() const {
       return smi_ != 0;
     case BOOLEAN:
       return bool_;
-    case NULL_TYPE:
+    case nullptr_TYPE:
       return false;
     case THE_HOLE:
       UNREACHABLE();
@@ -254,7 +254,7 @@ void AstValue::Internalize(Isolate* isolate) {
         set_value(isolate->factory()->false_value());
       }
       break;
-    case NULL_TYPE:
+    case nullptr_TYPE:
       set_value(isolate->factory()->null_value());
       break;
     case THE_HOLE:
@@ -317,7 +317,7 @@ AstRawString* AstValueFactory::GetTwoByteStringInternal(
 
 
 const AstRawString* AstValueFactory::GetString(Handle<String> literal) {
-  AstRawString* result = NULL;
+  AstRawString* result = nullptr;
   DisallowHeapAllocation no_gc;
   String::FlatContent content = literal->GetFlatContent();
   if (content.IsOneByte()) {
@@ -412,7 +412,7 @@ const AstValue* AstValueFactory::NewBoolean(bool b) {
 
 
 const AstValue* AstValueFactory::NewNull() {
-  GENERATE_VALUE_GETTER(null_value_, AstValue::NULL_TYPE);
+  GENERATE_VALUE_GETTER(null_value_, AstValue::nullptr_TYPE);
 }
 
 
