@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d4725c_6f5c8109",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-13T11:32:44Z",
+      "side": 1,
+      "message": "What is the criterion for using INTF vs INTF_IF_REACHABLE, here and elsewhere? E.g., couldn\u0027t the block be unreachable as well?",
+      "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b23a94_ce95e891",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-13T11:32:44Z",
+      "side": 1,
+      "message": "This looks suspiciously special. Is it expressible in terms of INTF_IF_REACHABLE wrapped in an if?",
+      "revId": "9ae7f7cf556f07008336a1c56e9a02cc0c42dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
