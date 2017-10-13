@@ -196,6 +196,23 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Runtime.evaluate({expression: 'this.clear()'});
     InspectorTest.logMessage(await Protocol.Runtime.onceConsoleAPICalled());
     await Protocol.Runtime.disable();
+  },
+
+  async function testDevToolsCommandLineAPI() {
+    let {result:{result}} = await Protocol.Runtime.evaluate({
+        includeCommandLineAPI: true,
+        expression: 'DevToolsCommandLineAPI'
+    });
+    InspectorTest.logMessage(result);
+    let {result:{result:{value}}} = await Protocol.Runtime.evaluate({
+        includeCommandLineAPI: true,
+        expression: 'keys(DevToolsCommandLineAPI)',
+        returnByValue: true
+    });
+    InspectorTest.logMessage(value);
+    let {result:{exceptionDetails:{exception}}} =
+        await Protocol.Runtime.evaluate({expression: 'DevToolsCommandLineAPI'});
+    InspectorTest.logMessage(exception);
   }
 ]);
 
