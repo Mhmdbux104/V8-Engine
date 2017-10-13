@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7dcf60b7_b5d266f7",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-13T09:21:27Z",
+      "side": 1,
+      "message": "Would IsInsideModule be a clearer name? (I don\u0027t feel strongly about this though.)",
+      "parentUuid": "8045dd37_74c19fdd",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "670c51bb_7a3221cb",
         "filename": "src/parsing/parse-info.cc",
         "patchSetId": 5
@@ -30,6 +48,47 @@
       "writtenOn": "2017-10-12T18:27:23Z",
       "side": 1,
       "message": "I don\u0027t understand in which situations we end up here in this else-branch. I\u0027m assuming that we never get here for a function defined in a module.",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c7ec5a_99fd4420",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-13T09:21:27Z",
+      "side": 1,
+      "message": "Can you add a DCHECK / CHECK for that assumption?",
+      "parentUuid": "670c51bb_7a3221cb",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3e6ac1_bf74bc1b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-13T09:21:27Z",
+      "side": 1,
+      "message": "Nit: \"const bool\" would be more common than \"bool const\".",
+      "range": {
+        "startLine": 1482,
+        "startChar": 7,
+        "endLine": 1482,
+        "endChar": 12
+      },
       "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
