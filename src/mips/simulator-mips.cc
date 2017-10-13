@@ -5362,27 +5362,27 @@ T Simulator::Msa3RInstrHelper(uint32_t opcode, T wd, T ws, T wt) {
   get_msa_register(instr_.WsValue(), ws.elem);            \
   for (int i = 0; i < num_of_lanes; i++) {                \
     uint64_t u64elem = static_cast<uint64_t>(ws.elem[i]); \
-    wd.elem[i] = base::bits::CountPopulation64(u64elem);  \
+    wd.elem[i] = base::bits::CountPopulation(u64elem);    \
   }                                                       \
   set_msa_register(instr_.WdValue(), wd.elem);            \
   TraceMSARegWr(wd.elem)
 
-      switch (DecodeMsaDataFormat()) {
-        case MSA_BYTE:
-          PCNT_DF(ub, kMSALanesByte);
-          break;
-        case MSA_HALF:
-          PCNT_DF(uh, kMSALanesHalf);
-          break;
-        case MSA_WORD:
-          PCNT_DF(uw, kMSALanesWord);
-          break;
-        case MSA_DWORD:
-          PCNT_DF(ud, kMSALanesDword);
-          break;
-        default:
-          UNREACHABLE();
-      }
+        switch (DecodeMsaDataFormat()) {
+          case MSA_BYTE:
+            PCNT_DF(ub, kMSALanesByte);
+            break;
+          case MSA_HALF:
+            PCNT_DF(uh, kMSALanesHalf);
+            break;
+          case MSA_WORD:
+            PCNT_DF(uw, kMSALanesWord);
+            break;
+          case MSA_DWORD:
+            PCNT_DF(ud, kMSALanesDword);
+            break;
+          default:
+            UNREACHABLE();
+        }
 #undef PCNT_DF
       break;
     case NLOC:
