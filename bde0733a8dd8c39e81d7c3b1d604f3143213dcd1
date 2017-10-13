@@ -16,6 +16,24 @@
       "revId": "bde0733a8dd8c39e81d7c3b1d604f3143213dcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c006c8d_b7706f17",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T10:47:39Z",
+      "side": 0,
+      "message": "Because FallThruTo is now only being called for reachable code, but PopControl is called unconditionally.",
+      "parentUuid": "4d0cf648_ce94e181",
+      "revId": "bde0733a8dd8c39e81d7c3b1d604f3143213dcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

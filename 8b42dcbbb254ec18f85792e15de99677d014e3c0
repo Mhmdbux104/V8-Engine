@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4dac0c1e_dfc59021",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-13T10:47:39Z",
+      "side": 1,
+      "message": "As discussed offline, I removed the variadic template.",
+      "parentUuid": "528ec697_ab65cf84",
+      "revId": "8b42dcbbb254ec18f85792e15de99677d014e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6a439e8_eeb059c3",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 4
