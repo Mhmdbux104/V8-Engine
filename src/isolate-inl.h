@@ -61,6 +61,7 @@ void Isolate::clear_wasm_caught_exception() {
 
 void Isolate::clear_pending_message() {
   thread_local_top_.pending_message_obj_ = heap_.the_hole_value();
+  thread_local_top_.external_caught_exception_ = false;
 }
 
 
