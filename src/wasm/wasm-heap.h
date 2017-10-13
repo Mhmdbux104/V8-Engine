@@ -5,14 +5,32 @@
 #ifndef V8_WASM_HEAP_H_
 #define V8_WASM_HEAP_H_
 
+#include <functional>
 #include <list>
+#include <map>
+#include <unordered_map>
 
 #include "src/base/macros.h"
+#include "src/objects.h"
 #include "src/vector.h"
 
 namespace v8 {
 namespace internal {
+
+struct CodeDesc;
+class WasmCompiledModule;
+
 namespace wasm {
+
+typedef Address GlobalHandleAddress;
+class NativeModule;
+struct WasmModule;
+
+struct AddressHasher {
+  size_t operator()(const Address& addr) const {
+    return std::hash<intptr_t>()(reinterpret_cast<intptr_t>(addr));
+  }
+};
 
 // Sorted, disjoint and non-overlapping memory ranges. A range is of the
 // form [start, end). So there's no [start, end), [end, other_end),
@@ -58,6 +76,222 @@ class V8_EXPORT_PRIVATE DisjointAllocationPool final {
   std::list<AddressRange> ranges_;
 
   DISALLOW_COPY_AND_ASSIGN(DisjointAllocationPool)
+};
+
+class V8_EXPORT_PRIVATE WasmCode final {
+ public:
+  enum Kind {
+    Function,
+    WasmToWasmWrapper,
+    WasmToJsWrapper,
+    LazyStub,
+    InterpreterStub,
+    CopiedStub,
+    Trampoline
+  };
+
+  Vector<byte> instructions() const { return instructions_; }
+  Vector<const byte> reloc_info() const {
+    return {reloc_info_.get(), reloc_size_};
+  }
+
+  uint32_t index() const { return index_.ToChecked(); }
+  bool IsAnonymous() const { return index_.IsNothing(); }
+  Kind kind() const { return kind_; }
+  NativeModule* owner() const { return owner_; }
+  Address constant_pool() const;
+  uint32_t stack_slots() const { return stack_slots_; }
+
+  size_t trap_handler_index() const;
+  void set_trap_handler_index(size_t);
+  bool HasTrapHandlerIndex() const;
+  void ResetTrapHandlerIndex();
+  ~WasmCode();
+
+ private:
+  friend class NativeModule;
+  friend class NativeModuleDeserializer;
+
+  // A constructor used for lookup.
+  WasmCode(Address pc) : instructions_(pc, 0), index_(Nothing<uint32_t>()) {}
+
+  WasmCode(Vector<byte> instructions,
+           std::unique_ptr<const byte[]>&& reloc_info, size_t reloc_size,
+           NativeModule* owner, Maybe<uint32_t> index, Kind kind,
+           size_t constant_pool_offset, uint32_t stack_slots)
+      : instructions_(instructions),
+        reloc_info_(std::move(reloc_info)),
+        reloc_size_(reloc_size),
+        owner_(owner),
+        index_(index),
+        kind_(kind),
+        constant_pool_offset_(constant_pool_offset),
+        stack_slots_(stack_slots) {}
+
+  WasmCode(const WasmCode&) = delete;
+  WasmCode& operator=(const WasmCode&) = delete;
+
+  Vector<byte> instructions_;
+  std::unique_ptr<const byte[]> reloc_info_;
+  size_t reloc_size_ = 0;
+  NativeModule* owner_ = nullptr;
+  Maybe<uint32_t> index_;
+  Kind kind_;
+  size_t constant_pool_offset_ = 0;
+  uint32_t stack_slots_ = 0;
+  intptr_t trap_handler_index_ = -1;
+};
+
+class WasmHeap;
+
+class V8_EXPORT_PRIVATE NativeModule final {
+ public:
+  WasmCode* AddCode(const CodeDesc& desc, uint32_t frame_count, uint32_t index);
+  WasmCode* AddCodeCopy(const Code*, WasmCode::Kind kind, uint32_t index);
+  // Create a WasmCode object without wiring it in the code table. This
+  // is used for adding builtin copies to a module, e.g. Lazy builtins.
+  WasmCode* AddAnonymousCode(const Code*, WasmCode::Kind kind);
+  // Interpreter wrappers are not anonymous, but they do not mutate the
+  // code table of the module. Cloning may thus work off the code table only.
+  // Repatching the code table uses source positions, so the fact that
+  // interpreter wrappers are called from compiled wasm functions doesn't affect
+  // cloning correctness.
+  WasmCode* AddInterpreterWrapper(const Code*, uint32_t);
+  WasmCode* SetLazyBuiltin(const Code*);
+
+  uint32_t FunctionCount() const;
+  WasmCode* GetCode(uint32_t index) const;
+
+  WasmCode* lazy_builtin() const { return lazy_builtin_; }
+  const WasmModule* module() const { return module_; }
+
+  // We special-case lazy cloning because we currently rely on making copies
+  // of the lazy builtin, to be able to identify, in the runtime, which function
+  // the lazy builtin is a placeholder of. If we used trampolines, we would call
+  // the runtime function from a common pc. We could, then, figure who the
+  // caller was if the trampolines called rather than jumped to the common
+  // builtin. The logic for seeking though frames would change, though.
+  // TODO (mtrofin): perhaps we can do exactly that - either before or after
+  // this change.
+  WasmCode* CloneLazyBuiltinInto(uint32_t);
+
+  void Link();
+  void Link(uint32_t index);
+
+  // TODO(mtrofin): needed until we sort out exception handlers and
+  // source positions, in the current, GC-heap allocated shape.
+  Handle<WasmCompiledModule> compiled_module;
+
+  // Shorthand accessors to the specialization data content.
+  std::vector<wasm::GlobalHandleAddress>& function_tables() {
+    return specialization_data_.function_tables;
+  }
+  std::vector<wasm::GlobalHandleAddress>& signature_tables() {
+    return specialization_data_.signature_tables;
+  }
+
+  std::vector<wasm::GlobalHandleAddress>& empty_function_tables() {
+    return specialization_data_.empty_function_tables;
+  }
+  std::vector<wasm::GlobalHandleAddress>& empty_signature_tables() {
+    return specialization_data_.empty_signature_tables;
+  }
+
+  Address globals_start() const { return specialization_data_.globals_start; }
+  void set_globals_start(Address addr) {
+    specialization_data_.globals_start = addr;
+  }
+
+  // These are knowable from the WasmModule, but needed for (de)serialization.
+  uint32_t num_imported_functions() const;
+
+  const size_t instance_id = 0;
+  ~NativeModule();
+
+ private:
+  friend class WasmHeap;
+  friend class NativeModuleSerializer;
+  friend class NativeModuleDeserializer;
+
+  struct WasmCodeUniquePtrComparer {
+    bool operator()(const std::unique_ptr<WasmCode>& a,
+                    const std::unique_ptr<WasmCode>& b) {
+      DCHECK(a);
+      DCHECK(b);
+      return a->instructions().start() < b->instructions().start();
+    }
+  };
+
+  static base::AtomicNumber<uint32_t> next_id_;
+  NativeModule(const NativeModule&) = delete;
+  NativeModule& operator=(const NativeModule&) = delete;
+
+  NativeModule(const WasmModule*, VirtualMemory*, WasmHeap*);
+  Address AllocateForCode(size_t size);
+  void AddOwnedCode(std::unique_ptr<WasmCode>&&);
+  WasmCode* CloneCode(const WasmCode*);
+  bool CloneTrampolinesAndStubs(const NativeModule* other);
+  WasmCode* Lookup(Address);
+  Address GetLocalAddressFor(const Code*);
+  Address CreateTrampolineTo(const Code*);
+
+  std::vector<std::unique_ptr<WasmCode>> owned_code_;
+  WasmCodeUniquePtrComparer owned_code_comparer_;
+
+  const WasmModule* const module_;
+  std::vector<WasmCode*> code_table_;
+
+  std::unordered_map<Address, WasmCode*, AddressHasher> trampolines_;
+  std::unordered_map<uint32_t, WasmCode*> stubs_;
+
+  DisjointAllocationPool free_memory_;
+  DisjointAllocationPool allocated_memory_;
+  std::list<VirtualMemory> owned_memory_;
+  WasmHeap* wasm_heap_;
+  wasm::WasmCode* lazy_builtin_ = nullptr;
+  base::Mutex allocation_mutex_;
+
+  // Specialization data that needs to be serialized and cloned.
+  // Keeping it groupped together because it makes cloning of all these
+  // elements a 1 line copy.
+  // For serialization, we just need the function and signature
+  // tables, and the globals.
+  struct {
+    std::vector<wasm::GlobalHandleAddress> function_tables;
+    std::vector<wasm::GlobalHandleAddress> signature_tables;
+    std::vector<wasm::GlobalHandleAddress> empty_function_tables;
+    std::vector<wasm::GlobalHandleAddress> empty_signature_tables;
+    Address globals_start = nullptr;
+  } specialization_data_;
+};
+
+class V8_EXPORT_PRIVATE WasmHeap final {
+ public:
+  WasmHeap() {}
+  // Create a new NativeModule. The caller is responsible for its
+  // lifetime. The native module will be given some memory for code,
+  // which will be page size aligned. The size of the initial memory
+  // is determined with a heuristic based on the total size of wasm
+  // code. The native module may later request more memory.
+  std::unique_ptr<NativeModule> NewNativeModule(const WasmModule* module);
+  std::unique_ptr<NativeModule> CloneNativeModule(const NativeModule*);
+  WasmCode* LookupCode(Address pc) const;
+  WasmCode* GetCodeFromStartAddress(Address pc) const;
+
+ private:
+  friend class NativeModule;
+  static std::unique_ptr<WasmHeap> instance_;
+
+  WasmHeap(const WasmHeap&) = delete;
+  WasmHeap& operator=(const WasmHeap&) = delete;
+  void TryAllocateAtLeast(size_t size, VirtualMemory*, void* hint = nullptr);
+
+  void Free(VirtualMemory* mem);
+  void OnCleanup(NativeModule*);
+  void AssignRanges(const DisjointAllocationPool&, NativeModule*);
+  size_t GetAllocationChunk(const WasmModule* module);
+
+  std::map<Address, std::pair<Address, NativeModule*>> lookup_map_;
 };
 
 }  // namespace wasm
