@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce7790f9_bf316dcf",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-13T10:37:41Z",
+      "side": 0,
+      "message": "I think in this case we also want ...\n\nNodeProperties::ReplaceEffectInput(node, effect);",
+      "range": {
+        "startLine": 763,
+        "startChar": 2,
+        "endLine": 763,
+        "endChar": 54
+      },
+      "revId": "3384a793e0bcb495f5c2695ce3bf9d77be83e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
