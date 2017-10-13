@@ -70,6 +70,30 @@
       "revId": "390025bd7b524115fd4715e4afdce3c42a58e97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbdffbc_4d84613d",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-13T17:27:06Z",
+      "side": 1,
+      "message": "Thanks for the feedback. To me, at least, ZoneCString doesn\u0027t seem particularly more clear. \"const char*\" is just a particular type. But maybe it would make you happier if this said \"const uint8_t*\"?\n\nRe: de-duping, we don\u0027t currently do any de-duping of HeapNumbers either (from what I can tell). Hard to say what the expected usage pattern will be here, but I\u0027d rather wait to run into a real problem case before adding more complexity here.",
+      "parentUuid": "d7bf3deb_4d266ed4",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 18
+      },
+      "revId": "390025bd7b524115fd4715e4afdce3c42a58e97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
