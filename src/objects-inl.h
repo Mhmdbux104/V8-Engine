@@ -2913,9 +2913,6 @@ int BytecodeArray::SizeIncludingMetadata() {
   return size;
 }
 
-ACCESSORS(FixedTypedArrayBase, base_pointer, Object, kBasePointerOffset)
-
-
 void* FixedTypedArrayBase::external_pointer() const {
   intptr_t ptr = READ_INTPTR_FIELD(this, kExternalPointerOffset);
   return reinterpret_cast<void*>(ptr);
@@ -2927,14 +2924,6 @@ void FixedTypedArrayBase::set_external_pointer(void* value,
   intptr_t ptr = reinterpret_cast<intptr_t>(value);
   WRITE_INTPTR_FIELD(this, kExternalPointerOffset, ptr);
 }
-
-
-void* FixedTypedArrayBase::DataPtr() {
-  return reinterpret_cast<void*>(
-      reinterpret_cast<intptr_t>(base_pointer()) +
-      reinterpret_cast<intptr_t>(external_pointer()));
-}
-
 
 int FixedTypedArrayBase::ElementSize(InstanceType type) {
   int element_size;
@@ -2952,10 +2941,7 @@ int FixedTypedArrayBase::ElementSize(InstanceType type) {
   return element_size;
 }
 
-int FixedTypedArrayBase::DataSize(InstanceType type) const {
-  if (base_pointer() == Smi::kZero) return 0;
-  return length() * ElementSize(type);
-}
+int FixedTypedArrayBase::DataSize(InstanceType type) const { return 0; }
 
 int FixedTypedArrayBase::DataSize() const {
   return DataSize(map()->instance_type());
@@ -3021,7 +3007,7 @@ typename Traits::ElementType FixedTypedArray<Traits>::get_scalar(int index) {
   // We don't use relaxed atomics here, as it is not a requirement of the
   // JavaScript memory model to have tear-free reads of overlapping accesses,
   // and using relaxed atomics may introduce overhead.
-  auto* ptr = reinterpret_cast<ElementType*>(DataPtr());
+  auto* ptr = reinterpret_cast<ElementType*>(external_pointer());
   TSAN_ANNOTATE_IGNORE_READS_BEGIN;
   auto result = ptr[index];
   TSAN_ANNOTATE_IGNORE_READS_END;
@@ -3033,7 +3019,7 @@ template <class Traits>
 void FixedTypedArray<Traits>::set(int index, ElementType value) {
   CHECK((index >= 0) && (index < this->length()));
   // See the comment in FixedTypedArray<Traits>::get_scalar.
-  auto* ptr = reinterpret_cast<ElementType*>(DataPtr());
+  auto* ptr = reinterpret_cast<ElementType*>(external_pointer());
   TSAN_ANNOTATE_IGNORE_WRITES_BEGIN;
   ptr[index] = value;
   TSAN_ANNOTATE_IGNORE_WRITES_END;
@@ -5078,6 +5064,15 @@ void JSArrayBufferView::set_byte_length(Object* value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteLengthOffset, value, mode);
 }
 
+void* JSArrayBufferView::data_pointer() const {
+  intptr_t ptr = READ_INTPTR_FIELD(this, kDataPointerOffset);
+  return reinterpret_cast<void*>(ptr);
+}
+
+void JSArrayBufferView::set_data_pointer(void* value, WriteBarrierMode mode) {
+  intptr_t ptr = reinterpret_cast<intptr_t>(value);
+  WRITE_INTPTR_FIELD(this, kDataPointerOffset, ptr);
+}
 
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
 #ifdef VERIFY_HEAP
@@ -6113,6 +6108,128 @@ bool ScopeInfo::HasSimpleParameters() {
   }
 FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
 #undef FIELD_ACCESSORS
+
+template <class Traits>
+SpecificJSTypedArray<Traits>* SpecificJSTypedArray<Traits>::cast(
+    Object* object) {
+  SLOW_DCHECK(object->IsJSObject() &&
+              JSObject::cast(object)->elements()->map()->instance_type() ==
+                  Traits::kInstanceType);
+  return reinterpret_cast<SpecificJSTypedArray<Traits>*>(object);
+}
+
+template <class Traits>
+const SpecificJSTypedArray<Traits>* SpecificJSTypedArray<Traits>::cast(
+    const Object* object) {
+  SLOW_DCHECK(object->IsJSObject() &&
+              JSObject::cast(object)->elements()->map()->instance_type() ==
+                  Traits::kInstanceType);
+  return reinterpret_cast<SpecificJSTypedArray<Traits>*>(object);
+}
+
+template <class Traits>
+typename Traits::ElementType SpecificJSTypedArray<Traits>::from(int value) {
+  return static_cast<ElementType>(value);
+}
+
+template <>
+inline uint8_t SpecificJSTypedArray<Uint8ClampedArrayTraits>::from(int value) {
+  if (value < 0) return 0;
+  if (value > 0xFF) return 0xFF;
+  return static_cast<uint8_t>(value);
+}
+
+template <class Traits>
+typename Traits::ElementType SpecificJSTypedArray<Traits>::from(
+    uint32_t value) {
+  return static_cast<ElementType>(value);
+}
+
+template <>
+inline uint8_t SpecificJSTypedArray<Uint8ClampedArrayTraits>::from(
+    uint32_t value) {
+  // We need this special case for Uint32 -> Uint8Clamped, because the highest
+  // Uint32 values will be negative as an int, clamping to 0, rather than 255.
+  if (value > 0xFF) return 0xFF;
+  return static_cast<uint8_t>(value);
+}
+
+template <class Traits>
+typename Traits::ElementType SpecificJSTypedArray<Traits>::from(double value) {
+  return static_cast<ElementType>(DoubleToInt32(value));
+}
+
+template <>
+inline uint8_t SpecificJSTypedArray<Uint8ClampedArrayTraits>::from(
+    double value) {
+  // Handle NaNs and less than zero values which clamp to zero.
+  if (!(value > 0)) return 0;
+  if (value > 0xFF) return 0xFF;
+  return static_cast<uint8_t>(lrint(value));
+}
+
+template <>
+inline float SpecificJSTypedArray<Float32ArrayTraits>::from(double value) {
+  return static_cast<float>(value);
+}
+
+template <>
+inline double SpecificJSTypedArray<Float64ArrayTraits>::from(double value) {
+  return value;
+}
+
+template <class Traits>
+typename Traits::ElementType SpecificJSTypedArray<Traits>::get_scalar(
+    int index) {
+  DCHECK((index >= 0) && (static_cast<uint32_t>(index) < this->length_value()));
+  // The JavaScript memory model allows for racy reads and writes to a
+  // SharedArrayBuffer's backing store, which will always be a
+  // SpecificJSTypedArray. ThreadSanitizer will catch these racy accesses and
+  // warn about them, so we disable TSAN for these reads and writes using
+  // annotations.
+  //
+  // We don't use relaxed atomics here, as it is not a requirement of the
+  // JavaScript memory model to have tear-free reads of overlapping accesses,
+  // and using relaxed atomics may introduce overhead.
+  auto* ptr = reinterpret_cast<ElementType*>(data_pointer());
+  TSAN_ANNOTATE_IGNORE_READS_BEGIN;
+  auto result = ptr[index];
+  TSAN_ANNOTATE_IGNORE_READS_END;
+  return result;
+}
+
+template <class Traits>
+Handle<Object> SpecificJSTypedArray<Traits>::get(
+    SpecificJSTypedArray<Traits>* array, int index) {
+  return Traits::ToHandle(array->GetIsolate(), array->get_scalar(index));
+}
+
+template <class Traits>
+void SpecificJSTypedArray<Traits>::set(int index, ElementType value) {
+  CHECK((index >= 0) && (static_cast<uint32_t>(index) < this->length_value()));
+  // See the comment in SpecificJSTypedArray<Traits>::get_scalar.
+  auto* ptr = reinterpret_cast<ElementType*>(data_pointer());
+  TSAN_ANNOTATE_IGNORE_WRITES_BEGIN;
+  ptr[index] = value;
+  TSAN_ANNOTATE_IGNORE_WRITES_END;
+}
+
+template <class Traits>
+void SpecificJSTypedArray<Traits>::SetValue(uint32_t index, Object* value) {
+  ElementType cast_value = Traits::defaultValue();
+  if (value->IsSmi()) {
+    int int_value = Smi::ToInt(value);
+    cast_value = from(int_value);
+  } else if (value->IsHeapNumber()) {
+    double double_value = HeapNumber::cast(value)->value();
+    cast_value = from(double_value);
+  } else {
+    // Clamp undefined to the default value. All other types have been
+    // converted to a number type further up in the call chain.
+    DCHECK(value->IsUndefined(GetIsolate()));
+  }
+  set(index, cast_value);
+}
 
 }  // namespace internal
 }  // namespace v8
