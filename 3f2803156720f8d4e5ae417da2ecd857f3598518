@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76505907_c16f2aad",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-13T11:31:45Z",
+      "side": 1,
+      "message": "{value} is float64, no?",
+      "range": {
+        "startLine": 3286,
+        "startChar": 2,
+        "endLine": 3286,
+        "endChar": 29
+      },
+      "revId": "3f2803156720f8d4e5ae417da2ecd857f3598518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac54574_b4af2fab",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-13T11:31:45Z",
+      "side": 1,
+      "message": "As discussed offline, maybe you want to say that this assumption is broken with loop peeling.",
+      "range": {
+        "startLine": 3291,
+        "startChar": 0,
+        "endLine": 3292,
+        "endChar": 54
+      },
+      "revId": "3f2803156720f8d4e5ae417da2ecd857f3598518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9295dc2c_bc4c6ccc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-13T11:31:45Z",
+      "side": 1,
+      "message": "Awesome!",
+      "range": {
+        "startLine": 3297,
+        "startChar": 7,
+        "endLine": 3297,
+        "endChar": 17
+      },
+      "revId": "3f2803156720f8d4e5ae417da2ecd857f3598518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da8d8ed_8c1e6f54",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-13T11:31:45Z",
+      "side": 1,
+      "message": "The HOLEY_ELEMENTS part does not apply, right?",
+      "range": {
+        "startLine": 3304,
+        "startChar": 4,
+        "endLine": 3304,
+        "endChar": 25
+      },
+      "revId": "3f2803156720f8d4e5ae417da2ecd857f3598518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a13bb9_d6e019b3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-13T11:31:45Z",
+      "side": 1,
+      "message": "{value} is float64, no?",
+      "range": {
+        "startLine": 3305,
+        "startChar": 4,
+        "endLine": 3305,
+        "endChar": 30
+      },
+      "revId": "3f2803156720f8d4e5ae417da2ecd857f3598518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b602cce_a6200927",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-13T11:31:45Z",
+      "side": 1,
+      "message": "Hmm, I am surprised that the compiler does not complain about the absence of !\u003d operator...",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 15
+      },
+      "revId": "3f2803156720f8d4e5ae417da2ecd857f3598518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
