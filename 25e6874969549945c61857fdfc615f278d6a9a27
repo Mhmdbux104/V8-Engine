@@ -46,6 +46,30 @@
       "revId": "25e6874969549945c61857fdfc615f278d6a9a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f025ad_57d5666b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:52:39Z",
+      "side": 1,
+      "message": "On reflection I agree with Haas. There is an implied shift of perspective from \"exported function\" (i.e. it\u0027s exported _from_ some instance) to then the \"imported instance\" (i.e. imported _to_ this instance). I changed these names to both be from the perspective of being imported _to_ this instance.",
+      "parentUuid": "f92bdf47_05eb2844",
+      "range": {
+        "startLine": 1341,
+        "startChar": 29,
+        "endLine": 1341,
+        "endChar": 46
+      },
+      "revId": "25e6874969549945c61857fdfc615f278d6a9a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

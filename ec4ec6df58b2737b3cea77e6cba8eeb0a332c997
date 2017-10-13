@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b6e55546_ba6af721",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:52:39Z",
+      "side": 1,
+      "message": "Yes, I think this check is pretty important.",
+      "parentUuid": "5f9cbfd7_1db3c0f9",
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c726008b_39a191cd",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "69475fca_95353f15",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c726008b_39a191cd",
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc40099e_8fdba95e",
         "filename": "test/cctest/wasm/test-run-wasm-relocation.cc",
         "patchSetId": 4
@@ -68,6 +104,24 @@
       "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f55cc2a_ed2215f4",
+        "filename": "test/cctest/wasm/test-run-wasm-relocation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc40099e_8fdba95e",
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "2e4c9f97_7b418eb6",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b3a3b5_61caad10",
+      "range": {
+        "startLine": 2193,
+        "startChar": 0,
+        "endLine": 2193,
+        "endChar": 67
+      },
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e898a177_7a26c882",
         "filename": "test/mjsunit/wasm/globals.js",
         "patchSetId": 4
@@ -105,6 +183,24 @@
       "writtenOn": "2017-10-12T18:50:56Z",
       "side": 1,
       "message": "nit: you could add some padding globals here as well.",
+      "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee147ae_0d8cfaec",
+        "filename": "test/mjsunit/wasm/globals.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T09:52:39Z",
+      "side": 1,
+      "message": "Most of the other tests in this file have globals padding, so I\u0027ll leave it off in this case.",
+      "parentUuid": "e898a177_7a26c882",
       "revId": "ec4ec6df58b2737b3cea77e6cba8eeb0a332c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
