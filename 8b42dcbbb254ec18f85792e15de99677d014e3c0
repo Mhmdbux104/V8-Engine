@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "528ec697_ab65cf84",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T10:02:18Z",
+      "side": 1,
+      "message": "I\u0027d prefer if this was explicit. It\u0027s a waste to add macro magic with variadic templates and inline functions just to save a few characters IMO.",
+      "revId": "8b42dcbbb254ec18f85792e15de99677d014e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6a439e8_eeb059c3",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 4
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "An *implicit* return only happens on the last block.",
       "parentUuid": "c6a439e8_eeb059c3",
+      "revId": "8b42dcbbb254ec18f85792e15de99677d014e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7153285_86adb188",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-13T10:02:18Z",
+      "side": 1,
+      "message": "Ah right, missed the condition.",
+      "parentUuid": "55a81cce_e82cf13c",
       "revId": "8b42dcbbb254ec18f85792e15de99677d014e3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
