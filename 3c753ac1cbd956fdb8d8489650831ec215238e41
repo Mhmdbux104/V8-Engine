@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3c66990d_5a9eb551",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-14T11:08:43Z",
+      "side": 1,
+      "message": "It\u0027s false for code that is inside an eval scope, even if the eval scope is inside a module scope. I can add a comment saying something like \"the code in this scope must be parsed as module code\". WDYT?",
+      "parentUuid": "7dcf60b7_b5d266f7",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "670c51bb_7a3221cb",
         "filename": "src/parsing/parse-info.cc",
         "patchSetId": 5
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Can you add a DCHECK / CHECK for that assumption?",
       "parentUuid": "670c51bb_7a3221cb",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b961aa3_2dbf5115",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-14T11:08:43Z",
+      "side": 1,
+      "message": "But where? Not here because there\u0027s no ScopeInfo (or an empty one).",
+      "parentUuid": "17c7ec5a_99fd4420",
       "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
