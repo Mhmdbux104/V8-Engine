@@ -87,6 +87,7 @@ namespace internal {
   V(GetIterator)                \
   V(GetTemplateObject)          \
   V(ImportCallExpression)       \
+  V(ImportMetaExpression)       \
   V(Literal)                    \
   V(NativeFunctionLiteral)      \
   V(Property)                   \
@@ -2682,6 +2683,15 @@ class ImportCallExpression final : public Expression {
   Expression* argument_;
 };
 
+// This AST Node is used to represent access to the import.meta property
+class ImportMetaExpression final : public Expression {
+ private:
+  friend class AstNodeFactory;
+
+  explicit ImportMetaExpression(int pos)
+      : Expression(pos, kImportMetaExpression) {}
+};
+
 // This class is produced when parsing the () in arrow functions without any
 // arguments and is not actually a valid expression.
 class EmptyParentheses final : public Expression {
@@ -3410,6 +3420,10 @@ class AstNodeFactory final BASE_EMBEDDED {
 
   ImportCallExpression* NewImportCallExpression(Expression* args, int pos) {
     return new (zone_) ImportCallExpression(args, pos);
+  }
+
+  ImportMetaExpression* NewImportMetaExpression(int pos) {
+    return new (zone_) ImportMetaExpression(pos);
   }
 
   Zone* zone() const { return zone_; }
