@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500e5768_37edc7b2",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-14T11:00:31Z",
+      "side": 1,
+      "message": "Why asan and lsan? The problem at hand was only about tsan. I also hope this is a short-term solution. We shouldn\u0027t ship features that we don\u0027t properly test with sanitizers.",
+      "range": {
+        "startLine": 2814,
+        "startChar": 4,
+        "endLine": 2814,
+        "endChar": 66
+      },
+      "revId": "5a8c49a5e68e146632395b77a3eea64194264bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
