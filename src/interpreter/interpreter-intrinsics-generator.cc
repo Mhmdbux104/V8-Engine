@@ -11,6 +11,8 @@
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-assembler.h"
 #include "src/interpreter/interpreter-intrinsics.h"
+#include "src/objects-inl.h"
+#include "src/objects/module.h"
 
 namespace v8 {
 namespace internal {
@@ -430,6 +432,41 @@ Node* IntrinsicsGenerator::GeneratorClose(Node* args_reg, Node* arg_count,
       generator, JSGeneratorObject::kContinuationOffset,
       __ SmiConstant(JSGeneratorObject::kGeneratorClosed));
   return __ UndefinedConstant();
+}
+
+Node* IntrinsicsGenerator::GetImportMetaObject(Node* args_reg, Node* arg_count,
+                                               Node* context) {
+  Node* depth = __ LoadRegister(args_reg);
+  Node* const module_context = __ GetContextAtDepth(context, depth);
+  Node* const module =
+      __ LoadContextElement(module_context, Context::EXTENSION_INDEX);
+  Node* const import_meta =
+      __ LoadObjectField(module, Module::kImportMetaOffset);
+  Node* const the_hole_value =
+      __ HeapConstant(isolate()->factory()->the_hole_value());
+
+  InterpreterAssembler::Variable return_value(assembler_,
+                                              MachineRepresentation::kTagged);
+
+  InterpreterAssembler::Label is_hole(assembler_), not_hole(assembler_),
+      end(assembler_);
+  __ Branch(__ WordEqual(import_meta, the_hole_value), &is_hole, &not_hole);
+
+  __ BIND(&is_hole);
+  {
+    return_value.Bind(
+        __ CallRuntime(Runtime::kGetImportMetaObject, context, depth));
+    __ Goto(&end);
+  }
+
+  __ BIND(&not_hole);
+  {
+    return_value.Bind(import_meta);
+    __ Goto(&end);
+  }
+
+  __ BIND(&end);
+  return return_value.value();
 }
 
 Node* IntrinsicsGenerator::AsyncGeneratorReject(Node* input, Node* arg_count,

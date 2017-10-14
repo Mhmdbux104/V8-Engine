@@ -392,6 +392,12 @@ void AstExpressionRewriter::VisitImportCallExpression(
   AST_REWRITE_PROPERTY(Expression, node, argument);
 }
 
+void AstExpressionRewriter::VisitImportMetaExpression(
+    ImportMetaExpression* node) {
+  REWRITE_THIS(node);
+  NOTHING();
+}
+
 void AstExpressionRewriter::VisitDoExpression(DoExpression* node) {
   REWRITE_THIS(node);
   AST_REWRITE_PROPERTY(Block, node, block);
