@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62059582_61184715",
+        "filename": "AUTHORS",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-14T01:45:11Z",
+      "side": 1,
+      "message": "We recently signed the CLA and this is what this current change itself falls under.",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f35149_c8390f92",
+        "filename": "AUTHORS",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-14T01:45:11Z",
+      "side": 1,
+      "message": "I made some contributions (e.g. the parser changes) on my own time, filling back the missing AUTHORS entry now.",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c469ae7_ba16a997",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-14T01:45:11Z",
+      "side": 1,
+      "message": "I\u0027m not 100% certain is Smi is the correct thing to use here.",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
