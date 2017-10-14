@@ -352,6 +352,9 @@ void AstNumberingVisitor::VisitImportCallExpression(
   Visit(node->argument());
 }
 
+void AstNumberingVisitor::VisitImportMetaExpression(
+    ImportMetaExpression* node) {}
+
 void AstNumberingVisitor::VisitForInStatement(ForInStatement* node) {
   Visit(node->enumerable());  // Not part of loop.
   node->set_first_suspend_id(suspend_count_);

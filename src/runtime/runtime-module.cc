@@ -59,7 +59,7 @@ RUNTIME_FUNCTION(Runtime_StoreModuleVariable) {
 
 RUNTIME_FUNCTION(Runtime_GetImportMetaObject) {
   HandleScope scope(isolate);
-  DCHECK_EQ(0, args.length());
+  DCHECK_EQ(1, args.length());
   Handle<Module> module(isolate->context()->module());
   return *isolate->RunHostInitializeImportMetaObjectCallback(module);
 }
