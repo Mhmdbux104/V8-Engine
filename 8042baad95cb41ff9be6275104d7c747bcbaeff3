@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d23ad116_46a4a198",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-15T03:07:46Z",
+      "side": 1,
+      "message": "To the best of my knowledge, V8 does not offer API guarantees :)\n\nThat being said, we did try to formulate something that is forward-looking. Based on my conversations with mtrofin@, I think I can claim this design will handle WASM\u0027s future needs.\n\nIt would definitely be nice if we could just let V8 tell us which modules are needed. As you guessed, we do need to be able to evaluate these in the browser. I\u0027d really like to have the ability to move this to the browser though, so we\u0027re covered if we need to cut down latency by kicking off all the Blob reads immediately after fetching the IDB value from LevelDB.\n\nIf you don\u0027t like all this being part of the V8 API, we could consider having WASM modules be host objects. There is some precedent: https://cs.chromium.org/chromium/src/v8/include/v8.h?q\u003dSetTreatArrayBufferViewsAsHostObjects\n\nIf you don\u0027t like this approach in general, and wouldn\u0027t like it in SerializedScriptValue either, I think we should discuss alternatives via VC. I could try to piece together a design doc quickly, but I think you already have all the information that it\u0027d convey.",
+      "parentUuid": "2ecc4285_4c3cbb72",
+      "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9392e45_e8c4fcfb",
         "filename": "include/v8.h",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-13T15:59:11Z",
       "side": 1,
       "message": "not implemented?",
+      "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfafa711_a8442551",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-15T03:07:46Z",
+      "side": 1,
+      "message": "Added implementation and test. Thank you very much for catching this!",
+      "parentUuid": "c9392e45_e8c4fcfb",
       "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
