@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "bf9f820a_2e295cc6",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-16T12:33:08Z",
+      "side": 1,
+      "message": "Re offline discussion: gotcha, I was confused. Also we concluded that all possible combos here are possible: non-top-level code ending up in the if branch, non-top-level code ending up in the else branch, top-level code ending up in the if branch and top-level code ending up in the else branch. Agree that the check neis@ had in mind is not... easy? possible?",
+      "parentUuid": "1b961aa3_2dbf5115",
+      "revId": "3c753ac1cbd956fdb8d8489650831ec215238e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d3e6ac1_bf74bc1b",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5
