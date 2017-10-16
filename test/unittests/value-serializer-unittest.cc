@@ -2230,45 +2230,29 @@ TEST_F(ValueSerializerTest, DecodeInvalidDataView) {
       {0xff, 0x09, 0x42, 0x02, 0x00, 0x00, 0x56, 0x3f, 0x01, 0x03});
 }
 
-class ValueSerializerTestWithSharedArrayBufferTransfer
-    : public ValueSerializerTest {
+class ValueSerializerTestWithSharedArrayBuffer : public ValueSerializerTest {
+ public:
+  const char* serialization_origin() { return SERIALIZATION_ORIGIN; }
+
  protected:
   static const size_t kTestByteLength = 4;
+  void SetDeserializationOrigin(const char* origin) {
+    Local<Context> ctx = deserialization_context();
+    ctx->SetSecurityToken(v8_str(isolate(), origin));
+  }
 
-  ValueSerializerTestWithSharedArrayBufferTransfer()
-      : serializer_delegate_(this) {
+  ValueSerializerTestWithSharedArrayBuffer() : serializer_delegate_(this) {
     const uint8_t data[kTestByteLength] = {0x00, 0x01, 0x80, 0xff};
     memcpy(data_, data, kTestByteLength);
-    {
-      Context::Scope scope(serialization_context());
-      input_buffer_ =
-          SharedArrayBuffer::New(isolate(), &data_, kTestByteLength);
-    }
-    {
-      Context::Scope scope(deserialization_context());
-      output_buffer_ =
-          SharedArrayBuffer::New(isolate(), &data_, kTestByteLength);
-    }
+    Local<Context> ctx = serialization_context();
+    ctx->SetSecurityToken(v8_str(isolate(), SERIALIZATION_ORIGIN));
+    Context::Scope scope(ctx);
+    input_buffer_ =
+        SharedArrayBuffer::New(isolate(), &data_, kTestByteLength,
+                               ArrayBufferCreationMode::kExternalized);
   }
 
   const Local<SharedArrayBuffer>& input_buffer() { return input_buffer_; }
-  const Local<SharedArrayBuffer>& output_buffer() { return output_buffer_; }
-
-  void BeforeDecode(ValueDeserializer* deserializer) override {
-    deserializer->TransferSharedArrayBuffer(0, output_buffer_);
-  }
-
-  static void SetUpTestCase() {
-    flag_was_enabled_ = i::FLAG_harmony_sharedarraybuffer;
-    i::FLAG_harmony_sharedarraybuffer = true;
-    ValueSerializerTest::SetUpTestCase();
-  }
-
-  static void TearDownTestCase() {
-    ValueSerializerTest::TearDownTestCase();
-    i::FLAG_harmony_sharedarraybuffer = flag_was_enabled_;
-    flag_was_enabled_ = false;
-  }
 
  protected:
 // GMock doesn't use the "override" keyword.
@@ -2277,20 +2261,23 @@ class ValueSerializerTestWithSharedArrayBufferTransfer
 #pragma clang diagnostic ignored "-Winconsistent-missing-override"
 #endif
 
+  const char* SERIALIZATION_ORIGIN = "host:8000";
+  static inline v8::Local<v8::String> v8_str(v8::Isolate* isolate,
+                                             const char* x) {
+    return v8::String::NewFromUtf8(isolate, x, v8::NewStringType::kNormal)
+        .ToLocalChecked();
+  }
+
   class SerializerDelegate : public ValueSerializer::Delegate {
    public:
-    explicit SerializerDelegate(
-        ValueSerializerTestWithSharedArrayBufferTransfer* test)
+    explicit SerializerDelegate(ValueSerializerTestWithSharedArrayBuffer* test)
         : test_(test) {}
-    MOCK_METHOD2(GetSharedArrayBufferId,
-                 Maybe<uint32_t>(Isolate* isolate,
-                                 Local<SharedArrayBuffer> shared_array_buffer));
     void ThrowDataCloneError(Local<String> message) override {
       test_->isolate()->ThrowException(Exception::Error(message));
     }
 
    private:
-    ValueSerializerTestWithSharedArrayBufferTransfer* test_;
+    ValueSerializerTestWithSharedArrayBuffer* test_;
   };
 
 #if __clang__
@@ -2304,28 +2291,32 @@ class ValueSerializerTestWithSharedArrayBufferTransfer
   SerializerDelegate serializer_delegate_;
 
  private:
-  static bool flag_was_enabled_;
   uint8_t data_[kTestByteLength];
   Local<SharedArrayBuffer> input_buffer_;
   Local<SharedArrayBuffer> output_buffer_;
 };
 
-bool ValueSerializerTestWithSharedArrayBufferTransfer::flag_was_enabled_ =
-    false;
-
-TEST_F(ValueSerializerTestWithSharedArrayBufferTransfer,
-       RoundTripSharedArrayBufferTransfer) {
-  EXPECT_CALL(serializer_delegate_,
-              GetSharedArrayBufferId(isolate(), input_buffer()))
-      .WillRepeatedly(Return(Just(0U)));
-
+TEST_F(ValueSerializerTestWithSharedArrayBuffer,
+       RoundTripSharedArrayBufferMove) {
+  SetDeserializationOrigin(SERIALIZATION_ORIGIN);
   RoundTripTest([this]() { return input_buffer(); },
                 [this](Local<Value> value) {
                   ASSERT_TRUE(value->IsSharedArrayBuffer());
-                  EXPECT_EQ(output_buffer(), value);
+                  Local<SharedArrayBuffer> asBuffer =
+                      value.As<SharedArrayBuffer>();
+                  EXPECT_EQ(asBuffer->GetContents().Data(),
+                            input_buffer()->GetContents().Data());
+                  EXPECT_EQ(asBuffer->GetContents().AllocationBase(),
+                            input_buffer()->GetContents().AllocationBase());
+                  EXPECT_EQ(asBuffer->GetContents().AllocationLength(),
+                            input_buffer()->GetContents().AllocationLength());
+                  EXPECT_EQ(asBuffer->GetContents().AllocationMode(),
+                            input_buffer()->GetContents().AllocationMode());
+                  EXPECT_TRUE(asBuffer->IsExternal());
                   EXPECT_TRUE(EvaluateScriptForResultBool(
                       "new Uint8Array(result).toString() === '0,1,128,255'"));
                 });
+
   RoundTripTest(
       [this]() {
         Local<Object> object = Object::New(isolate());
@@ -2348,6 +2339,22 @@ TEST_F(ValueSerializerTestWithSharedArrayBufferTransfer,
         EXPECT_TRUE(EvaluateScriptForResultBool(
             "new Uint8Array(result.a).toString() === '0,1,128,255'"));
       });
+}
+
+TEST_F(ValueSerializerTestWithSharedArrayBuffer,
+       RoundTripSharedArrayBufferCrossDomain) {
+  SetDeserializationOrigin("otherhost:8000");
+  InvalidDecodeTest({0xff, 0xd,  0x75, 0xd8, 0xca, 0xfa, 0xe7, 0x89,
+                     0xb6, 0x15, 0x4,  0x22, 0x9,  0x68, 0x6f, 0x73,
+                     0x74, 0x3a, 0x38, 0x30, 0x30, 0x30, 0xe1, 0x4b});
+}
+
+TEST_F(ValueSerializerTestWithSharedArrayBuffer,
+       RoundTripSharedArrayBufferCrossPort) {
+  SetDeserializationOrigin("host:4444");
+  InvalidDecodeTest({0xff, 0xd,  0x75, 0xd8, 0xca, 0xfa, 0xe7, 0x89,
+                     0xb6, 0x15, 0x4,  0x22, 0x9,  0x68, 0x6f, 0x73,
+                     0x74, 0x3a, 0x38, 0x30, 0x30, 0x30, 0xe1, 0x4b});
 }
 
 TEST_F(ValueSerializerTest, UnsupportedHostObject) {

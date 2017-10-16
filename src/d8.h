@@ -305,7 +305,8 @@ class ShellOptions {
         trace_config(nullptr),
         lcov_file(nullptr),
         disable_in_process_stack_traces(false),
-        read_from_tcp_port(-1) {}
+        read_from_tcp_port(-1),
+        security_token(NULL) {}
 
   ~ShellOptions() {
     delete[] isolate_sources;
@@ -338,6 +339,7 @@ class ShellOptions {
   const char* lcov_file;
   bool disable_in_process_stack_traces;
   int read_from_tcp_port;
+  const char* security_token;
   bool enable_os_system = false;
 };
 

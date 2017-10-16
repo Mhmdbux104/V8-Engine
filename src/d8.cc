@@ -2802,6 +2802,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strcmp(argv[i], "--enable-os-system") == 0) {
       options.enable_os_system = true;
       argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--security-token=", 17) == 0) {
+      options.security_token = argv[i] + 17;
+      argv[i] = nullptr;
     }
   }
 
@@ -2859,6 +2862,13 @@ int Shell::RunMain(Isolate* isolate, int argc, char* argv[], bool last_run) {
     }
     HandleScope scope(isolate);
     Local<Context> context = CreateEvaluationContext(isolate);
+    if (Shell::options.security_token != NULL) {
+      Local<Value> token =
+          String::NewFromUtf8(isolate, Shell::options.security_token,
+                              NewStringType::kNormal)
+              .ToLocalChecked();
+      context->SetSecurityToken(token);
+    }
     bool use_existing_context = last_run && options.use_interactive_shell();
     if (use_existing_context) {
       // Keep using the same context in the interactive shell.

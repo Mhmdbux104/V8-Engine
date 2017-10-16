@@ -772,13 +772,23 @@ Maybe<bool> ValueSerializer::WriteJSArrayBuffer(
       return Nothing<bool>();
     }
 
-    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
-    Maybe<uint32_t> index = delegate_->GetSharedArrayBufferId(
-        v8_isolate, Utils::ToLocalShared(array_buffer));
     RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
 
+    void* backing_store = array_buffer->allocation_base();
+    uintptr_t data_ptr = reinterpret_cast<uintptr_t>(backing_store);
+    size_t allocation_length = array_buffer->allocation_length();
+    Handle<Object> security_token =
+        Handle<Object>(isolate_->context()->security_token(), isolate_);
     WriteTag(SerializationTag::kSharedArrayBuffer);
-    WriteVarint(index.FromJust());
+    WriteVarint(data_ptr);
+    WriteVarint(allocation_length);
+    // Serialize the SharedArrayBuffer's security token in order to prevent the
+    // SAB from leaving its Agent Cluster.
+    if (!WriteObject(security_token).FromMaybe(false)) {
+      ThrowDataCloneError(MessageTemplate::kDataCloneError, array_buffer);
+      return Nothing<bool>();
+    }
+    WriteVarint<uint32_t>(base::OS::GetCurrentProcessId());
     return ThrowIfOutOfMemory();
   }
 
@@ -1186,15 +1196,17 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return ReadJSMap();
     case SerializationTag::kBeginJSSet:
       return ReadJSSet();
-    case SerializationTag::kArrayBuffer:
-      return ReadJSArrayBuffer();
+    case SerializationTag::kArrayBuffer: {
+      const bool is_shared = false;
+      return ReadJSArrayBuffer(is_shared);
+    }
     case SerializationTag::kArrayBufferTransfer: {
       const bool is_shared = false;
       return ReadTransferredJSArrayBuffer(is_shared);
     }
     case SerializationTag::kSharedArrayBuffer: {
       const bool is_shared = true;
-      return ReadTransferredJSArrayBuffer(is_shared);
+      return ReadJSArrayBuffer(is_shared);
     }
     case SerializationTag::kWasmModule:
       return ReadWasmModule();
@@ -1579,23 +1591,64 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
   return scope.CloseAndEscape(set);
 }
 
-MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer() {
+MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
+    bool is_shared) {
   uint32_t id = next_id_++;
-  uint32_t byte_length;
-  Vector<const uint8_t> bytes;
-  if (!ReadVarint<uint32_t>().To(&byte_length) ||
-      byte_length > static_cast<size_t>(end_ - position_)) {
-    return MaybeHandle<JSArrayBuffer>();
-  }
-  const bool should_initialize = false;
+  SharedFlag shared_flag =
+      is_shared ? SharedFlag::kShared : SharedFlag::kNotShared;
   Handle<JSArrayBuffer> array_buffer =
-      isolate_->factory()->NewJSArrayBuffer(SharedFlag::kNotShared, pretenure_);
-  if (!JSArrayBuffer::SetupAllocatingData(array_buffer, isolate_, byte_length,
-                                          should_initialize)) {
-    return MaybeHandle<JSArrayBuffer>();
+      isolate_->factory()->NewJSArrayBuffer(shared_flag, pretenure_);
+
+  if (is_shared) {
+    uintptr_t raw_allocation_base;
+    size_t allocation_length;
+    Handle<Object> sab_security_token;
+    uint32_t sab_process_id;
+    if (!ReadVarint<uintptr_t>().To(&raw_allocation_base)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    if (!ReadVarint<size_t>().To(&allocation_length)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    if (!ReadObject().ToHandle(&sab_security_token)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    if (!ReadVarint<uint32_t>().To(&sab_process_id)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+
+    // Check that the SAB's security token matches that of the current context
+    // to prevent a SAB from leaving its Agent Cluster.
+    Handle<Object> security_token =
+        Handle<Object>(isolate_->context()->security_token(), isolate_);
+    if (!Object::Equals(security_token, sab_security_token).FromMaybe(false)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    uint32_t current_process_id = base::OS::GetCurrentProcessId();
+    if (sab_process_id != current_process_id) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+
+    void* allocation_base = reinterpret_cast<void*>(raw_allocation_base);
+    // Original serialized value is responsible for deallocation.
+    const bool is_external = true;
+    JSArrayBuffer::Setup(array_buffer, isolate_, is_external, allocation_base,
+                         allocation_length, SharedFlag::kShared);
+  } else {
+    uint32_t byte_length;
+    if (!ReadVarint<uint32_t>().To(&byte_length) ||
+        byte_length > static_cast<size_t>(end_ - position_)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    const bool should_initialize = false;
+    if (!JSArrayBuffer::SetupAllocatingData(array_buffer, isolate_, byte_length,
+                                            should_initialize)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    memcpy(array_buffer->backing_store(), position_, byte_length);
+    position_ += byte_length;
   }
-  memcpy(array_buffer->backing_store(), position_, byte_length);
-  position_ += byte_length;
+
   AddObjectWithID(id, array_buffer);
   return array_buffer;
 }

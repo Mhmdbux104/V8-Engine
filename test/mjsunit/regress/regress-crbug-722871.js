@@ -1,6 +1,9 @@
 // Copyright 2017 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
+// Flags: --harmony-sharedarraybuffer --security-token=example.com
+
 let sab = new SharedArrayBuffer(10 * 4);
 let memory = new Int32Array(sab);
 let workers = [];
