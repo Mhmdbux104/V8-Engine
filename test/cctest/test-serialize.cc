@@ -2792,5 +2792,10 @@ TEST(BuiltinsHaveBuiltinIdForLazyDeserialization) {
              ->HasLazyDeserializationBuiltinId());
 }
 
+TEST(ValueDeserializerGetBundleItemVersion) {
+  CHECK(ValueDeserializer::GetBundleItemVersion().data());
+  CHECK(ValueDeserializer::GetBundleItemVersion().size());
+}
+
 }  // namespace internal
 }  // namespace v8
