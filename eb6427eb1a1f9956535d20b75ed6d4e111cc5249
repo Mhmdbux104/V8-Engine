@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3550f9b0_c8bfefc6",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T21:26:10Z",
+      "side": 1,
+      "message": "This is currently a Smi, which needs to be convert to a 32 bit int for GetContextAtDepth. \n  __ GetContextAtDepth(context, __SmiToWord32(depth))",
+      "range": {
+        "startLine": 440,
+        "startChar": 61,
+        "endLine": 440,
+        "endChar": 66
+      },
+      "revId": "eb6427eb1a1f9956535d20b75ed6d4e111cc5249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b23bb60_54e08034",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T21:26:10Z",
+      "side": 1,
+      "message": "nit: You can use the IsTheHole helper here I think and get rid of the_hole_value",
+      "range": {
+        "startLine": 453,
+        "startChar": 15,
+        "endLine": 453,
+        "endChar": 56
+      },
+      "revId": "eb6427eb1a1f9956535d20b75ed6d4e111cc5249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346e6f7d_b777b999",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T21:26:10Z",
+      "side": 1,
+      "message": "import.meta?",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "eb6427eb1a1f9956535d20b75ed6d4e111cc5249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

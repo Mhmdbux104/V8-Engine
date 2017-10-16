@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "1c79b6f5_13ae516f",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T21:26:10Z",
+      "side": 1,
+      "message": "This is a good question for Ross.",
+      "parentUuid": "e69968aa_45692cf6",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "433cf9e4_bc1e1360",
         "filename": "test/mjsunit/harmony/modules-import-meta.js",
         "patchSetId": 4
@@ -244,6 +262,24 @@
       "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799ba931_6558f634",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T21:26:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4723ca8b_f3ed1f72",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
