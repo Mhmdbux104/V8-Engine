@@ -86,6 +86,92 @@
       "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70595866_eaa62a80",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T17:27:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "9c469ae7_ba16a997",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "315100b8_0670a2ad",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T17:27:18Z",
+      "side": 1,
+      "message": "You can save a jump below (for the common case) by initializing the variable with the meta object and then directly jumping to the end if it\u0027s not the hole.",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f0d4fa_ecf74c8e",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T17:27:18Z",
+      "side": 1,
+      "message": "Let\u0027s actually not add JS tests for this yet. We can add these tests when we implement the TF lowering. Can you add a cctest for this instead?",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433cf9e4_bc1e1360",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T17:27:18Z",
+      "side": 1,
+      "message": "I\u0027ll let let Ross confirm, but the interpreter lowering always happens so you don\u0027t need to explicitly trigger the optimization.",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30282a33_6e888d34",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-16T17:27:18Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand this function, can you explain the reasoning for this? AFAICT this is same as function loadImportMetaFn() { return import.meta; } right?",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
