@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7c278ce_25d60956",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-16T12:01:07Z",
+      "side": 1,
+      "message": "There is a limit imposed by the decoder in src/wasm/wasm-limits.h: \n\nconstexpr size_t kV8MaxWasmTypes \u003d 1000000;",
+      "parentUuid": "b163116d_10cbe4af",
+      "revId": "22c7a455e43aa3e99300313670c35ee308757ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3f6cf55_6094185a",
         "filename": "src/wasm/signature-map.cc",
         "patchSetId": 2
