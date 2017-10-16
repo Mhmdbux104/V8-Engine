@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5083bcde_f8d959eb",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "I think it\u0027s better to move this comment to the flag definition.",
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb32c12_1f7ef806",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2663,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "The code below looks like \n  ExtractFastJSArray(context, array, IntPtrOrSmiConstant(0, mode), length, mode, capacity, allocation_site);\nmodulo tagging of length. It would be nice to avoid code duplication.",
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d67126_51f10e90",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "It would be nice to assert somehow that the fixed_array_map is one of the immortal immovable roots. Or at least skip WB only when we are allocating in new space.",
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6318f6f8_9fed68ef",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "s/CodeStubAssembler::// here and below.",
+      "range": {
+        "startLine": 2710,
+        "startChar": 8,
+        "endLine": 2710,
+        "endChar": 42
+      },
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee20ad4_7db2ef74",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "CSA_ASSERT(this, IntPtrOrSmiLessThanOrEqual(IntPtrOrSmiConstant(0, parameter_mode), count)?",
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c983d6e_81882a5b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "Did you mean to use Word32BinaryNot here?\nProbably IntPtrOrSmiLessThanOrEqual should be better here.",
+      "range": {
+        "startLine": 2726,
+        "startChar": 21,
+        "endLine": 2726,
+        "endChar": 30
+      },
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44dde37e_397c1cf5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3166,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "Maybe move this condition before ToInt32Constant() to avoid unnecessary computations if mode is different.",
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ae9063_6933b6b4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3169,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "770186d4_04815db1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "max_newspace_elements?",
+      "range": {
+        "startLine": 4199,
+        "startChar": 6,
+        "endLine": 4199,
+        "endChar": 29
+      },
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d3f35c8_b2c59f71",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "used",
+      "range": {
+        "startLine": 824,
+        "startChar": 24,
+        "endLine": 824,
+        "endChar": 27
+      },
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95fd62a0_9ab2c7df",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "unnecessary | here",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 6
+      },
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89277f1_85db6143",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-16T13:05:05Z",
+      "side": 1,
+      "message": "unnecessary * here",
+      "range": {
+        "startLine": 838,
+        "startChar": 5,
+        "endLine": 838,
+        "endChar": 7
+      },
+      "revId": "3885448a1500281e3b42e52af1c255dcf449abb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
