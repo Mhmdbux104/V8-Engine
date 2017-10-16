@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48cf05b5_263b5e4c",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-16T19:06:18Z",
+      "side": 1,
+      "message": "You seem to be using only src/version.h, which was already in the #include list.",
+      "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc62978e_30895092",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-16T19:06:18Z",
+      "side": 1,
+      "message": "Does this provide the requisite guarantee? IIRC the wasm compiled code depends on the snapshot, which I think can vary without the V8 version changing. Maybe we should be using something else, like a hash of the snapshot, or a hash of the snapshot mixed with some representation of the V8 version?\n\n(Also, could it depend on Blink-side changes to the snapshot?)",
+      "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

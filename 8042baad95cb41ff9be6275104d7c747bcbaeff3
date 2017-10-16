@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c92d96d3_34d32046",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-16T19:06:18Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ve been asked in the past to avoid making changes to the V8 API arbitrarily, to avoid breaking node.js etc., but I\u0027m not an authority on V8 API stability.\n\nOne way of mitigating the impact of future changes might be to wrap the data in a ItemMetadata class that contained the ID, size, version info span, and predicate that should be applied to it.\n\nI should say, the idea of having the logic for dealing with IndexedDB in Blink (which has more justification for knowing about it) has some appeal to me (and is analogous to how, say, SharedArrayBuffer and WasmCompiledModule transfer work). What is the downside of that approach?\n\nIs it also the case that we are guaranteed (modulo corruption) to succeed in loading a compiled module if the version matches, or could we still need to fetch the uncompiled (.wasm) data in order to complete deserialization?\n\nIMO the nice thing about a design doc is that it would document not only what decision was made, but what constraints, future plans, etc. lead to those decisions, in a format that\u0027s easier to skim than back-and-forth in code review. I won\u0027t insist on it if you\u0027d rather just discuss here.",
+      "parentUuid": "d23ad116_46a4a198",
+      "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9392e45_e8c4fcfb",
         "filename": "include/v8.h",
         "patchSetId": 12
