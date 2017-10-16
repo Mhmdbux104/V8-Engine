@@ -4,6 +4,7 @@
 
 #include "src/wasm/wasm-memory.h"
 #include "src/objects-inl.h"
+#include "src/trap-handler/trap-handler.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 
@@ -57,7 +58,7 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     return memory;
   } else {
-    void* memory =
+    void* const memory =
         size == 0 ? nullptr : isolate->array_buffer_allocator()->Allocate(size);
     *allocation_base = memory;
     *allocation_length = size;
@@ -98,11 +99,13 @@ Handle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
 
   void* allocation_base = nullptr;  // Set by TryAllocateBackingStore
   size_t allocation_length = 0;     // Set by TryAllocateBackingStore
-  // Do not reserve memory till non zero memory is encountered.
-  void* memory = (size == 0) ? nullptr
-                             : TryAllocateBackingStore(
-                                   isolate, size, enable_guard_regions,
-                                   &allocation_base, &allocation_length);
+  // For 0-sized memories, use a shared empty backing store. Many small wasm
+  // modules have 0-sized memory, so this prevents us from overusing address
+  // space in these cases.
+  void* memory =
+      size == 0 ? isolate->GetWasmEmptyGuardRegionOrCreateIfNeeded()
+                : TryAllocateBackingStore(isolate, size, enable_guard_regions,
+                                          &allocation_base, &allocation_length);
 
   if (size > 0 && memory == nullptr) {
     return Handle<JSArrayBuffer>::null();
