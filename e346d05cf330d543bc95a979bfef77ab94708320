@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a22ebbd0_c0ec1af9",
+        "filename": "src/js/string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 0,
+      "message": "Almost empty.. very cool.",
+      "revId": "e346d05cf330d543bc95a979bfef77ab94708320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32309b9_84a019d0",
+        "filename": "src/js/string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 0,
+      "message": "AFAIK this should be the last use of the %_SubString intrinsic. We should now be able to remove the logic in js-intrinsic-lowering.cc (and associated tests). We can also turn the SubString code stub into a TFJ builtin, and remove the accessor from CodeFactory. Both are fine in a follow-up.",
+      "revId": "e346d05cf330d543bc95a979bfef77ab94708320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

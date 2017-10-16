@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b43e2ef_610e9c63",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "Nit: I\u0027d just remove {next} and move the builtin call up to line 1215.",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f019f8_6adb1a77",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "We could even assert TaggedIsPositiveSmi (and !string.empty).",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba4bc16_8ffac214",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "Nit: I think a plain Node* should be fine for max_length.",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191b5db3_5ded52d3",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "Nit: Here and elsewhere, please terminate comments with a period. :)",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2537d5f8_2197a76a",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "To be safe, please assert NumberIsNormalized(var_max_length).",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5b0b1e_559774c6",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "Nit: And to be extra-safe, TaggedIsPositiveSmi here.",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705b02f0_9f14a304",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "Suggestion: it might simplify things to do a GotoIfNot(remaining_word32, \u0026return_result) here instead of using Select + lambdas. I\u0027d also call the SubString stub instead of inlining it here as it\u0027s fairly big.",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfb1aec_6b206898",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-16T07:49:50Z",
+      "side": 1,
+      "message": "Suggestion: we could assert var_pad.length \u003d\u003d pad_length here.",
+      "revId": "6b67da9fbd0b004692cab22886cf99a5fd804f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
