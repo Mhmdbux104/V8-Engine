@@ -3748,6 +3748,15 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
       .CallRuntime(Runtime::kDynamicImportCall, args);
 }
 
+void BytecodeGenerator::VisitImportMetaExpression(ImportMetaExpression* expr) {
+  int depth = execution_context()->ContextChainDepth(current_scope());
+  Register depth_reg = register_allocator()->NewRegister();
+  builder()
+      ->LoadLiteral(Smi::FromInt(depth))
+      .StoreAccumulatorInRegister(depth_reg)
+      .CallRuntime(Runtime::kInlineGetImportMetaObject, depth_reg);
+}
+
 void BytecodeGenerator::BuildGetIterator(Expression* iterable,
                                          IteratorType hint,
                                          FeedbackSlot load_slot,

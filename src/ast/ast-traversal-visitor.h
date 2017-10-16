@@ -505,6 +505,12 @@ void AstTraversalVisitor<Subclass>::VisitImportCallExpression(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitImportMetaExpression(
+    ImportMetaExpression* expr) {
+  PROCESS_EXPRESSION(expr);
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitSuperPropertyReference(
     SuperPropertyReference* expr) {
   PROCESS_EXPRESSION(expr);
