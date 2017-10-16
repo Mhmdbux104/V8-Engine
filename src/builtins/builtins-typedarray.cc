@@ -306,14 +306,22 @@ MaybeHandle<Object> TypedArraySetFromArrayLike(Isolate* isolate,
   DCHECK_GE(source_length, 0);
   DCHECK_GE(offset, 0);
 
+  ElementsAccessor* target_accessor = target->GetElementsAccessor();
   for (int i = 0; i < source_length; i++) {
     Handle<Object> value;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
                                Object::GetElement(isolate, source, i), Object);
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
-                               Object::SetElement(isolate, target, offset + i,
-                                                  value, LanguageMode::STRICT),
-                               Object);
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, value, Object::ToNumber(value), Object);
+
+    if (V8_UNLIKELY(target->WasNeutered())) {
+      const char* method = "%TypedArray%.prototype.set";
+      const MessageTemplate::Template message =
+          MessageTemplate::kDetachedOperation;
+      Handle<String> operation =
+          isolate->factory()->NewStringFromAsciiChecked(method);
+      THROW_NEW_ERROR(isolate, NewTypeError(message, operation), Object);
+    }
+    target_accessor->Set(target, offset + i, *value);
   }
 
   return target;
@@ -343,18 +351,14 @@ MaybeHandle<Object> TypedArraySetFromOverlapping(Isolate* isolate,
   uint32_t source_ptr = 0;
   CHECK(source->byte_offset()->ToUint32(&source_ptr));
 
+  ElementsAccessor* source_accessor = source->GetElementsAccessor();
+  ElementsAccessor* target_accessor = target->GetElementsAccessor();
+
   uint32_t left_index;
   for (left_index = 0; left_index < source_length && target_ptr <= source_ptr;
        left_index++) {
-    Handle<Object> value;
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
-                               Object::GetElement(isolate, source, left_index),
-                               Object);
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, value,
-        Object::SetElement(isolate, target, offset + left_index, value,
-                           LanguageMode::STRICT),
-        Object);
+    Handle<Object> value = source_accessor->Get(source, left_index);
+    target_accessor->Set(target, offset + left_index, *value);
 
     target_ptr += targetElementSize;
     source_ptr += sourceElementSize;
@@ -374,15 +378,8 @@ MaybeHandle<Object> TypedArraySetFromOverlapping(Isolate* isolate,
   DCHECK_GE(source_length, 1);
   for (right_index = source_length - 1;
        right_index > left_index && target_ptr >= source_ptr; right_index--) {
-    Handle<Object> value;
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
-                               Object::GetElement(isolate, source, right_index),
-                               Object);
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, value,
-        Object::SetElement(isolate, target, offset + right_index, value,
-                           LanguageMode::STRICT),
-        Object);
+    Handle<Object> value = source_accessor->Get(source, right_index);
+    target_accessor->Set(target, offset + right_index, *value);
 
     target_ptr -= targetElementSize;
     source_ptr -= sourceElementSize;
@@ -391,20 +388,11 @@ MaybeHandle<Object> TypedArraySetFromOverlapping(Isolate* isolate,
   std::vector<Handle<Object>> temp(right_index + 1 - left_index);
 
   for (uint32_t i = left_index; i <= right_index; i++) {
-    Handle<Object> value;
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
-                               Object::GetElement(isolate, source, i), Object);
-    temp[i - left_index] = value;
+    temp[i - left_index] = source_accessor->Get(source, i);
   }
 
   for (uint32_t i = left_index; i <= right_index; i++) {
-    Handle<Object> value;
-
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, value,
-        Object::SetElement(isolate, target, offset + i, temp[i - left_index],
-                           LanguageMode::STRICT),
-        Object);
+    target_accessor->Set(target, offset + i, *temp[i - left_index]);
   }
 
   return target;
