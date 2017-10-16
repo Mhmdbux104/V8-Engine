@@ -33,6 +33,24 @@
       "revId": "e346d05cf330d543bc95a979bfef77ab94708320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f2b154_4a2a2951",
+        "filename": "src/js/string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-10-16T13:26:10Z",
+      "side": 0,
+      "message": "Ack, will follow up with a CL to do this.",
+      "parentUuid": "b32309b9_84a019d0",
+      "revId": "e346d05cf330d543bc95a979bfef77ab94708320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
