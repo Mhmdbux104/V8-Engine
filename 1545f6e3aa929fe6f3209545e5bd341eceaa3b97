@@ -141,6 +141,24 @@
       "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca1b6a94_8906eec8",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-16T22:16:45Z",
+      "side": 1,
+      "message": "I switched to a templated MemorySpan that matches the std::span proposal. This doesn\u0027t require const_cast, and gives us a clear migration path to a standard C++ type, assuming that std::span happens. BufferView / MemoryView -\u003e MemorySpan\u003cconst uint8_t\u003e, and BufferSpan / MemorySpan -\u003e MemorySpan\u003cuint8_t\u003e.\n\nThe only downside is that MemoryBuffer could have been converted to std::basic_string_view faster. I think the downside is worth the benefits.",
+      "parentUuid": "d266d6ce_7cd6f632",
+      "revId": "1545f6e3aa929fe6f3209545e5bd341eceaa3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

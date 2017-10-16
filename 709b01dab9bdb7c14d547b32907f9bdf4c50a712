@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d98b0c2a_ca33a625",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-16T22:16:45Z",
+      "side": 1,
+      "message": "Removed. Thank you!",
+      "parentUuid": "48cf05b5_263b5e4c",
+      "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc62978e_30895092",
         "filename": "src/api.cc",
         "patchSetId": 16
@@ -51,6 +69,24 @@
       "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa812ed0_f6a9d8d3",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-16T22:16:45Z",
+      "side": 1,
+      "message": "I added a TODO here. Either mtrofin@ or I will finalize this as we write the WASM module serialization code.",
+      "parentUuid": "2890c368_c3fe1a6e",
+      "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
