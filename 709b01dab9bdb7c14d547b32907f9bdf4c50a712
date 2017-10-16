@@ -33,6 +33,24 @@
       "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2890c368_c3fe1a6e",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-16T21:24:15Z",
+      "side": 1,
+      "message": "We\u0027re removing the snapshot dependency as part of the work to make wasm code shareable and GC-heap independent. Subsequently, we\u0027ll want to make the serialized wasm (more) resilient to v8 versions.",
+      "parentUuid": "cc62978e_30895092",
+      "revId": "709b01dab9bdb7c14d547b32907f9bdf4c50a712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
