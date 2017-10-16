@@ -147,9 +147,9 @@ Object* PrepareElementsForSort(Handle<JSObject> object, uint32_t limit) {
 
     JSObject::SetMapAndElements(object, new_map, fast_elements);
     JSObject::ValidateElements(*object);
-  } else if (object->HasFixedTypedArrayElements()) {
+  } else if (object->IsJSTypedArray()) {
     // Typed arrays cannot have holes or undefined elements.
-    return Smi::FromInt(FixedArrayBase::cast(object->elements())->length());
+    return JSTypedArray::cast(*object)->length();
   } else if (!object->HasDoubleElements()) {
     JSObject::EnsureWritableFastElements(object);
   }
