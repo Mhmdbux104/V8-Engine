@@ -663,13 +663,6 @@ class StandardTestRunner(base_runner.BaseTestRunner):
           )
       )
 
-      if options.asan:
-        asan_options = [symbolizer, "allow_user_segv_handler=1"]
-        if not utils.GuessOS() in ['macos', 'windows']:
-          # LSAN is not available on mac and windows.
-          asan_options.append('detect_leaks=1')
-        os.environ['ASAN_OPTIONS'] = ":".join(asan_options)
-
       if options.sancov_dir:
         assert os.path.exists(options.sancov_dir)
         os.environ['ASAN_OPTIONS'] = ":".join([
