@@ -1542,7 +1542,16 @@ void DeclarationScope::AnalyzePartially(AstNodeFactory* ast_node_factory) {
   DCHECK(!force_eager_compilation_);
   VariableProxy* unresolved = nullptr;
 
-  if (!outer_scope_->is_script_scope() || FLAG_preparser_scope_analysis) {
+  // Clear arguments_ if unused. This is used as a signal for optimization.
+  if (arguments_ != nullptr &&
+      !(MustAllocate(arguments_) && !has_arguments_parameter_)) {
+    arguments_ = nullptr;
+  }
+
+  if (!outer_scope_->is_script_scope() ||
+      (FLAG_preparser_scope_analysis &&
+       produced_preparsed_scope_data_ != nullptr &&
+       produced_preparsed_scope_data_->ContainsInnerFunctions())) {
     // Try to resolve unresolved variables for this Scope and migrate those
     // which cannot be resolved inside. It doesn't make sense to try to resolve
     // them in the outer Scopes here, because they are incomplete.
@@ -1552,12 +1561,6 @@ void DeclarationScope::AnalyzePartially(AstNodeFactory* ast_node_factory) {
       VariableProxy* copy = ast_node_factory->CopyVariableProxy(proxy);
       copy->set_next_unresolved(unresolved);
       unresolved = copy;
-    }
-
-    // Clear arguments_ if unused. This is used as a signal for optimization.
-    if (arguments_ != nullptr &&
-        !(MustAllocate(arguments_) && !has_arguments_parameter_)) {
-      arguments_ = nullptr;
     }
 
     // Migrate function_ to the right Zone.
