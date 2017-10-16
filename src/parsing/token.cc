@@ -18,11 +18,19 @@ const char* const Token::name_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
 const char* const Token::string_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
 #undef T
 
-constexpr uint8_t length(const char* str) {
-  return str ? static_cast<uint8_t>(strlen(str)) : 0;
+template <size_t N>
+constexpr size_t length(const char (&array)[N]) {
+  return N;
 }
+#ifdef _MSC_VER
+constexpr size_t length(decltype(NULL)) { return 0; }
+#else
+// decltype(NULL) resolve to int or long int on gcc/clang when NULL is defined
+// as __null, so force the issue with nullptr_t.
+constexpr size_t length(nullptr_t) { return 0; }
+#endif
 #define T(name, string, precedence) length(string),
-const uint8_t Token::string_length_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
+constexpr uint8_t Token::string_length_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
 #undef T
 
 #define T(name, string, precedence) precedence,
