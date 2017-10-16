@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0f62a1df_44bc953c",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-16T20:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315100b8_0670a2ad",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72f0d4fa_ecf74c8e",
         "filename": "test/mjsunit/harmony/modules-import-meta.js",
         "patchSetId": 4
@@ -135,6 +153,24 @@
       "writtenOn": "2017-10-16T17:27:18Z",
       "side": 1,
       "message": "Let\u0027s actually not add JS tests for this yet. We can add these tests when we implement the TF lowering. Can you add a cctest for this instead?",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69968aa_45692cf6",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-16T20:49:26Z",
+      "side": 1,
+      "message": "Assuming this refers to --allow-natives-syntax and we still want to document/test the (lazy) functions.\n\nAlso - I\u0027m struggling to come up with a good place for the cctest. I found test-interpreter-intrinsics.cc but can\u0027t find a way to set up a proper context etc.. Are there tests for the more complex intrinsics? Things like GeneratorGetResumeMode only pop up in the .golden files. :(",
+      "parentUuid": "72f0d4fa_ecf74c8e",
       "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -158,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "0d679982_5e26594b",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-16T20:49:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "433cf9e4_bc1e1360",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30282a33_6e888d34",
         "filename": "test/mjsunit/harmony/modules-import-meta.js",
         "patchSetId": 4
@@ -169,6 +223,24 @@
       "writtenOn": "2017-10-16T17:27:18Z",
       "side": 1,
       "message": "I don\u0027t quite understand this function, can you explain the reasoning for this? AFAICT this is same as function loadImportMetaFn() { return import.meta; } right?",
+      "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4723ca8b_f3ed1f72",
+        "filename": "test/mjsunit/harmony/modules-import-meta.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-16T20:49:26Z",
+      "side": 1,
+      "message": "Yeah, I think this is left over from me playing around with scopes. Reverting to original function.",
+      "parentUuid": "30282a33_6e888d34",
       "revId": "c07dd7c14793276b3becafaff53ccde2128eac34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
