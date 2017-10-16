@@ -1216,16 +1216,6 @@ Handle<FixedTypedArrayBase> Factory::NewFixedTypedArrayWithExternalPointer(
       FixedTypedArrayBase);
 }
 
-
-Handle<FixedTypedArrayBase> Factory::NewFixedTypedArray(
-    int length, ExternalArrayType array_type, bool initialize,
-    PretenureFlag pretenure) {
-  DCHECK(0 <= length && length <= Smi::kMaxValue);
-  CALL_HEAP_FUNCTION(isolate(), isolate()->heap()->AllocateFixedTypedArray(
-                                    length, array_type, initialize, pretenure),
-                     FixedTypedArrayBase);
-}
-
 Handle<Cell> Factory::NewCell(Handle<Object> value) {
   AllowDeferredHandleDereference convert_to_cell;
   CALL_HEAP_FUNCTION(
@@ -2279,6 +2269,10 @@ void SetupArrayBufferView(i::Isolate* isolate,
   i::Handle<i::Object> byte_length_object =
       isolate->factory()->NewNumberFromSize(byte_length, pretenure);
   obj->set_byte_length(*byte_length_object);
+
+  intptr_t backing_store = reinterpret_cast<intptr_t>(buffer->backing_store());
+
+  obj->set_data_pointer(reinterpret_cast<void*>(backing_store + byte_offset));
 }
 
 
@@ -2363,12 +2357,14 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ElementsKind elements_kind,
 
   Handle<JSArrayBuffer> buffer =
       NewJSArrayBuffer(SharedFlag::kNotShared, pretenure);
-  JSArrayBuffer::Setup(buffer, isolate(), true, NULL, byte_length,
-                       SharedFlag::kNotShared);
+  CHECK(JSArrayBuffer::SetupAllocatingData(buffer, isolate(), byte_length, true,
+                                           SharedFlag::kNotShared));
   obj->set_buffer(*buffer);
-  Handle<FixedTypedArrayBase> elements = NewFixedTypedArray(
-      static_cast<int>(number_of_elements), array_type, true, pretenure);
+  Handle<FixedTypedArrayBase> elements = NewFixedTypedArrayWithExternalPointer(
+      static_cast<int>(number_of_elements), array_type, buffer->backing_store(),
+      pretenure);
   obj->set_elements(*elements);
+  obj->set_data_pointer(buffer->backing_store());
   return obj;
 }
 

@@ -32,10 +32,12 @@ namespace internal {
   V(FreeSpace)             \
   V(JSApiObject)           \
   V(JSArrayBuffer)         \
+  V(JSDataView)            \
   V(JSFunction)            \
   V(JSObject)              \
   V(JSObjectFast)          \
   V(JSRegExp)              \
+  V(JSTypedArray)          \
   V(JSWeakCollection)      \
   V(Map)                   \
   V(NativeContext)         \
