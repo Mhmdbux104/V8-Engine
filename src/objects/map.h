@@ -28,15 +28,16 @@ namespace internal {
   V(FeedbackVector)        \
   V(FixedArray)            \
   V(FixedDoubleArray)      \
-  V(FixedFloat64Array)     \
   V(FixedTypedArrayBase)   \
   V(FreeSpace)             \
   V(JSApiObject)           \
   V(JSArrayBuffer)         \
+  V(JSDataView)            \
   V(JSFunction)            \
   V(JSObject)              \
   V(JSObjectFast)          \
   V(JSRegExp)              \
+  V(JSTypedArray)          \
   V(JSWeakCollection)      \
   V(Map)                   \
   V(NativeContext)         \
