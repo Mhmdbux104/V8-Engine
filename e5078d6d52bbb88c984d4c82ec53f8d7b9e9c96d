@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ae5246e_f30026aa",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-16T23:08:13Z",
+      "side": 1,
+      "message": "Looks like this is not an exported function so this fails on Windows. There doesn\u0027t seem to be public API support for creating WebAssembly.Memory.",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
