@@ -3776,6 +3776,7 @@ void MarkCompactCollector::Sweeper::AddSweptPageSafe(PagedSpace* space,
 void MarkCompactCollector::Evacuate() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE);
   base::LockGuard<base::Mutex> guard(heap()->relocation_mutex());
+  CodeSpaceMemoryModificationScope code_modifcation(heap());
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_PROLOGUE);
@@ -4413,6 +4414,11 @@ int MarkCompactCollector::Sweeper::ParallelSweepPage(Page* page,
     base::LockGuard<base::RecursiveMutex> guard(page->mutex());
     // If this page was already swept in the meantime, we can return here.
     if (page->SweepingDone()) return 0;
+
+    if (FLAG_write_protect_code_memory) {
+      page->SetReadAndWritable();
+    }
+
     DCHECK_EQ(Page::kSweepingPending,
               page->concurrent_sweeping_state().Value());
     page->concurrent_sweeping_state().SetValue(Page::kSweepingInProgress);
@@ -4424,6 +4430,10 @@ int MarkCompactCollector::Sweeper::ParallelSweepPage(Page* page,
       max_freed = RawSweep(page, REBUILD_FREE_LIST, free_space_mode);
     }
     DCHECK(page->SweepingDone());
+
+    if (FLAG_write_protect_code_memory) {
+      page->SetReadAndWritable();
+    }
 
     // After finishing sweeping of a page we clean up its remembered set.
     TypedSlotSet* typed_slot_set = page->typed_slot_set<OLD_TO_NEW>();

@@ -1882,6 +1882,7 @@ class PageScavengingItem final : public ScavengingItem {
   void Process(Scavenger* scavenger) final {
     base::LockGuard<base::RecursiveMutex> guard(chunk_->mutex());
     scavenger->AnnounceLockedPage(chunk_);
+
     RememberedSet<OLD_TO_NEW>::Iterate(
         chunk_,
         [this, scavenger](Address addr) {
@@ -1967,6 +1968,8 @@ void Heap::Scavenge() {
         new Scavenger(this, is_logging, &copied_list, &promotion_list, i);
     job.AddTask(new ScavengingTask(this, scavengers[i], &barrier));
   }
+
+  CodeSpaceMemoryModificationScope code_mofication(this);
 
   RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
       this, [this, &job](MemoryChunk* chunk) {
@@ -3098,6 +3101,7 @@ AllocationResult Heap::AllocateCode(int object_size, bool immovable) {
 
 
 AllocationResult Heap::CopyCode(Code* code) {
+  CodeSpaceMemoryModificationScope code_modifcation(this);
   AllocationResult allocation;
 
   HeapObject* result = nullptr;
