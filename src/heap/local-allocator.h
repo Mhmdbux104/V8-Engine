@@ -22,7 +22,7 @@ class LocalAllocator {
   explicit LocalAllocator(Heap* heap)
       : heap_(heap),
         new_space_(heap->new_space()),
-        compaction_spaces_(heap),
+        compaction_spaces_(heap, 0),
         new_space_lab_(LocalAllocationBuffer::InvalidBuffer()),
         lab_allocation_will_fail_(false) {}
 
@@ -38,6 +38,9 @@ class LocalAllocator {
     if (info.limit() != nullptr && info.limit() == top) {
       DCHECK_NOT_NULL(info.top());
       *new_space_->allocation_top_address() = info.top();
+    }
+    for (Page* p : swept_pages()) {
+      p->ResetOwningTask();
     }
   }
 
@@ -73,15 +76,8 @@ class LocalAllocator {
     }
   }
 
-  void AnnounceLockedPage(MemoryChunk* chunk) {
-    const AllocationSpace space = chunk->owner()->identity();
-    // There are no allocations on large object and map space and hence we
-    // cannot announce that we locked a page there.
-    if (space == LO_SPACE || space == MAP_SPACE) return;
-
-    DCHECK(space != NEW_SPACE);
-    compaction_spaces_.Get(space)->AnnounceLockedPage(
-        reinterpret_cast<Page*>(chunk));
+  const std::vector<Page*>& swept_pages() {
+    return compaction_spaces_.Get(OLD_SPACE)->swept_pages();
   }
 
  private:
