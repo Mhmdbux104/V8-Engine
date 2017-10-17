@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "952544d3_00e489c0",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-17T17:40:38Z",
+      "side": 1,
+      "message": "nit: Not important, but if this will always be a WasmMemoryObject, we could make that explicit and return a MaybeHandle\u003cWasmMemoryObject\u003e?",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e27d48_6e6fa989",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-17T17:40:38Z",
+      "side": 1,
+      "message": "nit: I mildly prefer using ToHandle to make the error cases look more consistent (and the success case be the straightline one).\n\n  Handle\u003cWasmMemoryObject\u003e memory;\n  if (!WasmMemoryObject::New(isolate_, buffer, maximum_pages)\n          .ToHandle(\u0026memory)) {\n    return MaybeHandle\u003cJSObject\u003e();\n  }\n  \n  AddObjectWithID(id, memory);\n  return memory;",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c13435_2ec23c29",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-17T17:40:38Z",
+      "side": 1,
+      "message": "const reference",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d9b6b6_016d4309",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-17T17:40:38Z",
+      "side": 1,
+      "message": "Should this flag be reset when the test case is done, to avoid affecting the behaviour of other tests? (Outside V8 I\u0027d use AutoReset; elsewhere in this test I\u0027ve done it more ad-hoc.)",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ae5246e_f30026aa",
         "filename": "test/unittests/value-serializer-unittest.cc",
         "patchSetId": 1
@@ -13,6 +81,24 @@
       "writtenOn": "2017-10-16T23:08:13Z",
       "side": 1,
       "message": "Looks like this is not an exported function so this fails on Windows. There doesn\u0027t seem to be public API support for creating WebAssembly.Memory.",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc3f227_78ec033a",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-17T17:40:38Z",
+      "side": 1,
+      "message": "I believe marking it with V8_EXPORT_PRIVATE is the way to work around this. (Not an expert on the V8 build.)\n\nOr in the worst case, you could just run script to invoke the WebAssembly.Memory constructor.",
+      "parentUuid": "8ae5246e_f30026aa",
       "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
