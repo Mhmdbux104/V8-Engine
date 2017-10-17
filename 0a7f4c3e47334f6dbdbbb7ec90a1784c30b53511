@@ -16,6 +16,24 @@
       "revId": "0a7f4c3e47334f6dbdbbb7ec90a1784c30b53511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b7b468_6bfab2aa",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-17T15:59:59Z",
+      "side": 1,
+      "message": "This casts from double to float. I added a comment.",
+      "parentUuid": "88b60388_01c45143",
+      "revId": "0a7f4c3e47334f6dbdbbb7ec90a1784c30b53511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
