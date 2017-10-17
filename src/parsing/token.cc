@@ -18,11 +18,20 @@ const char* const Token::name_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
 const char* const Token::string_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
 #undef T
 
-constexpr uint8_t length(const char* str) {
-  return str ? static_cast<uint8_t>(strlen(str)) : 0;
+template <size_t N>
+constexpr size_t length(const char (&array)[N]) {
+  return N - 1;  // Subtract one for the null terminator.
 }
+constexpr size_t length(const char*) { return 0; }
 #define T(name, string, precedence) length(string),
-const uint8_t Token::string_length_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
+#if _MSC_VER >= 1910
+// Tagging static members as constexpr requires VC++ 2017 or higher and
+// fails on most gcc/clang v8 try bots.
+constexpr
+#else
+const
+#endif
+    uint8_t Token::string_length_[NUM_TOKENS] = {TOKEN_LIST(T, T, T)};
 #undef T
 
 #define T(name, string, precedence) precedence,
