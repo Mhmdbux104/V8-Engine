@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc29291_4bdbb838",
+        "filename": "tools/js2c.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-10-17T23:10:03Z",
+      "side": 1,
+      "message": "Nit: space after `-`? (It’s done inconsistently within this file anyhow, so no big deal either way)",
+      "range": {
+        "startLine": 128,
+        "startChar": 38,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "c230d1327caf8cdc235618789ae81c4b33f6b52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
