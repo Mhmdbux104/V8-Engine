@@ -425,6 +425,12 @@ struct Merge {
   }
 };
 
+enum MergeKind {
+  kMergeEnd,
+  kMergeStart,
+  kMergeKinds
+};
+
 enum ControlKind : uint8_t {
   kControlIf,
   kControlIfElse,
@@ -446,18 +452,17 @@ enum Reachability : uint8_t {
 // An entry on the control stack (i.e. if, block, loop, or try).
 template <typename Value>
 struct ControlBase {
-  Reachability reachability = kReachable;
   ControlKind kind;
   uint32_t stack_depth;  // stack height at the beginning of the construct.
   const byte* pc;
+  Reachability reachability = kReachable;
 
-  // Values merged into the end of this control construct.
-  Merge<Value> merge;
+  // Values merged into the end or the branch target of this control construct.
+  Merge<Value> merge[kMergeKinds];
 
   ControlBase() = default;
-  ControlBase(ControlKind kind, uint32_t stack_depth, const byte* pc,
-              bool merge_reached = false)
-      : kind(kind), stack_depth(stack_depth), pc(pc), merge(merge_reached) {}
+  ControlBase(ControlKind kind, uint32_t stack_depth, const byte* pc)
+      : kind(kind), stack_depth(stack_depth), pc(pc) {}
 
   // Check whether the current block is reachable.
   bool reachable() const { return reachability == kReachable; }
@@ -482,6 +487,8 @@ struct ControlBase {
   bool is_incomplete_try() const { return kind == kControlTry; }
   bool is_try_catch() const { return kind == kControlTryCatch; }
 
+  inline MergeKind br_merge() { return is_loop() ? kMergeStart : kMergeEnd; }
+
   // Named constructors.
   static ControlBase Block(const byte* pc, uint32_t stack_depth) {
     return {kControlBlock, stack_depth, pc};
@@ -491,8 +498,8 @@ struct ControlBase {
     return {kControlIf, stack_depth, pc};
   }
 
-  static ControlBase Loop(const byte* pc, uint32_t stack_depth, bool reached) {
-    return {kControlLoop, stack_depth, pc, reached};
+  static ControlBase Loop(const byte* pc, uint32_t stack_depth) {
+    return {kControlLoop, stack_depth, pc};
   }
 
   static ControlBase Try(const byte* pc, uint32_t stack_depth) {
@@ -573,7 +580,7 @@ struct ControlWithNamedConstructors : public ControlBase<Value> {
   F(Unreachable)                                                               \
   F(Select, const Value& cond, const Value& fval, const Value& tval,           \
     Value* result)                                                             \
-  F(BreakTo, Control* target)                                                  \
+  F(Br, Control* target)                                                       \
   F(BrIf, const Value& cond, Control* target)                                  \
   F(BrTable, const BranchTableOperand<validate>& operand, const Value& key)    \
   F(Else, Control* if_block)                                                   \
@@ -1228,10 +1235,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return &stack_[stack_.size() - depth - 1];
   }
 
-  inline Value& GetMergeValueFromStack(Control* c, uint32_t i) {
-    DCHECK_GT(c->merge.arity, i);
-    DCHECK_GE(stack_.size(), c->stack_depth + c->merge.arity);
-    return stack_[stack_.size() - c->merge.arity + i];
+  inline Value& GetMergeValueFromStack(Control* c, MergeKind kind, uint32_t i) {
+    DCHECK_GT(c->merge[kind].arity, i);
+    DCHECK_GE(stack_.size(), c->stack_depth + c->merge[kind].arity);
+    return stack_[stack_.size() - c->merge[kind].arity + i];
   }
 
  private:
@@ -1272,17 +1279,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     // Set up initial function block.
     {
       auto* c = PushBlock();
-      c->merge.arity = static_cast<uint32_t>(this->sig_->return_count());
-
-      if (c->merge.arity == 1) {
-        c->merge.vals.first = Value::New(this->pc_, this->sig_->GetReturn(0));
-      } else if (c->merge.arity > 1) {
-        c->merge.vals.array = zone_->NewArray<Value>(c->merge.arity);
-        for (unsigned i = 0; i < c->merge.arity; i++) {
-          c->merge.vals.array[i] =
-              Value::New(this->pc_, this->sig_->GetReturn(i));
-        }
-      }
+      InitMerge(&c->merge[kMergeEnd],
+                static_cast<uint32_t>(this->sig_->return_count()),
+                [&] (uint32_t i) {
+                    return Value::New(this->pc_, this->sig_->GetReturn(i)); });
       CALL_INTERFACE(StartFunctionBody, c);
     }
 
@@ -1307,10 +1307,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           case kExprBlock: {
             BlockTypeOperand<validate> operand(this, this->pc_);
             if (!LookupBlockType(&operand)) break;
+            auto params = PopArgs(operand.sig);
             auto* block = PushBlock();
-            SetBlockType(block, operand);
+            SetBlockType(block, operand, params);
             len = 1 + operand.length;
             CALL_INTERFACE_IF_REACHABLE(Block, block);
+            PushMergeValues(block, kMergeStart);
             break;
           }
           case kExprRethrow: {
@@ -1324,8 +1326,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             ExceptionIndexOperand<true> operand(this, this->pc_);
             len = 1 + operand.length;
             if (!this->Validate(this->pc_, operand)) break;
-            std::vector<Value> args;
-            PopArgs(operand.exception->ToFunctionSig(), &args);
+            auto args = PopArgs(operand.exception->ToFunctionSig());
             CALL_INTERFACE_IF_REACHABLE(Throw, operand, &control_.back(),
                                         vec2vec(args));
             EndControl();
@@ -1335,10 +1336,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             CHECK_PROTOTYPE_OPCODE(eh);
             BlockTypeOperand<validate> operand(this, this->pc_);
             if (!LookupBlockType(&operand)) break;
+            auto params = PopArgs(operand.sig);
             auto* try_block = PushTry();
-            SetBlockType(try_block, operand);
+            SetBlockType(try_block, operand, params);
             len = 1 + operand.length;
             CALL_INTERFACE_IF_REACHABLE(Try, try_block);
+            PushMergeValues(try_block, kMergeStart);
             break;
           }
           case kExprCatch: {
@@ -1387,21 +1390,25 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           case kExprLoop: {
             BlockTypeOperand<validate> operand(this, this->pc_);
             if (!LookupBlockType(&operand)) break;
+            auto params = PopArgs(operand.sig);
             auto* block = PushLoop();
-            SetBlockType(&control_.back(), operand);
+            SetBlockType(&control_.back(), operand, params);
             len = 1 + operand.length;
             CALL_INTERFACE_IF_REACHABLE(Loop, block);
+            PushMergeValues(block, kMergeStart);
             break;
           }
           case kExprIf: {
             BlockTypeOperand<validate> operand(this, this->pc_);
             if (!LookupBlockType(&operand)) break;
             auto cond = Pop(0, kWasmI32);
+            auto params = PopArgs(operand.sig);
             if (!this->ok()) break;
             auto* if_block = PushIf();
-            SetBlockType(if_block, operand);
+            SetBlockType(if_block, operand, params);
             CALL_INTERFACE_IF_REACHABLE(If, cond, if_block);
             len = 1 + operand.length;
+            PushMergeValues(if_block, kMergeStart);
             break;
           }
           case kExprElse: {
@@ -1420,8 +1427,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
             c->kind = kControlIfElse;
             FallThruTo(c);
-            stack_.resize(c->stack_depth);
             CALL_INTERFACE_IF_PARENT_REACHABLE(Else, c);
+            PushMergeValues(c, kMergeStart);
             c->reachability = control_at(1)->innerReachability();
             break;
           }
@@ -1431,30 +1438,21 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               return;
             }
             Control* c = &control_.back();
-            if (c->is_loop()) {
-              // A loop just leaves the values on the stack.
-              TypeCheckFallThru(c);
-              PopControl(c);
-              break;
-            }
-            if (c->is_onearmed_if()) {
-              // The merge point is reached if the if is not taken.
-              if (control_at(1)->reachable()) c->merge.reached = true;
-              // End the true branch of a one-armed if.
-              if (!VALIDATE(c->unreachable() ||
-                            stack_.size() == c->stack_depth)) {
-                this->error("end of if expected empty stack");
-                stack_.resize(c->stack_depth);
-              }
-              if (!VALIDATE(c->merge.arity == 0)) {
-                this->error("non-void one-armed if");
-              }
-            } else if (!VALIDATE(!c->is_incomplete_try())) {
+            if (!VALIDATE(!c->is_incomplete_try())) {
               this->error(this->pc_, "missing catch in try");
               break;
             }
+            if (c->is_onearmed_if()) {
+              // Emulate empty else arm.
+              FallThruTo(c);
+              CALL_INTERFACE_IF_PARENT_REACHABLE(Else, c);
+              PushMergeValues(c, kMergeStart);
+              c->reachability = control_at(1)->innerReachability();
+            }
+
             FallThruTo(c);
-            PushEndValues(c);
+            // A loop just leaves the values on the stack.
+            if (!c->is_loop()) PushMergeValues(c, kMergeEnd);
 
             if (control_.size() == 1) {
               // If at the last (implicit) control, check we are at end.
@@ -1486,8 +1484,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!this->Validate(this->pc_, operand, control_.size())) break;
             Control* c = control_at(operand.depth);
             if (!TypeCheckBreak(c)) break;
-            CALL_INTERFACE_IF_REACHABLE(BreakTo, c);
-            if (control_.back().reachable()) c->merge.reached = true;
+            CALL_INTERFACE_IF_REACHABLE(Br, c);
+            BreakTo(c);
             len = 1 + operand.length;
             EndControl();
             break;
@@ -1499,7 +1497,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             Control* c = control_at(operand.depth);
             if (!TypeCheckBreak(c)) break;
             CALL_INTERFACE_IF_REACHABLE(BrIf, cond, c);
-            if (control_.back().reachable()) c->merge.reached = true;
+            BreakTo(c);
             len = 1 + operand.length;
             break;
           }
@@ -1519,7 +1517,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               }
               // Check that label types match up.
               Control* c = control_at(target);
-              uint32_t arity = c->is_loop() ? 0 : c->merge.arity;
+              uint32_t arity = c->merge[c->br_merge()].arity;
               if (i == 0) {
                 br_arity = arity;
               } else if (!VALIDATE(br_arity == arity)) {
@@ -1529,7 +1527,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                              i, br_arity, arity);
               }
               if (!TypeCheckBreak(c)) break;
-              if (control_.back().reachable()) c->merge.reached = true;
+              BreakTo(c);
             }
 
             CALL_INTERFACE_IF_REACHABLE(BrTable, operand, key);
@@ -1722,8 +1720,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             len = 1 + operand.length;
             if (!this->Validate(this->pc_, operand)) break;
             // TODO(clemensh): Better memory management.
-            std::vector<Value> args;
-            PopArgs(operand.sig, &args);
+            auto args = PopArgs(operand.sig);
             auto* returns = PushReturns(operand.sig);
             CALL_INTERFACE_IF_REACHABLE(CallDirect, operand, args.data(),
                                         returns);
@@ -1735,8 +1732,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             if (!this->Validate(this->pc_, operand)) break;
             auto index = Pop(0, kWasmI32);
             // TODO(clemensh): Better memory management.
-            std::vector<Value> args;
-            PopArgs(operand.sig, &args);
+            auto args = PopArgs(operand.sig);
             auto* returns = PushReturns(operand.sig);
             CALL_INTERFACE_IF_REACHABLE(CallIndirect, index, operand,
                                         args.data(), returns);
@@ -1800,7 +1796,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             default:
               break;
           }
-          PrintF("%u", c.merge.arity);
+          if (c.merge[kMergeStart].arity) {
+            PrintF("%u-", c.merge[kMergeStart].arity);
+          }
+          PrintF("%u", c.merge[kMergeEnd].arity);
           if (!c.reachable()) PrintF("%c", c.unreachable() ? '*' : '#');
         }
         PrintF(" | ");
@@ -1868,26 +1867,39 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return true;
   }
 
-  void SetBlockType(Control* c, BlockTypeOperand<validate>& operand) {
-    c->merge.arity = operand.out_arity();
-    if (c->merge.arity == 1) {
-      c->merge.vals.first = Value::New(this->pc_, operand.out_type(0));
-    } else if (c->merge.arity > 1) {
-      c->merge.vals.array = zone_->NewArray<Value>(c->merge.arity);
-      for (unsigned i = 0; i < c->merge.arity; i++) {
-        c->merge.vals.array[i] = Value::New(this->pc_, operand.out_type(i));
+  template<typename func>
+  void InitMerge(Merge<Value>* merge, uint32_t arity, func get_val) {
+    merge->arity = arity;
+    if (arity == 1) {
+      merge->vals.first = get_val(0);
+    } else if (arity > 1) {
+      merge->vals.array = zone_->NewArray<Value>(arity);
+      for (unsigned i = 0; i < arity; i++) {
+        merge->vals.array[i] = get_val(i);
       }
     }
   }
 
+  void SetBlockType(Control* c, BlockTypeOperand<validate>& operand,
+                    const std::vector<Value>& params) {
+    InitMerge(&c->merge[kMergeEnd], operand.out_arity(),
+              [&] (uint32_t i) {
+                  return Value::New(this->pc_, operand.out_type(i)); });
+    InitMerge(&c->merge[kMergeStart], operand.in_arity(),
+              [&] (uint32_t i) { return params[i]; });
+  }
+
   // TODO(clemensh): Better memory management.
-  void PopArgs(FunctionSig* sig, std::vector<Value>* result) {
-    DCHECK(result->empty());
-    int count = static_cast<int>(sig->parameter_count());
-    result->resize(count);
-    for (int i = count - 1; i >= 0; --i) {
-      (*result)[i] = Pop(i, sig->GetParam(i));
+  std::vector<Value> PopArgs(FunctionSig* sig) {
+    std::vector<Value> result;
+    if (sig != nullptr) {
+      int count = static_cast<int>(sig->parameter_count());
+      result.resize(count);
+      for (int i = count - 1; i >= 0; --i) {
+        result[i] = Pop(i, sig->GetParam(i));
+      }
     }
+    return result;
   }
 
   ValueType GetReturnType(FunctionSig* sig) {
@@ -1901,6 +1913,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     control_.emplace_back(std::move(new_control));
     Control* c = &control_.back();
     c->reachability = reachability;
+    c->merge[kMergeStart].reached = c->reachable();
     return c;
   }
 
@@ -1908,8 +1921,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return PushControl(Control::Block(this->pc_, stack_size()));
   }
   Control* PushLoop() {
-    return PushControl(
-        Control::Loop(this->pc_, stack_size(), control_.back().reachable()));
+    return PushControl(Control::Loop(this->pc_, stack_size()));
   }
   Control* PushIf() {
     return PushControl(Control::If(this->pc_, stack_size()));
@@ -1922,7 +1934,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   void PopControl(Control* c) {
     DCHECK_EQ(c, &control_.back());
     CALL_INTERFACE_IF_PARENT_REACHABLE(PopControl, c);
-    bool reached = c->is_loop() ? c->reachable() : c->merge.reached;
+    bool reached = c->merge[kMergeEnd].reached;
     control_.pop_back();
     // If the parent block was reachable before, but the popped control does not
     // return to here, this block becomes indirectly unreachable.
@@ -2074,11 +2086,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           this->error("invalid simd opcode");
           break;
         }
-        std::vector<Value> args;
-        PopArgs(sig, &args);
-        auto* result =
+        auto args = PopArgs(sig);
+        auto* results =
             sig->return_count() == 0 ? nullptr : Push(GetReturnType(sig));
-        CALL_INTERFACE_IF_REACHABLE(SimdOp, opcode, vec2vec(args), result);
+        CALL_INTERFACE_IF_REACHABLE(SimdOp, opcode, vec2vec(args), results);
       }
     }
     return len;
@@ -2141,9 +2152,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       values[i] = Pop(i, this->sig_->GetReturn(i));
     }
 
-    if (this->ok() && (c->reachable() || (implicit && c->merge.reached))) {
-      CALL_INTERFACE(DoReturn, vec2vec(values), implicit);
-    }
+    // Simulate that an implicit return morally comes after the current block.
+    if (implicit && c->merge[kMergeEnd].reached) c->reachability = kReachable;
+    CALL_INTERFACE_IF_REACHABLE(DoReturn, vec2vec(values), implicit);
 
     EndControl();
   }
@@ -2154,17 +2165,17 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return &stack_.back();
   }
 
-  void PushEndValues(Control* c) {
+  void PushMergeValues(Control* c, MergeKind kind) {
     DCHECK_EQ(c, &control_.back());
     stack_.resize(c->stack_depth);
-    if (c->merge.arity == 1) {
-      stack_.push_back(c->merge.vals.first);
+    if (c->merge[kind].arity == 1) {
+      stack_.push_back(c->merge[kind].vals.first);
     } else {
-      for (unsigned i = 0; i < c->merge.arity; i++) {
-        stack_.push_back(c->merge.vals.array[i]);
+      for (unsigned i = 0; i < c->merge[kind].arity; i++) {
+        stack_.push_back(c->merge[kind].vals.array[i]);
       }
     }
-    DCHECK_EQ(c->stack_depth + c->merge.arity, stack_.size());
+    DCHECK_EQ(c->stack_depth + c->merge[kind].arity, stack_.size());
   }
 
   Value* PushReturns(FunctionSig* sig) {
@@ -2207,22 +2218,25 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   int startrel(const byte* ptr) { return static_cast<int>(ptr - this->start_); }
 
+  inline void BreakTo(Control* c) {
+    if (control_.back().reachable()) c->merge[c->br_merge()].reached = true;
+  }
+
   void FallThruTo(Control* c) {
-    DCHECK(!c->is_loop());
     DCHECK_EQ(c, &control_.back());
     if (!TypeCheckFallThru(c)) return;
     if (!c->reachable()) return;
 
-    CALL_INTERFACE(FallThruTo, c);
-    c->merge.reached = true;
+    if (!c->is_loop()) CALL_INTERFACE(FallThruTo, c);
+    c->merge[kMergeEnd].reached = true;
   }
 
-  bool TypeCheckMergeValues(Control* c) {
-    DCHECK_GE(stack_.size(), c->stack_depth + c->merge.arity);
-    // Typecheck the topmost {c->merge.arity} values on the stack.
-    for (uint32_t i = 0; i < c->merge.arity; ++i) {
-      auto& val = GetMergeValueFromStack(c, i);
-      auto& old = c->merge[i];
+  bool TypeCheckMergeValues(Control* c, MergeKind kind) {
+    DCHECK_GE(stack_.size(), c->stack_depth + c->merge[kind].arity);
+    // Typecheck the topmost {c->merge[kind].arity} values on the stack.
+    for (uint32_t i = 0; i < c->merge[kind].arity; ++i) {
+      auto& val = GetMergeValueFromStack(c, kind, i);
+      auto& old = c->merge[kind][i];
       if (val.type != old.type) {
         // If {val.type} is polymorphic, which results from unreachable, make
         // it more specific by using the merge value's expected type.
@@ -2243,7 +2257,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   bool TypeCheckFallThru(Control* c) {
     DCHECK_EQ(c, &control_.back());
     if (!validate) return true;
-    uint32_t expected = c->merge.arity;
+    uint32_t expected = c->merge[kMergeEnd].arity;
     DCHECK_GE(stack_.size(), c->stack_depth);
     uint32_t actual = static_cast<uint32_t>(stack_.size()) - c->stack_depth;
     // Fallthrus must match the arity of the control exactly.
@@ -2255,16 +2269,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       return false;
     }
 
-    return TypeCheckMergeValues(c);
+    return TypeCheckMergeValues(c, kMergeEnd);
   }
 
   bool TypeCheckBreak(Control* c) {
-    if (c->is_loop()) {
-      // This is the inner loop block, which does not have a value.
-      return true;
-    }
     // Breaks must have at least the number of values expected; can have more.
-    uint32_t expected = c->merge.arity;
+    uint32_t expected = c->merge[c->br_merge()].arity;
     DCHECK_GE(stack_.size(), control_.back().stack_depth);
     uint32_t actual =
         static_cast<uint32_t>(stack_.size()) - control_.back().stack_depth;
@@ -2274,7 +2284,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                    expected, startrel(c->pc), actual);
       return false;
     }
-    return TypeCheckMergeValues(c);
+    return TypeCheckMergeValues(c, c->br_merge());
   }
 
   inline bool InsertUnreachablesIfNecessary(uint32_t expected,
