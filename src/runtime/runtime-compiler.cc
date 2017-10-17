@@ -298,8 +298,7 @@ RUNTIME_FUNCTION(Runtime_TryInstallOptimizedCode) {
     isolate->optimizing_compile_dispatcher()->InstallOptimizedFunctions();
   }
 
-  return (function->IsOptimized()) ? function->code()
-                                   : function->shared()->code();
+  return (function->IsOptimized()) ? function->code() : nullptr;
 }
 
 static Object* CompileGlobalEval(Isolate* isolate, Handle<String> source,

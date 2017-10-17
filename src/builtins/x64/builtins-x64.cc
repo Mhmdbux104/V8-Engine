@@ -98,12 +98,22 @@ static void GenerateTailCallToSharedCode(MacroAssembler* masm) {
 }
 
 static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
-                                           Runtime::FunctionId function_id) {
+                                           Runtime::FunctionId function_id,
+                                           Register scratch = rbx,
+                                           Label* fallthrough = nullptr) {
   // ----------- S t a t e -------------
   //  -- rax : argument count (preserved for callee)
   //  -- rdx : new target (preserved for callee)
   //  -- rdi : target function (preserved for callee)
   // -----------------------------------
+  if (fallthrough) {
+    // If we might fall through, then we don't want to clobber rbx with the
+    // result of the runtime call. Otherwise, it's safe (and better in terms of
+    // register pressure) to use rbx as the scratch register, as CallRuntime
+    // clobbers it anyway.
+    DCHECK(!AreAliased(scratch, rbx));
+  }
+
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     // Push the number of arguments to the callee.
@@ -112,20 +122,35 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
     // Push a copy of the target function and the new target.
     __ Push(rdi);
     __ Push(rdx);
+    if (fallthrough) {
+      // Save rbx if there is a chance we don't tail-call.
+      __ Push(rbx);
+    }
     // Function is also the parameter to the runtime call.
     __ Push(rdi);
 
+    // Clobbers rax and rbx
     __ CallRuntime(function_id, 1);
-    __ movp(rbx, rax);
+    __ movp(scratch, rax);
 
+    if (fallthrough) {
+      // Restore rbx if we saved it.
+      __ Pop(rbx);
+    }
     // Restore target function and new target.
     __ Pop(rdx);
     __ Pop(rdi);
     __ Pop(rax);
     __ SmiToInteger32(rax, rax);
   }
-  __ leap(rbx, FieldOperand(rbx, Code::kHeaderSize));
-  __ jmp(rbx);
+
+  // Skip over the tail-call if the code pointer is null.
+  if (fallthrough) {
+    __ testp(scratch, scratch);
+    __ j(zero, fallthrough);
+  }
+  __ leap(scratch, FieldOperand(scratch, Code::kHeaderSize));
+  __ jmp(scratch);
 }
 
 namespace {
@@ -795,7 +820,8 @@ static void MaybeTailCallOptimizedCodeSlot(MacroAssembler* masm,
       // stack limit as a cue for an interrupt signal.
       __ CompareRoot(rsp, Heap::kStackLimitRootIndex);
       __ j(above_equal, &fallthrough);
-      GenerateTailCallToReturnedCode(masm, Runtime::kTryInstallOptimizedCode);
+      GenerateTailCallToReturnedCode(masm, Runtime::kTryInstallOptimizedCode,
+                                     scratch1, &fallthrough);
     }
   }
 
