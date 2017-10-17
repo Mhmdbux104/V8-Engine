@@ -400,12 +400,17 @@ class StandardTestRunner(base_runner.BaseTestRunner):
           )
       )
 
+      if utils.IsWindows():
+        # Quote, because sanitizers might confuse colon as option separator.
+        symbolizer = '\'%s.exe\'' % symbolizer
+
       if options.asan:
         asan_options = [symbolizer, "allow_user_segv_handler=1"]
         if not utils.GuessOS() in ['macos', 'windows']:
           # LSAN is not available on mac and windows.
           asan_options.append('detect_leaks=1')
         os.environ['ASAN_OPTIONS'] = ":".join(asan_options)
+        print 'Setting ASAN_OPTIONS to %s' % os.environ['ASAN_OPTIONS']
 
       if options.sancov_dir:
         assert os.path.exists(options.sancov_dir)
