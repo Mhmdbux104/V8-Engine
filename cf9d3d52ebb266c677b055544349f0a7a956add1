@@ -16,6 +16,24 @@
       "revId": "cf9d3d52ebb266c677b055544349f0a7a956add1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f68ee24_71c14bce",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-17T10:49:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "04340640_ada03161",
+      "revId": "cf9d3d52ebb266c677b055544349f0a7a956add1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
