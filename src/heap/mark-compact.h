@@ -646,6 +646,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
     void AddSweptPageSafe(PagedSpace* space, Page* page);
     Page* GetSweptPageSafe(PagedSpace* space);
+    Page* GetSweepingPageSafe(AllocationSpace space);
 
    private:
     class SweeperTask;
@@ -671,8 +672,6 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     void SweepSpaceFromTask(AllocationSpace identity);
 
     void AbortAndWaitForTasks();
-
-    Page* GetSweepingPageSafe(AllocationSpace space);
 
     void PrepareToBeSweptPage(AllocationSpace space, Page* page);
 
