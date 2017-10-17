@@ -19,6 +19,91 @@
     },
     {
       "key": {
+        "uuid": "dab0907c_16a8e1f0",
+        "filename": "src/compiler/ia32/wasm-baseline-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T12:15:18Z",
+      "side": 1,
+      "message": "I think I\u0027d be OK with moving the entire platform-specific implementation into the header files, so that the method bodies can be inlined by the C++ compiler.",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a747bd1_055ec1c1",
+        "filename": "src/compiler/ia32/wasm-baseline-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T12:15:18Z",
+      "side": 1,
+      "message": "Is there a way we can use symbolic constants here to construct this RegList?",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047cc0fd_8c7c2bbf",
+        "filename": "src/compiler/wasm-baseline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T12:15:18Z",
+      "side": 1,
+      "message": "All these fall throughs and branches are probably going to be costly. We could have an inlined helper function, but that will explode each case. Another option is a (gasp) goto :).",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbf9f3c_eddf84e8",
+        "filename": "src/compiler/wasm-baseline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T12:15:18Z",
+      "side": 1,
+      "message": "Under what circumstances would this be used? What if there are more locals than registers?",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd4c13a_b79ec133",
+        "filename": "src/compiler/wasm-baseline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T12:15:18Z",
+      "side": 1,
+      "message": "We should probably call this LiftoffAssembler and move it to liftoff-assembler.h in src/wasm, since it is only used by the baseline compiler, not \"wasm\" generally.",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08f9338d_8f232204",
         "filename": "src/compiler/wasm-baseline.h",
         "patchSetId": 1
