@@ -84,12 +84,22 @@ void Builtins::Generate_AdaptorWithBuiltinExitFrame(MacroAssembler* masm) {
 }
 
 static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
-                                           Runtime::FunctionId function_id) {
+                                           Runtime::FunctionId function_id,
+                                           Register scratch = ebx,
+                                           Label* fallthrough = nullptr) {
   // ----------- S t a t e -------------
   //  -- eax : argument count (preserved for callee)
   //  -- edx : new target (preserved for callee)
   //  -- edi : target function (preserved for callee)
   // -----------------------------------
+  if (fallthrough) {
+    // If we might fall through, then we don't want to clobber ebx with the
+    // result of the runtime call. Otherwise, it's safe (and better in terms of
+    // register pressure) to use ebx as the scratch register, as CallRuntime
+    // clobbers it anyway.
+    DCHECK(!AreAliased(scratch, ebx));
+  }
+
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     // Push the number of arguments to the callee.
@@ -98,12 +108,20 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
     // Push a copy of the target function and the new target.
     __ push(edi);
     __ push(edx);
+    if (fallthrough) {
+      // Save ebx if there is a chance we don't tail-call.
+      __ push(ebx);
+    }
     // Function is also the parameter to the runtime call.
     __ push(edi);
 
     __ CallRuntime(function_id, 1);
-    __ mov(ebx, eax);
+    __ mov(scratch, eax);
 
+    if (fallthrough) {
+      // Restore ebx if we saved it.
+      __ pop(ebx);
+    }
     // Restore target function and new target.
     __ pop(edx);
     __ pop(edi);
@@ -111,8 +129,14 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
     __ SmiUntag(eax);
   }
 
-  __ lea(ebx, FieldOperand(ebx, Code::kHeaderSize));
-  __ jmp(ebx);
+  // Skip over the tail-call if the code pointer is null.
+  if (fallthrough) {
+    __ test(scratch, scratch);
+    __ j(zero, fallthrough);
+  }
+
+  __ lea(scratch, FieldOperand(scratch, Code::kHeaderSize));
+  __ jmp(scratch);
 }
 
 static void GenerateTailCallToSharedCode(MacroAssembler* masm) {
@@ -715,7 +739,8 @@ static void MaybeTailCallOptimizedCodeSlot(MacroAssembler* masm,
           ExternalReference::address_of_stack_limit(masm->isolate());
       __ cmp(esp, Operand::StaticVariable(stack_limit));
       __ j(above_equal, &fallthrough);
-      GenerateTailCallToReturnedCode(masm, Runtime::kTryInstallOptimizedCode);
+      GenerateTailCallToReturnedCode(masm, Runtime::kTryInstallOptimizedCode,
+                                     scratch, &fallthrough);
     }
   }
 
