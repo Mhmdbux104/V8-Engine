@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1f92eb5_d4353282",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-17T13:34:56Z",
+      "side": 1,
+      "message": "As discussed offline, could you add these special values to FOR_INT64_INPUTS and then test the instructions below both with FOR_FLOAT64_INPUTS and FOR_INT64_INPUTS? Thereby you would not have to copy all values, and you test more inputs.",
+      "revId": "000070360fcd5a21024ce843b23c2371438e02b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adde0180_b82ef88f",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-17T13:34:56Z",
+      "side": 1,
+      "message": "I think we should not keep debugging printf\u0027s in the code.",
+      "revId": "000070360fcd5a21024ce843b23c2371438e02b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
