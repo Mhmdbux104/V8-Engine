@@ -37,6 +37,8 @@ class Scavenger {
   inline SlotCallbackResult CheckAndScavengeObject(Heap* heap,
                                                    Address slot_address);
 
+  void ScavengePage(MemoryChunk* chunk);
+
   // Processes remaining work (=objects) after single objects have been
   // manually scavenged using ScavengeObject or CheckAndScavengeObject.
   void Process(OneshotBarrier* barrier = nullptr);
@@ -46,10 +48,9 @@ class Scavenger {
 
   size_t bytes_copied() const { return copied_size_; }
   size_t bytes_promoted() const { return promoted_size_; }
+  size_t task_id() const { return task_id_; }
 
-  void AnnounceLockedPage(MemoryChunk* chunk) {
-    allocator_.AnnounceLockedPage(chunk);
-  }
+  std::vector<Page*>& swept_pages() { return allocator_.swept_pages(); }
 
  private:
   // Number of objects to process before interrupting for potentially waking
@@ -104,6 +105,8 @@ class Scavenger {
   const bool is_logging_;
   const bool is_incremental_marking_;
   const bool is_compacting_;
+  size_t task_id_;
+  std::vector<MemoryChunk*> scavenged_pages_;
 
   friend class IterateAndScavengePromotedObjectsVisitor;
 };
