@@ -1809,8 +1809,8 @@ class PageScavengingItem final : public ItemParallelJob::Item {
  public:
   explicit PageScavengingItem(MemoryChunk* chunk) : chunk_(chunk) {}
   virtual ~PageScavengingItem() {}
-
   void Process(Scavenger* scavenger) { scavenger->ScavengePage(chunk_); }
+  MemoryChunk* page() { return chunk_; }
 
  private:
   MemoryChunk* const chunk_;
@@ -1831,13 +1831,26 @@ class ScavengingTask final : public ItemParallelJob::Task {
       TimedScope scope(&scavenging_time);
       PageScavengingItem* item = nullptr;
       while ((item = GetItem<PageScavengingItem>()) != nullptr) {
-        item->Process(scavenger_);
+        // Mark the item as finished as it will either be processed by this task
+        // or some other task will process the page through swept_pages().
         item->MarkFinished();
+        if (!item->page()->TrySetOwningTask(scavenger_->task_id())) continue;
+
+        item->Process(scavenger_);
       }
       do {
         scavenger_->Process(barrier_);
       } while (!barrier_->Wait());
-      scavenger_->Process();
+      // Process pages that have been swept and thus have to be scanned by the
+      // same task. Note: Processing a page can add new swept pages.
+      size_t limit = scavenger_->swept_pages().size();
+      for (size_t cnt = 0; cnt < limit; cnt++) {
+        PageScavengingItem item(scavenger_->swept_pages()[cnt]);
+        item.Process(scavenger_);
+        scavenger_->Process();
+        DCHECK_GE(scavenger_->swept_pages().size(), limit);
+        limit = scavenger_->swept_pages().size();
+      }
     }
     if (FLAG_trace_parallel_scavenge) {
       PrintIsolate(heap_->isolate(),
@@ -4666,7 +4679,7 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
 
 void Heap::VerifyRememberedSetFor(HeapObject* object) {
   MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
-  base::LockGuard<base::RecursiveMutex> lock_guard(chunk->mutex());
+  base::LockGuard<base::Mutex> lock_guard(chunk->mutex());
   Address start = object->address();
   Address end = start + object->Size();
   std::set<Address> old_to_new;
