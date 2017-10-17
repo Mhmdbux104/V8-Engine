@@ -46,6 +46,30 @@
       "revId": "a728bb2a0a2493bca176ade15be3029090010a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69494cf2_b1bd9b72",
+        "filename": "src/js/macros.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-17T08:27:54Z",
+      "side": 1,
+      "message": "Yeah fine to leave it for that, too.",
+      "parentUuid": "6f7c5438_0078a8eb",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "a728bb2a0a2493bca176ade15be3029090010a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
