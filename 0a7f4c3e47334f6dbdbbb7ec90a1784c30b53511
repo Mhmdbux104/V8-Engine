@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88b60388_01c45143",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-17T12:55:23Z",
+      "side": 1,
+      "message": "Why do you not set the value here directly?",
+      "revId": "0a7f4c3e47334f6dbdbbb7ec90a1784c30b53511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
