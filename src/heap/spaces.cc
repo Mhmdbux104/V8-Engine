@@ -511,6 +511,13 @@ void Page::InitializeAsAnchor(Space* space) {
   SetFlag(ANCHOR);
 }
 
+bool MemoryChunk::TrySetOwningTask(size_t task_id) {
+  return base::AsAtomicWord::Release_CompareAndSwap(
+             &owning_task_, kNoOwningTask, task_id) == kNoOwningTask;
+}
+
+void MemoryChunk::ResetOwningTask() { owning_task_ = kNoOwningTask; }
+
 Heap* MemoryChunk::synchronized_heap() {
   return reinterpret_cast<Heap*>(
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(&heap_)));
@@ -554,13 +561,14 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   chunk->progress_bar_ = 0;
   chunk->high_water_mark_.SetValue(static_cast<intptr_t>(area_start - base));
   chunk->concurrent_sweeping_state().SetValue(kSweepingDone);
-  chunk->mutex_ = new base::RecursiveMutex();
+  chunk->mutex_ = new base::Mutex();
   chunk->allocated_bytes_ = chunk->area_size();
   chunk->wasted_memory_ = 0;
   chunk->young_generation_bitmap_ = nullptr;
   chunk->set_next_chunk(nullptr);
   chunk->set_prev_chunk(nullptr);
   chunk->local_tracker_ = nullptr;
+  chunk->ResetOwningTask();
 
   heap->incremental_marking()->non_atomic_marking_state()->ClearLiveness(chunk);
 
@@ -1379,7 +1387,6 @@ PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
     : Space(heap, space, executable),
       anchor_(this),
       free_list_(this),
-      locked_page_(nullptr),
       top_on_previous_step_(0) {
   area_size_ = MemoryAllocator::PageAreaSize(space);
   accounting_stats_.Clear();
@@ -3165,11 +3172,41 @@ bool PagedSpace::SweepAndRetryAllocation(int size_in_bytes) {
 
 bool CompactionSpace::SweepAndRetryAllocation(int size_in_bytes) {
   MarkCompactCollector* collector = heap()->mark_compact_collector();
-  if (collector->sweeping_in_progress()) {
-    collector->SweepAndRefill(this);
+  if (FLAG_concurrent_sweeping && collector->sweeping_in_progress() &&
+      collector->sweeper().sweeping_in_progress()) {
+    SweepPages(0, 0);
+    RefillFreeList();
     return free_list_.Allocate(size_in_bytes);
   }
   return false;
+}
+
+int CompactionSpace::SweepPages(int wanted_size, int pages) {
+  MarkCompactCollector* collector = heap()->mark_compact_collector();
+  int max_freed = 0;
+  int pages_freed = 0;
+  Page* page = nullptr;
+  while ((page = collector->sweeper().GetSweepingPageSafe(identity())) !=
+         nullptr) {
+    if (!page->TrySetOwningTask(task_id_)) {
+      // Failed to get ownership on the page. This means we cannot sweep it
+      // anymore.
+      continue;
+    }
+    swept_pages_.push_back(page);
+    int freed = collector->sweeper().ParallelSweepPage(page, identity());
+    pages_freed += 1;
+    DCHECK_GE(freed, 0);
+    max_freed = Max(max_freed, freed);
+    if ((wanted_size) > 0 && (max_freed >= wanted_size)) return max_freed;
+    if ((pages > 0) && (pages_freed >= pages)) return max_freed;
+  }
+  return max_freed;
+}
+
+int PagedSpace::SweepPages(int wanted_size, int pages) {
+  return heap()->mark_compact_collector()->sweeper().ParallelSweepSpace(
+      identity(), wanted_size, pages);
 }
 
 bool PagedSpace::SlowAllocateRaw(int size_in_bytes) {
@@ -3203,16 +3240,8 @@ bool PagedSpace::RawSlowAllocateRaw(int size_in_bytes) {
     // Retry the free list allocation.
     if (free_list_.Allocate(static_cast<size_t>(size_in_bytes))) return true;
 
-    if (locked_page_ != nullptr) {
-      DCHECK_EQ(locked_page_->owner()->identity(), identity());
-      collector->sweeper().ParallelSweepPage(locked_page_, identity());
-      locked_page_ = nullptr;
-      if (free_list_.Allocate(static_cast<size_t>(size_in_bytes))) return true;
-    }
-
     // If sweeping is still in progress try to sweep pages.
-    int max_freed = collector->sweeper().ParallelSweepSpace(
-        identity(), size_in_bytes, kMaxPagesToSweep);
+    int max_freed = SweepPages(size_in_bytes, kMaxPagesToSweep);
     RefillFreeList();
     if (max_freed >= size_in_bytes) {
       if (free_list_.Allocate(static_cast<size_t>(size_in_bytes))) return true;

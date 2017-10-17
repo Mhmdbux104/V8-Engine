@@ -18,7 +18,7 @@ TEST_F(SpacesTest, CompactionSpaceMerge) {
   EXPECT_TRUE(old_space != NULL);
 
   CompactionSpace* compaction_space =
-      new CompactionSpace(heap, OLD_SPACE, NOT_EXECUTABLE);
+      new CompactionSpace(heap, OLD_SPACE, NOT_EXECUTABLE, 0);
   EXPECT_TRUE(compaction_space != NULL);
   EXPECT_TRUE(compaction_space->SetUp());
 

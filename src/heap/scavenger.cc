@@ -70,7 +70,8 @@ Scavenger::Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
       allocator_(heap),
       is_logging_(is_logging),
       is_incremental_marking_(heap->incremental_marking()->IsMarking()),
-      is_compacting_(heap->incremental_marking()->IsCompacting()) {}
+      is_compacting_(heap->incremental_marking()->IsCompacting()),
+      task_id_(static_cast<size_t>(task_id)) {}
 
 void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
   // We are not collecting slots on new space objects during mutation thus we
@@ -84,6 +85,26 @@ void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
       heap()->incremental_marking()->atomic_marking_state()->IsBlack(target);
   IterateAndScavengePromotedObjectsVisitor visitor(heap(), this, record_slots);
   target->IterateBody(target->map()->instance_type(), size, &visitor);
+}
+
+void Scavenger::ScavengePage(MemoryChunk* chunk) {
+  RememberedSet<OLD_TO_NEW>::Iterate(
+      chunk,
+      [this](Address addr) { return CheckAndScavengeObject(heap(), addr); },
+      SlotSet::KEEP_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW>::IterateTyped(
+      chunk, [this](SlotType type, Address host_addr, Address addr) {
+        return UpdateTypedSlotHelper::UpdateTypedSlot(
+            heap()->isolate(), type, addr, [this](Object** addr) {
+              // We expect that objects referenced by code are long
+              // living. If we do not force promotion, then we need to
+              // clear old_to_new slots in dead code objects after
+              // mark-compact.
+              return CheckAndScavengeObject(heap(),
+                                            reinterpret_cast<Address>(addr));
+            });
+      });
+  scavenged_pages_.push_back(chunk);
 }
 
 void Scavenger::Process(OneshotBarrier* barrier) {
@@ -144,6 +165,9 @@ void Scavenger::Finalize() {
   heap()->IncrementSemiSpaceCopiedObjectSize(copied_size_);
   heap()->IncrementPromotedObjectsSize(promoted_size_);
   allocator_.Finalize();
+  for (MemoryChunk* chunk : scavenged_pages_) {
+    chunk->ResetOwningTask();
+  }
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, Object** p) {
