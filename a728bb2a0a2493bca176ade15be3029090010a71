@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc1a3a2a_d3f21156",
+        "filename": "src/js/macros.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-17T07:59:58Z",
+      "side": 1,
+      "message": "Should this comment go too? It doesn\u0027t make much sense here anymore because there are no more uses of IS_VAR.",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "a728bb2a0a2493bca176ade15be3029090010a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
