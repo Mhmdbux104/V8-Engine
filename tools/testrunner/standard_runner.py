@@ -389,14 +389,16 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       # Many tests assume an English interface.
       os.environ['LANG'] = 'en_US.UTF-8'
 
+      # Symbolizer path must be relative to avoid drive letter + colon being
+      # confused on windows as option separator.
+      ext = '.exe' if utils.IsWindows() else ''
       symbolizer = 'external_symbolizer_path=%s' % (
           os.path.join(
-              base_runner.BASE_DIR,
               'third_party',
               'llvm-build',
               'Release+Asserts',
               'bin',
-              'llvm-symbolizer',
+              'llvm-symbolizer' + ext,
           )
       )
 
