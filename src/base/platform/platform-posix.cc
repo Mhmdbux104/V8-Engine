@@ -116,14 +116,13 @@ void OS::Free(void* address, const size_t size) {
   DCHECK(result == 0);
 }
 
-
-// Get rid of writable permission on code allocations.
-void OS::ProtectCode(void* address, const size_t size) {
+void OS::SetReadAndExecutable(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD old_protect;
-  VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect);
+  CHECK_EQ(true,
+           VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
 #else
-  mprotect(address, size, PROT_READ | PROT_EXEC);
+  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_EXEC));
 #endif
 }
 
@@ -133,20 +132,20 @@ void OS::ProtectCode(void* address, const size_t size) {
 void OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  CHECK_EQ(true, VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect));
 #else
-  mprotect(address, size, PROT_NONE);
+  CHECK_EQ(0, mprotect(address, size, PROT_NONE));
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
 
 // Make a region of memory readable and writable.
-void OS::Unprotect(void* address, const size_t size) {
+void OS::SetReadAndWritable(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_READWRITE, &oldprotect);
+  CHECK_EQ(true, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
 #else
-  mprotect(address, size, PROT_READ | PROT_WRITE);
+  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_WRITE));
 #endif
 }
 
