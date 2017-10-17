@@ -1005,11 +1005,11 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   FixupCodeRelativePositions();
 
   CodeDesc code_desc;
-  Isolate* isolate = this->isolate();
-  masm_.GetCode(isolate, &code_desc);
+  masm_.GetCode(isolate(), &code_desc);
   Handle<Code> code =
-      isolate->factory()->NewCode(code_desc, Code::REGEXP, masm_.CodeObject());
-  PROFILE(isolate, RegExpCodeCreateEvent(AbstractCode::cast(*code), *source));
+      isolate()->factory()->NewCode(code_desc, Code::REGEXP, masm_.CodeObject(),
+                                    HandlerTable::Empty(isolate()));
+  PROFILE(isolate(), RegExpCodeCreateEvent(AbstractCode::cast(*code), *source));
   return Handle<HeapObject>::cast(code);
 }
 
