@@ -1,0 +1,12 @@
+Checks this in arrow function scope
+this in arrow function without usage of this:
+{
+    type : undefined
+}
+this in arrow function with usage of this:
+{
+    className : Number
+    description : Number
+    objectId : <objectId>
+    type : object
+}
