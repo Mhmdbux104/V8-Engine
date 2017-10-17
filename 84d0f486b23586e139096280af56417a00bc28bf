@@ -22,6 +22,30 @@
       "revId": "84d0f486b23586e139096280af56417a00bc28bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721099b5_f2bc8158",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-17T14:03:52Z",
+      "side": 1,
+      "message": "It currently holds the feedback vector in the interpreter entry trampoline.",
+      "parentUuid": "c4b77e3b_30b10c9b",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "84d0f486b23586e139096280af56417a00bc28bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
