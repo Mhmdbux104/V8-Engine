@@ -69,6 +69,30 @@
       "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383fb651_1cede3ed",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-17T17:34:05Z",
+      "side": 1,
+      "message": "Ross, correct me if I\u0027m wrong, but AFAIK we don\u0027t know the context chain depth at the point of parsing because scope analysis hasn\u0027t run yet.",
+      "parentUuid": "9c175202_bb17f6e5",
+      "range": {
+        "startLine": 387,
+        "startChar": 20,
+        "endLine": 387,
+        "endChar": 43
+      },
+      "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
