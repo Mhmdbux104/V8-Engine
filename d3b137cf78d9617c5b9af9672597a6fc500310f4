@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "955cbaca_5412ed4d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-17T11:48:54Z",
+      "side": 1,
+      "message": "Changed to pass a pointer. It is always passed alongside a Control pointer, so added DCHECKs verifying that it\u0027s always one of the two valid pointer values for that Control.",
+      "parentUuid": "65c7c69b_d278e447",
+      "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b29f498f_7d377418",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-17T09:06:54Z",
       "side": 1,
       "message": "Hmm, I am worried about PopArgs() being on the critical path for essentially all control bytecodes now. It constructs and returns a std::vector, but even with RVO I think there will be some overhead.",
+      "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3c19c2_b25f4e82",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-17T11:48:54Z",
+      "side": 1,
+      "message": "Probably premature optimisation, but I introduced a fast path for an empty operand.sig on blocks, could do the same for other control instructions.",
+      "parentUuid": "b29f498f_7d377418",
       "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d902b9e_2ebfed7a",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-17T11:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58132e22_eca63ba7",
+      "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
