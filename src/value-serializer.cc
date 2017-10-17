@@ -1736,6 +1736,8 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModule() {
 }
 
 MaybeHandle<JSObject> ValueDeserializer::ReadWasmMemory() {
+  uint32_t id = next_id_++;
+
   if (!FLAG_experimental_wasm_threads) {
     return MaybeHandle<JSObject>();
   }
@@ -1756,7 +1758,13 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmMemory() {
     return MaybeHandle<JSObject>();
   }
 
-  return WasmMemoryObject::New(isolate_, buffer, maximum_pages);
+  MaybeHandle<WasmMemoryObject> result =
+      WasmMemoryObject::New(isolate_, buffer, maximum_pages);
+
+  if (!result.is_null()) {
+    AddObjectWithID(id, result.ToHandleChecked());
+  }
+  return result;
 }
 
 MaybeHandle<JSObject> ValueDeserializer::ReadHostObject() {
