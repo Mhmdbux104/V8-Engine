@@ -528,6 +528,36 @@ void MemoryChunk::InitializationMemoryFence() {
 #endif
 }
 
+void MemoryChunk::SetReadAndExecutable() {
+  DCHECK(IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+  DCHECK(owner()->identity() == CODE_SPACE || owner()->identity() == LO_SPACE);
+  uintptr_t current_counter = write_unprotect_counter_.Increment(1);
+  DCHECK_LE(current_counter, 2);
+  if (current_counter == 1) {
+    Address protect_start =
+        address() + MemoryAllocator::CodePageAreaStartOffset();
+    size_t protect_size = size() - MemoryAllocator::CodePageAreaStartOffset();
+    DCHECK(
+        IsAddressAligned(protect_start, MemoryAllocator::GetCommitPageSize()));
+    base::OS::SetReadAndExecutable(protect_start, protect_size);
+  }
+}
+
+void MemoryChunk::SetReadAndWritable() {
+  DCHECK(IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+  DCHECK(owner()->identity() == CODE_SPACE || owner()->identity() == LO_SPACE);
+  uintptr_t current_counter = write_unprotect_counter_.Decrement(1);
+  DCHECK_LE(current_counter, 1);
+  if (current_counter == 0) {
+    Address unprotect_start =
+        address() + MemoryAllocator::CodePageAreaStartOffset();
+    size_t unprotect_size = size() - MemoryAllocator::CodePageAreaStartOffset();
+    DCHECK(IsAddressAligned(unprotect_start,
+                            MemoryAllocator::GetCommitPageSize()));
+    base::OS::SetReadAndWritable(unprotect_start, unprotect_size);
+  }
+}
+
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
                                      Address area_start, Address area_end,
                                      Executability executable, Space* owner,
@@ -554,6 +584,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   chunk->progress_bar_ = 0;
   chunk->high_water_mark_.SetValue(static_cast<intptr_t>(area_start - base));
   chunk->concurrent_sweeping_state().SetValue(kSweepingDone);
+  chunk->write_unprotect_counter_.SetValue(0);
   chunk->mutex_ = new base::RecursiveMutex();
   chunk->allocated_bytes_ = chunk->area_size();
   chunk->wasted_memory_ = 0;
@@ -1729,6 +1760,20 @@ void PagedSpace::ReleasePage(Page* page) {
   AccountUncommitted(page->size());
   accounting_stats_.DecreaseCapacity(page->area_size());
   heap()->memory_allocator()->Free<MemoryAllocator::kPreFreeAndQueue>(page);
+}
+
+void PagedSpace::SetReadAndExecutable() {
+  DCHECK(identity() == CODE_SPACE);
+  for (Page* page : *this) {
+    page->SetReadAndExecutable();
+  }
+}
+
+void PagedSpace::SetReadAndWritable() {
+  DCHECK(identity() == CODE_SPACE);
+  for (Page* page : *this) {
+    page->SetReadAndWritable();
+  }
 }
 
 std::unique_ptr<ObjectIterator> PagedSpace::GetObjectIterator() {
