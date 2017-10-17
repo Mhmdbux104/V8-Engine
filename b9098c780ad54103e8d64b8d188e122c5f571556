@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "9272ef72_18b5daf5",
+        "filename": "src/snapshot/default-deserializer-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T10:55:22Z",
+      "side": 1,
+      "message": "Ack, changed as you suggested.",
+      "parentUuid": "8cf2569f_6b118230",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e462a90_7268ee81",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
