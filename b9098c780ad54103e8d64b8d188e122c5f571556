@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a2dd4093_4c42fe47",
+        "filename": "src/snapshot/default-deserializer-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:11:56Z",
+      "side": 1,
+      "message": "Actually, I remember now why I moved this in here:\n\n1. It directly accesses one of the allocator data structures.\n2. It\u0027s only relevant in the non-builtins case, which will get its own allocator in a follow-up CL.\n\nIf you don\u0027t have a strong opinion, I\u0027d leave this here.",
+      "parentUuid": "421aa2bc_608dc6f8",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e462a90_7268ee81",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
