@@ -1000,16 +1000,7 @@ template <class C> inline bool Is(Object* obj);
   V(FixedArray)                           \
   V(FixedArrayBase)                       \
   V(FixedDoubleArray)                     \
-  V(FixedFloat32Array)                    \
-  V(FixedFloat64Array)                    \
-  V(FixedInt16Array)                      \
-  V(FixedInt32Array)                      \
-  V(FixedInt8Array)                       \
   V(FixedTypedArrayBase)                  \
-  V(FixedUint16Array)                     \
-  V(FixedUint32Array)                     \
-  V(FixedUint8Array)                      \
-  V(FixedUint8ClampedArray)               \
   V(Foreign)                              \
   V(FrameArray)                           \
   V(FreeSpace)                            \
@@ -3231,21 +3222,10 @@ class FreeSpace: public HeapObject {
 
 class FixedTypedArrayBase: public FixedArrayBase {
  public:
-  // [base_pointer]: Either points to the FixedTypedArrayBase itself or nullptr.
-  DECL_ACCESSORS(base_pointer, Object)
-
-  // [external_pointer]: Contains the offset between base_pointer and the start
-  // of the data. If the base_pointer is a nullptr, the external_pointer
-  // therefore points to the actual backing store.
-  DECL_ACCESSORS(external_pointer, void)
-
   // Dispatched behavior.
   DECL_CAST(FixedTypedArrayBase)
 
-  static const int kBasePointerOffset = FixedArrayBase::kHeaderSize;
-  static const int kExternalPointerOffset = kBasePointerOffset + kPointerSize;
-  static const int kHeaderSize =
-      DOUBLE_POINTER_ALIGN(kExternalPointerOffset + kPointerSize);
+  static const int kHeaderSize = FixedArrayBase::kHeaderSize;
 
   static const int kDataOffset = kHeaderSize;
 
@@ -3269,9 +3249,6 @@ class FixedTypedArrayBase: public FixedArrayBase {
   static inline int TypedArraySize(InstanceType type, int length);
   inline int TypedArraySize(InstanceType type) const;
 
-  // Use with care: returns raw pointer into heap.
-  inline void* DataPtr();
-
   inline int DataSize() const;
 
   inline size_t ByteLength() const;
@@ -3292,18 +3269,6 @@ class FixedTypedArray: public FixedTypedArrayBase {
   static const InstanceType kInstanceType = Traits::kInstanceType;
 
   DECL_CAST(FixedTypedArray<Traits>)
-
-  inline ElementType get_scalar(int index);
-  static inline Handle<Object> get(FixedTypedArray* array, int index);
-  inline void set(int index, ElementType value);
-
-  static inline ElementType from(int value);
-  static inline ElementType from(uint32_t value);
-  static inline ElementType from(double value);
-
-  // This accessor applies the correct conversion from Smi, HeapNumber
-  // and undefined.
-  inline void SetValue(uint32_t index, Object* value);
 
   DECL_PRINTER(FixedTypedArray)
   DECL_VERIFIER(FixedTypedArray)
@@ -5439,6 +5404,9 @@ class JSArrayBufferView: public JSObject {
   // [byte_length]: length of typed array in bytes.
   DECL_ACCESSORS(byte_length, Object)
 
+  // [data_ptr]: points to the start of the data, including byte_offset.
+  DECL_ACCESSORS(data_pointer, void)
+
   DECL_CAST(JSArrayBufferView)
 
   DECL_VERIFIER(JSArrayBufferView)
@@ -5448,7 +5416,8 @@ class JSArrayBufferView: public JSObject {
   static const int kBufferOffset = JSObject::kHeaderSize;
   static const int kByteOffsetOffset = kBufferOffset + kPointerSize;
   static const int kByteLengthOffset = kByteOffsetOffset + kPointerSize;
-  static const int kViewSize = kByteLengthOffset + kPointerSize;
+  static const int kDataPointerOffset = kByteLengthOffset + kPointerSize;
+  static const int kViewSize = kDataPointerOffset + kPointerSize;
 
  private:
 #ifdef VERIFY_HEAP
@@ -5502,9 +5471,11 @@ class JSTypedArray: public JSArrayBufferView {
   static const int kSizeWithEmbedderFields =
       kSize + v8::ArrayBufferView::kEmbedderFieldCount * kPointerSize;
 
+  class BodyDescriptor;
+  // No weak fields.
+  typedef BodyDescriptor BodyDescriptorWeak;
+
  private:
-  static Handle<JSArrayBuffer> MaterializeArrayBuffer(
-      Handle<JSTypedArray> typed_array);
 #ifdef VERIFY_HEAP
   DECL_ACCESSORS(raw_length, Object)
 #endif
@@ -5512,6 +5483,39 @@ class JSTypedArray: public JSArrayBufferView {
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSTypedArray);
 };
 
+template <class Traits>
+class SpecificJSTypedArray : public JSTypedArray {
+ public:
+  typedef typename Traits::ElementType ElementType;
+  static const InstanceType kInstanceType = Traits::kInstanceType;
+
+  DECL_CAST(SpecificJSTypedArray<Traits>)
+
+  inline ElementType get_scalar(int index);
+  static inline Handle<Object> get(SpecificJSTypedArray* array, int index);
+  inline void set(int index, ElementType value);
+
+  static inline ElementType from(int value);
+  static inline ElementType from(uint32_t value);
+  static inline ElementType from(double value);
+
+  // This accessor applies the correct conversion from Smi, HeapNumber
+  // and undefined.
+  inline void SetValue(uint32_t index, Object* value);
+
+  DECL_PRINTER(SpecificJSTypedArray)
+  DECL_VERIFIER(SpecificJSTypedArray)
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(SpecificJSTypedArray);
+};
+
+#define SPECIFIC_TYPED_ARRAY_TRAITS(Type, type, TYPE, elementType, size) \
+  typedef SpecificJSTypedArray<Type##ArrayTraits> Typed##Type##Array;
+
+TYPED_ARRAYS(SPECIFIC_TYPED_ARRAY_TRAITS)
+
+#undef SPECIFIC_TYPED_ARRAY_TRAITS
 
 class JSDataView: public JSArrayBufferView {
  public:
@@ -5525,6 +5529,10 @@ class JSDataView: public JSArrayBufferView {
 
   static const int kSizeWithEmbedderFields =
       kSize + v8::ArrayBufferView::kEmbedderFieldCount * kPointerSize;
+
+  class BodyDescriptor;
+  // No weak fields.
+  typedef BodyDescriptor BodyDescriptorWeak;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSDataView);
