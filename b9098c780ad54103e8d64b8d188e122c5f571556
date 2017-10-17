@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b01e3e29_428bc28e",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-10-17T09:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "007d5850_38f38822",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 33
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3657b3ef_82b41eac",
         "filename": "src/snapshot/builtin-deserializer.h",
         "patchSetId": 2
@@ -167,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "8cf2569f_6b118230",
+        "filename": "src/snapshot/default-deserializer-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-10-17T09:20:04Z",
+      "side": 1,
+      "message": "I still feel like we should move them out of the allocator:\n- rehashing maps is not part of allocation\n- every newly deserialized map needs to be rehashed, both from the context deserializer and the startup deserializer. The fact that builtins deserializer doesn\u0027t need to do this is because it doesn\u0027t deserialize maps. In which case the allocator for the builtins deserializer should just return an empty list for its maps.\n\nI think that would be cleaner.",
+      "parentUuid": "a2dd4093_4c42fe47",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e462a90_7268ee81",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -211,6 +259,30 @@
       "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b15b74_7976d5df",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-10-17T09:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4eb06310_045b0263",
+      "range": {
+        "startLine": 55,
+        "startChar": 31,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
