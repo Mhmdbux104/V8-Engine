@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "676e46c0_360c6f80",
+        "filename": "AUTHORS",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-17T08:17:52Z",
+      "side": 1,
+      "message": "Are you making this contribution on your personal behalf of Groupon\u0027s behalf? If the latter is that case, would it be possible to use a @groupon.com e-mail address here instead of your gmail address? (In that case, this line doesn\u0027t need to be added.)",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
