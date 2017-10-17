@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "007d5850_38f38822",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "I assume that C++11 move magic will elide tuple construction and just set the {addr,obj} variables at the call-site (I didn\u0027t verify though).\n\nI kept the {addr,obj} interface for efficiency reasons. We can\u0027t return one or the other without wasting instructions: one path in Allocate calculates the address first, and the other fetches the object first.\n\nIt does seem like a bit of a micro-optimization though, so I\u0027m fine with simplifying this to return just the Address instead.",
+      "parentUuid": "81ab7444_7c5cfeb7",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 33
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3657b3ef_82b41eac",
         "filename": "src/snapshot/builtin-deserializer.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93eb11f1_8b5331ef",
+        "filename": "src/snapshot/builtin-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "See next reply.",
+      "parentUuid": "3657b3ef_82b41eac",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "421aa2bc_608dc6f8",
+        "filename": "src/snapshot/default-deserializer-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "Sure, will do.",
+      "parentUuid": "e77668be_f62d46fd",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e462a90_7268ee81",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-10-16T12:58:33Z",
       "side": 1,
       "message": "Some of the methods are not dependent on the allocator and could be implemented in a common parent class to avoid duplication.",
+      "range": {
+        "startLine": 55,
+        "startChar": 31,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb06310_045b0263",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "Yeah, I remember we discussed this. I haven\u0027t done it so far since I didn\u0027t want to add further complications. I\u0027m also not sure how much this will actually help, my feeling is that the big methods all rely on the allocator.\n\nLet\u0027s land as-is and have another look at this later if needed?",
+      "parentUuid": "2e462a90_7268ee81",
       "range": {
         "startLine": 55,
         "startChar": 31,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3667e61c_942dacec",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "499d5fdb_55776304",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d93cbb1e_ecba4e58",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040abd89_7d4c7db6",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d93cbb1e_ecba4e58",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 58
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fc2cbea3_867946bc",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3723edf6_ec17f735",
+      "range": {
+        "startLine": 218,
+        "startChar": 30,
+        "endLine": 218,
+        "endChar": 61
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acf38dca_6232d5c7",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -183,6 +351,30 @@
       "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0693e81d_28fdb178",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:01:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acf38dca_6232d5c7",
+      "range": {
+        "startLine": 616,
+        "startChar": 35,
+        "endLine": 616,
+        "endChar": 47
+      },
+      "revId": "b9098c780ad54103e8d64b8d188e122c5f571556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
