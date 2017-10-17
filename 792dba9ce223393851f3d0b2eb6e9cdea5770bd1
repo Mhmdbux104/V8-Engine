@@ -22,6 +22,30 @@
       "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37343a2_3caf0fbf",
+        "filename": "AUTHORS",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-17T14:29:23Z",
+      "side": 1,
+      "message": "This contribution is in the name of Groupon. But there were two past contributions[1] that are attributed to me personally (using this email) where I forgot to add myself to this file. So this line is just for fixing past mistakes.\n\n[1] E.g. https://codereview.chromium.org/2897103002",
+      "parentUuid": "676e46c0_360c6f80",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
