@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4b77e3b_30b10c9b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-17T14:02:47Z",
+      "side": 1,
+      "message": "Why do we need to save rbx here? We don\u0027t seem to use rbx in this function or in the callee AFAIKT.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "84d0f486b23586e139096280af56417a00bc28bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
