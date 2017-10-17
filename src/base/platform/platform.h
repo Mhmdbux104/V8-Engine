@@ -179,14 +179,14 @@ class V8_BASE_EXPORT OS {
   // permissions.
   static intptr_t CommitPageSize();
 
-  // Mark code segments non-writable.
-  static void ProtectCode(void* address, const size_t size);
+  // Mark a region of memory executable and readable but not writable.
+  static void SetReadAndExecutable(void* address, const size_t size);
 
   // Assign memory as a guard page so that access will cause an exception.
   static void Guard(void* address, const size_t size);
 
-  // Make a region of memory readable and writable.
-  static void Unprotect(void* address, const size_t size);
+  // Make a region of memory non-executable but readable and writable.
+  static void SetReadAndWritable(void* address, const size_t size);
 
   // Get the Alignment guaranteed by Allocate().
   static size_t AllocateAlignment();
