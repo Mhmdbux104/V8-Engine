@@ -22,6 +22,30 @@
       "revId": "a728bb2a0a2493bca176ade15be3029090010a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f7c5438_0078a8eb",
+        "filename": "src/js/macros.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-17T08:14:50Z",
+      "side": 1,
+      "message": "Hmm right. I think it could still be useful as a guideline if further inline macros are added below though (unlikely, but still..) Wdyt?",
+      "parentUuid": "fc1a3a2a_d3f21156",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "a728bb2a0a2493bca176ade15be3029090010a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
