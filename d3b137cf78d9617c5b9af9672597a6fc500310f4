@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65c7c69b_d278e447",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T09:06:54Z",
+      "side": 1,
+      "message": "I see why this is indirectly addressable, since the kind is passed in several subroutines. Would it be better to instead pass a direct reference to the merge to avoid the need for a kind enum and the indirect addressing?",
+      "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29f498f_7d377418",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T09:06:54Z",
+      "side": 1,
+      "message": "Hmm, I am worried about PopArgs() being on the critical path for essentially all control bytecodes now. It constructs and returns a std::vector, but even with RVO I think there will be some overhead.",
+      "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58132e22_eca63ba7",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-17T09:06:54Z",
+      "side": 1,
+      "message": "Expected value should always come first.",
+      "revId": "d3b137cf78d9617c5b9af9672597a6fc500310f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
