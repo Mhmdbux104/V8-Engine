@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0244d94_cf3cf000",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-17T13:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f92eb5_d4353282",
+      "revId": "000070360fcd5a21024ce843b23c2371438e02b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adde0180_b82ef88f",
         "filename": "test/cctest/test-simulator-arm.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "000070360fcd5a21024ce843b23c2371438e02b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998c829e_e7c6ca22",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-17T13:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adde0180_b82ef88f",
+      "revId": "000070360fcd5a21024ce843b23c2371438e02b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
