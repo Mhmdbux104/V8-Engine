@@ -1785,9 +1785,12 @@ TF_BUILTIN(PerformNativePromiseThen, PromiseBuiltinsAssembler) {
   Return(result_promise);
 }
 
-Node* PromiseBuiltinsAssembler::PerformPromiseAll(
-    Node* context, Node* constructor, Node* capability, Node* iterator,
-    Label* if_exception, Variable* var_exception) {
+Node* PromiseBuiltinsAssembler::PerformPromiseAll(Node* context,
+                                                  Node* constructor,
+                                                  Node* capability,
+                                                  const IteratorRecord& record,
+                                                  Label* if_exception,
+                                                  Variable* var_exception) {
   IteratorBuiltinsAssembler iter_assembler(state());
   Label close_iterator(this);
 
@@ -1817,9 +1820,9 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
     // ReturnIfAbrupt(next).
     Node* const fast_iterator_result_map =
         LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
-    Node* const next = iter_assembler.IteratorStep(
-        context, iterator, &break_loop, fast_iterator_result_map, if_exception,
-        var_exception);
+    Node* const next = iter_assembler.IteratorStep(context, record, &break_loop,
+                                                   fast_iterator_result_map,
+                                                   if_exception, var_exception);
 
     // Let nextValue be IteratorValue(next).
     // If nextValue is an abrupt completion, set iteratorRecord.[[Done]] to
@@ -1905,7 +1908,7 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
   {
     // Exception must be bound to a JS value.
     CSA_ASSERT(this, IsNotTheHole(var_exception->value()));
-    iter_assembler.IteratorCloseOnException(context, iterator, if_exception,
+    iter_assembler.IteratorCloseOnException(context, record, if_exception,
                                             var_exception);
   }
 
@@ -1991,7 +1994,7 @@ TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
   // Let iterator be GetIterator(iterable).
   // IfAbruptRejectPromise(iterator, promiseCapability).
   Node* const iterable = Parameter(Descriptor::kIterable);
-  Node* const iterator = iter_assembler.GetIterator(
+  IteratorRecord record = iter_assembler.GetIterator(
       context, iterable, &reject_promise, &var_exception);
 
   // Let result be PerformPromiseAll(iteratorRecord, C, promiseCapability).
@@ -1999,8 +2002,8 @@ TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
   //   If iteratorRecord.[[Done]] is false, let result be
   //       IteratorClose(iterator, result).
   //    IfAbruptRejectPromise(result, promiseCapability).
-  Node* const result = PerformPromiseAll(
-      context, receiver, capability, iterator, &reject_promise, &var_exception);
+  Node* const result = PerformPromiseAll(context, receiver, capability, record,
+                                         &reject_promise, &var_exception);
 
   Return(result);
 
@@ -2129,7 +2132,7 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
   // Let iterator be GetIterator(iterable).
   // IfAbruptRejectPromise(iterator, promiseCapability).
   Node* const iterable = Parameter(Descriptor::kIterable);
-  Node* const iterator = iter_assembler.GetIterator(
+  IteratorRecord record = iter_assembler.GetIterator(
       context, iterable, &reject_promise, &var_exception);
 
   // Let result be PerformPromiseRace(iteratorRecord, C, promiseCapability).
@@ -2146,7 +2149,7 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
       // If next is an abrupt completion, set iteratorRecord.[[Done]] to true.
       // ReturnIfAbrupt(next).
       Node* const next = iter_assembler.IteratorStep(
-          context, iterator, &break_loop, fast_iterator_result_map,
+          context, record, &break_loop, fast_iterator_result_map,
           &reject_promise, &var_exception);
 
       // Let nextValue be IteratorValue(next).
@@ -2192,7 +2195,7 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
   BIND(&close_iterator);
   {
     CSA_ASSERT(this, IsNotTheHole(var_exception.value()));
-    iter_assembler.IteratorCloseOnException(context, iterator, &reject_promise,
+    iter_assembler.IteratorCloseOnException(context, record, &reject_promise,
                                             &var_exception);
   }
 
