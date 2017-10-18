@@ -133,9 +133,9 @@ void OS::ProtectCode(void* address, const size_t size) {
 void OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  CHECK_NE(NULL, VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect));
 #else
-  mprotect(address, size, PROT_NONE);
+  CHECK_EQ(0, mprotect(address, size, PROT_NONE));
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
