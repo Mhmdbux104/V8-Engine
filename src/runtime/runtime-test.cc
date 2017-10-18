@@ -492,48 +492,50 @@ RUNTIME_FUNCTION(Runtime_CheckWasmWrapperElision) {
   CONVERT_ARG_HANDLE_CHECKED(Smi, type, 1);
   Handle<Code> export_code = handle(function->code());
   CHECK(export_code->kind() == Code::JS_TO_WASM_FUNCTION);
-  int const mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET);
+  int const mask = RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL);
   // check the type of the $export_fct
-  Handle<Code> export_fct;
+  wasm::WasmCode* export_fct = nullptr;
   int count = 0;
   for (RelocIterator it(*export_code, mask); !it.done(); it.next()) {
     RelocInfo* rinfo = it.rinfo();
-    Address target_address = rinfo->target_address();
-    Code* target = Code::GetCodeFromTargetAddress(target_address);
-    if (target->kind() == Code::WASM_FUNCTION) {
+    Address target_address = rinfo->js_to_wasm_address();
+    wasm::WasmCode* target = isolate->wasm_heap()->LookupCode(target_address);
+    if (target->kind() == wasm::WasmCode::Function) {
       ++count;
-      export_fct = handle(target);
+      export_fct = target;
     }
   }
   CHECK(count == 1);
   // check the type of the intermediate_fct
-  Handle<Code> intermediate_fct;
+  wasm::WasmCode* intermediate_fct = nullptr;
   count = 0;
-  for (RelocIterator it(*export_fct, mask); !it.done(); it.next()) {
+  for (RelocIterator it(export_fct, RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+       !it.done(); it.next()) {
     RelocInfo* rinfo = it.rinfo();
     Address target_address = rinfo->target_address();
-    Code* target = Code::GetCodeFromTargetAddress(target_address);
-    if (target->kind() == Code::WASM_FUNCTION) {
+    wasm::WasmCode* target = isolate->wasm_heap()->LookupCode(target_address);
+    if (target->kind() == wasm::WasmCode::Function) {
       ++count;
-      intermediate_fct = handle(target);
+      intermediate_fct = target;
     }
   }
   CHECK(count == 1);
   // Check the type of the imported exported function, it should be also a wasm
   // function in our case.
-  Handle<Code> imported_fct;
   CHECK(type->value() == 0 || type->value() == 1);
 
-  Code::Kind target_kind =
-      type->value() == 0 ? Code::WASM_FUNCTION : Code::WASM_TO_JS_FUNCTION;
+  wasm::WasmCode::Kind target_kind = type->value() == 0
+                                         ? wasm::WasmCode::WasmToWasmWrapper
+                                         : wasm::WasmCode::WasmToJsWrapper;
   count = 0;
-  for (RelocIterator it(*intermediate_fct, mask); !it.done(); it.next()) {
+  for (RelocIterator it(intermediate_fct,
+                        RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+       !it.done(); it.next()) {
     RelocInfo* rinfo = it.rinfo();
     Address target_address = rinfo->target_address();
-    Code* target = Code::GetCodeFromTargetAddress(target_address);
+    wasm::WasmCode* target = isolate->wasm_heap()->LookupCode(target_address);
     if (target->kind() == target_kind) {
       ++count;
-      imported_fct = handle(target);
     }
   }
   CHECK_LE(count, 1);

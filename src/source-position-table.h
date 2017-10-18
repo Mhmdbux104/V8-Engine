@@ -46,6 +46,8 @@ class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
   Handle<ByteArray> ToSourcePositionTable(Isolate* isolate,
                                           Handle<AbstractCode> code);
 
+  Handle<ByteArray> ToSourcePositionTable(Isolate* isolate, Address code_start);
+
  private:
   void AddEntry(const PositionTableEntry& entry);
 
