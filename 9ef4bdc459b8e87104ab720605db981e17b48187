@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3140693c_54e660f7",
+        "filename": "src/snapshot/builtin-serializer-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-18T14:57:53Z",
+      "side": 1,
+      "message": "What\u0027s the idea behind this var? We only ever increment it by kObjectAlignment - do we just need an incrementing number that is always aligned?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "9ef4bdc459b8e87104ab720605db981e17b48187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
