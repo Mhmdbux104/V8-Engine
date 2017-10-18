@@ -117,6 +117,30 @@
       "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "778286c0_6bfb8447",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-18T12:31:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure why you need to know the current context depth - as far as I can tell the way this is being done is:\n  int depth \u003d execution_context()-\u003eContextChainDepth(current_scope());\n\nWhenever current_scope is updated, we also update ContextScope if the current scope needs a context, and Scope::ContextChainLength only increments \u0027n\u0027 if the scope needs a context, so you should always get zero from execution_context()-\u003eContextChainDepth(current_scope()) since you are basically looking for the top scope that needs a context.  \n\nWe already pass the top level context to the intrinsic / runtime calls (This is what Runtime_GetImportMetaObject already uses to get the module object) - can\u0027t we just use that directly rather than passing an extra argument?",
+      "parentUuid": "383fb651_1cede3ed",
+      "range": {
+        "startLine": 387,
+        "startChar": 20,
+        "endLine": 387,
+        "endChar": 43
+      },
+      "revId": "792dba9ce223393851f3d0b2eb6e9cdea5770bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
