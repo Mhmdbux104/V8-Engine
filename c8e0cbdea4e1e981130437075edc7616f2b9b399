@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb510c93_2e6ef834",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3570,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-18T12:24:37Z",
+      "side": 1,
+      "message": "Is64() to avoid the negation (here, and elsewhere)",
+      "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dbfeeb_b654f738",
+        "filename": "test/mjsunit/wasm/bounds-check-64bit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-18T12:24:37Z",
+      "side": 1,
+      "message": "2017",
+      "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14753661_6eb79880",
+        "filename": "test/mjsunit/wasm/bounds-check-64bit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-18T12:24:37Z",
+      "side": 1,
+      "message": "Can you add some inputs that go OOB here?",
+      "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
