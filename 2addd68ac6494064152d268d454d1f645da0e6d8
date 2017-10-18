@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f258aaeb_25e8ac40",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T14:49:29Z",
+      "side": 1,
+      "message": "I think we should just get rid of all the code from below here and custom TypedArraySetFromOverlapping; and always use TypedArrayCopyElements which has a working fast and slow case, where the slow case even already does the right thing much faster than the version here for overlapping arrays. CopyElements for typed arrays just doesn\u0027t check for overlapping arrays yet, so you\u0027d need to add the check to jump to the \"slow\" case there.\n\nThis allows us to remove TypedArraySetResultCodes as well, and just check IsTypedArray() on the outside and either do this code or the fully slow version below.",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50eabb0_b7d8133f",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T14:49:29Z",
+      "side": 1,
+      "message": "This looks like a spec bug. Can you extract this into a separate CL with matching test?",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ccfad1_4b86a3e5",
+        "filename": "src/elements.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T14:49:29Z",
+      "side": 1,
+      "message": "What about just offset \u003d 0 and drop all copies of CopyElement and CopyElementsHandleImpl; just make them always take offset as argument? Or even just pass in 0 in the one place where we call it without offset ...",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
