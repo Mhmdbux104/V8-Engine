@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af23e5a8_68e99517",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-18T10:44:31Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need a write barrier?",
+      "revId": "c42262f7a57f051e62d2feab6b90c0e803915156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
