@@ -345,9 +345,17 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
       // Create a broken address that looks like a tagged pointer to a new space
       // object.
       Address broken_address = holder->address() + 2 * kPointerSize + 1;
-      // Convert it to a vector to create a string from it.
-      Vector<const uint8_t> string_to_broken_addresss(
-          reinterpret_cast<const uint8_t*>(&broken_address), 8);
+
+      // Create  a vector consisting of broken addresses so that the contents
+      // of the string look like new space pointers.
+      const int kNumberOfBrokenPointers = 8;
+      uint8_t raw_characters[kPointerSize * kNumberOfBrokenPointers];
+      for (int i = 0; i < kNumberOfBrokenPointers; i++) {
+        memcpy(&raw_characters[i * kPointerSize], &broken_address,
+               kPointerSize);
+      }
+      Vector<const uint8_t> string_filled_with_broken_addresses(
+          raw_characters, kPointerSize * kNumberOfBrokenPointers);
 
       Handle<String> string;
       do {
@@ -357,7 +365,8 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithStoreBufferEntries) {
         // the first word in the string. Since the first object definitely
         // migrated we can just allocate until we hit the aborted page.
         string = isolate->factory()
-                     ->NewStringFromOneByte(string_to_broken_addresss, TENURED)
+                     ->NewStringFromOneByte(string_filled_with_broken_addresses,
+                                            TENURED)
                      .ToHandleChecked();
       } while (Page::FromAddress(string->address()) != to_be_aborted_page);
 
