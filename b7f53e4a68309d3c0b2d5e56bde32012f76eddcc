@@ -16,6 +16,24 @@
       "revId": "b7f53e4a68309d3c0b2d5e56bde32012f76eddcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f9b786_22adfe1c",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T18:39:49Z",
+      "side": 1,
+      "message": "I thought about that, but then the whole function would be cloned for each instantiation, even though they just differ in the one cast at the end. I think this is not worth introducing a template.",
+      "parentUuid": "b82811d5_db0f6785",
+      "revId": "b7f53e4a68309d3c0b2d5e56bde32012f76eddcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
