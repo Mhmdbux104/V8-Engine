@@ -790,7 +790,7 @@ void OS::ProtectCode(void* address, const size_t size) {
 
 void OS::Guard(void* address, const size_t size) {
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  CHECK_NE(NULL, VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect));
 }
 
 void OS::Unprotect(void* address, const size_t size) {
