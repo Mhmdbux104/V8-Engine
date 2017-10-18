@@ -176,8 +176,12 @@ class BaseTestRunner(object):
       # This can't be ovveridden by cmd-line arguments.
       if options.gn:
         outdir = self._get_gn_outdir()
-      else:
+      elif options.outdir:
         outdir = options.outdir
+      else:
+        print('Either --gn or --outdir option should be provided')
+        raise TestRunnerError()
+
       self.auto_detect = self._load_build_config(outdir, options)
       if not self.auto_detect:
         self.outdir = outdir
@@ -194,8 +198,7 @@ class BaseTestRunner(object):
     parser.add_option("--gn", help="Scan out.gn for the last built"
                       " configuration",
                       default=False, action="store_true")
-    parser.add_option("--outdir", help="Base directory with compile output",
-                      default="out")
+    parser.add_option("--outdir", help="Base directory with compile output")
     parser.add_option("--buildbot",
                       help="Adapt to path structure used on buildbots",
                       default=False, action="store_true")
