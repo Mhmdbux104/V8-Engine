@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e70a0d9_561ac230",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1247016
+      },
+      "writtenOn": "2017-10-18T18:14:13Z",
+      "side": 1,
+      "message": "Right now the loop in this helper does not have a definite exit condition. Not sure if tracking or asserting something about it would be required..?",
+      "revId": "caed982413e9b1fd96f38a9d54ed6e30075f733a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
