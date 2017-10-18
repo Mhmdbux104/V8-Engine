@@ -38,14 +38,14 @@ namespace test_run_wasm_relocation {
                                                                                \
     int filter = 1 << RelocInfo::WASM_GLOBAL_REFERENCE;                        \
                                                                                \
-    Handle<Code> code = r.builder().GetFunctionCode(0);                        \
+    WasmCode* code = r.builder().GetFunctionCode(0);                           \
                                                                                \
     Address old_start = r.builder().globals_start();                           \
     Address new_start = old_start + 1;                                         \
                                                                                \
     Address old_addresses[4];                                                  \
     uint32_t address_index = 0U;                                               \
-    for (RelocIterator it(*code, filter); !it.done(); it.next()) {             \
+    for (RelocIterator it(code, filter); !it.done(); it.next()) {              \
       old_addresses[address_index] = it.rinfo()->wasm_global_reference();      \
       it.rinfo()->update_wasm_global_reference(isolate, old_start, new_start); \
       ++address_index;                                                         \
@@ -53,7 +53,7 @@ namespace test_run_wasm_relocation {
     CHECK_LE(address_index, 4U);                                               \
                                                                                \
     address_index = 0U;                                                        \
-    for (RelocIterator it(*code, filter); !it.done(); it.next()) {             \
+    for (RelocIterator it(code, filter); !it.done(); it.next()) {              \
       CHECK_EQ(old_addresses[address_index] + 1,                               \
                it.rinfo()->wasm_global_reference());                           \
       ++address_index;                                                         \

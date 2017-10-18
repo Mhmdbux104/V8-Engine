@@ -147,7 +147,38 @@ Handle<ByteArray> SourcePositionTableBuilder::ToSourcePositionTable(
 
   MemCopy(table->GetDataStartAddress(), &*bytes_.begin(), bytes_.size());
 
-  LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(*code, *table));
+  LOG_CODE_EVENT(isolate,
+                 CodeLinePosInfoRecordEvent(code->instruction_start(), *table));
+
+#ifdef ENABLE_SLOW_DCHECKS
+  // Brute force testing: Record all positions and decode
+  // the entire table to verify they are identical.
+  auto raw = raw_entries_.begin();
+  for (SourcePositionTableIterator encoded(*table); !encoded.done();
+       encoded.Advance(), raw++) {
+    DCHECK(raw != raw_entries_.end());
+    DCHECK_EQ(encoded.code_offset(), raw->code_offset);
+    DCHECK_EQ(encoded.source_position().raw(), raw->source_position);
+    DCHECK_EQ(encoded.is_statement(), raw->is_statement);
+  }
+  DCHECK(raw == raw_entries_.end());
+  // No additional source positions after creating the table.
+  mode_ = OMIT_SOURCE_POSITIONS;
+#endif
+  return table;
+}
+
+Handle<ByteArray> SourcePositionTableBuilder::ToSourcePositionTable(
+    Isolate* isolate, Address code_start) {
+  if (bytes_.empty()) return isolate->factory()->empty_byte_array();
+  DCHECK(!Omit());
+
+  Handle<ByteArray> table = isolate->factory()->NewByteArray(
+      static_cast<int>(bytes_.size()), TENURED);
+
+  MemCopy(table->GetDataStartAddress(), &*bytes_.begin(), bytes_.size());
+
+  LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(code_start, *table));
 
 #ifdef ENABLE_SLOW_DCHECKS
   // Brute force testing: Record all positions and decode

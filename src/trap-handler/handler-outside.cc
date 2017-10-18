@@ -219,12 +219,7 @@ int RegisterHandlerData(void* base, size_t size,
   }
 }
 
-void ReleaseHandlerData(int index) {
-  if (index == kInvalidIndex) {
-    return;
-  }
-  DCHECK_GE(index, 0);
-
+void ReleaseHandlerData(size_t index) {
   // Remove the data from the global list if it's there.
   CodeProtectionInfo* data = nullptr;
   {
