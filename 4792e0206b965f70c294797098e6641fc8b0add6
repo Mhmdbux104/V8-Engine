@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12a726ed_1843cb8f",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T11:06:01Z",
+      "side": 1,
+      "message": "DCHECK_GE(3, data)\nor\nDCHECK_EQ(0, data \u0026 ~3)",
+      "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660393ac_ec75ed61",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T11:06:01Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nicer to set it to 3 above, have an else branch that does --, and skip the -1 here?\n\nGiven how you encode and decode here, wouldn\u0027t it be even easier to just shift by 2 and mask in the value?\n\nbacking_store_.back() \u003d (backing_store_.back() \u003c\u003c 2) | data\n\nand then later you read them by\nuint8_t result \u003d stored_byte_ \u0026 3;\nstored_byte_ \u003e\u003e\u003d 2;",
+      "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b1aeb8_96c6968d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T11:06:01Z",
+      "side": 1,
+      "message": "(stored_byte_ \u003e\u003e 6) \u0026 3 ?",
+      "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
