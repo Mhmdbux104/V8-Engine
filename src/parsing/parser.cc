@@ -384,9 +384,9 @@ Expression* Parser::FunctionSentExpression(int pos) {
 }
 
 Expression* Parser::ImportMetaExpression(int pos) {
-  return factory()->NewCallRuntime(
-      Runtime::kGetImportMetaObject,
-      new (zone()) ZoneList<Expression*>(0, zone()), pos);
+  auto args = new (zone()) ZoneList<Expression*>(0, zone());
+  return factory()->NewCallRuntime(Runtime::kInlineGetImportMetaObject, args,
+                                   pos);
 }
 
 Literal* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
