@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "df7c6131_fd78b6ad",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-18T23:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43596ed_8d05dc45",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c50eabb0_b7d8133f",
         "filename": "src/builtins/builtins-typedarray.cc",
         "patchSetId": 13
@@ -105,6 +123,24 @@
       "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc4a745_46d76770",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-18T23:05:45Z",
+      "side": 1,
+      "message": "ok. removed this change from this commit. I\u0027ll open a separate CL.",
+      "parentUuid": "eb49c194_8579417d",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
