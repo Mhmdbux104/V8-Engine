@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4211209_c9dac03e",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-18T21:21:11Z",
+      "side": 1,
+      "message": "This still leaves the value of i::FLAG_experimental_wasm_threads dependent on the order in which tests are run (SetUpTestCase runs before all ValueSerializerTestWithSharedArrayBufferTransfer tests start and TearDownTestCase runs after all of them finish).\n\nSince FLAG_harmony_sharedarraybuffer is supposed to have the same value for all of these, that\u0027s equivalent to setting it for each test individually. I think I\u0027d prefer setting and resetting it within the scope of the test (or failing that, setting both of them to true here).\n\nThe main reason FLAG_harmony_sharedarraybuffer is done here instead of a non-static SetUp/TearDown is that it affects the creation of the isolate in TestWithIsolate::SetUpTestCase. If FLAG_experimental_wasm_threads isn\u0027t similarly afflicted, it may not need this particular trick.",
+      "revId": "ab2c9acd2c5b050af44a6143969048b536dfbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
