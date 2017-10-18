@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ddb35d6e_cfd02175",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-18T15:34:42Z",
+      "side": 1,
+      "message": "I agree that we need a refactoring because the current version is just a direct migration from js code. but, even though the \"slow\" case now gets faster, but it\u0027s still 2x slower than this version if we redirect the overlapping cases to the \"slow\" code. I thought it would be better to do a refactoring with writing CopyElements for overlapping cases on a next commit. how do you think about it?",
+      "parentUuid": "f258aaeb_25e8ac40",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50eabb0_b7d8133f",
         "filename": "src/builtins/builtins-typedarray.cc",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-18T14:49:29Z",
       "side": 1,
       "message": "This looks like a spec bug. Can you extract this into a separate CL with matching test?",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "682f6709_861d4179",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-18T15:34:42Z",
+      "side": 1,
+      "message": "this commit fixes several spec bugs, not only this, due to safe usage of CopyElements. Is separating only this spec bug meaningful?",
+      "parentUuid": "c50eabb0_b7d8133f",
       "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3add20_8583c1f6",
+        "filename": "src/elements.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-18T15:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ccfad1_4b86a3e5",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
