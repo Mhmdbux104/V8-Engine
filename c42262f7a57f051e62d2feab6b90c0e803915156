@@ -34,6 +34,24 @@
       "revId": "c42262f7a57f051e62d2feab6b90c0e803915156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32131eb_0a7554f1",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-18T11:04:56Z",
+      "side": 1,
+      "message": "Yeah that makes sense. Either solution seems fine to me.",
+      "parentUuid": "4b0e60e2_c6852c3e",
+      "revId": "c42262f7a57f051e62d2feab6b90c0e803915156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
