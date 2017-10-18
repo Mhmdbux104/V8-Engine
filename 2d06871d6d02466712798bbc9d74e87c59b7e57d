@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d261b08a_36acfe44",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-18T10:11:39Z",
+      "side": 1,
+      "message": "Suggestion: Drop this entirely?",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 77
+      },
+      "revId": "2d06871d6d02466712798bbc9d74e87c59b7e57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
