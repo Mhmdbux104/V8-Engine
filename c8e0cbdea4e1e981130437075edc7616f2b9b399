@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "601fc511_2e4897a4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3570,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-18T12:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb510c93_2e6ef834",
+      "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83dbfeeb_b654f738",
         "filename": "test/mjsunit/wasm/bounds-check-64bit.js",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a5e162b9_772000f4",
+        "filename": "test/mjsunit/wasm/bounds-check-64bit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-18T12:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83dbfeeb_b654f738",
+      "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14753661_6eb79880",
         "filename": "test/mjsunit/wasm/bounds-check-64bit.js",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dffe4b8f_5aebcc2a",
+        "filename": "test/mjsunit/wasm/bounds-check-64bit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-18T12:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14753661_6eb79880",
+      "revId": "c8e0cbdea4e1e981130437075edc7616f2b9b399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
