@@ -16,6 +16,24 @@
       "revId": "ab24b3985b1e7c1597b473ddee2fd3fb3be0a82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efcf8d7a_7fd8213d",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T10:12:42Z",
+      "side": 1,
+      "message": "Uh, thanks! I removed one of them after Andreas\u0027 comment, but forgot about the others. Fixed now.",
+      "parentUuid": "cacea3ac_fb3dbe57",
+      "revId": "ab24b3985b1e7c1597b473ddee2fd3fb3be0a82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
