@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13d8be4c_5a58c4b4",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-18T10:27:57Z",
+      "side": 1,
+      "message": "Hmm, this will definitely break https://cs.chromium.org/chromium/src/v8/tools/dev/gm.py?q\u003dgm.py\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d276\n\nI actually also often just used run-tests without out dir, after thinking more...",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "9af36e5b89d38fbb2acbe24ed35503a03dd49bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
