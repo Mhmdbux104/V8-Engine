@@ -16,6 +16,23 @@
       "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84780a7a_2b49d40d",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-18T15:20:37Z",
+      "side": 1,
+      "message": "Jakob and Yang, please take a look on this part. Do you think that this evaluation is best what we can do here? Or we can resolve this without expensive ContextBuilder and avoid performance regression.",
+      "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
