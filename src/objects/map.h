@@ -652,6 +652,8 @@ class Map : public HeapObject {
   // Computes a hash value for this map, to be used in HashTables and such.
   int Hash();
 
+  static const ElementsKind kDefaultElementsKind = TERMINAL_FAST_ELEMENTS_KIND;
+
   // Returns the transitioned map for this map with the most generic
   // elements_kind that's found in |candidates|, or |nullptr| if no match is
   // found at all.
@@ -843,7 +845,8 @@ class Map : public HeapObject {
 
   bool EquivalentToForTransition(const Map* other) const;
   bool EquivalentToForElementsKindTransition(const Map* other) const;
-  static Handle<Map> RawCopy(Handle<Map> map, int instance_size);
+  static Handle<Map> RawCopy(Handle<Map> map, int instance_size,
+                             int inobject_properties);
   static Handle<Map> ShareDescriptor(Handle<Map> map,
                                      Handle<DescriptorArray> descriptors,
                                      Descriptor* descriptor);
