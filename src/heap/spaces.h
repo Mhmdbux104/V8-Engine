@@ -366,6 +366,7 @@ class MemoryChunk {
       + kPointerSize  // AtomicValue high_water_mark_
       + kPointerSize  // base::RecursiveMutex* mutex_
       + kPointerSize  // base::AtomicWord concurrent_sweeping_
+      + kPointerSize  // base::AtomicWord write_unprotect_counter_
       + kSizetSize    // size_t allocated_bytes_
       + kSizetSize    // size_t wasted_memory_
       + kPointerSize  // AtomicValue next_chunk_
@@ -627,6 +628,9 @@ class MemoryChunk {
   // MemoryChunk::synchronized_heap() to simulate the barrier.
   void InitializationMemoryFence();
 
+  void SetReadAndExecutable();
+  void SetReadAndWritable();
+
  protected:
   static MemoryChunk* Initialize(Heap* heap, Address base, size_t size,
                                  Address area_start, Address area_end,
@@ -678,6 +682,12 @@ class MemoryChunk {
   base::RecursiveMutex* mutex_;
 
   base::AtomicValue<ConcurrentSweepingState> concurrent_sweeping_;
+
+  // This field is only relevant for code pages
+  // If Value() == 0 => The memory is read and executable.
+  // If Value() >= 1 => The Memory is read and writable.
+  // The maximum value can right now only be 2.
+  base::AtomicNumber<uintptr_t> write_unprotect_counter_;
 
   // Byte allocated on the page, which includes all objects on the page
   // and the linear allocation area.
@@ -2114,6 +2124,9 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
   // Remove a page if it has at least |size_in_bytes| bytes available that can
   // be used for allocation.
   Page* RemovePageSafe(int size_in_bytes);
+
+  void SetReadAndExecutable();
+  void SetReadAndWritable();
 
 #ifdef VERIFY_HEAP
   // Verify integrity of this space.
