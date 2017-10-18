@@ -186,6 +186,30 @@ Node* InterpreterAssembler::GetContextAtDepth(Node* context, Node* depth) {
   return cur_context.value();
 }
 
+Node* InterpreterAssembler::GetContextWithMap(Node* context, Node* map) {
+  Variable cur_context(this, MachineRepresentation::kTaggedPointer);
+  cur_context.Bind(context);
+
+  Label context_found(this);
+
+  Variable* context_search_loop_variables[1] = {&cur_context};
+  Label context_search(this, 1, context_search_loop_variables);
+
+  // Loop until cur_context->map() is the requested map
+  Goto(&context_search);
+  BIND(&context_search);
+  {
+    GotoIf(WordEqual(LoadMap(cur_context.value()), map), &context_found);
+
+    cur_context.Bind(
+        LoadContextElement(cur_context.value(), Context::PREVIOUS_INDEX));
+    Goto(&context_search);
+  }
+
+  BIND(&context_found);
+  return cur_context.value();
+}
+
 void InterpreterAssembler::GotoIfHasContextExtensionUpToDepth(Node* context,
                                                               Node* depth,
                                                               Label* target) {

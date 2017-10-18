@@ -81,6 +81,10 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   compiler::Node* GetContextAtDepth(compiler::Node* context,
                                     compiler::Node* depth);
 
+  // Find first context in the context chain with the given HeapObject::map()
+  compiler::Node* GetContextWithMap(compiler::Node* context,
+                                    compiler::Node* map);
+
   // Goto the given |target| if the context chain starting at |context| has any
   // extensions up to the given |depth|.
   void GotoIfHasContextExtensionUpToDepth(compiler::Node* context,
