@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b43596ed_8d05dc45",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T19:51:45Z",
+      "side": 1,
+      "message": "I suppose it\u0027s fine to land it this way first. Perhaps just add a TODO to merge the overlapping support into the elements accessor and use that instead of these result codes and custom copies of that code.",
+      "parentUuid": "ddb35d6e_cfd02175",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50eabb0_b7d8133f",
         "filename": "src/builtins/builtins-typedarray.cc",
         "patchSetId": 13
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "this commit fixes several spec bugs, not only this, due to safe usage of CopyElements. Is separating only this spec bug meaningful?",
       "parentUuid": "c50eabb0_b7d8133f",
+      "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb49c194_8579417d",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-18T19:51:45Z",
+      "side": 1,
+      "message": "Separating concerns is always helpful. Smaller CLs doing single things makes it easier for the reviewer to understand what\u0027s going on and verify that there\u0027s a matching test. For the submitter it\u0027s easier since reverts / conflicts etc will be less of a hassle if all \"risk-free\" changes/fixes already landed.",
+      "parentUuid": "682f6709_861d4179",
       "revId": "2addd68ac6494064152d268d454d1f645da0e6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
