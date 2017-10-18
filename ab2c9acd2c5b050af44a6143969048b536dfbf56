@@ -16,6 +16,24 @@
       "revId": "ab2c9acd2c5b050af44a6143969048b536dfbf56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803ccbd8_896de8e3",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-18T23:59:17Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t realize that.",
+      "parentUuid": "c4211209_c9dac03e",
+      "revId": "ab2c9acd2c5b050af44a6143969048b536dfbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
