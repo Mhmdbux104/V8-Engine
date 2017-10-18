@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b82811d5_db0f6785",
+        "filename": "test/cctest/test-simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119624
+      },
+      "writtenOn": "2017-10-18T17:52:57Z",
+      "side": 1,
+      "message": "Since the return value is always casted to a function pointer, why not make a templated version which includes the cast? Just a suggestion, I am fine with both.",
+      "revId": "b7f53e4a68309d3c0b2d5e56bde32012f76eddcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
