@@ -790,7 +790,10 @@ void OS::ProtectCode(void* address, const size_t size) {
 
 void OS::Guard(void* address, const size_t size) {
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  if (VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect) != NULL) {
+    printf("VirtualProtect failed %d\n", GetLastError());
+    printf("VirtualProtect old: %ld\n", oldprotect);
+  }
 }
 
 void OS::Unprotect(void* address, const size_t size) {

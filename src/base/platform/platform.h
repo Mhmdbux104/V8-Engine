@@ -183,7 +183,7 @@ class V8_BASE_EXPORT OS {
   static void ProtectCode(void* address, const size_t size);
 
   // Assign memory as a guard page so that access will cause an exception.
-  static void Guard(void* address, const size_t size);
+  static bool Guard(void* address, const size_t size);
 
   // Make a region of memory readable and writable.
   static void Unprotect(void* address, const size_t size);
