@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "502c04c9_ce0e5584",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-18T10:32:26Z",
+      "side": 1,
+      "message": "Please add a comment explaining when this is the case. Alternatively, there\u0027s also IsArrowFunction(shared-\u003ekind()), maybe that could be useful?",
+      "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
