@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bb4a43c2_0a71b5f1",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-18T20:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "952544d3_00e489c0",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00e27d48_6e6fa989",
         "filename": "src/value-serializer.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-17T17:40:38Z",
       "side": 1,
       "message": "nit: I mildly prefer using ToHandle to make the error cases look more consistent (and the success case be the straightline one).\n\n  Handle\u003cWasmMemoryObject\u003e memory;\n  if (!WasmMemoryObject::New(isolate_, buffer, maximum_pages)\n          .ToHandle(\u0026memory)) {\n    return MaybeHandle\u003cJSObject\u003e();\n  }\n  \n  AddObjectWithID(id, memory);\n  return memory;",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86010224_8927371c",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-18T20:02:26Z",
+      "side": 1,
+      "message": "Oh, looks like WasmMemoryObject::New returns a Handle not a MaybeHandle anyway. :-)",
+      "parentUuid": "00e27d48_6e6fa989",
       "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c113e1d4_228d8fea",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-18T20:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c13435_2ec23c29",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7d9b6b6_016d4309",
         "filename": "test/unittests/value-serializer-unittest.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-10-17T17:40:38Z",
       "side": 1,
       "message": "Should this flag be reset when the test case is done, to avoid affecting the behaviour of other tests? (Outside V8 I\u0027d use AutoReset; elsewhere in this test I\u0027ve done it more ad-hoc.)",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24eae8a8_f4cbeef4",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-18T20:02:26Z",
+      "side": 1,
+      "message": "Looks like there is FLAG_SCOPE for this: https://cs.chromium.org/chromium/src/v8/test/common/wasm/flag-utils.h?l\u003d24\n\nBut it\u0027s in test/common/wasm for some reason...",
+      "parentUuid": "a7d9b6b6_016d4309",
       "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +171,24 @@
       "side": 1,
       "message": "I believe marking it with V8_EXPORT_PRIVATE is the way to work around this. (Not an expert on the V8 build.)\n\nOr in the worst case, you could just run script to invoke the WebAssembly.Memory constructor.",
       "parentUuid": "8ae5246e_f30026aa",
+      "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62082dcc_c1380265",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-18T20:02:26Z",
+      "side": 1,
+      "message": "Ah, thanks. I think you\u0027re right about V8_EXPORT_PRIVATE.",
+      "parentUuid": "ddc3f227_78ec033a",
       "revId": "e5078d6d52bbb88c984d4c82ec53f8d7b9e9c96d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
