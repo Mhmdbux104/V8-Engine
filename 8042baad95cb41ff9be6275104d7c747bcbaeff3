@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "81c5c399_673bd6e1",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-18T17:04:48Z",
+      "side": 1,
+      "message": "For instance, this is another possible slant of the API, kinda analogous to how SAB works.\n\n  // ValueSerializer::Delegate\n  void WriteWasmCompiledModule(Local\u003cWasmCompiledModule\u003e);\n  \n  // ValueDeserializer::Delegate\n  Local\u003cWasmCompiledModule\u003e ReadWasmCompiledModule();\n  \n  // WasmCompiledModule\n  void WriteMetadata(ByteSink*);\n  void WriteWasmWireData(ByteSink*);\n  void WriteWasmCompiledData(ByteSink*)\n  static Local\u003cWasmCompiledModule\u003e NewFromWasmWireData(Isolate*, ByteSource* metadata, ByteSource* wire_data);\n  static Local\u003cWasmCompiledModule\u003e NewFromWasmCompilledData(Isolate*, ByteSource* metadata, ByteSource* compiled_data);\n  \n  // interfaces (I think a blob- or main-buffer-backed implementation of these interfaces is possible?)\n  class ByteSink {\n   public:\n    // (or a simpler Write(span\u003cconst uint8_t\u003e), but that might entail an extra copy)\n    virtual span\u003cuint8_t\u003e NextBuffer(size_t) \u003d 0;\n    virtual void ReleaseBuffer() \u003d 0;\n  };\n  class Source {\n   public:\n    virtual span\u003cconst uint8_t\u003e NextBuffer() \u003d 0;\n    virtual void ReleaseBuffer() \u003d 0;\n  };\n\nThis is kinda nice in that it\u0027s general enough to work in use cases outside structured serialization, and leaves the conditional-fetch logic in Chromium. On the other hand, it\u0027s not clear to me how this generalizes to mmapping the blob from disk, or whether you expect the version logic to wind up being of a sort that really should live in V8, or whether we have other use cases in mind for the bundle/item abstraction that favour it.\n\nI\u0027m sorry for bikeshedding, but I\u0027m just not entirely clear on the factors that lead to the current design.",
+      "parentUuid": "c92d96d3_34d32046",
+      "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9392e45_e8c4fcfb",
         "filename": "include/v8.h",
         "patchSetId": 12

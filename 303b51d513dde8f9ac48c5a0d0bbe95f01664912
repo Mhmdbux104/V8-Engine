@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d922c49_f3b91fd0",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-10-18T17:04:48Z",
+      "side": 1,
+      "message": "You probably wanted value-serializer-unittest.cc? This seems to have to do with the other serializer.",
+      "revId": "303b51d513dde8f9ac48c5a0d0bbe95f01664912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
