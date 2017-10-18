@@ -16,6 +16,24 @@
       "revId": "87fa7e138cf55bb4e42e78f65b37c060faa88db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "688095f0_c2c31d40",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T08:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c8a672_f633a65a",
+      "revId": "87fa7e138cf55bb4e42e78f65b37c060faa88db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
