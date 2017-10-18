@@ -16,6 +16,24 @@
       "revId": "c42262f7a57f051e62d2feab6b90c0e803915156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0e60e2_c6852c3e",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-18T10:53:24Z",
+      "side": 1,
+      "message": "I suppose it does if GetProperty goes through an accessor, but otherwise it shouldn\u0027t, right? (reasoning: most of the time, for objects allocated in newspace, we skip write barriers.. if an accessor is triggered, the object is potentially no longer in new-space?)\n\nIn either case, I could load the method before allocation to avoid the write-barrier, possibly with an added expense of register juggling or pushing it to the stack... What seems like the better fix to you? Add a write barrier, or rearrange so that it\u0027s not needed?",
+      "parentUuid": "af23e5a8_68e99517",
+      "revId": "c42262f7a57f051e62d2feab6b90c0e803915156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
