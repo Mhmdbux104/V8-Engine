@@ -1786,7 +1786,8 @@ function formatDate(formatter, dateValue) {
     dateMs = TO_NUMBER(dateValue);
   }
 
-  if (!NUMBER_IS_FINITE(dateMs)) throw %make_range_error(kDateRange);
+  if (!NUMBER_IS_FINITE(dateMs) || NUMBER_IS_NAN(dateMs))
+    throw %make_range_error(kDateRange);
 
   return %InternalDateFormat(formatter, new GlobalDate(dateMs));
 }
@@ -1810,7 +1811,8 @@ DEFINE_METHOD(
       dateMs = TO_NUMBER(dateValue);
     }
 
-    if (!NUMBER_IS_FINITE(dateMs)) throw %make_range_error(kDateRange);
+    if (!NUMBER_IS_FINITE(dateMs) || NUMBER_IS_NAN(dateMs))
+      throw %make_range_error(kDateRange);
 
     return %InternalDateFormatToParts(this, new GlobalDate(dateMs));
   }
