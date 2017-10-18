@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c0d7cc36_a7a3c411",
+        "filename": "src/compiler/arm/wasm-baseline-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "401f6db0_4448d064",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab0907c_16a8e1f0",
         "filename": "src/compiler/ia32/wasm-baseline-ia32.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023a8abd_75dc55da",
+        "filename": "src/compiler/ia32/wasm-baseline-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Good suggestion, thanks. Done. It required to split the header in two parts though: One defining platform-specific constants needed already in the liftoff-assembler.h header, and another header implementing the platform specific methods. It\u0027s not nice, but I did not find a way to put both in the same header.",
+      "parentUuid": "dab0907c_16a8e1f0",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fd44bf57_bc7da9c4",
+        "filename": "src/compiler/ia32/wasm-baseline-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Unfortunately not. The {Register::bit()} method is not constexpr, as it contains a DCHECK. We would have to refactor Registers to have a subtype for \"valid register\".\nThe way I do this here is how we typically create RegLists, see src/\u003carch\u003e/assembler-\u003carch\u003e.h.",
+      "parentUuid": "8a747bd1_055ec1c1",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "047cc0fd_8c7c2bbf",
         "filename": "src/compiler/wasm-baseline.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-10-17T12:15:18Z",
       "side": 1,
       "message": "All these fall throughs and branches are probably going to be costly. We could have an inlined helper function, but that will explode each case. Another option is a (gasp) goto :).",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3102e6_293b64d9",
+        "filename": "src/compiler/wasm-baseline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Removing these branches should be an easy exercise for jump threading.\nWe could have a second method for getting the emit function for a specific opcode. Would you like that better?",
+      "parentUuid": "047cc0fd_8c7c2bbf",
       "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "39f71f8f_c7c97c36",
+        "filename": "src/compiler/wasm-baseline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Oh, this method is not being used currently. It was an alternative to SpillLocals, which is being used to spill all locals to the stack before entering a loop, in order to free registers for the loops and to avoid reloading stack slots on jumps back to the loop.\nWe probably want to optimize code generation later by not unconditionally spilling everything to the stack when entering a loop, but for now, I just removed this method.",
+      "parentUuid": "1dbf9f3c_eddf84e8",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd4c13a_b79ec133",
         "filename": "src/compiler/wasm-baseline.h",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b67d1f1_4ba5e9e8",
+        "filename": "src/compiler/wasm-baseline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd4c13a_b79ec133",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "6371e6ac_a9b3c248",
+        "filename": "src/compiler/wasm-baseline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "As discussed offline: Renamed to VarState.",
+      "parentUuid": "08f9338d_8f232204",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d697db04_2d781ef6",
         "filename": "src/compiler/wasm-baseline.h",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244f1f1c_2363a0cc",
+        "filename": "src/compiler/wasm-baseline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Not so easily, since it\u0027s being used as a field in the WasmAssembler. But I moved the implementation of the bigger methods to the cc file now.",
+      "parentUuid": "d697db04_2d781ef6",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "5a685864_0e622e52",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Nope, removed.",
+      "parentUuid": "b2aa0e31_d38204b6",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f164726_fbb7aeee",
         "filename": "src/machine-type.h",
         "patchSetId": 1
@@ -169,6 +331,24 @@
       "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e1b7cc_025f115d",
+        "filename": "src/machine-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-18T15:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f164726_fbb7aeee",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
