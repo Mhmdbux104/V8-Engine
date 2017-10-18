@@ -1631,7 +1631,7 @@ void JSObject::InitializeBody(Map* map, int start_offset,
   int offset = start_offset;
   if (filler_value != pre_allocated_value) {
     int end_of_pre_allocated_offset =
-        size - (map->unused_property_fields() * kPointerSize);
+        size - (map->UnusedPropertyFields() * kPointerSize);
     DCHECK_LE(kHeaderSize, end_of_pre_allocated_offset);
     while (offset < end_of_pre_allocated_offset) {
       WRITE_FIELD(this, offset, pre_allocated_value);
@@ -1645,7 +1645,7 @@ void JSObject::InitializeBody(Map* map, int start_offset,
 }
 
 bool Map::TooManyFastProperties(StoreFromKeyed store_mode) const {
-  if (unused_property_fields() != 0) return false;
+  if (UnusedPropertyFields() != 0) return false;
   if (is_prototype_map()) return false;
   int minimum = store_mode == CERTAINLY_NOT_STORE_FROM_KEYED ? 128 : 12;
   int limit = Max(minimum, GetInObjectProperties());
@@ -3082,8 +3082,6 @@ void Map::set_instance_size(int value) {
 }
 
 
-void Map::clear_unused() { WRITE_BYTE_FIELD(this, kUnusedOffset, 0); }
-
 InstanceType Map::instance_type() const {
   return static_cast<InstanceType>(READ_BYTE_FIELD(this, kInstanceTypeOffset));
 }
@@ -3097,11 +3095,89 @@ int Map::unused_property_fields() const {
   return READ_BYTE_FIELD(this, kUnusedPropertyFieldsOffset);
 }
 
+int Map::UnusedPropertyFields() const {
+  VerifyUnusedPropertyFields();
+  return unused_property_fields();
+}
 
 void Map::set_unused_property_fields(int value) {
   WRITE_BYTE_FIELD(this, kUnusedPropertyFieldsOffset, Min(value, 255));
 }
 
+int Map::last_property_field_location() const {
+  return READ_BYTE_FIELD(this, kLastPropertyFieldLocationOffset);
+}
+
+void Map::set_last_property_field_location(int value) {
+  DCHECK_LE(0, value);
+  DCHECK_LE(value, 255);
+  WRITE_BYTE_FIELD(this, kLastPropertyFieldLocationOffset,
+                   static_cast<byte>(value));
+  VerifyUnusedPropertyFields();
+}
+
+void Map::SetInObjectUnusedPropertyFields(int value) {
+  if (!IsJSObjectMap()) {
+    DCHECK_EQ(0, value);
+    set_unused_property_fields(0);
+    set_last_property_field_location(0);
+    return;
+  }
+  STATIC_ASSERT(JSObject::kFieldsAdded == JSObject::kHeaderSize / kPointerSize);
+  DCHECK_LE(0, value);
+  DCHECK_LE(value, GetInObjectProperties());
+  set_unused_property_fields(value);
+  set_last_property_field_location(
+      GetInObjectPropertyOffset(GetInObjectProperties() - value) /
+      kPointerSize);
+  VerifyUnusedPropertyFields();
+}
+
+void Map::SetOutOfObjectUnusedPropertyFields(int value) {
+  STATIC_ASSERT(JSObject::kFieldsAdded == JSObject::kHeaderSize / kPointerSize);
+  DCHECK_LE(0, value);
+  DCHECK_LT(value, JSObject::kFieldsAdded);
+  set_unused_property_fields(value);
+  set_last_property_field_location(value);
+  VerifyUnusedPropertyFields();
+}
+
+void Map::CopyUnusedPropertyFields(Map* map) {
+  set_unused_property_fields(map->unused_property_fields());
+  set_last_property_field_location(map->last_property_field_location());
+  VerifyUnusedPropertyFields();
+}
+
+void Map::DecrementUnusedPropertyFields() {
+  int new_unused = unused_property_fields() - 1;
+  if (new_unused < 0) new_unused += JSObject::kFieldsAdded;
+  set_unused_property_fields(new_unused);
+  int new_last_property_field;
+  if (last_property_field_location() == instance_size() / kPointerSize) {
+    new_last_property_field = 1;
+  } else {
+    new_last_property_field = last_property_field_location() + 1;
+  }
+  if (new_last_property_field == JSObject::kFieldsAdded) {
+    new_last_property_field = 0;
+  }
+  set_last_property_field_location(new_last_property_field);
+  VerifyUnusedPropertyFields();
+}
+
+void Map::VerifyUnusedPropertyFields() const {
+  int last_field = last_property_field_location();
+  int unused;
+  if (last_field >= JSObject::kFieldsAdded) {
+    unused = instance_size() / kPointerSize - last_field;
+  } else {
+    unused = JSObject::kFieldsAdded - last_field;
+    if (unused == JSObject::kFieldsAdded) {
+      unused = 0;
+    }
+  }
+  CHECK_EQ(unused_property_fields(), unused);
+}
 
 byte Map::bit_field() const { return READ_BYTE_FIELD(this, kBitFieldOffset); }
 
@@ -3528,8 +3604,8 @@ void Map::AppendDescriptor(Descriptor* desc) {
   }
   PropertyDetails details = desc->GetDetails();
   if (details.location() == kField) {
-    DCHECK_GT(unused_property_fields(), 0);
-    set_unused_property_fields(unused_property_fields() - 1);
+    DCHECK_GT(UnusedPropertyFields(), 0);
+    DecrementUnusedPropertyFields();
   }
 
 // This function does not support appending double field descriptors and
@@ -3614,7 +3690,7 @@ void Map::SetConstructor(Object* constructor, WriteBarrierMode mode) {
 
 Handle<Map> Map::CopyInitialMap(Handle<Map> map) {
   return CopyInitialMap(map, map->instance_size(), map->GetInObjectProperties(),
-                        map->unused_property_fields());
+                        map->UnusedPropertyFields());
 }
 
 Object* JSBoundFunction::raw_bound_target_function() const {
