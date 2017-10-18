@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbced70f_97c2770b",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-18T12:32:29Z",
+      "side": 1,
+      "message": "Can you add a test that fails if this is not the first visible side-effect? i.e. Check that this happens before the Object::ToInteger side-effects.",
+      "range": {
+        "startLine": 439,
+        "startChar": 15,
+        "endLine": 439,
+        "endChar": 29
+      },
+      "revId": "85f77d6aa2c19b776b0cfc1f54acaec293164d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ace2a63_7caa311c",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-18T12:32:29Z",
+      "side": 1,
+      "message": "Can you rename this to unit_offset, just so it isn\u0027t confused for being an int.",
+      "range": {
+        "startLine": 470,
+        "startChar": 11,
+        "endLine": 470,
+        "endChar": 21
+      },
+      "revId": "85f77d6aa2c19b776b0cfc1f54acaec293164d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ddec93_da2869e2",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-18T12:32:29Z",
+      "side": 1,
+      "message": "Can you keep the comment about length? That part is still true.",
+      "revId": "85f77d6aa2c19b776b0cfc1f54acaec293164d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "accc20d3_ab98155c",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-18T12:32:29Z",
+      "side": 1,
+      "message": "Also it would be nice to have a test in our test suite that hits this case - could you add one?",
+      "range": {
+        "startLine": 3355,
+        "startChar": 35,
+        "endLine": 3355,
+        "endChar": 46
+      },
+      "revId": "85f77d6aa2c19b776b0cfc1f54acaec293164d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
