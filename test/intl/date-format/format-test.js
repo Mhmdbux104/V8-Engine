@@ -48,3 +48,10 @@ invalidValues.forEach(function(value) {
 // https://code.google.com/p/chromium/issues/detail?id=537382
 
 assertEquals('11/11/1500', dtf.format(new Date(Date.UTC(1500,10,11,12,0,0))));
+
+// https://crbug.com/774833
+Date.prototype.valueOf = "ponies";
+assertThrows("dtf.format()", RangeError);
+assertThrows(
+    "(new Intl.DateTimeFormat('en', {'hour': 'numeric'})).format()",
+    RangeError);

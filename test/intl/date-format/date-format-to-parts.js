@@ -16,3 +16,10 @@ assertEquals(df.format(d), formattedReconstructedFromParts);
 assertEquals(["era", "year", "literal", "month", "literal", "day", "literal",
               "hour", "literal", "minute", "literal", "second", "literal",
               "timeZoneName"], formattedParts.map((part) => part.type));
+
+// https://crbug.com/774833
+Date.prototype.valueOf = "ponies";
+assertThrows("df.formatToParts()", RangeError);
+assertThrows(
+    "(new Intl.DateTimeFormat('en', {'hour': 'numeric'})).formatToParts()",
+    RangeError);
