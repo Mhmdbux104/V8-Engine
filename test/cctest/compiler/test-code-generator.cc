@@ -58,11 +58,14 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
 // values to pass to the `test` function. The array will have been created using
 // `GenerateInitialState()` and needs to be converted in the following way:
 //
-// | Parameter type | FixedArray element | Conversion                         |
-// |----------------+--------------------+------------------------------------|
-// | kTagged        | Smi                | None.                              |
-// | kFloat32       | HeapNumber         | Load value and convert to Float32. |
-// | kFloat64       | HeapNumber         | Load value.                        |
+// | Parameter type | FixedArray element  | Conversion                         |
+// |----------------+---------------------+------------------------------------|
+// | kTagged        | Smi                 | None.                              |
+// | kFloat32       | HeapNumber          | Load value and convert to Float32. |
+// | kFloat64       | HeapNumber          | Load value.                        |
+// | kSimd128       | FixedArray<Smi>[4]  | Untag each Smi and write the       |
+// |                |                     | results into lanes of a new        |
+// |                |                     | 128-bit vector.                    |
 //
 Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
                                 std::vector<AllocatedOperand> parameters) {
@@ -87,6 +90,21 @@ Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
       case MachineRepresentation::kFloat64:
         element = __ LoadHeapNumberValue(element);
         break;
+      case MachineRepresentation::kSimd128: {
+        Node* vector = tester.raw_assembler_for_testing()->AddNode(
+            tester.raw_assembler_for_testing()->machine()->I32x4Splat(),
+            __ IntPtrConstant(0));
+        for (int lane = 0; lane < 4; lane++) {
+          Node* lane_value = __ SmiToWord32(
+              __ LoadFixedArrayElement(element, __ IntPtrConstant(lane)));
+          vector = tester.raw_assembler_for_testing()->AddNode(
+              tester.raw_assembler_for_testing()->machine()->I32x4ReplaceLane(
+                  lane),
+              vector, lane_value);
+        }
+        element = vector;
+        break;
+      }
       default:
         UNREACHABLE();
         break;
@@ -116,12 +134,14 @@ Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
 // This function needs to convert its parameters into values fit for a
 // FixedArray, essentially reverting what the `setup` function did:
 //
-// | Parameter type | Parameter value   | Conversion                 |
-// |----------------+-------------------+----------------------------|
-// | kTagged        | Smi or HeapNumber | None.                      |
-// | kFloat32       | Raw Float32       | Convert to Float64 and     |
-// |                |                   | allocate a new HeapNumber. |
-// | kFloat64       | Raw Float64       | Allocate a new HeapNumber. |
+// | Parameter type | Parameter value   | Conversion                           |
+// |----------------+-------------------+--------------------------------------|
+// | kTagged        | Smi or HeapNumber | None.                                |
+// | kFloat32       | Raw Float32       | Convert to Float64 and               |
+// |                |                   | allocate a new HeapNumber.           |
+// | kFloat64       | Raw Float64       | Allocate a new HeapNumber.           |
+// | kSimd128       | Raw Simd128       | Allocate a new FixedArray with 4 Smi |
+// |                |                   | elements representing each lane.     |
 //
 // Note that it is possible for a `kTagged` value to go from a Smi to a
 // HeapNumber. This is because `AssembleMove` will allocate a new HeapNumber if
@@ -147,6 +167,21 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
       case MachineRepresentation::kFloat64:
         param = __ AllocateHeapNumberWithValue(param);
         break;
+      case MachineRepresentation::kSimd128: {
+        Node* vector =
+            __ AllocateFixedArray(PACKED_ELEMENTS, __ IntPtrConstant(4));
+        for (int lane = 0; lane < 4; lane++) {
+          Node* lane_value =
+              __ SmiFromWord32(tester.raw_assembler_for_testing()->AddNode(
+                  tester.raw_assembler_for_testing()
+                      ->machine()
+                      ->I32x4ExtractLane(lane),
+                  param));
+          __ StoreFixedArrayElement(vector, lane, lane_value);
+        }
+        param = vector;
+        break;
+      }
       default:
         UNREACHABLE();
         break;
@@ -159,7 +194,7 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
 
 // Print the content of `value`, representing the register or stack slot
 // described by `operand`.
-void PrintStateValue(std::ostream& os, Handle<Object> value,
+void PrintStateValue(std::ostream& os, Isolate* isolate, Handle<Object> value,
                      AllocatedOperand operand) {
   switch (operand.representation()) {
     case MachineRepresentation::kTagged:
@@ -173,6 +208,18 @@ void PrintStateValue(std::ostream& os, Handle<Object> value,
     case MachineRepresentation::kFloat64:
       os << value->Number();
       break;
+    case MachineRepresentation::kSimd128: {
+      FixedArray* vector = FixedArray::cast(*value);
+      os << "[";
+      for (int lane = 0; lane < 4; lane++) {
+        os << Smi::cast(*vector->GetValueChecked<Smi>(isolate, lane))->value();
+        if (lane < 3) {
+          os << ", ";
+        }
+      }
+      os << "]";
+      break;
+    }
     default:
       UNREACHABLE();
       break;
@@ -187,6 +234,16 @@ void PrintStateValue(std::ostream& os, Handle<Object> value,
   os << ")";
 }
 
+bool TestSimd128Moves() {
+#if defined(V8_TARGET_ARCH_MIPS) || defined(V8_TARGET_ARCH_MIPS64)
+  // TODO(mips): Implement support for the kSimd128 representation in
+  // AssembleMove and AssembleSwap on MIPS.
+  return false;
+#else
+  return CpuFeatures::SupportsWasmSimd128();
+#endif
+}
+
 }  // namespace
 
 #undef __
@@ -196,11 +253,11 @@ void PrintStateValue(std::ostream& os, Handle<Object> value,
 // with. It has the ability to randomly generate lists of moves and run the code
 // generated by the CodeGeneratorTester.
 //
-// At the moment, only the following representations are tested:
+// The following representations are tested:
 //   - kTagged
 //   - kFloat32
 //   - kFloat64
-//   - TODO(planglois): Add support for kSimd128.
+//   - kSimd128 (if supported)
 // There is no need to test using Word32 or Word64 as they are the same as
 // Tagged as far as the code generator is concerned.
 //
@@ -263,8 +320,7 @@ class TestEnvironment : public HandleAndZoneScope {
   static const int kTaggedSlotCount = 64;
   static const int kFloat32SlotCount = 64;
   static const int kFloat64SlotCount = 64;
-  static const int kStackParameterCount =
-      kTaggedSlotCount + kFloat32SlotCount + kFloat64SlotCount;
+  static const int kSimd128SlotCount = 16;
 
   // TODO(all): Test all types of constants (e.g. ExternalReference and
   // HeapObject).
@@ -276,10 +332,15 @@ class TestEnvironment : public HandleAndZoneScope {
       : blocks_(main_zone()),
         code_(main_isolate(), main_zone(), &blocks_),
         rng_(CcTest::random_number_generator()),
-        // TODO(planglois): Support kSimd128.
         supported_reps_({MachineRepresentation::kTagged,
                          MachineRepresentation::kFloat32,
                          MachineRepresentation::kFloat64}) {
+    int stack_parameter_count =
+        kTaggedSlotCount + kFloat32SlotCount + kFloat64SlotCount;
+    if (TestSimd128Moves()) {
+      stack_parameter_count += kSimd128SlotCount;
+      supported_reps_.push_back(MachineRepresentation::kSimd128);
+    }
     // The "teardown" and "test" functions share the same descriptor with the
     // following signature:
     // ~~~
@@ -294,7 +355,7 @@ class TestEnvironment : public HandleAndZoneScope {
     LocationSignature::Builder test_signature(main_zone(), 1,
                                               1 + kGeneralRegisterCount +
                                                   kDoubleRegisterCount +
-                                                  kStackParameterCount);
+                                                  stack_parameter_count);
 
     // The first parameter will be the code object of the "teardown"
     // function. This way, the "test" function can tail-call to it.
@@ -315,25 +376,56 @@ class TestEnvironment : public HandleAndZoneScope {
       int code = registers->GetAllocatableGeneralCode(i);
       AddRegister(&test_signature, MachineRepresentation::kTagged, code);
     }
-    // We assume that Double and Float registers alias, depending on
-    // kSimpleFPAliasing. For this reason, we allocate a Float and a Double in
-    // pairs.
-    static_assert((kDoubleRegisterCount % 2) == 0,
-                  "kDoubleRegisterCount should be a multiple of two.");
+    // We assume that Double, Float and Simd128 registers alias, depending on
+    // kSimpleFPAliasing. For this reason, we allocate a Float, Double and
+    // Simd128 together, hence the reason why `kDoubleRegisterCount` should be a
+    // multiple of 3 and 2 in case Simd128 is not supported.
+    static_assert(
+        ((kDoubleRegisterCount % 2) == 0) && ((kDoubleRegisterCount % 3) == 0),
+        "kDoubleRegisterCount should be a multiple of two and three.");
     for (int i = 0; i < kDoubleRegisterCount; i += 2) {
-      // Make sure we do not allocate FP registers which alias. We double the
-      // index for Float registers if the aliasing is not "Simple":
-      //   Simple      -> s0, d1, s2, d3, s4, d5, ...
-      //   Arm32-style -> s0, d1, s4, d3, s8, d5, ...
-      // This isn't space-efficient at all but suits our need.
-      static_assert(kDoubleRegisterCount < 16,
-                    "Arm has a d16 register but no overlapping s32 register.");
-      int float_code =
-          registers->GetAllocatableFloatCode(kSimpleFPAliasing ? i : i * 2);
-      int double_code = registers->GetAllocatableDoubleCode(i + 1);
-      AddRegister(&test_signature, MachineRepresentation::kFloat32, float_code);
-      AddRegister(&test_signature, MachineRepresentation::kFloat64,
-                  double_code);
+      if (kSimpleFPAliasing) {
+        // Allocate three registers at once if kSimd128 is supported, else
+        // allocate in pairs.
+        AddRegister(&test_signature, MachineRepresentation::kFloat32,
+                    registers->GetAllocatableFloatCode(i));
+        AddRegister(&test_signature, MachineRepresentation::kFloat64,
+                    registers->GetAllocatableDoubleCode(i + 1));
+        if (TestSimd128Moves()) {
+          AddRegister(&test_signature, MachineRepresentation::kSimd128,
+                      registers->GetAllocatableSimd128Code(i + 2));
+          i++;
+        }
+      } else {
+        // Arm is the only architecture with !kSimpleFPAliasing and it supports
+        // Simd128 moves.
+        DCHECK(TestSimd128Moves());
+        // Make sure we do not allocate FP registers which alias. To do this, we
+        // allocate three 128-bit registers and then convert two of them to a
+        // float and a double. With this aliasing scheme, a Simd128 register
+        // aliases two Double registers and four Float registers, so we need to
+        // scale indexes accordingly:
+        //
+        //   Simd128 register: q0, q1, q2, q3,  q4, q5
+        //                      |   |       |    |
+        //                      V   V       V    V
+        //   Aliases:          s0, d2, q2, s12, d8, q5
+        //
+        // This isn't space efficient at all but suits our need.
+        static_assert(
+            kDoubleRegisterCount < 8,
+            "Arm has a q8 and a d16 register but no overlapping s32 register.");
+        int first_simd128 = registers->GetAllocatableSimd128Code(i);
+        int second_simd128 = registers->GetAllocatableSimd128Code(i + 1);
+        int third_simd128 = registers->GetAllocatableSimd128Code(i + 2);
+        AddRegister(&test_signature, MachineRepresentation::kFloat32,
+                    first_simd128 * 4);
+        AddRegister(&test_signature, MachineRepresentation::kFloat64,
+                    second_simd128 * 2);
+        AddRegister(&test_signature, MachineRepresentation::kSimd128,
+                    third_simd128);
+        i++;
+      }
     }
 
     // Initialise stack slots.
@@ -341,11 +433,13 @@ class TestEnvironment : public HandleAndZoneScope {
     // Stack parameters start at -1.
     int slot_parameter_n = -1;
 
-    // TODO(planglois): Support kSimd128 stack slots.
     std::map<MachineRepresentation, int> slots = {
         {MachineRepresentation::kTagged, kTaggedSlotCount},
         {MachineRepresentation::kFloat32, kFloat32SlotCount},
         {MachineRepresentation::kFloat64, kFloat64SlotCount}};
+    if (TestSimd128Moves()) {
+      slots.emplace(MachineRepresentation::kSimd128, kSimd128SlotCount);
+    }
 
     // Allocate new slots until we run out of them.
     while (std::any_of(slots.cbegin(), slots.cend(),
@@ -408,7 +502,7 @@ class TestEnvironment : public HandleAndZoneScope {
                        LinkageLocation::ForAnyRegister(
                            MachineType::AnyTagged()),  // target location
                        test_signature.Build(),         // location_sig
-                       kStackParameterCount,           // stack_parameter_count
+                       stack_parameter_count,          // stack_parameter_count
                        Operator::kNoProperties,        // properties
                        kNoCalleeSaved,                 // callee-saved registers
                        kNoCalleeSaved,                 // callee-saved fp
@@ -489,6 +583,15 @@ class TestEnvironment : public HandleAndZoneScope {
           state->set(
               i, *main_isolate()->factory()->NewHeapNumber(rng_->NextDouble()));
           break;
+        case MachineRepresentation::kSimd128: {
+          Handle<FixedArray> vector =
+              main_isolate()->factory()->NewFixedArray(4);
+          for (int lane = 0; lane < 4; lane++) {
+            vector->set(lane, Smi::FromInt(rng_->NextInt(Smi::kMaxValue)));
+          }
+          state->set(i, *vector);
+          break;
+        }
         default:
           UNREACHABLE();
           break;
@@ -611,14 +714,42 @@ class TestEnvironment : public HandleAndZoneScope {
           actual->GetValueChecked<Object>(main_isolate(), i);
       Handle<Object> expected_value =
           expected->GetValueChecked<Object>(main_isolate(), i);
-      if (!actual_value->StrictEquals(*expected_value)) {
+      if (!CompareValues(actual_value, expected_value,
+                         layout_[i].representation())) {
         std::ostringstream expected_str;
-        PrintStateValue(expected_str, expected_value, layout_[i]);
+        PrintStateValue(expected_str, main_isolate(), expected_value,
+                        layout_[i]);
         std::ostringstream actual_str;
-        PrintStateValue(actual_str, actual_value, layout_[i]);
+        PrintStateValue(actual_str, main_isolate(), actual_value, layout_[i]);
         V8_Fatal(__FILE__, __LINE__, "Expected: '%s' but got '%s'",
                  expected_str.str().c_str(), actual_str.str().c_str());
       }
+    }
+  }
+
+  bool CompareValues(Handle<Object> actual, Handle<Object> expected,
+                     MachineRepresentation rep) {
+    switch (rep) {
+      case MachineRepresentation::kTagged:
+      case MachineRepresentation::kFloat32:
+      case MachineRepresentation::kFloat64:
+        return actual->StrictEquals(*expected);
+      case MachineRepresentation::kSimd128:
+        for (int lane = 0; lane < 4; lane++) {
+          Handle<Smi> actual_lane =
+              FixedArray::cast(*actual)->GetValueChecked<Smi>(main_isolate(),
+                                                              lane);
+          Handle<Smi> expected_lane =
+              FixedArray::cast(*expected)->GetValueChecked<Smi>(main_isolate(),
+                                                                lane);
+          if (!actual_lane->StrictEquals(*expected_lane)) {
+            return false;
+          }
+        }
+        return true;
+      default:
+        UNREACHABLE();
+        break;
     }
   }
 
@@ -734,6 +865,21 @@ class TestEnvironment : public HandleAndZoneScope {
   std::map<MachineRepresentation, std::vector<AllocatedOperand>>
       allocated_slots_;
 };
+
+// Constant definitions. Their values are declared inside the `TestEnvironment`
+// class.
+
+const int TestEnvironment::kGeneralRegisterCount;
+const int TestEnvironment::kDoubleRegisterCount;
+
+const int TestEnvironment::kTaggedSlotCount;
+const int TestEnvironment::kFloat32SlotCount;
+const int TestEnvironment::kFloat64SlotCount;
+const int TestEnvironment::kSimd128SlotCount;
+
+const int TestEnvironment::kSmiConstantCount;
+const int TestEnvironment::kFloatConstantCount;
+const int TestEnvironment::kDoubleConstantCount;
 
 // Wrapper around the CodeGenerator. Code generated by this can only be called
 // using the given `TestEnvironment`.
