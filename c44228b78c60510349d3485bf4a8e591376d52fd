@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463b1db1_ed2d8553",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1248485
+      },
+      "writtenOn": "2017-10-19T17:16:10Z",
+      "side": 1,
+      "message": "should you be returning?",
+      "revId": "c44228b78c60510349d3485bf4a8e591376d52fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b95b7ec_d3dde0e4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1248485
+      },
+      "writtenOn": "2017-10-19T17:16:10Z",
+      "side": 1,
+      "message": "should you be returning?",
+      "revId": "c44228b78c60510349d3485bf4a8e591376d52fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b5005b_875450f0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1248485
+      },
+      "writtenOn": "2017-10-19T17:16:10Z",
+      "side": 1,
+      "message": "should you be returning?",
+      "revId": "c44228b78c60510349d3485bf4a8e591376d52fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
