@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80cdffe6_5328b999",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T14:10:11Z",
+      "side": 1,
+      "message": "CHECK(offset_number-\u003eToUint32(\u0026offset));\n\nor simply:\n\nif (!offset_number-\u003eToUint32(\u0026offset) || offset \u003e Smi::kMaxValue) {\n  THROW...();\n}\n...",
+      "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e31830f_0b637b48",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T14:10:11Z",
+      "side": 1,
+      "message": "if (len-\u003eIsUndefined(isolate)) return len;\n(or isolate-\u003eheap()-\u003eundefined_value())",
+      "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946de6bf_f04d1449",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T14:10:11Z",
+      "side": 1,
+      "message": "Just use len-\u003eToUint32 again.",
+      "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
