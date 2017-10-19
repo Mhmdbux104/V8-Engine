@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1cd3ba74_2c24d730",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3815,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-19T16:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343557af_6f0e4604",
+      "range": {
+        "startLine": 3815,
+        "startChar": 4,
+        "endLine": 3815,
+        "endChar": 18
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68fbc157_87c784b1",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "42fad2e6_7be6cf9b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3822,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-19T16:36:48Z",
+      "side": 1,
+      "message": "Ok. Long-game, I’m hoping to use it for for-of, array destructuring, etc. But for now that seems fine.",
+      "parentUuid": "68fbc157_87c784b1",
+      "range": {
+        "startLine": 3822,
+        "startChar": 7,
+        "endLine": 3822,
+        "endChar": 33
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e68011c0_a3a6e954",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-19T14:46:01Z",
       "side": 1,
       "message": "Why does this need to be a seperate AST node? Can\u0027t it just be desugered in the parser as a CallProperty node with the correct argument list?",
+      "range": {
+        "startLine": 3844,
+        "startChar": 24,
+        "endLine": 3844,
+        "endChar": 41
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "963df898_4766d7bf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-19T16:36:48Z",
+      "side": 1,
+      "message": "There are 2 possibilities ATM: Desugar to `%_Call(next, iterator, value)` in theparser (this seemed to have a perf impact, and it expands the bytecode a bit). Alternatively, add a new AST node like here, or alter Call to allow a custom receiver.",
+      "parentUuid": "e68011c0_a3a6e954",
       "range": {
         "startLine": 3844,
         "startChar": 24,
