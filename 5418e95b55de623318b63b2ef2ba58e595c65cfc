@@ -33,6 +33,24 @@
       "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8201be4e_1291dd41",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-10-19T06:06:10Z",
+      "side": 1,
+      "message": "My initial idea is port the logic in the context builder for \u0027this\u0027 to the scope iterator.",
+      "parentUuid": "84780a7a_2b49d40d",
+      "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
