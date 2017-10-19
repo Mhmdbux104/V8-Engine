@@ -9,6 +9,7 @@
 #include "src/base/bits.h"
 #include "src/base/ieee754.h"
 #include "src/base/utils/random-number-generator.h"
+#include "src/boxed-float.h"
 #include "src/codegen.h"
 #include "src/objects-inl.h"
 #include "src/utils.h"
@@ -6297,7 +6298,9 @@ TEST(RunCallCFunction9) {
 
 TEST(RunBitcastInt64ToFloat64) {
   int64_t input = 1;
-  double output = 0.0;
+  Float64 output;
+  static_assert(sizeof(output) == sizeof(double),
+                "Float64 is bit-compatible to double");
   RawMachineAssemblerTester<int32_t> m;
   m.StoreToPointer(
       &output, MachineRepresentation::kFloat64,
@@ -6306,8 +6309,8 @@ TEST(RunBitcastInt64ToFloat64) {
   FOR_INT64_INPUTS(i) {
     input = *i;
     CHECK_EQ(11, m.Call());
-    double expected = bit_cast<double>(input);
-    CHECK_EQ(bit_cast<int64_t>(expected), bit_cast<int64_t>(output));
+    Float64 expected = Float64::FromBits(input);
+    CHECK_EQ(expected.get_bits(), output.get_bits());
   }
 }
 
@@ -6694,7 +6697,9 @@ TEST(RunRoundUint32ToFloat32) {
 
 TEST(RunBitcastInt32ToFloat32) {
   int32_t input = 1;
-  float output = 0.0;
+  Float32 output;
+  static_assert(sizeof(output) == sizeof(float),
+                "Float32 is bit-compatible to float");
   RawMachineAssemblerTester<int32_t> m;
   m.StoreToPointer(
       &output, MachineRepresentation::kFloat32,
@@ -6703,8 +6708,8 @@ TEST(RunBitcastInt32ToFloat32) {
   FOR_INT32_INPUTS(i) {
     input = *i;
     CHECK_EQ(11, m.Call());
-    float expected = bit_cast<float>(input);
-    CHECK_EQ(bit_cast<int32_t>(expected), bit_cast<int32_t>(output));
+    Float32 expected = Float32::FromBits(input);
+    CHECK_EQ(expected.get_bits(), output.get_bits());
   }
 }
 
