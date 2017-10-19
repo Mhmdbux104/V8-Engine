@@ -20,7 +20,34 @@ typedef uint32_t RegList;
 #endif
 
 // Get the number of registers in a given register list.
-inline int NumRegs(RegList list) { return base::bits::CountPopulation(list); }
+constexpr int NumRegs(RegList list) {
+  return base::bits::CountPopulation(list);
+}
+
+namespace detail {
+template <typename... RegList>
+struct CombineRegListsHelper {};
+
+template <typename List>
+struct CombineRegListsHelper<List> {
+  static constexpr RegList combine(RegList list) { return list; }
+};
+
+template <typename List0, typename List1, typename... MoreLists>
+struct CombineRegListsHelper<List0, List1, MoreLists...> {
+  static constexpr RegList combine(RegList list0, RegList list1,
+                                   MoreLists... more_lists) {
+    return CombineRegListsHelper<List0, MoreLists...>::combine(list0 | list1,
+                                                               more_lists...);
+  }
+};
+}  // namespace detail
+
+// Combine two RegLists by building the union of the contained registers.
+template <typename... RegLists>
+constexpr RegList CombineRegLists(RegLists... lists) {
+  return detail::CombineRegListsHelper<RegLists...>::combine(lists...);
+}
 
 }  // namespace internal
 }  // namespace v8
