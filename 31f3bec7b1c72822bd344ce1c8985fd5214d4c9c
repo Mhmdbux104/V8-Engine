@@ -121,6 +121,24 @@
       "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7755121_6087b742",
+        "filename": "src/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-19T15:06:59Z",
+      "side": 1,
+      "message": "um... I see. then it\u0027d be better to simplify.",
+      "parentUuid": "48b3d8d1_ca860235",
+      "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
