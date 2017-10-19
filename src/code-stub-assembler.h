@@ -571,6 +571,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* StoreContextElementNoWriteBarrier(Node* context, int slot_index,
                                           Node* value);
   Node* LoadNativeContext(Node* context);
+  // Calling this is only valid if there's a module context in the chain.
+  Node* LoadModuleContext(Node* context);
 
   Node* LoadJSArrayElementsMap(ElementsKind kind, Node* native_context);
   Node* LoadJSArrayElementsMap(Node* kind, Node* native_context);
