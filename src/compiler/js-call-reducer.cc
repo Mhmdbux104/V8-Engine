@@ -1202,6 +1202,17 @@ Reduction JSCallReducer::ReduceArrayFilter(Handle<JSFunction> function,
       array_constructor, array_constructor, jsgraph()->ZeroConstant(), context,
       outer_frame_state, effect, control);
 
+  if (GetInitialFastElementsKind() != kind) {
+    Handle<Map> initial_map(
+        native_context()->GetInitialJSArrayMap(GetInitialFastElementsKind()));
+    Handle<Map> transition_map(native_context()->GetInitialJSArrayMap(kind));
+    DCHECK(!IsDoubleElementsKind(kind));
+    ElementsTransition et(ElementsTransition::kFastTransition, initial_map,
+                          transition_map);
+    effect = graph()->NewNode(simplified()->TransitionElementsKind(et), a,
+                              effect, control);
+  }
+
   // Check whether the given callback function is callable. Note that this has
   // to happen outside the loop to make sure we also throw on empty arrays.
   Node* check_fail = nullptr;
