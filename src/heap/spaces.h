@@ -364,7 +364,7 @@ class MemoryChunk {
       + kPointerSize  // InvalidatedSlots* invalidated_slots_
       + kPointerSize  // SkipList* skip_list_
       + kPointerSize  // AtomicValue high_water_mark_
-      + kPointerSize  // base::RecursiveMutex* mutex_
+      + kPointerSize  // base::Mutex* mutex_
       + kPointerSize  // base::AtomicWord concurrent_sweeping_
       + kSizetSize    // size_t allocated_bytes_
       + kSizetSize    // size_t wasted_memory_
@@ -372,9 +372,10 @@ class MemoryChunk {
       + kPointerSize  // AtomicValue prev_chunk_
       + FreeListCategory::kSize * kNumberOfCategories
       // FreeListCategory categories_[kNumberOfCategories]
-      + kPointerSize   // LocalArrayBufferTracker* local_tracker_
-      + kIntptrSize    // intptr_t young_generation_live_byte_count_
-      + kPointerSize;  // Bitmap* young_generation_bitmap_
+      + kPointerSize  // LocalArrayBufferTracker* local_tracker_
+      + kIntptrSize   // intptr_t young_generation_live_byte_count_
+      + kPointerSize  // Bitmap* young_generation_bitmap_
+      + kSizetSize;   // size_t owning_task_
 
   // We add some more space to the computed header size to amount for missing
   // alignment requirements in our computation.
@@ -425,7 +426,7 @@ class MemoryChunk {
     return reinterpret_cast<Address>(const_cast<MemoryChunk*>(this));
   }
 
-  base::RecursiveMutex* mutex() { return mutex_; }
+  base::Mutex* mutex() { return mutex_; }
 
   bool Contains(Address addr) {
     return addr >= area_start() && addr < area_end();
@@ -627,7 +628,12 @@ class MemoryChunk {
   // MemoryChunk::synchronized_heap() to simulate the barrier.
   void InitializationMemoryFence();
 
+  bool TrySetOwningTask(size_t task_id);
+  void ResetOwningTask();
+
  protected:
+  static const size_t kNoOwningTask = static_cast<size_t>(-1);
+
   static MemoryChunk* Initialize(Heap* heap, Address base, size_t size,
                                  Address area_start, Address area_end,
                                  Executability executable, Space* owner,
@@ -675,7 +681,7 @@ class MemoryChunk {
   // count highest number of bytes ever allocated on the page.
   base::AtomicValue<intptr_t> high_water_mark_;
 
-  base::RecursiveMutex* mutex_;
+  base::Mutex* mutex_;
 
   base::AtomicValue<ConcurrentSweepingState> concurrent_sweeping_;
 
@@ -696,6 +702,9 @@ class MemoryChunk {
 
   intptr_t young_generation_live_byte_count_;
   Bitmap* young_generation_bitmap_;
+
+  // During scavenge pages are partitioned among tasks using this flag.
+  size_t owning_task_;
 
  private:
   void InitializeReservedMemory() { reservation_.Reset(); }
@@ -2179,11 +2188,6 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
 
   std::unique_ptr<ObjectIterator> GetObjectIterator() override;
 
-  // Sets the page that is currently locked by the task using the space. This
-  // page will be preferred for sweeping to avoid a potential deadlock where
-  // multiple tasks hold locks on pages while trying to sweep each others pages.
-  void AnnounceLockedPage(Page* page) { locked_page_ = page; }
-
   Address ComputeLimit(Address start, Address end, size_t size_in_bytes);
   void SetAllocationInfo(Address top, Address limit);
 
@@ -2243,6 +2247,8 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
   // space and the caller has to retry after collecting garbage.
   MUST_USE_RESULT bool RawSlowAllocateRaw(int size_in_bytes);
 
+  virtual int SweepPages(int wanted_size, int pages);
+
   size_t area_size_;
 
   // Accounting information for this space.
@@ -2260,7 +2266,6 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
   // Mutex guarding any concurrent access to the space.
   base::Mutex space_mutex_;
 
-  Page* locked_page_;
   Address top_on_previous_step_;
 
   friend class IncrementalMarking;
@@ -2794,10 +2799,17 @@ class PauseAllocationObserversScope {
 
 class V8_EXPORT_PRIVATE CompactionSpace : public PagedSpace {
  public:
-  CompactionSpace(Heap* heap, AllocationSpace id, Executability executable)
-      : PagedSpace(heap, id, executable) {}
+  CompactionSpace(Heap* heap, AllocationSpace id, Executability executable,
+                  size_t task_id)
+      : PagedSpace(heap, id, executable), task_id_(task_id) {}
 
   bool is_local() override { return true; }
+
+  void AnnouncePreferredSweepingPage(Page* page);
+
+  const std::vector<Page*>& swept_pages() const { return swept_pages_; }
+
+  void Finalize();
 
  protected:
   // The space is temporary and not included in any snapshots.
@@ -2806,15 +2818,22 @@ class V8_EXPORT_PRIVATE CompactionSpace : public PagedSpace {
   MUST_USE_RESULT bool SweepAndRetryAllocation(int size_in_bytes) override;
 
   MUST_USE_RESULT bool SlowAllocateRaw(int size_in_bytes) override;
+
+  Page* GetSweepingPage();
+  int SweepPages(int wanted_size, int pages) override;
+
+  size_t task_id_;
+  std::vector<Page*> preferred_sweeping_pages_;
+  std::vector<Page*> swept_pages_;
 };
 
 
 // A collection of |CompactionSpace|s used by a single compaction task.
 class CompactionSpaceCollection : public Malloced {
  public:
-  explicit CompactionSpaceCollection(Heap* heap)
-      : old_space_(heap, OLD_SPACE, Executability::NOT_EXECUTABLE),
-        code_space_(heap, CODE_SPACE, Executability::EXECUTABLE) {}
+  CompactionSpaceCollection(Heap* heap, size_t task_id)
+      : old_space_(heap, OLD_SPACE, Executability::NOT_EXECUTABLE, task_id),
+        code_space_(heap, CODE_SPACE, Executability::EXECUTABLE, task_id) {}
 
   CompactionSpace* Get(AllocationSpace space) {
     switch (space) {
@@ -2826,6 +2845,11 @@ class CompactionSpaceCollection : public Malloced {
         UNREACHABLE();
     }
     UNREACHABLE();
+  }
+
+  void Finalize() {
+    old_space_.Finalize();
+    code_space_.Finalize();
   }
 
  private:

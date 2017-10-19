@@ -1809,8 +1809,7 @@ class PageScavengingItem final : public ItemParallelJob::Item {
  public:
   explicit PageScavengingItem(MemoryChunk* chunk) : chunk_(chunk) {}
   virtual ~PageScavengingItem() {}
-
-  void Process(Scavenger* scavenger) { scavenger->ScavengePage(chunk_); }
+  MemoryChunk* page() const { return chunk_; }
 
  private:
   MemoryChunk* const chunk_;
@@ -1831,13 +1830,27 @@ class ScavengingTask final : public ItemParallelJob::Task {
       TimedScope scope(&scavenging_time);
       PageScavengingItem* item = nullptr;
       while ((item = GetItem<PageScavengingItem>()) != nullptr) {
-        item->Process(scavenger_);
+        // Mark the item as finished as it will either be processed by this task
+        // or some other task will process the page through swept_pages().
         item->MarkFinished();
+        if (!item->page()->TrySetOwningTask(scavenger_->task_id())) continue;
+
+        scavenger_->ScavengePage(item->page());
       }
       do {
         scavenger_->Process(barrier_);
       } while (!barrier_->Wait());
       scavenger_->Process();
+      // Process pages that have been swept and thus have to be scanned by the
+      // same task. Note: Processing a page can add new swept pages.
+      auto swept_pages = scavenger_->swept_pages();
+      size_t limit = swept_pages.size();
+      for (size_t cnt = 0; cnt < limit; cnt++) {
+        scavenger_->ScavengePage(swept_pages[cnt]);
+        scavenger_->Process();
+        DCHECK_GE(swept_pages.size(), limit);
+        limit = swept_pages.size();
+      }
     }
     if (FLAG_trace_parallel_scavenge) {
       PrintIsolate(heap_->isolate(),
@@ -1959,11 +1972,11 @@ void Heap::Scavenge() {
           &root_scavenge_visitor);
       scavengers[kMainThreadId]->Process();
     }
-  }
 
-  for (int i = 0; i < num_scavenge_tasks; i++) {
-    scavengers[i]->Finalize();
-    delete scavengers[i];
+    for (int i = 0; i < num_scavenge_tasks; i++) {
+      scavengers[i]->Finalize();
+      delete scavengers[i];
+    }
   }
 
   UpdateNewSpaceReferencesInExternalStringTable(
@@ -4666,7 +4679,7 @@ void CollectSlots(MemoryChunk* chunk, Address start, Address end,
 
 void Heap::VerifyRememberedSetFor(HeapObject* object) {
   MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
-  base::LockGuard<base::RecursiveMutex> lock_guard(chunk->mutex());
+  base::LockGuard<base::Mutex> lock_guard(chunk->mutex());
   Address start = object->address();
   Address end = start + object->Size();
   std::set<Address> old_to_new;

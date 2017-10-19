@@ -70,7 +70,8 @@ Scavenger::Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
       allocator_(heap),
       is_logging_(is_logging),
       is_incremental_marking_(heap->incremental_marking()->IsMarking()),
-      is_compacting_(heap->incremental_marking()->IsCompacting()) {}
+      is_compacting_(heap->incremental_marking()->IsCompacting()),
+      task_id_(static_cast<size_t>(task_id)) {}
 
 void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
   // We are not collecting slots on new space objects during mutation thus we
@@ -87,8 +88,8 @@ void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
 }
 
 void Scavenger::ScavengePage(MemoryChunk* page) {
-  base::LockGuard<base::RecursiveMutex> guard(page->mutex());
-  AnnounceLockedPage(page);
+  if (page->owner()->identity() == OLD_SPACE)
+    allocator_.AnnouncePreferredSweepingPage(reinterpret_cast<Page*>(page));
 
   RememberedSet<OLD_TO_NEW>::Iterate(
       page,
@@ -102,6 +103,7 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
                                             reinterpret_cast<Address>(addr));
             });
       });
+  scavenged_pages_.push_back(page);
 }
 
 void Scavenger::Process(OneshotBarrier* barrier) {
@@ -162,6 +164,14 @@ void Scavenger::Finalize() {
   heap()->IncrementSemiSpaceCopiedObjectSize(copied_size_);
   heap()->IncrementPromotedObjectsSize(promoted_size_);
   allocator_.Finalize();
+  for (MemoryChunk* chunk : scavenged_pages_) {
+    chunk->ResetOwningTask();
+    if (!chunk->SweepingDone()) {
+      DCHECK_NE(chunk->owner(), heap()->lo_space());
+      heap()->mark_compact_collector()->sweeper().ReAddPage(
+          chunk->owner()->identity(), reinterpret_cast<Page*>(chunk));
+    }
+  }
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, Object** p) {
