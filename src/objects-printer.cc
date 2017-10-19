@@ -783,14 +783,12 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {  // NOLINT
       }
       case FeedbackSlotKind::kBinaryOp: {
         BinaryOpICNexus nexus(this, slot);
-        os << Code::ICState2String(nexus.StateFromFeedback()) << " ("
-           << nexus.GetBinaryOperationFeedback() << ")";
+        os << Code::ICState2String(nexus.StateFromFeedback());
         break;
       }
       case FeedbackSlotKind::kCompareOp: {
         CompareICNexus nexus(this, slot);
-        os << Code::ICState2String(nexus.StateFromFeedback()) << " ("
-           << nexus.GetCompareOperationFeedback() << ")";
+        os << Code::ICState2String(nexus.StateFromFeedback());
         break;
       }
       case FeedbackSlotKind::kForIn: {

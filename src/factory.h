@@ -418,8 +418,7 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<AllocationSite> NewAllocationSite();
 
   Handle<Map> NewMap(InstanceType type, int instance_size,
-                     ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND,
-                     int inobject_properties = 0);
+                     ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND);
 
   Handle<HeapObject> NewFillerObject(int size,
                                      bool double_align,
@@ -651,12 +650,13 @@ class V8_EXPORT_PRIVATE Factory final {
 
   Handle<JSFunction> NewFunction(
       Handle<String> name, Handle<Code> code, Handle<Object> prototype,
-      InstanceType type, int instance_size, int inobject_properties,
+      InstanceType type, int instance_size,
       LanguageMode language_mode = LanguageMode::kSloppy,
       MutableMode prototype_mutability = MUTABLE);
-  Handle<JSFunction> NewFunction(Handle<String> name, Handle<Code> code,
-                                 InstanceType type, int instance_size,
-                                 int inobject_properties);
+  Handle<JSFunction> NewFunction(Handle<String> name,
+                                 Handle<Code> code,
+                                 InstanceType type,
+                                 int instance_size);
   Handle<JSFunction> NewFunction(Handle<Map> map, Handle<String> name,
                                  MaybeHandle<Code> maybe_code);
 
@@ -678,8 +678,6 @@ class V8_EXPORT_PRIVATE Factory final {
                        Handle<Object> self_reference,
                        MaybeHandle<HandlerTable> maybe_handler_table =
                            MaybeHandle<HandlerTable>(),
-                       MaybeHandle<DeoptimizationData> deopt_data =
-                           MaybeHandle<DeoptimizationData>(),
                        bool immovable = false);
 
   // Allocates a new, empty code object for use by builtin deserialization. The

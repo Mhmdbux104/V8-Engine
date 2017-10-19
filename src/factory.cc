@@ -1285,13 +1285,13 @@ Handle<AllocationSite> Factory::NewAllocationSite() {
   return site;
 }
 
-Handle<Map> Factory::NewMap(InstanceType type, int instance_size,
-                            ElementsKind elements_kind,
-                            int inobject_properties) {
+
+Handle<Map> Factory::NewMap(InstanceType type,
+                            int instance_size,
+                            ElementsKind elements_kind) {
   CALL_HEAP_FUNCTION(
       isolate(),
-      isolate()->heap()->AllocateMap(type, instance_size, elements_kind,
-                                     inobject_properties),
+      isolate()->heap()->AllocateMap(type, instance_size, elements_kind),
       Map);
 }
 
@@ -1618,7 +1618,6 @@ Handle<JSFunction> Factory::NewFunction(Handle<String> name, Handle<Code> code,
 Handle<JSFunction> Factory::NewFunction(Handle<String> name, Handle<Code> code,
                                         Handle<Object> prototype,
                                         InstanceType type, int instance_size,
-                                        int inobject_properties,
                                         LanguageMode language_mode,
                                         MutableMode prototype_mutability) {
   // Allocate the function
@@ -1627,8 +1626,7 @@ Handle<JSFunction> Factory::NewFunction(Handle<String> name, Handle<Code> code,
 
   ElementsKind elements_kind =
       type == JS_ARRAY_TYPE ? PACKED_SMI_ELEMENTS : HOLEY_SMI_ELEMENTS;
-  Handle<Map> initial_map =
-      NewMap(type, instance_size, elements_kind, inobject_properties);
+  Handle<Map> initial_map = NewMap(type, instance_size, elements_kind);
   // TODO(littledan): Why do we have this is_generator test when
   // NewFunctionPrototype already handles finding an appropriately
   // shared prototype?
@@ -1641,12 +1639,14 @@ Handle<JSFunction> Factory::NewFunction(Handle<String> name, Handle<Code> code,
   return function;
 }
 
-Handle<JSFunction> Factory::NewFunction(Handle<String> name, Handle<Code> code,
-                                        InstanceType type, int instance_size,
-                                        int inobject_properties) {
+
+Handle<JSFunction> Factory::NewFunction(Handle<String> name,
+                                        Handle<Code> code,
+                                        InstanceType type,
+                                        int instance_size) {
   DCHECK(isolate()->bootstrapper()->IsActive());
   return NewFunction(name, code, the_hole_value(), type, instance_size,
-                     inobject_properties, LanguageMode::kStrict);
+                     LanguageMode::kStrict);
 }
 
 
@@ -1786,16 +1786,12 @@ Handle<Code> Factory::NewCodeRaw(int object_size, bool immovable) {
 Handle<Code> Factory::NewCode(const CodeDesc& desc, Code::Kind kind,
                               Handle<Object> self_ref,
                               MaybeHandle<HandlerTable> maybe_handler_table,
-                              MaybeHandle<DeoptimizationData> maybe_deopt_data,
                               bool immovable) {
   Handle<ByteArray> reloc_info = NewByteArray(desc.reloc_size, TENURED);
 
   Handle<HandlerTable> handler_table =
       maybe_handler_table.is_null() ? HandlerTable::Empty(isolate())
                                     : maybe_handler_table.ToHandleChecked();
-  Handle<DeoptimizationData> deopt_data =
-      maybe_deopt_data.is_null() ? DeoptimizationData::Empty(isolate())
-                                 : maybe_deopt_data.ToHandleChecked();
 
   bool has_unwinding_info = desc.unwinding_info != nullptr;
   DCHECK((has_unwinding_info && desc.unwinding_info_size > 0) ||
@@ -1826,7 +1822,7 @@ Handle<Code> Factory::NewCode(const CodeDesc& desc, Code::Kind kind,
   code->set_raw_kind_specific_flags1(0);
   code->set_raw_kind_specific_flags2(0);
   code->set_has_tagged_params(true);
-  code->set_deoptimization_data(*deopt_data);
+  code->set_deoptimization_data(*empty_fixed_array(), SKIP_WRITE_BARRIER);
   code->set_raw_type_feedback_info(Smi::kZero);
   code->set_next_code_link(*undefined_value(), SKIP_WRITE_BARRIER);
   code->set_handler_table(*handler_table);
@@ -2946,8 +2942,7 @@ Handle<Map> Factory::CreateSloppyFunctionMap(
   if (IsFunctionModeWithName(function_mode)) ++inobject_properties_count;
 
   Handle<Map> map = NewMap(
-      JS_FUNCTION_TYPE, header_size + inobject_properties_count * kPointerSize,
-      TERMINAL_FAST_ELEMENTS_KIND, inobject_properties_count);
+      JS_FUNCTION_TYPE, header_size + inobject_properties_count * kPointerSize);
   map->set_has_prototype_slot(has_prototype);
   map->set_is_constructor(has_prototype);
   map->set_is_callable();
@@ -2955,6 +2950,7 @@ Handle<Map> Factory::CreateSloppyFunctionMap(
   if (maybe_empty_function.ToHandle(&empty_function)) {
     Map::SetPrototype(map, empty_function);
   }
+  map->SetInObjectProperties(inobject_properties_count);
 
   //
   // Setup descriptors array.
@@ -3035,12 +3031,12 @@ Handle<Map> Factory::CreateStrictFunctionMap(
                           inobject_properties_count;
 
   Handle<Map> map = NewMap(
-      JS_FUNCTION_TYPE, header_size + inobject_properties_count * kPointerSize,
-      TERMINAL_FAST_ELEMENTS_KIND, inobject_properties_count);
+      JS_FUNCTION_TYPE, header_size + inobject_properties_count * kPointerSize);
   map->set_has_prototype_slot(has_prototype);
   map->set_is_constructor(has_prototype);
   map->set_is_callable();
   Map::SetPrototype(map, empty_function);
+  map->SetInObjectProperties(inobject_properties_count);
 
   //
   // Setup descriptors array.

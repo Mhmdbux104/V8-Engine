@@ -560,6 +560,9 @@ class AbstractCode : public HeapObject {
   // Return the source position table.
   inline ByteArray* source_position_table();
 
+  // Set the source position table.
+  inline void set_source_position_table(ByteArray* source_position_table);
+
   inline Object* stack_frame_cache();
   static void SetStackFrameCache(Handle<AbstractCode> abstract_code,
                                  Handle<UnseededNumberDictionary> cache);
@@ -903,9 +906,6 @@ class DeoptimizationData : public FixedArray {
   // Allocates a DeoptimizationData.
   static Handle<DeoptimizationData> New(Isolate* isolate, int deopt_entry_count,
                                         PretenureFlag pretenure);
-
-  // Return an empty DeoptimizationData.
-  static Handle<DeoptimizationData> Empty(Isolate* isolate);
 
   DECL_CAST(DeoptimizationData)
 

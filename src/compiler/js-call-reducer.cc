@@ -57,7 +57,7 @@ bool CanBePrimitive(Node* node) {
 bool CanBeNullOrUndefined(Node* node) {
   if (CanBePrimitive(node)) {
     switch (node->opcode()) {
-      case IrOpcode::kToBoolean:
+      case IrOpcode::kJSToBoolean:
       case IrOpcode::kJSToInteger:
       case IrOpcode::kJSToLength:
       case IrOpcode::kJSToName:
@@ -137,11 +137,13 @@ Reduction JSCallReducer::ReduceBooleanConstructor(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
 
-  // Replace the {node} with a proper {ToBoolean} operator.
+  // Replace the {node} with a proper {JSToBoolean} operator.
   DCHECK_LE(2u, p.arity());
   Node* value = (p.arity() == 2) ? jsgraph()->UndefinedConstant()
                                  : NodeProperties::GetValueInput(node, 2);
-  value = graph()->NewNode(simplified()->ToBoolean(ToBooleanHint::kAny), value);
+  Node* context = NodeProperties::GetContextInput(node);
+  value = graph()->NewNode(javascript()->ToBoolean(ToBooleanHint::kAny), value,
+                           context);
   ReplaceWithValue(node, value);
   return Replace(value);
 }
@@ -1319,8 +1321,8 @@ Reduction JSCallReducer::ReduceArrayFilter(Handle<JSFunction> function,
   // We have to coerce callback_value to boolean, and only store the element in
   // a if it's true. The checkpoint above protects against the case that
   // growing {a} fails.
-  to = DoFilterPostCallbackWork(kind, &control, &effect, a, to, element,
-                                callback_value);
+  to = DoFilterPostCallbackWork(kind, context, &control, &effect, a, to,
+                                element, callback_value);
   k = next_k;
 
   loop->ReplaceInput(1, control);
@@ -1343,12 +1345,12 @@ Reduction JSCallReducer::ReduceArrayFilter(Handle<JSFunction> function,
   return Replace(a);
 }
 
-Node* JSCallReducer::DoFilterPostCallbackWork(ElementsKind kind, Node** control,
-                                              Node** effect, Node* a, Node* to,
-                                              Node* element,
+Node* JSCallReducer::DoFilterPostCallbackWork(ElementsKind kind, Node* context,
+                                              Node** control, Node** effect,
+                                              Node* a, Node* to, Node* element,
                                               Node* callback_value) {
   Node* boolean_result = graph()->NewNode(
-      simplified()->ToBoolean(ToBooleanHint::kAny), callback_value);
+      javascript()->ToBoolean(ToBooleanHint::kAny), callback_value, context);
 
   Node* check_boolean_result =
       graph()->NewNode(simplified()->ReferenceEqual(), boolean_result,
@@ -1821,8 +1823,6 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   Node* target = NodeProperties::GetValueInput(node, 0);
   Node* control = NodeProperties::GetControlInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
-  size_t arity = p.arity();
-  DCHECK_LE(2u, arity);
 
   // Try to specialize JSCall {node}s with constant {target}s.
   HeapObjectMatcher m(target);
@@ -1902,10 +1902,13 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       Handle<Object> bound_this(function->bound_this(), isolate());
       Handle<FixedArray> bound_arguments(function->bound_arguments(),
                                          isolate());
+      CallParameters const& p = CallParametersOf(node->op());
       ConvertReceiverMode const convert_mode =
           (bound_this->IsNullOrUndefined(isolate()))
               ? ConvertReceiverMode::kNullOrUndefined
               : ConvertReceiverMode::kNotNullOrUndefined;
+      size_t arity = p.arity();
+      DCHECK_LE(2u, arity);
       // Patch {node} to use [[BoundTargetFunction]] and [[BoundThis]].
       NodeProperties::ReplaceValueInput(
           node, jsgraph()->Constant(bound_target_function), 0);
@@ -1931,40 +1934,6 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     return NoChange();
   }
 
-  // If {target} is the result of a JSCreateBoundFunction operation,
-  // we can just fold the construction and call the bound target
-  // function directly instead.
-  if (target->opcode() == IrOpcode::kJSCreateBoundFunction) {
-    Node* bound_target_function = NodeProperties::GetValueInput(target, 0);
-    Node* bound_this = NodeProperties::GetValueInput(target, 1);
-    int const bound_arguments_length =
-        static_cast<int>(CreateBoundFunctionParametersOf(target->op()).arity());
-
-    // Patch the {node} to use [[BoundTargetFunction]] and [[BoundThis]].
-    NodeProperties::ReplaceValueInput(node, bound_target_function, 0);
-    NodeProperties::ReplaceValueInput(node, bound_this, 1);
-
-    // Insert the [[BoundArguments]] for {node}.
-    for (int i = 0; i < bound_arguments_length; ++i) {
-      Node* value = NodeProperties::GetValueInput(target, 2 + i);
-      node->InsertInput(graph()->zone(), 2 + i, value);
-      arity++;
-    }
-
-    // Update the JSCall operator on {node}.
-    ConvertReceiverMode const convert_mode =
-        CanBeNullOrUndefined(bound_this)
-            ? ConvertReceiverMode::kAny
-            : ConvertReceiverMode::kNotNullOrUndefined;
-    NodeProperties::ChangeOp(
-        node, javascript()->Call(arity, p.frequency(), VectorSlotPair(),
-                                 convert_mode));
-
-    // Try to further reduce the JSCall {node}.
-    Reduction const reduction = ReduceJSCall(node);
-    return reduction.Changed() ? reduction : Changed(node);
-  }
-
   // Extract feedback from the {node} using the CallICNexus.
   if (!p.feedback().IsValid()) return NoChange();
   CallICNexus nexus(p.feedback().vector(), p.feedback().slot());
@@ -1983,7 +1952,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     if (!ShouldUseCallICFeedback(target)) return NoChange();
 
     Handle<WeakCell> cell = Handle<WeakCell>::cast(feedback);
-    if (cell->value()->IsCallable()) {
+    if (cell->value()->IsJSFunction()) {
       Node* target_function =
           jsgraph()->Constant(handle(cell->value(), isolate()));
 

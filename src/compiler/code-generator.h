@@ -252,7 +252,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   // ===========================================================================
 
   void RecordCallPosition(Instruction* instr);
-  Handle<DeoptimizationData> GenerateDeoptimizationData();
+  void PopulateDeoptimizationData(Handle<Code> code);
   int DefineDeoptimizationLiteral(DeoptimizationLiteral literal);
   DeoptimizationEntry const& GetDeoptimizationEntry(Instruction* instr,
                                                     size_t frame_state_offset);

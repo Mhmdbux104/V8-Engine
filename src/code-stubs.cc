@@ -129,8 +129,7 @@ Handle<Code> PlatformCodeStub::GenerateCode() {
   masm.GetCode(isolate(), &desc);
   // Copy the generated code into a heap object.
   Handle<Code> new_object = factory->NewCode(
-      desc, Code::STUB, masm.CodeObject(), table,
-      DeoptimizationData::Empty(isolate()), NeedsImmovableCode());
+      desc, Code::STUB, masm.CodeObject(), table, NeedsImmovableCode());
   return new_object;
 }
 

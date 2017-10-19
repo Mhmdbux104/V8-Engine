@@ -894,6 +894,10 @@ Type* Typer::Visitor::TypeTypeGuard(Node* node) {
 
 Type* Typer::Visitor::TypeDead(Node* node) { return Type::None(); }
 
+Type* Typer::Visitor::TypeDeadValue(Node* node) { return Type::None(); }
+
+Type* Typer::Visitor::TypeUnreachable(Node* node) { UNREACHABLE(); }
+
 // JS comparison operators.
 
 
@@ -1090,7 +1094,8 @@ Type* Typer::Visitor::TypeTypeOf(Node* node) {
 
 // JS conversion operators.
 
-Type* Typer::Visitor::TypeToBoolean(Node* node) {
+
+Type* Typer::Visitor::TypeJSToBoolean(Node* node) {
   return TypeUnaryOp(node, ToBoolean);
 }
 
@@ -1795,10 +1800,6 @@ Type* Typer::Visitor::TypeSpeculativeNumberLessThan(Node* node) {
 
 Type* Typer::Visitor::TypeSpeculativeNumberLessThanOrEqual(Node* node) {
   return TypeBinaryOp(node, NumberLessThanOrEqualTyper);
-}
-
-Type* Typer::Visitor::TypeStringToNumber(Node* node) {
-  return TypeUnaryOp(node, ToNumber);
 }
 
 Type* Typer::Visitor::TypePlainPrimitiveToNumber(Node* node) {

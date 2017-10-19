@@ -1429,8 +1429,7 @@ void Builtins::Generate_DeserializeLazy(MacroAssembler* masm) {
 
     __ AddP(target_builtin, target_builtin,
             Operand(Code::kHeaderSize - kHeapObjectTag));
-    __ LoadRR(ip, target_builtin);
-    __ Jump(ip);
+    __ Jump(target_builtin);
   }
 
   __ bind(&deserialize_in_runtime);
