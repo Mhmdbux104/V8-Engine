@@ -1860,8 +1860,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         this->errorf(
             this->pc_, "block type index %u out of bounds (%d signatures)",
             operand->sig_index,
-            static_cast<int>(this->module_
-                                 ? this->module_->signatures.size() : 0));
+            static_cast<int>(this->module_ ? this->module_->signatures.size()
+                                           : 0));
         return false;
       }
       operand->sig = this->module_->signatures[operand->sig_index];

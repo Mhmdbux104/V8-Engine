@@ -3081,7 +3081,6 @@ bool AreAliased(DoubleRegister reg1, DoubleRegister reg2, DoubleRegister reg3,
 }
 #endif
 
-
 }  // namespace internal
 }  // namespace v8
 

@@ -538,70 +538,70 @@ bool Deserializer<AllocatorT>::ReadData(Object** current, Object** limit,
         break;
       }
 
-      STATIC_ASSERT(kNumberOfRootArrayConstants == Heap::kOldSpaceRoots);
-      STATIC_ASSERT(kNumberOfRootArrayConstants == 32);
-      SIXTEEN_CASES(kRootArrayConstantsWithSkip)
-      SIXTEEN_CASES(kRootArrayConstantsWithSkip + 16) {
-        int skip = source_.GetInt();
-        current = reinterpret_cast<Object**>(
-            reinterpret_cast<intptr_t>(current) + skip);
-        // Fall through.
-      }
-
-      SIXTEEN_CASES(kRootArrayConstants)
-      SIXTEEN_CASES(kRootArrayConstants + 16) {
-        int id = data & kRootArrayConstantsMask;
-        Heap::RootListIndex root_index = static_cast<Heap::RootListIndex>(id);
-        Object* object = isolate->heap()->root(root_index);
-        DCHECK(!isolate->heap()->InNewSpace(object));
-        UnalignedCopy(current++, &object);
-        break;
-      }
-
-      STATIC_ASSERT(kNumberOfHotObjects == 8);
-      FOUR_CASES(kHotObjectWithSkip)
-      FOUR_CASES(kHotObjectWithSkip + 4) {
-        int skip = source_.GetInt();
-        current = reinterpret_cast<Object**>(
-            reinterpret_cast<Address>(current) + skip);
-        // Fall through.
-      }
-
-      FOUR_CASES(kHotObject)
-      FOUR_CASES(kHotObject + 4) {
-        int index = data & kHotObjectMask;
-        Object* hot_object = hot_objects_.Get(index);
-        UnalignedCopy(current, &hot_object);
-        if (write_barrier_needed && isolate->heap()->InNewSpace(hot_object)) {
-          Address current_address = reinterpret_cast<Address>(current);
-          isolate->heap()->RecordWrite(
-              HeapObject::FromAddress(current_object_address),
-              reinterpret_cast<Object**>(current_address), hot_object);
+        STATIC_ASSERT(kNumberOfRootArrayConstants == Heap::kOldSpaceRoots);
+        STATIC_ASSERT(kNumberOfRootArrayConstants == 32);
+        SIXTEEN_CASES(kRootArrayConstantsWithSkip)
+        SIXTEEN_CASES(kRootArrayConstantsWithSkip + 16) {
+          int skip = source_.GetInt();
+          current = reinterpret_cast<Object**>(
+              reinterpret_cast<intptr_t>(current) + skip);
+          // Fall through.
         }
-        current++;
-        break;
-      }
 
-      // Deserialize raw data of fixed length from 1 to 32 words.
-      STATIC_ASSERT(kNumberOfFixedRawData == 32);
-      SIXTEEN_CASES(kFixedRawData)
-      SIXTEEN_CASES(kFixedRawData + 16) {
-        byte* raw_data_out = reinterpret_cast<byte*>(current);
-        int size_in_bytes = (data - kFixedRawDataStart) << kPointerSizeLog2;
-        source_.CopyRaw(raw_data_out, size_in_bytes);
-        current = reinterpret_cast<Object**>(raw_data_out + size_in_bytes);
-        break;
-      }
+        SIXTEEN_CASES(kRootArrayConstants)
+        SIXTEEN_CASES(kRootArrayConstants + 16) {
+          int id = data & kRootArrayConstantsMask;
+          Heap::RootListIndex root_index = static_cast<Heap::RootListIndex>(id);
+          Object* object = isolate->heap()->root(root_index);
+          DCHECK(!isolate->heap()->InNewSpace(object));
+          UnalignedCopy(current++, &object);
+          break;
+        }
 
-      STATIC_ASSERT(kNumberOfFixedRepeat == 16);
-      SIXTEEN_CASES(kFixedRepeat) {
-        int repeats = data - kFixedRepeatStart;
-        Object* object;
-        UnalignedCopy(&object, current - 1);
-        DCHECK(!isolate->heap()->InNewSpace(object));
-        for (int i = 0; i < repeats; i++) UnalignedCopy(current++, &object);
-        break;
-      }
+        STATIC_ASSERT(kNumberOfHotObjects == 8);
+        FOUR_CASES(kHotObjectWithSkip)
+        FOUR_CASES(kHotObjectWithSkip + 4) {
+          int skip = source_.GetInt();
+          current = reinterpret_cast<Object**>(
+              reinterpret_cast<Address>(current) + skip);
+          // Fall through.
+        }
+
+        FOUR_CASES(kHotObject)
+        FOUR_CASES(kHotObject + 4) {
+          int index = data & kHotObjectMask;
+          Object* hot_object = hot_objects_.Get(index);
+          UnalignedCopy(current, &hot_object);
+          if (write_barrier_needed && isolate->heap()->InNewSpace(hot_object)) {
+            Address current_address = reinterpret_cast<Address>(current);
+            isolate->heap()->RecordWrite(
+                HeapObject::FromAddress(current_object_address),
+                reinterpret_cast<Object**>(current_address), hot_object);
+          }
+          current++;
+          break;
+        }
+
+        // Deserialize raw data of fixed length from 1 to 32 words.
+        STATIC_ASSERT(kNumberOfFixedRawData == 32);
+        SIXTEEN_CASES(kFixedRawData)
+        SIXTEEN_CASES(kFixedRawData + 16) {
+          byte* raw_data_out = reinterpret_cast<byte*>(current);
+          int size_in_bytes = (data - kFixedRawDataStart) << kPointerSizeLog2;
+          source_.CopyRaw(raw_data_out, size_in_bytes);
+          current = reinterpret_cast<Object**>(raw_data_out + size_in_bytes);
+          break;
+        }
+
+        STATIC_ASSERT(kNumberOfFixedRepeat == 16);
+        SIXTEEN_CASES(kFixedRepeat) {
+          int repeats = data - kFixedRepeatStart;
+          Object* object;
+          UnalignedCopy(&object, current - 1);
+          DCHECK(!isolate->heap()->InNewSpace(object));
+          for (int i = 0; i < repeats; i++) UnalignedCopy(current++, &object);
+          break;
+        }
 
 #undef SIXTEEN_CASES
 #undef FOUR_CASES

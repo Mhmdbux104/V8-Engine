@@ -2394,8 +2394,9 @@ TEST_F(FunctionBodyDecoderTest, MultiValBlock1) {
                   kExprI32Add);
   EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_NOP), kExprI32Add);
   EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0)), kExprI32Add);
-  EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
-                                     WASM_GET_LOCAL(0)),
+  EXPECT_FAILURE(i_ii,
+                 WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
+                               WASM_GET_LOCAL(0)),
                  kExprI32Add);
   EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
                  kExprF32Add);
@@ -2412,8 +2413,9 @@ TEST_F(FunctionBodyDecoderTest, MultiValBlock2) {
                  WASM_I32_ADD(WASM_NOP, WASM_NOP));
   EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0)),
                  WASM_I32_ADD(WASM_NOP, WASM_NOP));
-  EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
-                                     WASM_GET_LOCAL(0)),
+  EXPECT_FAILURE(i_ii,
+                 WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
+                               WASM_GET_LOCAL(0)),
                  WASM_I32_ADD(WASM_NOP, WASM_NOP));
   EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
                  WASM_F32_ADD(WASM_NOP, WASM_NOP));
@@ -2424,11 +2426,11 @@ TEST_F(FunctionBodyDecoderTest, MultiValBlockBr) {
   TestModuleBuilder builder;
   module = builder.module();
   byte f0 = builder.AddSignature(sigs.ii_v());
-  EXPECT_FAILURE(
-      i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_BR(0)), kExprI32Add);
-  EXPECT_VERIFIES(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0),
-                                      WASM_GET_LOCAL(1), WASM_BR(0)),
-                  kExprI32Add);
+  EXPECT_FAILURE(i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_BR(0)),
+                 kExprI32Add);
+  EXPECT_VERIFIES(
+      i_ii, WASM_BLOCK_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1), WASM_BR(0)),
+      kExprI32Add);
 }
 
 TEST_F(FunctionBodyDecoderTest, MultiValLoop1) {
@@ -2440,9 +2442,10 @@ TEST_F(FunctionBodyDecoderTest, MultiValLoop1) {
                   kExprI32Add);
   EXPECT_FAILURE(i_ii, WASM_LOOP_TT(f0, WASM_NOP), kExprI32Add);
   EXPECT_FAILURE(i_ii, WASM_LOOP_TT(f0, WASM_GET_LOCAL(0)), kExprI32Add);
-  EXPECT_FAILURE(i_ii, WASM_LOOP_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
-                                    WASM_GET_LOCAL(0)),
-                 kExprI32Add);
+  EXPECT_FAILURE(
+      i_ii,
+      WASM_LOOP_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1), WASM_GET_LOCAL(0)),
+      kExprI32Add);
   EXPECT_FAILURE(i_ii, WASM_LOOP_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
                  kExprF32Add);
 }
@@ -2453,60 +2456,63 @@ TEST_F(FunctionBodyDecoderTest, MultiValIf) {
   module = builder.module();
   byte f0 = builder.AddSignature(sigs.ii_v());
   EXPECT_VERIFIES(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
+      i_ii,
+      WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
+                      WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
+                      WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
+      kExprI32Add);
+  EXPECT_FAILURE(i_ii,
+                 WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0), WASM_NOP, WASM_NOP),
+                 kExprI32Add);
+  EXPECT_FAILURE(
+      i_ii,
+      WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0), WASM_NOP,
+                      WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
       kExprI32Add);
   EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0), WASM_NOP, WASM_NOP),
+      i_ii,
+      WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
+                      WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)), WASM_NOP),
+      kExprI32Add);
+  EXPECT_FAILURE(i_ii,
+                 WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                                 WASM_GET_LOCAL(1)),
+                 kExprI32Add);
+  EXPECT_FAILURE(
+      i_ii,
+      WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                      WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
+      kExprI32Add);
+  EXPECT_FAILURE(i_ii,
+                 WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
+                                 WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
+                                 WASM_GET_LOCAL(1)),
+                 kExprI32Add);
+  EXPECT_FAILURE(
+      i_ii,
+      WASM_IF_ELSE_TT(
+          f0, WASM_GET_LOCAL(0),
+          WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0), WASM_GET_LOCAL(0)),
+          WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0), WASM_GET_LOCAL(0))),
       kExprI32Add);
   EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_NOP,
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
+      i_ii,
+      WASM_IF_ELSE_TT(
+          f0, WASM_GET_LOCAL(0),
+          WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0), WASM_GET_LOCAL(0)),
+          WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
       kExprI32Add);
   EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
-                            WASM_NOP),
+      i_ii,
+      WASM_IF_ELSE_TT(
+          f0, WASM_GET_LOCAL(0), WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
+          WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(1), WASM_GET_LOCAL(1))),
       kExprI32Add);
   EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
-      kExprI32Add);
-  EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
-      kExprI32Add);
-  EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
-                            WASM_GET_LOCAL(1)),
-      kExprI32Add);
-  EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
-                                     WASM_GET_LOCAL(0)),
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0),
-                                     WASM_GET_LOCAL(0))),
-      kExprI32Add);
-  EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
-                                     WASM_GET_LOCAL(0)),
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
-      kExprI32Add);
-  EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(1),
-                                     WASM_GET_LOCAL(1))),
-      kExprI32Add);
-  EXPECT_FAILURE(
-      i_ii, WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
-                            WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
-                            WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
+      i_ii,
+      WASM_IF_ELSE_TT(f0, WASM_GET_LOCAL(0),
+                      WASM_SEQ(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
+                      WASM_SEQ(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0))),
       kExprF32Add);
 }
 

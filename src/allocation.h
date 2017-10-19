@@ -22,6 +22,10 @@ namespace internal {
 // This function should not return, but should terminate the current processing.
 V8_EXPORT_PRIVATE void FatalProcessOutOfMemory(const char* message);
 
+// Generates a random address suitable for use as a hint to host OS memory
+// allocation system calls. In some configurations, this may return nullptr.
+V8_EXPORT_PRIVATE void* GetRandomMmapAddr();
+
 // Superclass for classes managed with new & delete.
 class V8_EXPORT_PRIVATE Malloced {
  public:
@@ -36,8 +40,11 @@ template <typename T>
 T* NewArray(size_t size) {
   T* result = new (std::nothrow) T[size];
   if (result == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-    result = new (std::nothrow) T[size];
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) {
+      manager->OnCriticalMemoryPressure();
+      result = new (std::nothrow) T[size];
+    }
     if (result == nullptr) FatalProcessOutOfMemory("NewArray");
   }
   return result;
@@ -134,10 +141,10 @@ class V8_EXPORT_PRIVATE VirtualMemory {
   // Creates a single guard page at the given address.
   bool Guard(void* address);
 
+  void Release();
+
   // Releases the memory after |free_start|. Returns the bytes released.
   size_t ReleasePartial(void* free_start);
-
-  void Release();
 
   // Assign control of the reserved region to a different VirtualMemory object.
   // The old object is no longer functional (IsReserved() returns false).

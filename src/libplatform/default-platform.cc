@@ -69,6 +69,59 @@ void SetTracingController(
 
 const int DefaultPlatform::kMaxThreadPoolSize = 8;
 
+void* DefaultMemoryManager::GetRandomMmapAddr() {
+  return base::OS::GetRandomMmapAddr();
+}
+
+size_t DefaultMemoryManager::PageSize() { return base::OS::CommitPageSize(); }
+
+void* DefaultMemoryManager::Alloc(void* address, size_t length,
+                                  size_t alignment, Permissions permissions) {
+  size_t allocated;
+  void* result = v8::base::OS::ReserveAlignedRegion(length, alignment, address,
+                                                    &allocated);
+  DCHECK_EQ(length, allocated);
+  SetPermissions(result, length, permissions);
+  return result;
+}
+
+void DefaultMemoryManager::Free(void* address, size_t length) {
+  v8::base::OS::ReleaseRegion(address, length);
+}
+
+bool DefaultMemoryManager::SetPermissions(void* address, size_t length,
+                                          Permissions permissions) {
+  switch (permissions) {
+    case MemoryManager::Permissions::kNoAccess:
+      return v8::base::OS::UncommitRegion(address, length);
+    case MemoryManager::Permissions::kReadWrite:
+    case MemoryManager::Permissions::kReadWriteExecute:
+      return v8::base::OS::CommitRegion(
+          address, length,
+          permissions == MemoryManager::Permissions::kReadWriteExecute);
+    case MemoryManager::Permissions::kReadExecute:
+    default:
+      UNREACHABLE();
+  }
+  return false;
+}
+
+bool DefaultMemoryManager::Decommit(void* address, size_t length) {
+  return SetPermissions(address, length, MemoryManager::Permissions::kNoAccess);
+}
+
+bool DefaultMemoryManager::Recommit(void* address, size_t length,
+                                    Permissions permissions) {
+  DCHECK_NE(MemoryManager::Permissions::kNoAccess, permissions);
+  return SetPermissions(address, length, permissions);
+}
+
+bool DefaultMemoryManager::HasLazyCommits() {
+  return base::OS::HasLazyCommits();
+}
+
+void DefaultMemoryManager::OnCriticalMemoryPressure() {}
+
 DefaultPlatform::DefaultPlatform(IdleTaskSupport idle_task_support,
                                  v8::TracingController* tracing_controller)
     : initialized_(false),
@@ -112,7 +165,6 @@ DefaultPlatform::~DefaultPlatform() {
     }
   }
 }
-
 
 void DefaultPlatform::SetThreadPoolSize(int thread_pool_size) {
   base::LockGuard<base::Mutex> guard(&lock_);
@@ -233,6 +285,10 @@ void DefaultPlatform::RunIdleTasks(v8::Isolate* isolate,
       delete task;
     }
   }
+}
+
+v8::MemoryManager* DefaultPlatform::GetMemoryManager() {
+  return &memory_manager_;
 }
 
 void DefaultPlatform::CallOnBackgroundThread(Task* task,

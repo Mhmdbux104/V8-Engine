@@ -113,6 +113,89 @@ class TracingController {
 };
 
 /**
+ * A V8 memory manager.
+ *
+ * Can be implemented by an embedder to manage large memory allocations.
+ */
+class MemoryManager {
+ public:
+  virtual ~MemoryManager() = default;
+
+  /**
+   * Returns a randomized address, suitable for memory allocation under ASLR.
+   * The address will be aligned to the host OS page size.
+   */
+  virtual void* GetRandomMmapAddr() = 0;
+
+  /**
+   * Returns the platform's native page size. Calls to MemoryManager methods
+   * which take address and length parameters should be in units of PageSize.
+   */
+  virtual size_t PageSize() = 0;
+
+  /**
+   * Memory permissions.
+   */
+  enum class Permissions {
+    kNoAccess,
+    kReadWrite,
+    kReadWriteExecute,
+    kReadExecute
+  };
+
+  /**
+   * Allocates memory in range with the given alignment and permission. address
+   * and length arguments should be in units of PageSize.
+   */
+  virtual void* Alloc(void* address, size_t length, size_t alignment,
+                      Permissions permissions) = 0;
+
+  /**
+   * Frees memory in a range that was allocated by a call to Alloc. address and
+   * length arguments should be in units of PageSize.
+   */
+  virtual void Free(void* address, size_t length) = 0;
+
+  /**
+   * Sets permissions on pages in an allocated range. address and length
+   * arguments should be in units of PageSize.
+   */
+  virtual bool SetPermissions(void* address, size_t length,
+                              Permissions permissions) = 0;
+
+  /**
+   * De-commits memory in an allocated range. If memory is already de-committed,
+   * this is a no-op. address and length arguments should be in units of
+   * PageSize.
+   */
+  virtual bool Decommit(void* address, size_t length) = 0;
+
+  /**
+   * Re-commits memory in an allocated range that has been decommitted. If
+   * memory is already committed, this is a no-op. address and length arguments
+   * should be in units of PageSize.
+   */
+  virtual bool Recommit(void* address, size_t length,
+                        Permissions permissions) = 0;
+
+  /**
+   * Returns true if the platform doesn't allocate physical memory at the time
+   * of allocation, instead waiting until the application actually uses the
+   * memory.
+   */
+  virtual bool HasLazyCommits() = 0;
+
+  /**
+   * Enables the embedder to respond in cases where V8 can't allocate large
+   * blocks of memory. V8 retries the failed allocation once after calling this
+   * method. On success, execution continues; otherwise V8 exits with a fatal
+   * error.
+   * Embedder overrides of this function must NOT call back into V8.
+   */
+  virtual void OnCriticalMemoryPressure() = 0;
+};
+
+/**
  * V8 Platform abstraction layer.
  *
  * The embedder has to provide an implementation of this interface before
@@ -133,13 +216,23 @@ class Platform {
   virtual ~Platform() = default;
 
   /**
+   * Allows the embedder to manage large memory allocations.
+   */
+  virtual MemoryManager* GetMemoryManager() {
+    // TODO(bbudge) Make this abstract after V8 roll in Chromium.
+    return nullptr;
+  }
+
+  /**
    * Enables the embedder to respond in cases where V8 can't allocate large
    * blocks of memory. V8 retries the failed allocation once after calling this
    * method. On success, execution continues; otherwise V8 exits with a fatal
    * error.
    * Embedder overrides of this function must NOT call back into V8.
    */
-  virtual void OnCriticalMemoryPressure() {}
+  virtual void OnCriticalMemoryPressure() {
+    // TODO(bbudge) Remove this after V8 roll in Chromium.
+  }
 
   /**
    * Gets the number of threads that are used to execute background tasks. Is
