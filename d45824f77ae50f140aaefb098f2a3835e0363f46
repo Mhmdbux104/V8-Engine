@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9907bae8_9a9aa2f4",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-19T12:02:11Z",
+      "side": 1,
+      "message": "Linker errors without it, it\u0027s needed for visibility of the inline string accessors.",
+      "parentUuid": "3b6ab34a_889df172",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "d45824f77ae50f140aaefb098f2a3835e0363f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c9a78e5_7d1f942e",
         "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-19T11:42:56Z",
       "side": 1,
       "message": "Let\u0027s not do this, just return isolate()-\u003efactory() please",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "d45824f77ae50f140aaefb098f2a3835e0363f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3155319d_52f35d35",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-19T12:02:11Z",
+      "side": 1,
+      "message": "I\u0027m unsure if you mean \"keep the factory() helper but don\u0027t implement it this way\", or \"the caller should go through isolate()\"?\n\nEither way, sgtm.",
+      "parentUuid": "1c9a78e5_7d1f942e",
       "range": {
         "startLine": 52,
         "startChar": 30,
