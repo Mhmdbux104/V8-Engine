@@ -23,45 +23,84 @@ using v8::Task;
 
 namespace {
 
-// Implementation of v8::Platform that can register OOM callbacks.
-class AllocationPlatform : public TestPlatform {
+// Memory manager for testing that OOM callback is called. Its method
+// implementations always fail.
+class FailingMemoryManager : public v8::MemoryManager {
  public:
-  AllocationPlatform() {
-    current_platform = this;
-    // Now that it's completely constructed, make this the current platform.
-    i::V8::SetPlatformForTesting(this);
+  FailingMemoryManager() { current_manager = this; }
+
+  void* GetRandomMmapAddr() override {
+    return v8::base::OS::GetRandomMmapAddr();
   }
-  virtual ~AllocationPlatform() = default;
+
+  size_t PageSize() override { return v8::base::OS::CommitPageSize(); }
+
+  void* Alloc(void* address, size_t length, size_t alignment,
+              Permissions permissions) override {
+    return nullptr;
+  }
+
+  void Free(void* address, size_t length) override {}
+
+  bool SetPermissions(void* address, size_t length,
+                      Permissions permissions) override {
+    return false;
+  }
+
+  bool Decommit(void* address, size_t length) override { return false; }
+
+  bool Recommit(void* address, size_t length,
+                Permissions permissions) override {
+    return false;
+  }
+
+  bool HasLazyCommits() override { return false; }
 
   void OnCriticalMemoryPressure() override { oom_callback_called = true; }
 
-  static AllocationPlatform* current_platform;
+  static FailingMemoryManager* current_manager;
   bool oom_callback_called = false;
 };
 
-AllocationPlatform* AllocationPlatform::current_platform = nullptr;
+FailingMemoryManager* FailingMemoryManager::current_manager = nullptr;
 
 bool DidCallOnCriticalMemoryPressure() {
-  return AllocationPlatform::current_platform &&
-         AllocationPlatform::current_platform->oom_callback_called;
+  return FailingMemoryManager::current_manager &&
+         FailingMemoryManager::current_manager->oom_callback_called;
 }
 
-// No OS should be able to malloc/new this number of bytes. Generate enough
-// random values in the address space to get a very large fraction of it. Using
-// even larger values is that overflow from rounding or padding can cause the
-// allocations to succeed somehow.
-size_t GetHugeMemoryAmount() {
-  static size_t huge_memory = 0;
-  if (!huge_memory) {
-    for (int i = 0; i < 100; i++) {
-      huge_memory |= bit_cast<size_t>(v8::base::OS::GetRandomMmapAddr());
+// Implementation of v8::Platform that can register OOM callbacks.
+class FailingPlatform : public TestPlatform {
+ public:
+  FailingPlatform() {
+    // Query the current platform to generate random addresses before we become
+    // the current platform.
+    if (!huge_memory_size) {
+      // No OS should be able to malloc/new this number of bytes. Generate
+      // enough random values in the address space to get a very large fraction
+      // of it. Using even larger values may trigger overflow from rounding or
+      // padding, causing the allocations to succeed somehow.
+      for (int i = 0; i < 100; i++) {
+        huge_memory_size |= bit_cast<size_t>(manager.GetRandomMmapAddr());
+      }
+      // Make it larger than the available address space.
+      huge_memory_size *= 2;
+      CHECK_NE(0, huge_memory_size);
     }
-    // Make it larger than the available address space.
-    huge_memory *= 2;
-    CHECK_NE(0, huge_memory);
+
+    // Now that it's completely constructed, make this the current platform.
+    i::V8::SetPlatformForTesting(this);
   }
-  return huge_memory;
-}
+
+  ~FailingPlatform() = default;
+
+  v8::MemoryManager* GetMemoryManager() override { return &manager; }
+
+  static uintptr_t huge_memory_size;
+  FailingMemoryManager manager;
+};
+
+uintptr_t FailingPlatform::huge_memory_size = 0ULL;
 
 void OnMallocedOperatorNewOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
@@ -85,69 +124,73 @@ void OnAlignedAllocOOM(const char* location, const char* message) {
 }  // namespace
 
 TEST(AccountingAllocatorOOM) {
-  AllocationPlatform platform;
+  FailingPlatform platform;
   v8::internal::AccountingAllocator allocator;
-  CHECK(!platform.oom_callback_called);
-  v8::internal::Segment* result = allocator.GetSegment(GetHugeMemoryAmount());
+  CHECK(!platform.manager.oom_callback_called);
+  v8::internal::Segment* result =
+      allocator.GetSegment(FailingPlatform::huge_memory_size);
   // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  CHECK_EQ(result == nullptr, platform.manager.oom_callback_called);
 }
 
 TEST(MallocedOperatorNewOOM) {
-  AllocationPlatform platform;
-  CHECK(!platform.oom_callback_called);
+  FailingPlatform platform;
+  CHECK(!platform.manager.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnMallocedOperatorNewOOM);
   // On failure, this won't return, since a Malloced::New failure is fatal.
   // In that case, behavior is checked in OnMallocedOperatorNewOOM before exit.
-  void* result = v8::internal::Malloced::New(GetHugeMemoryAmount());
+  void* result = v8::internal::Malloced::New(FailingPlatform::huge_memory_size);
   // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  CHECK_EQ(result == nullptr, platform.manager.oom_callback_called);
 }
 
 TEST(NewArrayOOM) {
-  AllocationPlatform platform;
-  CHECK(!platform.oom_callback_called);
+  FailingPlatform platform;
+  CHECK(!platform.manager.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnNewArrayOOM);
   // On failure, this won't return, since a NewArray failure is fatal.
   // In that case, behavior is checked in OnNewArrayOOM before exit.
-  int8_t* result = v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
+  int8_t* result =
+      v8::internal::NewArray<int8_t>(FailingPlatform::huge_memory_size);
   // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  CHECK_EQ(result == nullptr, platform.manager.oom_callback_called);
 }
 
 TEST(AlignedAllocOOM) {
-  AllocationPlatform platform;
-  CHECK(!platform.oom_callback_called);
+  FailingPlatform platform;
+  CHECK(!platform.manager.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnAlignedAllocOOM);
   // On failure, this won't return, since an AlignedAlloc failure is fatal.
   // In that case, behavior is checked in OnAlignedAllocOOM before exit.
-  void* result = v8::internal::AlignedAlloc(GetHugeMemoryAmount(),
+  void* result = v8::internal::AlignedAlloc(FailingPlatform::huge_memory_size,
                                             v8::base::OS::AllocateAlignment());
   // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  CHECK_EQ(result == nullptr, platform.manager.oom_callback_called);
 }
 
 TEST(AllocVirtualMemoryOOM) {
-  AllocationPlatform platform;
-  CHECK(!platform.oom_callback_called);
+  FailingPlatform platform;
+  CHECK(!platform.manager.oom_callback_called);
   v8::internal::VirtualMemory result;
-  bool success =
-      v8::internal::AllocVirtualMemory(GetHugeMemoryAmount(), nullptr, &result);
-  // On a few systems, allocation somehow succeeds.
-  CHECK_IMPLIES(success, result.IsReserved());
-  CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
+  bool success = v8::internal::AllocVirtualMemory(
+      FailingPlatform::huge_memory_size, nullptr, &result);
+  // VirtualMemory uses FailingMemoryManager, which always fails to allocate.
+  CHECK(!success);
+  CHECK(!result.IsReserved());
+  CHECK(platform.manager.oom_callback_called);
 }
 
 TEST(AlignedAllocVirtualMemoryOOM) {
-  AllocationPlatform platform;
-  CHECK(!platform.oom_callback_called);
+  FailingPlatform platform;
+  CHECK(!platform.manager.oom_callback_called);
   v8::internal::VirtualMemory result;
   bool success = v8::internal::AlignedAllocVirtualMemory(
-      GetHugeMemoryAmount(), v8::base::OS::AllocateAlignment(), nullptr,
-      &result);
-  // On a few systems, allocation somehow succeeds.
-  CHECK_IMPLIES(success, result.IsReserved());
-  CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
+      FailingPlatform::huge_memory_size, v8::base::OS::AllocateAlignment(),
+      nullptr, &result);
+  // VirtualMemory uses FailingMemoryManager, which always fails to allocate.
+  CHECK(!success);
+  CHECK(!result.IsReserved());
+  CHECK(platform.manager.oom_callback_called);
 }
 
 #endif  // !defined(V8_USE_ADDRESS_SANITIZER) && !defined(MEMORY_SANITIZER) &&
