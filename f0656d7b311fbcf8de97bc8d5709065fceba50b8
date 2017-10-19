@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e42de77e_f6945b90",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T15:08:46Z",
+      "side": 1,
+      "message": "Ugh. What about:\n\nif (!offset_number-\u003eToUint32(\u0026offset) || offset \u003e Smi::kMaxValue) {\n  THROW_NEW_ERROR_RETURN_FAILURE(\n    isolate,\n    NewRangeError(offset_number-\u003eNumber() \u003c 0\n                      ? MessageTemplate::kTypedArraySetNegativeOffset\n                      : MessageTemplate::kTypedArraySetSourceTooLarge));\n}",
+      "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58185a9_ac31578c",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T15:08:46Z",
+      "side": 1,
+      "message": "Mmh, this is actually a weird error to throw here, since the offset in the target is too large... :)",
+      "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
