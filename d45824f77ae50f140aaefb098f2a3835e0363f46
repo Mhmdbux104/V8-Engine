@@ -93,6 +93,30 @@
       "revId": "d45824f77ae50f140aaefb098f2a3835e0363f46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dc547d_3e3da6eb",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-19T12:07:13Z",
+      "side": 1,
+      "message": "Oops, misread the comment the first time.\n\nDone",
+      "parentUuid": "3155319d_52f35d35",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "d45824f77ae50f140aaefb098f2a3835e0363f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
