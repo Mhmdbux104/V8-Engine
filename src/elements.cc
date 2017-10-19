@@ -3179,6 +3179,74 @@ class TypedElementsAccessor
     }
   }
 
+  template <typename SourceTraits>
+  static void CopyElementsOverlapped(FixedTypedArrayBase* source,
+                                     BackingStore* dest, size_t length,
+                                     uint32_t offset) {
+    typedef typename SourceTraits::ElementType SourceElementType;
+
+    DisallowHeapAllocation no_gc;
+    DCHECK_NE(source->length(), 0);
+
+    FixedTypedArray<SourceTraits>* source_ta =
+        FixedTypedArray<SourceTraits>::cast(source);
+
+    uint32_t source_length = source->length();
+    uint32_t source_element_size = sizeof(SourceElementType);
+    uint32_t dest_element_size = sizeof(ctype);
+
+    // Copy left part.
+
+    // First un-mutated byte after the next write
+    uint8_t* dest_ptr = static_cast<uint8_t*>(dest->DataPtr());
+    dest_ptr += (offset + 1) * dest_element_size;
+
+    // Next read at sourcePtr. We do not care for memory changing before
+    // sourcePtr - we have already copied it.
+    uint8_t* source_ptr = static_cast<uint8_t*>(source->DataPtr());
+
+    uint32_t left_index;
+    for (left_index = 0; left_index < source_length && dest_ptr <= source_ptr;
+         left_index++) {
+      SourceElementType value = source_ta->get_scalar(left_index);
+      dest->set(offset + left_index, dest->from(value));
+
+      dest_ptr += dest_element_size;
+      source_ptr += source_element_size;
+    }
+
+    // Copy right part;
+    // First unmutated byte before the next write
+    dest_ptr = static_cast<uint8_t*>(dest->DataPtr());
+    dest_ptr += (offset + source_length - 1) * dest_element_size;
+
+    // Next read before sourcePtr. We do not care for memory changing after
+    // sourcePtr - we have already copied it.
+    source_ptr = static_cast<uint8_t*>(source->DataPtr());
+    source_ptr += source_length * source_element_size;
+
+    uint32_t right_index;
+    DCHECK_GE(source_length, 1);
+    for (right_index = source_length - 1;
+         right_index > left_index && dest_ptr >= source_ptr; right_index--) {
+      SourceElementType value = source_ta->get_scalar(right_index);
+      dest->set(offset + right_index, dest->from(value));
+
+      dest_ptr -= dest_element_size;
+      source_ptr -= source_element_size;
+    }
+
+    std::vector<SourceElementType> temp(right_index + 1 - left_index);
+
+    for (uint32_t i = left_index; i <= right_index; i++) {
+      temp[i - left_index] = source_ta->get_scalar(i);
+    }
+
+    for (uint32_t i = left_index; i <= right_index; i++) {
+      dest->set(offset + i, dest->from(temp[i - left_index]));
+    }
+  }
+
   static void CopyElementsHandleFromTypedArray(Handle<JSTypedArray> source,
                                                Handle<JSTypedArray> destination,
                                                size_t length, uint32_t offset) {
@@ -3187,10 +3255,10 @@ class TypedElementsAccessor
     // undefined.
     DisallowHeapAllocation no_gc;
 
-    Handle<FixedTypedArrayBase> source_elements(
-        FixedTypedArrayBase::cast(source->elements()));
-    Handle<BackingStore> destination_elements(
-        BackingStore::cast(destination->elements()));
+    FixedTypedArrayBase* source_elements =
+        FixedTypedArrayBase::cast(source->elements());
+    BackingStore* destination_elements =
+        BackingStore::cast(destination->elements());
 
     DCHECK_LE(offset + source->length(), destination->length());
     DCHECK_GE(destination->length(), source->length());
@@ -3206,21 +3274,35 @@ class TypedElementsAccessor
     bool both_are_simple = HasSimpleRepresentation(source_type) &&
                            HasSimpleRepresentation(destination_type);
 
-    // We assume the source and destination don't overlap, even though they
-    // can share the same buffer. This is always true for newly allocated
-    // TypedArrays.
     uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
     uint8_t* dest_data = static_cast<uint8_t*>(destination_elements->DataPtr());
     size_t source_byte_length = NumberToSize(source->byte_length());
     size_t dest_byte_length = NumberToSize(destination->byte_length());
-    CHECK(dest_data + dest_byte_length <= source_data ||
-          source_data + source_byte_length <= dest_data);
 
-    // We can simply copy the backing store if the types are the same, or if
-    // we are converting e.g. Uint8 <-> Int8, as the binary representation
-    // will be the same. This is not the case for floats or clamped Uint8,
-    // which have special conversion operations.
-    if (same_type || (same_size && both_are_simple)) {
+    if ((source_data <= dest_data &&  // If two typed arrays are overlapped
+         source_data + source_byte_length > dest_data) ||
+        (dest_data <= source_data &&
+         dest_data + dest_byte_length > source_data)) {
+      // We do not support overlapping ArrayBuffers
+      DCHECK_EQ(destination_elements->base_pointer(),
+                source_elements->base_pointer());
+      switch (source->GetElementsKind()) {
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)         \
+  case TYPE##_ELEMENTS:                                         \
+    CopyElementsOverlapped<Type##ArrayTraits>(                  \
+        source_elements, destination_elements, length, offset); \
+    break;
+        TYPED_ARRAYS(TYPED_ARRAY_CASE)
+        default:
+          UNREACHABLE();
+          break;
+      }
+#undef TYPED_ARRAY_CASE
+    } else if (same_type || (same_size && both_are_simple)) {
+      // We can simply copy the backing store if the types are the same, or if
+      // we are converting e.g. Uint8 <-> Int8, as the binary representation
+      // will be the same. This is not the case for floats or clamped Uint8,
+      // which have special conversion operations.
       size_t element_size = source->element_size();
       std::memcpy(dest_data + offset * element_size, source_data,
                   length * element_size);
@@ -3228,10 +3310,10 @@ class TypedElementsAccessor
       // We use scalar accessors below to avoid boxing/unboxing, so there are
       // no allocations.
       switch (source->GetElementsKind()) {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)           \
-  case TYPE##_ELEMENTS:                                           \
-    CopyBetweenBackingStores<Type##ArrayTraits>(                  \
-        *source_elements, *destination_elements, length, offset); \
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)         \
+  case TYPE##_ELEMENTS:                                         \
+    CopyBetweenBackingStores<Type##ArrayTraits>(                \
+        source_elements, destination_elements, length, offset); \
     break;
         TYPED_ARRAYS(TYPED_ARRAY_CASE)
         default:
@@ -3367,6 +3449,8 @@ class TypedElementsAccessor
     Handle<JSTypedArray> destination_ta =
         Handle<JSTypedArray>::cast(destination);
     DCHECK_LE(offset + length, destination_ta->length_value());
+
+    if (length == 0) return *isolate->factory()->undefined_value();
 
     // All conversions from TypedArrays can be done without allocation.
     if (source->IsJSTypedArray()) {
