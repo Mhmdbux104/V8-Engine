@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "343557af_6f0e4604",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3815,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-19T14:46:01Z",
+      "side": 1,
+      "message": "No non-const references (style-guide)",
+      "range": {
+        "startLine": 3815,
+        "startChar": 4,
+        "endLine": 3815,
+        "endChar": 18
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68fbc157_87c784b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3822,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-19T14:46:01Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we need this IteratorRecord or need to check whether the fields are valid or not - as far as I can tell we always call BuildGetIteratorRecord with an initialized iterator and uninitialized next register. \n\nPersonally I find this abstraction super confusing and over complicated -\n instead could we just reserve a register for iterator and next VisitYieldStar and initialize them at the start of the function? That seems much more similar to how other visitors work.",
+      "range": {
+        "startLine": 3822,
+        "startChar": 7,
+        "endLine": 3822,
+        "endChar": 33
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e68011c0_a3a6e954",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-19T14:46:01Z",
+      "side": 1,
+      "message": "Why does this need to be a seperate AST node? Can\u0027t it just be desugered in the parser as a CallProperty node with the correct argument list?",
+      "range": {
+        "startLine": 3844,
+        "startChar": 24,
+        "endLine": 3844,
+        "endChar": 41
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
