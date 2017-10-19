@@ -14,6 +14,7 @@
 #include "src/base/platform/platform.h"
 #include "src/code-events.h"
 #include "src/isolate.h"
+#include "src/log-utils.h"
 #include "src/objects.h"
 
 namespace v8 {
@@ -94,6 +95,8 @@ class Ticker;
 class Logger : public CodeEventListener {
  public:
   enum StartEnd { START = 0, END = 1, STAMP = 2 };
+  // The separator is used to write an unescaped "," into the log.
+  static constexpr const LogSeparator kNext = {'c'};
 
   // Acquires resources for logging if the right flags are set.
   bool SetUp(Isolate* isolate);

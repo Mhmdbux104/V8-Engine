@@ -22,7 +22,7 @@ const char* const Log::kLogToConsole = "-";
 FILE* Log::CreateOutputHandle(const char* file_name) {
   // If we're logging anything, we need to open the log file.
   if (!Log::InitLogAtStart()) {
-    reutrn nullptr;
+    return nullptr;
   } else if (strcmp(file_name, kLogToConsole) == 0) {
     return stdout;
   } else if (strcmp(file_name, kLogToTemporaryFile) == 0) {
@@ -51,7 +51,7 @@ Log::Log(Logger* logger, const char* file_name)
   // --prof implies --log-code.
   if (FLAG_prof) FLAG_log_code = true;
 
-  if (output_handle_ == nullptr) {
+  if (output_handle_ != nullptr) {
     Log::MessageBuilder msg(this);
     if (strlen(Version::GetEmbedder()) == 0) {
       msg.Append("v8-version,%d,%d,%d,%d,%d", Version::GetMajor(),
@@ -109,26 +109,6 @@ void Log::MessageBuilder::AppendVA(const char* format, va_list args) {
   AppendStringPart(log_->format_buffer_, length);
 }
 
-
-void Log::MessageBuilder::AppendDoubleQuotedString(const char* string) {
-  OFStream& os = log_->os_;
-  // TODO(cbruni): unify escaping.
-  os << '"';
-  for (const char* p = string; *p != '\0'; p++) {
-    if (*p == '"') os << '\\';
-    os << *p;
-  }
-  os << '"';
-}
-
-void Log::MessageBuilder::AppendDoubleQuotedString(String* string) {
-  OFStream& os = log_->os_;
-  os << '"';
-  // TODO(cbruni): unify escaping.
-  AppendEscapedString(string);
-  os << '"';
-}
-
 void Log::MessageBuilder::Append(String* string) {
   DisallowHeapAllocation no_gc;  // Ensure string stay valid.
   std::unique_ptr<char[]> characters =
@@ -177,26 +157,32 @@ void Log::MessageBuilder::AppendEscapedString(String* str) {
 void Log::MessageBuilder::AppendEscapedString(String* str, int len) {
   DCHECK_LE(len, str->length());
   DisallowHeapAllocation no_gc;  // Ensure string stay valid.
-  OFStream& os = log_->os_;
   // TODO(cbruni): unify escaping.
   for (int i = 0; i < len; i++) {
     uc32 c = str->Get(i);
-    if (c >= 32 && c <= 126) {
-      if (c == '\"') {
-        os << "\"\"";
-      } else if (c == '\\') {
-        os << "\\\\";
-      } else if (c == ',') {
-        os << "\\,";
-      } else {
-        os << static_cast<char>(c);
-      }
-    } else if (c > 0xff) {
-      Append("\\u%04x", c);
+    if (c <= 0xff) {
+      AppendEscapedCharacter(static_cast<char>(c));
     } else {
-      DCHECK(c < 32 || (c > 126 && c <= 0xff));
-      Append("\\x%02x", c);
+      // Escape any non-ascii range character.
+      Append("\\u%04x", c);
     }
+  }
+}
+
+void Log::MessageBuilder::AppendEscapedCharacter(char c) {
+  OFStream& os = log_->os_;
+  // A log entry (separate by commas) cannot contain commas or line-brakes.
+  if (c >= 32 && c <= 126) {
+    if (c == ',') {
+      // Escape commas directly.
+      os << "\x2c";
+    } else {
+      // Directly append any printable ascii character.
+      os << c;
+    }
+  } else {
+    // Escpae any non-printable character.
+    Append("\\x%02x", c);
   }
 }
 
@@ -205,6 +191,49 @@ void Log::MessageBuilder::AppendStringPart(const char* str, int len) {
 }
 
 void Log::MessageBuilder::WriteToLogFile() { log_->os_ << std::endl; }
+
+template <typename T>
+Log::MessageBuilder& Log::MessageBuilder::operator<<(T value) {
+  log_->os_ << value;
+  return *this;
+}
+
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<const char*>(
+    const char* string) {
+  this->AppendEscapedString(string);
+  return *this;
+}
+
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<String*>(String* string) {
+  this->AppendEscapedString(string);
+  return *this;
+}
+
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<Symbol*>(Symbol* symbol) {
+  this->AppendSymbolName(symbol);
+  return *this;
+}
+
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<Name*>(Name* name) {
+  if (name->IsString()) {
+    this->AppendEscapedString(String::cast(name));
+  } else {
+    this->AppendSymbolName(Symbol::cast(name));
+  }
+  return *this;
+}
+
+// The separator adds a raw "," to the log.
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<LogSeparator>(
+    LogSeparator separator) {
+  log_->os_ << separator.value;
+  return *this;
+}
 
 }  // namespace internal
 }  // namespace v8

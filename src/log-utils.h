@@ -20,11 +20,12 @@ namespace internal {
 
 class Logger;
 
+typedef struct { const char value; } LogSeparator;
+
 // Functions and data for performing output of log messages.
 class Log {
-  explicit Log(Logger* log, const char* log_file_name);
-
  public:
+  Log(Logger* log, const char* log_file_name);
   // Disables logging, but preserves acquired resources.
   void stop() { is_stopped_ = true; }
 
@@ -66,10 +67,6 @@ class Log {
     // Append string data to the log message.
     void PRINTF_FORMAT(2, 0) AppendVA(const char* format, va_list args);
 
-    // Append double quoted string to the log message.
-    void AppendDoubleQuotedString(const char* string);
-    void AppendDoubleQuotedString(String* string);
-
     // Append a heap string.
     void Append(String* str);
 
@@ -88,13 +85,13 @@ class Log {
     // limit.
     void AppendEscapedString(String* source);
     void AppendEscapedString(String* source, int len);
+    void AppendEscapedString(const char* string);
+    void AppendEscapedCharacter(const char character);
 
     // Delegate insertion to the underlying {log_}.
+    // All appened srings are escaped to maintain one-line log entries.
     template <typename T>
-    MessageBuilder& operator<<(T value) {
-      log_->os_ << value;
-      return *this;
-    }
+    MessageBuilder& operator<<(T value);
 
     // Finish the current log line an flush the it to the log file.
     void WriteToLogFile();
@@ -136,6 +133,18 @@ class Log {
   friend class Logger;
 };
 
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<LogSeparator>(
+    LogSeparator separator);
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<const char*>(
+    const char* string);
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<String*>(String* string);
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<Symbol*>(Symbol* symbol);
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<Name*>(Name* name);
 
 }  // namespace internal
 }  // namespace v8
