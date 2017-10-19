@@ -33,6 +33,23 @@
       "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4880caf0_a7d50637",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T15:15:50Z",
+      "side": 1,
+      "message": "Why not do this after converting len to uint_len; rather than reading Number()?",
+      "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
