@@ -761,6 +761,9 @@ class PipelineWasmCompilationJob final : public CompilationJob {
 
  private:
   size_t AllocatedMemory() const override;
+  CodeGenerator* code_generator() const override {
+    return pipeline_.data_->code_generator();
+  }
 
   // Temporary regression check while we get the wasm code off the GC heap, and
   // until we decontextualize wasm code.
@@ -857,7 +860,8 @@ void PipelineWasmCompilationJob::ValidateImmovableEmbeddedObjects() const {
     CHECK_NOT_NULL(target);
     bool is_immovable =
         target->IsSmi() || Heap::IsImmovable(HeapObject::cast(target));
-    CHECK(is_immovable);
+    CHECK(is_immovable ||
+          (target->IsCode() && Code::cast(target)->kind() == Code::STUB));
   }
 }
 
