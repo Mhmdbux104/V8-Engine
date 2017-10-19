@@ -20,6 +20,8 @@ namespace internal {
 
 class Logger;
 
+typedef struct { const char value; } LogSeparator;
+
 // Functions and data for performing output of log messages.
 class Log {
   explicit Log(Logger* log, const char* log_file_name);
@@ -66,10 +68,6 @@ class Log {
     // Append string data to the log message.
     void PRINTF_FORMAT(2, 0) AppendVA(const char* format, va_list args);
 
-    // Append double quoted string to the log message.
-    void AppendDoubleQuotedString(const char* string);
-    void AppendDoubleQuotedString(String* string);
-
     // Append a heap string.
     void Append(String* str);
 
@@ -88,8 +86,11 @@ class Log {
     // limit.
     void AppendEscapedString(String* source);
     void AppendEscapedString(String* source, int len);
+    void AppendEscapedString(const char* string);
+    void AppendEscapedCharacter(const char character);
 
     // Delegate insertion to the underlying {log_}.
+    // All appened srings are escaped to maintain one-line log entries.
     template <typename T>
     MessageBuilder& operator<<(T value) {
       log_->os_ << value;
@@ -136,6 +137,24 @@ class Log {
   friend class Logger;
 };
 
+// Specialize << operator for strings. This will make sure all strings added to
+// a log line/entry are properly escaped.
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<LogSeparator*>(
+    LogSeparator* separator);
+
+// Specialize << operator for strings. This will make sure all strings added to
+// a log line/entry are properly escaped.
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<const char*>(
+    const char* string);
+// Specialize for String to be able to directly do: msg << heap_string;
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<String*>(String* string);
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<Symbol*>(Symbol* symbol);
+template <>
+Log::MessageBuilder& Log::MessageBuilder::operator<<<Name*>(Name* name);
 
 }  // namespace internal
 }  // namespace v8

@@ -20,7 +20,6 @@
 #include "src/interpreter/interpreter.h"
 #include "src/libsampler/sampler.h"
 #include "src/log-inl.h"
-#include "src/log-utils.h"
 #include "src/macro-assembler.h"
 #include "src/perf-jit.h"
 #include "src/profiler/profiler-listener.h"
@@ -196,6 +195,13 @@ void CodeEventLogger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   name_buffer_->AppendByte(':');
   name_buffer_->AppendInt(line);
   LogRecordedBuffer(code, shared, name_buffer_->get(), name_buffer_->size());
+}
+
+void CodeEventLogger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
+                                      AbstractCode* code, int args_count) {
+  name_buffer_->Init(tag);
+  name_buffer_->AppendInt(args_count);
+  LogRecordedBuffer(code, nullptr, name_buffer_->get(), name_buffer_->size());
 }
 
 void CodeEventLogger::RegExpCodeCreateEvent(AbstractCode* code,
@@ -719,6 +725,9 @@ void Profiler::Run() {
 // Logger class implementation.
 //
 
+LogSeparator separator = {','};
+Logger::kNext = &separator;
+
 Logger::Logger(Isolate* isolate)
     : isolate_(isolate),
       ticker_(nullptr),
@@ -749,7 +758,7 @@ void Logger::removeCodeEventListener(CodeEventListener* listener) {
 void Logger::ProfilerBeginEvent() {
   if (!log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg << "profiler,\"begin\"," << FLAG_prof_sampling_interval;
+  msg << "profiler" << kNext << "begin" << kNext << FLAG_prof_sampling_interval;
   msg.WriteToLogFile();
 }
 
@@ -762,7 +771,7 @@ void Logger::StringEvent(const char* name, const char* value) {
 void Logger::UncheckedStringEvent(const char* name, const char* value) {
   if (!log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg << name << ",\"" << value << "\"";
+  msg << name << kNext << value;
   msg.WriteToLogFile();
 }
 
@@ -780,7 +789,7 @@ void Logger::IntPtrTEvent(const char* name, intptr_t value) {
 void Logger::UncheckedIntEvent(const char* name, int value) {
   if (!log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg << name << "," << value;
+  msg << name << kNext << value;
   msg.WriteToLogFile();
 }
 
@@ -788,7 +797,8 @@ void Logger::UncheckedIntEvent(const char* name, int value) {
 void Logger::UncheckedIntPtrTEvent(const char* name, intptr_t value) {
   if (!log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg.Append("%s,%" V8PRIdPTR, name, value);
+  msg << name << kNext;
+  msg.Append("%" V8PRIdPTR, name, value);
   msg.WriteToLogFile();
 }
 
@@ -796,7 +806,7 @@ void Logger::UncheckedIntPtrTEvent(const char* name, intptr_t value) {
 void Logger::HandleEvent(const char* name, Object** location) {
   if (!log_->IsEnabled() || !FLAG_log_handles) return;
   Log::MessageBuilder msg(log_);
-  msg << name << "," << static_cast<void*>(location);
+  msg << name << kNext << static_cast<void*>(location);
   msg.WriteToLogFile();
 }
 
@@ -817,7 +827,9 @@ void Logger::ApiEvent(const char* format, ...) {
 
 void Logger::ApiSecurityCheck() {
   if (!log_->IsEnabled() || !FLAG_log_api) return;
-  ApiEvent("api,check-security");
+  Log::MessageBuilder msg(log_);
+  msg << "api" << kNext << "check-security";
+  msg.WriteToLogFile();
 }
 
 void Logger::SharedLibraryEvent(const std::string& library_path,
@@ -825,9 +837,9 @@ void Logger::SharedLibraryEvent(const std::string& library_path,
                                 intptr_t aslr_slide) {
   if (!log_->IsEnabled() || !FLAG_prof_cpp) return;
   Log::MessageBuilder msg(log_);
-  msg << "shared-library,\"" << library_path.c_str() << "\","
-      << reinterpret_cast<void*>(start) << "," << reinterpret_cast<void*>(end)
-      << "," << aslr_slide;
+  msg << "shared-library" << kNext << library_path.c_str() << kNext
+      << reinterpret_cast<void*>(start) << kNext << reinterpret_cast<void*>(end)
+      << kNext << aslr_slide;
   msg.WriteToLogFile();
 }
 
@@ -836,8 +848,8 @@ void Logger::CodeDeoptEvent(Code* code, DeoptKind kind, Address pc,
   if (!log_->IsEnabled()) return;
   Deoptimizer::DeoptInfo info = Deoptimizer::GetDeoptInfo(code, pc);
   Log::MessageBuilder msg(log_);
-  int since_epoch = static_cast<int>(timer_.Elapsed().InMicroseconds());
-  msg << "code-deopt," << since_epoch << "," << code->CodeSize() << ",";
+  msg << "code-deopt" << kNext << timer_.Elapsed().InMicroseconds() << kNext
+      << code->CodeSize() << kNext;
   msg.AppendAddress(code->instruction_start());
 
   // Deoptimization position.
@@ -851,21 +863,20 @@ void Logger::CodeDeoptEvent(Code* code, DeoptKind kind, Address pc,
   } else {
     deopt_location << "<unknown>";
   }
-  msg << "," << inlining_id << "," << script_offset;
+  msg << kNext << inlining_id << kNext << script_offset;
   switch (kind) {
     case kLazy:
-      msg << "\"lazy\",";
+      msg << "lazy" << kNext;
       break;
     case kSoft:
-      msg << "\"soft\",";
+      msg << "soft" << kNext;
       break;
     case kEager:
-      msg << "\"eager\",";
+      msg << "eager" << kNext;
       break;
   }
-  msg.AppendDoubleQuotedString(deopt_location.str().c_str());
-  msg << ",";
-  msg.AppendDoubleQuotedString(DeoptimizeReasonToString(info.deopt_reason));
+  msg << deopt_location.str().c_str() << kNext
+      << DeoptimizeReasonToString(info.deopt_reason);
   msg.WriteToLogFile();
 }
 
@@ -874,8 +885,7 @@ void Logger::CurrentTimeEvent() {
   if (!log_->IsEnabled()) return;
   DCHECK(FLAG_log_internal_timer_events);
   Log::MessageBuilder msg(log_);
-  int since_epoch = static_cast<int>(timer_.Elapsed().InMicroseconds());
-  msg << "current-time," << since_epoch;
+  msg << "current-time" << kNext << timer_.Elapsed().InMicroseconds();
   msg.WriteToLogFile();
 }
 
@@ -893,9 +903,7 @@ void Logger::TimerEvent(Logger::StartEnd se, const char* name) {
     case STAMP:
       msg << "timer-event";
   }
-  int since_epoch = static_cast<int>(timer_.Elapsed().InMicroseconds());
-  msg.AppendDoubleQuotedString(name);
-  msg << "," << since_epoch;
+  msg << name << kNext << timer_.Elapsed().InMicroseconds();
   msg.WriteToLogFile();
 }
 
@@ -922,64 +930,46 @@ void Logger::LeaveExternal(Isolate* isolate) {
 TIMER_EVENTS_LIST(V)
 #undef V
 
-void Logger::ApiNamedPropertyAccess(const char* tag,
-                                    JSObject* holder,
-                                    Object* name) {
+void Logger::ApiNamedPropertyAccess(const char* tag, JSObject* holder,
+                                    Object* property_name) {
   DCHECK(name->IsName());
   if (!log_->IsEnabled() || !FLAG_log_api) return;
-  String* class_name_obj = holder->class_name();
-  std::unique_ptr<char[]> class_name =
-      class_name_obj->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
-  if (name->IsString()) {
-    std::unique_ptr<char[]> property_name =
-        String::cast(name)->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
-    ApiEvent("api,%s,\"%s\",\"%s\"", tag, class_name.get(),
-             property_name.get());
-  } else {
-    Symbol* symbol = Symbol::cast(name);
-    uint32_t hash = symbol->Hash();
-    if (symbol->name()->IsUndefined(symbol->GetIsolate())) {
-      ApiEvent("api,%s,\"%s\",symbol(hash %x)", tag, class_name.get(), hash);
-    } else {
-      std::unique_ptr<char[]> str =
-          String::cast(symbol->name())
-              ->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
-      ApiEvent("api,%s,\"%s\",symbol(\"%s\" hash %x)", tag, class_name.get(),
-               str.get(), hash);
-    }
-  }
+  Log::MessageBuilder msg(log_);
+  msg << "api" << kNext << tag << kNext << holder->class_name() << kNext
+      << Name::cast(property_name);
+  msg.WriteToLogFile();
 }
 
 void Logger::ApiIndexedPropertyAccess(const char* tag,
                                       JSObject* holder,
                                       uint32_t index) {
   if (!log_->IsEnabled() || !FLAG_log_api) return;
-  String* class_name_obj = holder->class_name();
-  std::unique_ptr<char[]> class_name =
-      class_name_obj->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
-  ApiEvent("api,%s,\"%s\",%u", tag, class_name.get(), index);
+  Log::MessageBuilder msg(log_);
+  msg << "api" << kNext << tag << kNext << holder->class_name() << kNext
+      << index;
+  msg.WriteToLogFile();
 }
 
 
 void Logger::ApiObjectAccess(const char* tag, JSObject* object) {
   if (!log_->IsEnabled() || !FLAG_log_api) return;
-  String* class_name_obj = object->class_name();
-  std::unique_ptr<char[]> class_name =
-      class_name_obj->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
-  ApiEvent("api,%s,\"%s\"", tag, class_name.get());
+  Log::MessageBuilder msg(log_);
+  msg << "api" << kNext << tag << kNext << holder->class_name();
+  msg.WriteToLogFile();
 }
 
 
 void Logger::ApiEntryCall(const char* name) {
   if (!log_->IsEnabled() || !FLAG_log_api) return;
-  ApiEvent("api,%s", name);
+  Log::MessageBuilder msg(log_);
+  msg << "api" << kNext << name msg.WriteToLogFile();
 }
 
 
 void Logger::NewEvent(const char* name, void* object, size_t size) {
   if (!log_->IsEnabled() || !FLAG_log) return;
   Log::MessageBuilder msg(log_);
-  msg << "new," << name << "," << object << ","
+  msg << "new" << kNext << name << kNext << object << kNext
       << static_cast<unsigned int>(size);
   msg.WriteToLogFile();
 }
@@ -988,7 +978,7 @@ void Logger::NewEvent(const char* name, void* object, size_t size) {
 void Logger::DeleteEvent(const char* name, void* object) {
   if (!log_->IsEnabled() || !FLAG_log) return;
   Log::MessageBuilder msg(log_);
-  msg << "delete," << name << "," << object;
+  msg << "delete" << kNext << name << kNext << object;
   msg.WriteToLogFile();
 }
 
@@ -997,20 +987,10 @@ void Logger::CallbackEventInternal(const char* prefix, Name* name,
                                    Address entry_point) {
   if (!FLAG_log_code || !log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg << kLogEventsNames[CodeEventListener::CODE_CREATION_EVENT] << ","
-      << kLogEventsNames[CodeEventListener::CALLBACK_TAG] << ",-2,";
-  int timestamp = static_cast<int>(timer_.Elapsed().InMicroseconds());
-  msg << timestamp << ",";
-  msg.AppendAddress(entry_point);
-  if (name->IsString()) {
-    msg << ",1,\"" << prefix;
-    msg.AppendEscapedString(String::cast(name));
-    msg << "\"";
-  } else {
-    Symbol* symbol = Symbol::cast(name);
-    msg << ",1,";
-    msg.AppendSymbolName(symbol);
-  }
+  msg << kLogEventsNames[CodeEventListener::CODE_CREATION_EVENT] << kNext
+      << kLogEventsNames[CodeEventListener::CALLBACK_TAG] << kNext << -2
+      << kNext << timer_.Elapsed().InMicroseconds() << kNext << entry_point
+      << kNext << 1 << kNext << name;
   msg.WriteToLogFile();
 }
 
@@ -1034,12 +1014,11 @@ namespace {
 void AppendCodeCreateHeader(Log::MessageBuilder& msg,
                             CodeEventListener::LogEventsAndTags tag,
                             AbstractCode* code, base::ElapsedTimer* timer) {
-  msg << kLogEventsNames[CodeEventListener::CODE_CREATION_EVENT] << ","
-      << kLogEventsNames[tag] << "," << code->kind();
-  int timestamp = static_cast<int>(timer->Elapsed().InMicroseconds());
-  msg << "," << timestamp << ",";
+  msg << kLogEventsNames[CodeEventListener::CODE_CREATION_EVENT] << kNext
+      << kLogEventsNames[tag] << kNext << code->kind() << kNext
+      << timer_.Elapsed().InMicroseconds() << kNext;
   msg.AppendAddress(code->instruction_start());
-  msg << "," << code->instruction_size() << ",";
+  msg << kNext << code->instruction_size() << kNext;
 }
 
 }  // namespace
@@ -1050,7 +1029,7 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   if (!FLAG_log_code || !log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
   AppendCodeCreateHeader(msg, tag, code, &timer_);
-  msg.AppendDoubleQuotedString(comment);
+  msg << comment;
   msg.WriteToLogFile();
 }
 
@@ -1060,11 +1039,7 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   if (!FLAG_log_code || !log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
   AppendCodeCreateHeader(msg, tag, code, &timer_);
-  if (name->IsString()) {
-    msg.AppendDoubleQuotedString(String::cast(name));
-  } else {
-    msg.AppendSymbolName(Symbol::cast(name));
-  }
+  msg << name;
   msg.WriteToLogFile();
 }
 
@@ -1080,14 +1055,9 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
 
   Log::MessageBuilder msg(log_);
   AppendCodeCreateHeader(msg, tag, code, &timer_);
-  if (name->IsString()) {
-    msg.AppendDoubleQuotedString(String::cast(name));
-  } else {
-    msg.AppendSymbolName(Symbol::cast(name));
-  }
-  msg << ',';
+  msg << name << kNext;
   msg.AppendAddress(shared->address());
-  msg << "," << ComputeMarker(shared, code);
+  msg << kNext << ComputeMarker(shared, code);
   msg.WriteToLogFile();
 }
 
@@ -1103,17 +1073,10 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
 
   Log::MessageBuilder msg(log_);
   AppendCodeCreateHeader(msg, tag, code, &timer_);
-  msg << "\"";
-  msg.AppendEscapedString(shared->DebugName());
-  msg << " ";
-  if (source->IsString()) {
-    msg.AppendEscapedString(String::cast(source));
-  } else {
-    msg.AppendSymbolName(Symbol::cast(source));
-  }
-  msg << ":" << line << ":" << column << "\",";
+  msg << shared->DebugName() << " " source << ":" << line << ":" << column
+      << kNext;
   msg.AppendAddress(shared->address());
-  msg << "," << ComputeMarker(shared, code);
+  msg << kNext << ComputeMarker(shared, code);
   msg.WriteToLogFile();
 
   if (!FLAG_log_source_code) return;
@@ -1131,19 +1094,17 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   Object* source_object = script->source();
   if (source_object->IsString()) {
     String* source_code = String::cast(source_object);
-    msg << "script," << script_id << ",\"";
+    msg << "script" << kNext << script_id << kNext;
 
     // Log the script name.
     if (script->name()->IsString()) {
-      msg.AppendEscapedString(String::cast(script->name()));
-      msg << "\",\"";
+      msg << String::cast(script->name()) << kNext;
     } else {
-      msg << "<unknown>\",\"";
+      msg << "<unknown>" << kNext;
     }
 
-    // Log the source code.
-    msg.AppendEscapedString(source_code);
-    msg << "\"";
+    // Log the source code.A
+    msg << source_code;
     msg.WriteToLogFile();
   }
 
@@ -1168,9 +1129,10 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   //         <function-id> is an index into the <fns> function table
   //   <fns> is the function table encoded as a sequence of strings
   //      S<shared-function-info-address>
-  msg << "code-source-info," << static_cast<void*>(code->instruction_start())
-      << "," << script_id << "," << shared->start_position() << ","
-      << shared->end_position() << ",";
+  msg << "code-source-info" << kNext
+      << static_cast<void*>(code->instruction_start()) << kNext << script_id
+      << kNext << shared->start_position() << kNext << shared->end_position()
+      << kNext;
 
   SourcePositionTableIterator iterator(code->source_position_table());
   bool is_first = true;
@@ -1186,7 +1148,7 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
       hasInlined = true;
     }
   }
-  msg << ",";
+  msg << kNext;
   int maxInlinedId = -1;
   if (hasInlined) {
     PodArray<InliningPosition>* inlining_positions =
@@ -1208,7 +1170,7 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
       }
     }
   }
-  msg << ",";
+  msg << kNext;
   if (hasInlined) {
     DeoptimizationData* deopt_data =
         DeoptimizationData::cast(Code::cast(code)->deoptimization_data());
@@ -1223,16 +1185,24 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   msg.WriteToLogFile();
 }
 
+void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
+                             AbstractCode* code, int args_count) {
+  if (!is_logging_code_events()) return;
+  if (!FLAG_log_code || !log_->IsEnabled()) return;
+  Log::MessageBuilder msg(log_);
+  AppendCodeCreateHeader(msg, tag, code, &timer_);
+  msg << "args_count: " << args_count;
+  msg.WriteToLogFile();
+}
+
 void Logger::CodeDisableOptEvent(AbstractCode* code,
                                  SharedFunctionInfo* shared) {
   if (!is_logging_code_events()) return;
   if (!FLAG_log_code || !log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg << kLogEventsNames[CodeEventListener::CODE_DISABLE_OPT_EVENT] << ",";
-  msg.AppendDoubleQuotedString(shared->DebugName());
-  msg << ",";
-  msg.AppendDoubleQuotedString(
-      GetBailoutReason(shared->disable_optimization_reason()));
+  msg << kLogEventsNames[CodeEventListener::CODE_DISABLE_OPT_EVENT] << kNext
+      << shared->DebugName << kNext
+      << GetBailoutReason(shared->disable_optimization_reason());
   msg.WriteToLogFile();
 }
 
@@ -1240,7 +1210,7 @@ void Logger::CodeDisableOptEvent(AbstractCode* code,
 void Logger::CodeMovingGCEvent() {
   if (!is_logging_code_events()) return;
   if (!log_->IsEnabled() || !FLAG_ll_prof) return;
-  base::OS::SignalCodeMovingGC();
+  base::OS::SignalCodeMovingGC(GetRandomMmapAddr());
 }
 
 void Logger::RegExpCodeCreateEvent(AbstractCode* code, String* source) {
@@ -1248,9 +1218,7 @@ void Logger::RegExpCodeCreateEvent(AbstractCode* code, String* source) {
   if (!FLAG_log_code || !log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
   AppendCodeCreateHeader(msg, CodeEventListener::REG_EXP_TAG, code, &timer_);
-  msg << '"';
   msg.AppendDetailed(source, false);
-  msg << '"';
   msg.WriteToLogFile();
 }
 
@@ -1282,9 +1250,8 @@ void Logger::CodeLinePosInfoRecordEvent(AbstractCode* code,
 void Logger::CodeNameEvent(Address addr, int pos, const char* code_name) {
   if (code_name == nullptr) return;  // Not a code object.
   Log::MessageBuilder msg(log_);
-  msg << kLogEventsNames[CodeEventListener::SNAPSHOT_CODE_NAME_EVENT] << ","
-      << pos;
-  msg.AppendDoubleQuotedString(code_name);
+  msg << kLogEventsNames[CodeEventListener::SNAPSHOT_CODE_NAME_EVENT] << kNext
+      << pos << kNext << code_name;
   msg.WriteToLogFile();
 }
 
@@ -1298,9 +1265,9 @@ void Logger::MoveEventInternal(CodeEventListener::LogEventsAndTags event,
                                Address from, Address to) {
   if (!FLAG_log_code || !log_->IsEnabled()) return;
   Log::MessageBuilder msg(log_);
-  msg << kLogEventsNames[event] << ",";
+  msg << kLogEventsNames[event] << kNext;
   msg.AppendAddress(from);
-  msg << ",";
+  msg << kNext;
   msg.AppendAddress(to);
   msg.WriteToLogFile();
 }
@@ -1309,11 +1276,11 @@ void Logger::MoveEventInternal(CodeEventListener::LogEventsAndTags event,
 void Logger::ResourceEvent(const char* name, const char* tag) {
   if (!log_->IsEnabled() || !FLAG_log) return;
   Log::MessageBuilder msg(log_);
-  msg << name << "," << tag << ",";
+  msg << name << kNext << tag << kNexy;
 
   uint32_t sec, usec;
   if (base::OS::GetUserTime(&sec, &usec) != -1) {
-    msg << sec << "," << usec << ",";
+    msg << sec << kNext << usec << kNext;
   }
   msg.Append("%.0f", V8::GetCurrentPlatform()->CurrentClockTimeMillis());
   msg.WriteToLogFile();
@@ -1326,12 +1293,7 @@ void Logger::SuspectReadEvent(Name* name, Object* obj) {
   String* class_name = obj->IsJSObject()
                        ? JSObject::cast(obj)->class_name()
                        : isolate_->heap()->empty_string();
-  msg << "suspect-read," << class_name << ",";
-  if (name->IsString()) {
-    msg.AppendDoubleQuotedString(String::cast(name));
-  } else {
-    msg.AppendSymbolName(Symbol::cast(name));
-  }
+  msg << "suspect-read" << kNext << class_name << kNext << name;
   msg.WriteToLogFile();
 }
 
@@ -1341,7 +1303,7 @@ void Logger::HeapSampleBeginEvent(const char* space, const char* kind) {
   Log::MessageBuilder msg(log_);
   // Using non-relative system time in order to be able to synchronize with
   // external memory profiling events (e.g. DOM memory size).
-  msg << "heap-sample-begin,\"" << space << "\",\"" << kind << "\",";
+  msg << "heap-sample-begin" << kNext << space << kNext << kind << kNext;
   msg.Append("%.0f", V8::GetCurrentPlatform()->CurrentClockTimeMillis());
   msg.WriteToLogFile();
 }
@@ -1350,7 +1312,7 @@ void Logger::HeapSampleBeginEvent(const char* space, const char* kind) {
 void Logger::HeapSampleEndEvent(const char* space, const char* kind) {
   if (!log_->IsEnabled() || !FLAG_log_gc) return;
   Log::MessageBuilder msg(log_);
-  msg << "heap-sample-end,\"" << space << "\",\"" << kind << "\"";
+  msg << "heap-sample-end" << kNext << space << kNext << kind;
   msg.WriteToLogFile();
 }
 
@@ -1358,7 +1320,8 @@ void Logger::HeapSampleEndEvent(const char* space, const char* kind) {
 void Logger::HeapSampleItemEvent(const char* type, int number, int bytes) {
   if (!log_->IsEnabled() || !FLAG_log_gc) return;
   Log::MessageBuilder msg(log_);
-  msg << "heap-sample-item,\"" << type << "\"," << number << "," << bytes;
+  msg << "heap-sample-item" << kNext << type << kNext << number << kNext
+      << bytes;
   msg.WriteToLogFile();
 }
 
@@ -1368,8 +1331,7 @@ void Logger::RuntimeCallTimerEvent() {
   RuntimeCallCounter* counter = stats->current_counter();
   if (counter == nullptr) return;
   Log::MessageBuilder msg(log_);
-  msg << "active-runtime-timer,";
-  msg.AppendDoubleQuotedString(counter->name());
+  msg << "active-runtime-timer" << kNext << counter->name();
   msg.WriteToLogFile();
 }
 
@@ -1380,20 +1342,21 @@ void Logger::TickEvent(v8::TickSample* sample, bool overflow) {
     RuntimeCallTimerEvent();
   }
   Log::MessageBuilder msg(log_);
-  msg << kLogEventsNames[CodeEventListener::TICK_EVENT] << ','
-      << reinterpret_cast<void*>(sample->pc) << ','
-      << static_cast<int>(timer_.Elapsed().InMicroseconds());
+  msg << kLogEventsNames[CodeEventListener::TICK_EVENT] << kNext
+      << reinterpret_cast<void*>(sample->pc) << kNext
+      << timer_.Elapsed().InMicroseconds();
   if (sample->has_external_callback) {
-    msg << ",1," << reinterpret_cast<void*>(sample->external_callback_entry);
+    msg << kNext << 1 << kNext
+        << reinterpret_cast<void*>(sample->external_callback_entry);
   } else {
-    msg << ",0," << reinterpret_cast<void*>(sample->tos);
+    msg << kNext << 0 << kNext << reinterpret_cast<void*>(sample->tos);
   }
-  msg << ',' << static_cast<int>(sample->state);
+  msg << knext << static_cast<int>(sample->state);
   if (overflow) {
-    msg << ",overflow";
+    msg << kNext << "overflow";
   }
   for (unsigned i = 0; i < sample->frames_count; ++i) {
-    msg << ',' << reinterpret_cast<void*>(sample->stack[i]);
+    msg << kNext << reinterpret_cast<void*>(sample->stack[i]);
   }
   msg.WriteToLogFile();
 }
@@ -1405,10 +1368,10 @@ void Logger::ICEvent(const char* type, bool keyed, const Address pc, int line,
   if (!log_->IsEnabled() || !FLAG_trace_ic) return;
   Log::MessageBuilder msg(log_);
   if (keyed) msg << "Keyed";
-  msg << type << ",";
+  msg << type << kNext;
   msg.AppendAddress(pc);
-  msg << "," << line << "," << column << "," << old_state << "," << new_state
-      << "," << reinterpret_cast<void*>(map) << ",";
+  msg << kNext << line << kNext << column << kNext << old_state << kNext
+      << new_state << kNext << reinterpret_cast<void*>(map) << kNext;
   if (key->IsSmi()) {
     msg << Smi::ToInt(key);
   } else if (key->IsNumber()) {
@@ -1418,9 +1381,9 @@ void Logger::ICEvent(const char* type, bool keyed, const Address pc, int line,
   } else if (key->IsSymbol()) {
     msg.AppendSymbolName(Symbol::cast(key));
   }
-  msg << "," << modifier << ",";
+  msg << kNext << modifier << kNext;
   if (slow_stub_reason != nullptr) {
-    msg.AppendDoubleQuotedString(slow_stub_reason);
+    msg << slow_stub_reason;
   }
   msg.WriteToLogFile();
 }
