@@ -185,13 +185,14 @@ Reduction DeadCodeElimination::ReduceNode(Node* node) {
   DCHECK(!IrOpcode::IsGraphTerminator(node->opcode()));
   int const effect_input_count = node->op()->EffectInputCount();
   int const control_input_count = node->op()->ControlInputCount();
-  if (control_input_count == 0 && effect_input_count == 0) {
-    return ReducePureNode(node);
-  }
   DCHECK_LE(control_input_count, 1);
   if (control_input_count == 1) {
     Reduction reduction = PropagateDeadControl(node);
     if (reduction.Changed()) return reduction;
+  }
+  if (effect_input_count == 0 &&
+      (control_input_count == 0 || node->op()->ControlOutputCount() == 0)) {
+    return ReducePureNode(node);
   }
   if (effect_input_count > 0) {
     return ReduceEffectNode(node);
@@ -212,7 +213,6 @@ Reduction DeadCodeElimination::ReducePhi(Node* node) {
 
 Reduction DeadCodeElimination::ReducePureNode(Node* node) {
   DCHECK_EQ(0, node->op()->EffectInputCount());
-  DCHECK_EQ(0, node->op()->ControlInputCount());
   int input_count = node->op()->ValueInputCount();
   for (int i = 0; i < input_count; ++i) {
     Node* input = NodeProperties::GetValueInput(node, i);
