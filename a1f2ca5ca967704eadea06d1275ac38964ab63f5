@@ -16,6 +16,24 @@
       "revId": "a1f2ca5ca967704eadea06d1275ac38964ab63f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d16d7a7_424d635d",
+        "filename": "src/builtins/builtins-string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-10-19T13:02:20Z",
+      "side": 1,
+      "message": "Done. Thanks, this did simplify things a bit: https://chromium-review.googlesource.com/c/v8/v8/+/727723/1..2/src/builtins/builtins-string.cc",
+      "parentUuid": "a1b72092_7f9718a1",
+      "revId": "a1f2ca5ca967704eadea06d1275ac38964ab63f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
