@@ -629,6 +629,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     bool sweeping_in_progress() const { return sweeping_in_progress_; }
 
     void AddPage(AllocationSpace space, Page* page);
+    void AddPageWithoutAccounting(AllocationSpace space, Page* page);
 
     int ParallelSweepSpace(AllocationSpace identity, int required_freed_bytes,
                            int max_pages = 0);
@@ -646,6 +647,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
     void AddSweptPageSafe(PagedSpace* space, Page* page);
     Page* GetSweptPageSafe(PagedSpace* space);
+    Page* GetSweepingPageSafe(AllocationSpace space);
 
    private:
     class SweeperTask;
@@ -671,8 +673,6 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     void SweepSpaceFromTask(AllocationSpace identity);
 
     void AbortAndWaitForTasks();
-
-    Page* GetSweepingPageSafe(AllocationSpace space);
 
     void PrepareToBeSweptPage(AllocationSpace space, Page* page);
 
