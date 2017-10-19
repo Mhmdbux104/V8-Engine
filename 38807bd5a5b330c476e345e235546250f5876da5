@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8927cda_55f6af9c",
+        "filename": "src/log-utils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-19T22:26:04Z",
+      "side": 1,
+      "message": "No need for explicit with a 2-arg constructor.\n\nWhy did this move to the top of the class? Can\u0027t it still just be down below the \"private:\" label?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "38807bd5a5b330c476e345e235546250f5876da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
