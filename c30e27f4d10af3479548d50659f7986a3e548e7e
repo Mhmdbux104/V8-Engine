@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc2e62fb_441c3e2b",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-19T13:13:25Z",
+      "side": 1,
+      "message": "Can you rename to offset_number or something similar? I get that this is contained in a small scope so the name \u0027num\u0027 isn\u0027t too bad here, but it would still be easier to read.",
+      "revId": "c30e27f4d10af3479548d50659f7986a3e548e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033089c9_135b28f0",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-19T13:13:25Z",
+      "side": 1,
+      "message": "Please put the body of the if in braces {}",
+      "range": {
+        "startLine": 340,
+        "startChar": 6,
+        "endLine": 340,
+        "endChar": 52
+      },
+      "revId": "c30e27f4d10af3479548d50659f7986a3e548e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9705d016_f0a1064d",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3315,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-19T13:13:25Z",
+      "side": 1,
+      "message": "Couldn\u0027t we just send the overlapping case through this call? CopyBetweenBackingStores should already properly handle overlapping cases. It might not be as fast but at least we wouldn\u0027t need all of the code in CopyElementsOverlapped. What do you think?",
+      "range": {
+        "startLine": 3315,
+        "startChar": 4,
+        "endLine": 3315,
+        "endChar": 28
+      },
+      "revId": "c30e27f4d10af3479548d50659f7986a3e548e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
