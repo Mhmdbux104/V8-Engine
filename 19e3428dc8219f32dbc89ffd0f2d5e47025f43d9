@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a28793_4e2603a0",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-19T00:51:04Z",
+      "side": 1,
+      "message": "Was this just a style change? If so, I actually prefer the previous style. If it doesn\u0027t all fit on one line, for whatever reason, we prefer to surround the body with { }. But in this case, seems like you could just avoid touching this file in this patch.\n\nBut is this check necessary at all? It looks like `new GlobalDate(...)` will already throw if passed something non-finite. Same question below.",
+      "revId": "19e3428dc8219f32dbc89ffd0f2d5e47025f43d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
