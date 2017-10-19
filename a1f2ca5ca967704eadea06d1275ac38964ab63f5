@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1b72092_7f9718a1",
+        "filename": "src/builtins/builtins-string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-19T07:05:49Z",
+      "side": 1,
+      "message": "I\u0027d suggest using IncrementalStringBuilder for this loop, that should make things much simpler.",
+      "revId": "a1f2ca5ca967704eadea06d1275ac38964ab63f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
