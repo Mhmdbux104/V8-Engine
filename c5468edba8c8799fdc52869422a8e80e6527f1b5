@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "1f748b39_15ad538a",
+        "filename": "src/compiler/wasm-baseline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-19T12:15:00Z",
+      "side": 1,
+      "message": "I would rather not rely on a very specific C++ compiler optimization. That just exposes potential performance cliffs. How about a table lookup for the emit function?",
+      "parentUuid": "4b3102e6_293b64d9",
+      "revId": "c5468edba8c8799fdc52869422a8e80e6527f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dbf9f3c_eddf84e8",
         "filename": "src/compiler/wasm-baseline.cc",
         "patchSetId": 1
