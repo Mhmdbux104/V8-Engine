@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c7fb56c_4c3a0324",
+        "filename": "test/intl/date-format/invalid-time.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-10-19T07:33:42Z",
+      "side": 1,
+      "message": "With PS #10, this does not seem to trigger an assertion in ICU any more. \n|date_value| seems normal (obtained from Date.now()) instead of being NaN.  \n\nI\u0027ll change the tests below accordingly.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "ebb7d699b01d7c6e1445ffeb9843e49d4356ca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

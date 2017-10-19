@@ -34,6 +34,24 @@
       "revId": "19e3428dc8219f32dbc89ffd0f2d5e47025f43d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3918ac_458d2e11",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-10-19T07:33:42Z",
+      "side": 1,
+      "message": "I think GlobalDate() only checks for Infinity/-Infinity, but NaN is passed through because NaN is allowed for Date. \n\nAnyway, |formatDate| and Runtime_InternalDateFormat go through unnecessary conversions (number -\u003edate -\u003e number again).  \n\nI streamlined it by not converting Number to Date before calling %InternalDateFormat.",
+      "parentUuid": "0291a457_2eb2d193",
+      "revId": "19e3428dc8219f32dbc89ffd0f2d5e47025f43d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
