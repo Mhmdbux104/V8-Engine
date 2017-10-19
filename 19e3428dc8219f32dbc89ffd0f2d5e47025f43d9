@@ -16,6 +16,24 @@
       "revId": "19e3428dc8219f32dbc89ffd0f2d5e47025f43d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0291a457_2eb2d193",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-10-19T05:20:51Z",
+      "side": 1,
+      "message": "I didn\u0027t mean to change the style.(I added a condition that turned out to be unnecessary \nbefore dropping it again). I\u0027ll go back to the old style. \n\nAs for the need for the check, I didn\u0027t realize that. I\u0027ll try without this check.",
+      "parentUuid": "97a28793_4e2603a0",
+      "revId": "19e3428dc8219f32dbc89ffd0f2d5e47025f43d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
