@@ -16,6 +16,70 @@
       "revId": "caed982413e9b1fd96f38a9d54ed6e30075f733a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7bfc7c_75a496ef",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-19T11:58:48Z",
+      "side": 1,
+      "message": "Let\u0027s add a CSA_ASSERT that we don\u0027t hit the native context (native_context_map) - we should never reach that if there is a module context.",
+      "parentUuid": "1e70a0d9_561ac230",
+      "revId": "caed982413e9b1fd96f38a9d54ed6e30075f733a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d064beba_edc49267",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-19T11:58:48Z",
+      "side": 1,
+      "message": "Let\u0027s avoid making this too generic (since it already requires that there is definitely a context with that map in the chain otherwise we will crash) - let\u0027s just call it GetModuleContext and add a comment in the header that calling this is only valid if there is definitely a module context in the chain.\n\nAlso, I realize this is here since it\u0027s similar to GetContextAtDepth, but I think it should live in code-stub-assembler.cc instead.",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 45
+      },
+      "revId": "caed982413e9b1fd96f38a9d54ed6e30075f733a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d641ac7_863e9992",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-19T11:58:48Z",
+      "side": 1,
+      "message": "nit - fullstop",
+      "range": {
+        "startLine": 198,
+        "startChar": 52,
+        "endLine": 198,
+        "endChar": 55
+      },
+      "revId": "caed982413e9b1fd96f38a9d54ed6e30075f733a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
