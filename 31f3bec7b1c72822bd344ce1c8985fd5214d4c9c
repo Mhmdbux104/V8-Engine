@@ -104,6 +104,23 @@
       "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48b3d8d1_ca860235",
+        "filename": "src/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-19T14:59:01Z",
+      "side": 1,
+      "message": "Note that this will generate 9x9 (adding probably 150ish kb to the chrome binary...) copies of this function. We have to be careful not to templatize this much code in the typed array elements accessors...\n\nIt would likely be better to use the very tight helper function above as two-way templatized copy routine, but keep everything else only 1-way templatized.\n\nThe simplest way is probably to get rid of all the super-optimized handling below, and do what the spec does: copy the source entirely into a helper buffer (already converted to target kind), and then copy that into the target using memcpy. You\u0027ll need to modify the helper above to be able to write into a buffer that\u0027s not a typed array; but simply \"ctype tmp[length]\". You\u0027ll need to templatize the method to inline the correct ::from.\n\n... or we keep the code similar to what we had before and only templatize for the target, not the source. Does perf of overlapping buffers really matter this much?",
+      "revId": "31f3bec7b1c72822bd344ce1c8985fd5214d4c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
