@@ -22,6 +22,30 @@
       "revId": "9ef4bdc459b8e87104ab720605db981e17b48187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108ed304_ed4ac49c",
+        "filename": "src/snapshot/builtin-serializer-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-19T08:43:10Z",
+      "side": 1,
+      "message": "Yeah exactly, we need a unique aligned offset to plug into the BackReference system used by the serializer.\n\nIt\u0027s a bit of a hack, but IMO cleaner than pretending that we actually care about things like chunk size limits.\n\nSee DefaultSerializerAllocator::Allocate for the implementation where chunks actually matter.",
+      "parentUuid": "3140693c_54e660f7",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "9ef4bdc459b8e87104ab720605db981e17b48187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
