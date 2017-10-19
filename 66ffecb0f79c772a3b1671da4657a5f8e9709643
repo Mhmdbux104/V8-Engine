@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68600c23_c425ebf6",
+        "filename": "src/ast/ast-numbering.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: Comment no longer applies.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "66ffecb0f79c772a3b1671da4657a5f8e9709643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3a416e_2a15035e",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: The buffer (and the below PrintIndented) seems to no longer be needed.",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1011,
+        "endChar": 32
+      },
+      "revId": "66ffecb0f79c772a3b1671da4657a5f8e9709643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3c58e6_ce49d3ce",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1029,
+        "endChar": 32
+      },
+      "revId": "66ffecb0f79c772a3b1671da4657a5f8e9709643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3f675c_4a8e704b",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-19T14:35:28Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1074,
+        "startChar": 2,
+        "endLine": 1074,
+        "endChar": 32
+      },
+      "revId": "66ffecb0f79c772a3b1671da4657a5f8e9709643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ba015d_e021c6ed",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-19T14:35:28Z",
+      "side": 1,
+      "message": "Please double-check with Igor (if you haven\u0027t done so already) that it is OK to turn this form a CHECK into a DCHECK.",
+      "range": {
+        "startLine": 696,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 11
+      },
+      "revId": "66ffecb0f79c772a3b1671da4657a5f8e9709643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
