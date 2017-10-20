@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bc97123_6e240714",
+        "filename": "gypfiles/run-tests-legacy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-20T09:30:40Z",
+      "side": 1,
+      "message": "This ports code back that was removed in:\nhttps://chromium.googlesource.com/v8/v8/+/f5c6daf186cb4c5865ce3c8518fe67da660a8622",
+      "revId": "5b3e9d224b34ea65369f182db611065993c4c647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d4be49_16243726",
+        "filename": "src/v8.gyp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-20T09:30:40Z",
+      "side": 1,
+      "message": "We\u0027re only interested in the target version since we dump the config how we build with the target toolchain.",
+      "range": {
+        "startLine": 45,
+        "startChar": 65,
+        "endLine": 45,
+        "endChar": 72
+      },
+      "revId": "5b3e9d224b34ea65369f182db611065993c4c647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
