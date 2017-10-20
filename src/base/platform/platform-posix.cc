@@ -134,7 +134,9 @@ void OS::Guard(void* address, const size_t size) {
   DWORD oldprotect;
   VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 #else
-  mprotect(address, size, PROT_NONE);
+  const int result = mprotect(address, size, PROT_NONE);
+  USE(result);
+  DCHECK_EQ(result, 0);
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
