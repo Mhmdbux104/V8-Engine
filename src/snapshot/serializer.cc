@@ -383,19 +383,31 @@ int32_t Serializer<AllocatorT>::ObjectSerializer::SerializeBackingStore(
   return static_cast<int32_t>(reference.off_heap_backing_store_index());
 }
 
-// When a JSArrayBuffer is neutered, the FixedTypedArray that points to the
+// When a JSArrayBuffer is neutered, the JSTypedArray that points to the
 // same backing store does not know anything about it. This fixup step finds
-// neutered TypedArrays and clears the values in the FixedTypedArray so that
+// neutered TypedArrays and clears the values in the JSTypedArray so that
 // we don't try to serialize the now invalid backing store.
 template <class AllocatorT>
 void Serializer<AllocatorT>::ObjectSerializer::FixupIfNeutered() {
   JSTypedArray* array = JSTypedArray::cast(object_);
   if (!array->WasNeutered()) return;
 
-  FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(array->elements());
-  DCHECK_NULL(fta->base_pointer());
-  fta->set_external_pointer(Smi::kZero);
-  fta->set_length(0);
+  array->set_data_pointer(Smi::kZero);
+}
+
+template <class AllocatorT>
+void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBufferView() {
+  JSArrayBufferView* view = JSArrayBufferView::cast(object_);
+  void* data_pointer = view->data_pointer();
+
+  CHECK(view->byte_length()->IsSmi());
+  int32_t byte_length = NumberToInt32(view->byte_length());
+
+  if (byte_length > 0) {
+    int32_t ref = SerializeBackingStore(data_pointer, byte_length);
+    view->set_data_pointer(Smi::FromInt(ref));
+  }
+  SerializeObject();
 }
 
 template <class AllocatorT>
@@ -411,26 +423,6 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBuffer() {
   if (backing_store != nullptr) {
     int32_t ref = SerializeBackingStore(backing_store, byte_length);
     buffer->set_backing_store(Smi::FromInt(ref));
-  }
-  SerializeObject();
-}
-
-template <class AllocatorT>
-void Serializer<AllocatorT>::ObjectSerializer::SerializeFixedTypedArray() {
-  FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(object_);
-  void* backing_store = fta->DataPtr();
-  // We cannot store byte_length larger than Smi range in the snapshot.
-  CHECK_LT(fta->ByteLength(), Smi::kMaxValue);
-  int32_t byte_length = static_cast<int32_t>(fta->ByteLength());
-
-  // The heap contains empty FixedTypedArrays for each type, with a byte_length
-  // of 0 (e.g. empty_fixed_uint8_array). These look like they are are 'on-heap'
-  // but have no data to copy, so we skip the backing store here.
-
-  // The embedder-allocated backing store only exists for the off-heap case.
-  if (byte_length > 0 && fta->base_pointer() == nullptr) {
-    int32_t ref = SerializeBackingStore(backing_store, byte_length);
-    fta->set_external_pointer(Smi::FromInt(ref));
   }
   SerializeObject();
 }
@@ -565,12 +557,12 @@ void Serializer<AllocatorT>::ObjectSerializer::Serialize() {
   if (object_->IsJSTypedArray()) {
     FixupIfNeutered();
   }
-  if (object_->IsJSArrayBuffer()) {
-    SerializeJSArrayBuffer();
+  if (object_->IsJSArrayBufferView()) {
+    SerializeJSArrayBufferView();
     return;
   }
-  if (object_->IsFixedTypedArrayBase()) {
-    SerializeFixedTypedArray();
+  if (object_->IsJSArrayBuffer()) {
+    SerializeJSArrayBuffer();
     return;
   }
 

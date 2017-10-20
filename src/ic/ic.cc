@@ -1813,6 +1813,8 @@ bool IsOutOfBoundsAccess(Handle<JSObject> receiver, uint32_t index) {
   uint32_t length = 0;
   if (receiver->IsJSArray()) {
     JSArray::cast(*receiver)->length()->ToArrayLength(&length);
+  } else if (receiver->IsJSTypedArray()) {
+    length = JSTypedArray::cast(*receiver)->length_value();
   } else {
     length = static_cast<uint32_t>(receiver->elements()->length());
   }

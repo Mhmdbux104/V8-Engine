@@ -183,24 +183,19 @@ HeapObject* Deserializer<AllocatorT>::PostProcessNewObject(HeapObject* obj,
     isolate_->heap()->RegisterExternalString(string);
   } else if (obj->IsJSArrayBuffer()) {
     JSArrayBuffer* buffer = JSArrayBuffer::cast(obj);
-    // Only fixup for the off-heap case.
-    if (buffer->backing_store() != nullptr) {
-      Smi* store_index = reinterpret_cast<Smi*>(buffer->backing_store());
-      void* backing_store = off_heap_backing_stores_[store_index->value()];
+    Smi* store_index = reinterpret_cast<Smi*>(buffer->backing_store());
+    void* backing_store = off_heap_backing_stores_[store_index->value()];
 
-      buffer->set_backing_store(backing_store);
-      buffer->set_allocation_base(backing_store);
-      isolate_->heap()->RegisterNewArrayBuffer(buffer);
-    }
-  } else if (obj->IsFixedTypedArrayBase()) {
-    FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(obj);
-    // Only fixup for the off-heap case.
-    if (fta->base_pointer() == nullptr) {
-      Smi* store_index = reinterpret_cast<Smi*>(fta->external_pointer());
-      void* backing_store = off_heap_backing_stores_[store_index->value()];
+    buffer->set_backing_store(backing_store);
+    buffer->set_allocation_base(backing_store);
+    isolate_->heap()->RegisterNewArrayBuffer(buffer);
 
-      fta->set_external_pointer(backing_store);
-    }
+  } else if (obj->IsJSArrayBufferView()) {
+    JSArrayBufferView* view = JSArrayBufferView::cast(obj);
+    Smi* store_index = reinterpret_cast<Smi*>(view->data_pointer());
+    void* backing_store = off_heap_backing_stores_[store_index->value()];
+
+    view->set_data_pointer(backing_store);
   }
   if (FLAG_rehash_snapshot && can_rehash_ && !deserializing_user_code()) {
     if (obj->IsString()) {
