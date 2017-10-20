@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd2a4f8e_1119dbb3",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6302,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T08:38:16Z",
+      "side": 1,
+      "message": "Would this static assert make more sense in the definition of Float64?",
+      "revId": "262fdeda13824fd701c5f736a7198b88f7f5da63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a2f817_3a93887a",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6701,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T08:38:16Z",
+      "side": 1,
+      "message": "Here too, for Float32.",
+      "revId": "262fdeda13824fd701c5f736a7198b88f7f5da63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
