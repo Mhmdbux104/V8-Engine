@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1e3e6cc_23c1a013",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T11:27:40Z",
+      "side": 1,
+      "message": "This should probably be called \"auto args\", since its the arguments, not the formal parameters.",
+      "revId": "e964c994c8551a8a761b03ea8f8cb672afc8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "770a73f3_50d1d61b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T11:27:40Z",
+      "side": 1,
+      "message": "Actually, though it may be uglier, I think we can make this super-cheap (and inlinable) if we preallocate one std::vector in the decoder and reuse it for all PopArgs() calls. That doesn\u0027t fill me with pride, but then we can put the fast path in this function and mark it inline.",
+      "revId": "e964c994c8551a8a761b03ea8f8cb672afc8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ddc5d0_7edad202",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T11:27:40Z",
+      "side": 1,
+      "message": "Probably makes sense to rename this macro, since IIRC I originally used it only for two types (thus the _TT suffix).",
+      "revId": "e964c994c8551a8a761b03ea8f8cb672afc8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
