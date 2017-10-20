@@ -636,6 +636,10 @@ function TestTypedArraySet() {
   };
   assertThrows(() => Int8Array.prototype.set.call(1, tmp), TypeError);
   assertThrows(() => Int8Array.prototype.set.call([], tmp), TypeError);
+
+  // Check integer overflows
+  var a121 = new Int8Array(10);
+  a121.set({length: 0xffffffff}, 10);
 }
 
 TestTypedArraySet();
