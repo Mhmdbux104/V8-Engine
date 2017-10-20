@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7eca0b6_b211c161",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-20T11:26:06Z",
+      "side": 1,
+      "message": "What about using TryToName?",
+      "revId": "5c95f1856c18c2506b8d8074c8dbf809253a3585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
