@@ -903,6 +903,12 @@ enum CompareResult {
   NOT_EQUAL = GREATER
 };
 
+enum class RelationalComparisonMode {
+  kLessThan,
+  kLessThanOrEqual,
+  kGreaterThan,
+  kGreaterThanOrEqual
+};
 
 // Result of an abstract relational comparison of x and y, implemented according
 // to ES6 section 7.2.11 Abstract Relational Comparison.
