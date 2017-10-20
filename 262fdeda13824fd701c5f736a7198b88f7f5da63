@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1b330232_d6057a9f",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6302,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T08:47:13Z",
+      "side": 1,
+      "message": "Ah, I see. In that case I would recommend adding a method to Float64 to get the address of the actual storage, so that we don\u0027t rely on the layout of the underlying class (which AFAICT would be UB).",
+      "parentUuid": "9f9e1871_2f2fc5cb",
+      "revId": "262fdeda13824fd701c5f736a7198b88f7f5da63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57a2f817_3a93887a",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 4
