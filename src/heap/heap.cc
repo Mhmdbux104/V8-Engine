@@ -5163,7 +5163,16 @@ size_t Heap::CalculateOldGenerationAllocationLimit(double factor,
   limit += new_space_->Capacity();
   uint64_t halfway_to_the_max =
       (static_cast<uint64_t>(old_gen_size) + max_old_generation_size_) / 2;
-  return static_cast<size_t>(Min(limit, halfway_to_the_max));
+  limit = static_cast<size_t>(Min(limit, halfway_to_the_max));
+
+  if (FLAG_stress_old_generation_allocation_limit > 0 &&
+      limit > old_generation_allocation_limit_) {
+    uint64_t diff = limit - old_generation_allocation_limit_;
+    limit = old_generation_allocation_limit_ +
+            diff * FLAG_stress_old_generation_allocation_limit / 100;
+  }
+
+  return limit;
 }
 
 size_t Heap::MinimumAllocationLimitGrowingStep() {
