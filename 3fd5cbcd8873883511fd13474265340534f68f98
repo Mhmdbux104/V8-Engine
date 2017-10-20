@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "078d9e51_2547c24c",
+        "filename": "src/boxed-float.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-20T13:56:19Z",
+      "side": 1,
+      "message": "I am not convinced that a user of Float32 would expect a bitwise equality check and not a floating point equality check. E.g. with this implementation, 0.0 !\u003d -0.0.",
+      "revId": "3fd5cbcd8873883511fd13474265340534f68f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
