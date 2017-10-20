@@ -93,6 +93,18 @@ struct has_output_operator {
   static constexpr bool value = sizeof(__check_operator(ptr_t{nullptr})) == 1;
 };
 
+// Fold all arguments from left to right with a given function. The arguments
+// must be of types (a, b...) and the function must have signature (a,b)->a.
+template <typename Func, typename T>
+constexpr T fold(Func func, T&& first) {
+  return std::forward<T>(first);
+}
+template <typename Func, typename T1, typename T2, typename... Ts>
+constexpr T1 fold(Func func, T1&& first, T2&& second, Ts&&... more) {
+  return fold(func, func(std::forward<T1>(first), std::forward<T2>(second)),
+              std::forward<Ts>(more)...);
+}
+
 }  // namespace base
 }  // namespace v8
 
