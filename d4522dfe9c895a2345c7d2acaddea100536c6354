@@ -22,6 +22,30 @@
       "revId": "d4522dfe9c895a2345c7d2acaddea100536c6354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6aa06da_f305900b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-20T12:19:21Z",
+      "side": 1,
+      "message": "Good idea. I actually found a CSA method just made for this, which internally uses LAST_FAST_ELEMENTS. Done.",
+      "parentUuid": "464e570e_8d42f33e",
+      "range": {
+        "startLine": 770,
+        "startChar": 52,
+        "endLine": 770,
+        "endChar": 73
+      },
+      "revId": "d4522dfe9c895a2345c7d2acaddea100536c6354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
