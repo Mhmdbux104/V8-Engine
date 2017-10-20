@@ -238,6 +238,16 @@ void AstNumberingVisitor::VisitGetIterator(GetIterator* node) {
   Visit(node->iterable());
 }
 
+void AstNumberingVisitor::VisitIteratorNext(IteratorNext* node) {
+  DCHECK(node->iterator()->IsVariableProxy());
+  DCHECK(node->method()->IsVariableProxy());
+  Visit(node->iterator());
+  Visit(node->method());
+  if (node->value() != nullptr) {
+    Visit(node->value());
+  }
+}
+
 void AstNumberingVisitor::VisitGetTemplateObject(GetTemplateObject* node) {}
 
 void AstNumberingVisitor::VisitImportCallExpression(
@@ -255,6 +265,7 @@ void AstNumberingVisitor::VisitForInStatement(ForInStatement* node) {
 
 void AstNumberingVisitor::VisitForOfStatement(ForOfStatement* node) {
   Visit(node->assign_iterator());  // Not part of loop.
+  Visit(node->assign_next());
   node->set_first_suspend_id(suspend_count_);
   Visit(node->next_result());
   Visit(node->result_done());

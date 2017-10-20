@@ -1617,6 +1617,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
 
   builder()->SetExpressionAsStatementPosition(stmt->assign_iterator());
   VisitForEffect(stmt->assign_iterator());
+  VisitForEffect(stmt->assign_next());
 
   VisitIterationHeader(stmt, &loop_builder);
   builder()->SetExpressionAsStatementPosition(stmt->next_result());
@@ -2836,6 +2837,14 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
     BuildGetIterator(expr->expression(), iterator_type);
     builder()->StoreAccumulatorInRegister(iterator);
+
+    Register iterator_next = register_allocator()->NewRegister();
+    FeedbackSlot load_next_slot = feedback_spec()->AddLoadICSlot();
+    builder()->LoadNamedProperty(iterator,
+                                 ast_string_constants()->next_string(),
+                                 feedback_index(load_next_slot));
+    builder()->StoreAccumulatorInRegister(iterator_next);
+
     Register input = iterator_and_input[1];
     builder()->LoadUndefined().StoreAccumulatorInRegister(input);
     builder()
@@ -2868,16 +2877,10 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
         {
           RegisterAllocationScope register_scope(this);
           // output = iterator.next(input);
-          Register iterator_next = register_allocator()->NewRegister();
-          FeedbackSlot load_slot = feedback_spec()->AddLoadICSlot();
           FeedbackSlot call_slot = feedback_spec()->AddCallICSlot();
           builder()
-              ->LoadNamedProperty(iterator,
-                                  ast_string_constants()->next_string(),
-                                  feedback_index(load_slot))
-              .StoreAccumulatorInRegister(iterator_next)
-              .CallProperty(iterator_next, iterator_and_input,
-                            feedback_index(call_slot))
+              ->CallProperty(iterator_next, iterator_and_input,
+                             feedback_index(call_slot))
               .Jump(after_switch.New());
         }
 
@@ -3865,6 +3868,21 @@ void BytecodeGenerator::BuildGetIterator(Expression* iterable,
 void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
   builder()->SetExpressionPosition(expr);
   BuildGetIterator(expr->iterable(), expr->hint());
+}
+
+void BytecodeGenerator::VisitIteratorNext(IteratorNext* expr) {
+  Register method = VisitForRegisterValue(expr->method());
+  RegisterList args = register_allocator()->NewGrowableRegisterList();
+
+  register_allocator()->GrowRegisterList(&args);
+  VisitForRegisterValue(expr->iterator(), args[0]);
+  if (expr->value() != nullptr) {
+    VisitAndPushIntoRegisterList(expr->value(), &args);
+  }
+
+  builder()->SetExpressionPosition(expr);
+  FeedbackSlot call_slot = feedback_spec()->AddCallICSlot();
+  builder()->CallProperty(method, args, feedback_index(call_slot));
 }
 
 void BytecodeGenerator::VisitGetTemplateObject(GetTemplateObject* expr) {
