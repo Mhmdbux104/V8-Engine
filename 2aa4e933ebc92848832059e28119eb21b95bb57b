@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2fd54442_49bd6790",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T13:40:55Z",
+      "side": 1,
+      "message": "That leaves the signatures and signature_ids arrays in an inconsistent state.",
+      "parentUuid": "87189255_0cb0d3bc",
+      "revId": "2aa4e933ebc92848832059e28119eb21b95bb57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3be3e69_f994253c",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "2aa4e933ebc92848832059e28119eb21b95bb57b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "462a144c_8f78fb2f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-20T13:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3be3e69_f994253c",
+      "revId": "2aa4e933ebc92848832059e28119eb21b95bb57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
