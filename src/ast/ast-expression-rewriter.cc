@@ -299,6 +299,9 @@ void AstExpressionRewriter::VisitProperty(Property* node) {
   AST_REWRITE_PROPERTY(Expression, node, key);
 }
 
+void AstExpressionRewriter::VisitResolvedProperty(ResolvedProperty* node) {
+  NOTHING();
+}
 
 void AstExpressionRewriter::VisitCall(Call* node) {
   REWRITE_THIS(node);

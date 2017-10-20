@@ -779,6 +779,11 @@ Call::CallType Call::GetCallType() const {
     }
   }
 
+  ResolvedProperty* resolved = expression()->AsResolvedProperty();
+  if (resolved != nullptr) {
+    return RESOLVED_PROPERTY_CALL;
+  }
+
   return OTHER_CALL;
 }
 
