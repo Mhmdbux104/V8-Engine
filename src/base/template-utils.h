@@ -93,6 +93,32 @@ struct has_output_operator {
   static constexpr bool value = sizeof(__check_operator(ptr_t{nullptr})) == 1;
 };
 
+namespace detail {
+
+template <typename Func, typename T, typename... Ts>
+struct fold_helper {
+  static constexpr T fold(Func func, T first, Ts... more) {
+    // Base case: Just return the first (i.e. the only) argument.
+    // For more arguments, the specialization below will be used.
+    return first;
+  }
+};
+
+template <typename Func, typename T1, typename T2, typename... Ts>
+struct fold_helper<Func, T1, T2, Ts...> {
+  static constexpr T1 fold(Func func, T1 first, T2 second, Ts... more) {
+    return fold_helper<Func, T1, Ts...>::fold(func, func(first, second),
+                                              more...);
+  }
+};
+
+}  // namespace detail
+
+template <typename Func, typename T, typename... Ts>
+constexpr T fold(Func func, T first, Ts... more) {
+  return detail::fold_helper<Func, T, Ts...>::fold(func, first, more...);
+}
+
 }  // namespace base
 }  // namespace v8
 
