@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6d45999_bba636a1",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-20T23:13:04Z",
+      "side": 1,
+      "message": "CallRuntimeN takes pointer as argument, other call sites use pointer to register which contains corresponded value. Is is possible to get pointer to accumulate variable?",
+      "revId": "f5fd986c44b6c4d47d34eea6705e0025d5a29189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
