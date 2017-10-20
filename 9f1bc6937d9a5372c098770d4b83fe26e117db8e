@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12ad5e05_99dd58db",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-10-20T11:44:48Z",
+      "side": 1,
+      "message": "Store machine nodes have no value output, I think this is wrong (and the interface has been wrong before). The store helpers should not return any value, not even Node*.",
+      "range": {
+        "startLine": 1654,
+        "startChar": 9,
+        "endLine": 1654,
+        "endChar": 30
+      },
+      "revId": "9f1bc6937d9a5372c098770d4b83fe26e117db8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff232da8_947ce30f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-10-20T11:44:48Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1663,
+        "startChar": 9,
+        "endLine": 1663,
+        "endChar": 30
+      },
+      "revId": "9f1bc6937d9a5372c098770d4b83fe26e117db8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb40c98_d2a142d1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-10-20T11:44:48Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1669,
+        "startChar": 9,
+        "endLine": 1669,
+        "endChar": 30
+      },
+      "revId": "9f1bc6937d9a5372c098770d4b83fe26e117db8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
