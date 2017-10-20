@@ -164,6 +164,30 @@
       "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc004e7c_8e5707e2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-20T12:46:24Z",
+      "side": 1,
+      "message": "I\u0027ve done this, more or less, seems to generate identical code, so that\u0027s good I guess. It potentially makes prettyprinting the AST a bit weirder when this gets desugared, but that\u0027s probably fine.",
+      "parentUuid": "0425db64_7e7c1b50",
+      "range": {
+        "startLine": 3844,
+        "startChar": 24,
+        "endLine": 3844,
+        "endChar": 41
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
