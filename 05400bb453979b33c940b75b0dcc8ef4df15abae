@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6c47b6_e11b89f7",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-20T19:56:01Z",
+      "side": 1,
+      "message": "Please add a comment here, like we have in runtime-generator.cc:\n\n  // Runtime call is implemented in InterpreterIntrinsics and lowered in\n  // JSIntrinsicLowering\n\nHaving to repeat this comment is probably the biggest reason to try to get rid of these altogether :)",
+      "revId": "05400bb453979b33c940b75b0dcc8ef4df15abae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
