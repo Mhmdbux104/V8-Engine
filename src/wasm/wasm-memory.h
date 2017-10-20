@@ -13,6 +13,10 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+void* TryAllocateBackingStore(Isolate* isolate, size_t size,
+                              bool enable_guard_regions, void** allocation_base,
+                              size_t* allocation_length);
+
 Handle<JSArrayBuffer> NewArrayBuffer(
     Isolate*, size_t size, bool enable_guard_regions,
     SharedFlag shared = SharedFlag::kNotShared);

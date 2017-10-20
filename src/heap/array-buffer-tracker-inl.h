@@ -14,7 +14,8 @@ namespace v8 {
 namespace internal {
 
 void ArrayBufferTracker::RegisterNew(Heap* heap, JSArrayBuffer* buffer) {
-  if (buffer->backing_store() == nullptr) return;
+  void* data = buffer->backing_store();
+  if (!data) return;
 
   const size_t length = NumberToSize(buffer->byte_length());
   Page* page = Page::FromAddress(buffer->address());

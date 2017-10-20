@@ -18860,10 +18860,16 @@ void JSArrayBuffer::FreeBackingStore() {
   if (allocation_base() == nullptr) {
     return;
   }
-  using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
-  const size_t length = allocation_length();
-  const AllocationMode mode = allocation_mode();
-  GetIsolate()->array_buffer_allocator()->Free(allocation_base(), length, mode);
+  Isolate* isolate = GetIsolate();
+  DCHECK_IMPLIES(!trap_handler::UseTrapHandler(),
+                 isolate->wasm_empty_guard_region() == nullptr);
+  if (!trap_handler::UseTrapHandler() ||
+      allocation_base() != isolate->wasm_empty_guard_region()) {
+    using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
+    const size_t length = allocation_length();
+    const AllocationMode mode = allocation_mode();
+    isolate->array_buffer_allocator()->Free(allocation_base(), length, mode);
+  }
 
   // Zero out the backing store and allocation base to avoid dangling
   // pointers.
@@ -18906,7 +18912,7 @@ void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
   // already been promoted.
   array_buffer->set_backing_store(data);
 
-  array_buffer->set_allocation_base(data);
+  array_buffer->set_allocation_base(allocation_base);
   array_buffer->set_allocation_length(allocation_length);
 
   if (data && !is_external) {
