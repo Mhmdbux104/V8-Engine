@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33bc853b_08f09dd3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5169,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-20T12:28:13Z",
+      "side": 1,
+      "message": "Wondering if the documentation is still accurate:\nhttps://chromium.googlesource.com/v8/v8.git/+/477a9850b890719aced2e84cba380505024983a0/src/heap/heap.h#2297\n\nIIUC we want this to get triggered:\nhttps://chromium.googlesource.com/v8/v8.git/+/477a9850b890719aced2e84cba380505024983a0/src/heap/heap.cc#5301\n\nBy changing old_generation_allocation_limit, is this the only decision we\u0027re influencing or are we doing maybe too much? I.e. we want to just start incremental marking earlier, but not trigger a GC earlier.",
+      "range": {
+        "startLine": 5169,
+        "startChar": 14,
+        "endLine": 5169,
+        "endChar": 46
+      },
+      "revId": "b6259ca36c4f168ddc57809783e8fde9a24c820c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c4486a_a5c586a8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5169,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-20T12:28:13Z",
+      "side": 1,
+      "message": "Me confused: The return value of this function is used to calculate the new old_generation_allocation_limit_. What does the comparison limit \u003e old_generation_allocation_limit_ return? Isn\u0027t that only true if there\u0027s more space available?\n\nThought experiment: When setting this to 1%, will it behave closely to the existing stress_incremental_marking?",
+      "range": {
+        "startLine": 5169,
+        "startChar": 6,
+        "endLine": 5169,
+        "endChar": 13
+      },
+      "revId": "b6259ca36c4f168ddc57809783e8fde9a24c820c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
