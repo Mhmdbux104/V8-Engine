@@ -2806,6 +2806,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     }
   }
 
+  // Force traps on by default
+  SetFlagsFromString("--wasm-trap-handler");
+
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
 
   // Set up isolated source groups.
