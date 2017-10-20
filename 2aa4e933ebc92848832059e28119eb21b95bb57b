@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87189255_0cb0d3bc",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-20T13:14:30Z",
+      "side": 1,
+      "message": "Could we just add an \"if(failed()) break;\" here? I guess the only way {s} can be null is when {failed()} is true, in which case we should not execute the code below in the first place.",
+      "revId": "2aa4e933ebc92848832059e28119eb21b95bb57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3be3e69_f994253c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-20T13:14:30Z",
+      "side": 1,
+      "message": "Please don\u0027t use auto here. I think the result type of FindOrInsert is not obvious here, and uint32_t is not much longer than auto.",
+      "revId": "2aa4e933ebc92848832059e28119eb21b95bb57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
