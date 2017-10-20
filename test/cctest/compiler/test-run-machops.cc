@@ -6308,7 +6308,7 @@ TEST(RunBitcastInt64ToFloat64) {
     input = *i;
     CHECK_EQ(11, m.Call());
     Float64 expected = Float64::FromBits(input);
-    CHECK_EQ(expected.get_bits(), output.get_bits());
+    CHECK_EQ(expected, output);
   }
 }
 
@@ -6705,7 +6705,7 @@ TEST(RunBitcastInt32ToFloat32) {
     input = *i;
     CHECK_EQ(11, m.Call());
     Float32 expected = Float32::FromBits(input);
-    CHECK_EQ(expected.get_bits(), output.get_bits());
+    CHECK_EQ(expected, output);
   }
 }
 

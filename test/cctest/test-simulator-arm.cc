@@ -438,7 +438,7 @@ TEST(simulator_vabs_32) {
     Float32 res = Float32::FromBits(reinterpret_cast<uint32_t>(
         CALL_GENERATED_CODE(isolate, f, f32.get_bits(), 0, 0, 0, 0)));
     Float32 exp = Float32::FromBits(f32.get_bits() & ~(1 << 31));
-    CHECK_EQ(exp.get_bits(), res.get_bits());
+    CHECK_EQ(exp, res);
   }
 }
 
@@ -477,7 +477,7 @@ TEST(simulator_vneg_32) {
     Float32 res = Float32::FromBits(reinterpret_cast<uint32_t>(
         CALL_GENERATED_CODE(isolate, f, f32.get_bits(), 0, 0, 0, 0)));
     Float32 exp = Float32::FromBits(f32.get_bits() ^ (1 << 31));
-    CHECK_EQ(exp.get_bits(), res.get_bits());
+    CHECK_EQ(exp, res);
   }
 }
 

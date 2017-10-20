@@ -8,6 +8,7 @@
 #include <cmath>
 #include "src/base/macros.h"
 #include "src/globals.h"
+#include "src/ostreams.h"
 
 namespace v8 {
 namespace internal {
@@ -47,6 +48,10 @@ class Float32 {
   // generation tests to store generated values there directly.
   uint32_t* get_bits_address() { return &bit_pattern_; }
 
+  bool operator==(Float32 other) const {
+    return bit_pattern_ == other.bit_pattern_;
+  }
+
   static constexpr Float32 FromBits(uint32_t bits) { return Float32(bits); }
 
  private:
@@ -55,6 +60,10 @@ class Float32 {
 
 static_assert(IS_TRIVIALLY_COPYABLE(Float32),
               "Float32 should be trivially copyable");
+
+inline std::ostream& operator<<(std::ostream& out, Float32 f32) {
+  return out << f32.get_scalar() << "/" << AsHex(f32.get_bits(), 8, true);
+}
 
 // Safety wrapper for a 64-bit floating-point value to make sure we don't lose
 // the exact bit pattern during deoptimization when passing this value. Note
@@ -87,6 +96,10 @@ class Float64 {
   // generation tests to store generated values there directly.
   uint64_t* get_bits_address() { return &bit_pattern_; }
 
+  bool operator==(Float64 other) const {
+    return bit_pattern_ == other.bit_pattern_;
+  }
+
   static constexpr Float64 FromBits(uint64_t bits) { return Float64(bits); }
 
  private:
@@ -97,6 +110,10 @@ class Float64 {
 
 static_assert(IS_TRIVIALLY_COPYABLE(Float64),
               "Float64 should be trivially copyable");
+
+inline static std::ostream& operator<<(std::ostream& out, Float64 f64) {
+  return out << f64.get_scalar() << "/" << AsHex(f64.get_bits(), 16, true);
+}
 
 }  // namespace internal
 }  // namespace v8
