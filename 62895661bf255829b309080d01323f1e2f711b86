@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d392dc8_51998886",
+        "filename": "src/js/intl.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-20T21:48:44Z",
+      "side": 1,
+      "message": "Please wrap at 80 cols.",
+      "revId": "62895661bf255829b309080d01323f1e2f711b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
