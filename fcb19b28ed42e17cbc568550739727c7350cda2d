@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdab3e46_8f2b08ce",
+        "filename": "src/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-20T12:52:24Z",
+      "side": 1,
+      "message": "AddPropertyField",
+      "revId": "fcb19b28ed42e17cbc568550739727c7350cda2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
