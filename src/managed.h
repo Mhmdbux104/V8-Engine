@@ -73,7 +73,6 @@ class Managed : public Foreign {
 
     Isolate* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
     isolate->UnregisterFromReleaseAtTeardown(finalizer);
-
     GlobalHandles::Destroy(finalizer->global_handle_location);
     NativeDelete(finalizer);
   }
