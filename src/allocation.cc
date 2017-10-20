@@ -8,6 +8,7 @@
 #include "src/base/bits.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
+#include "src/flags.h"
 #include "src/utils.h"
 #include "src/v8.h"
 
@@ -40,11 +41,23 @@ void* AlignedAllocInternal(size_t size, size_t alignment) {
 
 }  // namespace
 
+void* GetRandomMmapAddr() {
+  // Use the V8 implementation if a repeatable sequence is desired.
+  if (FLAG_random_seed != 0) {
+    return base::OS::GetRandomMmapAddr();
+  }
+  return V8::GetCurrentPlatform()->GetMemoryManager()->GetRandomMmapAddr();
+}
+
 void* Malloced::New(size_t size) {
   void* result = malloc(size);
   if (result == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-    result = malloc(size);
+    // TODO(bbudge) Remove null tests when Chromium implements GetMemoryManager.
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) {
+      manager->OnCriticalMemoryPressure();
+      result = malloc(size);
+    }
     if (result == nullptr) {
       V8::FatalProcessOutOfMemory("Malloced operator new");
     }
@@ -82,8 +95,11 @@ void* AlignedAlloc(size_t size, size_t alignment) {
   DCHECK(base::bits::IsPowerOfTwo(alignment));
   void* ptr = AlignedAllocInternal(size, alignment);
   if (ptr == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-    ptr = AlignedAllocInternal(size, alignment);
+    MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+    if (manager != nullptr) {
+      manager->OnCriticalMemoryPressure();
+      ptr = AlignedAllocInternal(size, alignment);
+    }
     if (ptr == nullptr) {
       V8::FatalProcessOutOfMemory("AlignedAlloc");
     }
@@ -106,7 +122,15 @@ void AlignedFree(void *ptr) {
 VirtualMemory::VirtualMemory() : address_(nullptr), size_(0) {}
 
 VirtualMemory::VirtualMemory(size_t size, void* hint)
-    : address_(base::OS::ReserveRegion(size, hint)), size_(size) {
+    : address_(nullptr), size_(size) {
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    address_ = manager->Alloc(hint, size, manager->AllocatePageSize(),
+                              MemoryManager::Permissions::kNoAccess);
+  } else {
+    address_ = base::OS::ReserveAlignedRegion(
+        size, base::OS::AllocateAlignment(), hint, &size_);
+  }
 #if defined(LEAK_SANITIZER)
   __lsan_register_root_region(address_, size_);
 #endif
@@ -114,7 +138,14 @@ VirtualMemory::VirtualMemory(size_t size, void* hint)
 
 VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
     : address_(nullptr), size_(0) {
-  address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    address_ = manager->Alloc(hint, size, alignment,
+                              MemoryManager::Permissions::kNoAccess);
+    size_ = size;
+  } else {
+    address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  }
 #if defined(LEAK_SANITIZER)
   __lsan_register_root_region(address_, size_);
 #endif
@@ -122,9 +153,7 @@ VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    bool result = base::OS::ReleaseRegion(address(), size());
-    DCHECK(result);
-    USE(result);
+    Release();
   }
 }
 
@@ -135,18 +164,66 @@ void VirtualMemory::Reset() {
 
 bool VirtualMemory::Commit(void* address, size_t size, bool is_executable) {
   CHECK(InVM(address, size));
-  return base::OS::CommitRegion(address, size, is_executable);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    MemoryManager::Permissions permissions =
+        is_executable ? MemoryManager::Permissions::kReadWriteExecute
+                      : MemoryManager::Permissions::kReadWrite;
+    result = manager->Recommit(address, size, permissions);
+  } else {
+    result = base::OS::CommitRegion(address, size, is_executable);
+  }
+  return result;
 }
 
 bool VirtualMemory::Uncommit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  return base::OS::UncommitRegion(address, size);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    result = manager->Decommit(address, size);
+  } else {
+    result = base::OS::UncommitRegion(address, size);
+  }
+  return result;
 }
 
 bool VirtualMemory::Guard(void* address) {
-  CHECK(InVM(address, base::OS::CommitPageSize()));
-  base::OS::Guard(address, base::OS::CommitPageSize());
-  return true;
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    size_t size = manager->CommitPageSize();
+    CHECK(InVM(address, size));
+    result = manager->SetPermissions(address, size,
+                                     MemoryManager::Permissions::kNoAccess);
+  } else {
+    size_t size = base::OS::CommitPageSize();
+    CHECK(InVM(address, size));
+    base::OS::Guard(address, size);
+    result = true;
+  }
+  return result;
+}
+
+void VirtualMemory::Release() {
+  DCHECK(IsReserved());
+  // Notice: Order is important here. The VirtualMemory object might live
+  // inside the allocated region.
+  void* address = address_;
+  size_t size = size_;
+  CHECK(InVM(address, size));
+  Reset();
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    manager->Free(address, size);
+    result = true;
+  } else {
+    result = base::OS::ReleaseRegion(address, size);
+  }
+  DCHECK(result);
+  USE(result);
 }
 
 size_t VirtualMemory::ReleasePartial(void* free_start) {
@@ -163,24 +240,17 @@ size_t VirtualMemory::ReleasePartial(void* free_start) {
   __lsan_unregister_root_region(address_, size_);
   __lsan_register_root_region(address_, size_ - free_size);
 #endif
-  const bool result = base::OS::ReleasePartialRegion(free_start, free_size);
-  USE(result);
+  bool result;
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    result = manager->Decommit(free_start, free_size);
+  } else {
+    result = base::OS::ReleasePartialRegion(free_start, free_size);
+  }
   DCHECK(result);
+  USE(result);
   size_ -= free_size;
   return free_size;
-}
-
-void VirtualMemory::Release() {
-  DCHECK(IsReserved());
-  // Notice: Order is important here. The VirtualMemory object might live
-  // inside the allocated region.
-  void* address = address_;
-  size_t size = size_;
-  CHECK(InVM(address, size));
-  Reset();
-  bool result = base::OS::ReleaseRegion(address, size);
-  USE(result);
-  DCHECK(result);
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {
@@ -197,9 +267,12 @@ bool AllocVirtualMemory(size_t size, void* hint, VirtualMemory* result) {
     return true;
   }
 
-  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-  VirtualMemory second_try(size, hint);
-  result->TakeControl(&second_try);
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    manager->OnCriticalMemoryPressure();
+    VirtualMemory second_try(size, hint);
+    result->TakeControl(&second_try);
+  }
   return result->IsReserved();
 }
 
@@ -211,9 +284,12 @@ bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
     return true;
   }
 
-  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-  VirtualMemory second_try(size, alignment, hint);
-  result->TakeControl(&second_try);
+  MemoryManager* manager = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (manager != nullptr) {
+    manager->OnCriticalMemoryPressure();
+    VirtualMemory second_try(size, alignment, hint);
+    result->TakeControl(&second_try);
+  }
   return result->IsReserved();
 }
 

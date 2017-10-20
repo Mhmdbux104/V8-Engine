@@ -15,6 +15,7 @@
 #include "include/libplatform/libplatform.h"
 #include "include/libplatform/v8-tracing.h"
 #include "include/v8-platform.h"
+#include "src/allocation.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
@@ -26,6 +27,36 @@ namespace platform {
 class TaskQueue;
 class Thread;
 class WorkerThread;
+
+class V8_PLATFORM_EXPORT DefaultMemoryManager
+    : public NON_EXPORTED_BASE(MemoryManager) {
+ public:
+  DefaultMemoryManager() = default;
+
+  virtual ~DefaultMemoryManager() = default;
+
+  size_t AllocatePageSize() override;
+
+  size_t CommitPageSize() override;
+
+  void* GetRandomMmapAddr() override;
+
+  void* Alloc(void* address, size_t length, size_t alignment,
+              Permissions permissions) override;
+
+  void Free(void* address, size_t length) override;
+
+  bool SetPermissions(void* address, size_t length,
+                      Permissions permissions) override;
+
+  bool Decommit(void* address, size_t length) override;
+
+  bool Recommit(void* address, size_t length, Permissions permissions) override;
+
+  bool HasLazyCommits() override;
+
+  void OnCriticalMemoryPressure() override;
+};
 
 class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
  public:
@@ -48,6 +79,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   void SetTracingController(v8::TracingController* tracing_controller);
 
   // v8::Platform implementation.
+  v8::MemoryManager* GetMemoryManager() override;
   size_t NumberOfAvailableBackgroundThreads() override;
   void CallOnBackgroundThread(Task* task,
                               ExpectedRuntime expected_runtime) override;
@@ -70,6 +102,8 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
 
   void WaitForForegroundWork(v8::Isolate* isolate);
   void ScheduleOnForegroundThread(v8::Isolate* isolate, Task* task);
+
+  DefaultMemoryManager memory_manager_;
 
   base::Mutex lock_;
   bool initialized_;
