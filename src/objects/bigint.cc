@@ -114,6 +114,7 @@ MaybeHandle<BigInt> BigInt::Remainder(Handle<BigInt> x, Handle<BigInt> y) {
     AbsoluteDivLarge(x, y, nullptr, &remainder);
   }
   remainder->set_sign(x->sign());
+  remainder->RightTrim();
   return remainder;
 }
 
