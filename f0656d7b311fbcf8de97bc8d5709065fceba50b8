@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7fa56d21_4faa5f65",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-20T11:40:20Z",
+      "side": 1,
+      "message": "used PositiveNumberToUint32.",
+      "parentUuid": "e42de77e_f6945b90",
+      "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c58185a9_ac31578c",
         "filename": "src/builtins/builtins-typedarray.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4e6074e4_11c3235e",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-20T11:40:20Z",
+      "side": 1,
+      "message": "yes. \"too large\" range error should be triggered after checking detached buffers. removed.",
+      "parentUuid": "c58185a9_ac31578c",
+      "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4880caf0_a7d50637",
         "filename": "src/builtins/builtins-typedarray.cc",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee9bfc6_273b2ab7",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-20T11:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4880caf0_a7d50637",
+      "revId": "f0656d7b311fbcf8de97bc8d5709065fceba50b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
