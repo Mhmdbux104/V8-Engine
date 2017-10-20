@@ -16,6 +16,24 @@
       "revId": "3fd5cbcd8873883511fd13474265340534f68f98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c069a9a_8b913715",
+        "filename": "src/boxed-float.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-20T13:59:46Z",
+      "side": 1,
+      "message": "Hm, I thought that\u0027s exactly the point of a boxed float. Let\u0027s maybe discuss on Monday, this is not blocking anything.",
+      "parentUuid": "078d9e51_2547c24c",
+      "revId": "3fd5cbcd8873883511fd13474265340534f68f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
