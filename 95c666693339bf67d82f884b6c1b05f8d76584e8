@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c23ec98a_bc40a4cb",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-20T14:12:46Z",
+      "side": 1,
+      "message": "This looks quite similar to CollectCallFeedback (minus the collection of CallCount). Could we share this code between these two places (e.g., CollectCallableFeedback) ?",
+      "range": {
+        "startLine": 1922,
+        "startChar": 3,
+        "endLine": 2018,
+        "endChar": 14
+      },
+      "revId": "95c666693339bf67d82f884b6c1b05f8d76584e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
