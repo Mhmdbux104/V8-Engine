@@ -3,6 +3,7 @@ include_rules = [
   "+include/libplatform",
   "+include/v8-platform.h",
   "-src",
+  "+src/allocation.h",
   "+src/base",
   "+src/libplatform",
 ]
