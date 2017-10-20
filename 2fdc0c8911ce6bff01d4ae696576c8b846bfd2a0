@@ -140,6 +140,30 @@
       "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0425db64_7e7c1b50",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-20T10:56:32Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation. I think I would prefer to see this as a custom call type (CALL::ITERATOR_NEXT), which has a new Expression type as the callee_expr which holds the receiver and the variable proxy holding the next method (maybe called ResolvedProperty or similar). WDYT?",
+      "parentUuid": "963df898_4766d7bf",
+      "range": {
+        "startLine": 3844,
+        "startChar": 24,
+        "endLine": 3844,
+        "endChar": 41
+      },
+      "revId": "2fdc0c8911ce6bff01d4ae696576c8b846bfd2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
