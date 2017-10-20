@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "872c06b1_c23a24bb",
+        "filename": "src/log-utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-20T17:46:01Z",
+      "side": 1,
+      "message": "Don\u0027t think you need the typedef:\n\nstruct LogSeparator { ... };",
+      "revId": "a9a4df3a9b29470c5806daa0c7081f01fbf347c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3f4c5d_da3b22fb",
+        "filename": "src/log.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-20T17:46:01Z",
+      "side": 1,
+      "message": "Can you use constexpr here instead, and move the initialization here as well?\n\nIf GCC doesn\u0027t like that, an enum seems like a better way to go to me (there\u0027s no need for this to be fully-general, and even if it were, that\u0027d still only be one place to change, the operator\u003c\u003c(LogSeparator)).",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "a9a4df3a9b29470c5806daa0c7081f01fbf347c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
