@@ -130,7 +130,8 @@ TYPED_ARRAYS(TYPED_ARRAY_TYPE_CHECKER)
 
 
 bool HeapObject::IsFixedArrayBase() const {
-  return IsFixedArray() || IsFixedDoubleArray() || IsFixedTypedArrayBase();
+  return IsFixedArray() || IsFixedDoubleArray() ||
+         IsFixedTypedArrayBase() | IsByteArray();
 }
 
 bool HeapObject::IsFixedArray() const {

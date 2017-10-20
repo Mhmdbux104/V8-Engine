@@ -900,7 +900,8 @@ void JSArray::JSArrayVerify() {
   // pointer may point to a one pointer filler map.
   if (!ElementsAreSafeToExamine()) return;
   if (elements()->IsUndefined(isolate)) return;
-  CHECK(elements()->IsFixedArray() || elements()->IsFixedDoubleArray());
+  CHECK(elements()->IsFixedArray() || elements()->IsFixedDoubleArray() ||
+        elements()->IsByteArray());
   if (!length()->IsNumber()) return;
   // Verify that the length and the elements backing store are in sync.
   if (length()->IsSmi() && HasFastElements()) {
