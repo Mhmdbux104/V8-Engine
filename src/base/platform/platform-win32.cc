@@ -822,7 +822,7 @@ void OS::SetReadAndExecutable(void* address, const size_t size) {
 
 void OS::Guard(void* address, const size_t size) {
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  CHECK_NOT_NULL(VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect));
 }
 
 void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
@@ -830,7 +830,7 @@ void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
     CHECK(VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE));
   } else {
     DWORD oldprotect;
-    CHECK_NE(NULL, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+    CHECK_NOT_NULL(VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
   }
 }
 
