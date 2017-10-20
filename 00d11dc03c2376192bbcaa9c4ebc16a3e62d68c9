@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d51de30_59536262",
+        "filename": "test/inspector/debugger/this-in-arrow-function-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-20T19:01:55Z",
+      "side": 1,
+      "message": "It is suspicious but not related to this CL. In top level function this contains correct global object but as result of evaluateOnCallFrame we get proxy object.",
+      "revId": "00d11dc03c2376192bbcaa9c4ebc16a3e62d68c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

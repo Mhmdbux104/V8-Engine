@@ -51,6 +51,24 @@
       "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0874e7ef_32a0f063",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-20T19:01:55Z",
+      "side": 1,
+      "message": "Done, please take a look on latest patchset.",
+      "parentUuid": "8201be4e_1291dd41",
+      "revId": "5418e95b55de623318b63b2ef2ba58e595c65cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
