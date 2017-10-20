@@ -816,21 +816,20 @@ intptr_t OS::CommitPageSize() {
 
 void OS::SetReadAndExecutable(void* address, const size_t size) {
   DWORD old_protect;
-  CHECK_NE(NULL,
-           VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
+  CHECK(VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
 }
 
 void OS::Guard(void* address, const size_t size) {
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  CHECK(VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect));
 }
 
 void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
   if (commit) {
-    CHECK(VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE));
+    CHECK_NOT_NULL(VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE));
   } else {
     DWORD oldprotect;
-    CHECK_NE(NULL, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+    CHECK(VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
   }
 }
 
