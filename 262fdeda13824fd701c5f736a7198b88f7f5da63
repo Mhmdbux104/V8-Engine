@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f9e1871_2f2fc5cb",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6302,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-20T08:42:10Z",
+      "side": 1,
+      "message": "I put this here because this code relies on that. It passes the address of the Float64, but then stores a double into that.",
+      "parentUuid": "bd2a4f8e_1119dbb3",
+      "revId": "262fdeda13824fd701c5f736a7198b88f7f5da63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57a2f817_3a93887a",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 4
