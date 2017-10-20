@@ -22,6 +22,30 @@
       "revId": "e92ec0e2a508fba698e8b6baf06e41d81f9eb121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a92832_5806fb2f",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-20T10:00:01Z",
+      "side": 1,
+      "message": "Thanks for this suggestion! Much nicer indeed.\n\nDone, and added some unittests.",
+      "parentUuid": "e7dd9f92_709b31f8",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "e92ec0e2a508fba698e8b6baf06e41d81f9eb121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
