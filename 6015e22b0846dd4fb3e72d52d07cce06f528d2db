@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26644a6c_c3aad2d8",
+        "filename": "tools/windows-tick-processor.bat",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-21T01:46:56Z",
+      "side": 1,
+      "message": "s/rguments/arguments/\n\n(You didn\u0027t test this on Windows, did you? :-P )",
+      "range": {
+        "startLine": 30,
+        "startChar": 233,
+        "endLine": 30,
+        "endChar": 241
+      },
+      "revId": "6015e22b0846dd4fb3e72d52d07cce06f528d2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
