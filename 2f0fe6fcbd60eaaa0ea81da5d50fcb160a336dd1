@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c0e7d03_a65dc6ac",
+        "filename": "src/compiler/load-elimination.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-10-21T17:03:45Z",
+      "side": 1,
+      "message": "You could also just initialize to false here.",
+      "revId": "2f0fe6fcbd60eaaa0ea81da5d50fcb160a336dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
