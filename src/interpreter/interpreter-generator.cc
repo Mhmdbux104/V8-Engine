@@ -1891,16 +1891,118 @@ IGNITION_HANDLER(TestIn, InterpreterAssembler) {
   Dispatch();
 }
 
-// TestInstanceOf <src>
+// TestInstanceOf <src> <feedback_slot>
 //
 // Test if the object referenced by the <src> register is an an instance of type
 // referenced by the accumulator.
 IGNITION_HANDLER(TestInstanceOf, InterpreterAssembler) {
-  Node* reg_index = BytecodeOperandReg(0);
-  Node* name = LoadRegister(reg_index);
-  Node* object = GetAccumulator();
+  Node* object_reg = BytecodeOperandReg(0);
+  Node* object = LoadRegister(object_reg);
+  Node* callable = GetAccumulator();
   Node* context = GetContext();
-  SetAccumulator(InstanceOf(name, object, context));
+  Node* slot_index = BytecodeOperandIdx(1);
+  Node* feedback_vector = LoadFeedbackVector();
+
+  // Record feedback for the {callable} in the {feedback_vector}.
+  Label done(this), initialize(this, Label::kDeferred),
+      mark_megamorphic(this, Label::kDeferred);
+  STATIC_ASSERT(WeakCell::kValueOffset == Symbol::kHashFieldOffset);
+  Node* feedback_element = LoadFeedbackVectorSlot(feedback_vector, slot_index);
+  Node* feedback_value = LoadWeakCellValueUnchecked(feedback_element);
+  GotoIf(WordEqual(callable, feedback_value), &done);
+  {
+    // Check if it is a megamorphic {callable}.
+    Comment("check if megamorphic");
+    Node* is_megamorphic =
+        WordEqual(feedback_element,
+                  HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())));
+    GotoIf(is_megamorphic, &done);
+
+    // Check if it is uninitialized.
+    Comment("check if uninitialized");
+    Node* is_uninitialized = WordEqual(
+        feedback_element,
+        HeapConstant(FeedbackVector::UninitializedSentinel(isolate())));
+    GotoIf(is_uninitialized, &initialize);
+
+    // Check if weak cell is cleared.
+    Comment("check if weak cell is cleared");
+    CSA_ASSERT(this, IsWeakCell(feedback_element));
+    Node* is_cleared = TaggedIsSmi(feedback_value);
+    Branch(is_cleared, &initialize, &mark_megamorphic);
+
+    BIND(&initialize);
+    {
+      // Check if the {callable} is a JSFunction or JSBoundFunction
+      // in the current native context.
+      Comment("check if callable in same native context");
+      GotoIf(TaggedIsSmi(callable), &mark_megamorphic);
+      VARIABLE(var_callable, MachineRepresentation::kTagged, callable);
+      Label loop(this, &var_callable), done_loop(this);
+      Goto(&loop);
+      BIND(&loop);
+      {
+        Label if_boundfunction(this), if_function(this);
+        Node* callable = var_callable.value();
+        CSA_ASSERT(this, TaggedIsNotSmi(callable));
+        Node* callable_instance_type = LoadInstanceType(callable);
+        GotoIf(
+            InstanceTypeEqual(callable_instance_type, JS_BOUND_FUNCTION_TYPE),
+            &if_boundfunction);
+        Branch(InstanceTypeEqual(callable_instance_type, JS_FUNCTION_TYPE),
+               &if_function, &mark_megamorphic);
+
+        BIND(&if_function);
+        {
+          // Check that the JSFunction {callable} is in the current native
+          // context.
+          Node* callable_context =
+              LoadObjectField(callable, JSFunction::kContextOffset);
+          Node* callable_native_context = LoadNativeContext(callable_context);
+          Branch(WordEqual(LoadNativeContext(context), callable_native_context),
+                 &done_loop, &mark_megamorphic);
+        }
+
+        BIND(&if_boundfunction);
+        {
+          // Continue with the [[BoundTargetFunction]] of {callable}.
+          var_callable.Bind(LoadObjectField(
+              callable, JSBoundFunction::kBoundTargetFunctionOffset));
+          Goto(&loop);
+        }
+      }
+      BIND(&done_loop);
+      CSA_ASSERT(this, IsCallable(callable));
+      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_index),
+                                     callable);
+      // Reset profiler ticks.
+      StoreObjectFieldNoWriteBarrier(feedback_vector,
+                                     FeedbackVector::kProfilerTicksOffset,
+                                     SmiConstant(0));
+      Goto(&done);
+    }
+
+    BIND(&mark_megamorphic);
+    {
+      // MegamorphicSentinel is an immortal immovable object so
+      // write-barrier is not needed.
+      Comment("transition to megamorphic");
+      DCHECK(Heap::RootIsImmortalImmovable(Heap::kmegamorphic_symbolRootIndex));
+      StoreFeedbackVectorSlot(
+          feedback_vector, slot_index,
+          HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())),
+          SKIP_WRITE_BARRIER);
+      // Reset profiler ticks.
+      StoreObjectFieldNoWriteBarrier(feedback_vector,
+                                     FeedbackVector::kProfilerTicksOffset,
+                                     SmiConstant(0));
+      Goto(&done);
+    }
+  }
+  BIND(&done);
+
+  // Perform the actual instanceof operation.
+  SetAccumulator(InstanceOf(object, callable, context));
   Dispatch();
 }
 
