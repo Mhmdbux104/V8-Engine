@@ -3171,6 +3171,7 @@ class TypedElementsAccessor
   static void CopyBetweenBackingStores(FixedTypedArrayBase* source,
                                        BackingStore* dest, size_t length,
                                        uint32_t offset) {
+    DisallowHeapAllocation no_gc;
     FixedTypedArray<SourceTraits>* source_fta =
         FixedTypedArray<SourceTraits>::cast(source);
     for (uint32_t i = 0; i < length; i++) {
@@ -3185,8 +3186,6 @@ class TypedElementsAccessor
     // The source is a typed array, so we know we don't need to do ToNumber
     // side-effects, as the source elements will always be a number or
     // undefined.
-    DisallowHeapAllocation no_gc;
-
     Handle<FixedTypedArrayBase> source_elements(
         FixedTypedArrayBase::cast(source->elements()));
     Handle<BackingStore> destination_elements(
@@ -3203,28 +3202,40 @@ class TypedElementsAccessor
 
     bool same_type = source_type == destination_type;
     bool same_size = source->element_size() == destination->element_size();
+    bool same_buffer =
+        destination_elements->base_pointer() == source_elements->base_pointer();
     bool both_are_simple = HasSimpleRepresentation(source_type) &&
                            HasSimpleRepresentation(destination_type);
 
-    // We assume the source and destination don't overlap, even though they
-    // can share the same buffer. This is always true for newly allocated
-    // TypedArrays.
-    uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
-    uint8_t* dest_data = static_cast<uint8_t*>(destination_elements->DataPtr());
-    size_t source_byte_length = NumberToSize(source->byte_length());
-    size_t dest_byte_length = NumberToSize(destination->byte_length());
-    CHECK(dest_data + dest_byte_length <= source_data ||
-          source_data + source_byte_length <= dest_data);
-
-    // We can simply copy the backing store if the types are the same, or if
-    // we are converting e.g. Uint8 <-> Int8, as the binary representation
-    // will be the same. This is not the case for floats or clamped Uint8,
-    // which have special conversion operations.
     if (same_type || (same_size && both_are_simple)) {
+      // We can simply copy the backing store if the types are the same, or if
+      // we are converting e.g. Uint8 <-> Int8, as the binary representation
+      // will be the same. This is not the case for floats or clamped Uint8,
+      // which have special conversion operations.
+      DisallowHeapAllocation no_gc;
+
+      uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
+      uint8_t* dest = static_cast<uint8_t*>(destination_elements->DataPtr());
       size_t element_size = source->element_size();
-      std::memcpy(dest_data + offset * element_size, source_data,
-                  length * element_size);
+      std::memmove(dest + offset * element_size, source_data,
+                   length * element_size);
     } else {
+      if (same_buffer) {
+        // If the typedarrays are overlapped, clone the source buffer
+        uint32_t src_length = source->length_value();
+        int data_size = static_cast<int>(src_length * source->element_size());
+        Handle<FixedTypedArrayBase> cloned_elements =
+            source->GetIsolate()->factory()->NewFixedTypedArray(
+                src_length, source->type(), false);
+
+        DisallowHeapAllocation no_gc;
+
+        uint8_t* source_ptr = static_cast<uint8_t*>(source_elements->DataPtr());
+        uint8_t* cloned_ptr = static_cast<uint8_t*>(cloned_elements->DataPtr());
+        std::memcpy(cloned_ptr, source_ptr, data_size);
+
+        source_elements = cloned_elements;
+      }
       // We use scalar accessors below to avoid boxing/unboxing, so there are
       // no allocations.
       switch (source->GetElementsKind()) {
@@ -3367,6 +3378,8 @@ class TypedElementsAccessor
     Handle<JSTypedArray> destination_ta =
         Handle<JSTypedArray>::cast(destination);
     DCHECK_LE(offset + length, destination_ta->length_value());
+
+    if (length == 0) return *isolate->factory()->undefined_value();
 
     // All conversions from TypedArrays can be done without allocation.
     if (source->IsJSTypedArray()) {
