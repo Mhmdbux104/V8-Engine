@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "238c1e22_fcfa422a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-23T06:25:27Z",
+      "side": 0,
+      "message": "I didn\u0027t think this was particularly useful..",
+      "revId": "fab881122345ace2b2a6da2e3d235f2b98afca76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

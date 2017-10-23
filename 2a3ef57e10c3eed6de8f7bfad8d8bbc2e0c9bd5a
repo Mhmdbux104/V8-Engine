@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e07e9b97_f105e886",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-23T06:25:27Z",
+      "side": 1,
+      "message": "This creates a zonelist of capacity \u003d 2 which is wasteful if class fields aren\u0027t used.. happy to rewire this if you think changing this is worthwhile",
+      "revId": "2a3ef57e10c3eed6de8f7bfad8d8bbc2e0c9bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33620315_90a49610",
+        "filename": "test/mjsunit/harmony/public-class-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-23T06:25:27Z",
+      "side": 1,
+      "message": "Lazy parsing doesn\u0027t account for the function id of the syntethic function created to run the initializers. I will fix this in a follow up CL.",
+      "revId": "2a3ef57e10c3eed6de8f7bfad8d8bbc2e0c9bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
