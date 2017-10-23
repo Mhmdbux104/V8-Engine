@@ -16,6 +16,47 @@
       "revId": "f5fd986c44b6c4d47d34eea6705e0025d5a29189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1fdee1d_802db0fb",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-23T09:18:38Z",
+      "side": 1,
+      "message": "There\u0027s no pointer because it doesn\u0027t live in memory. CallRuntimeN in general is not the right function here, it\u0027s an interpreter-focussed call which uses the InterpreterCEntry trampoline that expects a pointer into the register file. Did the ordinary CallRuntime not work?",
+      "parentUuid": "a6d45999_bba636a1",
+      "revId": "f5fd986c44b6c4d47d34eea6705e0025d5a29189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223dcf87_a72f61fb",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-23T09:18:38Z",
+      "side": 1,
+      "message": "as an aside, store the return value as the first element in the pair, because the register holding the first return value of a runtime call happens to coincide with the accumulator register.",
+      "range": {
+        "startLine": 2875,
+        "startChar": 19,
+        "endLine": 2875,
+        "endChar": 31
+      },
+      "revId": "f5fd986c44b6c4d47d34eea6705e0025d5a29189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
