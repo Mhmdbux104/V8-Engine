@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c5ef890c_4be3b0ec",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-23T20:18:40Z",
+      "side": 1,
+      "message": "Sorry, misread this condition. I am not an expert on hash tables but could you try using NumberOfElements() to walk over all entries?",
+      "parentUuid": "841238b0_6ca6b217",
+      "range": {
+        "startLine": 1360,
+        "startChar": 12,
+        "endLine": 1360,
+        "endChar": 23
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d4ccd3a_fa0b113a",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 1
@@ -140,6 +164,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6885bd17_055ed8fd",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-23T20:18:40Z",
+      "side": 1,
+      "message": "The key will keep the value alive, not the FixedArray. In other words: if the key is dead, the value will also die even though it is referenced through the FixedArray. This is why ephemerons are special.",
+      "parentUuid": "a2c2136c_1e6b5022",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
