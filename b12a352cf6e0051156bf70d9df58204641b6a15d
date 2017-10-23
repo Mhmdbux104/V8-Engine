@@ -22,6 +22,30 @@
       "revId": "b12a352cf6e0051156bf70d9df58204641b6a15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f490d2_6d878fb9",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-23T15:59:37Z",
+      "side": 1,
+      "message": "Done.\nAt first I was a bit concerned about integer overflows in \"locals.size() + function_temp_locals_used_\", but it looks like we never do them in the asm parser.\nIs this something we should harden at some point?",
+      "parentUuid": "5d9e19b8_9b47a28f",
+      "range": {
+        "startLine": 997,
+        "startChar": 6,
+        "endLine": 997,
+        "endChar": 20
+      },
+      "revId": "b12a352cf6e0051156bf70d9df58204641b6a15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
