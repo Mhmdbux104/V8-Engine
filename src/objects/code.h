@@ -15,6 +15,7 @@ namespace internal {
 
 class ByteArray;
 class BytecodeArray;
+class CodeDataContainer;
 
 // HandlerTable is a fixed array containing entries for exception handlers in
 // the code object it is associated with. The tables comes in two flavors:
@@ -157,8 +158,10 @@ class Code : public HeapObject {
   // [source_position_table]: ByteArray for the source positions table or
   // SourcePositionTableWithFrameCache.
   DECL_ACCESSORS(source_position_table, Object)
-
   inline ByteArray* SourcePositionTable() const;
+
+  // [code_data_container]: A container indirection for all mutable fields.
+  DECL_ACCESSORS(code_data_container, CodeDataContainer)
 
   // [trap_handler_index]: An index into the trap handler's master list of code
   // objects.
@@ -194,9 +197,6 @@ class Code : public HeapObject {
   inline bool is_stub() const;
   inline bool is_optimized_code() const;
   inline bool is_wasm_code() const;
-
-  inline void set_raw_kind_specific_flags1(int value);
-  inline void set_raw_kind_specific_flags2(int value);
 
   // Testers for interpreter builtins.
   inline bool is_interpreter_trampoline_builtin() const;
@@ -436,16 +436,15 @@ class Code : public HeapObject {
       kHandlerTableOffset + kPointerSize;
   static const int kSourcePositionTableOffset =
       kDeoptimizationDataOffset + kPointerSize;
+  static const int kCodeDataContainerOffset =
+      kSourcePositionTableOffset + kPointerSize;
   // For FUNCTION kind, we store the type feedback info here.
   static const int kTypeFeedbackInfoOffset =
-      kSourcePositionTableOffset + kPointerSize;
+      kCodeDataContainerOffset + kPointerSize;
   static const int kNextCodeLinkOffset = kTypeFeedbackInfoOffset + kPointerSize;
   static const int kInstructionSizeOffset = kNextCodeLinkOffset + kPointerSize;
   static const int kFlagsOffset = kInstructionSizeOffset + kIntSize;
-  static const int kKindSpecificFlags1Offset = kFlagsOffset + kIntSize;
-  static const int kKindSpecificFlags2Offset =
-      kKindSpecificFlags1Offset + kIntSize;
-  static const int kConstantPoolOffset = kKindSpecificFlags2Offset + kIntSize;
+  static const int kConstantPoolOffset = kFlagsOffset + kIntSize;
   static const int kBuiltinIndexOffset =
       kConstantPoolOffset + kConstantPoolSize;
   static const int kTrapHandlerIndex = kBuiltinIndexOffset + kIntSize;
@@ -530,6 +529,31 @@ class Code : public HeapObject {
   bool is_exception_caught() const;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(Code);
+};
+
+// CodeDataContainer is a container for all mutable fields associated with its
+// referencing {Code} object. Since {Code} objects reside on write-protected
+// pages within the heap, its header fields need to be immutable. There always
+// is a 1-to-1 relation between {Code} and {CodeDataContainer}, the referencing
+// field {Code::code_data_container} itself is immutable.
+class CodeDataContainer : public HeapObject {
+ public:
+  DECL_INT_ACCESSORS(kind_specific_flags1)
+  DECL_INT_ACCESSORS(kind_specific_flags2)
+
+  DECL_CAST(CodeDataContainer)
+
+  // Dispatched behavior.
+  DECL_PRINTER(CodeDataContainer)
+  DECL_VERIFIER(CodeDataContainer)
+
+  static const int kKindSpecificFlags1Offset = HeapObject::kHeaderSize;
+  static const int kKindSpecificFlags2Offset =
+      kKindSpecificFlags1Offset + kIntSize;
+  static const int kSize = kKindSpecificFlags2Offset + kIntSize;
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(CodeDataContainer);
 };
 
 class AbstractCode : public HeapObject {
