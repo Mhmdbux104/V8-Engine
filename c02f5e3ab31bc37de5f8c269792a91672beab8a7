@@ -16,6 +16,24 @@
       "revId": "c02f5e3ab31bc37de5f8c269792a91672beab8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46586a2_e9d1520a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-23T07:38:54Z",
+      "side": 1,
+      "message": "MakeWasmToWasmWrapper will use the context of the instance owning the imported function (target-\u003einstance()), so that should be fine.",
+      "parentUuid": "b73ca334_c4b872f6",
+      "revId": "c02f5e3ab31bc37de5f8c269792a91672beab8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
