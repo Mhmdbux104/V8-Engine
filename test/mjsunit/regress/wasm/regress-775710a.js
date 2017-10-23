@@ -1,0 +1,16 @@
+// Copyright 2017 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --validate-asm
+
+const kMaxLocals = 50000;
+const fn_template = '"use asm";\nfunction f() { LOCALS }\nreturn f;';
+const fn_code = fn_template.replace(
+    'LOCALS',
+    Array(kMaxLocals + 1)
+        .fill()
+        .map((_, idx) => 'var l' + idx + ' = 0;')
+        .join('\n'));
+const fn = new Function(fn_code)();
+fn();
