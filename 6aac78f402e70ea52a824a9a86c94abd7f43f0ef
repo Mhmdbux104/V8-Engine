@@ -22,6 +22,30 @@
       "revId": "6aac78f402e70ea52a824a9a86c94abd7f43f0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3c77b4_6aed5468",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-23T14:45:46Z",
+      "side": 1,
+      "message": "LOL! I try to fix...",
+      "parentUuid": "8fc7fdf9_f4ad3819",
+      "range": {
+        "startLine": 7,
+        "startChar": 50,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "6aac78f402e70ea52a824a9a86c94abd7f43f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
