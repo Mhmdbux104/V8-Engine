@@ -61,7 +61,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
-  enum class TestFallthrough { kThen, kElse, kNone };
+  enum class TestResultState {
+    kNotConsumed,
+    kConsumed,
+    kConsumedAndTrue,
+    kConsumedAndFalse
+  };
+  enum class TestFallthrough { kThen, kElse };
   enum class TypeHint { kAny, kBoolean };
 
   void GenerateBytecodeBody();
@@ -166,8 +172,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   // Builds a logical OR/AND within a test context by rewiring the jumps based
   // on the expression values.
-  void BuildLogicalTest(Token::Value token, Expression* left,
-                        Expression* right);
+  TestResultState BuildLogicalTest(Token::Value token, Expression* left,
+                                   Expression* right);
 
   // Visit the header/body of a loop iteration.
   void VisitIterationHeader(IterationStatement* stmt,
@@ -200,8 +206,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   INLINE(void VisitForRegisterValue(Expression* expr, Register destination));
   void VisitAndPushIntoRegisterList(Expression* expr, RegisterList* reg_list);
   void VisitForEffect(Expression* expr);
-  void VisitForTest(Expression* expr, BytecodeLabels* then_labels,
-                    BytecodeLabels* else_labels, TestFallthrough fallthrough);
+  TestResultState VisitForTest(Expression* expr, BytecodeLabels* then_labels,
+                               BytecodeLabels* else_labels,
+                               TestFallthrough fallthrough);
 
   void VisitInSameTestExecutionScope(Expression* expr);
 
