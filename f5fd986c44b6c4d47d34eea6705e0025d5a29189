@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4f4b250a_a3e3ec64",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-23T18:11:16Z",
+      "side": 1,
+      "message": "Thanks!\nCallRuntime almost works (please take a look on latest CL). When I use Projection to fetch original handler from result_pair, I get \"Register allocator error: live v6 reached first block.\". I believe that I need to specify somewhere that DebugBreak needs one additional register. Is it possible to do it for DebugBreak* only? Or can I use any other trick to avoid register allocation?",
+      "parentUuid": "e08b7b8d_0d7cf41a",
+      "revId": "f5fd986c44b6c4d47d34eea6705e0025d5a29189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "223dcf87_a72f61fb",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 1
