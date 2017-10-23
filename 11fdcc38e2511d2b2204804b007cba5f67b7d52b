@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90821b27_67e10106",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-23T09:50:05Z",
+      "side": 1,
+      "message": "nit: I guess these virtual methods are a bit silly now that a nexus isn\u0027t always used in the old-fashioned IC way. I\u0027ve added a friday cleanup item to address this.",
+      "range": {
+        "startLine": 845,
+        "startChar": 6,
+        "endLine": 845,
+        "endChar": 17
+      },
+      "revId": "11fdcc38e2511d2b2204804b007cba5f67b7d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
