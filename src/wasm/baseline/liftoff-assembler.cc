@@ -16,10 +16,6 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-constexpr auto kRegister = LiftoffAssembler::VarState::kRegister;
-constexpr auto kConstant = LiftoffAssembler::VarState::kConstant;
-constexpr auto kStack = LiftoffAssembler::VarState::kStack;
-
 namespace {
 
 #define __ asm_->
@@ -54,32 +50,32 @@ class StackTransferRecipe {
     const LiftoffAssembler::VarState& src =
         __ cache_state()->stack_state[src_index];
     switch (dst.loc) {
-      case kConstant:
+      case LiftoffAssembler::VarState::kConstant:
         DCHECK_EQ(dst, src);
         break;
-      case kRegister:
+      case LiftoffAssembler::VarState::kRegister:
         switch (src.loc) {
-          case kConstant:
+          case LiftoffAssembler::VarState::kConstant:
             LoadConstant(dst.reg, WasmValue(src.i32_const));
             break;
-          case kRegister:
+          case LiftoffAssembler::VarState::kRegister:
             if (dst.reg != src.reg) MoveRegister(dst.reg, src.reg);
             break;
-          case kStack:
+          case LiftoffAssembler::VarState::kStack:
             LoadStackSlot(dst.reg, src_index);
             break;
         }
         break;
-      case kStack:
+      case LiftoffAssembler::VarState::kStack:
         switch (src.loc) {
-          case kConstant:
+          case LiftoffAssembler::VarState::kConstant:
             // TODO(clemensh): Handle other types than i32.
             asm_->Spill(dst_index, WasmValue(src.i32_const));
             break;
-          case kRegister:
+          case LiftoffAssembler::VarState::kRegister:
             asm_->Spill(dst_index, src.reg);
             break;
-          case kStack:
+          case LiftoffAssembler::VarState::kStack:
             if (src_index == dst_index) break;
             // TODO(clemensh): Implement other types than i32.
             asm_->MoveStackValue(dst_index, src_index, wasm::kWasmI32);
@@ -205,11 +201,13 @@ LiftoffAssembler::~LiftoffAssembler() {
 Register LiftoffAssembler::GetBinaryOpTargetRegister(
     ValueType type, PinnedRegisterScope pinned_regs) {
   auto& slot_lhs = *(cache_state_.stack_state.end() - 2);
-  if (slot_lhs.loc == kRegister && GetNumUses(slot_lhs.reg) == 1) {
+  if (slot_lhs.loc == LiftoffAssembler::VarState::kRegister &&
+      GetNumUses(slot_lhs.reg) == 1) {
     return slot_lhs.reg;
   }
   auto& slot_rhs = *(cache_state_.stack_state.end() - 1);
-  if (slot_rhs.loc == kRegister && GetNumUses(slot_rhs.reg) == 1) {
+  if (slot_rhs.loc == LiftoffAssembler::VarState::kRegister &&
+      GetNumUses(slot_rhs.reg) == 1) {
     return slot_rhs.reg;
   }
   return GetUnusedRegister(type, pinned_regs);
@@ -247,17 +245,17 @@ void LiftoffAssembler::MergeStackWith(CacheState& target, uint32_t arity) {
 void LiftoffAssembler::Spill(uint32_t index) {
   auto& slot = cache_state_.stack_state[index];
   switch (slot.loc) {
-    case kRegister:
+    case LiftoffAssembler::VarState::kRegister:
       Spill(index, slot.reg);
       cache_state_.dec_used(slot.reg);
       break;
-    case kConstant:
+    case LiftoffAssembler::VarState::kConstant:
       Spill(index, WasmValue(slot.i32_const));
       break;
-    case kStack:
+    case LiftoffAssembler::VarState::kStack:
       return;
   }
-  slot.loc = kStack;
+  slot.loc = LiftoffAssembler::VarState::kStack;
 }
 
 void LiftoffAssembler::SpillLocals() {
@@ -272,15 +270,15 @@ Register LiftoffAssembler::PopToRegister(ValueType type,
   VarState slot = cache_state_.stack_state.back();
   cache_state_.stack_state.pop_back();
   switch (slot.loc) {
-    case kRegister:
+    case LiftoffAssembler::VarState::kRegister:
       cache_state_.dec_used(slot.reg);
       return slot.reg;
-    case kConstant: {
+    case LiftoffAssembler::VarState::kConstant: {
       Register reg = GetUnusedRegister(type, pinned_regs);
       LoadConstant(reg, WasmValue(slot.i32_const));
       return reg;
     }
-    case kStack: {
+    case LiftoffAssembler::VarState::kStack: {
       Register reg = GetUnusedRegister(type, pinned_regs);
       Fill(reg, cache_state_.stack_height());
       return reg;
@@ -302,7 +300,7 @@ Register LiftoffAssembler::SpillRegister(ValueType type,
     auto& slot = cache_state_.stack_state[idx];
     if (!slot.is_reg() || slot.reg != spill_reg) continue;
     Spill(idx, spill_reg);
-    slot.loc = kStack;
+    slot.loc = LiftoffAssembler::VarState::kStack;
     if (--remaining_uses == 0) break;
   }
   cache_state_.register_use_count[spill_reg.code()] = 0;
