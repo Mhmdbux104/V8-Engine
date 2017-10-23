@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "24f1742f_32365f22",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-10-23T23:12:23Z",
+      "side": 1,
+      "message": "Not sure if NumberOfElements would work. I believe it corresponds to the number of items added to the hashmap. Whereas I need to iterate over all the hashtable cells. I believe Capacity() is what I need.",
+      "parentUuid": "c5ef890c_4be3b0ec",
+      "range": {
+        "startLine": 1360,
+        "startChar": 12,
+        "endLine": 1360,
+        "endChar": 23
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d4ccd3a_fa0b113a",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 1
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "The key will keep the value alive, not the FixedArray. In other words: if the key is dead, the value will also die even though it is referenced through the FixedArray. This is why ephemerons are special.",
       "parentUuid": "a2c2136c_1e6b5022",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43855b1_1752d759",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-10-23T23:12:23Z",
+      "side": 1,
+      "message": "Yes, I understand that key keeps value alive, but the heap profiler shows physical structure of objects relations, not the logical one. The value is physically located in the FixedArray under certain index. That\u0027s what we show in the heap snapshot.\n\nIf the key is dead, then it along with the value will be GC-ed and removed from the heap and the FixedArray. So the heap snapshot should still be consistent.",
+      "parentUuid": "6885bd17_055ed8fd",
       "range": {
         "startLine": 1363,
         "startChar": 29,
