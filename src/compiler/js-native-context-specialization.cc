@@ -152,17 +152,28 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
 
 Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
   DCHECK_EQ(IrOpcode::kJSInstanceOf, node->opcode());
+  FeedbackParameter const& p = FeedbackParameterOf(node->op());
   Node* object = NodeProperties::GetValueInput(node, 0);
   Node* constructor = NodeProperties::GetValueInput(node, 1);
   Node* context = NodeProperties::GetContextInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
   Node* control = NodeProperties::GetControlInput(node);
+  bool receiver_needs_check = false;
 
-  // Check if the right hand side is a known {receiver}.
+  // Check if the right hand side is a known {receiver}, or
+  // we have feedback from the InstanceOfIC.
+  Handle<JSObject> receiver;
   HeapObjectMatcher m(constructor);
-  if (!m.HasValue() || !m.Value()->IsJSObject()) return NoChange();
-  Handle<JSObject> receiver = Handle<JSObject>::cast(m.Value());
+  if (m.HasValue() && m.Value()->IsJSObject()) {
+    receiver = Handle<JSObject>::cast(m.Value());
+  } else if (p.feedback().IsValid()) {
+    InstanceOfICNexus nexus(p.feedback().vector(), p.feedback().slot());
+    if (!nexus.GetConstructorFeedback().ToHandle(&receiver)) return NoChange();
+    receiver_needs_check = true;
+  } else {
+    return NoChange();
+  }
   Handle<Map> receiver_map(receiver->map(), isolate());
 
   // Compute property access info for @@hasInstance on {receiver}.
@@ -186,6 +197,17 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
       if (access_info.holder().ToHandle(&holder)) {
         access_builder.AssumePrototypesStable(
             native_context(), access_info.receiver_maps(), holder);
+      }
+
+      // Insert the check on the {receiver}.
+      if (receiver_needs_check) {
+        Node* callable = jsgraph()->HeapConstant(receiver);
+        Node* check = graph()->NewNode(simplified()->ReferenceEqual(), callable,
+                                       constructor);
+        effect =
+            graph()->NewNode(simplified()->CheckIf(DeoptimizeReason::kNoReason),
+                             check, effect, control);
+        constructor = callable;
       }
 
       // Monomorphic property access.
@@ -225,6 +247,17 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
                                           field_index);
     }
     DCHECK(constant->IsCallable());
+
+    // Insert the check on the {receiver}.
+    if (receiver_needs_check) {
+      Node* callable = jsgraph()->HeapConstant(receiver);
+      Node* check = graph()->NewNode(simplified()->ReferenceEqual(), callable,
+                                     constructor);
+      effect =
+          graph()->NewNode(simplified()->CheckIf(DeoptimizeReason::kNoReason),
+                           check, effect, control);
+      constructor = callable;
+    }
 
     // Monomorphic property access.
     access_builder.BuildCheckMaps(constructor, &effect, control,
@@ -360,7 +393,7 @@ Reduction JSNativeContextSpecialization::ReduceJSOrdinaryHasInstance(
     NodeProperties::ReplaceValueInput(node, object, 0);
     NodeProperties::ReplaceValueInput(
         node, jsgraph()->HeapConstant(bound_target_function), 1);
-    NodeProperties::ChangeOp(node, javascript()->InstanceOf());
+    NodeProperties::ChangeOp(node, javascript()->InstanceOf(VectorSlotPair()));
     Reduction const reduction = ReduceJSInstanceOf(node);
     return reduction.Changed() ? reduction : Changed(node);
   }
