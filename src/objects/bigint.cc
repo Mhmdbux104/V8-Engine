@@ -328,8 +328,7 @@ bool BigInt::EqualToString(Handle<BigInt> x, Handle<String> y) {
   // b. If n is NaN, return false.
   Handle<BigInt> n;
   if (!maybe_n.ToHandle(&n)) {
-    DCHECK(isolate->has_pending_exception());
-    isolate->clear_pending_exception();
+    DCHECK(!isolate->has_pending_exception());
     return false;
   }
   // c. Return the result of x == n.
