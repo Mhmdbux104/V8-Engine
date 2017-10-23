@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d9e19b8_9b47a28f",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-23T11:34:22Z",
+      "side": 1,
+      "message": "We are also adding temporary local variable to function. These are not accounted for here. I would vote to move this check into AsmJsParser::ValidateFunction to after we know the amount of temporary locals, around the \"// Add bonus temps\" comment somewhere. WDYT?",
+      "range": {
+        "startLine": 997,
+        "startChar": 6,
+        "endLine": 997,
+        "endChar": 20
+      },
+      "revId": "b12a352cf6e0051156bf70d9df58204641b6a15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
