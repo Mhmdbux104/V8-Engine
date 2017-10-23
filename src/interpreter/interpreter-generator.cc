@@ -2866,9 +2866,10 @@ IGNITION_HANDLER(Debugger, InterpreterAssembler) {
 #define DEBUG_BREAK(Name, ...)                                             \
   IGNITION_HANDLER(Name, InterpreterAssembler) {                           \
     Node* context = GetContext();                                          \
-    Node* accumulator = GetAccumulator();                                  \
-    Node* original_handler =                                               \
+    Node* accumulator = GetAccumulator(); /* how get pointer ? */          \
+    Node* result_pair =                                                    \
         CallRuntime(Runtime::kDebugBreakOnBytecode, context, accumulator); \
+    Node* original_handler = Projection(1, result_pair);                   \
     MaybeDropFrames(context);                                              \
     DispatchToBytecodeHandler(original_handler);                           \
   }
