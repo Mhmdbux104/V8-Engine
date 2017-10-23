@@ -398,10 +398,16 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       symbolizer = 'external_symbolizer_path=%s' % external_symbolizer_path
 
       if options.asan:
-        asan_options = [symbolizer, "allow_user_segv_handler=1"]
+        asan_options = [
+            symbolizer,
+            'allow_user_segv_handler=1',
+            'allocator_may_return_null=1',
+        ]
         if not utils.GuessOS() in ['macos', 'windows']:
           # LSAN is not available on mac and windows.
           asan_options.append('detect_leaks=1')
+        else:
+          asan_options.append('detect_leaks=0')
         os.environ['ASAN_OPTIONS'] = ":".join(asan_options)
 
       if options.sancov_dir:
