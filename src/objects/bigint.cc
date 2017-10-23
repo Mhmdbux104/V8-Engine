@@ -196,6 +196,24 @@ ComparisonResult BigInt::CompareToBigInt(Handle<BigInt> x, Handle<BigInt> y) {
   return ComparisonResult::kEqual;
 }
 
+bool BigInt::CompareToBigIntReturnBool(RelationalComparisonMode mode,
+                                       Handle<BigInt> x, Handle<BigInt> y) {
+  ComparisonResult result = CompareToBigInt(x, y);
+  DCHECK_NE(result, ComparisonResult::kUndefined);
+  switch (mode) {
+    case RelationalComparisonMode::kLessThan:
+      return result == ComparisonResult::kLessThan;
+    case RelationalComparisonMode::kLessThanOrEqual:
+      return result == ComparisonResult::kLessThan ||
+             result == ComparisonResult::kEqual;
+    case RelationalComparisonMode::kGreaterThan:
+      return result == ComparisonResult::kGreaterThan;
+    case RelationalComparisonMode::kGreaterThanOrEqual:
+      return result == ComparisonResult::kGreaterThan ||
+             result == ComparisonResult::kEqual;
+  }
+}
+
 bool BigInt::EqualToBigInt(BigInt* x, BigInt* y) {
   if (x->sign() != y->sign()) return false;
   if (x->length() != y->length()) return false;
@@ -362,6 +380,24 @@ ComparisonResult BigInt::CompareToNumber(Handle<BigInt> x, Handle<Object> y) {
   DCHECK(y->IsHeapNumber());
   double value = Handle<HeapNumber>::cast(y)->value();
   return CompareToDouble(x, value);
+}
+
+bool BigInt::CompareToNumberReturnBool(RelationalComparisonMode mode,
+                                       Handle<BigInt> x, Handle<Object> y) {
+  ComparisonResult result = CompareToNumber(x, y);
+  switch (mode) {
+    case RelationalComparisonMode::kLessThan:
+      return result == ComparisonResult::kLessThan;
+    case RelationalComparisonMode::kLessThanOrEqual:
+      return result == ComparisonResult::kLessThan ||
+             result == ComparisonResult::kEqual;
+    case RelationalComparisonMode::kGreaterThan:
+      return result == ComparisonResult::kGreaterThan;
+    case RelationalComparisonMode::kGreaterThanOrEqual:
+      return result == ComparisonResult::kGreaterThan ||
+             result == ComparisonResult::kEqual;
+  }
+  // Note that we return false whenever result is kUndefined.
 }
 
 ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
