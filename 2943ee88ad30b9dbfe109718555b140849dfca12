@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dc3e8b9_5fceb8a0",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-23T07:20:38Z",
+      "side": 1,
+      "message": "There should exist EntryToValueIndex() to retrieve the value_index.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 12,
+        "endLine": 1359,
+        "endChar": 23
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a770596_cb199911",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-23T07:20:38Z",
+      "side": 1,
+      "message": "Wh is this needed?",
+      "range": {
+        "startLine": 1360,
+        "startChar": 12,
+        "endLine": 1360,
+        "endChar": 23
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
