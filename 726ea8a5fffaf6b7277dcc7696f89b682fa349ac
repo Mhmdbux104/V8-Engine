@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02bd509e_ec6c9839",
+        "filename": "test/mjsunit/harmony/bigint/basics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-23T16:54:36Z",
+      "side": 1,
+      "message": "nit: I would generally prefer to untangle this into two separate steps, i.e.:\n\n  for (...) {\n    enumkeys++;\n    assertSame(key, \"4\");\n  }\n\nBut I don\u0027t feel strongly about it; you can keep it as is if you prefer.",
+      "range": {
+        "startLine": 456,
+        "startChar": 25,
+        "endLine": 456,
+        "endChar": 60
+      },
+      "revId": "726ea8a5fffaf6b7277dcc7696f89b682fa349ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
