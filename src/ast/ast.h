@@ -334,6 +334,9 @@ class DoExpression final : public Expression {
   void set_block(Block* b) { block_ = b; }
   VariableProxy* result() { return result_; }
   void set_result(VariableProxy* v) { result_ = v; }
+  ClassLiteral* represented_class() { return represented_class_; }
+  void set_represented_class(ClassLiteral* expr) { represented_class_ = expr; }
+  bool IsAnonymousFunctionDefinition() const;
 
  private:
   friend class AstNodeFactory;
@@ -346,6 +349,7 @@ class DoExpression final : public Expression {
 
   Block* block_;
   VariableProxy* result_;
+  ClassLiteral* represented_class_;
 };
 
 
@@ -2294,7 +2298,6 @@ class ClassLiteral final : public Expression {
  public:
   typedef ClassLiteralProperty Property;
 
-  Scope* scope() const { return scope_; }
   Variable* class_variable() const { return class_variable_; }
   Expression* extends() const { return extends_; }
   void set_extends(Expression* e) { extends_ = e; }
@@ -2320,14 +2323,13 @@ class ClassLiteral final : public Expression {
  private:
   friend class AstNodeFactory;
 
-  ClassLiteral(Scope* scope, Variable* class_variable, Expression* extends,
+  ClassLiteral(Variable* class_variable, Expression* extends,
                FunctionLiteral* constructor, ZoneList<Property*>* properties,
                int start_position, int end_position,
                bool has_name_static_property, bool has_static_computed_names,
                bool is_anonymous)
       : Expression(start_position, kClassLiteral),
         end_position_(end_position),
-        scope_(scope),
         class_variable_(class_variable),
         extends_(extends),
         constructor_(constructor),
@@ -2338,7 +2340,6 @@ class ClassLiteral final : public Expression {
   }
 
   int end_position_;
-  Scope* scope_;
   Variable* class_variable_;
   Expression* extends_;
   FunctionLiteral* constructor_;
@@ -3088,8 +3089,7 @@ class AstNodeFactory final BASE_EMBEDDED {
         ClassLiteral::Property(key, value, kind, is_static, is_computed_name);
   }
 
-  ClassLiteral* NewClassLiteral(Scope* scope, Variable* variable,
-                                Expression* extends,
+  ClassLiteral* NewClassLiteral(Variable* variable, Expression* extends,
                                 FunctionLiteral* constructor,
                                 ZoneList<ClassLiteral::Property*>* properties,
                                 int start_position, int end_position,
@@ -3097,8 +3097,8 @@ class AstNodeFactory final BASE_EMBEDDED {
                                 bool has_static_computed_names,
                                 bool is_anonymous) {
     return new (zone_)
-        ClassLiteral(scope, variable, extends, constructor, properties,
-                     start_position, end_position, has_name_static_property,
+        ClassLiteral(variable, extends, constructor, properties, start_position,
+                     end_position, has_name_static_property,
                      has_static_computed_names, is_anonymous);
   }
 
