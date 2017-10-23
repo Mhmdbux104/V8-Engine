@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "563b6c1d_dd5b2969",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-23T11:09:02Z",
+      "side": 1,
+      "message": "Done - and luckily there\u0027s now a presubmit check about this!",
+      "parentUuid": "12a726ed_1843cb8f",
+      "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "660393ac_ec75ed61",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "09bb201f_75bfb317",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-23T11:09:02Z",
+      "side": 1,
+      "message": "I cannot do the simple approach:\n\nbacking_store_.back() \u003d (backing_store_.back() \u003c\u003c 2) | data\n\nSince when I read the data, I won\u0027t know how many quarters it contains. So I need to write the first quarter into its right place from the get go. (Or, I need to have some kind of finalization func that the user calls when they have written all the quarters, which then shifts these to be in the right places. But I\u0027d prefer not to require that.)\n\nBtw your example code stores the quarters and then reads them in the opposite order so that won\u0027t do ;)\n\nBut I went with the other suggestion, added an else branch and got rid of the -1.",
+      "parentUuid": "660393ac_ec75ed61",
+      "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b1aeb8_96c6968d",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41278a22_275f5159",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-23T11:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b1aeb8_96c6968d",
+      "revId": "4792e0206b965f70c294797098e6641fc8b0add6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
