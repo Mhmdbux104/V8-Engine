@@ -68,12 +68,14 @@ namespace internal {
   F(AtomicsNumWaitersForTesting, 2, 1)          \
   F(SetAllowAtomicsWait, 1, 1)
 
-#define FOR_EACH_INTRINSIC_BIGINT(F) \
-  F(BigIntBinaryOp, 3, 1)            \
-  F(BigIntEqual, 2, 1)               \
-  F(BigIntEqualToNumber, 2, 1)       \
-  F(BigIntEqualToString, 2, 1)       \
-  F(BigIntToBoolean, 1, 1)           \
+#define FOR_EACH_INTRINSIC_BIGINT(F)       \
+  F(BigIntBinaryOp, 3, 1)                  \
+  F(BigIntCompareToBigIntReturnBool, 3, 1) \
+  F(BigIntCompareToNumberReturnBool, 3, 1) \
+  F(BigIntEqual, 2, 1)                     \
+  F(BigIntEqualToNumber, 2, 1)             \
+  F(BigIntEqualToString, 2, 1)             \
+  F(BigIntToBoolean, 1, 1)                 \
   F(BigIntUnaryOp, 2, 1)
 
 #define FOR_EACH_INTRINSIC_CLASSES(F)        \
