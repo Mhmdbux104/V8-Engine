@@ -5321,10 +5321,18 @@ Node* CodeStubAssembler::NonNumberToNumberOrNumeric(Node* context, Node* input,
       Node* result = CallStub(callable, context, input);
 
       // Check if the {result} is already a Number/Numeric.
-      Label if_done(this), if_notdone(this);
-      Branch(mode == Object::Conversion::kToNumber ? IsNumber(result)
-                                                   : IsNumeric(result),
-             &if_done, &if_notdone);
+      Label if_done(this);
+      GotoIf(TaggedIsSmi(result), &if_done);
+      Node* result_map = LoadMap(result);
+      GotoIf(IsHeapNumberMap(result_map), &if_done);
+      if (mode == Object::Conversion::kToNumeric) {
+        Node* result_instance_type = LoadMapInstanceType(result_map);
+        GotoIf(IsBigIntInstanceType(result_instance_type), &if_done);
+      }
+
+      // We now have a Primitive {result}, but it's not yet a Number/Numeric.
+      var_input.Bind(result);
+      Goto(&loop);
 
       BIND(&if_done);
       {
@@ -5332,13 +5340,6 @@ Node* CodeStubAssembler::NonNumberToNumberOrNumeric(Node* context, Node* input,
         // done.
         var_result.Bind(result);
         Goto(&end);
-      }
-
-      BIND(&if_notdone);
-      {
-        // We now have a Primitive {result}, but it's not yet a Number/Numeric.
-        var_input.Bind(result);
-        Goto(&loop);
       }
     }
 
