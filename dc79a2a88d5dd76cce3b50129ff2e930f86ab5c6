@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54ade376_94ec6ea6",
+        "filename": "test/mjsunit/harmony/bigint/basics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-23T17:02:25Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 295,
+        "startChar": 80,
+        "endLine": 295,
+        "endChar": 81
+      },
+      "revId": "dc79a2a88d5dd76cce3b50129ff2e930f86ab5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8fea83a_535f31ba",
+        "filename": "test/mjsunit/harmony/bigint/basics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-23T17:02:25Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 308,
+        "startChar": 80,
+        "endLine": 308,
+        "endChar": 81
+      },
+      "revId": "dc79a2a88d5dd76cce3b50129ff2e930f86ab5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
