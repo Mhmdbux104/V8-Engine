@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "26e2c4a9_72dd1046",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-23T11:14:30Z",
+      "side": 1,
+      "message": "Q1: does this CL potentially make the Scopes created by Parser and PreParser diverge?\n\nQ2: isn\u0027t it surprising that we call FinalizeBlockScope here? Or maybe I misunderstand this CL... scope() is now the scope where the class occurs, right? Why do we finalize it so early?",
+      "range": {
+        "startLine": 3252,
+        "startChar": 31,
+        "endLine": 3252,
+        "endChar": 49
+      },
+      "revId": "2a3ef57e10c3eed6de8f7bfad8d8bbc2e0c9bd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33620315_90a49610",
         "filename": "test/mjsunit/harmony/public-class-fields.js",
         "patchSetId": 2
