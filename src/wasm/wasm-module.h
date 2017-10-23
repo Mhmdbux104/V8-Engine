@@ -284,10 +284,10 @@ Handle<FixedArray> DecodeLocalNames(Isolate*, Handle<WasmCompiledModule>);
 WasmFunction* GetWasmFunctionForExport(Isolate* isolate, Handle<Object> target);
 
 void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
-                          int index, WasmFunction* function, Handle<Code> code);
+                          int index, WasmFunction* function, Foreign* code);
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table);
+                                            wasm::NativeModule* native_module);
 
 const char* ExternalKindName(WasmExternalKind);
 
