@@ -2863,14 +2863,15 @@ IGNITION_HANDLER(Debugger, InterpreterAssembler) {
 // DebugBreak
 //
 // Call runtime to handle a debug break.
-#define DEBUG_BREAK(Name, ...)                                             \
-  IGNITION_HANDLER(Name, InterpreterAssembler) {                           \
-    Node* context = GetContext();                                          \
-    Node* accumulator = GetAccumulator();                                  \
-    Node* original_handler =                                               \
-        CallRuntime(Runtime::kDebugBreakOnBytecode, context, accumulator); \
-    MaybeDropFrames(context);                                              \
-    DispatchToBytecodeHandler(original_handler);                           \
+#define DEBUG_BREAK(Name, ...)                                               \
+  IGNITION_HANDLER(Name, InterpreterAssembler) {                             \
+    Node* context = GetContext();                                            \
+    Node* accumulator = GetAccumulator(); /* how get pointer ? */            \
+    Node* result_pair =                                                      \
+        CallRuntime(Runtime::kDebugBreakOnBytecode, context, accumulator);   \
+    Node* original_handler = Projection(1, result_pair);                     \
+    MaybeDropFrames(context);                                                \
+    DispatchToBytecodeHandler(original_handler);                             \
   }
 DEBUG_BREAK_BYTECODE_LIST(DEBUG_BREAK);
 #undef DEBUG_BREAK
