@@ -2863,7 +2863,7 @@ void MarkCompactCollector::ProcessWeakCollections() {
           RecordSlot(table, key_slot, *key_slot);
           Object** value_slot =
               table->RawFieldOfElementAt(ObjectHashTable::EntryToValueIndex(i));
-          visitor.VisitPointer(table, value_slot);
+          visitor.VisitPointer(heap_object, value_slot);
         }
       }
     }
