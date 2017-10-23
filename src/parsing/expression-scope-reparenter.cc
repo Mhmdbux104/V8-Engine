@@ -25,7 +25,6 @@ class Reparenter final : public AstTraversalVisitor<Reparenter> {
   friend class AstTraversalVisitor<Reparenter>;
 
   void VisitFunctionLiteral(FunctionLiteral* expr);
-  void VisitClassLiteral(ClassLiteral* expr);
   void VisitVariableProxy(VariableProxy* expr);
 
   void VisitBlock(Block* stmt);
@@ -37,27 +36,6 @@ class Reparenter final : public AstTraversalVisitor<Reparenter> {
 
 void Reparenter::VisitFunctionLiteral(FunctionLiteral* function_literal) {
   function_literal->scope()->ReplaceOuterScope(scope_);
-}
-
-void Reparenter::VisitClassLiteral(ClassLiteral* class_literal) {
-  class_literal->scope()->ReplaceOuterScope(scope_);
-  // No need to visit the constructor since it will have the class
-  // scope on its scope chain.
-  DCHECK_EQ(class_literal->constructor()->scope()->outer_scope(),
-            class_literal->scope());
-#if DEBUG
-  // The same goes for the rest of the class, but we do some
-  // sanity checking in debug mode.
-  ZoneList<ClassLiteralProperty*>* props = class_literal->properties();
-  for (int i = 0; i < props->length(); ++i) {
-    ClassLiteralProperty* prop = props->at(i);
-    // No need to visit the values, since all values are functions with
-    // the class scope on their scope chain.
-    DCHECK(prop->value()->IsFunctionLiteral());
-    DCHECK_EQ(prop->value()->AsFunctionLiteral()->scope()->outer_scope(),
-              class_literal->scope());
-  }
-#endif
 }
 
 void Reparenter::VisitVariableProxy(VariableProxy* proxy) {
