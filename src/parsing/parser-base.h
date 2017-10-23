@@ -4312,12 +4312,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
   FunctionKind kind = formal_parameters.scope->function_kind();
   FunctionLiteral::EagerCompileHint eager_compile_hint =
       default_eager_compile_hint_;
-  bool can_preparse = impl()->parse_lazily() &&
-                      eager_compile_hint == FunctionLiteral::kShouldLazyCompile;
-  // TODO(marja): consider lazy-parsing inner arrow functions too. is_this
-  // handling in Scope::ResolveVariable needs to change.
-  bool is_lazy_top_level_function =
-      can_preparse && impl()->AllowsLazyParsingWithoutUnresolvedVariables();
+  bool did_preparse = false;
   bool has_braces = true;
   ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr;
   {
@@ -4329,7 +4324,11 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     if (peek() == Token::LBRACE) {
       // Multiple statement body
       DCHECK_EQ(scope(), formal_parameters.scope);
-      if (is_lazy_top_level_function) {
+      // TODO(marja): consider lazy-parsing inner arrow functions too. is_this
+      // handling in Scope::ResolveVariable needs to change.
+      if (impl()->parse_lazily() &&
+          eager_compile_hint == FunctionLiteral::kShouldLazyCompile &&
+          impl()->AllowsLazyParsingWithoutUnresolvedVariables()) {
         // FIXME(marja): Arrow function parameters will be parsed even if the
         // body is preparsed; move relevant parts of parameter handling to
         // simulate consistent parameter handling.
@@ -4347,7 +4346,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         USE(result);
         formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
                                                       false);
-
+        did_preparse = true;
       } else {
         Consume(Token::LBRACE);
         body = impl()->NewStatementList(8);
@@ -4384,7 +4383,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     }
     impl()->CheckConflictingVarDeclarations(formal_parameters.scope, CHECK_OK);
 
-    if (is_lazy_top_level_function) {
+    if (did_preparse) {
       FunctionState* parent_state = function_state.outer();
       DCHECK_NOT_NULL(parent_state);
       DCHECK_GE(parent_state->destructuring_assignments_to_rewrite().length(),
@@ -4398,7 +4397,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
   if (FLAG_trace_preparse) {
     Scope* scope = formal_parameters.scope;
     PrintF("  [%s]: %i-%i (arrow function)\n",
-           is_lazy_top_level_function ? "Preparse no-resolution" : "Full parse",
+           did_preparse ? "Preparse no-resolution" : "Full parse",
            scope->start_position(), scope->end_position());
   }
   FunctionLiteralT function_literal = factory()->NewFunctionLiteral(
