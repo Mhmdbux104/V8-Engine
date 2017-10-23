@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b0286b_6af2872d",
+        "filename": "src/ast/ast-expression-rewriter.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-23T18:08:21Z",
+      "side": 1,
+      "message": "For consistency I would expect to REWRITE_THIS and recurse into object() and property().",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca49ebc_28463478",
+        "filename": "src/ast/ast-traversal-visitor.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-23T18:08:21Z",
+      "side": 1,
+      "message": "Please also recurse here.",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd366fc7_718f2392",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-23T18:08:21Z",
+      "side": 1,
+      "message": "This can just be \"expression()-\u003eIsResolvedProperty()\".",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4794a7b9_dff6cd86",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-23T18:08:21Z",
+      "side": 1,
+      "message": "Naming nit: for a public API, I\u0027d prefer a full word here (\"object\").",
+      "range": {
+        "startLine": 1549,
+        "startChar": 14,
+        "endLine": 1549,
+        "endChar": 17
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6851d3a7_340182df",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-23T18:08:21Z",
+      "side": 1,
+      "message": "Can this take in two VariableProxies instead of two Expressions? And thus allow ResolvedProperty to hold just VariableProxy members, rather than arbitrary Expressions? That would make it clearer why we\u0027re short-circuiting certain decisions in the various AST walkers (e.g., CallPrinter).",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d486a88_1eb1c6bf",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-23T18:08:21Z",
+      "side": 1,
+      "message": "This desugaring is now subtly wrong (and thus makes the arguments to the function less clear); how do you feel about making it subtly wrong in a different way, e.g.:\n\nnext.call(iterator)\n\n? That\u0027s only wrong in that we don\u0027t actually lookup \"call\" on Function.prototype. I guess this is what happens when we introduce a new AST concept that\u0027s not in the language.",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
