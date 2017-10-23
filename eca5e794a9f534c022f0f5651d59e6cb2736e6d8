@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db406a5f_e1988d9c",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-23T10:39:55Z",
+      "side": 1,
+      "message": "namespace wasm (here and elsewhere).",
+      "revId": "eca5e794a9f534c022f0f5651d59e6cb2736e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c258c6_bcb92961",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-23T10:39:55Z",
+      "side": 1,
+      "message": "We\u0027ll have to adapt this for the float32/float64 instructions, since they will need to have different register classes allocated. I have some ideas for that that we can discuss in person, but I am fine with landing this.",
+      "revId": "eca5e794a9f534c022f0f5651d59e6cb2736e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc539ea_cec69ec6",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-23T10:39:55Z",
+      "side": 1,
+      "message": "I think we should keep this in the wasm namespace, to more closely reflect the directory structure.",
+      "revId": "eca5e794a9f534c022f0f5651d59e6cb2736e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
