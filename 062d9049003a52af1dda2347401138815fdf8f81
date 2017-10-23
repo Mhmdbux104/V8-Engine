@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1c3c16d_ab2604b2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-23T12:44:00Z",
+      "side": 1,
+      "message": "Did not work before (see the breakage caused by patch set 8), but 3df35d815b653 may have fixed the underlying issue, so after rebasing again it works.",
+      "parentUuid": "b6ed5a22_5a94c40e",
+      "revId": "062d9049003a52af1dda2347401138815fdf8f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a4e8b37_f41b67c8",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "062d9049003a52af1dda2347401138815fdf8f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abcedae_69da7790",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-10-23T12:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4e8b37_f41b67c8",
+      "revId": "062d9049003a52af1dda2347401138815fdf8f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
