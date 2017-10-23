@@ -3005,6 +3005,17 @@ AllocationResult Heap::AllocateFixedTypedArray(int length,
   return elements;
 }
 
+AllocationResult Heap::AllocateCodeDataContainer(PretenureFlag pretenure) {
+  // Statically ensure that it is safe to allocate container in paged spaces.
+  STATIC_ASSERT(CodeDataContainer::kSize <= kMaxRegularHeapObjectSize);
+  AllocationSpace space = (pretenure == TENURED) ? OLD_SPACE : NEW_SPACE;
+  CodeDataContainer* result = nullptr;
+  AllocationResult allocation = Allocate(code_data_container_map(), space);
+  if (!allocation.To(&result)) return allocation;
+  result->set_kind_specific_flags1(0);
+  result->set_kind_specific_flags2(0);
+  return result;
+}
 
 AllocationResult Heap::AllocateCode(int object_size, bool immovable) {
   DCHECK(IsAligned(static_cast<intptr_t>(object_size), kCodeAlignment));

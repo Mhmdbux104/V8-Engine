@@ -1776,6 +1776,11 @@ Handle<JSObject> Factory::NewExternal(void* value) {
   return external;
 }
 
+Handle<CodeDataContainer> Factory::NewCodeDataContainer() {
+  CALL_HEAP_FUNCTION(isolate(),
+                     isolate()->heap()->AllocateCodeDataContainer(TENURED),
+                     CodeDataContainer);
+}
 
 Handle<Code> Factory::NewCodeRaw(int object_size, bool immovable) {
   CALL_HEAP_FUNCTION(isolate(),
@@ -1789,6 +1794,7 @@ Handle<Code> Factory::NewCode(
     MaybeHandle<ByteArray> maybe_source_position_table,
     MaybeHandle<DeoptimizationData> maybe_deopt_data, bool immovable) {
   Handle<ByteArray> reloc_info = NewByteArray(desc.reloc_size, TENURED);
+  Handle<CodeDataContainer> data_container = NewCodeDataContainer();
 
   Handle<HandlerTable> handler_table =
       maybe_handler_table.is_null() ? HandlerTable::Empty(isolate())
@@ -1828,8 +1834,7 @@ Handle<Code> Factory::NewCode(
   code->set_relocation_info(*reloc_info);
   code->initialize_flags(kind);
   code->set_has_unwinding_info(has_unwinding_info);
-  code->set_raw_kind_specific_flags1(0);
-  code->set_raw_kind_specific_flags2(0);
+  code->set_code_data_container(*data_container);
   code->set_has_tagged_params(true);
   code->set_deoptimization_data(*deopt_data);
   code->set_raw_type_feedback_info(Smi::kZero);
