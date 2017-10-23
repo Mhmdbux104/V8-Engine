@@ -16,6 +16,24 @@
       "revId": "8419d99e93c3db4512402b29bf9c3eb35ed43a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b687a4c7_d7a9f873",
+        "filename": "tools/bigint-tester.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-23T18:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ca64fe_31ae8183",
+      "revId": "8419d99e93c3db4512402b29bf9c3eb35ed43a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
