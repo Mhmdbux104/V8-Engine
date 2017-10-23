@@ -1352,9 +1352,15 @@ void V8HeapExplorer::ExtractFixedArrayReferences(int entry, FixedArray* array) {
   }
   switch (it->second) {
     case JS_WEAK_COLLECTION_SUB_TYPE:
-      for (int i = 0, l = array->length(); i < l; ++i) {
-        SetWeakReference(array, entry, i, array->get(i),
-                         array->OffsetOfElementAt(i));
+      STATIC_ASSERT(WeakHashTable::kEntrySize == 2);
+      for (int entry_index = 0, l = array->length();; ++entry_index) {
+        int key_index = WeakHashTable::EntryToIndex(entry_index);
+        int value_index = WeakHashTable::EntryToValueIndex(entry_index);
+        if (value_index >= l) break;
+        SetWeakReference(array, entry, key_index, array->get(key_index),
+                         array->OffsetOfElementAt(key_index));
+        SetInternalReference(array, entry, value_index, array->get(value_index),
+                             array->OffsetOfElementAt(value_index));
       }
       break;
 
