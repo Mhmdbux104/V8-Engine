@@ -44,11 +44,24 @@ Handle<AccessorInfo> Accessors::MakeAccessor(
   return info;
 }
 
+namespace {
 
-static V8_INLINE bool CheckForName(Handle<Name> name,
-                                   Handle<String> property_name,
-                                   int offset,
-                                   int* object_offset) {
+typedef std::function<Handle<AccessorInfo>()> AccessorInfoCreator;
+
+V8_INLINE Handle<AccessorInfo> GetCachedAccessor(
+    Isolate* isolate, Heap::RootListIndex root_index,
+    const AccessorInfoCreator& creator) {
+  Handle<Object> cached = isolate->heap()->root_handle(root_index);
+  if (!cached->IsAccessorInfo()) {
+    Handle<AccessorInfo> accessor_info = creator();
+    // Modify the root location in-place.
+    *cached.location() = *accessor_info;
+  }
+  return Handle<AccessorInfo>::cast(cached);
+}
+
+V8_INLINE bool CheckForName(Handle<Name> name, Handle<String> property_name,
+                            int offset, int* object_offset) {
   if (Name::Equals(name, property_name)) {
     *object_offset = offset;
     return true;
@@ -56,6 +69,7 @@ static V8_INLINE bool CheckForName(Handle<Name> name,
   return false;
 }
 
+}  // namespace
 
 // Returns true for properties that are accessors to object fields.
 // If true, *object_offset contains offset of object field.
@@ -668,8 +682,11 @@ void Accessors::FunctionPrototypeSetter(
 }
 
 Handle<AccessorInfo> Accessors::FunctionPrototypeInfo(Isolate* isolate) {
-  return MakeAccessor(isolate, isolate->factory()->prototype_string(),
-                      &FunctionPrototypeGetter, &FunctionPrototypeSetter);
+  return GetCachedAccessor(
+      isolate, Heap::kFunctionPrototypeAccessorRootIndex, [=]() {
+        return MakeAccessor(isolate, isolate->factory()->prototype_string(),
+                            &FunctionPrototypeGetter, &FunctionPrototypeSetter);
+      });
 }
 
 
@@ -694,8 +711,11 @@ void Accessors::FunctionLengthGetter(
 }
 
 Handle<AccessorInfo> Accessors::FunctionLengthInfo(Isolate* isolate) {
-  return MakeAccessor(isolate, isolate->factory()->length_string(),
-                      &FunctionLengthGetter, &ReconfigureToDataProperty);
+  return GetCachedAccessor(
+      isolate, Heap::kFunctionLengthAccessorRootIndex, [=]() {
+        return MakeAccessor(isolate, isolate->factory()->length_string(),
+                            &FunctionLengthGetter, &ReconfigureToDataProperty);
+      });
 }
 
 
@@ -716,8 +736,11 @@ void Accessors::FunctionNameGetter(
 }
 
 Handle<AccessorInfo> Accessors::FunctionNameInfo(Isolate* isolate) {
-  return MakeAccessor(isolate, isolate->factory()->name_string(),
-                      &FunctionNameGetter, &ReconfigureToDataProperty);
+  return GetCachedAccessor(
+      isolate, Heap::kFunctionNameAccessorRootIndex, [=]() {
+        return MakeAccessor(isolate, isolate->factory()->name_string(),
+                            &FunctionNameGetter, &ReconfigureToDataProperty);
+      });
 }
 
 
