@@ -4734,6 +4734,9 @@ void WasmCompilationUnit::ExecuteCompilation() {
     }
 
     compilation_zone_.reset(new Zone(isolate_->allocator(), ZONE_NAME));
+    protected_instructions_ =
+        new ZoneVector<trap_handler::ProtectedInstructionData>(
+            compilation_zone_.get());
 
     // Run the compiler pipeline to generate machine code.
     CallDescriptor* descriptor =
@@ -4816,7 +4819,25 @@ MaybeHandle<Code> WasmCompilationUnit::FinishCompilation(
            codegen_ms);
   }
 
+  Handle<FixedArray> protected_insts = PackProtectedInstructions();
+  code->set_protected_instructions(*protected_insts);
   return code;
+}
+
+Handle<FixedArray> WasmCompilationUnit::PackProtectedInstructions() const {
+  const int num_instructions =
+      static_cast<int>(protected_instructions_->size());
+  Handle<FixedArray> fn_protected = isolate_->factory()->NewFixedArray(
+      num_instructions * Code::kTrapDataSize, TENURED);
+  for (int i = 0; i < num_instructions; ++i) {
+    const trap_handler::ProtectedInstructionData& instruction =
+        (*protected_instructions_)[i];
+    fn_protected->set(Code::kTrapDataSize * i + Code::kTrapCodeOffset,
+                      Smi::FromInt(instruction.instr_offset));
+    fn_protected->set(Code::kTrapDataSize * i + Code::kTrapLandingOffset,
+                      Smi::FromInt(instruction.landing_offset));
+  }
+  return fn_protected;
 }
 
 // static
