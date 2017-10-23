@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f591591_f35db06b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-23T16:11:04Z",
+      "side": 1,
+      "message": "I think Literal\u0027s will always return either ToBooleanIsTrue or ToBooleanIsFalse won\u0027t they? If so we could write:\n\nif (execution_result()-\u003eIsTest()) {\n  DCHECK(expr-\u003eToBooleanIsTrue() || expr-\u003eToBooleanIsFalse());\n  TestResultScope* test_result \u003d execution_result()-\u003eAsTest();\n  test_result-\u003eSetResultState(\n    expr-\u003eToBooleanIsTrue() ? TestResultState::kConsumedAndTrue\n                            : TestResultState::kConsumedAndFalse);\n} else if (!execution_result()-\u003eIsEffect()) {\n ...",
+      "range": {
+        "startLine": 1927,
+        "startChar": 2,
+        "endLine": 1942,
+        "endChar": 4
+      },
+      "revId": "1e16671570149cd659286da9c2d1aa84d21346e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62eb20d6_d371c9a4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3944,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-23T16:11:04Z",
+      "side": 1,
+      "message": "Could you add a comment here (I think something like the comment in VisitLiteral is actually more appropriate here instead).",
+      "range": {
+        "startLine": 3944,
+        "startChar": 3,
+        "endLine": 3944,
+        "endChar": 0
+      },
+      "revId": "1e16671570149cd659286da9c2d1aa84d21346e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
