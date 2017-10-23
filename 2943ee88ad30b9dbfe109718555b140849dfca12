@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ddf593a4_bb594dcb",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-10-23T18:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc3e8b9_5fceb8a0",
+      "range": {
+        "startLine": 1359,
+        "startChar": 12,
+        "endLine": 1359,
+        "endChar": 23
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a770596_cb199911",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c2136c_1e6b5022",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-10-23T18:45:59Z",
+      "side": 1,
+      "message": "I would like the graph structure we show to the user to be as close as possible to the real one in the heap.\nThe values in fact reside in the FixedArray. Moreover, it\u0027s otherwise not clear how to name the field in the key that would refer the value.",
+      "parentUuid": "1d4ccd3a_fa0b113a",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
