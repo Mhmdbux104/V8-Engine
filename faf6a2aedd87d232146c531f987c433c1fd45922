@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d645608_a7dea5c9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-10-23T12:31:06Z",
+      "side": 1,
+      "message": "Do we have a test that makes this call inside a try block with a non-JSReceiver, ensuring that the throw is caught by the appropriate handler? It would be good to make sure this rewiring is covered in the tree.",
+      "range": {
+        "startLine": 754,
+        "startChar": 4,
+        "endLine": 754,
+        "endChar": 20
+      },
+      "revId": "faf6a2aedd87d232146c531f987c433c1fd45922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
