@@ -277,6 +277,37 @@ const six = BigInt(6);
   assertThrows(() => +One, TypeError);
 }
 
+// ToObject
+{
+  const ToObject = x => (new Function("", "return this")).call(x);
+
+  function test(x) {
+    const X = ToObject(x);
+    assertEquals(typeof x, "bigint");
+    assertEquals(typeof X, 'object');
+    assertEquals(X.constructor, BigInt);
+    assertTrue(X == x);
+  }
+
+  test(0n);
+  test(-1n);
+  test(1n);
+  test(23434234234234234234242342342342352345243534534523453245234523452345345n);
+}{
+  function test(x) {
+    const X = Object(x);
+    assertEquals(typeof x, "bigint");
+    assertEquals(typeof X, 'object');
+    assertEquals(X.constructor, BigInt);
+    assertTrue(X == x);
+  }
+
+  test(0n);
+  test(-1n);
+  test(1n);
+  test(23434234234234234234242342342342352345243534534523453245234523452345345n);
+}
+
 // Literals
 {
   // Invalid literals.
