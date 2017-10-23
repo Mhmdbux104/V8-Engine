@@ -14,6 +14,7 @@
 #include "src/base/optional.h"
 #include "src/flags.h"
 #include "src/parsing/scanner.h"
+#include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
@@ -866,6 +867,7 @@ void AsmJsParser::ValidateFunctionParams(ZoneVector<AsmType*>* params) {
 // 6.4 ValidateFunction - locals
 void AsmJsParser::ValidateFunctionLocals(size_t param_count,
                                          ZoneVector<ValueType>* locals) {
+  DCHECK(locals->empty());
   // Local Variables.
   while (Peek(TOK(var))) {
     scanner_.EnterLocalScope();
@@ -991,6 +993,9 @@ void AsmJsParser::ValidateFunctionLocals(size_t param_count,
       scanner_.EnterGlobalScope();
     }
     SkipSemicolon();
+  }
+  if (locals->size() > kV8MaxWasmFunctionLocals) {
+    FAIL("Number of local variables exceeds internal limit");
   }
 }
 
