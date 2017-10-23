@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b73ca334_c4b872f6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-23T01:08:05Z",
+      "side": 1,
+      "message": "MakeWasmToWasmWrapper will create a wrapper that inserts this instance\u0027s context (the instance doing the importing) when calling a foreign\u0027s module/instance\u0027s function. Don\u0027t we want the same behavior as in WasmTableObject::Set, where we have a wrapper inserting the context of the instance owning the function?",
+      "revId": "c02f5e3ab31bc37de5f8c269792a91672beab8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
