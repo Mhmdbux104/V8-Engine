@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ed5a22_5a94c40e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-23T11:46:07Z",
+      "side": 1,
+      "message": "Any reason to not go ahead and use a ZoneVector here too?",
+      "revId": "062d9049003a52af1dda2347401138815fdf8f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4e8b37_f41b67c8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-23T11:46:07Z",
+      "side": 1,
+      "message": "inline\n\nAlso, can you add a comment that the arguments are popped into {args_}?",
+      "revId": "062d9049003a52af1dda2347401138815fdf8f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
