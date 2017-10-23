@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3cda20e_a5dfec8a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5294,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-23T13:34:23Z",
+      "side": 1,
+      "message": "This can go to line 5317",
+      "range": {
+        "startLine": 5294,
+        "startChar": 9,
+        "endLine": 5294,
+        "endChar": 39
+      },
+      "revId": "16df39006310843a35e8271b0c37a0472f84ca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1be2aa_b9789906",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5297,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-23T13:34:23Z",
+      "side": 1,
+      "message": "Computations below (*100) can overflow size_t. Since performance does not matter here, let\u0027s use doubles for all variables here.",
+      "range": {
+        "startLine": 5297,
+        "startChar": 4,
+        "endLine": 5297,
+        "endChar": 10
+      },
+      "revId": "16df39006310843a35e8271b0c37a0472f84ca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f346d6fa_1cf325a1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-23T13:34:23Z",
+      "side": 1,
+      "message": "Let\u0027s guard for denominator \u003d 0. This should not happen, but our external memory counters can be off sometimes.\n\ndouble bytes_to_limit \u003d old_generation_allocation_limit_ - size_before_gc;\nif (bytes_to_limit \u003e 0) {\n  double current_percent \u003d ...\n  ..\n}",
+      "range": {
+        "startLine": 5303,
+        "startChar": 9,
+        "endLine": 5303,
+        "endChar": 58
+      },
+      "revId": "16df39006310843a35e8271b0c37a0472f84ca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
