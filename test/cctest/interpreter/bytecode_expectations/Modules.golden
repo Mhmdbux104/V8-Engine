@@ -507,7 +507,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 144
 bytecodes: [
                 B(Ldar), R(1),
                 B(JumpIfUndefined), U8(18),
@@ -547,8 +547,8 @@ bytecodes: [
                 B(Ldar), R(3),
   /*   26 S> */ B(Return),
                 B(Ldar), R(3),
-                B(StaCurrentContextSlot), U8(5),
-                B(CreateClosure), U8(4), U8(0), U8(0),
+                B(StaCurrentContextSlot), U8(6),
+  /*   16 S> */ B(CreateClosure), U8(4), U8(0), U8(0),
                 B(Star), R(3),
                 B(LdaTheHole),
                 B(Star), R(4),
@@ -561,8 +561,10 @@ bytecodes: [
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(3), U8(1),
                 B(CallRuntime), U16(Runtime::kToFastProperties), R(3), U8(1),
-                B(StaModuleVariable), I8(1), U8(0),
+                B(StaCurrentContextSlot), U8(5),
                 B(LdaCurrentContextSlot), U8(5),
+  /*   16 E> */ B(StaModuleVariable), I8(1), U8(0),
+                B(LdaCurrentContextSlot), U8(6),
   /*   26 S> */ B(Return),
 ]
 constant pool: [

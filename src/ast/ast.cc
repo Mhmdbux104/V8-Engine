@@ -142,8 +142,13 @@ bool Expression::IsValidReferenceExpression() const {
 bool Expression::IsAnonymousFunctionDefinition() const {
   return (IsFunctionLiteral() &&
           AsFunctionLiteral()->IsAnonymousFunctionDefinition()) ||
-         (IsClassLiteral() &&
-          AsClassLiteral()->IsAnonymousFunctionDefinition());
+         (IsDoExpression() &&
+          AsDoExpression()->IsAnonymousFunctionDefinition());
+}
+
+bool DoExpression::IsAnonymousFunctionDefinition() const {
+  return represented_class_ != nullptr &&
+         represented_class_->IsAnonymousFunctionDefinition();
 }
 
 bool Expression::IsConciseMethodDefinition() const {
