@@ -893,6 +893,12 @@ enum FixedArraySubInstanceType {
       LAST_FIXED_ARRAY_SUB_TYPE = WEAK_NEW_SPACE_OBJECT_TO_CODE_SUB_TYPE
 };
 
+enum class RelationalComparisonMode {
+  kLessThan,
+  kLessThanOrEqual,
+  kGreaterThan,
+  kGreaterThanOrEqual
+};
 
 // TODO(bmeurer): Remove this in favor of the ComparisonResult below.
 enum CompareResult {
@@ -902,7 +908,6 @@ enum CompareResult {
 
   NOT_EQUAL = GREATER
 };
-
 
 // Result of an abstract relational comparison of x and y, implemented according
 // to ES6 section 7.2.11 Abstract Relational Comparison.

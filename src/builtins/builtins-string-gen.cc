@@ -14,7 +14,6 @@
 namespace v8 {
 namespace internal {
 
-typedef CodeStubAssembler::RelationalComparisonMode RelationalComparisonMode;
 typedef compiler::Node Node;
 template <class A>
 using TNode = compiler::TNode<A>;
