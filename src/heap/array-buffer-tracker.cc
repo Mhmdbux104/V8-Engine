@@ -16,17 +16,19 @@ LocalArrayBufferTracker::~LocalArrayBufferTracker() {
 
 template <typename Callback>
 void LocalArrayBufferTracker::Process(Callback callback) {
+  TrackingData new_buffers;
+
   JSArrayBuffer* new_buffer = nullptr;
   JSArrayBuffer* old_buffer = nullptr;
   size_t new_retained_size = 0;
   size_t moved_size = 0;
   for (TrackingData::iterator it = array_buffers_.begin();
-       it != array_buffers_.end();) {
+       it != array_buffers_.end(); ++it) {
     old_buffer = reinterpret_cast<JSArrayBuffer*>(*it);
     const CallbackResult result = callback(old_buffer, &new_buffer);
     if (result == kKeepEntry) {
       new_retained_size += NumberToSize(old_buffer->byte_length());
-      ++it;
+      new_buffers.push_back(old_buffer);
     } else if (result == kUpdateEntry) {
       DCHECK_NOT_NULL(new_buffer);
       Page* target_page = Page::FromAddress(new_buffer->address());
@@ -42,15 +44,14 @@ void LocalArrayBufferTracker::Process(Callback callback) {
         moved_size += size;
         tracker->Add(new_buffer, size);
       }
-      it = array_buffers_.erase(it);
     } else if (result == kRemoveEntry) {
       // Size of freed memory is computed to avoid looking at dead objects.
       old_buffer->FreeBackingStore();
-      it = array_buffers_.erase(it);
     } else {
       UNREACHABLE();
     }
   }
+  new_buffers.swap(array_buffers_);
   const size_t freed_memory = retained_size_ - new_retained_size - moved_size;
   if (freed_memory > 0) {
     heap_->update_external_memory_concurrently_freed(

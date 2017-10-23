@@ -87,17 +87,14 @@ void ArrayBufferTracker::FreeDead(Page* page, MarkingState* marking_state) {
 void LocalArrayBufferTracker::Add(JSArrayBuffer* buffer, size_t length) {
   DCHECK_GE(retained_size_ + length, retained_size_);
   retained_size_ += length;
-  auto ret = array_buffers_.insert(buffer);
-  USE(ret);
-  // Check that we indeed inserted a new value and did not overwrite an existing
-  // one (which would be a bug).
-  DCHECK(ret.second);
+  array_buffers_.push_back(buffer);
 }
 
 void LocalArrayBufferTracker::Remove(JSArrayBuffer* buffer, size_t length) {
   DCHECK_GE(retained_size_, retained_size_ - length);
   retained_size_ -= length;
-  TrackingData::iterator it = array_buffers_.find(buffer);
+  TrackingData::iterator it =
+      std::find(array_buffers_.begin(), array_buffers_.end(), buffer);
   // Check that we indeed find a key to remove.
   DCHECK(it != array_buffers_.end());
   array_buffers_.erase(it);
