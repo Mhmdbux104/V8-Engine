@@ -112,10 +112,6 @@ void Log::MessageBuilder::Append(String* string) {
   AppendString(characters.get());
 }
 
-void Log::MessageBuilder::AppendAddress(Address addr) {
-  Append("0x%" V8PRIxPTR, reinterpret_cast<intptr_t>(addr));
-}
-
 void Log::MessageBuilder::AppendSymbolName(Symbol* symbol) {
   DCHECK(symbol);
   OFStream& os = log_->os_;
