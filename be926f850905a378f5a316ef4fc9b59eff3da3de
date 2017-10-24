@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42e3eac6_6140e26d",
+        "filename": "src/accessors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-24T10:45:29Z",
+      "side": 1,
+      "message": "Can we simply use \"return heap-\u003efunction_prototype_accessor()\" here and similar below? Then there is no need to Set/GetCachedAccessor.",
+      "range": {
+        "startLine": 685,
+        "startChar": 9,
+        "endLine": 685,
+        "endChar": 26
+      },
+      "revId": "be926f850905a378f5a316ef4fc9b59eff3da3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b07b3e_d7bfa28c",
+        "filename": "src/accessors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-24T10:45:29Z",
+      "side": 1,
+      "message": "Can we use heap-\u003eset_function_name_accessor(MakeAccessor(...)) here and similar below?",
+      "range": {
+        "startLine": 1229,
+        "startChar": 15,
+        "endLine": 1229,
+        "endChar": 19
+      },
+      "revId": "be926f850905a378f5a316ef4fc9b59eff3da3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
