@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b0b70ca_73a7e1b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-24T09:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bea2de_8e4f7c2f",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "7824fab90971c68da4273a52f7ad527a77d0d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ee63a18_ffefef58",
         "filename": "DEPS",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7824fab90971c68da4273a52f7ad527a77d0d0bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52ac6ac_e7bf4196",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-24T09:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee63a18_ffefef58",
+      "range": {
+        "startLine": 297,
+        "startChar": 34,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "7824fab90971c68da4273a52f7ad527a77d0d0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
