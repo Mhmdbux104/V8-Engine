@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "bad76ab2_57b22900",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-24T09:53:44Z",
+      "side": 1,
+      "message": "This sounds like a TF register allocator bug - it shouldn\u0027t do this (and it isn\u0027t necessary to specify how many registers the generated code uses). Could you file a bug with the details?",
+      "parentUuid": "4f4b250a_a3e3ec64",
+      "revId": "f5fd986c44b6c4d47d34eea6705e0025d5a29189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "223dcf87_a72f61fb",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 1
