@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2320ba06_2af6c021",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-24T14:56:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right - base_pointer is either 0x0 or 0x1F if the typed array is off-heap or on-heap respectively. base_pointer + external_pointer gets you the start of the data for that typed array, but external_pointer includes byte_offset, so that won\u0027t tell you if the buffers are the same.\n\nThis actually sends us into the if(same_buffer) case below for many cases unnecessarily.\n\nYou can just use\n\n    same_buffer \u003d source-\u003ebuffer() \u003d\u003d destination-\u003ebuffer();",
+      "range": {
+        "startLine": 3205,
+        "startChar": 9,
+        "endLine": 3205,
+        "endChar": 20
+      },
+      "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ba00ac_a2153440",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-10-24T14:56:14Z",
+      "side": 1,
+      "message": "This calculation can overflow, causing OOB access below in memcpy. The following code segfaults:\n\n    var buf \u003d new ArrayBuffer(2147483658);\n    var a \u003d new Uint16Array(buf, 2);\n    var b \u003d new Uint8Array(buf, 11);\n    b.set(a);",
+      "range": {
+        "startLine": 3226,
+        "startChar": 12,
+        "endLine": 3226,
+        "endChar": 21
+      },
+      "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
