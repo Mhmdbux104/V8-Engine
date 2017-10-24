@@ -57,8 +57,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   using MarkingState = IncrementalMarkingState;
 #else
   using MarkingState = MajorNonAtomicMarkingState;
-#endif
-  using AtomicMarkingState = MajorAtomicMarkingState;
+#endif  // V8_CONCURRENT_MARKING
+  using AtomicMarkingState = MajorMarkingState;
   using NonAtomicMarkingState = MajorNonAtomicMarkingState;
 
   class PauseBlackAllocationScope {
