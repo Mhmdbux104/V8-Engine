@@ -114,37 +114,33 @@ void* OS::ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
 }
 
 // static
-bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
+void OS::CommitRegion(void* address, size_t size, bool is_executable) {
+  DCHECK(IsPageAlignedRange(address, size));
   int prot = PROT_READ | PROT_WRITE | (is_executable ? PROT_EXEC : 0);
-  if (MAP_FAILED == mmap(address,
-                         size,
-                         prot,
-                         MAP_PRIVATE | MAP_ANON | MAP_FIXED,
-                         kMmapFd,
-                         kMmapFdOffset)) {
-    return false;
-  }
-  return true;
+  CHECK_NE(mmap(address, size, prot, MAP_PRIVATE | MAP_ANON | MAP_FIXED,
+                kMmapFd, kMmapFdOffset),
+           MAP_FAILED);
 }
 
 // static
-bool OS::UncommitRegion(void* address, size_t size) {
-  return mmap(address,
-              size,
-              PROT_NONE,
-              MAP_PRIVATE | MAP_ANON | MAP_NORESERVE | MAP_FIXED,
-              kMmapFd,
-              kMmapFdOffset) != MAP_FAILED;
+void OS::UncommitRegion(void* address, size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
+  CHECK_NE(mmap(address, size, PROT_NONE,
+                MAP_PRIVATE | MAP_ANON | MAP_NORESERVE | MAP_FIXED, kMmapFd,
+                kMmapFdOffset),
+           MAP_FAILED);
 }
 
 // static
-bool OS::ReleaseRegion(void* address, size_t size) {
-  return munmap(address, size) == 0;
+void OS::ReleaseRegion(void* address, size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
+  CHECK_EQ(munmap(address, size), 0);
 }
 
 // static
-bool OS::ReleasePartialRegion(void* address, size_t size) {
-  return munmap(address, size) == 0;
+void OS::ReleasePartialRegion(void* address, size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
+  CHECK_EQ(munmap(address, size), 0);
 }
 
 // static
