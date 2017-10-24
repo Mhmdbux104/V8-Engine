@@ -1579,6 +1579,18 @@ Handle<Code> WasmCompiledModule::CompileLazy(
                            patch_caller);
 }
 
+int WasmCompiledModule::GetNumLiftoffFunctionsForTesting() {
+  DisallowHeapAllocation no_gc;
+  int num_liftoff_functions = 0;
+  FixedArray* code_table = ptr_to_code_table();
+  for (int i = 0, e = code_table->length(); i < e; ++i) {
+    if (!Code::cast(code_table->get(i))->is_turbofanned()) {
+      ++num_liftoff_functions;
+    }
+  }
+  return num_liftoff_functions;
+}
+
 #undef TRACE
 
 }  // namespace internal
