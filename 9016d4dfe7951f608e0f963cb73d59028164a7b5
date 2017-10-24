@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1a9281_6d214538",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-24T14:58:08Z",
+      "side": 1,
+      "message": "Can you explain in the CL description why this test changed as it did? Are we losing coverage of global lexical variables?",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "9016d4dfe7951f608e0f963cb73d59028164a7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
