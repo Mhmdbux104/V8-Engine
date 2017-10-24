@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "672b2527_f1b539d6",
+        "filename": "src/accessors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-24T13:46:31Z",
+      "side": 1,
+      "message": "Yes, we can. I\u0027ll do that.",
+      "parentUuid": "42e3eac6_6140e26d",
+      "range": {
+        "startLine": 685,
+        "startChar": 9,
+        "endLine": 685,
+        "endChar": 26
+      },
+      "revId": "be926f850905a378f5a316ef4fc9b59eff3da3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58b07b3e_d7bfa28c",
         "filename": "src/accessors.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-24T10:45:29Z",
       "side": 1,
       "message": "Can we use heap-\u003eset_function_name_accessor(MakeAccessor(...)) here and similar below?",
+      "range": {
+        "startLine": 1229,
+        "startChar": 15,
+        "endLine": 1229,
+        "endChar": 19
+      },
+      "revId": "be926f850905a378f5a316ef4fc9b59eff3da3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c60d15_0aee8632",
+        "filename": "src/accessors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-24T13:46:31Z",
+      "side": 1,
+      "message": "No, we can\u0027t - these accessors are private methods of Heap. I see the following options:\n1) Use root_handle technique.\n2) Introduce respective camel-case setters in Heap for setting these accessors (like SetRootMaterializedObjects).\n3) Add separate macro-list for shared AccessorInfos (currently we have three, but we can share more), use it in STRONG_ROOT_LIST and use it to generate camel-case public setters in Heap.\n4) Make Accessors class a friend of Heap.\n\nI\u0027m thinking about 3 or 1.",
+      "parentUuid": "58b07b3e_d7bfa28c",
       "range": {
         "startLine": 1229,
         "startChar": 15,
