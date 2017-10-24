@@ -4447,6 +4447,8 @@ HEAP_TEST(Regress538257) {
 #endif
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
+  v8::platform::EnsureEventLoopInitialized(
+      v8::internal::V8::GetCurrentPlatform(), isolate);
   isolate->Enter();
   {
     i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);

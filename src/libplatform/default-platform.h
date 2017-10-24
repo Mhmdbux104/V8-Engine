@@ -27,6 +27,8 @@ class TaskQueue;
 class Thread;
 class WorkerThread;
 
+
+
 class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
  public:
   explicit DefaultPlatform(
@@ -77,9 +79,9 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   IdleTaskSupport idle_task_support_;
   std::vector<WorkerThread*> thread_pool_;
   TaskQueue queue_;
-  std::map<v8::Isolate*, std::queue<Task*>> main_thread_queue_;
-  std::map<v8::Isolate*, std::queue<IdleTask*>> main_thread_idle_queue_;
-  std::map<v8::Isolate*, std::unique_ptr<base::Semaphore>> event_loop_control_;
+  std::map<v8::Isolate*, std::shared_ptr<std::queue<Task*>>> main_thread_queue_;
+  std::map<v8::Isolate*, std::shared_ptr<std::queue<IdleTask*>>> main_thread_idle_queue_;
+  std::map<v8::Isolate*, std::shared_ptr<base::Semaphore>> event_loop_control_;
 
   typedef std::pair<double, Task*> DelayedEntry;
   std::map<v8::Isolate*,

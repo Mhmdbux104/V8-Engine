@@ -29,8 +29,10 @@ struct MockIdleTask : public IdleTask {
 
 class DefaultPlatformWithMockTime : public DefaultPlatform {
  public:
-  DefaultPlatformWithMockTime()
-      : DefaultPlatform(IdleTaskSupport::kEnabled), time_(0) {}
+  explicit DefaultPlatformWithMockTime(Isolate* isolate)
+      : DefaultPlatform(IdleTaskSupport::kEnabled), time_(0) {
+    EnsureEventLoopInitialized(isolate);
+      }
   double MonotonicallyIncreasingTime() override { return time_; }
   double CurrentClockTimeMillis() override {
     return time_ * base::Time::kMillisecondsPerSecond;
@@ -50,7 +52,7 @@ TEST(DefaultPlatformTest, PumpMessageLoop) {
   int dummy;
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
-  DefaultPlatform platform;
+  DefaultPlatformWithMockTime platform(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
   StrictMock<MockTask>* task = new StrictMock<MockTask>;
@@ -68,7 +70,7 @@ TEST(DefaultPlatformTest, PumpMessageLoopDelayed) {
   int dummy;
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
-  DefaultPlatformWithMockTime platform;
+  DefaultPlatformWithMockTime platform(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
   StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
@@ -98,7 +100,7 @@ TEST(DefaultPlatformTest, PumpMessageLoopNoStarvation) {
   int dummy;
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
-  DefaultPlatformWithMockTime platform;
+  DefaultPlatformWithMockTime platform(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
   StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
@@ -130,7 +132,7 @@ TEST(DefaultPlatformTest, PendingDelayedTasksAreDestroyedOnShutdown) {
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   {
-    DefaultPlatformWithMockTime platform;
+    DefaultPlatformWithMockTime platform(isolate);
     StrictMock<MockTask>* task = new StrictMock<MockTask>;
     platform.CallDelayedOnForegroundThread(isolate, task, 10);
     EXPECT_CALL(*task, Die());
@@ -143,7 +145,7 @@ TEST(DefaultPlatformTest, RunIdleTasks) {
   int dummy;
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
-  DefaultPlatformWithMockTime platform;
+  DefaultPlatformWithMockTime platform(isolate);
 
   StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
   platform.CallIdleOnForegroundThread(isolate, task);
@@ -160,7 +162,7 @@ TEST(DefaultPlatformTest, PendingIdleTasksAreDestroyedOnShutdown) {
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   {
-    DefaultPlatformWithMockTime platform;
+    DefaultPlatformWithMockTime platform(isolate);
     StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
     platform.CallIdleOnForegroundThread(isolate, task);
     EXPECT_CALL(*task, Die());

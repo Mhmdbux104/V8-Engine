@@ -92,6 +92,8 @@ void CcTest::Run() {
       v8::Isolate::CreateParams create_params;
       create_params.array_buffer_allocator = allocator_;
       isolate_ = v8::Isolate::New(create_params);
+      v8::platform::EnsureEventLoopInitialized(
+          v8::internal::V8::GetCurrentPlatform(), isolate_);
     }
     isolate_->Enter();
   }

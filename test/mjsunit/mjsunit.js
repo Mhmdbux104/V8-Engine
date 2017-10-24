@@ -419,6 +419,8 @@ var failWithMessage;
 
 
   assertTrue = function assertTrue(value, name_opt) {
+    print("bla");
+    throw(123);
     assertEquals(true, value, name_opt);
   };
 

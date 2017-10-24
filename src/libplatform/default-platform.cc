@@ -93,9 +93,9 @@ DefaultPlatform::~DefaultPlatform() {
   }
   for (auto i = main_thread_queue_.begin(); i != main_thread_queue_.end();
        ++i) {
-    while (!i->second.empty()) {
-      delete i->second.front();
-      i->second.pop();
+    while (!i->second->empty()) {
+      delete i->second->front();
+      i->second->pop();
     }
   }
   for (auto i = main_thread_delayed_queue_.begin();
@@ -106,9 +106,9 @@ DefaultPlatform::~DefaultPlatform() {
     }
   }
   for (auto& i : main_thread_idle_queue_) {
-    while (!i.second.empty()) {
-      delete i.second.front();
-      i.second.pop();
+    while (!i.second->empty()) {
+      delete i.second->front();
+      i.second->pop();
     }
   }
 }
@@ -137,11 +137,11 @@ void DefaultPlatform::EnsureInitialized() {
 
 Task* DefaultPlatform::PopTaskInMainThreadQueue(v8::Isolate* isolate) {
   auto it = main_thread_queue_.find(isolate);
-  if (it == main_thread_queue_.end() || it->second.empty()) {
+  if (it == main_thread_queue_.end() || it->second->empty()) {
     return nullptr;
   }
-  Task* task = it->second.front();
-  it->second.pop();
+  Task* task = it->second->front();
+  it->second->pop();
   return task;
 }
 
@@ -162,11 +162,11 @@ Task* DefaultPlatform::PopTaskInMainThreadDelayedQueue(v8::Isolate* isolate) {
 
 IdleTask* DefaultPlatform::PopTaskInMainThreadIdleQueue(v8::Isolate* isolate) {
   auto it = main_thread_idle_queue_.find(isolate);
-  if (it == main_thread_idle_queue_.end() || it->second.empty()) {
+  if (it == main_thread_idle_queue_.end() || it->second->empty()) {
     return nullptr;
   }
-  IdleTask* task = it->second.front();
-  it->second.pop();
+  IdleTask* task = it->second->front();
+  it->second->pop();
   return task;
 }
 
@@ -174,7 +174,12 @@ void DefaultPlatform::EnsureEventLoopInitialized(v8::Isolate* isolate) {
   base::LockGuard<base::Mutex> guard(&lock_);
   if (event_loop_control_.count(isolate) == 0) {
     event_loop_control_.insert(std::make_pair(
-        isolate, std::unique_ptr<base::Semaphore>(new base::Semaphore(0))));
+        isolate, std::shared_ptr<base::Semaphore>(new base::Semaphore(0))));
+    main_thread_queue_.insert(std::make_pair(
+        isolate, std::shared_ptr<std::queue<Task*>>(new std::queue<Task*>())));
+    main_thread_idle_queue_.insert(std::make_pair(
+        isolate,
+        std::shared_ptr<std::queue<IdleTask*>>(new std::queue<IdleTask*>())));
   }
 }
 
@@ -243,7 +248,7 @@ void DefaultPlatform::CallOnBackgroundThread(Task* task,
 
 void DefaultPlatform::ScheduleOnForegroundThread(v8::Isolate* isolate,
                                                  Task* task) {
-  main_thread_queue_[isolate].push(task);
+  main_thread_queue_[isolate]->push(task);
   if (event_loop_control_.count(isolate) != 0) {
     event_loop_control_[isolate]->Signal();
   }
@@ -266,7 +271,7 @@ void DefaultPlatform::CallDelayedOnForegroundThread(Isolate* isolate,
 void DefaultPlatform::CallIdleOnForegroundThread(Isolate* isolate,
                                                  IdleTask* task) {
   base::LockGuard<base::Mutex> guard(&lock_);
-  main_thread_idle_queue_[isolate].push(task);
+  main_thread_idle_queue_[isolate]->push(task);
 }
 
 bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
