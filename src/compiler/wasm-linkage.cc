@@ -257,8 +257,10 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig,
 
   CallDescriptor::Flags flags = CallDescriptor::kUseNativeStack;
   if (supports_tail_calls) flags |= CallDescriptor::kSupportsTailCalls;
+  CallDescriptor::Kind kind = CallDescriptor::kCallWasmFunction;
+
   return new (zone) CallDescriptor(       // --
-      CallDescriptor::kCallCodeObject,    // kind
+      kind,                               // kind
       target_type,                        // target MachineType
       target_loc,                         // target location
       locations.Build(),                  // location_sig
