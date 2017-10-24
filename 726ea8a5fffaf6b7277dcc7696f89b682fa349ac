@@ -22,6 +22,30 @@
       "revId": "726ea8a5fffaf6b7277dcc7696f89b682fa349ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9a36b3_7de61312",
+        "filename": "test/mjsunit/harmony/bigint/basics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T08:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bd509e_ec6c9839",
+      "range": {
+        "startLine": 456,
+        "startChar": 25,
+        "endLine": 456,
+        "endChar": 60
+      },
+      "revId": "726ea8a5fffaf6b7277dcc7696f89b682fa349ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
