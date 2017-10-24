@@ -1070,5 +1070,13 @@ RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
   return isolate->heap()->undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_GetNumLiftoffFunctionsInInstance) {
+  HandleScope shs(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
+  return Smi::FromInt(
+      instance->compiled_module()->GetNumLiftoffFunctionsForTesting());
+}
+
 }  // namespace internal
 }  // namespace v8
