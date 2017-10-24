@@ -21,6 +21,7 @@
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-code-specialization.h"
+#include "src/wasm/wasm-heap.h"
 #include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -55,26 +56,22 @@ constexpr const char* WasmException::kRuntimeIdStr;
 constexpr const char* WasmException::kRuntimeValuesStr;
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table) {
+                                            wasm::NativeModule* native_module) {
   DisallowHeapAllocation no_gc;
   std::vector<trap_handler::ProtectedInstructionData> unpacked;
 
-  for (int i = 0; i < code_table->length(); ++i) {
-    Object* maybe_code = code_table->get(i);
-    // This is sometimes undefined when we're called from cctests.
-    if (maybe_code->IsUndefined(isolate)) continue;
-    Code* code = Code::cast(maybe_code);
+  for (uint32_t i = native_module->num_imported_functions(),
+                e = native_module->FunctionCount();
+       i < e; ++i) {
+    wasm::WasmCode* code = native_module->GetCode(i);
 
-    if (code->kind() != Code::WASM_FUNCTION) {
+    if (code == nullptr || code->kind() != wasm::WasmCode::Function) {
       continue;
     }
 
-    if (code->trap_handler_index()->value() != trap_handler::kInvalidIndex) {
-      // This function has already been registered.
-      continue;
-    }
+    if (code->HasTrapHandlerIndex()) continue;
 
-    byte* base = code->entry();
+    Address base = code->instructions().start();
 
     const int mode_mask =
         RelocInfo::ModeMask(RelocInfo::WASM_PROTECTED_INSTRUCTION_LANDING);
@@ -89,12 +86,13 @@ void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
     }
     if (unpacked.empty()) continue;
 
-    const int index = RegisterHandlerData(base, code->instruction_size(),
-                                          unpacked.size(), &unpacked[0]);
+    size_t size = code->instructions().size();
+    const int index =
+        RegisterHandlerData(base, size, unpacked.size(), &unpacked[0]);
     unpacked.clear();
     // TODO(eholk): if index is negative, fail.
-    DCHECK_LE(0, index);
-    code->set_trap_handler_index(Smi::FromInt(index));
+    CHECK_LE(0, index);
+    code->set_trap_handler_index(static_cast<size_t>(index));
   }
 }
 
@@ -129,8 +127,7 @@ WasmFunction* GetWasmFunctionForExport(Isolate* isolate,
 }
 
 void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
-                          int index, WasmFunction* function,
-                          Handle<Code> code) {
+                          int index, WasmFunction* function, Foreign* code) {
   DCHECK_EQ(0, dispatch_tables->length() % 4);
   for (int i = 0; i < dispatch_tables->length(); i += 4) {
     Handle<FixedArray> function_table(
@@ -144,7 +141,7 @@ void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
       // not found; it will simply never match any check.
       auto sig_index = instance->module()->signature_map.Find(function->sig);
       signature_table->set(index, Smi::FromInt(sig_index));
-      function_table->set(index, *code);
+      function_table->set(index, code);
     } else {
       signature_table->set(index, Smi::FromInt(-1));
       function_table->set(index, Smi::kZero);
