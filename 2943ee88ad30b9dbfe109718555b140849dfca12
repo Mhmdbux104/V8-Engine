@@ -260,6 +260,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0879c82a_c80e06d6",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-24T09:34:36Z",
+      "side": 1,
+      "message": "Alexei, can we generate the field name in the key dynamically something like \"weak_map_${weak_map_id}_${index_in_array}\"?\nMaybe we can add two references: key -\u003e value, array -\u003e value?\n\nAs Michael and Kris wrote, showing the key in the retaining path is more useful for the user than showing the array. This is also closer to the real heap: the garbage collector treats array -\u003e value link as weak and key -\u003e value link as strong.",
+      "parentUuid": "3bb5ed13_c0241bb6",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
