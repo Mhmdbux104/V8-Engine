@@ -618,6 +618,11 @@ void GCTracer::PrintNVP() const {
           "mark.wrapper_prologue=%.1f "
           "mark.wrapper_epilogue=%.1f "
           "mark.wrapper_tracing=%.1f "
+          "mc=%.1f "
+          "prepare=%.1f "
+          "prepare.complete_sweeping=%.1f "
+          "prepare.complete_unmapper=%.1f "
+          "prepare.wrapper_prologue=%.1f "
           "prologue=%.1f "
           "sweep=%.1f "
           "sweep.code=%.1f "
@@ -705,6 +710,10 @@ void GCTracer::PrintNVP() const {
           current_.scopes[Scope::MC_MARK_WRAPPER_PROLOGUE],
           current_.scopes[Scope::MC_MARK_WRAPPER_EPILOGUE],
           current_.scopes[Scope::MC_MARK_WRAPPER_TRACING],
+          current_.scopes[Scope::MC], current_.scopes[Scope::MC_PREPARE],
+          current_.scopes[Scope::MC_PREPARE_COMPLETE_SWEEPING],
+          current_.scopes[Scope::MC_PREPARE_COMPLETE_UNMAPPER],
+          current_.scopes[Scope::MC_PREPARE_WRAPPER_PROLOGUE],
           current_.scopes[Scope::MC_PROLOGUE], current_.scopes[Scope::MC_SWEEP],
           current_.scopes[Scope::MC_SWEEP_CODE],
           current_.scopes[Scope::MC_SWEEP_MAP],

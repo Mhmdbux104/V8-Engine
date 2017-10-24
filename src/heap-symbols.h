@@ -286,6 +286,7 @@
   F(HEAP_EXTERNAL_PROLOGUE)                          \
   F(HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES)               \
   F(HEAP_PROLOGUE)                                   \
+  F(MC)                                              \
   F(MC_CLEAR)                                        \
   F(MC_CLEAR_DEPENDENT_CODE)                         \
   F(MC_CLEAR_MAPS)                                   \
@@ -322,6 +323,10 @@
   F(MC_MARK_WRAPPER_PROLOGUE)                        \
   F(MC_MARK_WRAPPER_TRACING)                         \
   F(MC_PROLOGUE)                                     \
+  F(MC_PREPARE)                                      \
+  F(MC_PREPARE_COMPLETE_SWEEPING)                    \
+  F(MC_PREPARE_COMPLETE_UNMAPPER)                    \
+  F(MC_PREPARE_WRAPPER_PROLOGUE)                     \
   F(MC_SWEEP)                                        \
   F(MC_SWEEP_CODE)                                   \
   F(MC_SWEEP_MAP)                                    \

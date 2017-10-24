@@ -524,7 +524,10 @@ void MarkCompactCollector::CollectGarbage() {
   // update the state as they proceed.
   DCHECK(state_ == PREPARE_GC);
 
-  heap()->minor_mark_compact_collector()->CleanupSweepToIteratePages();
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC);
+    heap()->minor_mark_compact_collector()->CleanupSweepToIteratePages();
+  }
 
   MarkLiveObjects();
   ClearNonLiveReferences();
@@ -1010,6 +1013,7 @@ void MarkCompactCollector::AbortCompaction() {
 
 
 void MarkCompactCollector::Prepare() {
+  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_PREPARE);
   was_marked_incrementally_ = heap()->incremental_marking()->IsMarking();
 
 #ifdef DEBUG
@@ -1019,16 +1023,23 @@ void MarkCompactCollector::Prepare() {
 
   DCHECK(!FLAG_never_compact || !FLAG_always_compact);
 
-  // Instead of waiting we could also abort the sweeper threads here.
-  EnsureSweepingCompleted();
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_PREPARE_COMPLETE_SWEEPING);
+    // Instead of waiting we could also abort the sweeper threads here.
+    EnsureSweepingCompleted();
 
-  if (heap()->incremental_marking()->IsSweeping()) {
-    heap()->incremental_marking()->Stop();
+    if (heap()->incremental_marking()->IsSweeping()) {
+      heap()->incremental_marking()->Stop();
+    }
   }
 
-  // If concurrent unmapping tasks are still running, we should wait for
-  // them here.
-  heap()->memory_allocator()->unmapper()->WaitUntilCompleted();
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_PREPARE_COMPLETE_UNMAPPER);
+    // If concurrent unmapping tasks are still running, we should wait for
+    // them here.
+    heap()->memory_allocator()->unmapper()->WaitUntilCompleted();
+  }
+
 
   // Clear marking bits if incremental marking is aborted.
   if (was_marked_incrementally_ && heap_->ShouldAbortIncrementalMarking()) {
@@ -1046,7 +1057,7 @@ void MarkCompactCollector::Prepare() {
   }
 
   if (!was_marked_incrementally_) {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_WRAPPER_PROLOGUE);
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_PREPARE_WRAPPER_PROLOGUE);
     heap_->local_embedder_heap_tracer()->TracePrologue();
   }
 
