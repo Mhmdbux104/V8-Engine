@@ -54,6 +54,8 @@ static const char kDebuggerNotEnabled[] = "Debugger agent is not enabled";
 static const char kDebuggerNotPaused[] =
     "Can only perform operation while paused.";
 
+static const char kReturnValueName[] = "Return value";
+
 static const size_t kBreakpointHintMaxLength = 128;
 static const intptr_t kBreakpointHintMaxSearchOffset = 80 * 10;
 
@@ -1058,6 +1060,16 @@ Response V8DebuggerAgentImpl::setVariableValue(
   if (scopeNumber != 0) {
     return Response::Error("Could not find scope with given number");
   }
+
+  if (variableName == kReturnValueName) {
+    if (it->GetReturnValue().IsEmpty()) {
+      return Response::Error(
+          "Could not update return value at non-return position");
+    }
+    v8::debug::SetReturnValue(m_isolate, newValue);
+    return Response::OK();
+  }
+
   if (!scopeIterator->SetVariableValue(toV8String(m_isolate, variableName),
                                        newValue) ||
       scope.tryCatch().HasCaught()) {
