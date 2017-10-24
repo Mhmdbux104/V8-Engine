@@ -161,9 +161,8 @@ class ShellArrayBufferAllocator : public ArrayBufferAllocatorBase {
 #if USE_VM
   void* VirtualMemoryAllocate(size_t length) {
     void* data = base::OS::ReserveRegion(length, nullptr);
-    if (data && !base::OS::CommitRegion(data, length, false)) {
-      base::OS::ReleaseRegion(data, length);
-      return nullptr;
+    if (data) {
+      base::OS::CommitRegion(data, length, false);
     }
 #if defined(LEAK_SANITIZER)
     __lsan_register_root_region(data, length);

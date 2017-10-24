@@ -122,9 +122,7 @@ VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    bool result = base::OS::ReleaseRegion(address(), size());
-    DCHECK(result);
-    USE(result);
+    base::OS::ReleaseRegion(address(), size());
   }
 }
 
@@ -135,17 +133,22 @@ void VirtualMemory::Reset() {
 
 bool VirtualMemory::Commit(void* address, size_t size, bool is_executable) {
   CHECK(InVM(address, size));
-  return base::OS::CommitRegion(address, size, is_executable);
+  base::OS::CommitRegion(address, size, is_executable);
+  // TODO(eholk): Commit should be void because it only returns true.
+  return true;
 }
 
 bool VirtualMemory::Uncommit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  return base::OS::UncommitRegion(address, size);
+  base::OS::UncommitRegion(address, size);
+  // TODO(eholk): Uncommit should be void because it only returns true.
+  return true;
 }
 
 bool VirtualMemory::Guard(void* address) {
   CHECK(InVM(address, base::OS::CommitPageSize()));
   base::OS::Guard(address, base::OS::CommitPageSize());
+  // TODO(eholk): Guard should be void because it only returns true.
   return true;
 }
 
@@ -163,9 +166,7 @@ size_t VirtualMemory::ReleasePartial(void* free_start) {
   __lsan_unregister_root_region(address_, size_);
   __lsan_register_root_region(address_, size_ - free_size);
 #endif
-  const bool result = base::OS::ReleasePartialRegion(free_start, free_size);
-  USE(result);
-  DCHECK(result);
+  base::OS::ReleasePartialRegion(free_start, free_size);
   size_ -= free_size;
   return free_size;
 }
@@ -178,9 +179,7 @@ void VirtualMemory::Release() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-  bool result = base::OS::ReleaseRegion(address, size);
-  USE(result);
-  DCHECK(result);
+  base::OS::ReleaseRegion(address, size);
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {
