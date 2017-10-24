@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb081b40_58d8c26b",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-24T23:41:57Z",
+      "side": 1,
+      "message": "Use the shiny new Smi::FromEnum here. Or maybe add a SmiConstant overload?",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "0f13c9450c6ed36408c8b9549bb492fb5bc9d8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ef1fff_86e37f49",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-24T23:41:57Z",
+      "side": 1,
+      "message": "I\u0027d prefer \"Bitwise\" here and below.",
+      "range": {
+        "startLine": 1311,
+        "startChar": 2,
+        "endLine": 1311,
+        "endChar": 6
+      },
+      "revId": "0f13c9450c6ed36408c8b9549bb492fb5bc9d8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326728a0_e322fee8",
+        "filename": "src/runtime/runtime-numbers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-24T23:41:57Z",
+      "side": 1,
+      "message": "If you\u0027re going to make these constants, they should be named appropriately. I\u0027d also be fine with getting rid of them entirely and just putting a comment at the top of this function.",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "0f13c9450c6ed36408c8b9549bb492fb5bc9d8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
