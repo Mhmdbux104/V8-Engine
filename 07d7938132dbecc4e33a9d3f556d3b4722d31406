@@ -34,6 +34,24 @@
       "revId": "07d7938132dbecc4e33a9d3f556d3b4722d31406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f9819a_726a0b88",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1244341
+      },
+      "writtenOn": "2017-10-24T09:37:13Z",
+      "side": 1,
+      "message": "Done in patchset 2.",
+      "parentUuid": "0dcf14ed_29454cb8",
+      "revId": "07d7938132dbecc4e33a9d3f556d3b4722d31406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
