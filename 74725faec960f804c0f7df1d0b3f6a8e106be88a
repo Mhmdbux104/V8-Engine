@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41dd8b5c_613131d2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4367,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-24T07:08:28Z",
+      "side": 1,
+      "message": "Just to confirm my understanding: an equivalent fix would be to just add one line: is_lazy_top_level_function \u003d false; in this branch (no other code changes), is that correct?\n\n(I\u0027m fine with either fix... it\u0027s a bit weird though that is_lazy_top_level_function can be true if we don\u0027t preparse.)",
+      "range": {
+        "startLine": 4367,
+        "startChar": 6,
+        "endLine": 4367,
+        "endChar": 31
+      },
+      "revId": "74725faec960f804c0f7df1d0b3f6a8e106be88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

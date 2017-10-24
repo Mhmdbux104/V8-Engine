@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43bfeca4_c6857633",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4387,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-24T07:08:28Z",
+      "side": 0,
+      "message": "Ahh, I see. First I was confused and thought this code block doesn\u0027t happen for single-expression bodies. But it does, since is_lazy_top_level_function doesn\u0027t depend on whether there\u0027s a { following or not.",
+      "range": {
+        "startLine": 4387,
+        "startChar": 8,
+        "endLine": 4387,
+        "endChar": 34
+      },
+      "revId": "3f95a446ac1518f63c6f6ae66e44dfde0cea3402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
