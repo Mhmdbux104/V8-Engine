@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "916ea3c3_3dbdf33d",
+        "filename": "tools/foozzie/testdata/failure_output.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-24T12:02:31Z",
+      "side": 1,
+      "message": "This broke after an earlier change. We don\u0027t run those tests sadly.",
+      "range": {
+        "startLine": 12,
+        "startChar": 171,
+        "endLine": 12,
+        "endChar": 195
+      },
+      "revId": "dafae0d19556dea1a48924a315b4025e73839fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7fb035a_33f60369",
+        "filename": "tools/foozzie/testdata/v8_build_config.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-24T12:02:31Z",
+      "side": 1,
+      "message": "ALso this...",
+      "range": {
+        "startLine": 1,
+        "startChar": 5,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "dafae0d19556dea1a48924a315b4025e73839fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef429e1f_3be8e9e7",
+        "filename": "tools/foozzie/v8_foozzie.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-24T12:02:31Z",
+      "side": 1,
+      "message": "This\u0027ll make us go into the \"wrong usage\" case below, instead of internal error. Like that, a missing argument\u0027s error state won\u0027t get deduped by clusterfuzz with some other internal errors.",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 58
+      },
+      "revId": "dafae0d19556dea1a48924a315b4025e73839fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c54108_a4d4eee7",
+        "filename": "tools/foozzie/v8_foozzie.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-24T12:02:31Z",
+      "side": 1,
+      "message": "This just failed locally with a test case under a relative path. It might be the problem, if clusterfuzz changed the cwd of calling this script.",
+      "range": {
+        "startLine": 263,
+        "startChar": 28,
+        "endLine": 263,
+        "endChar": 43
+      },
+      "revId": "dafae0d19556dea1a48924a315b4025e73839fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
