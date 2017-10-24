@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f223f2a_296b9856",
+        "filename": "src/ast/ast-expression-rewriter.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b0286b_6af2872d",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cca49ebc_28463478",
         "filename": "src/ast/ast-traversal-visitor.h",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b72b03c8_7846b804",
+        "filename": "src/ast/ast-traversal-visitor.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca49ebc_28463478",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd366fc7_718f2392",
         "filename": "src/ast/ast.cc",
         "patchSetId": 14
@@ -50,6 +86,24 @@
       "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362bf5da_d9562a91",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd366fc7_718f2392",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "d2b9ab21_597b4ea9",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4794a7b9_dff6cd86",
+      "range": {
+        "startLine": 1549,
+        "startChar": 14,
+        "endLine": 1549,
+        "endChar": 17
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1094c0_e4b0ae66",
         "filename": "src/builtins/builtins-iterator-gen.cc",
         "patchSetId": 14
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "c6171793_c34d3fd0",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1094c0_e4b0ae66",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a507f197_2a78319c",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 14
@@ -104,6 +200,30 @@
       "writtenOn": "2017-10-24T10:51:54Z",
       "side": 1,
       "message": "Nit: I\u0027d prefer keeping the name \"iterator\" instead of \"record\".",
+      "range": {
+        "startLine": 1790,
+        "startChar": 72,
+        "endLine": 1790,
+        "endChar": 78
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "586dbbc2_e6b61983",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "`iterator.iterator` will read weirdly.\n\nIt would look better if there\u0027s a cast operator on IteratorRecord.\n\nThat way, it would read like `iterator` when accessing the iterator, and `iterator.next` when accessing the next method?\n\n... I\u0027ve given this a try, I\u0027m not 100% sure about it (I think it possibly breaks the TNode-type checking when loading the iterator) What do you think of this version?",
+      "parentUuid": "a507f197_2a78319c",
       "range": {
         "startLine": 1790,
         "startChar": 72,
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "cf551657_9bc4bd8d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "I\u0027ve updated this one to match the spec-language, and also updated the other ones to be consistent with it (and more correct, since %_Call() isn\u0027t actually used).",
+      "parentUuid": "c1a0044b_90ce3d51",
+      "range": {
+        "startLine": 2782,
+        "startChar": 22,
+        "endLine": 2782,
+        "endChar": 42
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6851d3a7_340182df",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 14
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "259c372a_21763af0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6851d3a7_340182df",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d486a88_1eb1c6bf",
         "filename": "src/parsing/parser.h",
         "patchSetId": 14
@@ -167,6 +329,24 @@
       "writtenOn": "2017-10-23T18:08:21Z",
       "side": 1,
       "message": "This desugaring is now subtly wrong (and thus makes the arguments to the function less clear); how do you feel about making it subtly wrong in a different way, e.g.:\n\nnext.call(iterator)\n\n? That\u0027s only wrong in that we don\u0027t actually lookup \"call\" on Function.prototype. I guess this is what happens when we introduce a new AST concept that\u0027s not in the language.",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c31b159_f23b5e32",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-24T18:18:29Z",
+      "side": 1,
+      "message": "How about spec language? `next.[[Call]](iterator, « »)`?",
+      "parentUuid": "8d486a88_1eb1c6bf",
       "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
