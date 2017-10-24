@@ -27,6 +27,7 @@
   V(object_to_string, "[object Object]")                           \
   V(regexp_to_string, "[object RegExp]")                           \
   V(string_to_string, "[object String]")                           \
+  V(BigInt_string, "BigInt")                                       \
   V(bigint_string, "bigint")                                       \
   V(bind_string, "bind")                                           \
   V(boolean_string, "boolean")                                     \
