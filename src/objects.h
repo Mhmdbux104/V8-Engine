@@ -901,15 +901,6 @@ enum class RelationalComparisonMode {
   kGreaterThanOrEqual
 };
 
-// TODO(bmeurer): Remove this in favor of the ComparisonResult below.
-enum CompareResult {
-  LESS      = -1,
-  EQUAL     =  0,
-  GREATER   =  1,
-
-  NOT_EQUAL = GREATER
-};
-
 // Result of an abstract relational comparison of x and y, implemented according
 // to ES6 section 7.2.11 Abstract Relational Comparison.
 enum class ComparisonResult {

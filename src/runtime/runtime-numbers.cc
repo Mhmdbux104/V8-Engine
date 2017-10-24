@@ -115,6 +115,9 @@ RUNTIME_FUNCTION(Runtime_SmiLexicographicCompare) {
   DCHECK_EQ(2, args.length());
   CONVERT_SMI_ARG_CHECKED(x_value, 0);
   CONVERT_SMI_ARG_CHECKED(y_value, 1);
+  static const int LESS = -1;
+  static const int EQUAL = 0;
+  static const int GREATER = 1;
 
   // If the integers are equal so are the string representations.
   if (x_value == y_value) return Smi::FromInt(EQUAL);

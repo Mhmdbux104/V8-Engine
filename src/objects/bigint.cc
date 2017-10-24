@@ -196,21 +196,23 @@ ComparisonResult BigInt::CompareToBigInt(Handle<BigInt> x, Handle<BigInt> y) {
   return ComparisonResult::kEqual;
 }
 
-bool BigInt::CompareToBigIntReturnBool(RelationalComparisonMode mode,
-                                       Handle<BigInt> x, Handle<BigInt> y) {
+bool BigInt::CompareToBigIntReturnBool(Operation op, Handle<BigInt> x,
+                                       Handle<BigInt> y) {
   ComparisonResult result = CompareToBigInt(x, y);
   DCHECK_NE(result, ComparisonResult::kUndefined);
-  switch (mode) {
-    case RelationalComparisonMode::kLessThan:
+  switch (op) {
+    case Operation::kLessThan:
       return result == ComparisonResult::kLessThan;
-    case RelationalComparisonMode::kLessThanOrEqual:
+    case Operation::kLessThanOrEqual:
       return result == ComparisonResult::kLessThan ||
              result == ComparisonResult::kEqual;
-    case RelationalComparisonMode::kGreaterThan:
+    case Operation::kGreaterThan:
       return result == ComparisonResult::kGreaterThan;
-    case RelationalComparisonMode::kGreaterThanOrEqual:
+    case Operation::kGreaterThanOrEqual:
       return result == ComparisonResult::kGreaterThan ||
              result == ComparisonResult::kEqual;
+    default:
+      break;
   }
   UNREACHABLE();
 }
@@ -383,21 +385,23 @@ ComparisonResult BigInt::CompareToNumber(Handle<BigInt> x, Handle<Object> y) {
   return CompareToDouble(x, value);
 }
 
-bool BigInt::CompareToNumberReturnBool(RelationalComparisonMode mode,
-                                       Handle<BigInt> x, Handle<Object> y) {
+bool BigInt::CompareToNumberReturnBool(Operation op, Handle<BigInt> x,
+                                       Handle<Object> y) {
   ComparisonResult result = CompareToNumber(x, y);
-  switch (mode) {
+  switch (op) {
     // Note that we return false whenever result is kUndefined.
-    case RelationalComparisonMode::kLessThan:
+    case Operation::kLessThan:
       return result == ComparisonResult::kLessThan;
-    case RelationalComparisonMode::kLessThanOrEqual:
+    case Operation::kLessThanOrEqual:
       return result == ComparisonResult::kLessThan ||
              result == ComparisonResult::kEqual;
-    case RelationalComparisonMode::kGreaterThan:
+    case Operation::kGreaterThan:
       return result == ComparisonResult::kGreaterThan;
-    case RelationalComparisonMode::kGreaterThanOrEqual:
+    case Operation::kGreaterThanOrEqual:
       return result == ComparisonResult::kGreaterThan ||
              result == ComparisonResult::kEqual;
+    default:
+      break;
   }
   UNREACHABLE();
 }
