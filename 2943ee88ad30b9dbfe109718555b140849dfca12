@@ -236,6 +236,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb5ed13_c0241bb6",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1144771
+      },
+      "writtenOn": "2017-10-24T05:43:37Z",
+      "side": 1,
+      "message": "The point of snapshots is to find what is preventing GC/retaining an object. If the parent is not the key, this won\u0027t be useful for the retaining path view in the Dev Tools.",
+      "parentUuid": "c43855b1_1752d759",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
