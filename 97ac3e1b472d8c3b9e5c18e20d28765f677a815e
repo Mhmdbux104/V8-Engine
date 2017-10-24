@@ -76,6 +76,29 @@
     },
     {
       "key": {
+        "uuid": "c1a0044b_90ce3d51",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-24T09:44:43Z",
+      "side": 1,
+      "message": "One of Adam\u0027s comments reminded me that this desugaring comment is now out-of-date. Could you update please.",
+      "range": {
+        "startLine": 2782,
+        "startChar": 22,
+        "endLine": 2782,
+        "endChar": 42
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6851d3a7_340182df",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 14
