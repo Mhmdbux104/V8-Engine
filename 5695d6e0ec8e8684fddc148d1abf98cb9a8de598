@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d54b600c_90cbcacf",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-24T16:04:26Z",
+      "side": 1,
+      "message": "Please document how the return_value can be manipulated during Break() below (it took me a while to figure out how the code makes sense). \n\nI guess it\u0027s also an invariant that SetReturnValue is only ever called from within a ReturnValueScope which will restore the old contents?",
+      "revId": "5695d6e0ec8e8684fddc148d1abf98cb9a8de598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
