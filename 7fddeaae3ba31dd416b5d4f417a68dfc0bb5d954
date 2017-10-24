@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0beaa756_1eb0238b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-24T22:11:02Z",
+      "side": 1,
+      "message": "Could you change the title to be more descriptive of what the change does? This isn\u0027t really a simple revert. Maybe something like:\n\n[wasm] move protected instruction info from RelocInfo to FixedArray\n\nAlso, it\u0027d be good to add a note about the motivation, that it gives us a small improvement in compile time and greatly reduces the RelocInfo size.",
+      "revId": "7fddeaae3ba31dd416b5d4f417a68dfc0bb5d954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f2ccb1_842b37a2",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-24T22:11:02Z",
+      "side": 1,
+      "message": "Please remove this.",
+      "revId": "7fddeaae3ba31dd416b5d4f417a68dfc0bb5d954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb7a53f_1ea2d295",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-24T22:11:02Z",
+      "side": 1,
+      "message": "and this.",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "7fddeaae3ba31dd416b5d4f417a68dfc0bb5d954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
