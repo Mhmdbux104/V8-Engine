@@ -4,6 +4,7 @@
 
 #include "src/setup-isolate.h"
 
+#include "src/accessors.h"
 #include "src/ast/context-slot-cache.h"
 #include "src/compilation-cache.h"
 #include "src/contexts.h"
@@ -35,10 +36,11 @@ bool SetupIsolateDelegate::SetupHeapInternal(Heap* heap) {
 bool Heap::CreateHeapObjects() {
   // Create initial maps.
   if (!CreateInitialMaps()) return false;
-  if (!CreateApiObjects()) return false;
+  CreateApiObjects();
 
   // Create initial objects
   CreateInitialObjects();
+  CreateSharedAccessors();
   CHECK_EQ(0u, gc_count_);
 
   set_native_contexts_list(undefined_value());
@@ -360,18 +362,16 @@ bool Heap::CreateInitialMaps() {
   return true;
 }
 
-bool Heap::CreateApiObjects() {
-  HandleScope scope(isolate());
-  set_message_listeners(*TemplateList::New(isolate(), 2));
-  HeapObject* obj = nullptr;
-  {
-    AllocationResult allocation = AllocateStruct(INTERCEPTOR_INFO_TYPE);
-    if (!allocation.To(&obj)) return false;
-  }
-  InterceptorInfo* info = InterceptorInfo::cast(obj);
+void Heap::CreateApiObjects() {
+  Isolate* isolate = this->isolate();
+  HandleScope scope(isolate);
+
+  set_message_listeners(*TemplateList::New(isolate, 2));
+
+  Handle<InterceptorInfo> info = Handle<InterceptorInfo>::cast(
+      isolate->factory()->NewStruct(INTERCEPTOR_INFO_TYPE, TENURED));
   info->set_flags(0);
-  set_noop_interceptor_info(info);
-  return true;
+  set_noop_interceptor_info(*info);
 }
 
 void Heap::CreateInitialObjects() {
@@ -625,6 +625,22 @@ void Heap::CreateInitialObjects() {
 
   // Initialize compilation cache.
   isolate_->compilation_cache()->Clear();
+}
+
+void Heap::CreateSharedAccessors() {
+  Isolate* isolate = this->isolate();
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  set_function_prototype_accessor(*Accessors::MakeAccessor(
+      isolate, factory->prototype_string(), &Accessors::FunctionPrototypeGetter,
+      &Accessors::FunctionPrototypeSetter));
+  set_function_length_accessor(*Accessors::MakeAccessor(
+      isolate, factory->length_string(), &Accessors::FunctionLengthGetter,
+      &Accessors::ReconfigureToDataProperty));
+  set_function_name_accessor(*Accessors::MakeAccessor(
+      isolate, factory->name_string(), &Accessors::FunctionNameGetter,
+      &Accessors::ReconfigureToDataProperty));
 }
 
 }  // namespace internal

@@ -209,6 +209,10 @@ using v8::MemoryPressureLevel;
   V(FixedArray, single_character_string_cache, SingleCharacterStringCache)     \
   V(FixedArray, string_split_cache, StringSplitCache)                          \
   V(FixedArray, regexp_multiple_cache, RegExpMultipleCache)                    \
+  /* Shared accessor info objects */                                           \
+  V(AccessorInfo, function_name_accessor, FunctionNameAccessor)                \
+  V(AccessorInfo, function_length_accessor, FunctionLengthAccessor)            \
+  V(AccessorInfo, function_prototype_accessor, FunctionPrototypeAccessor)      \
   /* Lists and dictionaries */                                                 \
   V(NameDictionary, empty_property_dictionary, EmptyPropertyDictionary)        \
   V(NameDictionary, public_symbol_table, PublicSymbolTable)                    \
@@ -794,7 +798,7 @@ class Heap {
   // Support for the API.
   //
 
-  bool CreateApiObjects();
+  void CreateApiObjects();
 
   // Implements the corresponding V8 API function.
   bool IdleNotification(double deadline_in_seconds);
@@ -1728,6 +1732,7 @@ class Heap {
                                    AllocationSite* allocation_site);
 
   bool CreateInitialMaps();
+  void CreateSharedAccessors();
   void CreateInitialObjects();
 
   // These five Create*EntryStub functions are here and forced to not be inlined
