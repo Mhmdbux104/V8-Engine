@@ -350,6 +350,24 @@
       "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c20074f_4e6bb258",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-24T18:23:20Z",
+      "side": 1,
+      "message": "Spec language sounds good to me.",
+      "parentUuid": "3c31b159_f23b5e32",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
