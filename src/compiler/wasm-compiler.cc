@@ -3244,15 +3244,6 @@ void WasmGraphBuilder::GetGlobalBaseAndOffset(MachineType mem_type,
   }
   *base_node = globals_start_;
   *offset_node = jsgraph()->Int32Constant(offset);
-
-  if (mem_type == MachineType::Simd128() && offset != 0) {
-    // TODO(titzer,bbudge): code generation for SIMD memory offsets is broken.
-    *base_node =
-        graph()->NewNode(kPointerSize == 4 ? jsgraph()->machine()->Int32Add()
-                                           : jsgraph()->machine()->Int64Add(),
-                         *base_node, *offset_node);
-    *offset_node = jsgraph()->Int32Constant(0);
-  }
 }
 
 Node* WasmGraphBuilder::MemBuffer(uint32_t offset) {
