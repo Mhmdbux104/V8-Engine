@@ -668,8 +668,7 @@ void Accessors::FunctionPrototypeSetter(
 }
 
 Handle<AccessorInfo> Accessors::FunctionPrototypeInfo(Isolate* isolate) {
-  return MakeAccessor(isolate, isolate->factory()->prototype_string(),
-                      &FunctionPrototypeGetter, &FunctionPrototypeSetter);
+  return handle(isolate->heap()->function_prototype_accessor(), isolate);
 }
 
 
@@ -694,8 +693,7 @@ void Accessors::FunctionLengthGetter(
 }
 
 Handle<AccessorInfo> Accessors::FunctionLengthInfo(Isolate* isolate) {
-  return MakeAccessor(isolate, isolate->factory()->length_string(),
-                      &FunctionLengthGetter, &ReconfigureToDataProperty);
+  return handle(isolate->heap()->function_length_accessor(), isolate);
 }
 
 
@@ -716,8 +714,7 @@ void Accessors::FunctionNameGetter(
 }
 
 Handle<AccessorInfo> Accessors::FunctionNameInfo(Isolate* isolate) {
-  return MakeAccessor(isolate, isolate->factory()->name_string(),
-                      &FunctionNameGetter, &ReconfigureToDataProperty);
+  return handle(isolate->heap()->function_name_accessor(), isolate);
 }
 
 
