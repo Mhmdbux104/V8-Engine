@@ -552,6 +552,8 @@ class WasmCompiledModule : public FixedArray {
   static void UpdateTableValue(FixedArray* table, int index, Address value);
   static Address GetTableValue(FixedArray* table, int index);
 
+  int GetNumLiftoffFunctionsForTesting();
+
  private:
   void InitId();
 
