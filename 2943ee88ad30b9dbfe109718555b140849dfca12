@@ -284,6 +284,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e49320b_ab2f1471",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-10-24T21:56:57Z",
+      "side": 1,
+      "message": "I got your point guys, but I\u0027m still not convinced.\n\nThe value is still alive not [only] because key is alive, but because the key-value pair had been put into the map container. If the user didn\u0027t put it into the map the value would otherwise be already dead. So the weak map does in fact participate in retaining the value. Yes, once the key becomes dead the value is going to be garbage collected, so the key does also take part in retaining the value, but this causality is less direct so to say.\n\nAs another example consider a regular map (not a weak one). One would say the value is also retained by the key in this case, since as long as the key is removed from the map the value is dead (assuming it\u0027s not retained anywhere else). Should we also draw a retaining link between key and value in this case? I doubt so.\n\n@ulan\nYes I can generate extra fields for a key for each WeakMap (each Map as well?), but I believe it brings extra confusion to the user, as it does not correspond to the physical retainment structure we have in the heap.",
+      "parentUuid": "0879c82a_c80e06d6",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
