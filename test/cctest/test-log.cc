@@ -488,8 +488,11 @@ TEST(LogAccessorCallbacks) {
     EmbeddedVector<char, 100> prop1_getter_record;
     i::SNPrintF(prop1_getter_record, ",0x%" V8PRIxPTR ",1,get prop1",
                 reinterpret_cast<intptr_t>(Prop1Getter_entry));
-    CHECK(logger.FindLine("code-creation,Callback,-2,",
-                          prop1_getter_record.start()));
+    if (!logger.FindLine("code-creation,Callback,-2,",
+                         prop1_getter_record.start())) {
+      logger.PrintLog();
+      CHECK(false);
+    }
 
     Address Prop1Setter_entry = reinterpret_cast<Address>(Prop1Setter);
 #if USES_FUNCTION_DESCRIPTORS

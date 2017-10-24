@@ -70,9 +70,6 @@ class Log {
     // Append a heap string.
     void Append(String* str);
 
-    // Appends an address.
-    void AppendAddress(Address addr);
-
     void AppendSymbolName(Symbol* symbol);
 
     void AppendDetailed(String* str, bool show_impl_info);
