@@ -277,8 +277,7 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
   GotoIfNot(IsCallable(adder), &if_notcallable);
 
   IteratorBuiltinsAssembler iterator_assembler(this->state());
-  Node* const iterator = iterator_assembler.GetIterator(context, iterable);
-  GotoIf(IsUndefined(iterator), &exit);
+  IteratorRecord record = iterator_assembler.GetIterator(context, iterable);
 
   Node* const fast_iterator_result_map =
       LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
@@ -291,7 +290,7 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
   BIND(&loop);
   {
     Node* const next = iterator_assembler.IteratorStep(
-        context, iterator, &exit, fast_iterator_result_map);
+        context, record, &exit, fast_iterator_result_map);
 
     Node* const next_value = iterator_assembler.IteratorValue(
         context, next, fast_iterator_result_map);
@@ -323,7 +322,7 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
 
   BIND(&if_exception);
   {
-    iterator_assembler.IteratorCloseOnException(context, iterator,
+    iterator_assembler.IteratorCloseOnException(context, record,
                                                 &var_exception);
   }
 
@@ -397,8 +396,7 @@ TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
   GotoIfNot(IsCallable(adder), &if_notcallable);
 
   IteratorBuiltinsAssembler iterator_assembler(this->state());
-  Node* const iterator = iterator_assembler.GetIterator(context, iterable);
-  GotoIf(IsUndefined(iterator), &exit);
+  IteratorRecord record = iterator_assembler.GetIterator(context, iterable);
 
   Node* const fast_iterator_result_map =
       LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
@@ -411,7 +409,7 @@ TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
   BIND(&loop);
   {
     Node* const next = iterator_assembler.IteratorStep(
-        context, iterator, &exit, fast_iterator_result_map);
+        context, record, &exit, fast_iterator_result_map);
 
     Node* const next_value = iterator_assembler.IteratorValue(
         context, next, fast_iterator_result_map);
@@ -425,7 +423,7 @@ TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
 
   BIND(&if_exception);
   {
-    iterator_assembler.IteratorCloseOnException(context, iterator,
+    iterator_assembler.IteratorCloseOnException(context, record,
                                                 &var_exception);
   }
 
