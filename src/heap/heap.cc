@@ -1914,8 +1914,6 @@ void Heap::Scavenge() {
     job.AddTask(new ScavengingTask(this, scavengers[i], &barrier));
   }
 
-  CodeSpaceMemoryModificationScope code_modification(this);
-
   RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
       this, [&job](MemoryChunk* chunk) {
         job.AddItem(new PageScavengingItem(chunk));

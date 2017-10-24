@@ -90,6 +90,7 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
   base::LockGuard<base::RecursiveMutex> guard(page->mutex());
   AnnounceLockedPage(page);
 
+  CodePageMemoryModificationScope memory_modification_scope(page);
   RememberedSet<OLD_TO_NEW>::Iterate(
       page,
       [this](Address addr) { return CheckAndScavengeObject(heap_, addr); },
