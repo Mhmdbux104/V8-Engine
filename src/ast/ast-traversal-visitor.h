@@ -447,7 +447,6 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitNaryOperation(NaryOperation* expr) {
   PROCESS_EXPRESSION(expr);
   RECURSE_EXPRESSION(Visit(expr->first()));
-  RECURSE_EXPRESSION(Visit(expr->second()));
   for (size_t i = 0; i < expr->subsequent_length(); ++i) {
     RECURSE_EXPRESSION(Visit(expr->subsequent(i)));
   }

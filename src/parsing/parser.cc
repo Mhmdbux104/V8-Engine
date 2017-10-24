@@ -2415,13 +2415,10 @@ void Parser::AddArrowFunctionFormalParameters(
     // The classifier has already run, so we know that the expression is a valid
     // arrow function formals production.
     DCHECK_EQ(nary->op(), Token::COMMA);
-    Expression* first = nary->first();
-    AddArrowFunctionFormalParameters(parameters, first, nary->position(),
-                                     CHECK_OK_VOID);
     // Each op position is the end position of the *previous* expr, with the
-    // first "subsequent" op position being the end position of the "second"
-    // expr.
-    Expression* next = nary->second();
+    // second (i.e. first "subsequent") op position being the end position of
+    // the first child expression.
+    Expression* next = nary->first();
     for (size_t i = 0; i < nary->subsequent_length(); ++i) {
       AddArrowFunctionFormalParameters(
           parameters, next, nary->subsequent_op_position(i), CHECK_OK_VOID);

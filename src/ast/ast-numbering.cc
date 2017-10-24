@@ -223,7 +223,6 @@ void AstNumberingVisitor::VisitBinaryOperation(BinaryOperation* node) {
 
 void AstNumberingVisitor::VisitNaryOperation(NaryOperation* node) {
   Visit(node->first());
-  Visit(node->second());
   for (size_t i = 0; i < node->subsequent_length(); ++i) {
     Visit(node->subsequent(i));
   }

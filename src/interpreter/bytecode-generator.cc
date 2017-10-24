@@ -3838,21 +3838,6 @@ void BytecodeGenerator::VisitNaryArithmeticExpression(NaryOperation* expr) {
   // TODO(leszeks): Add support for lhs smi in commutative ops.
   VisitForAccumulatorValue(expr->first());
 
-  if (expr->second()->IsSmiLiteral()) {
-    builder()->SetExpressionPosition(expr);
-    builder()->BinaryOperationSmiLiteral(
-        expr->op(), expr->second()->AsLiteral()->AsSmiLiteral(),
-        feedback_index(feedback_spec()->AddBinaryOpICSlot()));
-  } else {
-    RegisterAllocationScope register_scope(this);
-    Register lhs = register_allocator()->NewRegister();
-    builder()->StoreAccumulatorInRegister(lhs);
-    VisitForAccumulatorValue(expr->second());
-    builder()->SetExpressionPosition(expr);
-    builder()->BinaryOperation(
-        expr->op(), lhs, feedback_index(feedback_spec()->AddBinaryOpICSlot()));
-  }
-
   for (size_t i = 0; i < expr->subsequent_length(); ++i) {
     if (expr->subsequent(i)->IsSmiLiteral()) {
       builder()->SetExpressionPosition(expr->subsequent_op_position(i));
@@ -3987,7 +3972,6 @@ void BytecodeGenerator::VisitNaryCommaExpression(NaryOperation* expr) {
   DCHECK_GT(expr->subsequent_length(), 0);
 
   VisitForEffect(expr->first());
-  VisitForEffect(expr->second());
   for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
     VisitForEffect(expr->subsequent(i));
   }
@@ -4050,7 +4034,6 @@ void BytecodeGenerator::VisitLogicalOrExpression(BinaryOperation* binop) {
 
 void BytecodeGenerator::VisitNaryLogicalOrExpression(NaryOperation* expr) {
   Expression* first = expr->first();
-  Expression* second = expr->second();
   DCHECK_GT(expr->subsequent_length(), 0);
 
   if (execution_result()->IsTest()) {
@@ -4068,12 +4051,6 @@ void BytecodeGenerator::VisitNaryLogicalOrExpression(NaryOperation* expr) {
         test_result->set_fallthrough(TestFallthrough::kElse);
         test_result->set_else_labels(&test_next);
         VisitInSameTestExecutionScope(first);
-        test_next.Bind(builder());
-      }
-      {
-        // Visit the second expr in a new TestResultScope.
-        BytecodeLabels test_next(zone());
-        VisitForTest(second, then_labels, &test_next, TestFallthrough::kElse);
         test_next.Bind(builder());
       }
       for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
@@ -4097,16 +4074,6 @@ void BytecodeGenerator::VisitNaryLogicalOrExpression(NaryOperation* expr) {
       return;
     } else if (!first->ToBooleanIsFalse()) {
       TypeHint type_hint = VisitForAccumulatorValue(first);
-      builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint),
-                            end_label.New());
-    }
-
-    if (second->ToBooleanIsTrue()) {
-      VisitForAccumulatorValue(second);
-      end_label.Bind(builder());
-      return;
-    } else if (!second->ToBooleanIsFalse()) {
-      TypeHint type_hint = VisitForAccumulatorValue(second);
       builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint),
                             end_label.New());
     }
@@ -4160,7 +4127,6 @@ void BytecodeGenerator::VisitLogicalAndExpression(BinaryOperation* binop) {
 
 void BytecodeGenerator::VisitNaryLogicalAndExpression(NaryOperation* expr) {
   Expression* first = expr->first();
-  Expression* second = expr->second();
   DCHECK_GT(expr->subsequent_length(), 0);
 
   if (execution_result()->IsTest()) {
@@ -4180,12 +4146,7 @@ void BytecodeGenerator::VisitNaryLogicalAndExpression(NaryOperation* expr) {
         VisitInSameTestExecutionScope(first);
         test_next.Bind(builder());
       }
-      {
-        // Visit the second expr in a new TestResultScope.
-        BytecodeLabels test_next(zone());
-        VisitForTest(second, &test_next, else_labels, TestFallthrough::kThen);
-        test_next.Bind(builder());
-      }
+
       for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
         // Visit the subsequent exprs using current TestResultScope.
         BytecodeLabels test_next(zone());
@@ -4207,16 +4168,6 @@ void BytecodeGenerator::VisitNaryLogicalAndExpression(NaryOperation* expr) {
       return;
     } else if (!first->ToBooleanIsTrue()) {
       TypeHint type_hint = VisitForAccumulatorValue(first);
-      builder()->JumpIfFalse(ToBooleanModeFromTypeHint(type_hint),
-                             end_label.New());
-    }
-
-    if (second->ToBooleanIsFalse()) {
-      VisitForAccumulatorValue(second);
-      end_label.Bind(builder());
-      return;
-    } else if (!second->ToBooleanIsTrue()) {
-      TypeHint type_hint = VisitForAccumulatorValue(second);
       builder()->JumpIfFalse(ToBooleanModeFromTypeHint(type_hint),
                              end_label.New());
     }

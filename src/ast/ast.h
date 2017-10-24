@@ -1731,18 +1731,19 @@ class NaryOperation final : public Expression {
   Token::Value op() const { return OperatorField::decode(bit_field_); }
   Expression* first() const { return first_; }
   void set_first(Expression* e) { first_ = e; }
-  Expression* second() const { return second_; }
-  void set_second(Expression* e) { second_ = e; }
   Expression* subsequent(size_t index) const {
-    return subsequent_[index].expression;
+    if (index == 0) return second_;
+    return subsequent_[index - 1].expression;
   }
   Expression* set_subsequent(size_t index, Expression* e) {
-    return subsequent_[index].expression = e;
+    if (index == 0) return second_ = e;
+    return subsequent_[index - 1].expression = e;
   }
 
-  size_t subsequent_length() const { return subsequent_.size(); }
+  size_t subsequent_length() const { return 1 + subsequent_.size(); }
   int subsequent_op_position(size_t index) const {
-    return subsequent_[index].op_position;
+    if (index == 0) return position();
+    return subsequent_[index - 1].op_position;
   }
 
   void AddSubsequent(Expression* expr, int pos) {

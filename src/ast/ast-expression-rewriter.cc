@@ -349,7 +349,6 @@ void AstExpressionRewriter::VisitBinaryOperation(BinaryOperation* node) {
 void AstExpressionRewriter::VisitNaryOperation(NaryOperation* node) {
   REWRITE_THIS(node);
   AST_REWRITE_PROPERTY(Expression, node, first);
-  AST_REWRITE_PROPERTY(Expression, node, second);
   for (size_t i = 0; i < node->subsequent_length(); ++i) {
     AST_REWRITE(Expression, node->subsequent(i),
                 node->set_subsequent(i, replacement));

@@ -386,10 +386,6 @@ void CallPrinter::VisitBinaryOperation(BinaryOperation* node) {
 void CallPrinter::VisitNaryOperation(NaryOperation* node) {
   Print("(");
   Find(node->first(), true);
-  Print(" ");
-  Print(Token::String(node->op()));
-  Print(" ");
-  Find(node->second(), true);
   for (size_t i = 0; i < node->subsequent_length(); ++i) {
     Print(" ");
     Print(Token::String(node->op()));
