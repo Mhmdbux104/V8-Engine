@@ -602,17 +602,18 @@ class BytecodeGenerator::TestResultScope final : public ExpressionResultScope {
   TestResultScope(BytecodeGenerator* generator, BytecodeLabels* then_labels,
                   BytecodeLabels* else_labels, TestFallthrough fallthrough)
       : ExpressionResultScope(generator, Expression::kTest),
-        result_consumed_by_test_(false),
+        result_state_(TestResultState::kNotConsumed),
         fallthrough_(fallthrough),
         then_labels_(then_labels),
         else_labels_(else_labels) {}
 
   // Used when code special cases for TestResultScope and consumes any
   // possible value by testing and jumping to a then/else label.
-  void SetResultConsumedByTest() {
-    result_consumed_by_test_ = true;
+  void SetResultState(TestResultState state) {
+    DCHECK_NE(state, TestResultState::kNotConsumed);
+    result_state_ = state;
   }
-  bool result_consumed_by_test() { return result_consumed_by_test_; }
+  TestResultState result_state() { return result_state_; }
 
   // Inverts the control flow of the operation, swapping the then and else
   // labels and the fallthrough.
@@ -641,16 +642,15 @@ class BytecodeGenerator::TestResultScope final : public ExpressionResultScope {
         return TestFallthrough::kElse;
       case TestFallthrough::kElse:
         return TestFallthrough::kThen;
-      default:
-        return TestFallthrough::kNone;
     }
+    UNREACHABLE();
   }
   void set_fallthrough(TestFallthrough fallthrough) {
     fallthrough_ = fallthrough;
   }
 
  private:
-  bool result_consumed_by_test_;
+  TestResultState result_state_;
   TestFallthrough fallthrough_;
   BytecodeLabels* then_labels_;
   BytecodeLabels* else_labels_;
@@ -1306,31 +1306,25 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
       builder(), block_coverage_builder_, stmt);
   builder()->SetStatementPosition(stmt);
 
-  if (stmt->condition()->ToBooleanIsTrue()) {
-    // Generate then block unconditionally as always true.
+  // TODO(oth): If then statement is BreakStatement or
+  // ContinueStatement we can reduce number of generated
+  // jump/jump_ifs here. See BasicLoops test.
+  TestResultState result_state =
+      VisitForTest(stmt->condition(), conditional_builder.then_labels(),
+                   conditional_builder.else_labels(), TestFallthrough::kThen);
+
+  if (result_state != TestResultState::kConsumedAndFalse) {
     conditional_builder.Then();
     Visit(stmt->then_statement());
-  } else if (stmt->condition()->ToBooleanIsFalse()) {
-    // Generate else block unconditionally if it exists.
-    if (stmt->HasElseStatement()) {
-      conditional_builder.Else();
-      Visit(stmt->else_statement());
-    }
-  } else {
-    // TODO(oth): If then statement is BreakStatement or
-    // ContinueStatement we can reduce number of generated
-    // jump/jump_ifs here. See BasicLoops test.
-    VisitForTest(stmt->condition(), conditional_builder.then_labels(),
-                 conditional_builder.else_labels(), TestFallthrough::kThen);
+  }
 
-    conditional_builder.Then();
-    Visit(stmt->then_statement());
-
-    if (stmt->HasElseStatement()) {
+  if (result_state != TestResultState::kConsumedAndTrue &&
+      stmt->HasElseStatement()) {
+    if (result_state != TestResultState::kConsumedAndFalse) {
       conditional_builder.JumpToEnd();
-      conditional_builder.Else();
-      Visit(stmt->else_statement());
     }
+    conditional_builder.Else();
+    Visit(stmt->else_statement());
   }
 }
 
@@ -1912,29 +1906,34 @@ void BytecodeGenerator::VisitConditional(Conditional* expr) {
   ConditionalControlFlowBuilder conditional_builder(
       builder(), block_coverage_builder_, expr);
 
-  if (expr->condition()->ToBooleanIsTrue()) {
-    // Generate then block unconditionally as always true.
+  TestResultState result_state =
+      VisitForTest(expr->condition(), conditional_builder.then_labels(),
+                   conditional_builder.else_labels(), TestFallthrough::kThen);
+
+  if (result_state != TestResultState::kConsumedAndFalse) {
     conditional_builder.Then();
     VisitForAccumulatorValue(expr->then_expression());
-  } else if (expr->condition()->ToBooleanIsFalse()) {
-    // Generate else block unconditionally if it exists.
-    conditional_builder.Else();
-    VisitForAccumulatorValue(expr->else_expression());
-  } else {
-    VisitForTest(expr->condition(), conditional_builder.then_labels(),
-                 conditional_builder.else_labels(), TestFallthrough::kThen);
+    if (result_state != TestResultState::kConsumedAndTrue) {
+      conditional_builder.JumpToEnd();
+    }
+  }
 
-    conditional_builder.Then();
-    VisitForAccumulatorValue(expr->then_expression());
-    conditional_builder.JumpToEnd();
-
+  if (result_state != TestResultState::kConsumedAndTrue) {
     conditional_builder.Else();
     VisitForAccumulatorValue(expr->else_expression());
   }
 }
 
 void BytecodeGenerator::VisitLiteral(Literal* expr) {
-  if (!execution_result()->IsEffect()) {
+  if (execution_result()->IsTest()) {
+    DCHECK(expr->ToBooleanIsTrue() || expr->ToBooleanIsFalse());
+    TestResultScope* test_result = execution_result()->AsTest();
+    test_result->SetResultState(expr->ToBooleanIsTrue()
+                                    ? TestResultState::kConsumedAndTrue
+                                    : TestResultState::kConsumedAndFalse);
+    // No need to generate a jump, instead we'll skip generating the then/else
+    // case as appropriate and fall through.
+  } else if (!execution_result()->IsEffect()) {
     const AstValue* raw_value = expr->raw_value();
     builder()->LoadLiteral(raw_value);
     if (raw_value->IsTrue() || raw_value->IsFalse()) {
@@ -3740,12 +3739,8 @@ void BytecodeGenerator::BuildLiteralCompareNil(Token::Value op, NilValue nil) {
       case TestFallthrough::kElse:
         builder()->JumpIfNil(test_result->NewThenLabel(), op, nil);
         break;
-      case TestFallthrough::kNone:
-        builder()
-            ->JumpIfNil(test_result->NewThenLabel(), op, nil)
-            .Jump(test_result->NewElseLabel());
     }
-    test_result->SetResultConsumedByTest();
+    test_result->SetResultState(TestResultState::kConsumed);
   } else {
     builder()->CompareNil(op, nil);
   }
@@ -3920,8 +3915,44 @@ void BytecodeGenerator::VisitCommaExpression(BinaryOperation* binop) {
   Visit(binop->right());
 }
 
-void BytecodeGenerator::BuildLogicalTest(Token::Value token, Expression* left,
-                                         Expression* right) {
+BytecodeGenerator::TestResultState BytecodeGenerator::MergeTestResultStates(
+    Token::Value token, BytecodeGenerator::TestResultState lhs_result,
+    BytecodeGenerator::TestResultState rhs_result) {
+  // Make sure that both the lhs and rhs results were already computed and
+  // consumed.
+  DCHECK_NE(lhs_result, TestResultState::kNotConsumed);
+  DCHECK_NE(rhs_result, TestResultState::kNotConsumed);
+  // Make sure that the rhs test is necessary, otherwise we should have skipped
+  // it.
+  DCHECK_IMPLIES(token == Token::OR,
+                 lhs_result != TestResultState::kConsumedAndTrue);
+  DCHECK_IMPLIES(token == Token::AND,
+                 lhs_result != TestResultState::kConsumedAndFalse);
+
+  // We know that the rhs is necessary. If its result is unknown, the result of
+  // the merged test is also unknown.
+  if (rhs_result == TestResultState::kConsumed) {
+    return TestResultState::kConsumed;
+  }
+  // If the rhs unconditionally has no effect on the result of the test, only
+  // the lhs matters.
+  if (token == Token::OR && rhs_result == TestResultState::kConsumedAndFalse) {
+    return lhs_result;
+  }
+  if (token == Token::AND && rhs_result == TestResultState::kConsumedAndTrue) {
+    return lhs_result;
+  }
+  // Otherwise, the rhs unconditionally makes the entire result known, and so it
+  // is the only one that matters.
+  DCHECK_IMPLIES(token == Token::OR,
+                 rhs_result == TestResultState::kConsumedAndTrue);
+  DCHECK_IMPLIES(token == Token::AND,
+                 rhs_result == TestResultState::kConsumedAndFalse);
+  return rhs_result;
+}
+
+BytecodeGenerator::TestResultState BytecodeGenerator::BuildLogicalTest(
+    Token::Value token, Expression* left, Expression* right) {
   DCHECK(token == Token::OR || token == Token::AND);
   TestResultScope* test_result = execution_result()->AsTest();
   BytecodeLabels* then_labels = test_result->then_labels();
@@ -3941,8 +3972,24 @@ void BytecodeGenerator::BuildLogicalTest(Token::Value token, Expression* left,
     VisitInSameTestExecutionScope(left);
     test_right.Bind(builder());
   }
+  TestResultState lhs_result = test_result->result_state();
+
+  // If we know that the test cannot continue beyond this point (as it is
+  // already unconditionally successful), we can skip the rhs visit as we know
+  // the rhs will never execute.
+  if (token == Token::OR && lhs_result == TestResultState::kConsumedAndTrue) {
+    return TestResultState::kConsumedAndTrue;
+  }
+  if (token == Token::AND && lhs_result == TestResultState::kConsumedAndFalse) {
+    return TestResultState::kConsumedAndFalse;
+  }
+
   // Visit the right side in a new TestResultScope.
-  VisitForTest(right, then_labels, else_labels, fallthrough);
+  TestResultState rhs_result =
+      VisitForTest(right, then_labels, else_labels, fallthrough);
+  DCHECK_NE(lhs_result, TestResultState::kNotConsumed);
+
+  return MergeTestResultStates(token, lhs_result, rhs_result);
 }
 
 void BytecodeGenerator::VisitLogicalOrExpression(BinaryOperation* binop) {
@@ -3951,14 +3998,8 @@ void BytecodeGenerator::VisitLogicalOrExpression(BinaryOperation* binop) {
 
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
-    if (left->ToBooleanIsTrue()) {
-      builder()->Jump(test_result->NewThenLabel());
-    } else if (left->ToBooleanIsFalse() && right->ToBooleanIsFalse()) {
-      builder()->Jump(test_result->NewElseLabel());
-    } else {
-      BuildLogicalTest(Token::OR, left, right);
-    }
-    test_result->SetResultConsumedByTest();
+    TestResultState result_state = BuildLogicalTest(Token::OR, left, right);
+    test_result->SetResultState(result_state);
   } else {
     if (left->ToBooleanIsTrue()) {
       VisitForAccumulatorValue(left);
@@ -3980,14 +4021,8 @@ void BytecodeGenerator::VisitLogicalAndExpression(BinaryOperation* binop) {
 
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
-    if (left->ToBooleanIsFalse()) {
-      builder()->Jump(test_result->NewElseLabel());
-    } else if (left->ToBooleanIsTrue() && right->ToBooleanIsTrue()) {
-      builder()->Jump(test_result->NewThenLabel());
-    } else {
-      BuildLogicalTest(Token::AND, left, right);
-    }
-    test_result->SetResultConsumedByTest();
+    TestResultState result_state = BuildLogicalTest(Token::AND, left, right);
+    test_result->SetResultState(result_state);
   } else {
     if (left->ToBooleanIsFalse()) {
       VisitForAccumulatorValue(left);
@@ -4342,20 +4377,15 @@ void BytecodeGenerator::BuildTest(ToBooleanMode mode,
     case TestFallthrough::kElse:
       builder()->JumpIfTrue(mode, then_labels->New());
       break;
-    case TestFallthrough::kNone:
-      builder()->JumpIfTrue(mode, then_labels->New());
-      builder()->Jump(else_labels->New());
-      break;
   }
 }
 
 // Visits the expression |expr| for testing its boolean value and jumping to the
 // |then| or |other| label depending on value and short-circuit semantics
-void BytecodeGenerator::VisitForTest(Expression* expr,
-                                     BytecodeLabels* then_labels,
-                                     BytecodeLabels* else_labels,
-                                     TestFallthrough fallthrough) {
-  bool result_consumed;
+BytecodeGenerator::TestResultState BytecodeGenerator::VisitForTest(
+    Expression* expr, BytecodeLabels* then_labels, BytecodeLabels* else_labels,
+    TestFallthrough fallthrough) {
+  TestResultState result_state;
   TypeHint type_hint;
   {
     // To make sure that all temporary registers are returned before generating
@@ -4363,7 +4393,7 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
     // Dead registers might be materialized otherwise.
     TestResultScope test_result(this, then_labels, else_labels, fallthrough);
     Visit(expr);
-    result_consumed = test_result.result_consumed_by_test();
+    result_state = test_result.result_state();
     type_hint = test_result.type_hint();
     // Labels and fallthrough might have been mutated, so update based on
     // TestResultScope.
@@ -4371,10 +4401,12 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
     else_labels = test_result.else_labels();
     fallthrough = test_result.fallthrough();
   }
-  if (!result_consumed) {
+  if (result_state == TestResultState::kNotConsumed) {
     BuildTest(ToBooleanModeFromTypeHint(type_hint), then_labels, else_labels,
               fallthrough);
+    result_state = TestResultState::kConsumed;
   }
+  return result_state;
 }
 
 void BytecodeGenerator::VisitInSameTestExecutionScope(Expression* expr) {
@@ -4383,12 +4415,13 @@ void BytecodeGenerator::VisitInSameTestExecutionScope(Expression* expr) {
     RegisterAllocationScope reg_scope(this);
     Visit(expr);
   }
-  if (!execution_result()->AsTest()->result_consumed_by_test()) {
+  if (execution_result()->AsTest()->result_state() ==
+      TestResultState::kNotConsumed) {
     TestResultScope* result_scope = execution_result()->AsTest();
     BuildTest(ToBooleanModeFromTypeHint(result_scope->type_hint()),
               result_scope->then_labels(), result_scope->else_labels(),
               result_scope->fallthrough());
-    result_scope->SetResultConsumedByTest();
+    result_scope->SetResultState(TestResultState::kConsumed);
   }
 }
 
