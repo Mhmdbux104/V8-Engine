@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f420e4_d9cd9326",
+        "filename": "src/conversions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:36:45Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "revId": "792c891d3978fb91b641615e2d16b5b56f81bb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02217d1_06bb89b9",
+        "filename": "src/conversions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:36:45Z",
+      "side": 1,
+      "message": "You should add a DCHECK_IMPLIES(should_throw_ \u003d\u003d kThrowOnError, isolate-\u003ehas_pending_exception()) here. But I think it doesn\u0027t always hold because BigInt:AllocateFor can still throw. So you should modify that (and AllocateResult) too.",
+      "revId": "792c891d3978fb91b641615e2d16b5b56f81bb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
