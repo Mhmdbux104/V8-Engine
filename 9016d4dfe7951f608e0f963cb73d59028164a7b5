@@ -22,6 +22,30 @@
       "revId": "9016d4dfe7951f608e0f963cb73d59028164a7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7897cc_86ce61c4",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-10-24T15:03:38Z",
+      "side": 1,
+      "message": "In the previous version (current master, before any tries of this CL landed), we didn\u0027t have coverage for global lexical variables either (everything is wrapped into (function outer() { ...})();\n\nBut now that the testing approach changed to be more realistic, I need a lazy function that I can call, so, I did that the simplest way and just added a lazy function here.\n\nBut that first try resulted in errors when I run the snippets repeatedly in the same context.\n\nSo I moved the LocalContext inside the loop.\n\nBut that was slow, so now I\u0027m moving LocalContext back to where it was, and for that to work, I cannot have let variables at the global scope.",
+      "parentUuid": "1a1a9281_6d214538",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "9016d4dfe7951f608e0f963cb73d59028164a7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
