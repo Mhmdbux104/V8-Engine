@@ -105,13 +105,6 @@ void Log::MessageBuilder::AppendVA(const char* format, va_list args) {
   AppendStringPart(log_->format_buffer_, length);
 }
 
-void Log::MessageBuilder::Append(String* string) {
-  DisallowHeapAllocation no_gc;  // Ensure string stay valid.
-  std::unique_ptr<char[]> characters =
-      string->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
-  AppendString(characters.get());
-}
-
 void Log::MessageBuilder::AppendAddress(Address addr) {
   Append("0x%" V8PRIxPTR, reinterpret_cast<intptr_t>(addr));
 }
