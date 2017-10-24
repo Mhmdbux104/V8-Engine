@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1f19ec6_f4c74d14",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-10-24T07:48:48Z",
+      "side": 1,
+      "message": "How about a\nstatic_assert(sizeof...(Ts) \u003d\u003d 0, \"base case\");",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "80d13104ddecc6faef9601d918de105d8eaea2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350d6359_5cbbdf7b",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-10-24T07:48:48Z",
+      "side": 1,
+      "message": "I think this signature is better:\n\nstatic constexpr result_t\u0026\u0026 fold(Func func, T\u0026\u0026 first)\n\nWith references, you guarantee that there is no copying happening. You can easily have a non-reference type there if func returns a non-reference. This requires adding std::forward in the return statement too.\n\nThe (, Ts... more) always expands to nothing, so it can just be dropped.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 64
+      },
+      "revId": "80d13104ddecc6faef9601d918de105d8eaea2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
