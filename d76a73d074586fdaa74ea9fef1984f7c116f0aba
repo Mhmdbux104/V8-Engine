@@ -52,6 +52,24 @@
       "revId": "d76a73d074586fdaa74ea9fef1984f7c116f0aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f426ec97_f6d97b02",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-24T18:08:18Z",
+      "side": 1,
+      "message": "Heh... I actually meant it to be \"JS_TO_WASM\"... anyway, C_WASM_ENTRY seems the better choice, indeed.",
+      "parentUuid": "4f8c2872_fef9e4ab",
+      "revId": "d76a73d074586fdaa74ea9fef1984f7c116f0aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
