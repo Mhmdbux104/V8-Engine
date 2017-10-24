@@ -109,6 +109,9 @@ class Accessors : public AllStatic {
   static Handle<AccessorInfo> MakeAccessor(
       Isolate* isolate, Handle<Name> name, AccessorNameGetterCallback getter,
       AccessorNameBooleanSetterCallback setter);
+
+  // Initialize strong root entries that store shared AccessorInfo objects.
+  static void InitializeSharedAccessorInfos(Isolate* isolate);
 };
 
 }  // namespace internal

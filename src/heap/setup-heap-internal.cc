@@ -4,6 +4,7 @@
 
 #include "src/setup-isolate.h"
 
+#include "src/accessors.h"
 #include "src/ast/context-slot-cache.h"
 #include "src/compilation-cache.h"
 #include "src/contexts.h"
@@ -616,6 +617,8 @@ void Heap::CreateInitialObjects() {
   set_weak_stack_trace_list(Smi::kZero);
 
   set_noscript_shared_function_infos(Smi::kZero);
+
+  Accessors::InitializeSharedAccessorInfos(isolate_);
 
   // Initialize context slot cache.
   isolate_->context_slot_cache()->Clear();

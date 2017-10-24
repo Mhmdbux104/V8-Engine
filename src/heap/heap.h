@@ -209,6 +209,10 @@ using v8::MemoryPressureLevel;
   V(FixedArray, single_character_string_cache, SingleCharacterStringCache)     \
   V(FixedArray, string_split_cache, StringSplitCache)                          \
   V(FixedArray, regexp_multiple_cache, RegExpMultipleCache)                    \
+  /* Cached accessor infos */                                                  \
+  V(Object, function_name_accessor, FunctionNameAccessor)                      \
+  V(Object, function_length_accessor, FunctionLengthAccessor)                  \
+  V(Object, function_prototype_accessor, FunctionPrototypeAccessor)            \
   /* Lists and dictionaries */                                                 \
   V(NameDictionary, empty_property_dictionary, EmptyPropertyDictionary)        \
   V(NameDictionary, public_symbol_table, PublicSymbolTable)                    \
