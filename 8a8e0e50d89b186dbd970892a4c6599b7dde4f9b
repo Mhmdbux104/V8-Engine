@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "314447fe_b61b0c22",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8212,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a6b89c4_fd047c1b",
+      "range": {
+        "startLine": 8212,
+        "startChar": 3,
+        "endLine": 8212,
+        "endChar": 6
+      },
+      "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc158bc9_6d364853",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-23T22:25:35Z",
       "side": 1,
       "message": "nit: a better name would be \"Reverse\", becauses this reverses direction, as opposed to inverting the result (in the logical-not sense).\n\n(See also Token::NegateCompareOp and Token::ReverseCompareOp, which are making the same distinction. Incidentally both of those are dead code, I\u0027ll remove them in a cleanup.)",
+      "range": {
+        "startLine": 8223,
+        "startChar": 25,
+        "endLine": 8223,
+        "endChar": 31
+      },
+      "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e031d5c9_f0a0bccd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8223,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:57:30Z",
+      "side": 1,
+      "message": "Invert is actually the mathematically correct term if you think of mode as a relation (see eg. https://en.wikipedia.org/wiki/Inverse_relation).",
+      "parentUuid": "bc158bc9_6d364853",
       "range": {
         "startLine": 8223,
         "startChar": 25,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "68ea5770_506c779c",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:57:30Z",
+      "side": 1,
+      "message": "See above (the inverse of equality is equality since it\u0027s symmetric).",
+      "parentUuid": "a2931293_d226314a",
+      "range": {
+        "startLine": 509,
+        "startChar": 17,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4cfdec7_b0ec4606",
         "filename": "src/objects.cc",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "83fca52f_4ecabb2e",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cfdec7_b0ec4606",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 10
+      },
+      "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f494833c_b5613194",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2017-10-23T22:25:35Z",
       "side": 1,
       "message": "As discussed, this logic isn\u0027t really BigInt specific. I would prefer to only have \"ComparisonResult BigInt::CompareToBigInt\" on the BigInt class, and then a separate helper like:\n\nbool ComparisonResultMatches(RelationalComparisonMode mode,\n                             ComparisonResult result) {\n  switch (mode) {...}\n}\n\nIf you want to go the extra cleanup mile, you can even reuse that helper in runtime-strings.cc (Runtime_StringLessThan etc) and objects-inl.h (Object::GreaterThan etc).",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 17
+      },
+      "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b717a73_b575f711",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:57:30Z",
+      "side": 1,
+      "message": "Did the first part of that, leaving the second for later.",
+      "parentUuid": "f494833c_b5613194",
       "range": {
         "startLine": 203,
         "startChar": 1,
@@ -137,6 +257,30 @@
       "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e6b715_cc70ebc3",
+        "filename": "src/runtime/runtime-bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3955174_4a81468a",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "8a8e0e50d89b186dbd970892a4c6599b7dde4f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
