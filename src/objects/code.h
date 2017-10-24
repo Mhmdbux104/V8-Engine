@@ -15,6 +15,7 @@ namespace internal {
 
 class ByteArray;
 class BytecodeArray;
+class CodeDataContainer;
 
 // HandlerTable is a fixed array containing entries for exception handlers in
 // the code object it is associated with. The tables comes in two flavors:
@@ -157,8 +158,10 @@ class Code : public HeapObject {
   // [source_position_table]: ByteArray for the source positions table or
   // SourcePositionTableWithFrameCache.
   DECL_ACCESSORS(source_position_table, Object)
-
   inline ByteArray* SourcePositionTable() const;
+
+  // [code_data_container]: A container indirection for all mutable fields.
+  DECL_ACCESSORS(code_data_container, CodeDataContainer)
 
   // [trap_handler_index]: An index into the trap handler's master list of code
   // objects.
@@ -189,8 +192,6 @@ class Code : public HeapObject {
   inline bool is_stub() const;
   inline bool is_optimized_code() const;
   inline bool is_wasm_code() const;
-
-  inline void set_raw_kind_specific_flags1(int value);
 
   // Testers for interpreter builtins.
   inline bool is_interpreter_trampoline_builtin() const;
@@ -430,13 +431,13 @@ class Code : public HeapObject {
       kHandlerTableOffset + kPointerSize;
   static const int kSourcePositionTableOffset =
       kDeoptimizationDataOffset + kPointerSize;
-  static const int kNextCodeLinkOffset =
+  static const int kCodeDataContainerOffset =
       kSourcePositionTableOffset + kPointerSize;
+  static const int kNextCodeLinkOffset =
+      kCodeDataContainerOffset + kPointerSize;
   static const int kInstructionSizeOffset = kNextCodeLinkOffset + kPointerSize;
   static const int kFlagsOffset = kInstructionSizeOffset + kIntSize;
-  static const int kKindSpecificFlags1Offset = kFlagsOffset + kIntSize;
-  static const int kSafepointTableOffsetOffset =
-      kKindSpecificFlags1Offset + kIntSize;
+  static const int kSafepointTableOffsetOffset = kFlagsOffset + kIntSize;
   static const int kStubKeyOffset = kSafepointTableOffsetOffset + kIntSize;
   static const int kConstantPoolOffset = kStubKeyOffset + kIntSize;
   static const int kBuiltinIndexOffset =
@@ -469,7 +470,7 @@ class Code : public HeapObject {
   static_assert(NUMBER_OF_KINDS <= KindField::kMax, "Code::KindField size");
   static_assert(StackSlotsField::kNext <= 32, "Code::flags field exhausted");
 
-  // KindSpecificFlags1 layout (STUB, BUILTIN and OPTIMIZED_FUNCTION)
+  // KindSpecificFlags layout (STUB, BUILTIN and OPTIMIZED_FUNCTION)
   static const int kMarkedForDeoptimizationBit = 0;
   static const int kDeoptAlreadyCountedBit = kMarkedForDeoptimizationBit + 1;
   static const int kCanHaveWeakObjects = kDeoptAlreadyCountedBit + 1;
@@ -502,6 +503,29 @@ class Code : public HeapObject {
   bool is_exception_caught() const;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(Code);
+};
+
+// CodeDataContainer is a container for all mutable fields associated with its
+// referencing {Code} object. Since {Code} objects reside on write-protected
+// pages within the heap, its header fields need to be immutable. There always
+// is a 1-to-1 relation between {Code} and {CodeDataContainer}, the referencing
+// field {Code::code_data_container} itself is immutable.
+class CodeDataContainer : public HeapObject {
+ public:
+  DECL_INT_ACCESSORS(kind_specific_flags)
+
+  DECL_CAST(CodeDataContainer)
+
+  // Dispatched behavior.
+  DECL_PRINTER(CodeDataContainer)
+  DECL_VERIFIER(CodeDataContainer)
+
+  static const int kKindSpecificFlagsOffset = HeapObject::kHeaderSize;
+  static const int kUnalignedSize = kKindSpecificFlagsOffset + kIntSize;
+  static const int kSize = OBJECT_POINTER_ALIGN(kUnalignedSize);
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(CodeDataContainer);
 };
 
 class AbstractCode : public HeapObject {
