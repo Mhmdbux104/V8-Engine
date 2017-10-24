@@ -65,6 +65,20 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(WeakCellMap, weak_cell_map, WeakCellMap)                             \
   V(SharedFunctionInfoMap, shared_function_info_map, SharedFunctionInfoMap)
 
+// Returned from IteratorBuiltinsAssembler::GetIterator(). Struct is declared
+// here to simplify use in other generated builtins.
+struct IteratorRecord {
+ public:
+  compiler::TNode<JSReceiver> iterator;
+  compiler::TNode<Object> next;
+
+  // By convention, IteratorRecord will be named `iterator`, and thus it is
+  // implicitly cast to its iterator node.
+  operator compiler::TNode<JSReceiver>&() { return iterator; }
+  operator const compiler::TNode<JSReceiver>&() const { return iterator; }
+  operator compiler::Node*() const { return iterator; }
+};
+
 // Provides JavaScript-specific "macro-assembler" functionality on top of the
 // CodeAssembler. By factoring the JavaScript-isms out of the CodeAssembler,
 // it's possible to add JavaScript-specific useful CodeAssembler "macros"
