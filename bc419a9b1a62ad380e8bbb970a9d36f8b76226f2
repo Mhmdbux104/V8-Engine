@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44ec9c6b_d957daa8",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-24T08:41:09Z",
+      "side": 1,
+      "message": "nit: move to initializer list",
+      "range": {
+        "startLine": 609,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 15
+      },
+      "revId": "bc419a9b1a62ad380e8bbb970a9d36f8b76226f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4106a08_f42a5652",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-24T08:41:09Z",
+      "side": 1,
+      "message": "nit: Remove !scope_active_ and move the DCHECK into the branch.",
+      "range": {
+        "startLine": 611,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 8
+      },
+      "revId": "bc419a9b1a62ad380e8bbb970a9d36f8b76226f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
