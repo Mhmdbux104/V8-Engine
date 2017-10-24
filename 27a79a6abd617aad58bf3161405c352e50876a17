@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e3425d5_e0b87ba1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-24T14:19:10Z",
+      "side": 1,
+      "message": "I wonder if this should maybe be an \"else\" case to our flag being turned on? So that we also can get to e.g. 99% values?\n\nRight now, we can trigger an earlier IM, but not a later one, right?\n\nWe could work on that in a follow up if it makes sense.",
+      "range": {
+        "startLine": 5331,
+        "startChar": 2,
+        "endLine": 5331,
+        "endChar": 45
+      },
+      "revId": "27a79a6abd617aad58bf3161405c352e50876a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
