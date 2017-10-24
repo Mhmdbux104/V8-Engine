@@ -109,6 +109,7 @@ namespace compiler {
   V(IA32Push)                      \
   V(IA32PushFloat32)               \
   V(IA32PushFloat64)               \
+  V(IA32PushSimd128)               \
   V(IA32Poke)                      \
   V(IA32StackCheck)                \
   V(IA32I32x4Splat)                \
