@@ -160,6 +160,10 @@ class Code : public HeapObject {
 
   inline ByteArray* SourcePositionTable() const;
 
+  // [protected instructions]: Array containing list of protected
+  // instructions and corresponding landing pad offset.
+  DECL_ACCESSORS(protected_instructions, FixedArray)
+
   // [trap_handler_index]: An index into the trap handler's master list of code
   // objects.
   DECL_ACCESSORS(trap_handler_index, Smi)
@@ -430,8 +434,10 @@ class Code : public HeapObject {
       kHandlerTableOffset + kPointerSize;
   static const int kSourcePositionTableOffset =
       kDeoptimizationDataOffset + kPointerSize;
-  static const int kNextCodeLinkOffset =
+  static const int kProtectedInstructionsOffset =
       kSourcePositionTableOffset + kPointerSize;
+  static const int kNextCodeLinkOffset =
+      kProtectedInstructionsOffset + kPointerSize;
   static const int kInstructionSizeOffset = kNextCodeLinkOffset + kPointerSize;
   static const int kFlagsOffset = kInstructionSizeOffset + kIntSize;
   static const int kKindSpecificFlags1Offset = kFlagsOffset + kIntSize;
@@ -453,6 +459,8 @@ class Code : public HeapObject {
   // The serializer needs to copy bytes starting from here verbatim.
   // Objects embedded into code is visited via reloc info.
   static const int kDataStart = kInstructionSizeOffset;
+
+  enum TrapFields { kTrapCodeOffset, kTrapLandingOffset, kTrapDataSize };
 
   inline int GetUnwindingInfoSizeOffset() const;
 
