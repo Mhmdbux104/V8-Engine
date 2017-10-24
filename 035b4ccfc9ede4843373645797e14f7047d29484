@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c34cb63_50b790f3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:51:54Z",
+      "side": 0,
+      "message": "Do I understand correctly, that this case was already impossible?",
+      "revId": "035b4ccfc9ede4843373645797e14f7047d29484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

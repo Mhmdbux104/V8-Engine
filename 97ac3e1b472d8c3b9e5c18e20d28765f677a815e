@@ -76,6 +76,46 @@
     },
     {
       "key": {
+        "uuid": "cb1094c0_e4b0ae66",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:51:54Z",
+      "side": 1,
+      "message": "Please rename, maybe to \"get_next\".",
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a507f197_2a78319c",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-24T10:51:54Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer keeping the name \"iterator\" instead of \"record\".",
+      "range": {
+        "startLine": 1790,
+        "startChar": 72,
+        "endLine": 1790,
+        "endChar": 78
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1a0044b_90ce3d51",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
