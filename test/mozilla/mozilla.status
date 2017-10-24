@@ -183,8 +183,12 @@
   ##################### FLAKY TESTS #####################
 
   # These tests time out in debug mode but pass in product mode
-  'js1_5/Regress/regress-360969-05': [PASS, ['mode == debug', NO_VARIANTS]],
-  'js1_5/Regress/regress-360969-06': [PASS, ['mode == debug', NO_VARIANTS]],
+
+  # BUG(v8:6924). The tests use a lot of memory in TSAN configuration
+  # with --stress-incremental-marking.
+  'js1_5/Regress/regress-360969-05': [PASS, ['mode == debug', NO_VARIANTS], 'Flags: --nostress-incremental-marking'],
+  'js1_5/Regress/regress-360969-06': [PASS, ['mode == debug', NO_VARIANTS], 'Flags: --nostress-incremental-marking'],
+
   'js1_5/extensions/regress-365527': [PASS, SLOW, ['mode == debug', NO_VARIANTS]],
 
   'js1_5/Regress/regress-280769-3': [PASS, ['mode == debug', FAIL]],
@@ -290,7 +294,6 @@
 
   # Test that assumes specific execution time, flaky in debug mode.
   'js1_5/Array/regress-101964': [PASS, ['mode == debug', FAIL]],
-
 
   ##################### INCOMPATIBLE TESTS #####################
 
