@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "275fabe2_0d62bc0f",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-24T09:25:32Z",
+      "side": 1,
+      "message": "Uh, that\u0027s what I wanted to avoid.\nCan we just rename the constants to kRegState, kConstState and kStackState?",
+      "revId": "07d7938132dbecc4e33a9d3f556d3b4722d31406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
