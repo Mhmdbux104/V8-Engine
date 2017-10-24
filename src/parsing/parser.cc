@@ -3174,21 +3174,20 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
   }
 }
 
-// This method generates a ClassLiteral AST node.
-// It uses the following fields of class_info:
-//   - constructor (if missing, it updates it with a default constructor)
-//   - proxy
-//   - extends
-//   - properties
-//   - has_name_static_property
-//   - has_static_computed_names
-Expression* Parser::RewriteClassLiteral(Scope* block_scope,
-                                        const AstRawString* name,
+// This method rewrites a class literal to be inside a do-exp,
+// along with the class field initializers.
+//
+// do {
+//    let temp = class {};
+//    %_Call(function() { ... static class fields initializers .. }, temp);
+//    temp;
+// }
+Expression* Parser::RewriteClassLiteral(const AstRawString* name,
                                         ClassInfo* class_info, int pos,
                                         int end_pos, bool* ok) {
-  DCHECK_NOT_NULL(block_scope);
-  DCHECK_EQ(block_scope->scope_type(), BLOCK_SCOPE);
-  DCHECK_EQ(block_scope->language_mode(), LanguageMode::kStrict);
+  Block* do_block = factory()->NewBlock(2, false);
+  Variable* class_var = NewTemporary(ast_value_factory()->empty_string());
+  DoExpression* do_expr = factory()->NewDoExpression(do_block, class_var, pos);
 
   bool has_extends = class_info->extends != nullptr;
   bool has_default_constructor = class_info->constructor == nullptr;
@@ -3203,36 +3202,21 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(
-      block_scope, class_info->variable, class_info->extends,
-      class_info->constructor, class_info->properties, pos, end_pos,
+      class_info->variable, class_info->extends, class_info->constructor,
+      class_info->properties, pos, end_pos,
       class_info->has_name_static_property,
       class_info->has_static_computed_names, class_info->is_anonymous);
 
   AddFunctionForNameInference(class_info->constructor);
-
-  Expression* result = class_literal;
+  do_block->statements()->Add(
+      factory()->NewExpressionStatement(
+          factory()->NewAssignment(Token::ASSIGN,
+                                   factory()->NewVariableProxy(class_var),
+                                   class_literal, kNoSourcePosition),
+          pos),
+      zone());
 
   if (class_info->static_fields->length() > 0) {
-    // The class literal is rewritten to:
-    // do {
-    //    temp = class { .. };
-    //    %_Call(function() { ... static class fields initializer ... }, temp);
-    //    temp;
-    // }
-    Block* do_block = factory()->NewBlock(2, false);
-
-    Variable* class_var = NewTemporary(ast_value_factory()->empty_string());
-    {
-      // temp = class { .. };
-      VariableProxy* class_proxy = factory()->NewVariableProxy(class_var);
-
-      Assignment* assign_class_proxy = factory()->NewAssignment(
-          Token::ASSIGN, class_proxy, class_literal, kNoSourcePosition);
-      do_block->statements()->Add(factory()->NewExpressionStatement(
-                                      assign_class_proxy, kNoSourcePosition),
-                                  zone());
-    }
-
     FunctionLiteral* initializer;
     {
       // function() { .. static class fields initializer .. }
@@ -3262,12 +3246,11 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
       do_block->statements()->Add(
           factory()->NewExpressionStatement(call, kNoSourcePosition), zone());
     }
-
-    result = factory()->NewDoExpression(do_block, class_var,
-                                        class_literal->position());
   }
-
-  return result;
+  scope()->set_end_position(end_pos);
+  do_block->set_scope(scope()->FinalizeBlockScope());
+  do_expr->set_represented_class(class_literal);
+  return do_expr;
 }
 
 void Parser::CheckConflictingVarDeclarations(Scope* scope, bool* ok) {
@@ -4039,8 +4022,10 @@ void Parser::SetFunctionName(Expression* value, const AstRawString* name,
     return;
   }
   auto function = value->AsFunctionLiteral();
-  if (value->IsClassLiteral()) {
-    function = value->AsClassLiteral()->constructor();
+  if (value->IsDoExpression()) {
+    auto do_exp = value->AsDoExpression();
+    if (do_exp->represented_class() == nullptr) return;
+    function = do_exp->represented_class()->constructor();
   }
   if (function != nullptr) {
     AstConsString* cons_name = nullptr;

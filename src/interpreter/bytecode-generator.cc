@@ -1747,9 +1747,7 @@ void BytecodeGenerator::VisitDebuggerStatement(DebuggerStatement* stmt) {
 }
 
 void BytecodeGenerator::VisitFunctionLiteral(FunctionLiteral* expr) {
-  // TODO(gsathya): Fix the DCHECK once class literals use do expressions.
-  DCHECK(expr->scope()->outer_scope() == current_scope() ||
-         FLAG_harmony_class_fields);
+  DCHECK_EQ(expr->scope()->outer_scope(), current_scope());
   uint8_t flags = CreateClosureFlags::Encode(
       expr->pretenure(), closure_scope()->is_function_scope());
   size_t entry = builder()->AllocateDeferredConstantPoolEntry();
@@ -1758,8 +1756,7 @@ void BytecodeGenerator::VisitFunctionLiteral(FunctionLiteral* expr) {
   function_literals_.push_back(std::make_pair(expr, entry));
 }
 
-void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
-  VisitDeclarations(expr->scope()->declarations());
+void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
   Register constructor = VisitForRegisterValue(expr->constructor());
   {
     RegisterAllocationScope register_scope(this);
@@ -1793,18 +1790,6 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
            expr->class_variable()->IsContextSlot());
     BuildVariableAssignment(expr->class_variable(), Token::INIT,
                             HoleCheckMode::kElided);
-  }
-}
-
-void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
-  CurrentScope current_scope(this, expr->scope());
-  DCHECK_NOT_NULL(expr->scope());
-  if (expr->scope()->NeedsContext()) {
-    BuildNewLocalBlockContext(expr->scope());
-    ContextScope scope(this, expr->scope());
-    BuildClassLiteral(expr);
-  } else {
-    BuildClassLiteral(expr);
   }
 }
 
