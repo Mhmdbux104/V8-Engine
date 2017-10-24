@@ -22,6 +22,30 @@
       "revId": "74725faec960f804c0f7df1d0b3f6a8e106be88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ca001b_1e78e821",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4367,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-24T14:52:26Z",
+      "side": 1,
+      "message": "Correct, and in fact I had that fix originally. But it seemed odd to depend on a bool variable when I could just do the work inside the one block guarded by that bool.",
+      "parentUuid": "41dd8b5c_613131d2",
+      "range": {
+        "startLine": 4367,
+        "startChar": 6,
+        "endLine": 4367,
+        "endChar": 31
+      },
+      "revId": "74725faec960f804c0f7df1d0b3f6a8e106be88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
