@@ -57,10 +57,8 @@ class Name : public HeapObject {
   DECL_CAST(Name)
 
   DECL_PRINTER(Name)
-#if V8_TRACE_MAPS
   void NameShortPrint();
   int NameShortPrint(Vector<char> str);
-#endif
 
   // Layout description.
   static const int kHashFieldSlot = HeapObject::kHeaderSize;
@@ -188,6 +186,7 @@ class Symbol : public Name {
  private:
   const char* PrivateSymbolToName() const;
 
+// TODO(cbruni): remove once the new maptracer os ported over.
 #if V8_TRACE_MAPS
   friend class Name;  // For PrivateSymbolToName.
 #endif
