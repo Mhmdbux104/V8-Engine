@@ -27,7 +27,7 @@ MacroAssembler::MacroAssembler(Isolate* isolate, void* buffer, int size,
     : TurboAssembler(isolate, buffer, size, create_code_object) {}
 
 TurboAssembler::TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                               CodeObjectRequired create_code_object)
+                               CodeObjectRequired create_code_object, bool)
     : Assembler(isolate, buffer, buffer_size),
       isolate_(isolate),
       has_double_zero_reg_set_(false) {

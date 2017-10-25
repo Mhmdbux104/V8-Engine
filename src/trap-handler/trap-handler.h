@@ -53,7 +53,7 @@ int RegisterHandlerData(void* base, size_t size,
                         ProtectedInstructionData* protected_instructions);
 
 /// Removes the data from the master list and frees any memory, if necessary.
-void ReleaseHandlerData(int index);
+void ReleaseHandlerData(size_t index);
 
 #if V8_OS_WIN
 #define THREAD_LOCAL __declspec(thread)

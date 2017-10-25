@@ -51,7 +51,8 @@ CodeGenerator::CodeGenerator(Zone* codegen_zone, Frame* frame, Linkage* linkage,
       current_block_(RpoNumber::Invalid()),
       start_source_position_(start_source_position),
       current_source_position_(SourcePosition::Unknown()),
-      tasm_(info->isolate(), nullptr, 0, CodeObjectRequired::kNo),
+      tasm_(info->isolate(), nullptr, 0, CodeObjectRequired::kNo,
+            info->IsWasm() || info->IsWasmToJs() || info->IsWasmToWasm()),
       resolver_(this),
       safepoints_(zone()),
       handlers_(zone()),
@@ -275,6 +276,26 @@ void CodeGenerator::AssembleCode() {
   result_ = kSuccess;
 }
 
+Handle<ByteArray> CodeGenerator::GetSourcePositionTable(
+    Address immovable_code_start) {
+  return source_position_table_builder_.ToSourcePositionTable(isolate());
+}
+
+MaybeHandle<HandlerTable> CodeGenerator::GetHandlerTable() {
+  if (!handlers_.empty()) {
+    Handle<HandlerTable> table =
+        Handle<HandlerTable>::cast(isolate()->factory()->NewFixedArray(
+            HandlerTable::LengthForReturn(static_cast<int>(handlers_.size())),
+            TENURED));
+    for (size_t i = 0; i < handlers_.size(); ++i) {
+      table->SetReturnOffset(static_cast<int>(i), handlers_[i].pc_offset);
+      table->SetReturnHandler(static_cast<int>(i), handlers_[i].handler->pos());
+    }
+    return table;
+  }
+  return {};
+}
+
 Handle<Code> CodeGenerator::FinalizeCode() {
   if (result_ != kSuccess) return Handle<Code>();
 
@@ -312,7 +333,7 @@ Handle<Code> CodeGenerator::FinalizeCode() {
       result->instruction_size());
 
   LOG_CODE_EVENT(isolate(),
-                 CodeLinePosInfoRecordEvent(*Handle<AbstractCode>::cast(result),
+                 CodeLinePosInfoRecordEvent(result->instruction_start(),
                                             *source_positions));
 
   return result;
