@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f1f6c6_aa88cad6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-25T12:59:35Z",
+      "side": 1,
+      "message": "Not only binary floating point operations can cause non-determinism, but any operation which results in a NaN, see\nhttps://github.com/WebAssembly/design/blob/master/Semantics.md#floating-point-operators\nand\nhttps://github.com/WebAssembly/design/blob/master/Semantics.md#datatype-conversions-truncations-reinterpretations-promotions-and-demotions.\nAt the moment I think rounding and conversion instructions are missing.",
+      "revId": "6453583e74c7ac59a8ed2da69ee2bf3b17d87040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
