@@ -53,6 +53,13 @@ class Interpreter {
 
   V8_EXPORT_PRIVATE Local<v8::Object> GetDispatchCountersObject();
 
+  // Get dispatch table index of bytecode.
+  static size_t GetDispatchTableIndex(Bytecode bytecode,
+                                      OperandScale operand_scale);
+
+  bool IsDispatchTableInitialized() const;
+
+  Address* dispatch_table() { return dispatch_table_; }
   Address dispatch_table_address() {
     return reinterpret_cast<Address>(&dispatch_table_[0]);
   }
@@ -69,12 +76,6 @@ class Interpreter {
   friend class v8::internal::SetupIsolateDelegate;
 
   uintptr_t GetDispatchCounter(Bytecode from, Bytecode to) const;
-
-  // Get dispatch table index of bytecode.
-  static size_t GetDispatchTableIndex(Bytecode bytecode,
-                                      OperandScale operand_scale);
-
-  bool IsDispatchTableInitialized();
 
   static const int kNumberOfWideVariants = BytecodeOperands::kOperandScaleCount;
   static const int kDispatchTableSize = kNumberOfWideVariants * (kMaxUInt8 + 1);
