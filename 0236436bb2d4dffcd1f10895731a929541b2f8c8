@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9497ea5c_ac3477a4",
+        "filename": "src/accessors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T11:43:52Z",
+      "side": 1,
+      "message": "isolate-\u003efactory()-\u003efunction_prototype_accessor()?",
+      "revId": "0236436bb2d4dffcd1f10895731a929541b2f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "675dabb2_78935980",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2017-10-24T16:17:40Z",
       "side": 1,
       "message": "This is a drive-by change.",
+      "revId": "0236436bb2d4dffcd1f10895731a929541b2f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7d50be_383c3ff2",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T11:43:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we keep the exact accessor structure in accessors.cc rather than setup-heap-internal? We could simply have helpers for e.g., MakeFunctionPrototypeAccessor.",
       "revId": "0236436bb2d4dffcd1f10895731a929541b2f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
