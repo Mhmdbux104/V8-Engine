@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683a3673_2927d901",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-25T09:07:22Z",
+      "side": 1,
+      "message": "Nit: not sure why you use the \"u\" qualifier.",
+      "revId": "78fc7f8dd980da40a535ef49cedc0b6887bcf23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
