@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bcf2cda_4bf18a34",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4880,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-25T19:56:46Z",
+      "side": 1,
+      "message": "nit: could this be size_t so we don\u0027t need the cast?\n\nYou\u0027ll have to change i down below to be size_t also, and set probably doesn\u0027t accept size_t, so it might end up being uglier than just having a cast here.\n\nMaybe instead just add a DCHECK_LT(protected_instructions_.size(), std::numeric_limits\u003cint\u003e::max())",
+      "range": {
+        "startLine": 4880,
+        "startChar": 12,
+        "endLine": 4880,
+        "endChar": 28
+      },
+      "revId": "178c29019fead2fd26c65d74dcc6d70f68b4d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
