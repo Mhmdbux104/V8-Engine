@@ -16,6 +16,24 @@
       "revId": "d5764b929bea7689b9b871d2bfc53720d87592b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1722c3_f8083825",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-25T18:19:31Z",
+      "side": 1,
+      "message": "Yes, I know that macro. I don\u0027t think it\u0027s worth generalizing. But I can massage the control flow here to only have one copy of the failure code :-)",
+      "parentUuid": "831f6de5_dcdb15f6",
+      "revId": "d5764b929bea7689b9b871d2bfc53720d87592b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
