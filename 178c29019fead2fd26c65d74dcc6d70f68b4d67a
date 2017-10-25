@@ -22,6 +22,30 @@
       "revId": "178c29019fead2fd26c65d74dcc6d70f68b4d67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459d0966_d506d9b6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4880,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-10-25T20:15:19Z",
+      "side": 1,
+      "message": "Added DCHECK.",
+      "parentUuid": "4bcf2cda_4bf18a34",
+      "range": {
+        "startLine": 4880,
+        "startChar": 12,
+        "endLine": 4880,
+        "endChar": 28
+      },
+      "revId": "178c29019fead2fd26c65d74dcc6d70f68b4d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
