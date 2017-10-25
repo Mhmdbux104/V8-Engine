@@ -112,6 +112,17 @@ class TracingController {
   virtual void RemoveTraceStateObserver(TraceStateObserver*) {}
 };
 
+class TaskRunner {
+ public:
+  virtual void PostTask(v8::Task*) = 0;
+  TaskRunner() = default;
+  virtual ~TaskRunner() = default;
+
+ private:
+  TaskRunner(const TaskRunner&) = delete;
+  TaskRunner& operator=(const TaskRunner&) = delete;
+};
+
 /**
  * V8 Platform abstraction layer.
  *
@@ -130,6 +141,7 @@ class Platform {
     kLongRunningTask
   };
 
+  Platform() = default;
   virtual ~Platform() = default;
 
   /**
@@ -149,6 +161,8 @@ class Platform {
    * |CallOnBackgroundThread|.
    */
   virtual size_t NumberOfAvailableBackgroundThreads() { return 0; }
+
+  virtual std::unique_ptr<v8::TaskRunner> GetTaskRunner(Isolate* isolate) = 0;
 
   /**
    * Schedules a task to be invoked on a background thread. |expected_runtime|

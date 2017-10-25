@@ -2858,6 +2858,8 @@ AsyncCompileJob::AsyncCompileJob(Isolate* isolate,
                                  size_t length, Handle<Context> context,
                                  Handle<JSPromise> promise)
     : isolate_(isolate),
+      task_runner_(V8::GetCurrentPlatform()->GetTaskRunner(
+          reinterpret_cast<v8::Isolate*>(isolate))),
       async_counters_(isolate->async_counters()),
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length) {
@@ -3016,8 +3018,7 @@ void AsyncCompileJob::DoSync(Args&&... args) {
 }
 
 void AsyncCompileJob::StartBackgroundTask() {
-  V8::GetCurrentPlatform()->CallOnBackgroundThread(
-      new CompileTask(this, false), v8::Platform::kShortRunningTask);
+  task_runner_->PostTask(new CompileTask(this, false));
 }
 
 void AsyncCompileJob::RestartBackgroundTasks() {

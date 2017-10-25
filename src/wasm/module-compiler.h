@@ -17,6 +17,7 @@
 #include "src/wasm/wasm-objects.h"
 
 namespace v8 {
+class TaskRunner;
 namespace internal {
 namespace wasm {
 
@@ -148,6 +149,7 @@ class AsyncCompileJob {
   friend class AsyncStreamingProcessor;
 
   Isolate* isolate_;
+  std::unique_ptr<v8::TaskRunner> task_runner_;
   const std::shared_ptr<Counters> async_counters_;
   std::unique_ptr<byte[]> bytes_copy_;
   ModuleWireBytes wire_bytes_;

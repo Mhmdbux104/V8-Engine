@@ -56,6 +56,8 @@ UNINITIALIZED_TEST(PagePromotion_NewToOld) {
   ManualGCScope manual_gc_scope;
 
   v8::Isolate* isolate = NewIsolateForPagePromotion();
+  v8::platform::EnsureEventLoopInitialized(
+      v8::internal::V8::GetCurrentPlatform(), isolate);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   {
     v8::Isolate::Scope isolate_scope(isolate);

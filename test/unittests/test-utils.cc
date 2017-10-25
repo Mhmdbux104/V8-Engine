@@ -34,6 +34,8 @@ void TestWithIsolate::SetUpTestCase() {
   array_buffer_allocator_ = v8::ArrayBuffer::Allocator::NewDefaultAllocator();
   create_params.array_buffer_allocator = array_buffer_allocator_;
   isolate_ = v8::Isolate::New(create_params);
+  v8::platform::EnsureEventLoopInitialized(internal::V8::GetCurrentPlatform(),
+                                           isolate_);
   EXPECT_TRUE(isolate_ != NULL);
 }
 
