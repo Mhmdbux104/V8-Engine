@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d63f6b66_be2567ae",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-25T05:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2320ba06_2af6c021",
+      "range": {
+        "startLine": 3205,
+        "startChar": 9,
+        "endLine": 3205,
+        "endChar": 20
+      },
+      "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16ba00ac_a2153440",
         "filename": "src/elements.cc",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a15cba1_2472ecf4",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-25T05:34:35Z",
+      "side": 1,
+      "message": "Done. but, it seems NewFixedTypedArray also have the integer overflow issue. still crashing. it does not create a correct sized buffer with the example code.\nChromium is not allowing to create the huge size arraybuffer.",
+      "parentUuid": "16ba00ac_a2153440",
+      "range": {
+        "startLine": 3226,
+        "startChar": 12,
+        "endLine": 3226,
+        "endChar": 21
+      },
+      "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
