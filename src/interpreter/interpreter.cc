@@ -241,7 +241,7 @@ CompilationJob* Interpreter::NewCompilationJob(ParseInfo* parse_info,
   return new InterpreterCompilationJob(parse_info, literal, isolate);
 }
 
-bool Interpreter::IsDispatchTableInitialized() {
+bool Interpreter::IsDispatchTableInitialized() const {
   return dispatch_table_[0] != nullptr;
 }
 

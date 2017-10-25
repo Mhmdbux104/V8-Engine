@@ -199,7 +199,7 @@ bool DefaultDeserializerAllocator::ReserveSpace(
       merged_reservations[CODE_SPACE].pop_back();
     }
 
-    builtin_deserializer->allocator()->InitializeBuiltinsTable(
+    builtin_deserializer->allocator()->InitializeFromReservations(
         builtin_reservations);
   }
 
