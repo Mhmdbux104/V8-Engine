@@ -185,6 +185,7 @@ var failWithMessage;
   var ObjectPrototypeToString = Object.prototype.toString;
   var NumberPrototypeValueOf = Number.prototype.valueOf;
   var BooleanPrototypeValueOf = Boolean.prototype.valueOf;
+  var BigIntPrototypeValueOf = BigInt.prototype.valueOf;
   var StringPrototypeValueOf = String.prototype.valueOf;
   var DatePrototypeValueOf = Date.prototype.valueOf;
   var RegExpPrototypeToString = RegExp.prototype.toString;
@@ -195,6 +196,8 @@ var failWithMessage;
 
   function classOf(object) {
     // Argument must not be null or undefined.
+    // TODO(neis): Remove this BigInt hack once O.p.toString is adapted.
+    if (object.constructor === BigInt) return "BigInt";
     var string = ObjectPrototypeToString.call(object);
     // String has format [object <ClassName>].
     return string.substring(8, string.length - 1);
@@ -205,6 +208,8 @@ var failWithMessage;
     switch (classOf(value)) {
       case "Number":
         return NumberPrototypeValueOf.call(value);
+      case "BigInt":
+        return BigIntPrototypeValueOf.call(value);
       case "String":
         return StringPrototypeValueOf.call(value);
       case "Boolean":
@@ -224,6 +229,8 @@ var failWithMessage;
       case "number":
         if (value === 0 && (1 / value) < 0) return "-0";
         // FALLTHROUGH.
+      case "bigint":
+        return String(value) + "n";
       case "boolean":
       case "undefined":
       case "function":
@@ -234,6 +241,7 @@ var failWithMessage;
         var objectClass = classOf(value);
         switch (objectClass) {
           case "Number":
+          case "BigInt":
           case "String":
           case "Boolean":
           case "Date":
@@ -347,7 +355,8 @@ var failWithMessage;
       return true;
     }
     if (objectClass === "String" || objectClass === "Number" ||
-      objectClass === "Boolean" || objectClass === "Date") {
+      objectClass == "BigInt" || objectClass === "Boolean" ||
+      objectClass === "Date") {
       if (ValueOf(a) !== ValueOf(b)) return false;
     }
     return deepObjectEquals(a, b);
