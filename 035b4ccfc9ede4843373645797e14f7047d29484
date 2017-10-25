@@ -34,6 +34,24 @@
       "revId": "035b4ccfc9ede4843373645797e14f7047d29484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03dd4d35_dfae4e20",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-25T07:38:02Z",
+      "side": 0,
+      "message": "GetIterator either threw or returned a JSReceiver.",
+      "parentUuid": "c6273bc4_373c7726",
+      "revId": "035b4ccfc9ede4843373645797e14f7047d29484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

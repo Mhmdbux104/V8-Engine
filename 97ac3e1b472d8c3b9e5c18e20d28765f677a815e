@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "d9c29de2_056310c0",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-25T07:38:02Z",
+      "side": 1,
+      "message": "I meant inside this function, where we never access the fields.\nBut I agree that it would be nice to be able to use iterator as name in general. Unfortunately, the implicit conversions that you added are not allowed by the styleguide (https://google.github.io/styleguide/cppguide.html#Implicit_Conversions).\n\nHow about keeping the iterator name for the record but renaming the iterator field to object?",
+      "parentUuid": "586dbbc2_e6b61983",
+      "range": {
+        "startLine": 1790,
+        "startChar": 72,
+        "endLine": 1790,
+        "endChar": 78
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1a0044b_90ce3d51",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
