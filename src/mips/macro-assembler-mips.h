@@ -124,7 +124,7 @@ inline MemOperand CFunctionArgumentOperand(int index) {
 class TurboAssembler : public Assembler {
  public:
   TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                 CodeObjectRequired create_code_object);
+                 CodeObjectRequired create_code_object, bool = false);
 
   void set_has_frame(bool value) { has_frame_ = value; }
   bool has_frame() const { return has_frame_; }

@@ -16,6 +16,7 @@
 #include "src/trap-handler/trap-handler.h"
 #include "src/v8memory.h"
 #include "src/wasm/module-compiler.h"
+#include "src/wasm/wasm-heap.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-opcodes.h"
 
@@ -29,8 +30,8 @@ WasmInstanceObject* GetWasmInstanceOnStackTop(Isolate* isolate) {
   const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
   Address pc =
       Memory::Address_at(entry + StandardFrameConstants::kCallerPCOffset);
-  Code* code = isolate->inner_pointer_to_code_cache()->GetCacheEntry(pc)->code;
-  DCHECK_EQ(Code::WASM_FUNCTION, code->kind());
+  wasm::WasmCode* code = isolate->wasm_heap()->LookupCode(pc);
+  DCHECK_EQ(wasm::WasmCode::Function, code->kind());
   WasmInstanceObject* owning_instance =
       WasmInstanceObject::GetOwningInstance(code);
   CHECK_NOT_NULL(owning_instance);
@@ -227,7 +228,8 @@ RUNTIME_FUNCTION(Runtime_WasmExceptionSetElement) {
 RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
+  Handle<WasmInstanceObject> instance(
+      reinterpret_cast<WasmInstanceObject**>(args[0]));
   CONVERT_NUMBER_CHECKED(int32_t, func_index, Int32, args[1]);
   CONVERT_ARG_HANDLE_CHECKED(Object, arg_buffer_obj, 2);
 
@@ -288,7 +290,8 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   DCHECK_EQ(0, args.length());
   HandleScope scope(isolate);
 
-  return *wasm::CompileLazy(isolate);
+  Address new_func = wasm::CompileLazy(isolate);
+  return *isolate->factory()->NewForeign(new_func, TENURED);
 }
 
 }  // namespace internal
