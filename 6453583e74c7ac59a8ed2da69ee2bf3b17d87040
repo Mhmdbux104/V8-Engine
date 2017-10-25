@@ -16,6 +16,24 @@
       "revId": "6453583e74c7ac59a8ed2da69ee2bf3b17d87040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1529da3e_5765de8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-25T13:47:41Z",
+      "side": 1,
+      "message": "Damn, I noticed at some point but then forgot to add this. We now also set possible_nondeterminism_ if unary operations have float or double result.",
+      "parentUuid": "e4f1f6c6_aa88cad6",
+      "revId": "6453583e74c7ac59a8ed2da69ee2bf3b17d87040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
