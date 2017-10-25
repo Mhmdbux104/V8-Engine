@@ -356,6 +356,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16de7792_d359f8fc",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-25T08:21:15Z",
+      "side": 1,
+      "message": "Alexei, about the regular map: GC treats the map-\u003evalue link as strong and does not care about the key. So in this case the existing DevTools behaviour is correct.\n\nIf we don\u0027t add key-\u003evalue for WeakMap there is going to be discrepancy between GC and DevTools, because GC treats weak_map-\u003evalue link as weak and key-\u003evalue link as strong (see https://cs.chromium.org/chromium/src/v8/src/heap/mark-compact.cc?rcl\u003d126e5b186f2d92aa92e5815bd8bac2dccbba3499\u0026l\u003d2862)\nThis discrepancy is going to confuse the users.",
+      "parentUuid": "1141f550_4e06d4d9",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
