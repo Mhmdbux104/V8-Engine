@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db52618b_9a6c2f88",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-25T11:54:26Z",
+      "side": 1,
+      "message": "Why did you inline this? The previous version was more readable.",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 3
+      },
+      "revId": "bed5aeaa9480ad3bbf156d9f361e4871ac29d3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
