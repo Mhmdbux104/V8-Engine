@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f44cdd4_297c57cd",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-10-25T16:45:20Z",
+      "side": 1,
+      "message": "The output representation should be MachineRepresentation::kTaggedPointer.",
+      "revId": "f47b9fcb934671481c2f53a4f1db05b61cc5c08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
