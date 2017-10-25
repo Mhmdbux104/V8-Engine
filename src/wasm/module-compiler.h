@@ -21,6 +21,7 @@ namespace internal {
 namespace wasm {
 
 class ModuleCompiler;
+class WasmCode;
 
 V8_EXPORT_PRIVATE bool SyncValidate(Isolate* isolate,
                                     const ModuleWireBytes& bytes);
@@ -49,6 +50,12 @@ V8_EXPORT_PRIVATE void AsyncInstantiate(Isolate* isolate,
                                         Handle<WasmModuleObject> module_object,
                                         MaybeHandle<JSReceiver> imports);
 
+V8_EXPORT_PRIVATE void CompileJsToWasmWrappers(
+    Isolate* isolate, Handle<WasmCompiledModule> compiled_module);
+
+V8_EXPORT_PRIVATE Handle<Script> CreateWasmScript(
+    Isolate* isolate, const ModuleWireBytes& wire_bytes);
+
 // Triggered by the WasmCompileLazy builtin.
 // Walks the stack (top three frames) to determine the wasm instance involved
 // and which function to compile.
@@ -58,7 +65,7 @@ V8_EXPORT_PRIVATE void AsyncInstantiate(Isolate* isolate,
 // an error occurred. In the latter case, a pending exception has been set,
 // which will be triggered when returning from the runtime function, i.e. the
 // Illegal builtin will never be called.
-Handle<Code> CompileLazy(Isolate* isolate);
+Address CompileLazy(Isolate* isolate);
 
 // This class orchestrates the lazy compilation of wasm functions. It is
 // triggered by the WasmCompileLazy builtin.
@@ -68,12 +75,17 @@ Handle<Code> CompileLazy(Isolate* isolate);
 // logic to actually orchestrate parallel execution of wasm compilation jobs.
 // TODO(clemensh): Implement concurrent lazy compilation.
 class LazyCompilationOrchestrator {
-  void CompileFunction(Isolate*, Handle<WasmInstanceObject>, int func_index);
+  WasmCode* CompileFunction(Isolate*, Handle<WasmInstanceObject>,
+                            int func_index);
 
  public:
-  Handle<Code> CompileLazy(Isolate*, Handle<WasmInstanceObject>,
-                           Handle<Code> caller, int call_offset,
-                           int exported_func_index, bool patch_caller);
+  wasm::WasmCode* CompileFromJsToWasm(Isolate*, Handle<WasmInstanceObject>,
+                                      Handle<Code> caller,
+                                      uint32_t exported_func_index);
+  wasm::WasmCode* CompileDirectCall(Isolate*, Handle<WasmInstanceObject>,
+                                    const WasmCode* caller, int call_offset);
+  wasm::WasmCode* CompileIndirectCall(Isolate*, Handle<WasmInstanceObject>,
+                                      uint32_t func_index);
 };
 
 // Encapsulates all the state and steps of an asynchronous compilation.
@@ -156,11 +168,9 @@ class AsyncCompileJob {
   std::unique_ptr<ModuleCompiler> compiler_;
   std::unique_ptr<compiler::ModuleEnv> module_env_;
   std::unique_ptr<WasmModule> module_;
-
   std::vector<DeferredHandles*> deferred_handles_;
   Handle<WasmModuleObject> module_object_;
   Handle<WasmCompiledModule> compiled_module_;
-  Handle<FixedArray> code_table_;
   Handle<FixedArray> export_wrappers_;
   size_t outstanding_units_ = 0;
   std::unique_ptr<CompileStep> step_;
