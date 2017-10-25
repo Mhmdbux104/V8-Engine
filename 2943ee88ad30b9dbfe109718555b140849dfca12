@@ -380,6 +380,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4eb054_6f24d7db",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1144771
+      },
+      "writtenOn": "2017-10-25T20:10:16Z",
+      "side": 1,
+      "message": "Ulan, we only hit https://cs.chromium.org/chromium/src/v8/src/heap/mark-compact.cc?rcl\u003d126e5b186f2d92aa92e5815bd8bac2dccbba3499\u0026l\u003d2862 because of https://cs.chromium.org/chromium/src/v8/src/heap/heap.h?l\u003d761\u0026ct\u003dxref_jump_to_def\u0026gsn\u003dencountered_weak_collections which are the weak collections encountered during the first part of marking before ProcessEphemeralMarking. DevTools really needs to be able to show both the retaining path through the weak collection and the retaining path through the key.\n\nI think to argue one or the other is not correct (if I had to pick one it would be the key but I think the DevTools needs to show both).",
+      "parentUuid": "16de7792_d359f8fc",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
