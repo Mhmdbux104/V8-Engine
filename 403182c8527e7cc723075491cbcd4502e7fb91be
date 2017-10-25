@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb7c9133_fdb2c787",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-25T15:29:32Z",
+      "side": 1,
+      "message": "With my suggestion of adding a SetBytecodeHandler then this could also still be private.",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0805df_9c142d68",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-25T15:29:32Z",
+      "side": 1,
+      "message": "Rather than exposing dispatch_table() here would it make sense to add a SetBytecodeHandler(Bytecode bytecode, OperandScale operand_scale) to Interpreter and use that? (This could also be used in setup-interpreter-internal to avoid having that be a friend class of Interpreter possibly). WDYT?",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 71
+      },
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
