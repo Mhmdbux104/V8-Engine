@@ -16,6 +16,24 @@
       "revId": "78fc7f8dd980da40a535ef49cedc0b6887bcf23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ffe29a_81b6aeab",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-25T17:32:28Z",
+      "side": 1,
+      "message": "Because semantically we want an unsigned value here. But I can drop it if you don\u0027t think it adds value.",
+      "parentUuid": "683a3673_2927d901",
+      "revId": "78fc7f8dd980da40a535ef49cedc0b6887bcf23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
