@@ -27,6 +27,27 @@ class TaskQueue;
 class Thread;
 class WorkerThread;
 
+class V8_PLATFORM_EXPORT DefaultPlatformTaskRunner
+    : public NON_EXPORTED_BASE(v8::TaskRunner) {
+ public:
+  DefaultPlatformTaskRunner(
+      base::Mutex* platform_lock, std::shared_ptr<std::queue<Task*>> task_queue,
+      std::shared_ptr<std::queue<IdleTask*>> idle_task_queue,
+      std::shared_ptr<base::Semaphore> event_loop_control)
+      : platform_lock_(platform_lock),
+        task_queue_(task_queue),
+        idle_task_queue_(idle_task_queue),
+        event_loop_control_(event_loop_control) {}
+
+  void PostTask(Task* task) override;
+
+ private:
+  base::Mutex* platform_lock_;
+  std::shared_ptr<std::queue<Task*>> task_queue_;
+  std::shared_ptr<std::queue<IdleTask*>> idle_task_queue_;
+  std::shared_ptr<base::Semaphore> event_loop_control_;
+};
+
 class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
  public:
   explicit DefaultPlatform(
@@ -48,6 +69,8 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   void SetTracingController(v8::TracingController* tracing_controller);
 
   // v8::Platform implementation.
+
+  std::unique_ptr<TaskRunner> GetTaskRunner(v8::Isolate* isolate) override;
   size_t NumberOfAvailableBackgroundThreads() override;
   void CallOnBackgroundThread(Task* task,
                               ExpectedRuntime expected_runtime) override;
@@ -77,9 +100,10 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   IdleTaskSupport idle_task_support_;
   std::vector<WorkerThread*> thread_pool_;
   TaskQueue queue_;
-  std::map<v8::Isolate*, std::queue<Task*>> main_thread_queue_;
-  std::map<v8::Isolate*, std::queue<IdleTask*>> main_thread_idle_queue_;
-  std::map<v8::Isolate*, std::unique_ptr<base::Semaphore>> event_loop_control_;
+  std::map<v8::Isolate*, std::shared_ptr<std::queue<Task*>>> main_thread_queue_;
+  std::map<v8::Isolate*, std::shared_ptr<std::queue<IdleTask*>>>
+      main_thread_idle_queue_;
+  std::map<v8::Isolate*, std::shared_ptr<base::Semaphore>> event_loop_control_;
 
   typedef std::pair<double, Task*> DelayedEntry;
   std::map<v8::Isolate*,
