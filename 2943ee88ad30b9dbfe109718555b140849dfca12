@@ -308,6 +308,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3949be65_fc5245c3",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1144771
+      },
+      "writtenOn": "2017-10-25T05:15:17Z",
+      "side": 1,
+      "message": "The issue is picking one over the other as more technically correct is not right because you actually need to know both to understand why the value is retained.  The only argument I could make is which is more useful given the use cases.\n\nI think the thing motivating me is we were able to fix a lot of leaks in our app at LinkedIn by forcing the polyfill (the polyfill strongly links the key to the value via a secret prop on the key) and the app developers seem to understand what they needed to fix them via the DevTools Memory UI as it is today. Before we did that they were stuck, they could not find the leaks at all.",
+      "parentUuid": "9e49320b_ab2f1471",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
