@@ -220,10 +220,18 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Dispatch to the bytecode.
   compiler::Node* Dispatch();
 
+  // Load the bytecode at |bytecode_offset|.
+  compiler::Node* LoadBytecode(compiler::Node* bytecode_offset);
+
   // Dispatch to bytecode handler.
   compiler::Node* DispatchToBytecodeHandler(compiler::Node* handler) {
     return DispatchToBytecodeHandler(handler, BytecodeOffset());
   }
+
+  // Dispatch to |target_bytecode| at |new_bytecode_offset|.
+  // |target_bytecode| should be equivalent to loading from the offset.
+  compiler::Node* DispatchToBytecode(compiler::Node* target_bytecode,
+                                     compiler::Node* new_bytecode_offset);
 
   // Dispatch bytecode as wide operand variant.
   void DispatchWide(OperandScale operand_scale);
@@ -244,6 +252,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
  protected:
   Bytecode bytecode() const { return bytecode_; }
+  OperandScale operand_scale() const { return operand_scale_; }
+
   static bool TargetSupportsUnalignedAccess();
 
   void ToNumberOrNumeric(Object::Conversion mode);
@@ -333,9 +343,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   compiler::Node* Advance(int delta);
   compiler::Node* Advance(compiler::Node* delta, bool backward = false);
 
-  // Load the bytecode at |bytecode_offset|.
-  compiler::Node* LoadBytecode(compiler::Node* bytecode_offset);
-
   // Look ahead for Star and inline it in a branch. Returns a new target
   // bytecode node for dispatch.
   compiler::Node* StarDispatchLookahead(compiler::Node* target_bytecode);
@@ -343,11 +350,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Build code for Star at the current BytecodeOffset() and Advance() to the
   // next dispatch offset.
   void InlineStar();
-
-  // Dispatch to |target_bytecode| at |new_bytecode_offset|.
-  // |target_bytecode| should be equivalent to loading from the offset.
-  compiler::Node* DispatchToBytecode(compiler::Node* target_bytecode,
-                                     compiler::Node* new_bytecode_offset);
 
   // Dispatch to the bytecode handler with code offset |handler|.
   compiler::Node* DispatchToBytecodeHandler(compiler::Node* handler,
@@ -358,8 +360,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
       compiler::Node* handler_entry, compiler::Node* bytecode_offset);
 
   int CurrentBytecodeSize() const;
-
-  OperandScale operand_scale() const { return operand_scale_; }
 
   Bytecode bytecode_;
   OperandScale operand_scale_;

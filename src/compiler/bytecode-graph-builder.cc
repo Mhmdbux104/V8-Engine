@@ -2655,6 +2655,10 @@ void BytecodeGraphBuilder::VisitIncBlockCounter() {
   NewNode(op, closure, coverage_array_slot);
 }
 
+void BytecodeGraphBuilder::VisitDeserializeLazy() {
+  UNREACHABLE();  // DeserializeLazy does not occur in real bytecode.
+}
+
 void BytecodeGraphBuilder::VisitForInEnumerate() {
   Node* receiver =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));

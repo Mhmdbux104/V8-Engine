@@ -19,6 +19,25 @@
 namespace v8 {
 namespace internal {
 
+RUNTIME_FUNCTION(Runtime_InterpreterDeserializeLazy) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CHECK(args[0]->IsSmi());
+  CHECK(args[1]->IsSmi());
+
+  using interpreter::Bytecode;
+  using interpreter::Bytecodes;
+  using interpreter::OperandScale;
+
+  Bytecode bytecode = Bytecodes::FromByte(args.smi_at(0));
+  OperandScale operand_scale = static_cast<OperandScale>(args.smi_at(1));
+
+  printf("InterpreterDeserializeLazy(%s)\n",
+         Bytecodes::ToString(bytecode, operand_scale).c_str());
+
+  return isolate->heap()->undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_InterpreterNewClosure) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
