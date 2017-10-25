@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f98a5a7d_43b1dd1d",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-10-25T08:25:47Z",
+      "side": 1,
+      "message": "Could you leave a comment here that explains why hash of -0 is the same as hash of 0?",
+      "range": {
+        "startLine": 2401,
+        "startChar": 1,
+        "endLine": 2404,
+        "endChar": 65
+      },
+      "revId": "aa3f91e3cbaf27d911def9952e4dfad15777e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
