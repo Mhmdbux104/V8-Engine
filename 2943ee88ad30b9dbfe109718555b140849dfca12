@@ -332,6 +332,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1141f550_4e06d4d9",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1144771
+      },
+      "writtenOn": "2017-10-25T05:27:58Z",
+      "side": 1,
+      "message": "It isn\u0027t just Ember, this seems to be the most common use case I\u0027ve seen is to scope private state to the lifetime of the key https://github.com/Polymer/WeakMap/blob/master/weakmap.js#L27\n\nLike in ember the map is in module state https://github.com/Polymer/polymer/blob/bbf0e7c8e8c7e7b76e931f086b9d16531a52a0c6/lib/utils/mixin.html#L28 to entangle state with the lifetime of the key.\n\nThat being said, here is another use case in Polymer where you would need to know both:\nhttps://github.com/Polymer/polymer/blob/e9e2cda888c639b5c3c3583551d3f59392b57f95/lib/legacy/legacy-element-mixin.html#L389",
+      "parentUuid": "3949be65_fc5245c3",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
