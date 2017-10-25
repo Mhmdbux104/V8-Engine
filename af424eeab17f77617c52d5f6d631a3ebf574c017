@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5e89a4f_bcfa1935",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-25T08:15:27Z",
+      "side": 1,
+      "message": "These long lines break the waterfall UI, because it can\u0027t wrap these lines: https://build.chromium.org/p/client.v8/console\nYou can avoid this by just splitting this up in several CQ_INCLUDE_TRYBOTS lines (which also increases readability IMO). Can you try doing these next time?",
+      "revId": "af424eeab17f77617c52d5f6d631a3ebf574c017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
