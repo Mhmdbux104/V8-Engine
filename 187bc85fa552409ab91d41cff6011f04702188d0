@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59ff6a81_c5d0647e",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T12:43:10Z",
+      "side": 1,
+      "message": "What about setting initial attributes to i::NONE directly in NewAccessorInfo?",
+      "revId": "187bc85fa552409ab91d41cff6011f04702188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca7d36a_5ff40ae7",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T12:43:10Z",
+      "side": 1,
+      "message": "Can this still be null?... doesn\u0027t seem like from the code above?\nIf not, do we still need the bool?",
+      "revId": "187bc85fa552409ab91d41cff6011f04702188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8481e91c_606b6795",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4982,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T12:43:10Z",
+      "side": 1,
+      "message": "I\u0027d pull this out to template creation.",
+      "revId": "187bc85fa552409ab91d41cff6011f04702188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df575e4_c907b8ff",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4028,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T12:43:10Z",
+      "side": 1,
+      "message": "Would be nice if info-\u003ename() were already a name. Is that possible? :)",
+      "revId": "187bc85fa552409ab91d41cff6011f04702188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2127ca_8756154a",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4043,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-25T12:43:10Z",
+      "side": 1,
+      "message": "handle(..)",
+      "revId": "187bc85fa552409ab91d41cff6011f04702188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
