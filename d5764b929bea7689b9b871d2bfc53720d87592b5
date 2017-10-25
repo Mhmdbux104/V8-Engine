@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "831f6de5_dcdb15f6",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-25T07:47:24Z",
+      "side": 1,
+      "message": "We have a RETURN_FAILURE macro for this in objects.h but unfortunately it returns Maybe\u003cbool\u003e. Not sure if it\u0027s worth generalizing.",
+      "revId": "d5764b929bea7689b9b871d2bfc53720d87592b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
