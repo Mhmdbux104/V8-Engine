@@ -442,6 +442,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
 
   // Insert entry for illegal bytecode as this is never willingly emitted.
   scorecard[Bytecodes::ToByte(Bytecode::kIllegal)] = 1;
+  scorecard[Bytecodes::ToByte(Bytecode::kDeserializeLazy)] = 1;  // TODO
 
   // Bytecode for CollectTypeProfile is only emitted when
   // Type Information for DevTools is turned on.

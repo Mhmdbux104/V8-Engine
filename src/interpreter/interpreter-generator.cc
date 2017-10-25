@@ -2927,6 +2927,23 @@ IGNITION_HANDLER(IncBlockCounter, InterpreterAssembler) {
   Dispatch();
 }
 
+// DeserializeLazy
+//
+// Deserialize the bytecode handler, store it in the dispatch table, and
+// finally jump there (preserving existing args).
+IGNITION_HANDLER(DeserializeLazy, InterpreterAssembler) {
+  Node* context = GetContext();
+  Node* bytecode_offset = BytecodeOffset();
+  Node* bytecode = LoadBytecode(bytecode_offset);
+
+  CallRuntime(Runtime::kInterpreterDeserializeLazy, context, SmiTag(bytecode),
+              SmiConstant(Smi::FromInt(static_cast<uint8_t>(operand_scale()))));
+
+  // TODO: IsStarLookahead special handling.
+
+  DispatchToBytecode(bytecode, bytecode_offset);
+}
+
 class InterpreterForInPrepareAssembler : public InterpreterAssembler {
  public:
   InterpreterForInPrepareAssembler(CodeAssemblerState* state, Bytecode bytecode,
