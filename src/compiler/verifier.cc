@@ -317,11 +317,26 @@ void Verifier::Visitor::Check(Node* node) {
       CheckNotTyped(node);
       break;
     case IrOpcode::kLoop:
-    case IrOpcode::kMerge:
+    case IrOpcode::kMerge: {
       CHECK_EQ(control_count, input_count);
+
+      // Make sure that at least one control use is connected to
+      // a node that is not a Phi or EffectPhi.
+      if (code_type != kWasm) {
+        int non_phi_uses = 0;
+        for (Edge edge : node->use_edges()) {
+          Node* control_use = edge.from();
+          if (control_use->opcode() != IrOpcode::kPhi &&
+              control_use->opcode() != IrOpcode::kEffectPhi) {
+            non_phi_uses++;
+          }
+        }
+        DCHECK_GT(non_phi_uses, 0);
+      }
       // Type is empty.
       CheckNotTyped(node);
       break;
+    }
     case IrOpcode::kDeoptimizeIf:
     case IrOpcode::kDeoptimizeUnless:
       // Type is empty.
