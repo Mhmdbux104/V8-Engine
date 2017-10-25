@@ -4047,9 +4047,69 @@ void BytecodeGenerator::VisitLogicalOrExpression(BinaryOperation* binop) {
     }
   }
 }
+
 void BytecodeGenerator::VisitNaryLogicalOrExpression(NaryOperation* expr) {
-  // TODO(leszeks): Implement.
-  UNREACHABLE();
+  Expression* first = expr->first();
+  DCHECK_GT(expr->subsequent_length(), 0);
+
+  if (execution_result()->IsTest()) {
+    TestResultScope* test_result = execution_result()->AsTest();
+    if (first->ToBooleanIsTrue()) {
+      builder()->Jump(test_result->NewThenLabel());
+    } else {
+      BytecodeLabels* then_labels = test_result->then_labels();
+      BytecodeLabels* else_labels = test_result->else_labels();
+      TestFallthrough fallthrough = test_result->fallthrough();
+
+      {
+        // Visit the first expr using current TestResultScope.
+        BytecodeLabels test_next(zone());
+        test_result->set_fallthrough(TestFallthrough::kElse);
+        test_result->set_else_labels(&test_next);
+        VisitInSameTestExecutionScope(first);
+        test_next.Bind(builder());
+      }
+      for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+        // Visit the subsequent exprs using current TestResultScope.
+        BytecodeLabels test_next(zone());
+        VisitForTest(expr->subsequent(i), then_labels, &test_next,
+                     TestFallthrough::kElse);
+        test_next.Bind(builder());
+      }
+
+      // Visit the right-most expr in a new TestResultScope.
+      VisitForTest(expr->subsequent(expr->subsequent_length() - 1), then_labels,
+                   else_labels, fallthrough);
+    }
+    test_result->SetResultConsumedByTest();
+  } else {
+    BytecodeLabels end_label(zone());
+
+    if (first->ToBooleanIsTrue()) {
+      VisitForAccumulatorValue(first);
+      return;
+    } else if (!first->ToBooleanIsFalse()) {
+      TypeHint type_hint = VisitForAccumulatorValue(first);
+      builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint),
+                            end_label.New());
+    }
+
+    for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+      Expression* subsequent = expr->subsequent(i);
+      if (subsequent->ToBooleanIsTrue()) {
+        VisitForAccumulatorValue(subsequent);
+        end_label.Bind(builder());
+        return;
+      } else if (!subsequent->ToBooleanIsFalse()) {
+        TypeHint type_hint = VisitForAccumulatorValue(subsequent);
+        builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint),
+                              end_label.New());
+      }
+    }
+
+    VisitForAccumulatorValue(expr->subsequent(expr->subsequent_length() - 1));
+    end_label.Bind(builder());
+  }
 }
 
 void BytecodeGenerator::VisitLogicalAndExpression(BinaryOperation* binop) {
@@ -4080,9 +4140,70 @@ void BytecodeGenerator::VisitLogicalAndExpression(BinaryOperation* binop) {
     }
   }
 }
+
 void BytecodeGenerator::VisitNaryLogicalAndExpression(NaryOperation* expr) {
-  // TODO(leszeks): Implement.
-  UNREACHABLE();
+  Expression* first = expr->first();
+  DCHECK_GT(expr->subsequent_length(), 0);
+
+  if (execution_result()->IsTest()) {
+    TestResultScope* test_result = execution_result()->AsTest();
+    if (first->ToBooleanIsFalse()) {
+      builder()->Jump(test_result->NewElseLabel());
+    } else {
+      BytecodeLabels* then_labels = test_result->then_labels();
+      BytecodeLabels* else_labels = test_result->else_labels();
+      TestFallthrough fallthrough = test_result->fallthrough();
+
+      {
+        // Visit the first expr using current TestResultScope.
+        BytecodeLabels test_next(zone());
+        test_result->set_fallthrough(TestFallthrough::kThen);
+        test_result->set_then_labels(&test_next);
+        VisitInSameTestExecutionScope(first);
+        test_next.Bind(builder());
+      }
+
+      for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+        // Visit the subsequent exprs using current TestResultScope.
+        BytecodeLabels test_next(zone());
+        VisitForTest(expr->subsequent(i), &test_next, else_labels,
+                     TestFallthrough::kThen);
+        test_next.Bind(builder());
+      }
+
+      // Visit the right-most expr in a new TestResultScope.
+      VisitForTest(expr->subsequent(expr->subsequent_length() - 1), then_labels,
+                   else_labels, fallthrough);
+    }
+    test_result->SetResultConsumedByTest();
+  } else {
+    BytecodeLabels end_label(zone());
+
+    if (first->ToBooleanIsFalse()) {
+      VisitForAccumulatorValue(first);
+      return;
+    } else if (!first->ToBooleanIsTrue()) {
+      TypeHint type_hint = VisitForAccumulatorValue(first);
+      builder()->JumpIfFalse(ToBooleanModeFromTypeHint(type_hint),
+                             end_label.New());
+    }
+
+    for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+      Expression* subsequent = expr->subsequent(i);
+      if (subsequent->ToBooleanIsFalse()) {
+        VisitForAccumulatorValue(subsequent);
+        end_label.Bind(builder());
+        return;
+      } else if (!subsequent->ToBooleanIsTrue()) {
+        TypeHint type_hint = VisitForAccumulatorValue(subsequent);
+        builder()->JumpIfFalse(ToBooleanModeFromTypeHint(type_hint),
+                               end_label.New());
+      }
+    }
+
+    VisitForAccumulatorValue(expr->subsequent(expr->subsequent_length() - 1));
+    end_label.Bind(builder());
+  }
 }
 
 void BytecodeGenerator::VisitRewritableExpression(RewritableExpression* expr) {
