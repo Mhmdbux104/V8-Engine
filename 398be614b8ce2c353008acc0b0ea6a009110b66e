@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "963d5caa_3bb32158",
+        "filename": "test/mjsunit/wasm/liftoff.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-25T08:17:43Z",
+      "side": 1,
+      "message": "Mind adding some printing for each of the tests here?\nIt helps a lot too see which test we are in if something crashes.",
+      "revId": "398be614b8ce2c353008acc0b0ea6a009110b66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f434ad1b_5bdaa864",
+        "filename": "test/mjsunit/wasm/liftoff.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-25T08:17:43Z",
+      "side": 1,
+      "message": "It is probably more robust to have a way to query the compiler used for an exported WASM function. That should be more stable over runtime flags and changes to liftoff.",
+      "revId": "398be614b8ce2c353008acc0b0ea6a009110b66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
