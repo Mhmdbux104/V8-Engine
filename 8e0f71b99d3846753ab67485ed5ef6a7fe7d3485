@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b28ade7_d903a79b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-25T09:52:27Z",
+      "side": 1,
+      "message": "Wrongly removed those in https://chromium-review.googlesource.com/c/v8/v8/+/725706\n\nGyp can\u0027t support those, but we also don\u0027t use gyp for multi-arch builds. So it\u0027s fine to get them back and continue using them in the foozzie launcher, which only works with GN builds.",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 35
+      },
+      "revId": "8e0f71b99d3846753ab67485ed5ef6a7fe7d3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
