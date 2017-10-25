@@ -98,6 +98,7 @@ class WasmCompilationUnit final {
 
  private:
   SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms);
+  Handle<FixedArray> PackProtectedInstructions() const;
   Counters* counters() { return counters_; }
 
   Isolate* isolate_;
@@ -122,7 +123,7 @@ class WasmCompilationUnit final {
   bool ok_ = true;
   size_t memory_cost_ = 0;
   bool lower_simd_;
-
+  std::vector<trap_handler::ProtectedInstructionData> protected_instructions_;
   DISALLOW_COPY_AND_ASSIGN(WasmCompilationUnit);
 };
 
