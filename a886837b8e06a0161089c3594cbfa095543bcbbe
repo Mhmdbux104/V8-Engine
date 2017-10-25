@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c90deeb_c15f0d6c",
+        "filename": "test/cctest/wasm/test-wasm-interpreter-entry.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-25T08:13:17Z",
+      "side": 1,
+      "message": "What about making a WASM_TF_EXEC_TEST macro? Then it will be easier to see which tests Liftoff cannot yet handle.",
+      "revId": "a886837b8e06a0161089c3594cbfa095543bcbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907edd96_87eceef1",
+        "filename": "test/cctest/wasm/test-wasm-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-25T08:13:17Z",
+      "side": 1,
+      "message": "Nice to get more coverage for these tests.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "a886837b8e06a0161089c3594cbfa095543bcbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcd1317_4e8cc40f",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-25T08:13:17Z",
+      "side": 1,
+      "message": "Let\u0027s make these consistent, either both abbreviated or both spelled out.",
+      "revId": "a886837b8e06a0161089c3594cbfa095543bcbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
