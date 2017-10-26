@@ -2,10 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "test/common/wasm/test-signatures.h"
+#include "test/common/wasm/wasm-macro-gen.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
+#include "src/code-stubs.h"
+#include "src/compiler/wasm-compiler.h"
+#include "src/heap/spaces.h"
+#include "src/isolate.h"
+#include "src/objects-inl.h"
+#include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-heap.h"
+#include "src/wasm/wasm-js.h"
+#include "src/wasm/wasm-module-builder.h"
 
 namespace v8 {
 namespace internal {
