@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e54c33e9_b880639b",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-26T16:03:06Z",
+      "side": 0,
+      "message": "It\u0027s about internal#location type. We use this type to report some locations as internal property. Frontend doesn\u0027t use this information and it\u0027s always \u0027Object\u0027.",
+      "parentUuid": "a2ca5833_4449810e",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6cc9513_f0c5ccd5",
         "filename": "test/inspector/runtime/internal-properties-expected.txt",
         "patchSetId": 4
@@ -47,6 +65,24 @@
       "writtenOn": "2017-10-26T15:37:40Z",
       "side": 0,
       "message": "Why this?",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087b4b78_eab69bff",
+        "filename": "test/inspector/runtime/internal-properties-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-26T16:03:06Z",
+      "side": 0,
+      "message": "[[FunctionLocation]] is one of internal#location object, it is always returned by value and description is always Object. I think to be aligned we should not return description when we return object by value.",
+      "parentUuid": "d6cc9513_f0c5ccd5",
       "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
