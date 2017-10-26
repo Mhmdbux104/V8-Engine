@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da163759_7977bb4a",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-26T08:44:19Z",
+      "side": 1,
+      "message": "Note: This conversion can be completely avoided by using a ByteArray instead of a FixedArray. RegisterHandlerData copies the data anyway, so we could just pass the backing store of the ByteArray directly.\nDuring construction, we would first generate the array as a std::vector\u003cuint8_t\u003e, and then generate a ByteArray out of it when generating the Code object.\n\nIs this something you are planning to do?",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
