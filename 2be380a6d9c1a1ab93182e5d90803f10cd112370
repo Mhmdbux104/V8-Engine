@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e85e2469_24c38192",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Because we would have to repeat a bunch of the \"is it a Smi, is it a HeapNumber, is it a BigInt\" dance with the result; which would be inefficient in terms of C++ code required, builtin size generated, and instructions executed at runtime. I agree that needing another argument to configure helper behavior is unfortunate, but all alternatives I can see seem worse.",
+      "parentUuid": "35a29712_19b7c543",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f870bc0_c46d4bb9",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8107e945_a83c4ebd",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f870bc0_c46d4bb9",
+      "range": {
+        "startLine": 489,
+        "startChar": 39,
+        "endLine": 489,
+        "endChar": 54
+      },
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db4de364_e708af57",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86aab554_80e62cfe",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "That would mean back-and-forth conversions in the Smi case. I prefer the current approach.",
+      "parentUuid": "db4de364_e708af57",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "281f820a_35eff89a",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969b1ef5_9536349b",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68ea505a_b08a9768",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
@@ -117,6 +195,30 @@
     },
     {
       "key": {
+        "uuid": "e68659a8_bc9ade37",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ea505a_b08a9768",
+      "range": {
+        "startLine": 511,
+        "startChar": 12,
+        "endLine": 511,
+        "endChar": 13
+      },
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7608706f_4ad2dae3",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
@@ -131,6 +233,24 @@
       "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e737c0_c6b7fb9c",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Done. (It doesn\u0027t hold outside the if-block, but it does hold at the beginning of the next if-block.)",
+      "parentUuid": "7608706f_4ad2dae3",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "3ce2d880_0e638edd",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "I\u0027d love to, but we can\u0027t: it calls digit() (and uses kDigitBits, but that\u0027s easy to work around).\n\nWe have a very similar situation for most/all of the private helpers on BigInt. I want to move them all to a helper class that\u0027s local to this file. I\u0027m working on it; but progress is slow because I\u0027m giving priority to feature work (like this CL).",
+      "parentUuid": "e9e75ee3_eba05686",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18788e19_8aea62ac",
         "filename": "src/objects/bigint.h",
         "patchSetId": 2
@@ -165,6 +303,24 @@
       "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "088ac253_ccca3513",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18788e19_8aea62ac",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +344,30 @@
       "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08adeb3_3da6752d",
+        "filename": "test/mjsunit/harmony/bigint/tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T22:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7866d3b7_c2f0fc0c",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
