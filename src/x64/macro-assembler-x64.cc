@@ -65,8 +65,11 @@ MacroAssembler::MacroAssembler(Isolate* isolate, void* buffer, int size,
     : TurboAssembler(isolate, buffer, size, create_code_object) {}
 
 TurboAssembler::TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                               CodeObjectRequired create_code_object)
-    : Assembler(isolate, buffer, buffer_size), isolate_(isolate) {
+                               CodeObjectRequired create_code_object,
+                               bool far_code_calls)
+    : Assembler(isolate, buffer, buffer_size),
+      isolate_(isolate),
+      far_code_calls_(far_code_calls) {
   if (create_code_object == CodeObjectRequired::kYes) {
     code_object_ =
         Handle<HeapObject>::New(isolate->heap()->undefined_value(), isolate);
