@@ -134,6 +134,64 @@ static void VerifyMemoryChunk(Isolate* isolate,
   delete memory_allocator;
 }
 
+class Observer : public AllocationObserver {
+ public:
+  explicit Observer(intptr_t step_size)
+      : AllocationObserver(step_size), count_(0) {}
+
+  void Step(int bytes_allocated, Address, size_t) override { count_++; }
+
+  int count() const { return count_; }
+
+ private:
+  int count_;
+};
+
+HEAP_TEST(Regress777177) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  Heap* heap = isolate->heap();
+  HandleScope scope(isolate);
+  PagedSpace* old_space = heap->old_space();
+  Observer observer(128);
+  old_space->AddAllocationObserver(&observer);
+
+  int area_size = old_space->AreaSize();
+  int max_object_size = kMaxRegularHeapObjectSize;
+  int filler_size = area_size - max_object_size;
+
+  {
+    // Ensure a new linear allocation area on a fresh page.
+    AlwaysAllocateScope always_allocate(isolate);
+    heap::SimulateFullSpace(old_space);
+    AllocationResult result = old_space->AllocateRaw(filler_size, kWordAligned);
+    HeapObject* obj = result.ToObjectChecked();
+    heap->CreateFillerObjectAt(obj->address(), filler_size,
+                               ClearRecordedSlots::kNo);
+  }
+
+  {
+    // Allocate all bytes of the linear allocation area. This moves top_ and
+    // top_on_previous_step_ to the next page.
+    AllocationResult result =
+        old_space->AllocateRaw(max_object_size, kWordAligned);
+    HeapObject* obj = result.ToObjectChecked();
+    // Simulate allocation folding moving the top pointer back.
+    old_space->SetTopAndLimit(obj->address(), old_space->limit());
+  }
+
+  {
+    // This triggers assert in crbug.com/777177.
+    AllocationResult result = old_space->AllocateRaw(filler_size, kWordAligned);
+    HeapObject* obj = result.ToObjectChecked();
+    heap->CreateFillerObjectAt(obj->address(), filler_size,
+                               ClearRecordedSlots::kNo);
+  }
+  old_space->RemoveAllocationObserver(&observer);
+}
+
+namespace test_spaces {
+
 TEST(Regress3540) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
@@ -455,19 +513,6 @@ static HeapObject* AllocateUnaligned(LargeObjectSpace* space, int size) {
   return filler;
 }
 
-class Observer : public AllocationObserver {
- public:
-  explicit Observer(intptr_t step_size)
-      : AllocationObserver(step_size), count_(0) {}
-
-  void Step(int bytes_allocated, Address, size_t) override { count_++; }
-
-  int count() const { return count_; }
-
- private:
-  int count_;
-};
-
 template <typename T>
 void testAllocationObserver(Isolate* i_isolate, T* space) {
   Observer observer1(128);
@@ -596,49 +641,6 @@ UNINITIALIZED_TEST(InlineAllocationObserverCadence) {
   isolate->Dispose();
 }
 
-HEAP_TEST(Regress777177) {
-  CcTest::InitializeVM();
-  Isolate* isolate = CcTest::i_isolate();
-  Heap* heap = isolate->heap();
-  HandleScope scope(isolate);
-  PagedSpace* old_space = heap->old_space();
-  Observer observer(128);
-  old_space->AddAllocationObserver(&observer);
-
-  int area_size = old_space->AreaSize();
-  int max_object_size = kMaxRegularHeapObjectSize;
-  int filler_size = area_size - max_object_size;
-
-  {
-    // Ensure a new linear allocation area on a fresh page.
-    AlwaysAllocateScope always_allocate(isolate);
-    heap::SimulateFullSpace(old_space);
-    AllocationResult result = old_space->AllocateRaw(filler_size, kWordAligned);
-    HeapObject* obj = result.ToObjectChecked();
-    heap->CreateFillerObjectAt(obj->address(), filler_size,
-                               ClearRecordedSlots::kNo);
-  }
-
-  {
-    // Allocate all bytes of the linear allocation area. This moves top_ and
-    // top_on_previous_step_ to the next page.
-    AllocationResult result =
-        old_space->AllocateRaw(max_object_size, kWordAligned);
-    HeapObject* obj = result.ToObjectChecked();
-    // Simulate allocation folding moving the top pointer back.
-    old_space->SetTopAndLimit(obj->address(), old_space->limit());
-  }
-
-  {
-    // This triggers assert in crbug.com/777177.
-    AllocationResult result = old_space->AllocateRaw(filler_size, kWordAligned);
-    HeapObject* obj = result.ToObjectChecked();
-    heap->CreateFillerObjectAt(obj->address(), filler_size,
-                               ClearRecordedSlots::kNo);
-  }
-  old_space->RemoveAllocationObserver(&observer);
-}
-
 TEST(ShrinkPageToHighWaterMarkFreeSpaceEnd) {
   FLAG_stress_incremental_marking = false;
   CcTest::InitializeVM();
@@ -743,6 +745,7 @@ TEST(ShrinkPageToHighWaterMarkTwoWordFiller) {
   CHECK_EQ(0u, shrunk);
 }
 
+}  // namespace test_spaces
 }  // namespace heap
 }  // namespace internal
 }  // namespace v8

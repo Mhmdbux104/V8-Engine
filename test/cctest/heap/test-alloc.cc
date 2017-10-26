@@ -110,6 +110,7 @@ HEAP_TEST(StressHandles) {
   env->Exit();
 }
 
+namespace test_alloc {
 
 void TestGetter(
     v8::Local<v8::Name> name,
@@ -196,8 +197,6 @@ unsigned int Pseudorandom() {
   return lo & 0xFFFF;
 }
 
-namespace {
-
 // Plain old data class.  Represents a block of allocated memory.
 class Block {
  public:
@@ -207,8 +206,6 @@ class Block {
   Address base;
   int size;
 };
-
-}  // namespace
 
 TEST(CodeRange) {
   const size_t code_range_size = 32*MB;
@@ -253,6 +250,7 @@ TEST(CodeRange) {
   }
 }
 
+}  // namespace test_alloc
 }  // namespace heap
 }  // namespace internal
 }  // namespace v8
