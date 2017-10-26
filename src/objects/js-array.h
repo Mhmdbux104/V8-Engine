@@ -180,6 +180,7 @@ class JSArrayBuffer : public JSObject {
   inline ArrayBuffer::Allocator::AllocationMode allocation_mode() const;
 
   void FreeBackingStore();
+  void PrepareToFreeBackingStore();
 
   V8_EXPORT_PRIVATE static void Setup(
       Handle<JSArrayBuffer> array_buffer, Isolate* isolate, bool is_external,
