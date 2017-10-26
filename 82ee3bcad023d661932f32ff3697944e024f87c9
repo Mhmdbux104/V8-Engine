@@ -16,6 +16,24 @@
       "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d8adeb_df4bf5eb",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-26T13:54:50Z",
+      "side": 1,
+      "message": "FWIW, even copying becomes unnecessary in the off the gc world - see this diff, which deals mostly with the rebase post this change: https://chromium-review.googlesource.com/c/v8/v8/+/674086/63..64\n\nI\u0027d propose we leave this CL with using a FixedArray, to avoid redundant work.",
+      "parentUuid": "da163759_7977bb4a",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
