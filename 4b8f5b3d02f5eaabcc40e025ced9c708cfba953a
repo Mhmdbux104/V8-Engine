@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d29d076f_117d811c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-26T10:57:40Z",
+      "side": 1,
+      "message": "Should this be kMmapFdOffset?",
+      "range": {
+        "startLine": 195,
+        "startChar": 65,
+        "endLine": 195,
+        "endChar": 66
+      },
+      "revId": "4b8f5b3d02f5eaabcc40e025ced9c708cfba953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f560eb64_497e98b6",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-26T10:57:40Z",
+      "side": 1,
+      "message": "This seems unused.",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 15
+      },
+      "revId": "4b8f5b3d02f5eaabcc40e025ced9c708cfba953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
