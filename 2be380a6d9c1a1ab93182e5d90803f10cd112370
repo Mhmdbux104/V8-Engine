@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a29712_19b7c543",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T09:44:10Z",
+      "side": 1,
+      "message": "Am I missing something? Why not just call ToNumeric here and then call BigIntToNumber if it\u0027s a BigInt. Then we don\u0027t need this BigIntHandling argument anywhere.",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f870bc0_c46d4bb9",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T09:44:10Z",
+      "side": 1,
+      "message": "Nit: Smi::kZero",
+      "range": {
+        "startLine": 489,
+        "startChar": 39,
+        "endLine": 489,
+        "endChar": 54
+      },
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4de364_e708af57",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T09:44:10Z",
+      "side": 1,
+      "message": "How about checking against kMaxSafeInt instead of Smi::kMaxValue here? (And then calling factory-\u003eNewNumber).",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aec2357_162f3526",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T09:44:10Z",
+      "side": 1,
+      "message": "Nit: DCHECK(!x-\u003eis_zero());",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9e75ee3_eba05686",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T09:44:10Z",
+      "side": 1,
+      "message": "Can we make the function and the enum local to this file and remove it from the class?",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18788e19_8aea62ac",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T09:44:10Z",
+      "side": 1,
+      "message": "Maybe add that it returns either a Smi or a HeapNumber.",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
