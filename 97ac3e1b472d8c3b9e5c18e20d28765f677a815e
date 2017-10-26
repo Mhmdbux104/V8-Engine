@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "6c5ec0d7_39de6218",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-10-26T13:13:51Z",
+      "side": 1,
+      "message": "Fair enough, done.",
+      "parentUuid": "d9c29de2_056310c0",
+      "range": {
+        "startLine": 1790,
+        "startChar": 72,
+        "endLine": 1790,
+        "endChar": 78
+      },
+      "revId": "97ac3e1b472d8c3b9e5c18e20d28765f677a815e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1a0044b_90ce3d51",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
