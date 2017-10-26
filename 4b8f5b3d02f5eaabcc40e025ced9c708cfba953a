@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8516bdc1_6538dbf2",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-26T17:20:16Z",
+      "side": 1,
+      "message": "Sure, added a TODO.",
+      "parentUuid": "52f7b225_757fe61e",
+      "range": {
+        "startLine": 185,
+        "startChar": 22,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "4b8f5b3d02f5eaabcc40e025ced9c708cfba953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d29d076f_117d811c",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "caa62425_00dffa44",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-26T17:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d29d076f_117d811c",
+      "range": {
+        "startLine": 195,
+        "startChar": 65,
+        "endLine": 195,
+        "endChar": 66
+      },
+      "revId": "4b8f5b3d02f5eaabcc40e025ced9c708cfba953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f560eb64_497e98b6",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-26T10:57:40Z",
       "side": 1,
       "message": "This seems unused.",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 15
+      },
+      "revId": "4b8f5b3d02f5eaabcc40e025ced9c708cfba953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018f011d_7dee93e2",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-26T17:20:16Z",
+      "side": 1,
+      "message": "Good catch. Removed.",
+      "parentUuid": "f560eb64_497e98b6",
       "range": {
         "startLine": 208,
         "startChar": 6,
