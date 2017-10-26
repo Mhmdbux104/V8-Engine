@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d82d035a_9efcc9f0",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-10-26T18:22:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc016a4_d6ce2d3c",
+      "range": {
+        "startLine": 1077,
+        "startChar": 41,
+        "endLine": 1077,
+        "endChar": 63
+      },
+      "revId": "629f6317e6e824751752de9c5cab215d510c349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cfa9b15_b237dfc5",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ef48fcaa_0549f505",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-10-26T18:22:32Z",
+      "side": 1,
+      "message": "I avoided this originally because in Generate_InterpreterPushArgsThenConstructImpl we push zero and not undefined as the receiver, but undefined seems to work fine there too!",
+      "parentUuid": "1cfa9b15_b237dfc5",
+      "range": {
+        "startLine": 1107,
+        "startChar": 6,
+        "endLine": 1107,
+        "endChar": 25
+      },
+      "revId": "629f6317e6e824751752de9c5cab215d510c349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4125e8c_65565fa9",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-25T16:17:42Z",
       "side": 1,
       "message": "I\u0027m not super keen on outputting the final_spread_arg. Could we instead subtract 1 from num_args and extract the last argument (from first_arg - num_args) before calling Generate_InterpreterPushArgs?",
+      "range": {
+        "startLine": 1197,
+        "startChar": 11,
+        "endLine": 1197,
+        "endChar": 27
+      },
+      "revId": "629f6317e6e824751752de9c5cab215d510c349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5128c47d_ea78294d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-10-26T18:22:32Z",
+      "side": 1,
+      "message": "I didn\u0027t make this change because calculating the address of the last argument was a little more involved for Generate_InterpreterPushArgsThenCallImpl. We need to take into account whether we are copying the receiver as well to figure out which argument is the last one, so we have to duplicate the calculations involving  both slots_to_copy and last_arg_addr. I felt the code was harder to read because we will have to test the receiver_mode again when (mode \u003d\u003d InterpreterPushArgsMode::kWithFinalSpread), let me know if you think it\u0027s clearer though (or if I am missing something!)",
+      "parentUuid": "a4125e8c_65565fa9",
       "range": {
         "startLine": 1197,
         "startChar": 11,
