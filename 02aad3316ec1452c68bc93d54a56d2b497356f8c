@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ec1cdbe_a662ab37",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1144260
+      },
+      "writtenOn": "2017-10-26T22:37:19Z",
+      "side": 1,
+      "message": "Are any of these used normally? i.e. is this going to break v8-on-Fuchsia-in-Chrome?",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 13
+      },
+      "revId": "02aad3316ec1452c68bc93d54a56d2b497356f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
