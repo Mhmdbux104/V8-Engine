@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "12343fc9_6a66fa4d",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "I\u0027m not happy with this; but I\u0027m fine with keeping it for now (see other comment -- I\u0027ll take care of moving it to bigint.cc at some point).",
+      "range": {
+        "startLine": 1430,
+        "startChar": 0,
+        "endLine": 1430,
+        "endChar": 25
+      },
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7c28cae_6d5d1c30",
         "filename": "src/factory.h",
         "patchSetId": 3
@@ -16,6 +39,24 @@
       "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab694755_af1eaf1d",
+        "filename": "src/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "Let\u0027s leave it as is for now.\n\nI agree with your other comment about BigInt related code preferably being in bigint.cc, and medium-term I\u0027d like to move everything there (except for NewBigIntRaw, which can then simply be called NewBigInt); but that ties in nicely with some other auditing/cleanup that I\u0027m working on when I have time.\n\n(Actually, *all* of the allocation logic and boilerplate in factory.cc+heap.cc should probably be refactored, but that\u0027s a whole different story...)",
+      "parentUuid": "b7c28cae_6d5d1c30",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -36,6 +77,70 @@
     },
     {
       "key": {
+        "uuid": "149ed9d6_98108551",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cc48d51_630e55ba",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84187a58_a1f3deba",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "You already know it\u0027s a HeapNumber, so all you need is:\n\nif (value !\u003d DoubleToInteger(value)) return false;",
+      "range": {
+        "startLine": 493,
+        "startChar": 27,
+        "endLine": 493,
+        "endChar": 44
+      },
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c1b90c_10de7b57",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "kMaxSafeInteger (from globals.h)",
+      "range": {
+        "startLine": 496,
+        "startChar": 27,
+        "endLine": 496,
+        "endChar": 59
+      },
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d53e354_fd8ee030",
         "filename": "src/objects/bigint.h",
         "patchSetId": 3
@@ -47,6 +152,47 @@
       "writtenOn": "2017-10-26T14:34:23Z",
       "side": 1,
       "message": "I prefer having as much bigint code in bigint.cc rather than in conversions.cc or elsewhere. Concerning these two functions, the downside is that their names don\u0027t match those in the spec. WDYT?",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c06e638_4c3e3677",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "Agreed, keep them here. The names are fine. Depending on what call sites we end up having, we might opt to refactor them (e.g. right now doing the ToPrimitive conversion in the builtin only to call FromObject which does another ToPrimitive conversion is not very efficient, but it follows the spec to the letter and we can always streamline it later).",
+      "parentUuid": "2d53e354_fd8ee030",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a28882b_fd4928c8",
+        "filename": "test/mjsunit/harmony/bigint/basics.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-26T20:11:01Z",
+      "side": 1,
+      "message": "This is an interesting divergence from Number(null) \u003d\u003d\u003d 0. Worth raising as a spec issue?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 48
+      },
       "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
