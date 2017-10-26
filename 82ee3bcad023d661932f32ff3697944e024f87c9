@@ -34,6 +34,24 @@
       "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02d38d1_46213a62",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-26T14:05:07Z",
+      "side": 1,
+      "message": "Agreed, looks like off-the-gc will make this even more efficient. Awesome!",
+      "parentUuid": "54d8adeb_df4bf5eb",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
