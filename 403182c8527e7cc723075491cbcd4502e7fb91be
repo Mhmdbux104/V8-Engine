@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "f785464a_301bbfa7",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-10-26T08:48:37Z",
+      "side": 1,
+      "message": "May be CreateReservationsForCodeObjects?",
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc0805df_9c142d68",
         "filename": "src/snapshot/builtin-deserializer-allocator.cc",
         "patchSetId": 3
@@ -42,6 +59,23 @@
         "endLine": 132,
         "endChar": 71
       },
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174d2f6f_371de75c",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-10-26T08:48:37Z",
+      "side": 1,
+      "message": "May be DeserializeEagerCodeObjects since we handle bytecode handlers also here.",
       "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
