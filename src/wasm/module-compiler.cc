@@ -303,7 +303,7 @@ class InstanceBuilder {
   ErrorThrower* thrower_;
   Handle<WasmModuleObject> module_object_;
   MaybeHandle<JSReceiver> ffi_;
-  MaybeHandle<JSArrayBuffer> memory_;
+  MaybeHandle<JSArrayBuffer> memory_buffer_;
   Handle<JSArrayBuffer> globals_;
   Handle<WasmCompiledModule> compiled_module_;
   std::vector<TableInstance> table_instances_;
@@ -1608,7 +1608,7 @@ InstanceBuilder::InstanceBuilder(
       thrower_(thrower),
       module_object_(module_object),
       ffi_(ffi),
-      memory_(memory),
+      memory_buffer_(memory),
       instance_finalizer_callback_(instance_finalizer_callback) {
   sanitized_imports_.reserve(module_->import_table.size());
 }
@@ -1779,8 +1779,9 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   // Set up the indirect function tables for the new instance.
   //--------------------------------------------------------------------------
-  if (function_table_count > 0)
+  if (function_table_count > 0) {
     InitializeTables(instance, &code_specialization);
+  }
 
   //--------------------------------------------------------------------------
   // Set up the memory for the new instance.
@@ -1790,16 +1791,37 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
                       : counters()->wasm_asm_min_mem_pages_count())
       ->AddSample(initial_pages);
 
-  if (!memory_.is_null()) {
-    Handle<JSArrayBuffer> memory = memory_.ToHandleChecked();
-    // Set externally passed ArrayBuffer non neuterable.
-    memory->set_is_neuterable(false);
-
-    DCHECK_IMPLIES(trap_handler::UseTrapHandler(),
-                   module_->is_asm_js() || memory->has_guard_region());
-  } else if (initial_pages > 0) {
-    memory_ = AllocateMemory(initial_pages);
-    if (memory_.is_null()) return {};  // failed to allocate memory
+  if (module_->has_memory && !instance->has_memory_object()) {
+    Handle<WasmMemoryObject> memory_object;
+    if (module_->is_asm_js()) {
+      if (memory_buffer_.is_null()) {
+        // There is no memory for this asm module. Allocate an empty one.
+        memory_object = WasmMemoryObject::NewForWasm(isolate_, 0, 0, false);
+      } else {
+        // Allocate a memory object that refers to the explicitly passed buffer.
+        Handle<JSArrayBuffer> memory_buffer = memory_buffer_.ToHandleChecked();
+        memory_buffer->disable_neutering();
+        // Allocate a memory object that refers to the explicitly passed buffer.
+        memory_object =
+            WasmMemoryObject::NewFromBuffer(isolate_, memory_buffer, -1);
+      }
+    } else {
+      // Create a new memory object with the given initial, maximum, shared
+      // attributes from the module.
+      CHECK(memory_buffer_.is_null());
+      int32_t maximum_pages = module_->maximum_pages != 0
+                                  ? static_cast<int32_t>(module_->maximum_pages)
+                                  : -1;
+      bool is_shared = module_->has_shared_memory;
+      memory_object = WasmMemoryObject::NewForWasm(isolate_, initial_pages,
+                                                   maximum_pages, is_shared);
+      if (memory_object.is_null()) {
+        thrower_->RangeError("Out of memory: wasm memory allocation");
+        return {};
+      }
+      memory_buffer_ = handle(memory_object->array_buffer());
+    }
+    instance->set_memory_object(*memory_object);
   }
 
   //--------------------------------------------------------------------------
@@ -1823,8 +1845,9 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   for (WasmDataSegment& seg : module_->data_segments) {
     uint32_t base = EvalUint32InitExpr(seg.dest_addr);
     uint32_t mem_size = 0;
-    if (!memory_.is_null()) {
-      CHECK(memory_.ToHandleChecked()->byte_length()->ToUint32(&mem_size));
+    if (!memory_buffer_.is_null()) {
+      CHECK(
+          memory_buffer_.ToHandleChecked()->byte_length()->ToUint32(&mem_size));
     }
     if (!in_bounds(base, seg.source.length(), mem_size)) {
       thrower_->LinkError("data segment is out of bounds");
@@ -1837,21 +1860,11 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   Address mem_start = nullptr;
   uint32_t mem_size = 0;
-  if (!memory_.is_null()) {
-    Handle<JSArrayBuffer> memory = memory_.ToHandleChecked();
+  if (!memory_buffer_.is_null()) {
+    Handle<JSArrayBuffer> memory = memory_buffer_.ToHandleChecked();
     mem_start = static_cast<Address>(memory->backing_store());
     CHECK(memory->byte_length()->ToUint32(&mem_size));
     LoadDataSegments(mem_start, mem_size);
-  }
-
-  //--------------------------------------------------------------------------
-  // Create a memory object if there is not already one.
-  //--------------------------------------------------------------------------
-  if (module_->has_memory && !instance->has_memory_object()) {
-    Handle<WasmMemoryObject> memory_object = WasmMemoryObject::New(
-        isolate_, memory_,
-        module_->maximum_pages != 0 ? module_->maximum_pages : -1);
-    instance->set_memory_object(*memory_object);
   }
 
   // Set the WasmContext address in wrappers.
@@ -2338,7 +2351,6 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
         auto memory = Handle<WasmMemoryObject>::cast(value);
         instance->set_memory_object(*memory);
         Handle<JSArrayBuffer> buffer(memory->array_buffer(), isolate_);
-        memory_ = buffer;
         uint32_t imported_cur_pages = static_cast<uint32_t>(
             buffer->byte_length()->Number() / WasmModule::kPageSize);
         if (imported_cur_pages < module_->initial_pages) {

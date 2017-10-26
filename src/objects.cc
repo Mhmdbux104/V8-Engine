@@ -18886,10 +18886,19 @@ void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
   for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
     array_buffer->SetEmbedderField(i, Smi::kZero);
   }
-  array_buffer->set_bit_field(0);
+
+  // By design, there is no set_is_neuterable(), so we must initialize
+  // the is_neuterable bit manually.
+  array_buffer->set_bit_field(IsNeuterable::update(0, true));
   array_buffer->set_is_external(is_external);
-  array_buffer->set_is_neuterable(shared == SharedFlag::kNotShared);
-  array_buffer->set_is_shared(shared == SharedFlag::kShared);
+
+  if (shared == SharedFlag::kShared) {
+    array_buffer->set_is_shared(true);
+    // WebAssembly.Memory.Grow disallowed.
+    array_buffer->set_is_growable(false);
+    // No neutering allowed.
+    array_buffer->disable_neutering();
+  }
 
   Handle<Object> heap_byte_length =
       isolate->factory()->NewNumberFromSize(byte_length);

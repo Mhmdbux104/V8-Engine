@@ -1756,7 +1756,7 @@ MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
   }
 
   Handle<WasmMemoryObject> result =
-      WasmMemoryObject::New(isolate_, buffer, maximum_pages);
+      WasmMemoryObject::NewFromBuffer(isolate_, buffer, maximum_pages);
 
   AddObjectWithID(id, result);
   return result;

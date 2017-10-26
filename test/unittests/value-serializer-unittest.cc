@@ -2371,7 +2371,7 @@ TEST_F(ValueSerializerTestWithSharedArrayBufferTransfer,
         auto i_isolate = reinterpret_cast<i::Isolate*>(isolate());
         i::Handle<i::JSArrayBuffer> obj = Utils::OpenHandle(*input_buffer());
         return Utils::Convert<i::WasmMemoryObject, Value>(
-            i::WasmMemoryObject::New(i_isolate, obj, kMaxPages));
+            i::WasmMemoryObject::NewFromBuffer(i_isolate, obj, kMaxPages));
       },
       [this](Local<Value> value) {
         EXPECT_TRUE(EvaluateScriptForResultBool(

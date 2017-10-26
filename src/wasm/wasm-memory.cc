@@ -62,12 +62,15 @@ Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* allocation_base,
   Handle<JSArrayBuffer> buffer =
       isolate->factory()->NewJSArrayBuffer(shared, TENURED);
   DCHECK_GE(kMaxInt, size);
-  if (shared == SharedFlag::kShared) DCHECK(FLAG_experimental_wasm_threads);
   JSArrayBuffer::Setup(buffer, isolate, is_external, allocation_base,
                        allocation_length, backing_store, static_cast<int>(size),
                        shared);
-  buffer->set_is_neuterable(false);
-  buffer->set_is_growable(true);
+  if (shared == SharedFlag::kShared) {
+    DCHECK(FLAG_experimental_wasm_threads);
+    buffer->set_is_growable(false);
+  } else {
+    buffer->set_is_growable(true);
+  }
   buffer->set_has_guard_region(enable_guard_regions);
   return buffer;
 }
@@ -107,26 +110,6 @@ Handle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
   constexpr bool is_external = false;
   return SetupArrayBuffer(isolate, allocation_base, allocation_length, memory,
                           size, is_external, enable_guard_regions, shared);
-}
-
-void DetachMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer,
-                        bool free_memory) {
-  const bool is_external = buffer->is_external();
-  DCHECK(!buffer->is_neuterable());
-  if (!is_external) {
-    buffer->set_is_external(true);
-    isolate->heap()->UnregisterArrayBuffer(*buffer);
-    if (free_memory) {
-      // We need to free the memory before neutering the buffer because
-      // FreeBackingStore reads buffer->allocation_base(), which is nulled out
-      // by Neuter. This means there is a dangling pointer until we neuter the
-      // buffer. Since there is no way for the user to directly call
-      // FreeBackingStore, we can ensure this is safe.
-      buffer->FreeBackingStore();
-    }
-  }
-  buffer->set_is_neuterable(true);
-  buffer->Neuter();
 }
 
 }  // namespace wasm
