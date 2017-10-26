@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7c28cae_6d5d1c30",
+        "filename": "src/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T14:34:23Z",
+      "side": 1,
+      "message": "We could get rid of NewBigIntFromInt now, or make it a wrapper of the new one. Let me know what you think.",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc48d51_630e55ba",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T14:34:23Z",
+      "side": 1,
+      "message": "This is already implemented in a TFJ builtin but I can\u0027t call that from here without extra work.\n\nBTW, I was surprised that only safe integers (in the 2^53 range) can be converted and asked Dan about it. Let\u0027s discuss it on Monday.",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d53e354_fd8ee030",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-26T14:34:23Z",
+      "side": 1,
+      "message": "I prefer having as much bigint code in bigint.cc rather than in conversions.cc or elsewhere. Concerning these two functions, the downside is that their names don\u0027t match those in the spec. WDYT?",
+      "revId": "e99d9d7636bb1695ce2755a1c8ccbf2502a87e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
