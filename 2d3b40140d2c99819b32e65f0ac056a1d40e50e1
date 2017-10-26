@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7881e1c_54de3602",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-10-26T09:54:56Z",
+      "side": 1,
+      "message": "nit: Please drop a TODO similar to the following here for me ...\n\n  // TODO(mstarzinger,6792): This code-space modification section should be\n  // moved into {Heap} eventually and a safe wrapper be provided.",
+      "range": {
+        "startLine": 2016,
+        "startChar": 2,
+        "endLine": 2016,
+        "endChar": 60
+      },
+      "revId": "2d3b40140d2c99819b32e65f0ac056a1d40e50e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
