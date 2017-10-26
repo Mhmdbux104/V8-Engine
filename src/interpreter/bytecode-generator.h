@@ -174,6 +174,18 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // on the expression values.
   void BuildLogicalTest(Token::Value token, Expression* left,
                         Expression* right);
+  void BuildNaryLogicalTest(Token::Value token, NaryOperation* expr);
+  // Build a non-RHS test for a logical op, which falls through if the test
+  // fails or jumps to the appropriate labels if it succeeds.
+  void BuildNotLastLogicalTest(Token::Value token, Expression* expr,
+                               BytecodeLabels* then_labels,
+                               BytecodeLabels* else_labels);
+
+  // Helpers for binary and nary logical op value expressions.
+  bool VisitLogicalOrSubExpression(Expression* expr,
+                                   BytecodeLabels* end_labels);
+  bool VisitLogicalAndSubExpression(Expression* expr,
+                                    BytecodeLabels* end_labels);
 
   // Visit the header/body of a loop iteration.
   void VisitIterationHeader(IterationStatement* stmt,
