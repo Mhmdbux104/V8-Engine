@@ -404,6 +404,30 @@
       "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2fe060_8f99e881",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-10-26T00:11:50Z",
+      "side": 1,
+      "message": "Ok, I believe everyone agrees that we need a reference from a weakmap (its table) to values anyway, as the map is one of the causes why the value is still alive. I.e. the value would be dead if it hadn\u0027t been added to the weakmap. Also this link corresponds to the actual heap layout. Right?\n\nAs for adding extra \"virtual\" links from key objects to values they retain through weakmaps, this is quite difficult with the current architecture, as we cannot add extra fields to random heap objects (keys) while processing another object (weakmap table) during heap traversal.\n\nHow about we land the patch as is, since it technically fixes the issue with values retainment tracking. Then we can think how to improve reporting for key-value links. wdyt?",
+      "parentUuid": "da4eb054_6f24d7db",
+      "range": {
+        "startLine": 1363,
+        "startChar": 29,
+        "endLine": 1363,
+        "endChar": 34
+      },
+      "revId": "2943ee88ad30b9dbfe109718555b140849dfca12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
