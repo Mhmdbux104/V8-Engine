@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d854d4_bc5be088",
+        "filename": "src/api-natives.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-26T08:31:23Z",
+      "side": 1,
+      "message": "Drop Name::cast",
+      "revId": "9fdfc1a88296df8185ad6ffe85b0e17a53ba4135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8157bffd_f9a7223e",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-26T08:31:23Z",
+      "side": 1,
+      "message": "What about just using handle(info-\u003ename()) here and blow like we do in all the other lines?\n\nActually we could add an AccessorConstant constructor that does that internally ...",
+      "revId": "9fdfc1a88296df8185ad6ffe85b0e17a53ba4135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814a1c22_a2af69bc",
+        "filename": "src/builtins/builtins-error.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-10-26T08:31:23Z",
+      "side": 1,
+      "message": "Drop Name::cast",
+      "revId": "9fdfc1a88296df8185ad6ffe85b0e17a53ba4135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
