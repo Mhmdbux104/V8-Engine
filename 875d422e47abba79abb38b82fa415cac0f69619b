@@ -22,6 +22,30 @@
       "revId": "875d422e47abba79abb38b82fa415cac0f69619b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b790c83c_a2a0aeb7",
+        "filename": "src/mips64/code-stubs-mips64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-10-26T16:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174f9450_71dac1bc",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "875d422e47abba79abb38b82fa415cac0f69619b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
