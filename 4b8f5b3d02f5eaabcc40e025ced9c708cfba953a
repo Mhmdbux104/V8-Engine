@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "52f7b225_757fe61e",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-26T11:23:03Z",
+      "side": 1,
+      "message": "As a follow up: Could we create other targets for cygwin and fuchsia, so that they are not created from the posix files?",
+      "range": {
+        "startLine": 185,
+        "startChar": 22,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "4b8f5b3d02f5eaabcc40e025ced9c708cfba953a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d29d076f_117d811c",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
