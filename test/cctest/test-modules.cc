@@ -276,6 +276,9 @@ TEST(ModuleEvaluationCompletion2) {
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
     CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
+
+    module->SetEmbedderData(source_text);
+    CHECK(module->GetEmbedderData()->StrictEquals(source_text));
   }
 
   CHECK(!try_catch.HasCaught());

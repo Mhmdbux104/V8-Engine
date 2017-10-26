@@ -1224,6 +1224,16 @@ class V8_EXPORT Module {
    * The module's status must be kEvaluated.
    */
   Local<Value> GetModuleNamespace();
+
+  /**
+   * Set an arbitrary value as embedder data.
+   */
+  void SetEmbedderData(Local<Value> value);
+
+  /**
+   * Return the arbitrary value previously set by `SetEmbedderData()`.
+   */
+  Local<Value> GetEmbedderData() const;
 };
 
 /**
