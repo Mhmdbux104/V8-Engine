@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56bf45d4_f88b84d7",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-10-26T20:58:35Z",
+      "side": 1,
+      "message": "Aren\u0027t WeakMaps/WeakSets backed by a ObjectHashTable? (Not WeakHashTable)\nhttps://github.com/v8/v8/blob/855a6b5d0c48bec1d3a5e4d444ea635e4af80972/src/heap/object-stats.cc#L403-L406",
+      "revId": "4c36cd7a012746070407d6bb7c81dc2a0be1c37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
