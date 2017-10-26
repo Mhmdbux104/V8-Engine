@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee37bb3a_4fd20184",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T09:13:56Z",
+      "side": 1,
+      "message": "We do an allocation dance on the dispatch table when deserializing, and I\u0027m not sure SetBytecodeHandler will give us enough access:\n\nFirst, we write pointers to uninitialized filler objects into the table, see BuiltinDeserializerAllocator::InitializeHandlerFromReservation.\n\n\u0027Allocation\u0027 during deserialization returns the pointer stored in the dispatch table for the currently-deserialized handler.\n\nWhen a handler has been deserialized, we finally insert the final value of Code::entry().\n\nI guess we could make BuiltinDeserializerAllocator a friend class, and use SetBytecodeHandler elsewhere.",
+      "parentUuid": "fb7c9133_fdb2c787",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f785464a_301bbfa7",
         "filename": "src/snapshot/builtin-deserializer-allocator.cc",
         "patchSetId": 3

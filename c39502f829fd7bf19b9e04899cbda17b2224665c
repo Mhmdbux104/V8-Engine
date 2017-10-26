@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e45785b7_f4cc321e",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T09:13:56Z",
+      "side": 1,
+      "message": "Hmm I still don\u0027t have a perfect name for this. It might be slightly better if we rename {reused_bytecode} to {maybe_reused_bytecode}..",
+      "parentUuid": "5d7b2770_3cce03c0",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98f18586_c9f35b25",
         "filename": "src/snapshot/builtin-serializer.cc",
         "patchSetId": 2
