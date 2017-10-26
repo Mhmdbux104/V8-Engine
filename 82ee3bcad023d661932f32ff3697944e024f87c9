@@ -52,6 +52,24 @@
       "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6291a8e_1bd32bb7",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-26T17:16:19Z",
+      "side": 1,
+      "message": "Karl\u0027s original goal was to make it a ByteArray, but apparently ByteArray isn\u0027t a proper subclass of FixedArrayBase and a lot of code assumes it is. See https://crbug.com/v8/6967 for details. We decided given that there are some perf benefits for using a FixedArray to go ahead and land the change. As Mircea mentions though, this will all be moot once we\u0027re off the GC heap.",
+      "parentUuid": "a02d38d1_46213a62",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
