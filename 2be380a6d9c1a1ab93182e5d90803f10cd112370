@@ -76,6 +76,64 @@
     },
     {
       "key": {
+        "uuid": "969b1ef5_9536349b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-26T12:30:41Z",
+      "side": 1,
+      "message": "Could you handle the 0 case anyways? It seems to me that it would make the function complete, and it would not impose high costs.",
+      "parentUuid": "5aec2357_162f3526",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ea505a_b08a9768",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-26T12:30:41Z",
+      "side": 1,
+      "message": "I think 0 is not possible here. Can you adjust the DCHECK?",
+      "range": {
+        "startLine": 511,
+        "startChar": 12,
+        "endLine": 511,
+        "endChar": 13
+      },
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7608706f_4ad2dae3",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-26T12:30:41Z",
+      "side": 1,
+      "message": "I think this DCHECK would be more valuable if it were outside this if-block, maybe even within the next if-block.",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9e75ee3_eba05686",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
