@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8599e18_1aa0a5dd",
+        "filename": "test/mjsunit/wasm/disable-liftoff.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-26T09:57:04Z",
+      "side": 1,
+      "message": "Can we name this test \"default-liftoff-setting.js\" (or similar), so that we can just adjust the test without renaming when the default changes?",
+      "revId": "1bb136d1595e326cbf64781befdcaf292c48d3a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040b23bd_e5cd279a",
+        "filename": "test/mjsunit/wasm/liftoff.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-26T09:57:04Z",
+      "side": 1,
+      "message": "Please add a print after this await as well.",
+      "revId": "1bb136d1595e326cbf64781befdcaf292c48d3a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
