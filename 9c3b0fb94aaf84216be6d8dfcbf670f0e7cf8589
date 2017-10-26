@@ -93,6 +93,30 @@
       "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f01150d_2e628dc7",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-10-26T10:59:10Z",
+      "side": 1,
+      "message": "I think we should handle this issue. We have not to allow large arraybuffer, or we have to change size types from int to size_t. There are many points to change types if we allow large arraybuffer. For instance, size calculation in Heap::AllocateFixedTypedArray, FixedTypedArrayBase::DataSize() that multiplies length by element size, FixedTypedArrayBase::TypedArraySize which is also used by HeapObject::SizeFromMap, and so on. I think it\u0027s risky to modify all the points at a time. So, I think it\u0027s better to limit the size of array buffers for now. Do we have any reason for unlimited array buffer size?",
+      "parentUuid": "0a15cba1_2472ecf4",
+      "range": {
+        "startLine": 3226,
+        "startChar": 12,
+        "endLine": 3226,
+        "endChar": 21
+      },
+      "revId": "9c3b0fb94aaf84216be6d8dfcbf670f0e7cf8589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
