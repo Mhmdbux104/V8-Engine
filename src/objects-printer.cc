@@ -1646,6 +1646,17 @@ int Name::NameShortPrint(Vector<char> str) {
   }
 }
 
+void Map::PrintMapDetails(std::ostream& os, JSObject* holder) {
+  if (!FLAG_trace_maps) return;
+  DisallowHeapAllocation no_gc;
+  MapPrint(os);
+  os << "\n";
+  instance_descriptors()->PrintDescriptors(os);
+  if (is_dictionary_map() && holder != nullptr) {
+    os << holder->property_dictionary() << "\n";
+  }
+}
+
 #if defined(DEBUG) || defined(OBJECT_PRINT)
 // This method is only meant to be called from gdb for debugging purposes.
 // Since the string can also be in two-byte encoding, non-Latin1 characters
