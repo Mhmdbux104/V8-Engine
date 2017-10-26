@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bceb267_7b9f3033",
+        "filename": "src/ic/handler-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-26T15:53:18Z",
+      "side": 1,
+      "message": "Just in case:\n  DCHECK(!map()-\u003eIsPrimitiveMap());\n  DCHECK(!map()-\u003eIsJSGlobalProxyMap());",
+      "revId": "0cbc7204bbc6fb3bd583698664c193bebb739a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f15662_37435b6a",
+        "filename": "src/ic/handler-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-26T15:53:18Z",
+      "side": 1,
+      "message": "DCHECK(!map()-\u003eIsJSGlobalProxyMap());",
+      "revId": "0cbc7204bbc6fb3bd583698664c193bebb739a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c39121_16c20821",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-26T15:53:18Z",
+      "side": 1,
+      "message": "TRACE_HANDLER_STATS(",
+      "revId": "0cbc7204bbc6fb3bd583698664c193bebb739a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8317290_e1e3019a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-26T15:53:18Z",
+      "side": 1,
+      "message": "Please add calls to TRACE_GENERIC_IC and TRACE_HANDLER_STATS.",
+      "revId": "0cbc7204bbc6fb3bd583698664c193bebb739a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd1f408_99b1a014",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-26T15:53:18Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0cbc7204bbc6fb3bd583698664c193bebb739a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
