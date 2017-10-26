@@ -36,7 +36,7 @@ CPURegList TurboAssembler::DefaultFPTmpList() {
 }
 
 TurboAssembler::TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                               CodeObjectRequired create_code_object)
+                               CodeObjectRequired create_code_object, bool)
     : Assembler(isolate, buffer, buffer_size),
       isolate_(isolate),
 #if DEBUG
