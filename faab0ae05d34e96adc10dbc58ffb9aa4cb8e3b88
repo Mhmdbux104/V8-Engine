@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ca5968b_167c980f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-10-26T10:32:37Z",
+      "side": 1,
+      "message": "nit: Please rename to SCAVENGER_PROCESS_ARRAY_BUFFERS. Unfortunately the name on the tracker is misleading as it is not only freeing but also transfering between trackers.",
+      "range": {
+        "startLine": 2002,
+        "startChar": 40,
+        "endLine": 2002,
+        "endChar": 68
+      },
+      "revId": "faab0ae05d34e96adc10dbc58ffb9aa4cb8e3b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
