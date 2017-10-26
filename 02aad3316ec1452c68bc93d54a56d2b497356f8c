@@ -22,6 +22,30 @@
       "revId": "02aad3316ec1452c68bc93d54a56d2b497356f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcef5b1d_22aa996e",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-26T22:47:18Z",
+      "side": 1,
+      "message": "Hi Scott, it\u0027s not clear to me how much of this code is being run. Certainly there\u0027s a lot unimplemented now. Would the previous POSIX-ey code work on Fuchsia?\n\nHopefully some V8 folks can shed light on this.",
+      "parentUuid": "1ec1cdbe_a662ab37",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 13
+      },
+      "revId": "02aad3316ec1452c68bc93d54a56d2b497356f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
