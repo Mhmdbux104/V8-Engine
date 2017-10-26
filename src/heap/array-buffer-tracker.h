@@ -19,6 +19,18 @@ class JSArrayBuffer;
 class MarkingState;
 class Page;
 
+struct ArrayBufferAllocation {
+  using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
+
+  ArrayBufferAllocation(void* allocation_base, size_t length,
+                        AllocationMode mode)
+      : allocation_base(allocation_base), length(length), mode(mode) {}
+
+  void* allocation_base;
+  size_t length;
+  AllocationMode mode;
+};
+
 class ArrayBufferTracker : public AllStatic {
  public:
   enum ProcessingMode {
@@ -57,6 +69,9 @@ class ArrayBufferTracker : public AllStatic {
 
   // Returns whether a buffer is currently tracked.
   static bool IsTracked(JSArrayBuffer* buffer);
+
+  static void FreeAllocation(Isolate* isolate,
+                             ArrayBufferAllocation allocation);
 };
 
 // LocalArrayBufferTracker tracks internalized array buffers.

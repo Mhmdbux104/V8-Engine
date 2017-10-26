@@ -18861,6 +18861,13 @@ void JSArrayBuffer::FreeBackingStore() {
   set_allocation_length(0);
 }
 
+void JSArrayBuffer::PrepareToFreeBackingStore() {
+  DCHECK_NOT_NULL(allocation_base());
+  set_backing_store(nullptr);
+  set_allocation_base(nullptr);
+  set_allocation_length(0);
+}
+
 void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
                           bool is_external, void* data, size_t allocated_length,
                           SharedFlag shared) {
