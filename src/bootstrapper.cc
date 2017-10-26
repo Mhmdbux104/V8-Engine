@@ -1660,10 +1660,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     if (FLAG_enable_experimental_builtins) {
       SimpleInstallFunction(proto, "slice", Builtins::kFastArraySlice, 2,
                             false);
+      SimpleInstallFunction(proto, "splice", Builtins::kFastArraySplice, 2,
+                            false);
     } else {
       SimpleInstallFunction(proto, "slice", Builtins::kArraySlice, 2, false);
+      SimpleInstallFunction(proto, "splice", Builtins::kArraySplice, 2, false);
     }
-    SimpleInstallFunction(proto, "splice", Builtins::kArraySplice, 2, false);
     SimpleInstallFunction(proto, "includes", Builtins::kArrayIncludes, 1,
                           false);
     SimpleInstallFunction(proto, "indexOf", Builtins::kArrayIndexOf, 1, false);

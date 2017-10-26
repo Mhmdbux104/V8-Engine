@@ -335,6 +335,12 @@ Callable CodeFactory::ArrayShift(Isolate* isolate) {
 }
 
 // static
+Callable CodeFactory::ArraySplice(Isolate* isolate) {
+  return Callable(BUILTIN_CODE(isolate, ArraySplice),
+                  BuiltinDescriptor(isolate));
+}
+
+// static
 Callable CodeFactory::ExtractFastJSArray(Isolate* isolate) {
   return Callable(BUILTIN_CODE(isolate, ExtractFastJSArray),
                   ExtractFastJSArrayDescriptor(isolate));

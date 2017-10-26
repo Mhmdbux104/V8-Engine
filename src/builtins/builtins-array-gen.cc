@@ -1085,9 +1085,9 @@ TF_BUILTIN(FastArrayPush, CodeStubAssembler) {
   }
 }
 
-class FastArraySliceCodeStubAssembler : public CodeStubAssembler {
+class FastArrayMungerCodeStubAssembler : public CodeStubAssembler {
  public:
-  explicit FastArraySliceCodeStubAssembler(compiler::CodeAssemblerState* state)
+  explicit FastArrayMungerCodeStubAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
   Node* HandleFastSlice(Node* context, Node* array, Node* from, Node* count,
@@ -1202,6 +1202,67 @@ class FastArraySliceCodeStubAssembler : public CodeStubAssembler {
     return result.value();
   }
 
+  std::pair<Node*, Node*> ToObjectAndGetLength(Node* context, Node* receiver) {
+    VARIABLE(o, MachineRepresentation::kTagged);
+    VARIABLE(len, MachineRepresentation::kTagged);
+    Label load_arguments_length(this), check_arguments_length(this),
+        generic_length(this), length_done(this);
+
+    GotoIf(TaggedIsSmi(receiver), &generic_length);
+    GotoIfNot(IsJSArray(receiver), &check_arguments_length);
+
+    o.Bind(receiver);
+    len.Bind(LoadJSArrayLength(receiver));
+    Goto(&length_done);
+
+    BIND(&check_arguments_length);
+    {
+      Node* map = LoadMap(receiver);
+      Node* native_context = LoadNativeContext(context);
+      GotoIfContextElementEqual(map, native_context,
+                                Context::FAST_ALIASED_ARGUMENTS_MAP_INDEX,
+                                &load_arguments_length);
+      GotoIfContextElementEqual(map, native_context,
+                                Context::SLOW_ALIASED_ARGUMENTS_MAP_INDEX,
+                                &load_arguments_length);
+      GotoIfContextElementEqual(map, native_context,
+                                Context::STRICT_ARGUMENTS_MAP_INDEX,
+                                &load_arguments_length);
+      GotoIfContextElementEqual(map, native_context,
+                                Context::SLOPPY_ARGUMENTS_MAP_INDEX,
+                                &load_arguments_length);
+      Goto(&generic_length);
+    }
+
+    BIND(&load_arguments_length);
+    {
+      Node* arguments_length =
+          LoadObjectField(receiver, JSArgumentsObject::kLengthOffset);
+      GotoIf(TaggedIsNotSmi(arguments_length), &generic_length);
+      o.Bind(receiver);
+      len.Bind(arguments_length);
+      Goto(&length_done);
+    }
+
+    BIND(&generic_length);
+    {
+      // 1. Let O be ToObject(this value).
+      // 2. ReturnIfAbrupt(O).
+      o.Bind(CallBuiltin(Builtins::kToObject, context, receiver));
+
+      // 3. Let len be ToLength(Get(O, "length")).
+      // 4. ReturnIfAbrupt(len).
+      len.Bind(ToLength_Inline(
+          context, GetProperty(context, o.value(),
+                               isolate()->factory()->length_string())));
+      Goto(&length_done);
+    }
+
+    BIND(&length_done);
+
+    return std::make_pair(o.value(), len.value());
+  }
+
   void CopyOneElement(Node* context, Node* o, Node* a, Node* p_k, Variable& n) {
     // b. Let kPresent be HasProperty(O, Pk).
     // c. ReturnIfAbrupt(kPresent).
@@ -1224,7 +1285,7 @@ class FastArraySliceCodeStubAssembler : public CodeStubAssembler {
   }
 };
 
-TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
+TF_BUILTIN(FastArraySlice, FastArrayMungerCodeStubAssembler) {
   Node* const argc =
       ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount));
   Node* const context = Parameter(BuiltinDescriptor::kContext);
@@ -1233,69 +1294,20 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
   CodeStubArguments args(this, argc);
   Node* receiver = args.GetReceiver();
 
-  VARIABLE(o, MachineRepresentation::kTagged);
-  VARIABLE(len, MachineRepresentation::kTagged);
-  Label length_done(this), generic_length(this), check_arguments_length(this),
-      load_arguments_length(this);
+  // Check for empty arguments (clone) fast path.
+  Label clone(this), not_clone(this);
+  GotoIf(WordNotEqual(argc, IntPtrConstant(0)), &not_clone);
+  BranchIfFastJSArrayForCopy(receiver, context, &clone, &not_clone);
 
-  GotoIf(TaggedIsSmi(receiver), &generic_length);
-  GotoIfNot(IsJSArray(receiver), &check_arguments_length);
-
-  o.Bind(receiver);
-  len.Bind(LoadJSArrayLength(receiver));
-
-  // Check for the array clone case. There can be no arguments to slice, the
-  // array prototype chain must be intact and have no elements, the array has to
-  // have fast elements.
-  GotoIf(WordNotEqual(argc, IntPtrConstant(0)), &length_done);
-
-  Label clone(this);
-  BranchIfFastJSArrayForCopy(receiver, context, &clone, &length_done);
   BIND(&clone);
-
   args.PopAndReturn(
       CallStub(CodeFactory::CloneFastJSArray(isolate()), context, receiver));
 
-  BIND(&check_arguments_length);
+  BIND(&not_clone);
 
-  Node* map = LoadMap(receiver);
-  Node* native_context = LoadNativeContext(context);
-  GotoIfContextElementEqual(map, native_context,
-                            Context::FAST_ALIASED_ARGUMENTS_MAP_INDEX,
-                            &load_arguments_length);
-  GotoIfContextElementEqual(map, native_context,
-                            Context::SLOW_ALIASED_ARGUMENTS_MAP_INDEX,
-                            &load_arguments_length);
-  GotoIfContextElementEqual(map, native_context,
-                            Context::STRICT_ARGUMENTS_MAP_INDEX,
-                            &load_arguments_length);
-  GotoIfContextElementEqual(map, native_context,
-                            Context::SLOPPY_ARGUMENTS_MAP_INDEX,
-                            &load_arguments_length);
-
-  Goto(&generic_length);
-
-  BIND(&load_arguments_length);
-  Node* arguments_length =
-      LoadObjectField(receiver, JSArgumentsObject::kLengthOffset);
-  GotoIf(TaggedIsNotSmi(arguments_length), &generic_length);
-  o.Bind(receiver);
-  len.Bind(arguments_length);
-  Goto(&length_done);
-
-  BIND(&generic_length);
-  // 1. Let O be ToObject(this value).
-  // 2. ReturnIfAbrupt(O).
-  o.Bind(CallBuiltin(Builtins::kToObject, context, receiver));
-
-  // 3. Let len be ToLength(Get(O, "length")).
-  // 4. ReturnIfAbrupt(len).
-  len.Bind(ToLength_Inline(
-      context,
-      GetProperty(context, o.value(), isolate()->factory()->length_string())));
-  Goto(&length_done);
-
-  BIND(&length_done);
+  Node* o;
+  Node* len;
+  std::tie(o, len) = ToObjectAndGetLength(context, receiver);
 
   // 5. Let relativeStart be ToInteger(start).
   // 6. ReturnIfAbrupt(relativeStart).
@@ -1303,15 +1315,15 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
   Node* relative_start = ToInteger(context, arg0);
 
   // 7. If relativeStart < 0, let k be max((len + relativeStart),0);
-  //    else let k be min(relativeStart, len.value()).
+  //    else let k be min(relativeStart, len).
   VARIABLE(k, MachineRepresentation::kTagged);
   Label relative_start_positive(this), relative_start_done(this);
   GotoIfNumberGreaterThanOrEqual(relative_start, SmiConstant(0),
                                  &relative_start_positive);
-  k.Bind(NumberMax(NumberAdd(len.value(), relative_start), NumberConstant(0)));
+  k.Bind(NumberMax(NumberAdd(len, relative_start), NumberConstant(0)));
   Goto(&relative_start_done);
   BIND(&relative_start_positive);
-  k.Bind(NumberMin(relative_start, len.value()));
+  k.Bind(NumberMin(relative_start, len));
   Goto(&relative_start_done);
   BIND(&relative_start_done);
 
@@ -1325,7 +1337,7 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
   relative_end.Bind(ToInteger(context, end));
   Goto(&end_done);
   BIND(&end_undefined);
-  relative_end.Bind(len.value());
+  relative_end.Bind(len);
   Goto(&end_done);
   BIND(&end_done);
 
@@ -1335,11 +1347,11 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
   Label relative_end_positive(this), relative_end_done(this);
   GotoIfNumberGreaterThanOrEqual(relative_end.value(), NumberConstant(0),
                                  &relative_end_positive);
-  final.Bind(NumberMax(NumberAdd(len.value(), relative_end.value()),
-                       NumberConstant(0)));
+  final.Bind(
+      NumberMax(NumberAdd(len, relative_end.value()), NumberConstant(0)));
   Goto(&relative_end_done);
   BIND(&relative_end_positive);
-  final.Bind(NumberMin(relative_end.value(), len.value()));
+  final.Bind(NumberMin(relative_end.value(), len));
   Goto(&relative_end_done);
   BIND(&relative_end_done);
 
@@ -1349,8 +1361,7 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
 
   // Handle FAST_ELEMENTS
   Label non_fast(this);
-  Node* fast_result =
-      HandleFastSlice(context, o.value(), k.value(), count, &non_fast);
+  Node* fast_result = HandleFastSlice(context, o, k.value(), count, &non_fast);
   args.PopAndReturn(fast_result);
 
   // 12. Let A be ArraySpeciesCreate(O, count).
@@ -1358,7 +1369,7 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
   BIND(&non_fast);
 
   Node* constructor =
-      CallRuntime(Runtime::kArraySpeciesConstructor, context, o.value());
+      CallRuntime(Runtime::kArraySpeciesConstructor, context, o);
   Node* a = ConstructJS(CodeFactory::Construct(isolate()), context, constructor,
                         count);
 
@@ -1376,7 +1387,7 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
 
     Node* p_k = k.value();  //  ToString(context, k.value()) is no-op
 
-    CopyOneElement(context, o.value(), a, p_k, n);
+    CopyOneElement(context, o, a, p_k, n);
 
     // e. Increase k by 1.
     k.Bind(NumberInc(k.value()));
@@ -1396,6 +1407,69 @@ TF_BUILTIN(FastArraySlice, FastArraySliceCodeStubAssembler) {
               SmiConstant(static_cast<int>(LanguageMode::kStrict)));
 
   args.PopAndReturn(a);
+}
+
+TF_BUILTIN(FastArraySplice, FastArrayMungerCodeStubAssembler) {
+  Node* const argc =
+      ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount));
+  Node* const context = Parameter(BuiltinDescriptor::kContext);
+  Label slow(this, Label::kDeferred), fast_elements_kind(this);
+
+  CodeStubArguments args(this, argc);
+  Node* receiver = args.GetReceiver();
+
+  Node* o;
+  Node* len;
+  std::tie(o, len) = ToObjectAndGetLength(context, receiver);
+
+  // 5. Let relativeStart be ToInteger(start).
+  // 6. ReturnIfAbrupt(relativeStart).
+  Node* arg0 = args.GetOptionalArgumentVaue(0, SmiConstant(0));
+  Node* relative_start = ToInteger(context, arg0);
+
+  // 7. If relativeStart < 0, let actualStart be max((len + relativeStart),0);
+  // else let actualStart be min(relativeStart, len).
+  //    else let k be min(relativeStart, len).
+  VARIABLE(actual_start, MachineRepresentation::kTagged);
+  Label relative_start_positive(this), relative_start_done(this);
+  GotoIfNumberGreaterThanOrEqual(relative_start, SmiConstant(0),
+                                 &relative_start_positive);
+  actual_start.Bind(
+      NumberMax(NumberAdd(len, relative_start), NumberConstant(0)));
+  Goto(&relative_start_done);
+  BIND(&relative_start_positive);
+  actual_start.Bind(NumberMin(relative_start, len));
+  Goto(&relative_start_done);
+  BIND(&relative_start_done);
+
+  VARIABLE(actual_delete_count, MachineRepresentation::kTagged);
+  VARIABLE(insert_count, MachineRepresentation::kTagged);
+  // 8. If the number of actual arguments is 0, then
+  //   a. Let insertCount be 0.
+  //   b. Let actualDeleteCount be 0.
+  GotoIf(IntPtrGreaterThan(arc, IntPtrConstant(0)), &argc_greater_than_zero);
+
+  /*
+9. Else if the number of actual arguments is 1, then
+a. Let insertCount be 0.
+b. Let actualDeleteCount be len – actualStart.
+10. Else,
+a. Let insertCount be the number of actual arguments minus 2.
+b. Let dc be ToInteger(deleteCount).
+c. ReturnIfAbrupt(dc).
+d. Let actualDeleteCount be min(max(dc,0), len – actualStart).
+11. If len+insertCount−actualDeleteCount > 253
+-1, throw a TypeError exception.
+  */
+
+  Print(actual_start.value());
+
+  Node* target = LoadFromFrame(StandardFrameConstants::kFunctionOffset,
+                               MachineType::TaggedPointer());
+  TailCallStub(CodeFactory::ArraySplice(isolate()), context, target,
+               UndefinedConstant(), argc);
+
+  //  args.PopAndReturn(o);
 }
 
 TF_BUILTIN(FastArrayShift, CodeStubAssembler) {
