@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd255324_eec9cd38",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-10-26T00:03:36Z",
+      "side": 0,
+      "message": "shouldPassByValue is true only for internal#location objects and always contains \u0027Object\u0027. Let\u0027s align with returnByValue and not report description as well.",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
