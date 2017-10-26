@@ -87,15 +87,16 @@ void PropertyHandlerCompiler::GenerateDictionaryNegativeLookup(
 // Generate call to api function.
 void PropertyHandlerCompiler::GenerateApiAccessorCall(
     MacroAssembler* masm, const CallOptimization& optimization,
-    Handle<Map> receiver_map, Register receiver, Register scratch,
-    bool is_store, Register store_parameter, Register accessor_holder,
-    int accessor_index) {
+    Handle<Map> receiver_map, Handle<Context> context, Register receiver,
+    Register scratch, bool is_store, Register store_parameter,
+    Register accessor_holder, int accessor_index) {
   DCHECK(accessor_holder != scratch);
   DCHECK(optimization.is_simple_api_call());
 
+  Handle<WeakCell> cell = masm->isolate()->factory()->NewWeakCell(context);
+  __ GetWeakValue(rsi, cell);
+
   __ PopReturnAddressTo(scratch);
-  // accessor_holder
-  __ Push(accessor_holder);
   // receiver
   __ Push(receiver);
   // Write the arguments to stack frame.
