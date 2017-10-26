@@ -57,7 +57,7 @@
 #include <sys/prctl.h>  // NOLINT, for prctl
 #endif
 
-#if !defined(_AIX) && !defined(V8_OS_FUCHSIA)
+#if !defined(_AIX)
 #include <sys/syscall.h>
 #endif
 
@@ -73,7 +73,6 @@ bool g_hard_abort = false;
 
 const char* g_gc_fake_mmap = nullptr;
 
-#if !V8_OS_FUCHSIA
 #if V8_OS_MACOSX
 // kMmapFd is used to pass vm_alloc flags to tag the region with the user
 // defined tag 255 This helps identify V8-allocated regions in memory analysis
@@ -96,7 +95,6 @@ int GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
   }
   UNREACHABLE();
 }
-#endif  // !V8_OS_FUCHSIA
 
 }  // namespace
 
@@ -124,16 +122,7 @@ intptr_t OS::CommitPageSize() {
   return page_size;
 }
 
-void* OS::Allocate(const size_t requested, size_t* allocated,
-                   bool is_executable, void* hint) {
-  return OS::Allocate(requested, allocated,
-                      is_executable ? OS::MemoryPermission::kReadWriteExecute
-                                    : OS::MemoryPermission::kReadWrite,
-                      hint);
-}
-
-// TODO(bbudge) Move Cygwin and Fuschia stuff into platform-specific files.
-#if !V8_OS_FUCHSIA
+// TODO(bbudge) Move Cygwin stuff into platform-specific file.
 void* OS::Allocate(const size_t requested, size_t* allocated,
                    OS::MemoryPermission access, void* hint) {
   const size_t msize = RoundUp(requested, AllocateAlignment());
@@ -144,7 +133,6 @@ void* OS::Allocate(const size_t requested, size_t* allocated,
   *allocated = msize;
   return mbase;
 }
-#endif  // !V8_OS_FUCHSIA
 
 void OS::Free(void* address, const size_t size) {
   // TODO(1240712): munmap has a return value which is ignored here.
@@ -164,7 +152,6 @@ void OS::SetReadAndExecutable(void* address, const size_t size) {
 }
 
 // Create guard pages.
-#if !V8_OS_FUCHSIA
 void OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
@@ -173,7 +160,6 @@ void OS::Guard(void* address, const size_t size) {
   mprotect(address, size, PROT_NONE);
 #endif
 }
-#endif  // !V8_OS_FUCHSIA
 
 // Make a region of memory readable and writable.
 void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
@@ -185,7 +171,7 @@ void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
 #endif
 }
 
-#if !V8_OS_CYGWIN && !V8_OS_FUCHSIA
+#if !V8_OS_CYGWIN
 // static
 void* OS::ReserveRegion(size_t size, void* hint) {
   int map_flags = MAP_PRIVATE | MAP_ANONYMOUS;
@@ -291,7 +277,7 @@ bool OS::HasLazyCommits() {
   return false;
 #endif
 }
-#endif  // !V8_OS_CYGWIN && !V8_OS_FUCHSIA
+#endif  // !V8_OS_CYGWIN
 
 static LazyInstance<RandomNumberGenerator>::type
     platform_random_number_generator = LAZY_INSTANCE_INITIALIZER;
@@ -490,8 +476,6 @@ int OS::GetCurrentThreadId() {
   return static_cast<int>(gettid());
 #elif V8_OS_AIX
   return static_cast<int>(thread_self());
-#elif V8_OS_FUCHSIA
-  return static_cast<int>(pthread_self());
 #elif V8_OS_SOLARIS
   return static_cast<int>(pthread_self());
 #else
