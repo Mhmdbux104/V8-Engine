@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d59b365_31272808",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Unfortunately not possible without creating an explicit Chunk constructor in heap.h. POD structs apparently can be constructed with initializer list syntax, but not with emplace_back.",
+      "parentUuid": "4951c7ac_b991c926",
+      "range": {
+        "startLine": 102,
+        "startChar": 15,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d7b2770_3cce03c0",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ad62366b_46d40eee",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45785b7_f4cc321e",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98f18586_c9f35b25",
         "filename": "src/snapshot/builtin-serializer.cc",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83550675_8391e642",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f18586_c9f35b25",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e91ff40d_5e2c2b3c",
+        "filename": "src/snapshot/builtin-snapshot-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec1ae301_e3c3d4ce",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a5d27c1_85234f1b",
         "filename": "src/snapshot/builtin-snapshot-utils.cc",
         "patchSetId": 2
@@ -138,6 +234,30 @@
       "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3077c728_1f0e6554",
+        "filename": "src/snapshot/builtin-snapshot-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5d27c1_85234f1b",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "c39502f829fd7bf19b9e04899cbda17b2224665c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

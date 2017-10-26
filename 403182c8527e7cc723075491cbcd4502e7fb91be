@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b3f44e5c_37f07171",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Ended up implementing as I described above.",
+      "parentUuid": "ee37bb3a_4fd20184",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f785464a_301bbfa7",
         "filename": "src/snapshot/builtin-deserializer-allocator.cc",
         "patchSetId": 3
@@ -63,6 +87,24 @@
       "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a16dd870_452345d6",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f785464a_301bbfa7",
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "adb3db42_7c3c352c",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Replied in the other comment.",
+      "parentUuid": "bc0805df_9c142d68",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 71
+      },
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "174d2f6f_371de75c",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 3
@@ -103,6 +169,24 @@
       "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a1c06d_aeded5a0",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-10-26T10:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174d2f6f_371de75c",
+      "revId": "403182c8527e7cc723075491cbcd4502e7fb91be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
