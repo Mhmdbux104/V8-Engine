@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1f830a2_680d625e",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-26T15:47:05Z",
+      "side": 1,
+      "message": "This is just a drive-by cleanup.",
+      "revId": "41c646851122df8b36907f738c6aec0883d5114e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
