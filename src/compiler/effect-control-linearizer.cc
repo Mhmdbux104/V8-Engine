@@ -1259,11 +1259,14 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
   size_t const map_count = maps.size();
 
   if (p.flags() & CheckMapsFlag::kTryMigrateInstance) {
+    printf("Generating code w/ migration\n");
     auto done = __ MakeDeferredLabel();
     auto migrate = __ MakeDeferredLabel();
+    auto print_and_deopt = __ MakeDeferredLabel();
 
     // Load the current map of the {value}.
     Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+    // Node* value_map2 = value_map;
 
     // Perform the map checks.
     for (size_t i = 0; i < map_count; ++i) {
@@ -1286,6 +1289,8 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
       Node* if_not_deprecated = __ WordEqual(
           __ Word32And(bitfield3, __ Int32Constant(Map::Deprecated::kMask)),
           __ Int32Constant(0));
+
+      // __ GotoIf(if_not_deprecated, &print_and_deopt);
       __ DeoptimizeIf(DeoptimizeReason::kWrongMap, if_not_deprecated,
                       frame_state);
 
@@ -1310,6 +1315,7 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
       Node* map = __ HeapConstant(maps[i]);
       Node* check = __ WordEqual(value_map, map);
       if (i == map_count - 1) {
+        // __ GotoIfNot(check, &print_and_deopt);
         __ DeoptimizeIfNot(DeoptimizeReason::kWrongMap, check, frame_state);
       } else {
         __ GotoIf(check, &done);
@@ -1317,9 +1323,27 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
     }
 
     __ Goto(&done);
+
+    // __ Bind(&print_and_deopt);
+
+    // Runtime::FunctionId id2 = Runtime::kDebugPrint;
+    // Operator::Properties properties2 = Operator::kNoDeopt | Operator::kNoThrow;
+    // CallDescriptor const* desc2 = Linkage::GetRuntimeCallDescriptor(
+    //     graph()->zone(), id2, 1, properties2, CallDescriptor::kNoFlags);
+    // // Node* result =
+    //     __ Call(desc2, __ CEntryStubConstant(1), value_map,
+    //             __ ExternalConstant(ExternalReference(id2, isolate())),
+    //             __ Int32Constant(1), __ NoContextConstant());
+    // __ DeoptimizeIf(DeoptimizeReason::kWrongMap, __ TrueConstant(), frame_state);
+    // __ Goto(&done);
+
     __ Bind(&done);
+
+
   } else {
+    printf("Generating code w/o migration\n");
     auto done = __ MakeLabel();
+    auto print_and_deopt = __ MakeLabel();
 
     // Load the current map of the {value}.
     Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
@@ -1328,12 +1352,29 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
       Node* map = __ HeapConstant(maps[i]);
       Node* check = __ WordEqual(value_map, map);
       if (i == map_count - 1) {
-        __ DeoptimizeIfNot(DeoptimizeReason::kWrongMap, check, frame_state);
+        // __ DeoptimizeIfNot(DeoptimizeReason::kWrongMap, check, frame_state);
+        __ GotoIfNot(check, &print_and_deopt);
       } else {
         __ GotoIf(check, &done);
       }
     }
+
     __ Goto(&done);
+
+    __ Bind(&print_and_deopt);
+
+    Runtime::FunctionId id = Runtime::kDebugPrint;
+    Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
+    CallDescriptor const* desc = Linkage::GetRuntimeCallDescriptor(
+        graph()->zone(), id, 1, properties, CallDescriptor::kNoFlags);
+    // Node* result =
+        __ Call(desc, __ CEntryStubConstant(1), value_map,
+                __ ExternalConstant(ExternalReference(id, isolate())),
+                __ Int32Constant(1), __ NoContextConstant());
+
+    __ DeoptimizeIf(DeoptimizeReason::kWrongMap, __ TrueConstant(), frame_state);
+    __ Goto(&done);
+
     __ Bind(&done);
   }
 }
