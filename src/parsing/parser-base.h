@@ -570,7 +570,8 @@ class ParserBase {
           has_static_computed_names(false),
           has_static_class_fields(false),
           is_anonymous(false),
-          field_scope(nullptr) {}
+          field_scope(nullptr),
+          computed_class_fields_count(0) {}
     Variable* variable;
     ExpressionT extends;
     typename Types::ClassPropertyList properties;
@@ -582,6 +583,7 @@ class ParserBase {
     bool has_static_class_fields;
     bool is_anonymous;
     DeclarationScope* field_scope;
+    int computed_class_fields_count;
   };
 
   DeclarationScope* NewScriptScope() const {
@@ -2293,7 +2295,10 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
       if (allow_harmony_class_fields()) {
         bool has_initializer = Check(Token::ASSIGN);
         ExpressionT initializer;
-        class_info->has_static_class_fields = true;
+        if (*is_static) {
+          class_info->has_static_class_fields = true;
+        }
+
         if (class_info->field_scope == nullptr) {
           class_info->field_scope =
               NewFunctionScope(FunctionKind::kConciseMethod);
@@ -2302,16 +2307,20 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
               scanner()->location().end_pos);
           scope()->SetLanguageMode(LanguageMode::kStrict);
         }
-        if (has_initializer) {
+
+        {
           FunctionState initializer_state(&function_state_, &scope_,
                                           class_info->field_scope);
           ExpressionClassifier expression_classifier(this);
-          initializer =
-              ParseAssignmentExpression(true, CHECK_OK_CUSTOM(NullExpression));
-          impl()->RewriteNonPattern(CHECK_OK_CUSTOM(NullExpression));
-        } else {
-          initializer = factory()->NewUndefinedLiteral(kNoSourcePosition);
+          if (has_initializer) {
+            initializer = ParseAssignmentExpression(
+                true, CHECK_OK_CUSTOM(NullExpression));
+            impl()->RewriteNonPattern(CHECK_OK_CUSTOM(NullExpression));
+          } else {
+            initializer = factory()->NewUndefinedLiteral(kNoSourcePosition);
+          }
         }
+
         class_info->field_scope->set_end_position(
             scanner()->location().end_pos);
         ExpectSemicolon(CHECK_OK_CUSTOM(NullLiteralProperty));

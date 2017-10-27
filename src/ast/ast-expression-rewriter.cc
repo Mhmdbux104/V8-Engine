@@ -265,7 +265,6 @@ void AstExpressionRewriter::VisitLiteralProperty(LiteralProperty* property) {
   AST_REWRITE_PROPERTY(Expression, property, value);
 }
 
-
 void AstExpressionRewriter::VisitArrayLiteral(ArrayLiteral* node) {
   REWRITE_THIS(node);
   VisitExpressions(node->values());
