@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836be90b_fd38a14d",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:26:19Z",
+      "side": 1,
+      "message": "scheduling of",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62e3b963_d8a1e7b3",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:26:19Z",
+      "side": 1,
+      "message": "Having thought about this, I think what we want is a separate TaskRunner for foreground and background tasks - i.e. the TaskRunner just provides PostTask, PostIdleTask and PostDelayedTask, and the platform provides two task runners - GetForegroundTaskRunner and GetBackgroundTaskRunner. This is more similar to how task runners work on Chrome should map to those - WDYT?",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4022fe91_f41883d9",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:26:19Z",
+      "side": 1,
+      "message": "enum class ?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf194e1_4548439f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:26:19Z",
+      "side": 1,
+      "message": "is expected to run for a",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec2ecdb_c81060b0",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:26:19Z",
+      "side": 1,
+      "message": "whether",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bbec6d4_caca4284",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:26:19Z",
+      "side": 1,
+      "message": "Could you implement this in a separate file (DefaultTaskRunner in libplatform) please?",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
