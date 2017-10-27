@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7014f8bf_50e1bc90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-27T07:12:19Z",
+      "side": 1,
+      "message": "them",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "c435274b7a9bfb72223548c299fbac9f342193a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b4c5067_4b28b555",
+        "filename": "test/mjsunit/harmony/public-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-27T07:12:19Z",
+      "side": 1,
+      "message": "This is really hard to read. Please make the \u0027expected\u0027 result explicit.",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 23
+      },
+      "revId": "c435274b7a9bfb72223548c299fbac9f342193a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
