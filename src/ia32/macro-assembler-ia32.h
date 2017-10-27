@@ -457,7 +457,7 @@ class MacroAssembler : public TurboAssembler {
 
   // Leave the current exit frame. Expects the return value in
   // register eax (untouched).
-  void LeaveApiExitFrame(bool restore_context);
+  void LeaveApiExitFrame();
 
   // Load the global proxy from the current context.
   void LoadGlobalProxy(Register dst);
@@ -588,13 +588,6 @@ class MacroAssembler : public TurboAssembler {
 
   // Unlink the stack handler on top of the stack from the stack handler chain.
   void PopStackHandler();
-
-  // ---------------------------------------------------------------------------
-  // Support functions.
-
-  // Machine code version of Map::GetConstructor().
-  // |temp| holds |result|'s map when done.
-  void GetMapConstructor(Register result, Register map, Register temp);
 
   // ---------------------------------------------------------------------------
   // Runtime calls
