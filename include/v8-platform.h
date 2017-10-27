@@ -37,6 +37,94 @@ class IdleTask {
 };
 
 /**
+ * The TaskRunner allows scheduling of tasks either on a background thread or on
+ * a foreground thread wrt the |isolate| which was used to create the
+ * TaskRunner. The TaskRunner may still be used to post tasks after the isolate
+ * gets destructed, but these tasks may not get executed anymore.
+ */
+class TaskRunner {
+ public:
+  /**
+   * This enum is used to indicate whether a task is potentially long running,
+   * or causes a long wait. The embedder might want to use this hint to decide
+   * whether to execute the task on a dedicated thread.
+   */
+  enum class ExpectedRuntime { kShortRunningTask, kLongRunningTask };
+
+  /**
+   * Schedules a task to be invoked on a background thread. |expected_runtime|
+   * indicates whether the task is expected to run for a long time. The Platform
+   * implementation takes ownership of |task|. There is no guarantee about order
+   * of execution of tasks wrt order of scheduling, nor is there a guarantee
+   * about the thread the task will be run on.
+   */
+  virtual void CallOnBackgroundThread(std::unique_ptr<Task> task,
+                                      ExpectedRuntime expected_runtime) = 0;
+
+  /**
+   * Schedules a task to be invoked on a foreground thread wrt the |isolate|
+   * which was used to create this TaskRunner. Tasks posted for the same isolate
+   * should be execute in order of scheduling. The definition of "foreground" is
+   * opaque to V8.
+   */
+  virtual void CallOnForegroundThread(std::unique_ptr<Task> task) = 0;
+
+  /**
+   * Schedules a task to be invoked on a foreground thread wrt the |isolate|
+   * which was used to create this TaskRunner. The task is scheduled after the
+   * given number of seconds |delay_in_seconds|. The definition of "foreground"
+   * is opaque to V8.
+   */
+  virtual void CallDelayedOnForegroundThread(std::unique_ptr<Task> task,
+                                             double delay_in_seconds) = 0;
+
+  /**
+   * Schedules a task to be invoked on a foreground thread wrt the |isolate|
+   * which was used to create this TaskRunner. The task is scheduled when the
+   * embedder is idle. Requires that Platform::SupportsIdleTasks(isolate) is
+   * true. Idle tasks may be reordered relative to other task types and may be
+   * starved for an arbitrarily long time if no idle time is available. The
+   * definition of "foreground" is opaque to V8.
+   */
+  virtual void CallIdleOnForegroundThread(std::unique_ptr<IdleTask> task) = 0;
+
+  TaskRunner() = default;
+  virtual ~TaskRunner() = default;
+
+ private:
+  TaskRunner(const TaskRunner&) = delete;
+  TaskRunner& operator=(const TaskRunner&) = delete;
+};
+
+// TODO(ahaas): Delete this forward declaration of |Platform| once
+// |TaskRunnerDefaultImpl| got removed again.
+class Platform;
+
+// TODO(ahaas): Delete the TaskRunnerDefaultImpl class once all platforms
+// provide their own TaskRunner implementation.
+// The TaskRunnerDefaultImpl is a temporary fallback implementation of the
+// TaskRunner which forwards calls to the old task posting API.
+class TaskRunnerDefaultImpl : public TaskRunner {
+ public:
+  TaskRunnerDefaultImpl(Platform* platform, Isolate* isolate)
+      : platform_(platform), isolate_(isolate) {}
+
+  void CallOnBackgroundThread(std::unique_ptr<Task> task,
+                              ExpectedRuntime expected_runtime) override;
+
+  void CallOnForegroundThread(std::unique_ptr<Task> task) override;
+
+  void CallDelayedOnForegroundThread(std::unique_ptr<Task> task,
+                                     double delay_in_seconds) override;
+
+  void CallIdleOnForegroundThread(std::unique_ptr<IdleTask> task) override;
+
+ private:
+  Platform* platform_;
+  Isolate* isolate_;
+};
+
+/**
  * The interface represents complex arguments to trace events.
  */
 class ConvertableToTraceFormat {
@@ -151,6 +239,16 @@ class Platform {
   virtual size_t NumberOfAvailableBackgroundThreads() { return 0; }
 
   /**
+   * Returns a TaskRunner which can be used to post a task on a foreground or
+   * background thread. This function should only be called from a foreground
+   * thread.
+   */
+  virtual std::unique_ptr<v8::TaskRunner> GetTaskRunner(Isolate* isolate) {
+    return std::unique_ptr<v8::TaskRunner>(
+        new TaskRunnerDefaultImpl(this, isolate));
+  }
+
+  /**
    * Schedules a task to be invoked on a background thread. |expected_runtime|
    * indicates that the task will run a long time. The Platform implementation
    * takes ownership of |task|. There is no guarantee about order of execution
@@ -232,7 +330,6 @@ class Platform {
    */
   static double SystemClockTimeMillis();
 };
-
 }  // namespace v8
 
 #endif  // V8_V8_PLATFORM_H_
