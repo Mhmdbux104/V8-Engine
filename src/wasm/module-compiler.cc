@@ -1020,9 +1020,12 @@ size_t ModuleCompiler::InitializeCompilationUnits(
 void ModuleCompiler::RestartCompilationTasks() {
   base::LockGuard<base::Mutex> guard(&tasks_mutex_);
   for (; stopped_compilation_tasks_ > 0; --stopped_compilation_tasks_) {
-    V8::GetCurrentPlatform()->CallOnBackgroundThread(
-        new CompilationTask(this),
-        v8::Platform::ExpectedRuntime::kShortRunningTask);
+    std::unique_ptr<v8::TaskRunner> task_runner =
+        V8::GetCurrentPlatform()->GetTaskRunner(
+            reinterpret_cast<v8::Isolate*>(isolate_));
+    task_runner->CallOnBackgroundThread(
+        base::make_unique<CompilationTask>(this),
+        v8::TaskRunner::kShortRunningTask);
   }
 }
 
@@ -2858,6 +2861,8 @@ AsyncCompileJob::AsyncCompileJob(Isolate* isolate,
                                  size_t length, Handle<Context> context,
                                  Handle<JSPromise> promise)
     : isolate_(isolate),
+      task_runner_(V8::GetCurrentPlatform()->GetTaskRunner(
+          reinterpret_cast<v8::Isolate*>(isolate))),
       async_counters_(isolate->async_counters()),
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length) {
@@ -3002,11 +3007,8 @@ void AsyncCompileJob::StartForegroundTask() {
   ++num_pending_foreground_tasks_;
   DCHECK_EQ(1, num_pending_foreground_tasks_);
 
-  v8::Platform* platform = V8::GetCurrentPlatform();
-  // TODO(ahaas): This is a CHECK to debug issue 764313.
-  CHECK(platform);
-  platform->CallOnForegroundThread(reinterpret_cast<v8::Isolate*>(isolate_),
-                                   new CompileTask(this, true));
+  task_runner_->CallOnForegroundThread(
+      base::make_unique<CompileTask>(this, true));
 }
 
 template <typename Step, typename... Args>
@@ -3016,8 +3018,9 @@ void AsyncCompileJob::DoSync(Args&&... args) {
 }
 
 void AsyncCompileJob::StartBackgroundTask() {
-  V8::GetCurrentPlatform()->CallOnBackgroundThread(
-      new CompileTask(this, false), v8::Platform::kShortRunningTask);
+  task_runner_->CallOnBackgroundThread(
+      std::make_unique<CompileTask>(this, false),
+      v8::TaskRunner::kShortRunningTask);
 }
 
 void AsyncCompileJob::RestartBackgroundTasks() {
