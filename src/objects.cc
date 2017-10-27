@@ -6805,13 +6805,18 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
   return object;
 }
 
-
 // static
 Maybe<bool> JSReceiver::DefineOwnProperty(Isolate* isolate,
                                           Handle<JSReceiver> object,
                                           Handle<Object> key,
                                           PropertyDescriptor* desc,
                                           ShouldThrow should_throw) {
+  uint32_t dummy;
+  if ((key->IsSmi() || key->IsHeapNumber() ||
+       (key->IsString() && String::cast(*key)->AsArrayIndex(&dummy))) &&
+      PropertyDescriptor::IsAccessorDescriptor(desc)) {
+    isolate->CountUsage(v8::Isolate::kIndexAccessor);
+  }
   if (object->IsJSArray()) {
     return JSArray::DefineOwnProperty(isolate, Handle<JSArray>::cast(object),
                                       key, desc, should_throw);
