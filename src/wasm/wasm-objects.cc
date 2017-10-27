@@ -319,55 +319,10 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
 
 namespace {
 
-Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
-                                       Handle<JSArrayBuffer> old_buffer,
-                                       uint32_t pages, uint32_t maximum_pages) {
-  if (!old_buffer->is_growable()) return Handle<JSArrayBuffer>::null();
-  Address old_mem_start = nullptr;
-  uint32_t old_size = 0;
-  if (!old_buffer.is_null()) {
-    old_mem_start = static_cast<Address>(old_buffer->backing_store());
-    CHECK(old_buffer->byte_length()->ToUint32(&old_size));
-  }
-  DCHECK_EQ(0, old_size % WasmModule::kPageSize);
-  uint32_t old_pages = old_size / WasmModule::kPageSize;
-  DCHECK_GE(std::numeric_limits<uint32_t>::max(),
-            old_size + pages * WasmModule::kPageSize);
-  if (old_pages > maximum_pages || pages > maximum_pages - old_pages) {
-    return Handle<JSArrayBuffer>::null();
-  }
-  const bool enable_guard_regions = old_buffer.is_null()
-                                        ? trap_handler::UseTrapHandler()
-                                        : old_buffer->has_guard_region();
-  size_t new_size =
-      static_cast<size_t>(old_pages + pages) * WasmModule::kPageSize;
-  if (enable_guard_regions && old_size != 0) {
-    DCHECK_NOT_NULL(old_buffer->backing_store());
-    if (new_size > FLAG_wasm_max_mem_pages * WasmModule::kPageSize ||
-        new_size > kMaxInt) {
-      return Handle<JSArrayBuffer>::null();
-    }
-    isolate->array_buffer_allocator()->SetProtection(
-        old_mem_start, new_size,
-        v8::ArrayBuffer::Allocator::Protection::kReadWrite);
-    reinterpret_cast<v8::Isolate*>(isolate)
-        ->AdjustAmountOfExternalAllocatedMemory(pages * WasmModule::kPageSize);
-    Handle<Object> length_obj = isolate->factory()->NewNumberFromSize(new_size);
-    old_buffer->set_byte_length(*length_obj);
-    return old_buffer;
-  } else {
-    Handle<JSArrayBuffer> new_buffer;
-    new_buffer = wasm::NewArrayBuffer(isolate, new_size, enable_guard_regions);
-    if (new_buffer.is_null() || old_size == 0) return new_buffer;
-    Address new_mem_start = static_cast<Address>(new_buffer->backing_store());
-    memcpy(new_mem_start, old_mem_start, old_size);
-    return new_buffer;
-  }
-}
-
-// May GC, because SetSpecializationMemInfoFrom may GC
 void SetInstanceMemory(Isolate* isolate, Handle<WasmInstanceObject> instance,
                        Handle<JSArrayBuffer> buffer) {
+  DCHECK(!instance.is_null());
+  DCHECK(!buffer.is_null());
   auto wasm_context = instance->wasm_context()->get();
   wasm_context->mem_start = reinterpret_cast<byte*>(buffer->backing_store());
   wasm_context->mem_size = buffer->byte_length()->Number();
@@ -384,27 +339,42 @@ void SetInstanceMemory(Isolate* isolate, Handle<WasmInstanceObject> instance,
 
 }  // namespace
 
-Handle<WasmMemoryObject> WasmMemoryObject::New(
-    Isolate* isolate, MaybeHandle<JSArrayBuffer> maybe_buffer,
-    int32_t maximum) {
+Handle<WasmMemoryObject> WasmMemoryObject::NewFromBuffer(
+    Isolate* isolate, Handle<JSArrayBuffer> buffer, int32_t maximum_pages) {
+  uint32_t mem_size;
+  CHECK(buffer->byte_length()->ToUint32(&mem_size));
+
   Handle<JSFunction> memory_ctor(
       isolate->native_context()->wasm_memory_constructor());
   auto memory_obj = Handle<WasmMemoryObject>::cast(
       isolate->factory()->NewJSObject(memory_ctor, TENURED));
 
-  Handle<JSArrayBuffer> buffer;
-  if (maybe_buffer.is_null()) {
-    // If no buffer was provided, create a 0-length one.
-    buffer = wasm::SetupArrayBuffer(isolate, nullptr, 0, nullptr, 0, false,
-                                    trap_handler::UseTrapHandler());
-  } else {
-    buffer = maybe_buffer.ToHandleChecked();
-    // Paranoid check that the buffer size makes sense.
-    uint32_t mem_size = 0;
-    CHECK(buffer->byte_length()->ToUint32(&mem_size));
-  }
   memory_obj->set_array_buffer(*buffer);
-  memory_obj->set_maximum_pages(maximum);
+  memory_obj->set_maximum_pages(maximum_pages);
+
+  return memory_obj;
+}
+
+Handle<WasmMemoryObject> WasmMemoryObject::NewForWasm(Isolate* isolate,
+                                                      int32_t initial_pages,
+                                                      int32_t maximum_pages,
+                                                      bool is_shared) {
+  CHECK_GE(initial_pages, 0);
+  // Allocate the array buffer that contains the backing store first.
+  Handle<JSArrayBuffer> buffer = wasm::NewArrayBuffer(
+      isolate, initial_pages * WasmModule::kPageSize,
+      internal::trap_handler::UseTrapHandler(),
+      is_shared ? i::SharedFlag::kShared : i::SharedFlag::kNotShared);
+  if (buffer.is_null()) return Handle<WasmMemoryObject>::null();
+
+  // Create the memory object itself.
+  Handle<JSFunction> memory_ctor(
+      isolate->native_context()->wasm_memory_constructor());
+  auto memory_obj = Handle<WasmMemoryObject>::cast(
+      isolate->factory()->NewJSObject(memory_ctor, TENURED));
+
+  memory_obj->set_array_buffer(*buffer);
+  memory_obj->set_maximum_pages(maximum_pages);
 
   return memory_obj;
 }
@@ -468,22 +438,55 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
                                Handle<WasmMemoryObject> memory_object,
                                uint32_t pages) {
   Handle<JSArrayBuffer> old_buffer(memory_object->array_buffer());
+  // The old buffer could have been marked non-growable because it
+  // is either shared, or it was used as an asm.js memory.
   if (!old_buffer->is_growable()) return -1;
+  if (old_buffer->is_shared()) return -1;
+
+  CHECK(old_buffer->is_neuterable());
+
   uint32_t old_size = 0;
   CHECK(old_buffer->byte_length()->ToUint32(&old_size));
   DCHECK_EQ(0, old_size % WasmModule::kPageSize);
-  Handle<JSArrayBuffer> new_buffer;
-  // Return current size if grow by 0.
-  if (pages == 0) return old_size / WasmModule::kPageSize;
+  uint32_t old_pages = old_size / WasmModule::kPageSize;
 
+  // Check against the maximum number of pages for this memory.
   uint32_t maximum_pages = FLAG_wasm_max_mem_pages;
   if (memory_object->has_maximum_pages()) {
     maximum_pages = Min(FLAG_wasm_max_mem_pages,
                         static_cast<uint32_t>(memory_object->maximum_pages()));
   }
-  new_buffer = GrowMemoryBuffer(isolate, old_buffer, pages, maximum_pages);
-  if (new_buffer.is_null()) return -1;
+  if (old_pages > maximum_pages || pages > maximum_pages - old_pages) {
+    // Exceeded maximum pages for this memory.
+    return -1;
+  }
 
+  Handle<JSArrayBuffer> new_buffer;
+  const bool enable_guard_regions = old_buffer.is_null()
+                                        ? trap_handler::UseTrapHandler()
+                                        : old_buffer->has_guard_region();
+  size_t new_size =
+      static_cast<size_t>(old_pages + pages) * WasmModule::kPageSize;
+  Address old_mem_start = static_cast<Address>(old_buffer->backing_store());
+  bool free_old_backing_store;
+  if (enable_guard_regions) {
+    CHECK_NOT_NULL(old_mem_start);
+    isolate->array_buffer_allocator()->SetProtection(
+        old_mem_start, new_size,
+        v8::ArrayBuffer::Allocator::Protection::kReadWrite);
+    reinterpret_cast<v8::Isolate*>(isolate)
+        ->AdjustAmountOfExternalAllocatedMemory(pages * WasmModule::kPageSize);
+    free_old_backing_store = false;
+  } else {
+    new_buffer = wasm::NewArrayBuffer(isolate, new_size, enable_guard_regions);
+    if (new_buffer.is_null()) return -1;
+    Address new_mem_start = static_cast<Address>(new_buffer->backing_store());
+    memcpy(new_mem_start, old_mem_start, old_size);
+    // TODO(wasm): if (pages == 0) reuse old storage
+    free_old_backing_store = true;
+  }
+
+  // Update the WasmContext of all instances with the new start and size.
   if (memory_object->has_instances()) {
     Handle<WeakFixedArray> instances(memory_object->instances(), isolate);
     for (int i = 0; i < instances->Length(); i++) {
@@ -494,8 +497,24 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
       SetInstanceMemory(isolate, instance, new_buffer);
     }
   }
+
+  // Detach the old buffer.
+  if (!old_buffer->is_external()) {
+    old_buffer->set_is_external(true);
+    isolate->heap()->UnregisterArrayBuffer(*old_buffer);
+    if (free_old_backing_store) {
+      // We need to free the memory before neutering the buffer because
+      // FreeBackingStore reads buffer->allocation_base(), which is nulled out
+      // by Neuter. This means there is a dangling pointer until we neuter the
+      // buffer. Since there is no way for the user to directly call
+      // FreeBackingStore, we can ensure this is safe.
+      old_buffer->FreeBackingStore();
+    }
+  }
+  old_buffer->Neuter();
+
   memory_object->set_array_buffer(*new_buffer);
-  return old_size / WasmModule::kPageSize;
+  return old_pages;
 }
 
 WasmModuleObject* WasmInstanceObject::module_object() {

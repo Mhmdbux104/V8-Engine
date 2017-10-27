@@ -53,7 +53,7 @@ byte* TestingModuleBuilder::AddMemory(uint32_t size) {
   memset(mem_start_, 0, size);
 
   // Create the WasmMemoryObject.
-  Handle<WasmMemoryObject> memory_object = WasmMemoryObject::New(
+  Handle<WasmMemoryObject> memory_object = WasmMemoryObject::NewFromBuffer(
       isolate_, new_buffer,
       (test_module_.maximum_pages != 0) ? test_module_.maximum_pages : -1);
   instance_object_->set_memory_object(*memory_object);

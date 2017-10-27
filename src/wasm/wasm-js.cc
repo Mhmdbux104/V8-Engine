@@ -575,15 +575,14 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
     }
   }
 
-  size_t size = static_cast<size_t>(i::wasm::WasmModule::kPageSize) *
-                static_cast<size_t>(initial);
-  i::Handle<i::JSArrayBuffer> buffer = i::wasm::NewArrayBuffer(
-      i_isolate, size, internal::trap_handler::UseTrapHandler(),
-      is_shared_memory ? i::SharedFlag::kShared : i::SharedFlag::kNotShared);
-  if (buffer.is_null()) {
+  i::Handle<i::WasmMemoryObject> memory_obj = i::WasmMemoryObject::NewForWasm(
+      i_isolate, static_cast<int>(initial), static_cast<int32_t>(maximum),
+      is_shared_memory);
+  if (memory_obj.is_null()) {
     thrower.RangeError("could not allocate memory");
     return;
   }
+  i::Handle<i::JSArrayBuffer> buffer(memory_obj->array_buffer(), i_isolate);
   if (buffer->is_shared()) {
     Maybe<bool> result =
         buffer->SetIntegrityLevel(buffer, i::FROZEN, i::kDontThrow);
@@ -592,9 +591,8 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
           "Status of setting SetIntegrityLevel of buffer is false.");
     }
   }
-  i::Handle<i::JSObject> memory_obj = i::WasmMemoryObject::New(
-      i_isolate, buffer, static_cast<int32_t>(maximum));
-  args.GetReturnValue().Set(Utils::ToLocal(memory_obj));
+  args.GetReturnValue().Set(
+      Utils::ToLocal(i::Handle<i::JSObject>::cast(memory_obj)));
 }
 
 constexpr const char* kName_WasmMemoryObject = "WebAssembly.Memory";
@@ -770,18 +768,6 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (ret == -1) {
     thrower.RangeError("Unable to grow instance memory.");
     return;
-  }
-  if (!old_buffer->is_shared()) {
-    // When delta_size == 0, or guard pages are enabled, the same backing store
-    // is used. To be spec compliant, the buffer associated with the memory
-    // object needs to be detached. Setup a new buffer with the same backing
-    // store, detach the old buffer, and do not free backing store memory.
-    bool free_memory = delta_size != 0 && !old_buffer->has_guard_region();
-    if ((!free_memory && old_size != 0) || new_size64 == 0) {
-      i::WasmMemoryObject::SetupNewBufferWithSameBackingStore(
-          i_isolate, receiver, static_cast<uint32_t>(new_size64));
-    }
-    i::wasm::DetachMemoryBuffer(i_isolate, old_buffer, free_memory);
   }
   v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
   return_value.Set(ret);
