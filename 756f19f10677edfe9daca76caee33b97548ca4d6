@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315e3a8b_09e197f7",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4783,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-27T11:28:46Z",
+      "side": 1,
+      "message": "While you are here...\n  zero_reg",
+      "range": {
+        "startLine": 4783,
+        "startChar": 5,
+        "endLine": 4783,
+        "endChar": 7
+      },
+      "revId": "756f19f10677edfe9daca76caee33b97548ca4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6298fd0_c6e0a0e3",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5038,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-10-27T11:28:46Z",
+      "side": 1,
+      "message": "zero_reg",
+      "range": {
+        "startLine": 5038,
+        "startChar": 5,
+        "endLine": 5038,
+        "endChar": 7
+      },
+      "revId": "756f19f10677edfe9daca76caee33b97548ca4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
