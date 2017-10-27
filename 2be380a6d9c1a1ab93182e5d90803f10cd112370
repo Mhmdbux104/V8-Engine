@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "14fae01a_b577a1f5",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-27T06:43:22Z",
+      "side": 1,
+      "message": "The result of ToNumeric? We need to do the following:\n\nx \u003d ToNumeric(...)\nif x is Smi return x\nif x is BigInt call BigIntToNumber\nreturn x\n\nSo we have one additional Smi check and, if that fails, then a map load and instance type check. Is this really so bad?",
+      "parentUuid": "e85e2469_24c38192",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f870bc0_c46d4bb9",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "That would mean back-and-forth conversions in the Smi case. I prefer the current approach.",
       "parentUuid": "db4de364_e708af57",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63643aff_957cffa3",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-27T06:43:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86aab554_80e62cfe",
       "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -283,6 +319,24 @@
       "side": 1,
       "message": "I\u0027d love to, but we can\u0027t: it calls digit() (and uses kDigitBits, but that\u0027s easy to work around).\n\nWe have a very similar situation for most/all of the private helpers on BigInt. I want to move them all to a helper class that\u0027s local to this file. I\u0027m working on it; but progress is slow because I\u0027m giving priority to feature work (like this CL).",
       "parentUuid": "e9e75ee3_eba05686",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14f3c8cd_55c1ed31",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-10-27T06:43:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ce2d880_0e638edd",
       "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
