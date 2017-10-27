@@ -179,7 +179,14 @@ class V8_BASE_EXPORT OS {
 
   // This is the granularity at which the SetReadAndExecutable(...) call can
   // set page permissions.
-  static intptr_t CommitPageSize();
+  static uintptr_t CommitPageSize();
+  static inline bool IsPageAligned(void* address) {
+    return reinterpret_cast<uintptr_t>(address) % CommitPageSize() == 0;
+  }
+  static inline bool IsPageAlignedRange(void* address, size_t length) {
+    return IsPageAligned(address) &&
+           IsPageAligned(static_cast<char*>(address) + length);
+  }
 
   // Mark a region of memory executable and readable but not writable.
   static void SetReadAndExecutable(void* address, const size_t size);
@@ -201,14 +208,14 @@ class V8_BASE_EXPORT OS {
   static void* ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
                                     size_t* allocated);
 
-  static bool CommitRegion(void* address, size_t size, bool is_executable);
+  static void CommitRegion(void* address, size_t size, bool is_executable);
 
-  static bool UncommitRegion(void* address, size_t size);
+  static void UncommitRegion(void* address, size_t size);
 
-  static bool ReleaseRegion(void* address, size_t size);
+  static void ReleaseRegion(void* address, size_t size);
 
   // Release part of a reserved address range.
-  static bool ReleasePartialRegion(void* address, size_t size);
+  static void ReleasePartialRegion(void* address, size_t size);
 
   static bool HasLazyCommits();
 
