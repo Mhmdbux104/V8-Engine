@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94671a4e_db08fec9",
+        "filename": "src/assembler.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Can we remove this constructor and inline it into the callers, to reduce dependencies.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fdf6df8_faa464f7",
+        "filename": "src/compilation-info.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Why StackFrame::WASM_TO_JS for WASM to WASM wrappers?",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccc1174_970f1d85",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "It would be good to unify this with the above case somehow, since the only difference is the relocation mode.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4177c2_15ed5c95",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Similar. Best to combine this with the above.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1dd983_6e91afd6",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Same as above (i.e. unify for all platforms).",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406150b6_4310925d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "I think it\u0027s better that the BuildJSToWasmWrapper builds the node for the target itself, like before.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5d31ae_87a52bc3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4445,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Here as well; the BuildWasmToWasmWrapper method should handle building the graph.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8945a312_c7fa89f2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "It\u0027s kind of dangerous to pass around the address of global handles IMO. Instead I think we should rework the interpreter entry to have a WasmContext and the WasmContext should have a pointer to the global handle holding the instance.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b333fb3_a0a9b193",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Uncomment",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad0d37f_995553ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4874,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "This looks like a copy of the above method with an extra DCHECK.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91fae69b_e3807417",
+        "filename": "src/frames.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "We should probably check this first.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ef1ebe_d0b0f554",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "Why is the last argument unused?",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a702154_467961b8",
+        "filename": "src/log.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "\"A cross-instance Wasm adapter\" is a better description.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e50ef91_629a56b5",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T13:09:50Z",
+      "side": 1,
+      "message": "That looks really dangerous. What is going on here?",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
