@@ -570,7 +570,8 @@ class ParserBase {
           has_static_computed_names(false),
           has_static_class_fields(false),
           is_anonymous(false),
-          field_scope(nullptr) {}
+          field_scope(nullptr),
+          computed_class_fields_count(0) {}
     Variable* variable;
     ExpressionT extends;
     typename Types::ClassPropertyList properties;
@@ -582,6 +583,7 @@ class ParserBase {
     bool has_static_class_fields;
     bool is_anonymous;
     DeclarationScope* field_scope;
+    int computed_class_fields_count;
   };
 
   DeclarationScope* NewScriptScope() const {
@@ -2293,7 +2295,10 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
       if (allow_harmony_class_fields()) {
         bool has_initializer = Check(Token::ASSIGN);
         ExpressionT initializer;
-        class_info->has_static_class_fields = true;
+        if (*is_static) {
+          class_info->has_static_class_fields = true;
+        }
+
         if (class_info->field_scope == nullptr) {
           class_info->field_scope =
               NewFunctionScope(FunctionKind::kConciseMethod);
