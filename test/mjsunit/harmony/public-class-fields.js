@@ -258,3 +258,71 @@
   assertEquals(undefined, C.b);
   assertEquals(undefined, C.c);
 }
+
+{
+  var log = [];
+  class Test {
+    constructor() {
+      for(let i = 1; i < 10; i++) {
+        // If only we had instance fields ...
+        this[i] = () => {
+          log.push(i);
+          return i;
+        }
+      }
+    }
+  }
+
+  var t = new Test;
+
+  class C {
+    static [t[1]()] = t[6]();
+    static [t[2]()] = t[7]();
+    [t[3]()]() { return t[9]();}
+    static [t[4]()] = t[8]();
+    static [t[5]()]() { throw new Error('should not execute');};
+  }
+
+  var c = new C;
+  c[3]();
+  assertEquals([1, 2, 3, 4, 5, 6, 7, 8, 9], log);
+}
+
+
+
+function x(){
+
+  // This tests lazy parsing.
+  return function() {
+    var log = [];
+    class Test {
+      constructor() {
+        for(let i = 1; i < 10; i++) {
+
+          // If only we had instance fields ...
+          this[i] = () => {
+            log.push(i);
+            return i;
+          }
+        }
+      }
+    }
+
+    var t = new Test;
+
+    class C {
+      static [t[1]()] = t[6]();
+      static [t[2]()] = t[7]();
+      [t[3]()]() { return t[9]();}
+      static [t[4]()] = t[8]();
+      static [t[5]()]() { throw new Error('should not execute');};
+    }
+
+    var c = new C;
+    c[3]();
+    assertEquals([1, 2, 3, 4, 5, 6, 7, 8, 9], log);
+  }
+}
+
+var tester = x();
+tester();
