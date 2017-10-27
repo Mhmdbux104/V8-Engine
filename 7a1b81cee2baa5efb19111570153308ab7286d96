@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebaec189_10f6ebb3",
+        "filename": "test/mjsunit/wasm/user-properties-1.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T09:50:19Z",
+      "side": 1,
+      "message": "Can you move the shared code into a user-properties-common.js, and then load it in the beginning of the file?",
+      "revId": "7a1b81cee2baa5efb19111570153308ab7286d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
