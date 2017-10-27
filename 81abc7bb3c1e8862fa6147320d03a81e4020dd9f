@@ -16,6 +16,24 @@
       "revId": "81abc7bb3c1e8862fa6147320d03a81e4020dd9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a5a00c_60f335bb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-27T23:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59907d0d_eaae3034",
+      "revId": "81abc7bb3c1e8862fa6147320d03a81e4020dd9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
