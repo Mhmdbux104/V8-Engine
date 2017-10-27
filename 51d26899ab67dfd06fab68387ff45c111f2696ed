@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "733f96b6_89750255",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:08:33Z",
+      "side": 1,
+      "message": "Can you make this specific (can alias with index input)",
+      "range": {
+        "startLine": 1085,
+        "startChar": 20,
+        "endLine": 1085,
+        "endChar": 56
+      },
+      "revId": "51d26899ab67dfd06fab68387ff45c111f2696ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929eaa2c_978cdf5e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:08:33Z",
+      "side": 1,
+      "message": "nit - move into \"if\" branch",
+      "range": {
+        "startLine": 1111,
+        "startChar": 2,
+        "endLine": 1111,
+        "endChar": 57
+      },
+      "revId": "51d26899ab67dfd06fab68387ff45c111f2696ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a3b5bc5_747612df",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:08:33Z",
+      "side": 1,
+      "message": "nit - move this comment to where you actually copy the arguments (L1132)",
+      "range": {
+        "startLine": 1124,
+        "startChar": 2,
+        "endLine": 1124,
+        "endChar": 36
+      },
+      "revId": "51d26899ab67dfd06fab68387ff45c111f2696ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8410ab4_78fbca80",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:08:33Z",
+      "side": 1,
+      "message": "nit - could you call this first_arg_index",
+      "range": {
+        "startLine": 1152,
+        "startChar": 11,
+        "endLine": 1152,
+        "endChar": 16
+      },
+      "revId": "51d26899ab67dfd06fab68387ff45c111f2696ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2983ca51_300b3567",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:08:33Z",
+      "side": 1,
+      "message": "nit - could you just set this to a x2 when mode \u003d\u003d InterpreterPushArgsMode::kWithFinalSpread (otherwise noreg) to avoid it being used accidentally. Also could you rename spread_arg_out to be clear it\u0027s a value output by the helper",
+      "range": {
+        "startLine": 1153,
+        "startChar": 11,
+        "endLine": 1153,
+        "endChar": 27
+      },
+      "revId": "51d26899ab67dfd06fab68387ff45c111f2696ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85366a9a_7ebe9e2e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-27T11:08:33Z",
+      "side": 1,
+      "message": "Same for here",
+      "range": {
+        "startLine": 1186,
+        "startChar": 2,
+        "endLine": 1187,
+        "endChar": 33
+      },
+      "revId": "51d26899ab67dfd06fab68387ff45c111f2696ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
