@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84958a11_5b891a2f",
+        "filename": "test/mjsunit/wasm/disable-liftoff.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-27T08:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8599e18_1aa0a5dd",
+      "revId": "1bb136d1595e326cbf64781befdcaf292c48d3a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "040b23bd_e5cd279a",
         "filename": "test/mjsunit/wasm/liftoff.js",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "1bb136d1595e326cbf64781befdcaf292c48d3a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30675c46_77b4ff89",
+        "filename": "test/mjsunit/wasm/liftoff.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-27T08:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040b23bd_e5cd279a",
+      "revId": "1bb136d1595e326cbf64781befdcaf292c48d3a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
