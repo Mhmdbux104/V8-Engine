@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59907d0d_eaae3034",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-27T01:09:05Z",
+      "side": 1,
+      "message": "You can just assign \"*is_static\" to has_static_class_fields, no need for the if.",
+      "revId": "81abc7bb3c1e8862fa6147320d03a81e4020dd9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
