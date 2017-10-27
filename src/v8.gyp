@@ -549,6 +549,7 @@
         '../include/v8-version.h',
         '../include/v8.h',
         '../include/v8config.h',
+        '../libplatform/default-task-runner.cc',
         'accessors.cc',
         'accessors.h',
         'address-map.cc',
