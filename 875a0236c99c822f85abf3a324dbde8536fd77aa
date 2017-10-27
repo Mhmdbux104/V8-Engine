@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1841254c_efaeba51",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-27T12:08:56Z",
+      "side": 1,
+      "message": "move to line 29 replacing [] and then just return `flags` here",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "875a0236c99c822f85abf3a324dbde8536fd77aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
