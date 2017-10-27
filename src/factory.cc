@@ -2133,6 +2133,8 @@ Handle<Module> Factory::NewModule(Handle<SharedFunctionInfo> code) {
   module->set_status(Module::kUninstantiated);
   module->set_exception(isolate()->heap()->the_hole_value());
   module->set_import_meta(isolate()->heap()->the_hole_value());
+  for (int i = 0; i < v8::Module::kEmbedderFieldCount; i++)
+    module->set_embedder_data(i, *undefined_value());
   module->set_dfs_index(-1);
   module->set_dfs_ancestor_index(-1);
   return module;

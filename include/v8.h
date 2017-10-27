@@ -1136,6 +1136,11 @@ class V8_EXPORT Location {
   int column_number_;
 };
 
+#ifndef V8_MODULE_INTERNAL_FIELD_COUNT
+// The number of required internal fields can be defined by embedder.
+#define V8_MODULE_INTERNAL_FIELD_COUNT 0
+#endif
+
 /**
  * This is an unfinished experimental feature, and is only exposed
  * here for internal testing purposes. DO NOT USE.
@@ -1218,6 +1223,18 @@ class V8_EXPORT Module {
    * The module's status must be kEvaluated.
    */
   Local<Value> GetModuleNamespace();
+
+  /**
+   * Set an arbitrary value as embedder data.
+   */
+  void SetEmbedderData(int index, Local<Value> value);
+
+  /**
+   * Return the arbitrary value previously set by `SetEmbedderData(i, value)`.
+   */
+  Local<Value> GetEmbedderData(int index) const;
+
+  static const int kEmbedderFieldCount = V8_MODULE_INTERNAL_FIELD_COUNT;
 };
 
 /**

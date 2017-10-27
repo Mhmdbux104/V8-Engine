@@ -28,6 +28,19 @@ SMI_ACCESSORS(Module, dfs_index, kDfsIndexOffset)
 SMI_ACCESSORS(Module, dfs_ancestor_index, kDfsAncestorIndexOffset)
 SMI_ACCESSORS(Module, hash, kHashOffset)
 
+Object* Module::embedder_data(int i) const {
+  CHECK(i >= 0 && i < v8::Module::kEmbedderFieldCount);
+  return READ_FIELD(this, kEmbedderDataOffset + i * kPointerSize);
+}
+
+void Module::set_embedder_data(int i, Object* value) {
+  CHECK(i >= 0 && i < v8::Module::kEmbedderFieldCount);
+  const int offset = kEmbedderDataOffset + i * kPointerSize;
+  WRITE_FIELD(this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value,
+                            UPDATE_WRITE_BARRIER);
+}
+
 ModuleInfo* Module::info() const {
   if (status() >= kEvaluating) {
     return ModuleInfo::cast(code());

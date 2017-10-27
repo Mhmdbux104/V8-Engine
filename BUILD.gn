@@ -49,6 +49,9 @@ declare_args() {
   # Sets the number of internal fields on promise objects.
   v8_promise_internal_field_count = 0
 
+  # Sets the number of internal fields on ES6 Module objects.
+  v8_module_internal_field_count = 0
+
   # Sets -dENABLE_GDB_JIT_INTERFACE.
   v8_enable_gdbjit = ""
 
@@ -243,6 +246,10 @@ config("features") {
   if (v8_promise_internal_field_count != 0) {
     defines +=
         [ "V8_PROMISE_INTERNAL_FIELD_COUNT=${v8_promise_internal_field_count}" ]
+  }
+  if (v8_module_internal_field_count != 0) {
+    defines +=
+        [ "V8_MODULE_INTERNAL_FIELD_COUNT=${v8_module_internal_field_count}" ]
   }
   defines +=
       [ "V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=${v8_typed_array_max_size_in_heap}" ]

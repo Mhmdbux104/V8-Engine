@@ -2271,6 +2271,17 @@ MaybeLocal<Value> Module::Evaluate(Local<Context> context) {
   RETURN_ESCAPED(result);
 }
 
+void Module::SetEmbedderData(int index, Local<Value> value) {
+  i::Handle<i::Object> val = Utils::OpenHandle(*value);
+  Utils::OpenHandle(this)->set_embedder_data(index, *val);
+}
+
+Local<Value> Module::GetEmbedderData(int index) const {
+  i::Handle<i::Module> self = Utils::OpenHandle(this);
+  i::Handle<i::Object> val(self->embedder_data(index), self->GetIsolate());
+  return Utils::ToLocal(val);
+}
+
 MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
     Isolate* v8_isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
