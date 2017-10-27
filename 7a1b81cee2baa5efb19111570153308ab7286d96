@@ -16,6 +16,24 @@
       "revId": "7a1b81cee2baa5efb19111570153308ab7286d96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee15610_b680df4f",
+        "filename": "test/mjsunit/wasm/user-properties-1.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-10-27T10:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebaec189_10f6ebb3",
+      "revId": "7a1b81cee2baa5efb19111570153308ab7286d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
