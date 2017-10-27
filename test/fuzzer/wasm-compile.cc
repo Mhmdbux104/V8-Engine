@@ -112,6 +112,20 @@ class WasmGenerator {
     };
   }
 
+  template <WasmOpcode memop>
+  std::function<void(DataRange)> memop() {
+    return [this](DataRange data) {
+      const auto align = data.get<uint32_t>();
+      const auto offset = data.get<uint32_t>();
+
+      // Generate the index
+      Generate<kWasmI32>(data);
+      builder_->Emit(memop);
+      builder_->EmitU32V(align);
+      builder_->EmitU32V(offset);
+    };
+  }
+
  public:
   explicit WasmGenerator(WasmFunctionBuilder* fn) : builder_(fn) {}
 
@@ -193,8 +207,16 @@ void WasmGenerator::Generate<kWasmI32>(DataRange data) {
         op<kExprI32UConvertF64, kWasmF64>(),
         op<kExprI32ReinterpretF32, kWasmF32>(),
 
-        block<kWasmI32>(),
-        block_br<kWasmI32>()};
+        block<kWasmI32>(), block_br<kWasmI32>(),
+
+        memop<kExprI32LoadMem>(), memop<kExprI32LoadMem8S>(),
+        memop<kExprI32LoadMem8U>(), memop<kExprI32LoadMem16S>(),
+        memop<kExprI32LoadMem16U>(),
+
+        // current_memory
+        [this](DataRange) { builder_->EmitWithU8(kExprMemorySize, 0); }
+        // TODO(eholk): add grow_memory too
+    };
 
     static_assert(arraysize(alternates) < std::numeric_limits<uint8_t>::max(),
                   "Too many alternates. Replace with a bigger type if needed.");
@@ -233,7 +255,15 @@ void WasmGenerator::Generate<kWasmI64>(DataRange data) {
         op<kExprI64Popcnt, kWasmI64>(),
 
         block<kWasmI64>(),
-        block_br<kWasmI64>()};
+        block_br<kWasmI64>(),
+
+        memop<kExprI64LoadMem>(),
+        memop<kExprI64LoadMem8S>(),
+        memop<kExprI64LoadMem8U>(),
+        memop<kExprI64LoadMem16S>(),
+        memop<kExprI64LoadMem16U>(),
+        memop<kExprI64LoadMem32S>(),
+        memop<kExprI64LoadMem32U>()};
 
     static_assert(arraysize(alternates) < std::numeric_limits<uint8_t>::max(),
                   "Too many alternates. Replace with a bigger type if needed.");
@@ -253,7 +283,10 @@ void WasmGenerator::Generate<kWasmF32>(DataRange data) {
         op<kExprF32Sub, kWasmF32, kWasmF32>(),
         op<kExprF32Mul, kWasmF32, kWasmF32>(),
 
-        block<kWasmF32>(), block_br<kWasmF32>()};
+        block<kWasmF32>(),
+        block_br<kWasmF32>(),
+
+        memop<kExprF32LoadMem>()};
 
     static_assert(arraysize(alternates) < std::numeric_limits<uint8_t>::max(),
                   "Too many alternates. Replace with a bigger type if needed.");
@@ -273,7 +306,10 @@ void WasmGenerator::Generate<kWasmF64>(DataRange data) {
         op<kExprF64Sub, kWasmF64, kWasmF64>(),
         op<kExprF64Mul, kWasmF64, kWasmF64>(),
 
-        block<kWasmF64>(), block_br<kWasmF64>()};
+        block<kWasmF64>(),
+        block_br<kWasmF64>(),
+
+        memop<kExprF64LoadMem>()};
 
     static_assert(arraysize(alternates) < std::numeric_limits<uint8_t>::max(),
                   "Too many alternates. Replace with a bigger type if needed.");
