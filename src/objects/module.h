@@ -83,6 +83,10 @@ class Module : public Struct {
   // a JSObject afterwards.
   DECL_ACCESSORS(import_meta, Object)
 
+  // Arbitrary embedder data.
+  inline Object* embedder_data(int i) const;
+  inline void set_embedder_data(int i, Object* object);
+
   // Get the ModuleInfo associated with the code.
   inline ModuleInfo* info() const;
 
@@ -125,7 +129,9 @@ class Module : public Struct {
   static const int kExceptionOffset = kDfsAncestorIndexOffset + kPointerSize;
   static const int kScriptOffset = kExceptionOffset + kPointerSize;
   static const int kImportMetaOffset = kScriptOffset + kPointerSize;
-  static const int kSize = kImportMetaOffset + kPointerSize;
+  static const int kEmbedderDataOffset = kImportMetaOffset + kPointerSize;
+  static const int kSize =
+      kEmbedderDataOffset + kPointerSize * V8_MODULE_INTERNAL_FIELD_COUNT;
 
  private:
   friend class Factory;
