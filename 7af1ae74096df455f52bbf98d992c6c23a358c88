@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b306bea_1e4cf301",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T13:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9271c49_04d4c718",
+      "revId": "7af1ae74096df455f52bbf98d992c6c23a358c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51ebcf30_7982362e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-27T11:04:45Z",
       "side": 1,
       "message": "It seems weird to use the V8 api here. Is there a way to get directly to the platform from the internal isolate?",
+      "revId": "7af1ae74096df455f52bbf98d992c6c23a358c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bfec4d_9e8210d6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T13:26:20Z",
+      "side": 1,
+      "message": "I do not really understand this comment, so I don\u0027t know on which level I should reply to this comment.\nThe platform does not depend on the isolate, it is just globally available within V8. Only the TaskRunner depends on the isolate, but I don\u0027t see the need to store a TaskRunner in the isolate. It does not really cost much to create a new TaskRunner every time.",
+      "parentUuid": "51ebcf30_7982362e",
       "revId": "7af1ae74096df455f52bbf98d992c6c23a358c88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
