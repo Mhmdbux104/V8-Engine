@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10cb01a5_9bd5f286",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "These are declared in another header, right? Maybe add a comment for where to find them.",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2601b013_25b4463f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "What about `using GlobalHandleAddress \u003d Address`?",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687b1dcd_f956c25f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "This could also be `using`.",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c445d953_0f8b8dbb",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "This should probably be `enum class`.",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61425342_55948c22",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "Hurray for destructors!",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "158e0703_adf3f82d",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "I think you can do this with DISALLOW_COPY_AND_ASSIGN(WasmCode).",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362a2966_19b3452c",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "Can this and the next few methods be const? They aren\u0027t modifying any state, even if the thing they return is mutable.",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6a9f68_3fe44612",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "DISALLOW_COPY_AND_ASSIGN(NativeModule)",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63253a3_51750329",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "What do the arguments to this constructor mean?",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd9ee51_79094b10",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "This is one shared instance_ for the whole process, right? Is that safe?",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe171b5f_503ee746",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "DISALLOW_COPY_AND_ASSIGN(WasmHeap)",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326866e5_46c57adc",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-27T17:12:55Z",
+      "side": 1,
+      "message": "Is VirtualMemory* an out pointer? How does this function communicate failure? Would it be possible to use the return value instead of an out param?",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
