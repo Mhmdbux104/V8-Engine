@@ -121,10 +121,7 @@ int OS::ActivationFrameAlignment() {
 #endif
 }
 
-intptr_t OS::CommitPageSize() {
-  static intptr_t page_size = getpagesize();
-  return page_size;
-}
+uintptr_t OS::CommitPageSize() { return sysconf(_SC_PAGESIZE); }
 
 void* OS::Allocate(const size_t requested, size_t* allocated,
                    bool is_executable, void* hint) {
@@ -167,12 +164,12 @@ void OS::SetReadAndExecutable(void* address, const size_t size) {
 
 // Create guard pages.
 #if !V8_OS_FUCHSIA
-void OS::Guard(void* address, const size_t size) {
+bool OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  return VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 #else
-  mprotect(address, size, PROT_NONE);
+  return 0 == mprotect(address, size, PROT_NONE);
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
