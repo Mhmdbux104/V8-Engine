@@ -264,11 +264,12 @@ Node* CodeStubAssembler::IntPtrRoundUpToPowerOfTwo32(Node* value) {
   return IntPtrAdd(value, IntPtrConstant(1));
 }
 
-Node* CodeStubAssembler::MatchesParameterMode(Node* value, ParameterMode mode) {
+TNode<BoolT> CodeStubAssembler::MatchesParameterMode(Node* value,
+                                                     ParameterMode mode) {
   if (mode == SMI_PARAMETERS) {
     return TaggedIsSmi(value);
   } else {
-    return Int32Constant(1);
+    return UncheckedCast<BoolT>(Int32Constant(1));
   }
 }
 
@@ -1127,8 +1128,7 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
 #if V8_TARGET_LITTLE_ENDIAN
     offset += kPointerSize / 2;
 #endif
-    return ChangeInt32ToIntPtr(
-        LoadObjectField(object, offset, MachineType::Int32()));
+    return ChangeInt32ToIntPtr(LoadObjectField<Int32T>(object, offset));
   } else {
     return SmiToWord(LoadObjectField(object, offset, MachineType::AnyTagged()));
   }
@@ -1197,12 +1197,11 @@ Node* CodeStubAssembler::StoreAndTagSmi(Node* base, int offset, Node* value) {
 
 TNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
     SloppyTNode<HeapNumber> object) {
-  return TNode<Float64T>::UncheckedCast(LoadObjectField(
-      object, HeapNumber::kValueOffset, MachineType::Float64()));
+  return LoadObjectField<Float64T>(object, HeapNumber::kValueOffset);
 }
 
 TNode<Map> CodeStubAssembler::LoadMap(SloppyTNode<HeapObject> object) {
-  return UncheckedCast<Map>(LoadObjectField(object, HeapObject::kMapOffset));
+  return LoadObjectField<Map>(object, HeapObject::kMapOffset);
 }
 
 TNode<Int32T> CodeStubAssembler::LoadInstanceType(
@@ -1266,8 +1265,8 @@ TNode<Int32T> CodeStubAssembler::LoadHashForJSObject(
 
   BIND(&if_property_dictionary);
   {
-    var_hash.Bind(SmiToWord32(LoadFixedArrayElement(
-        properties_or_hash, NameDictionary::kObjectHashIndex)));
+    var_hash.Bind(SmiToWord32(CAST(LoadFixedArrayElement(
+        properties_or_hash, NameDictionary::kObjectHashIndex))));
     Goto(&done);
   }
 
@@ -1302,12 +1301,12 @@ TNode<HeapObject> CodeStubAssembler::LoadSlowProperties(
 
 TNode<FixedArrayBase> CodeStubAssembler::LoadElements(
     SloppyTNode<JSObject> object) {
-  return CAST(LoadObjectField(object, JSObject::kElementsOffset));
+  return LoadObjectField<FixedArrayBase>(object, JSObject::kElementsOffset);
 }
 
 TNode<Object> CodeStubAssembler::LoadJSArrayLength(SloppyTNode<JSArray> array) {
   CSA_ASSERT(this, IsJSArray(array));
-  return CAST(LoadObjectField(array, JSArray::kLengthOffset));
+  return LoadObjectField<Object>(array, JSArray::kLengthOffset);
 }
 
 TNode<Smi> CodeStubAssembler::LoadFastJSArrayLength(
@@ -1321,7 +1320,7 @@ TNode<Smi> CodeStubAssembler::LoadFastJSArrayLength(
 
 TNode<Smi> CodeStubAssembler::LoadFixedArrayBaseLength(
     SloppyTNode<FixedArrayBase> array) {
-  return CAST(LoadObjectField(array, FixedArrayBase::kLengthOffset));
+  return LoadObjectField<Smi>(array, FixedArrayBase::kLengthOffset);
 }
 
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
@@ -1484,19 +1483,6 @@ Node* CodeStubAssembler::LoadWeakCellValue(Node* weak_cell, Label* if_cleared) {
     GotoIf(WordEqual(value, IntPtrConstant(0)), if_cleared);
   }
   return value;
-}
-
-Node* CodeStubAssembler::LoadFixedArrayElement(Node* object, Node* index_node,
-                                               int additional_offset,
-                                               ParameterMode parameter_mode) {
-  CSA_SLOW_ASSERT(this, IntPtrGreaterThanOrEqual(
-                            ParameterToWord(index_node, parameter_mode),
-                            IntPtrConstant(0)));
-  int32_t header_size =
-      FixedArray::kHeaderSize + additional_offset - kHeapObjectTag;
-  Node* offset = ElementOffsetFromIndex(index_node, HOLEY_ELEMENTS,
-                                        parameter_mode, header_size);
-  return Load(MachineType::AnyTagged(), object, offset);
 }
 
 Node* CodeStubAssembler::LoadFixedTypedArrayElement(
@@ -1925,16 +1911,16 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
   Label pre_bailout(this);
   Label success(this);
   TVARIABLE(Smi, var_tagged_length);
-  ParameterMode mode = OptimalParameterMode();
-  VARIABLE(var_length, OptimalParameterRepresentation(),
-           TaggedToParameter(LoadFastJSArrayLength(array), mode));
+  ParameterMode mode = kOptimalParameterMode;
+  TVARIABLE(OptimalParameterType, var_length,
+            TaggedToParameter(LoadFastJSArrayLength(array)));
   VARIABLE(var_elements, MachineRepresentation::kTagged, LoadElements(array));
 
   // Resize the capacity of the fixed array if it doesn't fit.
   TNode<IntPtrT> first = *arg_index;
-  Node* growth = WordToParameter(IntPtrSub(args->GetLength(), first), mode);
-  PossiblyGrowElementsCapacity(mode, kind, array, var_length.value(),
-                               &var_elements, growth, &pre_bailout);
+  Node* growth = WordToParameter(IntPtrSub(args->GetLength(), first));
+  PossiblyGrowElementsCapacity(mode, kind, array, var_length, &var_elements,
+                               growth, &pre_bailout);
 
   // Push each argument onto the end of the array now that there is enough
   // capacity.
@@ -1943,13 +1929,13 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
   args->ForEach(
       push_vars,
       [this, kind, mode, elements, &var_length, &pre_bailout](Node* arg) {
-        TryStoreArrayElement(kind, mode, &pre_bailout, elements,
-                             var_length.value(), arg);
+        TryStoreArrayElement(kind, mode, &pre_bailout, elements, var_length,
+                             arg);
         Increment(&var_length, 1, mode);
       },
       first, nullptr);
   {
-    TNode<Smi> length = ParameterToTagged(var_length.value(), mode);
+    TNode<Smi> length = ParameterToTagged(var_length);
     var_tagged_length = length;
     StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
     Goto(&success);
@@ -1957,7 +1943,7 @@ TNode<Smi> CodeStubAssembler::BuildAppendJSArray(ElementsKind kind,
 
   BIND(&pre_bailout);
   {
-    TNode<Smi> length = ParameterToTagged(var_length.value(), mode);
+    TNode<Smi> length = ParameterToTagged(var_length);
     var_tagged_length = length;
     Node* diff = SmiSub(length, LoadFastJSArrayLength(array));
     StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
@@ -1993,7 +1979,7 @@ void CodeStubAssembler::BuildAppendJSArray(ElementsKind kind, Node* array,
                                            Node* value, Label* bailout) {
   CSA_SLOW_ASSERT(this, IsJSArray(array));
   Comment("BuildAppendJSArray: %s", ElementsKindToString(kind));
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   VARIABLE(var_length, OptimalParameterRepresentation(),
            TaggedToParameter(LoadFastJSArrayLength(array), mode));
   VARIABLE(var_elements, MachineRepresentation::kTagged, LoadElements(array));
@@ -3269,7 +3255,7 @@ Node* CodeStubAssembler::TryGrowElementsCapacity(Node* object, Node* elements,
   CSA_SLOW_ASSERT(this, TaggedIsSmi(key));
   Node* capacity = LoadFixedArrayBaseLength(elements);
 
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   capacity = TaggedToParameter(capacity, mode);
   key = TaggedToParameter(key, mode);
 
@@ -5198,14 +5184,14 @@ Node* CodeStubAssembler::NumberToString(Node* context, Node* argument) {
     // Load the smi key, make sure it matches the smi we're looking for.
     Node* smi_index = BitcastWordToTagged(
         WordAnd(WordShl(BitcastTaggedToWord(argument), one), mask));
-    Node* smi_key = LoadFixedArrayElement(number_string_cache, smi_index, 0,
-                                          SMI_PARAMETERS);
+    Node* smi_key = LoadFixedArrayElement<SMI_PARAMETERS>(number_string_cache,
+                                                          smi_index, 0);
     GotoIf(WordNotEqual(smi_key, argument), &runtime);
 
     // Smi match, return value from cache entry.
     IncrementCounter(isolate()->counters()->number_to_string_native(), 1);
-    result.Bind(LoadFixedArrayElement(number_string_cache, smi_index,
-                                      kPointerSize, SMI_PARAMETERS));
+    result.Bind(LoadFixedArrayElement<SMI_PARAMETERS>(number_string_cache,
+                                                      smi_index, kPointerSize));
     Goto(&done);
   }
 
@@ -5381,7 +5367,6 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumeric(
   CSA_SLOW_ASSERT(this, IsNumeric(result));
   return UncheckedCast<Numeric>(result);
 }
-
 TNode<Number> CodeStubAssembler::ToNumber(SloppyTNode<Context> context,
                                           SloppyTNode<Object> input) {
   TVARIABLE(Number, var_result);
@@ -7370,7 +7355,7 @@ Node* CodeStubAssembler::EmitKeyedSloppyArguments(Node* receiver, Node* key,
   GotoIf(UintPtrGreaterThanOrEqual(key, adjusted_length), &if_unmapped);
 
   Node* mapped_index =
-      LoadFixedArrayElement(elements, IntPtrAdd(key, intptr_two));
+      LoadFixedArrayElement(elements, Signed(IntPtrAdd(key, intptr_two)));
   Branch(WordEqual(mapped_index, TheHoleConstant()), &if_unmapped, &if_mapped);
 
   BIND(&if_mapped);
@@ -7596,7 +7581,7 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
                         LoadRoot(Heap::kFixedArrayMapRootIndex)),
            bailout);
   }
-  // TODO(ishell): introduce TryToIntPtrOrSmi() and use OptimalParameterMode().
+  // TODO(ishell): introduce TryToIntPtrOrSmi() and use kOptimalParameterMode.
   ParameterMode parameter_mode = INTPTR_PARAMETERS;
   key = TryToIntptr(key, bailout);
 
@@ -7769,7 +7754,7 @@ void CodeStubAssembler::TransitionElementsKind(Node* object, Node* map,
     Label done(this);
     GotoIf(WordEqual(elements, EmptyFixedArrayConstant()), &done);
 
-    // TODO(ishell): Use OptimalParameterMode().
+    // TODO(ishell): Use kOptimalParameterMode.
     ParameterMode mode = INTPTR_PARAMETERS;
     Node* elements_length = SmiUntag(LoadFixedArrayBaseLength(elements));
     Node* array_length =

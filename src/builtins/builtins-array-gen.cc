@@ -117,7 +117,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
       BIND(&fast);
       {
-        GotoIf(SmiNotEqual(LoadJSArrayLength(a()), to_.value()), &runtime);
+        GotoIf(SmiNotEqual(CAST(LoadJSArrayLength(a())), to_.value()),
+               &runtime);
         kind = EnsureArrayPushable(a(), &runtime);
         GotoIf(IsElementsKindGreaterThan(kind, HOLEY_SMI_ELEMENTS),
                &object_push_pre);
@@ -657,8 +658,9 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
           // Check if o's length has changed during the callback and if the
           // index is now out of range of the new length.
-          GotoIf(SmiGreaterThanOrEqual(k_.value(), LoadJSArrayLength(o())),
-                 array_changed);
+          GotoIf(
+              SmiGreaterThanOrEqual(k_.value(), CAST(LoadJSArrayLength(o()))),
+              array_changed);
 
           // Re-load the elements array. If may have been resized.
           Node* elements = LoadElements(o());
@@ -715,7 +717,7 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     Branch(IsElementsKindGreaterThan(kind, HOLEY_ELEMENTS),
            &maybe_double_elements, &fast_elements);
 
-    ParameterMode mode = OptimalParameterMode();
+    ParameterMode mode = kOptimalParameterMode;
     BIND(&fast_elements);
     {
       VisitAllFastElementsOneKind(PACKED_ELEMENTS, processor, slow, mode,
@@ -1163,10 +1165,9 @@ class FastArraySliceCodeStubAssembler : public CodeStubAssembler {
         var_list, from_mapped, to,
         [this, result_elements, arguments_context, sloppy_elements,
          &index_out](Node* current) {
-          Node* context_index = LoadFixedArrayElement(
+          Node* context_index = LoadFixedArrayElement<SMI_PARAMETERS>(
               sloppy_elements, current,
-              kPointerSize * SloppyArgumentsElements::kParameterMapStart,
-              SMI_PARAMETERS);
+              kPointerSize * SloppyArgumentsElements::kParameterMapStart);
           Node* argument =
               LoadContextElement(arguments_context, SmiUntag(context_index));
           StoreFixedArrayElement(result_elements, index_out.value(), argument,
@@ -1180,8 +1181,8 @@ class FastArraySliceCodeStubAssembler : public CodeStubAssembler {
     BuildFastLoop(
         var_list, unmapped_from, end,
         [this, unmapped_elements, result_elements, &index_out](Node* current) {
-          Node* argument = LoadFixedArrayElement(unmapped_elements, current, 0,
-                                                 SMI_PARAMETERS);
+          Node* argument = LoadFixedArrayElement<SMI_PARAMETERS>(
+              unmapped_elements, current, 0);
           StoreFixedArrayElement(result_elements, index_out.value(), argument,
                                  SKIP_WRITE_BARRIER);
           index_out.Bind(IntPtrAdd(index_out.value(), IntPtrConstant(1)));
@@ -1512,7 +1513,7 @@ TF_BUILTIN(FastArrayShift, CodeStubAssembler) {
     {
       Node* value = LoadFixedArrayElement(elements, 0);
       BuildFastLoop(IntPtrConstant(0), new_length,
-                    [&](Node* index) {
+                    [&](SloppyTNode<IntPtrT> index) {
                       StoreFixedArrayElement(
                           elements, index,
                           LoadFixedArrayElement(
@@ -1529,7 +1530,7 @@ TF_BUILTIN(FastArrayShift, CodeStubAssembler) {
     {
       Node* value = LoadFixedArrayElement(elements, 0);
       BuildFastLoop(IntPtrConstant(0), new_length,
-                    [&](Node* index) {
+                    [&](SloppyTNode<IntPtrT> index) {
                       StoreFixedArrayElement(
                           elements, index,
                           LoadFixedArrayElement(
@@ -1557,7 +1558,7 @@ TF_BUILTIN(FastArrayShift, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ExtractFastJSArray, ArrayBuiltinCodeStubAssembler) {
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   Node* context = Parameter(Descriptor::kContext);
   Node* array = Parameter(Descriptor::kSource);
   Node* begin = TaggedToParameter(Parameter(Descriptor::kBegin), mode);
@@ -1576,7 +1577,7 @@ TF_BUILTIN(CloneFastJSArray, ArrayBuiltinCodeStubAssembler) {
   CSA_ASSERT(this, IsJSArray(array));
   CSA_ASSERT(this, Word32BinaryNot(IsArrayProtectorCellInvalid()));
 
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   Return(CloneFastJSArray(context, array, mode));
 }
 
@@ -2687,7 +2688,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
     BIND(&packed_object_values);
     {
-      var_value.Bind(LoadFixedArrayElement(elements, index, 0, SMI_PARAMETERS));
+      var_value.Bind(LoadFixedArrayElement<SMI_PARAMETERS>(elements, index, 0));
       Goto(&allocate_entry_if_needed);
     }
 
@@ -2705,7 +2706,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
       GotoIf(IsArrayProtectorCellInvalid(), &generic_values);
 
       var_value.Bind(UndefinedConstant());
-      Node* value = LoadFixedArrayElement(elements, index, 0, SMI_PARAMETERS);
+      Node* value = LoadFixedArrayElement<SMI_PARAMETERS>(elements, index, 0);
       GotoIf(WordEqual(value, TheHoleConstant()), &allocate_entry_if_needed);
       var_value.Bind(value);
       Goto(&allocate_entry_if_needed);

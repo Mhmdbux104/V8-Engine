@@ -248,7 +248,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
     Node* function, Node* slots, Node* context, ScopeType scope_type) {
   slots = ChangeUint32ToWord(slots);
 
-  // TODO(ishell): Use CSA::OptimalParameterMode() here.
+  // TODO(ishell): Use CSA::kOptimalParameterMode here.
   ParameterMode mode = INTPTR_PARAMETERS;
   Node* min_context_slots = IntPtrConstant(Context::MIN_CONTEXT_SLOTS);
   Node* length = IntPtrAdd(slots, min_context_slots);
@@ -374,7 +374,7 @@ Node* ConstructorBuiltinsAssembler::EmitCreateShallowArrayLiteral(
       allocation_site_mode == TRACK_ALLOCATION_SITE ? allocation_site : nullptr;
 
   CSA_ASSERT(this, IsJSArrayMap(LoadMap(boilerplate)));
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   return CloneFastJSArray(context, boilerplate, mode, allocation_site);
 }
 

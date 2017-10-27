@@ -3055,8 +3055,8 @@ IGNITION_HANDLER(ForInNext, InterpreterAssembler) {
   Node* feedback_vector = LoadFeedbackVector();
 
   // Load the next key from the enumeration array.
-  Node* key = LoadFixedArrayElement(cache_array, index, 0,
-                                    CodeStubAssembler::SMI_PARAMETERS);
+  Node* key = LoadFixedArrayElement<CodeStubAssembler::SMI_PARAMETERS>(
+      cache_array, index, 0);
 
   // Check if we can use the for-in fast path potentially using the enum cache.
   Label if_fast(this), if_slow(this, Label::kDeferred);

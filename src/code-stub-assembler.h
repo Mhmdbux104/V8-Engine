@@ -96,44 +96,75 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // calculating array offset (the smi math can be folded away) and there are
   // fewer live ranges. Thus only convert indices to untagged value on 64-bit
   // platforms.
-  ParameterMode OptimalParameterMode() const {
-    return Is64() ? INTPTR_PARAMETERS : SMI_PARAMETERS;
-  }
+  static constexpr ParameterMode kOptimalParameterMode =
+      kPointerSize == 8 ? INTPTR_PARAMETERS : SMI_PARAMETERS;
 
   MachineRepresentation ParameterRepresentation(ParameterMode mode) const {
     return mode == INTPTR_PARAMETERS ? MachineType::PointerRepresentation()
                                      : MachineRepresentation::kTaggedSigned;
   }
 
+  template <ParameterMode mode>
+  using ParameterType =
+      typename std::conditional<mode == ParameterMode::SMI_PARAMETERS, Smi,
+                                IntPtrT>::type;
+
+  using OptimalParameterType = ParameterType<kOptimalParameterMode>;
+
   MachineRepresentation OptimalParameterRepresentation() const {
-    return ParameterRepresentation(OptimalParameterMode());
+    return ParameterRepresentation(kOptimalParameterMode);
   }
 
   Node* ParameterToWord(Node* value, ParameterMode mode) {
     if (mode == SMI_PARAMETERS) value = SmiUntag(value);
     return value;
   }
+  template <ParameterMode mode = kOptimalParameterMode>
+  TNode<IntPtrT> ParameterToWord(TNode<ParameterType<mode>> value) {
+    return UncheckedCast<IntPtrT>(ParameterToWord(value, mode));
+  }
 
   Node* WordToParameter(SloppyTNode<IntPtrT> value, ParameterMode mode) {
     if (mode == SMI_PARAMETERS) return SmiTag(value);
     return value;
   }
+  template <ParameterMode mode = kOptimalParameterMode>
+  TNode<ParameterType<mode>> WordToParameter(TNode<IntPtrT> value) {
+    return UncheckedCast<ParameterType<mode>>(WordToParameter(value, mode));
+  }
 
   Node* Word32ToParameter(SloppyTNode<Int32T> value, ParameterMode mode) {
     return WordToParameter(ChangeInt32ToIntPtr(value), mode);
   }
+  template <ParameterMode mode = kOptimalParameterMode>
+  TNode<ParameterType<mode>> Word32ToParameter(TNode<Int32T> value) {
+    return UncheckedCast<ParameterType<mode>>(Word32ToParameter(value, mode));
+  }
 
-  TNode<Smi> ParameterToTagged(Node* value, ParameterMode mode) {
+  Node* ParameterToTagged(Node* value, ParameterMode mode) {
     if (mode != SMI_PARAMETERS) return SmiTag(value);
-    return UncheckedCast<Smi>(value);
+    return value;
+  }
+  template <ParameterMode mode = kOptimalParameterMode>
+  TNode<Smi> ParameterToTagged(TNode<ParameterType<mode>> value) {
+    return UncheckedCast<Smi>(ParameterToTagged(value, mode));
   }
 
   Node* TaggedToParameter(SloppyTNode<Smi> value, ParameterMode mode) {
     if (mode != SMI_PARAMETERS) return SmiUntag(value);
     return value;
   }
+  template <ParameterMode mode = kOptimalParameterMode>
+  TNode<ParameterType<mode>> TaggedToParameter(TNode<Smi> value) {
+    return UncheckedCast<ParameterType<mode>>(TaggedToParameter(value, mode));
+  }
 
-  Node* MatchesParameterMode(Node* value, ParameterMode mode);
+  TNode<BoolT> MatchesParameterMode(Node* value, ParameterMode mode);
+
+  template <ParameterMode mode>
+  TNode<BoolT> MatchesParameterMode(TNode<ParameterType<mode>> value) {
+    return MatchesParameterMode(value, mode);
+  }
 
 #define PARAMETER_BINOP(OpName, IntPtrOpName, SmiOpName) \
   Node* OpName(Node* a, Node* b, ParameterMode mode) {   \
@@ -147,6 +178,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   PARAMETER_BINOP(IntPtrOrSmiMin, IntPtrMin, SmiMin)
   PARAMETER_BINOP(IntPtrOrSmiAdd, IntPtrAdd, SmiAdd)
   PARAMETER_BINOP(IntPtrOrSmiSub, IntPtrSub, SmiSub)
+
   PARAMETER_BINOP(IntPtrOrSmiLessThan, IntPtrLessThan, SmiLessThan)
   PARAMETER_BINOP(IntPtrOrSmiLessThanOrEqual, IntPtrLessThanOrEqual,
                   SmiLessThanOrEqual)
@@ -157,6 +189,57 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   PARAMETER_BINOP(UintPtrOrSmiGreaterThanOrEqual, UintPtrGreaterThanOrEqual,
                   SmiAboveOrEqual)
 #undef PARAMETER_BINOP
+
+  TNode<IntPtrT> Min(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrMin(a, b);
+  }
+  TNode<Smi> Min(TNode<Smi> a, TNode<Smi> b) { return SmiMin(a, b); }
+  TNode<IntPtrT> Add(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrAdd(a, b);
+  }
+  TNode<Smi> Add(TNode<Smi> a, TNode<Smi> b) { return SmiAdd(a, b); }
+  TNode<IntPtrT> Sub(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrSub(a, b);
+  }
+  TNode<Smi> Sub(TNode<Smi> a, TNode<Smi> b) { return SmiSub(a, b); }
+  TNode<BoolT> LessThan(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrLessThan(a, b);
+  }
+  TNode<BoolT> LessThan(TNode<Smi> a, TNode<Smi> b) {
+    return SmiLessThan(a, b);
+  }
+  TNode<BoolT> UnsignedLessThan(TNode<UintPtrT> a, TNode<UintPtrT> b) {
+    return UintPtrLessThan(a, b);
+  }
+  TNode<BoolT> UnsignedLessThan(TNode<Smi> a, TNode<Smi> b) {
+    return SmiBelow(a, b);
+  }
+  TNode<BoolT> LessThanOrEqual(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrLessThanOrEqual(a, b);
+  }
+  TNode<BoolT> LessThanOrEqual(TNode<Smi> a, TNode<Smi> b) {
+    return SmiLessThanOrEqual(a, b);
+  }
+  TNode<BoolT> GreaterThan(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrGreaterThan(a, b);
+  }
+  TNode<BoolT> GreaterThan(TNode<Smi> a, TNode<Smi> b) {
+    return SmiGreaterThan(a, b);
+  }
+  TNode<BoolT> GreaterThanOrEqual(TNode<IntPtrT> a, TNode<IntPtrT> b) {
+    return IntPtrGreaterThanOrEqual(a, b);
+  }
+  TNode<BoolT> GreaterThanOrEqual(TNode<Smi> a, TNode<Smi> b) {
+    return SmiGreaterThanOrEqual(a, b);
+  }
+  TNode<BoolT> UnsignedGreaterThanOrEqual(TNode<UintPtrT> a,
+                                          TNode<UintPtrT> b) {
+    return UintPtrGreaterThanOrEqual(a, b);
+  }
+
+  TNode<BoolT> UnsignedGreaterThanOrEqual(TNode<Smi> a, TNode<Smi> b) {
+    return SmiAboveOrEqual(a, b);
+  }
 
   Node* NoContextConstant();
 #define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name) \
@@ -176,6 +259,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* StaleRegisterConstant();
 
   Node* IntPtrOrSmiConstant(int value, ParameterMode mode);
+  template <ParameterMode mode = kOptimalParameterMode>
+  TNode<ParameterType<mode>> IntPtrOrSmiConstant(int value) {
+    return UncheckedCast<ParameterType<mode>>(IntPtrOrSmiConstant(value, mode));
+  }
 
   bool IsIntPtrOrSmiConstantZero(Node* test, ParameterMode mode);
   bool TryGetIntPtrOrSmiConstantValue(Node* maybe_constant, int* value,
@@ -254,7 +341,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   }
 
 #define SMI_COMPARISON_OP(SmiOpName, IntPtrOpName)                       \
-  Node* SmiOpName(Node* a, Node* b) {                                    \
+  TNode<BoolT> SmiOpName(SloppyTNode<Smi> a, SloppyTNode<Smi> b) {       \
     return IntPtrOpName(BitcastTaggedToWord(a), BitcastTaggedToWord(b)); \
   }
   SMI_COMPARISON_OP(SmiEqual, WordEqual)
@@ -543,11 +630,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* LoadWeakCellValue(Node* weak_cell, Label* if_cleared = nullptr);
 
   // Load an array element from a FixedArray.
-  Node* LoadFixedArrayElement(Node* object, Node* index,
-                              int additional_offset = 0,
-                              ParameterMode parameter_mode = INTPTR_PARAMETERS);
-  Node* LoadFixedArrayElement(Node* object, int index,
-                              int additional_offset = 0) {
+  template <ParameterMode mode = INTPTR_PARAMETERS>
+  TNode<Object> LoadFixedArrayElement(SloppyTNode<FixedArray> object,
+                                      SloppyTNode<ParameterType<mode>> index,
+                                      int additional_offset = 0);
+  template <ParameterMode mode = INTPTR_PARAMETERS>
+  TNode<Object> LoadFixedArrayElement(SloppyTNode<FixedArray> object, int index,
+                                      int additional_offset = 0) {
     return LoadFixedArrayElement(object, IntPtrConstant(index),
                                  additional_offset);
   }
@@ -890,7 +979,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* CloneFixedArray(Node* source,
                         ExtractFixedArrayFlags flags =
                             ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW) {
-    ParameterMode mode = OptimalParameterMode();
+    ParameterMode mode = kOptimalParameterMode;
     return ExtractFixedArray(source, IntPtrOrSmiConstant(0, mode), nullptr,
                              nullptr, flags, mode);
   }
@@ -1367,7 +1456,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Loads the value for the entry with the given key_index.
   // Returns a tagged value.
   template <class ContainerType>
-  Node* LoadValueByKeyIndex(Node* container, Node* key_index) {
+  Node* LoadValueByKeyIndex(SloppyTNode<ContainerType> container,
+                            SloppyTNode<IntPtrT> key_index) {
     const int kKeyToValueOffset =
         (ContainerType::kEntryValueIndex - ContainerType::kEntryKeyIndex) *
         kPointerSize;
@@ -1776,6 +1866,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* ElementOffsetFromIndex(Node* index, ElementsKind kind,
                                ParameterMode mode, int base_size = 0);
 
+  template <ParameterMode mode>
+  TNode<IntPtrT> ElementOffsetFromIndex(TNode<ParameterType<mode>> index_node,
+                                        ElementsKind kind, int base_size = 0) {
+    return UncheckedCast<IntPtrT>(
+        ElementOffsetFromIndex(index_node, kind, mode, base_size));
+  }
+
   Node* AllocateFunctionWithMapAndContext(Node* map, Node* shared_info,
                                           Node* context);
 
@@ -2114,6 +2211,19 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 #endif
 
 DEFINE_OPERATORS_FOR_FLAGS(CodeStubAssembler::AllocationFlags);
+
+template <CodeStubAssembler::ParameterMode mode>
+CodeStubAssembler::TNode<Object> CodeStubAssembler::LoadFixedArrayElement(
+    SloppyTNode<FixedArray> object, SloppyTNode<ParameterType<mode>> index,
+    int additional_offset) {
+  CSA_SLOW_ASSERT(this, IntPtrGreaterThanOrEqual(ParameterToWord<mode>(index),
+                                                 IntPtrConstant(0)));
+  int32_t header_size =
+      FixedArray::kHeaderSize + additional_offset - kHeapObjectTag;
+  TNode<IntPtrT> offset =
+      ElementOffsetFromIndex<mode>(index, HOLEY_ELEMENTS, header_size);
+  return UncheckedCast<Object>(Load(MachineType::AnyTagged(), object, offset));
+}
 
 }  // namespace internal
 }  // namespace v8

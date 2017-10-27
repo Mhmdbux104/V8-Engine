@@ -281,6 +281,10 @@ struct types_have_common_values {
   static const bool value = is_subtype<T, U>::value || is_subtype<U, T>::value;
 };
 template <class U>
+struct types_have_common_values<BoolT, U> {
+  static const bool value = types_have_common_values<Word32T, U>::value;
+};
+template <class U>
 struct types_have_common_values<Uint32T, U> {
   static const bool value = types_have_common_values<Word32T, U>::value;
 };
@@ -663,7 +667,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
               SloppyTNode<Object> value3);
   void PopAndReturn(Node* pop, Node* value);
 
-  void ReturnIf(Node* condition, Node* value);
+  void ReturnIf(SloppyTNode<BoolT> condition, SloppyTNode<Object> value);
 
   void DebugAbort(Node* message);
   void DebugBreak();

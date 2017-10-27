@@ -488,6 +488,9 @@ TF_BUILTIN(StringGreaterThan, StringBuiltinsAssembler) {
                                      RelationalComparisonMode::kGreaterThan);
 }
 
+TNode<Smi> SmiZero();
+TNode<Smi> IncrSmi(TNode<Smi>);
+
 TF_BUILTIN(StringGreaterThanOrEqual, StringBuiltinsAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
@@ -1963,12 +1966,13 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
 
   BIND(&if_issmi);
   {
+    TNode<Smi> value_smi = CAST(value_int);
     Label if_isinbounds(this), if_isoutofbounds(this, Label::kDeferred);
-    Branch(SmiAbove(value_int, limit), &if_isoutofbounds, &if_isinbounds);
+    Branch(SmiAbove(value_smi, limit), &if_isoutofbounds, &if_isinbounds);
 
     BIND(&if_isinbounds);
     {
-      var_result = CAST(value_int);
+      var_result = value_smi;
       Goto(&out);
     }
 
@@ -1976,7 +1980,7 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
     {
       TNode<Smi> const zero = SmiConstant(0);
       var_result =
-          SelectTaggedConstant(SmiLessThan(value_int, zero), zero, limit);
+          SelectTaggedConstant(SmiLessThan(value_smi, zero), zero, limit);
       Goto(&out);
     }
   }
@@ -1984,11 +1988,11 @@ TNode<Smi> StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
   BIND(&if_isnotsmi);
   {
     // {value} is a heap number - in this case, it is definitely out of bounds.
-    TNode<HeapNumber> value_int_hn = CAST(value_int);
+    TNode<HeapNumber> value_hn = CAST(value_int);
 
     TNode<Float64T> const float_zero = Float64Constant(0.);
     TNode<Smi> const smi_zero = SmiConstant(0);
-    TNode<Float64T> const value_float = LoadHeapNumberValue(value_int_hn);
+    TNode<Float64T> const value_float = LoadHeapNumberValue(value_hn);
     var_result = SelectTaggedConstant(Float64LessThan(value_float, float_zero),
                                       smi_zero, limit);
     Goto(&out);

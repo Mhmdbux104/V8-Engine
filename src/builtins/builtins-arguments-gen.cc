@@ -157,7 +157,7 @@ Node* ArgumentsBuiltinsAssembler::EmitFastNewRestParameter(Node* context,
   Node* argument_count;
   Node* formal_parameter_count;
 
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   Node* zero = IntPtrOrSmiConstant(0, mode);
 
   std::tie(frame_ptr, argument_count, formal_parameter_count) =
@@ -215,7 +215,7 @@ Node* ArgumentsBuiltinsAssembler::EmitFastNewStrictArguments(Node* context,
   Node* argument_count;
   Node* formal_parameter_count;
 
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   Node* zero = IntPtrOrSmiConstant(0, mode);
 
   std::tie(frame_ptr, argument_count, formal_parameter_count) =
@@ -263,7 +263,7 @@ Node* ArgumentsBuiltinsAssembler::EmitFastNewSloppyArguments(Node* context,
   Node* formal_parameter_count;
   VARIABLE(result, MachineRepresentation::kTagged);
 
-  ParameterMode mode = OptimalParameterMode();
+  ParameterMode mode = kOptimalParameterMode;
   Node* zero = IntPtrOrSmiConstant(0, mode);
 
   Label done(this, &result), empty(this), no_parameters(this),

@@ -324,7 +324,7 @@ void PromiseBuiltinsAssembler::AppendPromiseCallback(int offset, Node* promise,
                                                      Node* value) {
   Node* elements = LoadObjectField(promise, offset);
   Node* length = LoadFixedArrayBaseLength(elements);
-  CodeStubAssembler::ParameterMode mode = OptimalParameterMode();
+  CodeStubAssembler::ParameterMode mode = kOptimalParameterMode;
   length = TaggedToParameter(length, mode);
 
   Node* delta = IntPtrOrSmiConstant(1, mode);
@@ -2027,8 +2027,8 @@ TF_BUILTIN(PromiseAllResolveElementClosure, PromiseBuiltinsAssembler) {
                             SmiConstant(kPromiseAllResolveElementLength)));
 
   Label already_called(this), resolve_promise(this);
-  GotoIf(SmiEqual(LoadContextElement(
-                      context, kPromiseAllResolveElementAlreadyVisitedSlot),
+  GotoIf(SmiEqual(CAST(LoadContextElement(
+                      context, kPromiseAllResolveElementAlreadyVisitedSlot)),
                   SmiConstant(1)),
          &already_called);
   StoreContextElementNoWriteBarrier(
