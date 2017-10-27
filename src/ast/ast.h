@@ -2261,6 +2261,9 @@ class ClassLiteralProperty final : public LiteralProperty {
 
   bool is_static() const { return is_static_; }
 
+  void set_computed_name_var(Variable* var) { computed_name_var_ = var; }
+  Variable* computed_name_var() const { return computed_name_var_; }
+
  private:
   friend class AstNodeFactory;
 
@@ -2269,6 +2272,7 @@ class ClassLiteralProperty final : public LiteralProperty {
 
   Kind kind_;
   bool is_static_;
+  Variable* computed_name_var_;
 };
 
 class InitializeClassFieldsStatement final : public Statement {
@@ -2325,14 +2329,19 @@ class ClassLiteral final : public Expression {
     static_fields_initializer_ = initializer;
   }
 
+  int computed_class_fields_count() const {
+    return computed_class_fields_count_;
+  }
+
  private:
   friend class AstNodeFactory;
 
   ClassLiteral(Scope* scope, Variable* class_variable, Expression* extends,
                FunctionLiteral* constructor, ZoneList<Property*>* properties,
                FunctionLiteral* static_fields_initializer, int start_position,
-               int end_position, bool has_name_static_property,
-               bool has_static_computed_names, bool is_anonymous)
+               int end_position, int computed_class_fields_count,
+               bool has_name_static_property, bool has_static_computed_names,
+               bool is_anonymous)
       : Expression(start_position, kClassLiteral),
         end_position_(end_position),
         scope_(scope),
@@ -2340,7 +2349,8 @@ class ClassLiteral final : public Expression {
         extends_(extends),
         constructor_(constructor),
         properties_(properties),
-        static_fields_initializer_(static_fields_initializer) {
+        static_fields_initializer_(static_fields_initializer),
+        computed_class_fields_count_(computed_class_fields_count) {
     bit_field_ |= HasNameStaticProperty::encode(has_name_static_property) |
                   HasStaticComputedNames::encode(has_static_computed_names) |
                   IsAnonymousExpression::encode(is_anonymous);
@@ -2353,6 +2363,7 @@ class ClassLiteral final : public Expression {
   FunctionLiteral* constructor_;
   ZoneList<Property*>* properties_;
   FunctionLiteral* static_fields_initializer_;
+  int computed_class_fields_count_;
 
   class HasNameStaticProperty
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
@@ -3104,13 +3115,15 @@ class AstNodeFactory final BASE_EMBEDDED {
                                 ZoneList<ClassLiteral::Property*>* properties,
                                 FunctionLiteral* static_fields_initializer,
                                 int start_position, int end_position,
+                                int computed_class_fields_count,
                                 bool has_name_static_property,
                                 bool has_static_computed_names,
                                 bool is_anonymous) {
-    return new (zone_) ClassLiteral(
-        scope, variable, extends, constructor, properties,
-        static_fields_initializer, start_position, end_position,
-        has_name_static_property, has_static_computed_names, is_anonymous);
+    return new (zone_)
+        ClassLiteral(scope, variable, extends, constructor, properties,
+                     static_fields_initializer, start_position, end_position,
+                     computed_class_fields_count, has_name_static_property,
+                     has_static_computed_names, is_anonymous);
   }
 
   NativeFunctionLiteral* NewNativeFunctionLiteral(const AstRawString* name,
