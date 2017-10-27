@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ca74741_be968bcd",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T16:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "836be90b_fd38a14d",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62e3b963_d8a1e7b3",
         "filename": "include/v8-platform.h",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "230a8136_5d529009",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T16:31:05Z",
+      "side": 1,
+      "message": "I am not convinced that this is the right approach. By adding specialized TaskRunners we carry an implementation issue from Chrome into V8, which does not seem necessary. What kind of value would V8 gets from having multiple kinds of TaskRunners?\n\nI wrote a comment to the GetTaskRunner function now, and I realized that this function should actually only be called by the foreground thread. At the moment this function requires the isolate, which documents that it should only be called by a foreground thread. A GetBackgroundTaskRunner would not need the isolate, and it would be less obvious that it should not be called from a background task.",
+      "parentUuid": "e5f5e713_0bcc647a",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4022fe91_f41883d9",
         "filename": "include/v8-platform.h",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ddec41_0d6dbc32",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T16:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4022fe91_f41883d9",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "f022bc9b_0dd9f2e8",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T16:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ec2ecdb_c81060b0",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae068787_7dd3c1fb",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T16:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf194e1_4548439f",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bbec6d4_caca4284",
         "filename": "include/v8-platform.h",
         "patchSetId": 2
@@ -161,6 +281,30 @@
       "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6186d4_3e578a81",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-27T16:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbec6d4_caca4284",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
