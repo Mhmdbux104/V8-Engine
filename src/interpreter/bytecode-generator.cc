@@ -1782,7 +1782,16 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
                                        language_mode());
   }
 
-  VisitClassLiteralProperties(expr, constructor, prototype);
+  // TODO(gsathya): Should this be a growable register list?
+  RegisterList static_class_field_initializer_args;
+  if (expr->static_fields_initializer() != nullptr) {
+    // Add +1 to account for the receiver.
+    static_class_field_initializer_args = register_allocator()->NewRegisterList(
+        1 + expr->computed_class_fields_count());
+  }
+  VisitClassLiteralProperties(expr, constructor, prototype,
+                              static_class_field_initializer_args);
+
   BuildClassLiteralNameProperty(expr, constructor);
   // TODO(gsathya): Run this after initializing class static fields.
   builder()->CallRuntime(Runtime::kToFastProperties, constructor);
@@ -1795,12 +1804,12 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
   }
 
   if (expr->static_fields_initializer() != nullptr) {
-    RegisterList args = register_allocator()->NewRegisterList(1);
     Register initializer = register_allocator()->NewRegister();
     VisitForRegisterValue(expr->static_fields_initializer(), initializer);
+    DCHECK_LE(1, static_class_field_initializer_args.register_count());
     builder()
-        ->MoveRegister(constructor, args[0])
-        .CallProperty(initializer, args,
+        ->MoveRegister(constructor, static_class_field_initializer_args[0])
+        .CallProperty(initializer, static_class_field_initializer_args,
                       feedback_index(feedback_spec()->AddCallICSlot()))
         .LoadAccumulatorWithRegister(constructor);
   }
@@ -1818,13 +1827,15 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
   }
 }
 
-void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
-                                                    Register constructor,
-                                                    Register prototype) {
+void BytecodeGenerator::VisitClassLiteralProperties(
+    ClassLiteral* expr, Register constructor, Register prototype,
+    RegisterList computed_class_fields) {
+  // 0th index is for the receiver.
+  int computed_class_fields_index = 1;
+
   RegisterAllocationScope register_scope(this);
   RegisterList args = register_allocator()->NewRegisterList(4);
   Register receiver = args[0], key = args[1], value = args[2], attr = args[3];
-
   bool attr_assigned = false;
   Register old_receiver = Register::invalid_value();
 
@@ -1852,6 +1863,13 @@ void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
           .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
           .CallRuntime(Runtime::kThrowStaticPrototypeError)
           .Bind(&done);
+    }
+
+    if (property->kind() == ClassLiteral::Property::FIELD) {
+      DCHECK(property->is_computed_name());
+      builder()->MoveRegister(
+          key, computed_class_fields[computed_class_fields_index++]);
+      continue;
     }
 
     VisitForRegisterValue(property->value(), value);
@@ -1910,10 +1928,18 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
   Register key = register_allocator()->NewRegister();
   Register value = register_allocator()->NewRegister();
 
-  // TODO(gsathya): Fix evaluation order for computed properties.
   for (int i = 0; i < expr->fields()->length(); i++) {
     ClassLiteral::Property* property = expr->fields()->at(i);
-    BuildLoadPropertyKey(property, key);
+
+    if (property->is_computed_name()) {
+      Variable* computed_name_var = property->computed_name_var();
+      DCHECK_NOT_NULL(computed_name_var);
+      BuildVariableLoad(computed_name_var, HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(key);
+    } else {
+      BuildLoadPropertyKey(property, key);
+    }
+
     DataPropertyInLiteralFlags flags = DataPropertyInLiteralFlag::kNoFlags;
     FeedbackSlot slot = feedback_spec()->AddStoreDataPropertyInLiteralICSlot();
 
