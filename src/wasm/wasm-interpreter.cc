@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <atomic>
 #include <type_traits>
 
 #include "src/wasm/wasm-interpreter.h"
@@ -778,6 +779,7 @@ class SideTable : public ZoneObject {
     for (BytecodeIterator i(code->orig_start, code->orig_end, &code->locals);
          i.has_next(); i.next()) {
       WasmOpcode opcode = i.current();
+      if (WasmOpcodes::IsPrefixOpcode(opcode)) opcode = i.prefixed_opcode();
       bool unreachable = control_stack.back().unreachable;
       if (unreachable) {
         TRACE("@%u: %s (is unreachable)\n", i.pc_offset(),
@@ -1516,6 +1518,77 @@ class ThreadImpl {
     return true;
   }
 
+  bool ExecuteAtomicOp(WasmOpcode opcode, Decoder* decoder,
+                       InterpreterCode* code, pc_t pc, int& len) {
+    WasmValue result;
+    switch (opcode) {
+#if V8_CC_GNU
+#define ATOMIC_BINOP_CASE(name, type, operation)                              \
+  case kExpr##name: {                                                         \
+    MemoryAccessOperand<Decoder::kNoValidate> operand(                        \
+        decoder, code->at(pc + 1), sizeof(type));                             \
+    volatile type val = Pop().to<uint32_t>();                                 \
+    volatile uint32_t index = Pop().to<uint32_t>();                           \
+    if (!BoundsCheck<type>(wasm_context_->mem_size, operand.offset, index)) { \
+      DoTrap(kTrapMemOutOfBounds, pc);                                        \
+      return false;                                                           \
+    }                                                                         \
+    byte* addr = wasm_context_->mem_start + operand.offset + index;           \
+    result = WasmValue(                                                       \
+        __##operation(reinterpret_cast<type*>(addr), val, __ATOMIC_SEQ_CST)); \
+    len = 2 + operand.length;                                                 \
+    break;                                                                    \
+  }
+#else
+#define ATOMIC_BINOP_CASE(name, type, operation)                              \
+  case kExpr##name: {                                                         \
+    MemoryAccessOperand<Decoder::kNoValidate> operand(                        \
+        decoder, code->at(pc + 1), sizeof(type));                             \
+    volatile type val = Pop().to<uint32_t>();                                 \
+    volatile uint32_t index = Pop().to<uint32_t>();                           \
+    if (!BoundsCheck<type>(wasm_context_->mem_size, operand.offset, index)) { \
+      DoTrap(kTrapMemOutOfBounds, pc);                                        \
+      return false;                                                           \
+    }                                                                         \
+    byte* addr = wasm_context_->mem_start + operand.offset + index;           \
+    result = WasmValue(                                                       \
+        std::operation(reinterpret_cast<std::atomic_##type*>(addr), val));    \
+    len = 2 + operand.length;                                                 \
+    break;                                                                    \
+  }
+#endif
+      ATOMIC_BINOP_CASE(I32AtomicAdd, uint32_t, atomic_fetch_add);
+      ATOMIC_BINOP_CASE(I32AtomicAdd8U, uint8_t, atomic_fetch_add);
+      ATOMIC_BINOP_CASE(I32AtomicAdd16U, uint16_t, atomic_fetch_add);
+      ATOMIC_BINOP_CASE(I32AtomicSub, uint32_t, atomic_fetch_sub);
+      ATOMIC_BINOP_CASE(I32AtomicSub8U, uint8_t, atomic_fetch_sub);
+      ATOMIC_BINOP_CASE(I32AtomicSub16U, uint16_t, atomic_fetch_sub);
+      ATOMIC_BINOP_CASE(I32AtomicAnd, uint32_t, atomic_fetch_and);
+      ATOMIC_BINOP_CASE(I32AtomicAnd8U, uint8_t, atomic_fetch_and);
+      ATOMIC_BINOP_CASE(I32AtomicAnd16U, uint16_t, atomic_fetch_and);
+      ATOMIC_BINOP_CASE(I32AtomicOr, uint32_t, atomic_fetch_or);
+      ATOMIC_BINOP_CASE(I32AtomicOr8U, uint8_t, atomic_fetch_or);
+      ATOMIC_BINOP_CASE(I32AtomicOr16U, uint16_t, atomic_fetch_or);
+      ATOMIC_BINOP_CASE(I32AtomicXor, uint32_t, atomic_fetch_xor);
+      ATOMIC_BINOP_CASE(I32AtomicXor8U, uint8_t, atomic_fetch_xor);
+      ATOMIC_BINOP_CASE(I32AtomicXor16U, uint16_t, atomic_fetch_xor);
+#if V8_CC_GNU
+      ATOMIC_BINOP_CASE(I32AtomicExchange, uint32_t, atomic_exchange_n);
+      ATOMIC_BINOP_CASE(I32AtomicExchange8U, uint8_t, atomic_exchange_n);
+      ATOMIC_BINOP_CASE(I32AtomicExchange16U, uint16_t, atomic_exchange_n);
+#else
+      ATOMIC_BINOP_CASE(I32AtomicExchange, uint32_t, atomic_exchange);
+      ATOMIC_BINOP_CASE(I32AtomicExchange8U, uint8_t, atomic_exchange);
+      ATOMIC_BINOP_CASE(I32AtomicExchange16U, uint16_t, atomic_exchange);
+#endif
+#undef ATOMIC_BINOP_CASE
+      default:
+        return false;
+    }
+    Push(result);
+    return true;
+  }
+
   // Check if our control stack (frames_) exceeds the limit. Trigger stack
   // overflow if it does, and unwinding the current frame.
   // Returns true if execution can continue, false if the current activation was
@@ -1567,8 +1640,12 @@ class ThreadImpl {
       // Do first check for a breakpoint, in order to set hit_break correctly.
       const char* skip = "        ";
       int len = 1;
-      byte opcode = code->start[pc];
+      uint32_t opcode = code->start[pc];
       byte orig = opcode;
+      if (WasmOpcodes::IsPrefixOpcode(static_cast<WasmOpcode>(opcode))) {
+        len++;
+        opcode = opcode << 8 | code->start[pc + 1];
+      }
       if (V8_UNLIKELY(opcode == kInternalBreakpoint)) {
         orig = code->orig_start[pc];
         if (SkipBreakpoint(code, pc)) {
@@ -1576,7 +1653,7 @@ class ThreadImpl {
           skip = "[skip]  ";
         } else {
           TRACE("@%-3zu: [break] %-24s:", pc,
-                WasmOpcodes::OpcodeName(static_cast<WasmOpcode>(orig)));
+                WasmOpcodes::OpcodeName(static_cast<WasmOpcode>(opcode)));
           TraceValueStack();
           TRACE("\n");
           hit_break = true;
@@ -1590,7 +1667,7 @@ class ThreadImpl {
 
       USE(skip);
       TRACE("@%-3zu: %s%-24s:", pc, skip,
-            WasmOpcodes::OpcodeName(static_cast<WasmOpcode>(orig)));
+            WasmOpcodes::OpcodeName(static_cast<WasmOpcode>(opcode)));
       TraceValueStack();
       TRACE("\n");
 
@@ -1969,6 +2046,14 @@ class ThreadImpl {
           Push(WasmValue(ExecuteI64ReinterpretF64(val)));
           break;
         }
+        case kAtomicPrefix: {
+          byte index = code->start[pc + 1];
+          WasmOpcode opcode =
+              static_cast<WasmOpcode>(kAtomicPrefix << 8 | index);
+          if (!ExecuteAtomicOp(opcode, &decoder, code, pc, len)) return;
+          break;
+        }
+
 #define EXECUTE_SIMPLE_BINOP(name, ctype, op)               \
   case kExpr##name: {                                       \
     WasmValue rval = Pop();                                 \
