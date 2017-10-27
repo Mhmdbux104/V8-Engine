@@ -1136,7 +1136,7 @@ void TurboAssembler::Push(Smi* source) {
     Push(Immediate(static_cast<int32_t>(smi)));
     return;
   }
-  int first_byte_set = base::bits::CountTrailingZeros64(smi) / 8;
+  int first_byte_set = base::bits::CountTrailingZeros(smi) / 8;
   int last_byte_set = (63 - base::bits::CountLeadingZeros64(smi)) / 8;
   if (first_byte_set == last_byte_set && kPointerSize == kInt64Size) {
     // This sequence has only 7 bytes, compared to the 12 bytes below.
@@ -1185,8 +1185,8 @@ void TurboAssembler::Move(XMMRegister dst, uint64_t src) {
   if (src == 0) {
     Xorpd(dst, dst);
   } else {
-    unsigned nlz = base::bits::CountLeadingZeros64(src);
-    unsigned ntz = base::bits::CountTrailingZeros64(src);
+    unsigned nlz = base::bits::CountLeadingZeros(src);
+    unsigned ntz = base::bits::CountTrailingZeros(src);
     unsigned pop = base::bits::CountPopulation(src);
     DCHECK_NE(0u, pop);
     if (pop == 64) {
