@@ -81,7 +81,7 @@ class MozillaTestSuite(testsuite.TestSuite):
             tests.append(case)
     return tests
 
-  def GetFlagsForTestCase(self, testcase, context):
+  def GetParametersForTestCase(self, testcase, context):
     result = []
     result += context.mode_flags
     result += ["--expose-gc"]

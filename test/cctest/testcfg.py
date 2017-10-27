@@ -61,7 +61,7 @@ class CcTestSuite(testsuite.TestSuite):
     tests.sort(key=lambda t: t.path)
     return tests
 
-  def GetFlagsForTestCase(self, testcase, context):
+  def GetParametersForTestCase(self, testcase, context):
     testname = testcase.path.split(os.path.sep)[-1]
     return (testcase.flags + [testcase.path] + context.mode_flags)
 

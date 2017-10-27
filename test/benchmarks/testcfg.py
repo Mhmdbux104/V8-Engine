@@ -117,7 +117,7 @@ class BenchmarksTestSuite(testsuite.TestSuite):
       tests.append(testcase.TestCase(self, test))
     return tests
 
-  def GetFlagsForTestCase(self, testcase, context):
+  def GetParametersForTestCase(self, testcase, context):
     result = []
     result += context.mode_flags
     if testcase.path.startswith("kraken"):

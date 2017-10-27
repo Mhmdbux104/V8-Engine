@@ -18,7 +18,7 @@ class MkGrokdump(testsuite.TestSuite):
     test = testcase.TestCase(self, self.shell())
     return [test]
 
-  def GetFlagsForTestCase(self, testcase, context):
+  def GetParametersForTestCase(self, testcase, context):
     return []
 
   def IsFailureOutput(self, testcase):
