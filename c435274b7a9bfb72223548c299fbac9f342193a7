@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "59d56799_6589e8cc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-10-27T23:46:05Z",
+      "side": 1,
+      "message": "Err, the example should be \n\n  var y \u003d \u0027y\u0027;\n  class X {\n    static x \u003d 1;\n    static [y] \u003d 1;\n  }\n\n\n(Instance (non-static) computed field names are also computed at class evaluation time, but I haven\u0027t implemented them yet..)",
+      "parentUuid": "1cd67959_1747f68a",
+      "range": {
+        "startLine": 1834,
+        "startChar": 6,
+        "endLine": 1834,
+        "endChar": 33
+      },
+      "revId": "c435274b7a9bfb72223548c299fbac9f342193a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b4c5067_4b28b555",
         "filename": "test/mjsunit/harmony/public-class-fields.js",
         "patchSetId": 7
