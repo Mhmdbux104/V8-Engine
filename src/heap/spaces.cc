@@ -416,11 +416,11 @@ bool MemoryAllocator::CanFreeMemoryChunk(MemoryChunk* chunk) {
 
 bool MemoryAllocator::CommitMemory(Address base, size_t size,
                                    Executability executable) {
-  if (!base::OS::CommitRegion(base, size, executable == EXECUTABLE)) {
-    return false;
+  if (base::OS::CommitRegion(base, size, executable == EXECUTABLE)) {
+    UpdateAllocatedSpaceLimits(base, base + size);
+    return true;
   }
-  UpdateAllocatedSpaceLimits(base, base + size);
-  return true;
+  return false;
 }
 
 void MemoryAllocator::FreeMemory(VirtualMemory* reservation,
@@ -445,9 +445,7 @@ void MemoryAllocator::FreeMemory(Address base, size_t size,
     code_range()->FreeRawMemory(base, size);
   } else {
     DCHECK(executable == NOT_EXECUTABLE || !code_range()->valid());
-    bool result = base::OS::ReleaseRegion(base, size);
-    USE(result);
-    DCHECK(result);
+    CHECK(base::OS::ReleaseRegion(base, size));
   }
 }
 
@@ -1155,9 +1153,11 @@ bool MemoryAllocator::CommitBlock(Address start, size_t size,
 
 
 bool MemoryAllocator::UncommitBlock(Address start, size_t size) {
-  if (!base::OS::UncommitRegion(start, size)) return false;
-  isolate_->counters()->memory_allocated()->Decrement(static_cast<int>(size));
-  return true;
+  if (base::OS::UncommitRegion(start, size)) {
+    isolate_->counters()->memory_allocated()->Decrement(static_cast<int>(size));
+    return true;
+  }
+  return false;
 }
 
 
@@ -1210,29 +1210,24 @@ intptr_t MemoryAllocator::GetCommitPageSize() {
 bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
                                              size_t commit_size,
                                              size_t reserved_size) {
+  const bool kExecutable = true;
+  const bool kNotExecutable = false;
   // Commit page header (not executable).
   Address header = start;
-  size_t header_size = CodePageGuardStartOffset();
-  if (vm->Commit(header, header_size, false)) {
-    // Create guard page after the header.
-    if (vm->Guard(start + CodePageGuardStartOffset())) {
-      // Commit page body (executable).
-      Address body = start + CodePageAreaStartOffset();
-      size_t body_size = commit_size - CodePageGuardStartOffset();
-      if (vm->Commit(body, body_size, true)) {
-        // Create guard page before the end.
-        if (vm->Guard(start + reserved_size - CodePageGuardSize())) {
-          UpdateAllocatedSpaceLimits(start, start + CodePageAreaStartOffset() +
-                                                commit_size -
-                                                CodePageGuardStartOffset());
-          return true;
-        }
-        vm->Uncommit(body, body_size);
-      }
-    }
-    vm->Uncommit(header, header_size);
-  }
-  return false;
+  size_t const header_size = CodePageGuardStartOffset();
+  vm->Commit(header, header_size, kNotExecutable);
+  // Create guard page after the header.
+  vm->Guard(start + header_size);
+  // Commit page body (executable).
+  Address body = start + CodePageAreaStartOffset();
+  size_t body_size = commit_size - CodePageGuardStartOffset();
+  vm->Commit(body, body_size, kExecutable);
+  // Create guard page before the end.
+  vm->Guard(start + reserved_size - CodePageGuardSize());
+  UpdateAllocatedSpaceLimits(start, start + CodePageAreaStartOffset() +
+                                        commit_size -
+                                        CodePageGuardStartOffset());
+  return true;
 }
 
 
