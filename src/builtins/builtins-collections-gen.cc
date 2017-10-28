@@ -13,6 +13,65 @@ namespace v8 {
 namespace internal {
 
 using compiler::Node;
+template <class T>
+using TNode = compiler::TNode<T>;
+
+namespace {
+
+// Load the identity hash of a JS Receciver.
+TNode<IntPtrT> LoadJSReceiverIdentityHash(
+    CodeStubAssembler* a, compiler::SloppyTNode<Object> receiver) {
+  compiler::TypedCodeAssemblerVariable<IntPtrT> var_hash(a);
+  CodeStubAssembler::Label done(a), if_smi(a), if_property_array(a),
+      if_property_dictionary(a), if_fixed_array(a);
+
+  TNode<Object> properties_or_hash =
+      a->LoadObjectField(TNode<HeapObject>::UncheckedCast(receiver),
+                         JSReceiver::kPropertiesOrHashOffset);
+  a->GotoIf(a->TaggedIsSmi(properties_or_hash), &if_smi);
+
+  TNode<HeapObject> properties =
+      TNode<HeapObject>::UncheckedCast(properties_or_hash);
+  TNode<Int32T> properties_instance_type = a->LoadInstanceType(properties);
+
+  a->GotoIf(a->InstanceTypeEqual(properties_instance_type, PROPERTY_ARRAY_TYPE),
+            &if_property_array);
+  a->Branch(a->InstanceTypeEqual(properties_instance_type, HASH_TABLE_TYPE),
+            &if_property_dictionary, &if_fixed_array);
+
+  a->BIND(&if_fixed_array);
+  {
+    var_hash = a->IntPtrConstant(PropertyArray::kNoHashSentinel);
+    a->Goto(&done);
+  }
+
+  a->BIND(&if_smi);
+  {
+    var_hash = a->SmiUntag(TNode<Smi>::UncheckedCast(properties_or_hash));
+    a->Goto(&done);
+  }
+
+  a->BIND(&if_property_array);
+  {
+    TNode<IntPtrT> length_and_hash = a->LoadAndUntagObjectField(
+        properties, PropertyArray::kLengthAndHashOffset);
+    var_hash = TNode<IntPtrT>::UncheckedCast(
+        a->DecodeWord<PropertyArray::HashField>(length_and_hash));
+    a->Goto(&done);
+  }
+
+  a->BIND(&if_property_dictionary);
+  {
+    var_hash = a->SmiUntag(
+        a->LoadFixedArrayElement(properties, NameDictionary::kObjectHashIndex));
+    a->Goto(&done);
+  }
+
+  a->BIND(&done);
+  return var_hash;
+}
+
+}  // namespace
 
 class CollectionsBuiltinsAssembler : public CodeStubAssembler {
  public:
@@ -29,7 +88,6 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
   Node* AllocateJSCollectionIterator(Node* context, int map_index,
                                      Node* collection);
 
-  Node* GetExistingHashForReceiver(Node* const receiver);
   Node* GetHash(Node* const key);
   Node* CallGetHashRaw(Node* const key);
   Node* CallGetOrCreateHashRaw(Node* const key);
@@ -472,52 +530,6 @@ Node* CollectionsBuiltinsAssembler::CallGetHashRaw(Node* const key) {
   return SmiUntag(result);
 }
 
-Node* CollectionsBuiltinsAssembler::GetExistingHashForReceiver(
-    Node* const receiver) {
-  VARIABLE(var_hash, MachineType::PointerRepresentation());
-  Label done(this), if_smi(this), if_property_array(this),
-      if_property_dictionary(this), if_fixed_array(this);
-
-  Node* properties_or_hash =
-      LoadObjectField(receiver, JSReceiver::kPropertiesOrHashOffset);
-  GotoIf(TaggedIsSmi(properties_or_hash), &if_smi);
-  Node* properties_instance_type = LoadInstanceType(properties_or_hash);
-  GotoIf(InstanceTypeEqual(properties_instance_type, PROPERTY_ARRAY_TYPE),
-         &if_property_array);
-  Branch(InstanceTypeEqual(properties_instance_type, HASH_TABLE_TYPE),
-         &if_property_dictionary, &if_fixed_array);
-
-  BIND(&if_fixed_array);
-  {
-    var_hash.Bind(IntPtrConstant(PropertyArray::kNoHashSentinel));
-    Goto(&done);
-  }
-
-  BIND(&if_smi);
-  {
-    var_hash.Bind(SmiToWord(properties_or_hash));
-    Goto(&done);
-  }
-
-  BIND(&if_property_array);
-  {
-    Node* length_and_hash = LoadAndUntagObjectField(
-        properties_or_hash, PropertyArray::kLengthAndHashOffset);
-    var_hash.Bind(DecodeWord<PropertyArray::HashField>(length_and_hash));
-    Goto(&done);
-  }
-
-  BIND(&if_property_dictionary);
-  {
-    var_hash.Bind(SmiToWord(LoadFixedArrayElement(
-        properties_or_hash, NameDictionary::kObjectHashIndex)));
-    Goto(&done);
-  }
-
-  BIND(&done);
-  return var_hash.value();
-}
-
 Node* CollectionsBuiltinsAssembler::GetHash(Node* const key) {
   VARIABLE(var_hash, MachineType::PointerRepresentation());
   Label if_receiver(this), if_other(this), done(this);
@@ -525,7 +537,7 @@ Node* CollectionsBuiltinsAssembler::GetHash(Node* const key) {
 
   BIND(&if_receiver);
   {
-    var_hash.Bind(GetExistingHashForReceiver(key));
+    var_hash.Bind(LoadJSReceiverIdentityHash(this, key));
     Goto(&done);
   }
 
@@ -1754,54 +1766,150 @@ TF_BUILTIN(FindOrderedHashMapEntry, CollectionsBuiltinsAssembler) {
   Return(SmiConstant(-1));
 }
 
-TF_BUILTIN(WeakMapLookupHashIndex, CollectionsBuiltinsAssembler) {
-  Node* const table = Parameter(Descriptor::kTable);
-  Node* const key = Parameter(Descriptor::kKey);
+class WeakCollectionsBuiltinsAssembler : public CodeStubAssembler {
+ public:
+  explicit WeakCollectionsBuiltinsAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
 
-  Label if_found(this), if_not_found(this);
+ protected:
+  void AddEntry(TNode<Object> table, TNode<IntPtrT> key_index,
+                TNode<Object> key, TNode<Object> value,
+                TNode<IntPtrT> number_of_elements);
 
-  Node* const capacity =
-      SmiUntag(LoadFixedArrayElement(table, WeakHashTable::kCapacityIndex));
-  Node* const mask = IntPtrSub(capacity, IntPtrConstant(1));
+  // Generates and sets the identity for a JS Receciver.
+  TNode<Smi> CreateIdentityHash(TNode<Object> receiver);
 
-  Node* const hash = GetHash(key);
+  // Builds code that finds the ObjectHashTable entry for a {key} using the
+  // comparison code generated by {key_compare}. The code returns with key index
+  // if the key is found. The key index is returned (instead of the entry
+  // index), as it is assumed the calling code will need access the key and/or
+  // value. It is faster to calculate the value index from the key index (see
+  // ValueIndexFromKeyIndex()).
+  typedef std::function<void(TNode<Object> entry_key, Label* if_same)>
+      KeyComparator;
+  TNode<IntPtrT> FindKeyIndex(TNode<Object> table,
+                              TNode<IntPtrT> first_probe_entry,
+                              TNode<IntPtrT> entry_mask,
+                              const KeyComparator& key_compare);
 
-  GotoIf(WordEqual(hash, IntPtrConstant(0)), &if_not_found);
+  TNode<Word32T> InsufficientCapacityToAdd(TNode<IntPtrT> table_capacity,
+                                           TNode<IntPtrT> number_of_elements,
+                                           TNode<IntPtrT> number_of_deleted);
+  TNode<IntPtrT> KeyIndexFromEntry(TNode<IntPtrT> entry);
+  TNode<IntPtrT> ValueIndexFromKeyIndex(TNode<IntPtrT> key_index);
+};
 
-  // See HashTable::FirstProbe().
-  Node* entry = WordAnd(hash, mask);
+void WeakCollectionsBuiltinsAssembler::AddEntry(
+    TNode<Object> table, TNode<IntPtrT> key_index, TNode<Object> key,
+    TNode<Object> value, TNode<IntPtrT> number_of_elements) {
+  TNode<IntPtrT> value_index = ValueIndexFromKeyIndex(key_index);
+  StoreFixedArrayElement(table, key_index, key);
+  StoreFixedArrayElement(table, value_index, value);
 
-  VARIABLE(var_count, MachineType::PointerRepresentation(), IntPtrConstant(0));
-  VARIABLE(var_entry, MachineType::PointerRepresentation(), entry);
+  StoreFixedArrayElement(table, ObjectHashTable::kNumberOfElementsIndex,
+                         SmiFromWord(number_of_elements));
+}
+
+TNode<Smi> WeakCollectionsBuiltinsAssembler::CreateIdentityHash(
+    TNode<Object> key) {
+  TNode<ExternalReference> function_addr = ExternalConstant(
+      ExternalReference::jsreceiver_create_identity_hash(isolate()));
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
+  MachineType type_ptr = MachineType::Pointer();
+  MachineType type_tagged = MachineType::AnyTagged();
+
+  return CAST(CallCFunction2(type_tagged, type_ptr, type_tagged, function_addr,
+                             isolate_ptr, key));
+}
+
+TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
+    TNode<Object> table, TNode<IntPtrT> first_probe_entry,
+    TNode<IntPtrT> entry_mask, const KeyComparator& key_compare) {
+  TVARIABLE(IntPtrT, var_entry, first_probe_entry);
+
+  TVARIABLE(IntPtrT, var_count, IntPtrConstant(0));
+
   Variable* loop_vars[] = {&var_count, &var_entry};
-  Label loop(this, arraysize(loop_vars), loop_vars);
+  Label loop(this, arraysize(loop_vars), loop_vars), if_found(this);
   Goto(&loop);
   BIND(&loop);
-  Node* index;
+  TNode<IntPtrT> key_index;
   {
-    Node* entry = var_entry.value();
+    key_index = KeyIndexFromEntry(var_entry);
+    TNode<Object> entry_key = CAST(LoadFixedArrayElement(table, key_index));
 
-    index = IntPtrMul(entry, IntPtrConstant(WeakHashTable::kEntrySize));
-    index =
-        IntPtrAdd(index, IntPtrConstant(WeakHashTable::kElementsStartIndex));
+    key_compare(entry_key, &if_found);
 
-    Node* current = LoadFixedArrayElement(table, index);
-    GotoIf(IsUndefined(current), &if_not_found);
-    GotoIf(WordEqual(current, key), &if_found);
-
-    // See HashTable::NextProbe().
     Increment(&var_count);
-    entry = WordAnd(IntPtrAdd(entry, var_count.value()), mask);
-
-    var_entry.Bind(entry);
+    var_entry = WordAnd(IntPtrAdd(UncheckedCast<IntPtrT>(var_entry),
+                                  UncheckedCast<IntPtrT>(var_count)),
+                        entry_mask);
     Goto(&loop);
   }
 
-  BIND(&if_not_found);
-  Return(SmiConstant(-1));
-
   BIND(&if_found);
-  Return(SmiTag(Signed(IntPtrAdd(index, IntPtrConstant(1)))));
+  return key_index;
+}
+
+TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::KeyIndexFromEntry(
+    TNode<IntPtrT> entry) {
+  // (entry * kEntrySize) + kElementsStartIndex + kEntryKeyIndex
+  return IntPtrAdd(
+      IntPtrAdd(IntPtrMul(entry, IntPtrConstant(ObjectHashTable::kEntrySize)),
+                IntPtrConstant(ObjectHashTable::kElementsStartIndex)),
+      IntPtrConstant(ObjectHashTable::kEntryKeyIndex));
+}
+
+TNode<Word32T> WeakCollectionsBuiltinsAssembler::InsufficientCapacityToAdd(
+    TNode<IntPtrT> table_capacity, TNode<IntPtrT> number_of_elements,
+    TNode<IntPtrT> number_of_deleted) {
+  // The negative form of HashTable::HasSufficientCapacityToAdd().
+  return Word32Or(
+      IntPtrGreaterThanOrEqual(number_of_elements, table_capacity),
+      Word32Or(IntPtrGreaterThan(
+                   number_of_deleted,
+                   WordShr(IntPtrSub(table_capacity, number_of_elements), 1)),
+               IntPtrGreaterThan(IntPtrAdd(number_of_elements,
+                                           WordShr(number_of_elements, 1)),
+                                 table_capacity)));
+}
+
+TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::ValueIndexFromKeyIndex(
+    TNode<IntPtrT> key_index) {
+  return IntPtrAdd(key_index,
+                   IntPtrConstant(ObjectHashTableShape::kEntryValueIndex -
+                                  ObjectHashTable::kEntryKeyIndex));
+}
+
+TF_BUILTIN(WeakMapLookupHashIndex, WeakCollectionsBuiltinsAssembler) {
+  TNode<Object> table = CAST(Parameter(Descriptor::kTable));
+  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+
+  Label if_doesnt_exist(this);
+
+  // See HashTable::FirstProbe().
+  TNode<IntPtrT> table_capacity =
+      SmiUntag(LoadFixedArrayElement(table, ObjectHashTable::kCapacityIndex));
+  TNode<IntPtrT> entry_mask = IntPtrSub(table_capacity, IntPtrConstant(1));
+  TNode<IntPtrT> hash = LoadJSReceiverIdentityHash(this, key);
+  GotoIf(IntPtrEqual(hash, IntPtrConstant(PropertyArray::kNoHashSentinel)),
+         &if_doesnt_exist);
+  TNode<IntPtrT> first_probe_entry = WordAnd(hash, entry_mask);
+
+  // See HashTable::FindEntry().
+  TNode<IntPtrT> existing_key_index =
+      FindKeyIndex(table, first_probe_entry, entry_mask,
+                   [&](TNode<Object> entry_key, Label* if_same) {
+                     GotoIf(IsUndefined(entry_key), &if_doesnt_exist);
+                     GotoIf(WordEqual(entry_key, key), if_same);
+                   });
+
+  Return(SmiTag(Signed(ValueIndexFromKeyIndex(existing_key_index))));
+
+  BIND(&if_doesnt_exist);
+  Return(SmiConstant(-1));
 }
 
 TF_BUILTIN(WeakMapGet, CollectionsBuiltinsAssembler) {
@@ -1854,6 +1962,133 @@ TF_BUILTIN(WeakMapHas, CollectionsBuiltinsAssembler) {
 
   BIND(&return_false);
   Return(FalseConstant());
+}
+
+// Helper that sets the key and value to the backing store (ObjectHashTable) of
+// a WeakMap or WeakSet.
+TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> collection = CAST(Parameter(Descriptor::kCollection));
+  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+
+  Label done(this), call_runtime(this), if_existing_hash(this),
+      if_no_existing_hash(this), if_doesnt_exist(this);
+
+  TNode<Object> table =
+      LoadObjectField(CAST(collection), JSWeakCollection::kTableOffset);
+
+  // See HashTable::FirstProbe().
+  TNode<IntPtrT> table_capacity =
+      SmiUntag(LoadFixedArrayElement(table, ObjectHashTable::kCapacityIndex));
+  TNode<IntPtrT> entry_mask = IntPtrSub(table_capacity, IntPtrConstant(1));
+
+  TVARIABLE(IntPtrT, var_hash, LoadJSReceiverIdentityHash(this, key));
+  TVARIABLE(IntPtrT, var_first_probe_entry);
+  Branch(IntPtrEqual(var_hash, IntPtrConstant(PropertyArray::kNoHashSentinel)),
+         &if_no_existing_hash, &if_existing_hash);
+  BIND(&if_existing_hash);
+  {
+    // See HashTable::FindEntry().
+    var_first_probe_entry = WordAnd(var_hash, entry_mask);
+    TNode<IntPtrT> existing_key_index =
+        FindKeyIndex(table, var_first_probe_entry, entry_mask,
+                     [&](TNode<Object> entry_key, Label* if_same) {
+                       GotoIf(IsUndefined(entry_key), &if_doesnt_exist);
+                       GotoIf(WordEqual(entry_key, key), if_same);
+                     });
+
+    StoreFixedArrayElement(table, ValueIndexFromKeyIndex(existing_key_index),
+                           value);
+    Goto(&done);
+  }
+  BIND(&if_no_existing_hash);
+  {
+    var_hash = SmiUntag(CreateIdentityHash(key));
+    var_first_probe_entry = WordAnd(var_hash, entry_mask);
+    Goto(&if_doesnt_exist);
+  }
+  BIND(&if_doesnt_exist);
+  {
+    TNode<IntPtrT> number_of_elements =
+        IntPtrAdd(IntPtrConstant(1),
+                  SmiUntag(LoadFixedArrayElement(
+                      table, ObjectHashTable::kNumberOfElementsIndex)));
+    TNode<IntPtrT> number_of_deleted = SmiUntag(LoadFixedArrayElement(
+        table, ObjectHashTable::kNumberOfDeletedElementsIndex));
+
+    // TODO(pwong): Port HashTable's Rehash() and EnsureCapacity() to CSA.
+    GotoIf(Word32Or(
+               // Rely on runtime to rehash if more than 33% of the entries are
+               // deleted entries.
+               IntPtrGreaterThanOrEqual(WordShl(number_of_deleted, 1),
+                                        number_of_elements),
+               // Rely on runtime to ensure capacity of the table if current
+               // is insufficient capacity.
+               InsufficientCapacityToAdd(table_capacity, number_of_elements,
+                                         number_of_deleted)),
+           &call_runtime);
+
+    // See HashTable::FindInsertionEntry().
+    TNode<IntPtrT> insertion_key_index = FindKeyIndex(
+        table, var_first_probe_entry, entry_mask,
+        [&](TNode<Object> entry_key, Label* if_same) {
+          // See BaseShape::IsLive().
+          GotoIf(Word32Or(IsTheHole(entry_key), IsUndefined(entry_key)),
+                 if_same);
+        });
+
+    // See HashTable::FindInsertionEntry().
+    AddEntry(table, insertion_key_index, key, value, number_of_elements);
+    Goto(&done);
+  }
+  BIND(&call_runtime);
+  {
+    CallRuntime(Runtime::kWeakCollectionSet, context, collection, key, value,
+                SmiTag(var_hash));
+    Goto(&done);
+  }
+  BIND(&done);
+  Return(collection);
+}
+
+TF_BUILTIN(WeakMapPrototypeSet, CodeStubAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+
+  ThrowIfNotInstanceType(context, receiver, JS_WEAK_MAP_TYPE,
+                         "WeakMap.prototype.set");
+
+  Label throw_invalid_key(this);
+  GotoIf(TaggedIsSmi(key), &throw_invalid_key);
+  GotoIfNot(IsJSReceiver(key), &throw_invalid_key);
+
+  Return(
+      CallBuiltin(Builtins::kWeakCollectionSet, context, receiver, key, value));
+
+  BIND(&throw_invalid_key);
+  ThrowTypeError(context, MessageTemplate::kInvalidWeakMapKey, key);
+}
+
+TF_BUILTIN(WeakSetPrototypeAdd, CodeStubAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+
+  ThrowIfNotInstanceType(context, receiver, JS_WEAK_SET_TYPE,
+                         "WeakSet.prototype.add");
+
+  Label throw_invalid_value(this);
+  GotoIf(TaggedIsSmi(value), &throw_invalid_value);
+  GotoIfNot(IsJSReceiver(value), &throw_invalid_value);
+
+  Return(CallBuiltin(Builtins::kWeakCollectionSet, context, receiver, value,
+                     TrueConstant()));
+
+  BIND(&throw_invalid_value);
+  ThrowTypeError(context, MessageTemplate::kInvalidWeakSetValue, value);
 }
 
 TF_BUILTIN(WeakSetHas, CollectionsBuiltinsAssembler) {
