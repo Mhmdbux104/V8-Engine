@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b2f3f6ce_d9c8c0e3",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-10-28T00:29:31Z",
+      "side": 1,
+      "message": "The difference is small, but I prefer the approach as implemented for the reasons given (a little less code, a little less memory, a little more speed).",
+      "parentUuid": "14fae01a_b577a1f5",
+      "revId": "2be380a6d9c1a1ab93182e5d90803f10cd112370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f870bc0_c46d4bb9",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
