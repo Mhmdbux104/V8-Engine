@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e0dbc07_58c50783",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-10-28T16:07:10Z",
+      "side": 0,
+      "message": "This method should be the implementation for CommitPageSize. I\u0027ve moved the code there and DCHECK that it\u0027s 4096.",
+      "range": {
+        "startLine": 681,
+        "startChar": 14,
+        "endLine": 681,
+        "endChar": 25
+      },
+      "revId": "317cf32131bbb73c30faa25fc6923a38c874e081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
