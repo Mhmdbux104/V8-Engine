@@ -1488,6 +1488,8 @@
         'wasm/wasm-opcodes.h',
         'wasm/wasm-result.cc',
         'wasm/wasm-result.h',
+        'wasm/wasm-serialization.cc',
+        'wasm/wasm-serialization.h',
         'wasm/wasm-text.cc',
         'wasm/wasm-text.h',
         'wasm/wasm-value.h',

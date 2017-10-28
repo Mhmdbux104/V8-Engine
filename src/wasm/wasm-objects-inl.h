@@ -130,7 +130,7 @@ FORWARD_SHARED(bool, is_asm_js)
   WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, obj->Is##TYPE(), private)
 
 #define WCM_WASM_OBJECT(TYPE, NAME) \
-  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), private)
+  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), public)
 
 #define WCM_SMALL_CONST_NUMBER(TYPE, NAME)                 \
   TYPE WasmCompiledModule::NAME() const {                  \
@@ -166,11 +166,6 @@ bool WasmTableObject::has_maximum_length() {
 }
 
 bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
-
-void WasmCompiledModule::ReplaceCodeTableForTesting(
-    Handle<FixedArray> testing_table) {
-  set_code_table(testing_table);
-}
 
 #include "src/objects/object-macros-undef.h"
 
