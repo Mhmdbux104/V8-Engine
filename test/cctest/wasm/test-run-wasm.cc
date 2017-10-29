@@ -1038,7 +1038,6 @@ WASM_EXEC_TEST(F32ReinterpretI32) {
 
   BUILD(r, WASM_I32_REINTERPRET_F32(
                WASM_LOAD_MEM(MachineType::Float32(), WASM_ZERO)));
-
   FOR_INT32_INPUTS(i) {
     int32_t expected = *i;
     r.builder().WriteMemory(&memory[0], expected);

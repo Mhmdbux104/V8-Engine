@@ -2819,7 +2819,7 @@ bool Heap::CanMoveObjectStart(HeapObject* object) {
   return Page::FromAddress(address)->SweepingDone();
 }
 
-bool Heap::IsImmovable(HeapObject* object) {
+bool Heap::IsImmovable(const HeapObject* object) {
   MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
   return chunk->NeverEvacuate() || chunk->owner()->identity() == LO_SPACE;
 }

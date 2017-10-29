@@ -2488,7 +2488,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     __ Move(cp, Smi::kZero);
     __ CallRuntime(Runtime::kWasmCompileLazy);
     // Store returned instruction start in r8.
-    __ add(r8, r0, Operand(Code::kHeaderSize - kHeapObjectTag));
+    __ ldr(r8, FieldMemOperand(r0, Foreign::kForeignAddressOffset));
 
     // Restore registers.
     __ vldm(ia_w, sp, lowest_fp_reg, highest_fp_reg);
