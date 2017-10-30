@@ -3282,9 +3282,9 @@ class FixedTypedArray: public FixedTypedArrayBase {
 
   DECL_CAST(FixedTypedArray<Traits>)
 
-  inline ElementType get_scalar(int index);
-  static inline Handle<Object> get(FixedTypedArray* array, int index);
-  inline void set(int index, ElementType value);
+  inline ElementType get_scalar(uint32_t index);
+  static inline Handle<Object> get(FixedTypedArray* array, uint32_t index);
+  inline void set(uint32_t index, ElementType value);
 
   static inline ElementType from(int value);
   static inline ElementType from(uint32_t value);

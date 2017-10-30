@@ -2804,8 +2804,9 @@ double Float64ArrayTraits::defaultValue() {
 }
 
 template <class Traits>
-typename Traits::ElementType FixedTypedArray<Traits>::get_scalar(int index) {
-  DCHECK((index >= 0) && (index < this->length()));
+typename Traits::ElementType FixedTypedArray<Traits>::get_scalar(
+    uint32_t index) {
+  DCHECK(index < static_cast<uint32_t>(this->length()));
   // The JavaScript memory model allows for racy reads and writes to a
   // SharedArrayBuffer's backing store, which will always be a FixedTypedArray.
   // ThreadSanitizer will catch these racy accesses and warn about them, so we
@@ -2821,10 +2822,9 @@ typename Traits::ElementType FixedTypedArray<Traits>::get_scalar(int index) {
   return result;
 }
 
-
 template <class Traits>
-void FixedTypedArray<Traits>::set(int index, ElementType value) {
-  CHECK((index >= 0) && (index < this->length()));
+void FixedTypedArray<Traits>::set(uint32_t index, ElementType value) {
+  CHECK(index < static_cast<uint32_t>(this->length()));
   // See the comment in FixedTypedArray<Traits>::get_scalar.
   auto* ptr = reinterpret_cast<ElementType*>(DataPtr());
   TSAN_ANNOTATE_IGNORE_WRITES_BEGIN;
@@ -2882,7 +2882,7 @@ inline double FixedTypedArray<Float64ArrayTraits>::from(double value) {
 
 template <class Traits>
 Handle<Object> FixedTypedArray<Traits>::get(FixedTypedArray<Traits>* array,
-                                            int index) {
+                                            uint32_t index) {
   return Traits::ToHandle(array->GetIsolate(), array->get_scalar(index));
 }
 
