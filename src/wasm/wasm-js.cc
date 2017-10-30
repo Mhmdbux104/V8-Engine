@@ -777,7 +777,7 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
     // object needs to be detached. Setup a new buffer with the same backing
     // store, detach the old buffer, and do not free backing store memory.
     bool free_memory = delta_size != 0 && !old_buffer->has_guard_region();
-    if ((!free_memory && old_size != 0) || new_size64 == 0) {
+    if (delta_size == 0) {
       i::WasmMemoryObject::SetupNewBufferWithSameBackingStore(
           i_isolate, receiver, static_cast<uint32_t>(new_size64));
     }
