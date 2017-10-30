@@ -1,0 +1,7 @@
+*%(basename)s:3: Error: boom
+    throw new Error('boom');
+    ^
+Error: boom
+    at *%(basename)s:3:11
+    at *%(basename)s:4:5
+    at *%(basename)s:6:3
