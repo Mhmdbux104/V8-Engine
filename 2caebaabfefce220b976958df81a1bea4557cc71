@@ -16,6 +16,24 @@
       "revId": "2caebaabfefce220b976958df81a1bea4557cc71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c6c210_0893be5b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3713,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-30T17:47:48Z",
+      "side": 1,
+      "message": "Supplied my own intuition through an offline discussion with Sathya: this is analogous to the usage in ParseAssignmentExpression.",
+      "parentUuid": "f80cf386_89021ad0",
+      "revId": "2caebaabfefce220b976958df81a1bea4557cc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
