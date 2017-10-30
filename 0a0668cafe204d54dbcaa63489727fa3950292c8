@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7b810cbe_34c51c50",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-30T11:47:36Z",
+      "side": 1,
+      "message": "Since we only return the data once, why copy it? The original string is already copied to an internal buffer in the constructor. Perhaps we should just pass on the buffer to the caller and stoping owning it here...",
+      "range": {
+        "startLine": 521,
+        "startChar": 4,
+        "endLine": 521,
+        "endChar": 61
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b013c98f_c0c76c3e",
         "filename": "src/d8.cc",
         "patchSetId": 7
@@ -18,6 +41,29 @@
         "startChar": 0,
         "endLine": 524,
         "endChar": 15
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0977ba4b_c2fd2718",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-30T11:47:36Z",
+      "side": 1,
+      "message": "Isn\u0027t this called on the main thread? Or are we just testing streaming script in the background here? If the latter, then perhaps a better name for the class would be BackgroundStreamingThread.",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 38
       },
       "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
