@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56a08e7e_fbcae8db",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-30T09:19:10Z",
+      "side": 1,
+      "message": "When do you plan to enable stores as well? At the moment all loads should just return 0, which does not seem useful to me.",
+      "revId": "ca6d6d86854af5c771dc99c4001139cfa9fd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9f10ce_a19dc82c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-30T09:19:10Z",
+      "side": 1,
+      "message": "Why is grow-memory difficult? Isn\u0027t it just like kExprI32Clz, it takes an integer as parameter and returns an integer?",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "ca6d6d86854af5c771dc99c4001139cfa9fd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
