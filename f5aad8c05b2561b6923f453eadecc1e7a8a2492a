@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "e746d8c0_d691c71f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2017-10-30T14:31:22Z",
+      "side": 1,
+      "message": "Maybe also point out that all tasks posted to a given TaskRunner instance will be run in sequence, and that Post{Delayed,}Task may be called from any thread.",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "f5aad8c05b2561b6923f453eadecc1e7a8a2492a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9644f47a_1701a3d3",
         "filename": "include/v8-platform.h",
         "patchSetId": 7
