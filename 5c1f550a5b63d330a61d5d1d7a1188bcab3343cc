@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a87a821_882174d3",
+        "filename": "src/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2017-10-30T13:31:22Z",
+      "side": 1,
+      "message": "This has to be moved because V8_OS_AIX is defined in v8config.h (included by v8.h)",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "5c1f550a5b63d330a61d5d1d7a1188bcab3343cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
