@@ -534,8 +534,10 @@ void MarkCompactCollector::CollectGarbage() {
   RecordObjectStats();
 
   StartSweepSpaces();
+  printf("StartSweepSpaces completed\n\n");
 
   Evacuate();
+  printf("Evacuate completed\n\n");
 
   Finish();
 }
@@ -4085,6 +4087,7 @@ class ArrayBufferTrackerUpdatingItem : public UpdatingItem {
   virtual ~ArrayBufferTrackerUpdatingItem() {}
 
   void Process() override {
+    printf("ArrayBufferTrackerUpdatingItem:Process page=%p\n", page_);
     switch (state_) {
       case EvacuationState::kRegular:
         ArrayBufferTracker::ProcessBuffers(
@@ -4109,6 +4112,7 @@ int MarkCompactCollectorBase::CollectToSpaceUpdatingItems(
   const Address space_end = heap()->new_space()->top();
   int pages = 0;
   for (Page* page : PageRange(space_start, space_end)) {
+    printf("CollectToSpaceUpdatingItems: page=%p\n", page);
     Address start =
         page->Contains(space_start) ? space_start : page->area_start();
     Address end = page->Contains(space_end) ? space_end : page->area_end();
@@ -4124,7 +4128,9 @@ int MarkCompactCollectorBase::CollectRememberedSetUpdatingItems(
     ItemParallelJob* job, IterateableSpace* space,
     RememberedSetUpdatingMode mode) {
   int pages = 0;
+  printf("CollectRememberedSetUpdatingItems: space=%p\n", space);
   for (MemoryChunk* chunk : *space) {
+    printf("  chunk=%p\n", chunk);
     const bool contains_old_to_old_slots =
         chunk->slot_set<OLD_TO_OLD>() != nullptr ||
         chunk->typed_slot_set<OLD_TO_OLD>() != nullptr;
@@ -4138,6 +4144,7 @@ int MarkCompactCollectorBase::CollectRememberedSetUpdatingItems(
       continue;
     if (mode == RememberedSetUpdatingMode::ALL || contains_old_to_new_slots ||
         contains_invalidated_slots) {
+      printf("  AddItem chunk=%p\n", chunk);
       job->AddItem(CreateRememberedSetUpdatingItem(chunk, mode));
       pages++;
     }
@@ -4164,10 +4171,13 @@ int MarkCompactCollector::CollectNewSpaceArrayBufferTrackerItems(
     ItemParallelJob* job) {
   int pages = 0;
   for (Page* p : new_space_evacuation_pages_) {
+    printf("CollectNewSpaceArrayBufferTrackerItems page:%p\n", p);
     if (Evacuator::ComputeEvacuationMode(p) == Evacuator::kObjectsNewToOld) {
       if (p->local_tracker() == nullptr) continue;
 
       pages++;
+
+      printf("  Add job for page:%p\n", p);
       job->AddItem(new ArrayBufferTrackerUpdatingItem(
           p, ArrayBufferTrackerUpdatingItem::kRegular));
     }
@@ -4209,32 +4219,40 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
              GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS);
     heap_->IterateRoots(&updating_visitor, VISIT_ALL_IN_SWEEP_NEWSPACE);
   }
+  printf("UpdatePointersAfterEvacuation: 1\n");
 
   {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN);
     ItemParallelJob updating_job(isolate()->cancelable_task_manager(),
                                  &page_parallel_job_semaphore_);
+    printf("UpdatePointersAfterEvacuation: 1.1\n");
 
     int remembered_set_pages = 0;
     remembered_set_pages += CollectRememberedSetUpdatingItems(
         &updating_job, heap()->old_space(), RememberedSetUpdatingMode::ALL);
+    printf("UpdatePointersAfterEvacuation: 1.2\n");
     remembered_set_pages += CollectRememberedSetUpdatingItems(
         &updating_job, heap()->code_space(), RememberedSetUpdatingMode::ALL);
+    printf("UpdatePointersAfterEvacuation: 1.3\n");
     remembered_set_pages += CollectRememberedSetUpdatingItems(
         &updating_job, heap()->lo_space(), RememberedSetUpdatingMode::ALL);
+    printf("UpdatePointersAfterEvacuation: 1.4\n");
     const int remembered_set_tasks =
         remembered_set_pages == 0
             ? 0
             : NumberOfParallelPointerUpdateTasks(remembered_set_pages,
                                                  old_to_new_slots_);
     const int to_space_tasks = CollectToSpaceUpdatingItems(&updating_job);
+    // printf("UpdatePointersAfterEvacuation: 1.5\n");
     const int num_tasks = Max(to_space_tasks, remembered_set_tasks);
     for (int i = 0; i < num_tasks; i++) {
       updating_job.AddTask(new PointersUpdatingTask(isolate()));
     }
+    // printf("UpdatePointersAfterEvacuation: 1.6\n");
     updating_job.Run();
   }
+  // printf("UpdatePointersAfterEvacuation: 2\n");
 
   {
     // - Update pointers in map space in a separate phase to avoid data races
@@ -4245,20 +4263,26 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
              GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAP_SPACE);
     ItemParallelJob updating_job(isolate()->cancelable_task_manager(),
                                  &page_parallel_job_semaphore_);
+    // printf("UpdatePointersAfterEvacuation: 3\n");
 
     int array_buffer_pages = 0;
     array_buffer_pages += CollectNewSpaceArrayBufferTrackerItems(&updating_job);
+    // printf("UpdatePointersAfterEvacuation: 4\n");
     array_buffer_pages += CollectOldSpaceArrayBufferTrackerItems(&updating_job);
+    // printf("UpdatePointersAfterEvacuation: 5\n");
 
     int remembered_set_pages = 0;
     remembered_set_pages += CollectRememberedSetUpdatingItems(
         &updating_job, heap()->map_space(), RememberedSetUpdatingMode::ALL);
+    // printf("UpdatePointersAfterEvacuation: 6\n");
     const int remembered_set_tasks =
         remembered_set_pages == 0
             ? 0
             : NumberOfParallelPointerUpdateTasks(remembered_set_pages,
                                                  old_to_new_slots_);
     const int num_tasks = Max(array_buffer_pages, remembered_set_tasks);
+
+    // printf("UpdatePointersAfterEvacuation: 7\n");
     if (num_tasks > 0) {
       for (int i = 0; i < num_tasks; i++) {
         updating_job.AddTask(new PointersUpdatingTask(isolate()));
@@ -4266,6 +4290,7 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
       updating_job.Run();
     }
   }
+  // printf("UpdatePointersAfterEvacuation: 8\n");
 
   {
     TRACE_GC(heap()->tracer(),
@@ -4548,11 +4573,11 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     // One unused page is kept, all further are released before sweeping them.
     if (non_atomic_marking_state()->live_bytes(p) == 0) {
       if (unused_page_present) {
-        if (FLAG_gc_verbose) {
+        if (FLAG_trace_gc_verbose) {
           PrintIsolate(isolate(), "sweeping: released page: %p",
                        static_cast<void*>(p));
         }
-        ArrayBufferTracker::FreeAll(p);
+        ArrayBufferTracker::PrepareToFreeAll(p);
         space->ReleasePage(p);
         continue;
       }
@@ -4563,7 +4588,11 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     will_be_swept++;
   }
 
-  if (FLAG_gc_verbose) {
+  // Start freeing all the array buffer backing stores that were on empty
+  // pages.
+  heap()->FreeBackingStoresOnBackgroundThread();
+
+  if (FLAG_trace_gc_verbose) {
     PrintIsolate(isolate(), "sweeping: space=%s initialized_for_sweeping=%d",
                  AllocationSpaceName(space->identity()), will_be_swept);
   }
