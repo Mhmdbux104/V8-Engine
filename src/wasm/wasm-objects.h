@@ -158,12 +158,14 @@ class WasmMemoryObject : public JSObject {
   uint32_t current_pages();
   inline bool has_maximum_pages();
 
-  V8_EXPORT_PRIVATE static Handle<WasmMemoryObject> New(
-      Isolate* isolate, MaybeHandle<JSArrayBuffer> buffer, int32_t maximum);
+  V8_EXPORT_PRIVATE static Handle<WasmMemoryObject> NewFromBuffer(
+      Isolate* isolate, Handle<JSArrayBuffer> buffer, int32_t maximum_pages);
+
+  V8_EXPORT_PRIVATE static Handle<WasmMemoryObject> NewForWasm(
+      Isolate* isolate, int32_t initial_pages, int32_t maximum_pages,
+      bool is_shared);
 
   static int32_t Grow(Isolate*, Handle<WasmMemoryObject>, uint32_t pages);
-  static void SetupNewBufferWithSameBackingStore(
-      Isolate* isolate, Handle<WasmMemoryObject> memory_object, uint32_t size);
 };
 
 // A WebAssembly.Instance JavaScript-level object.

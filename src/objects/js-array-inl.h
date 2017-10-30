@@ -127,8 +127,8 @@ bool JSArrayBuffer::is_neuterable() {
   return IsNeuterable::decode(bit_field());
 }
 
-void JSArrayBuffer::set_is_neuterable(bool value) {
-  set_bit_field(IsNeuterable::update(bit_field(), value));
+void JSArrayBuffer::disable_neutering() {
+  set_bit_field(IsNeuterable::update(bit_field(), false));
 }
 
 bool JSArrayBuffer::was_neutered() { return WasNeutered::decode(bit_field()); }

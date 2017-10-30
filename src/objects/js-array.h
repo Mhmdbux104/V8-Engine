@@ -159,7 +159,7 @@ class JSArrayBuffer : public JSObject {
   inline void set_is_external(bool value);
 
   inline bool is_neuterable();
-  inline void set_is_neuterable(bool value);
+  inline void disable_neutering();
 
   inline bool was_neutered();
   inline void set_was_neutered(bool value);

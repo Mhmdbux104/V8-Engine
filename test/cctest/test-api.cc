@@ -3637,7 +3637,7 @@ THREADED_TEST(ArrayBuffer_DisableNeuter) {
   CHECK(ab->IsNeuterable());
 
   i::Handle<i::JSArrayBuffer> buf = v8::Utils::OpenHandle(*ab);
-  buf->set_is_neuterable(false);
+  buf->disable_neutering();
 
   CHECK(!ab->IsNeuterable());
 }
