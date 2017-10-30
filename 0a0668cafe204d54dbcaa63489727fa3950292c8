@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3bb20cf_36904db5",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-30T12:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b810cbe_34c51c50",
+      "range": {
+        "startLine": 521,
+        "startChar": 4,
+        "endLine": 521,
+        "endChar": 61
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b013c98f_c0c76c3e",
         "filename": "src/d8.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d6fcd643_276e6896",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-30T12:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b013c98f_c0c76c3e",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 15
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0977ba4b_c2fd2718",
         "filename": "src/d8.cc",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-30T11:47:36Z",
       "side": 1,
       "message": "Isn\u0027t this called on the main thread? Or are we just testing streaming script in the background here? If the latter, then perhaps a better name for the class would be BackgroundStreamingThread.",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 38
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e785b688_9304a492",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-30T12:33:17Z",
+      "side": 1,
+      "message": "This is only called on the main thread. Removed this function and inlined the code in ExecuteString.",
+      "parentUuid": "0977ba4b_c2fd2718",
       "range": {
         "startLine": 551,
         "startChar": 11,
