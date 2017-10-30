@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f6760cca_9a7c74cc",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-30T11:43:40Z",
+      "side": 1,
+      "message": "We chatted offline about this a bit on Friday, however as mentioned this would be useful to V8 since it would enable the Blink scheduler to schedule our tasks better. Also we could already use it - i.e., having two seperate background task runners, one for long tasks and one for short tasks, and get rid of the enum passed to PostBackgroundTask which specifies this. \n\nHappy to chat about this further.",
+      "parentUuid": "230a8136_5d529009",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4022fe91_f41883d9",
         "filename": "include/v8-platform.h",
         "patchSetId": 2
