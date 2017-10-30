@@ -154,7 +154,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitRestArgumentsArray(Variable* rest);
   void VisitCallSuper(Call* call);
   void VisitClassLiteralProperties(ClassLiteral* expr, Register constructor,
-                                   Register prototype);
+                                   Register prototype,
+                                   RegisterList computed_class_fields);
   void BuildClassLiteralNameProperty(ClassLiteral* expr, Register constructor);
   void BuildClassLiteral(ClassLiteral* expr);
   void VisitNewTargetVariable(Variable* variable);
