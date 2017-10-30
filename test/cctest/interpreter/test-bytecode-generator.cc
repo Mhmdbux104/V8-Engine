@@ -2233,6 +2233,30 @@ TEST(ClassAndSuperClass) {
                      LoadGolden("ClassAndSuperClass.golden")));
 }
 
+TEST(ClassFieldDeclarations) {
+  bool old_flag = i::FLAG_harmony_class_fields;
+  i::FLAG_harmony_class_fields = true;
+  InitializedIgnitionHandleScope scope;
+  BytecodeExpectationsPrinter printer(CcTest::isolate());
+
+  const char* snippets[] = {
+      "var x = 'x';\n"
+      "var y = 'y';\n"
+      "var z = 'z';\n"
+      "var foo = 'foo';\n"
+      "class E {\n"
+      "  static t = 't';\n"
+      "  static [x] = foo;\n"
+      "  [y]() { return 1; }\n"
+      "  static [z] = 2;\n"
+      "}\n",
+  };
+
+  CHECK(CompareTexts(BuildActual(printer, snippets),
+                     LoadGolden("ClassFieldDeclarations.golden")));
+  i::FLAG_harmony_class_fields = old_flag;
+}
+
 TEST(Generators) {
   InitializedIgnitionHandleScope scope;
   BytecodeExpectationsPrinter printer(CcTest::isolate());
