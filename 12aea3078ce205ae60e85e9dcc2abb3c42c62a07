@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0386ed5d_f5946969",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-30T09:58:59Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth having this as a template. It only differs in one constant ({sizeof(type)}).\nWe should try to move the call to this method out of the switch, to reduce code size. We could even inline it them. The size of the memory type can be determined either by a separate switch, or from another lookup table.",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f234c46c_67813ba5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-30T09:58:59Z",
+      "side": 1,
+      "message": "The standard does not guarantee that sizeof(std::atomic\u003cT\u003e) \u003d\u003d sizeof(T). If we assume this here, we should at least static_assert this. This will still not be 100% safe, but we will catch deviating implementation earlier.",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "894af823_00ec5f02",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-30T09:58:59Z",
+      "side": 1,
+      "message": "Please change the order of assignment here: Assign the loaded byte to {orig}, then assign {opcode} from {orig}. Otherwise, we first extend to uin32_t, then narrow back to byte.",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2caff7c_5f389a7c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-30T09:58:59Z",
+      "side": 1,
+      "message": "len++ should not be needed here, the length is assigned explicitly for atomic operations.",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f8a82e_5abffd6d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-10-30T09:58:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same opcode as computed above?",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
