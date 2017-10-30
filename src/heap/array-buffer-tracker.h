@@ -6,6 +6,7 @@
 #define V8_HEAP_ARRAY_BUFFER_TRACKER_H_
 
 #include <unordered_set>
+#include <vector>
 
 #include "src/allocation.h"
 #include "src/base/platform/mutex.h"
@@ -18,6 +19,18 @@ class Heap;
 class JSArrayBuffer;
 class MarkingState;
 class Page;
+
+struct ArrayBufferAllocation {
+  using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
+
+  ArrayBufferAllocation(void* allocation_base, size_t length,
+                        AllocationMode mode)
+      : allocation_base(allocation_base), length(length), mode(mode) {}
+
+  void* allocation_base;
+  size_t length;
+  AllocationMode mode;
+};
 
 class ArrayBufferTracker : public AllStatic {
  public:
@@ -51,12 +64,17 @@ class ArrayBufferTracker : public AllStatic {
   // during tear down.
   static void FreeAll(Page* page);
 
+  static void PrepareToFreeAll(Page* page);
+
   // Processes all array buffers on a given page. |mode| specifies the action
   // to perform on the buffers. Returns whether the tracker is empty or not.
   static bool ProcessBuffers(Page* page, ProcessingMode mode);
 
   // Returns whether a buffer is currently tracked.
   static bool IsTracked(JSArrayBuffer* buffer);
+
+  static void FreeAllocation(Isolate* isolate,
+                             ArrayBufferAllocation allocation);
 };
 
 // LocalArrayBufferTracker tracks internalized array buffers.
@@ -83,6 +101,8 @@ class LocalArrayBufferTracker {
   // });
   template <typename Callback>
   void Free(Callback should_free);
+
+  inline void PrepareToFreeAll();
 
   // Processes buffers one by one. The CallbackResult of the callback decides
   // what action to take on the buffer.
