@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e50efffb_5a19b4b9",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-30T12:40:33Z",
+      "side": 1,
+      "message": "I\u0027d leave the comment saying that the caller takes ownership of the buffer. Otherwise it\u0027s not clear why we release it here.",
+      "parentUuid": "c3bb20cf_36904db5",
+      "range": {
+        "startLine": 521,
+        "startChar": 4,
+        "endLine": 521,
+        "endChar": 61
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b013c98f_c0c76c3e",
         "filename": "src/d8.cc",
         "patchSetId": 7
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "This is only called on the main thread. Removed this function and inlined the code in ExecuteString.",
       "parentUuid": "0977ba4b_c2fd2718",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 38
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d86edbc_0e8502ef",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-30T12:40:33Z",
+      "side": 1,
+      "message": "That\u0027s doesn\u0027t seem to address my concern, but this is maybe because I know too little about this code. From the class name BackgroundCompileThread, I\u0027d assume that the compilation happens on the background thread, not on the main thread. So why do we call v8::ScriptCompiler::Compile on the main thread? Shouldn\u0027t it be part of the task_?",
+      "parentUuid": "e785b688_9304a492",
       "range": {
         "startLine": 551,
         "startChar": 11,
