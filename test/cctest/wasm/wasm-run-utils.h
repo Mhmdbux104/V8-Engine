@@ -481,15 +481,15 @@ class WasmRunner : public WasmRunnerBase {
 // A macro to define tests that run in different engine configurations.
 #define WASM_EXEC_TEST(name)                                               \
   void RunWasm_##name(WasmExecutionMode execution_mode);                   \
-  TEST(RunWasmTFCompiled_##name) { RunWasm_##name(kExecuteTurbofan); }     \
-  TEST(RunWasmLiftoffCompiled_##name) { RunWasm_##name(kExecuteLiftoff); } \
+  TEST(RunWasmTurbofan_##name) { RunWasm_##name(kExecuteTurbofan); }       \
+  TEST(RunWasmLiftoff_##name) { RunWasm_##name(kExecuteLiftoff); }         \
   TEST(RunWasmInterpreted_##name) { RunWasm_##name(kExecuteInterpreted); } \
   void RunWasm_##name(WasmExecutionMode execution_mode)
 
-#define WASM_COMPILED_EXEC_TEST(name)                                      \
-  void RunWasm_##name(WasmExecutionMode execution_mode);                   \
-  TEST(RunWasmTFCompiled_##name) { RunWasm_##name(kExecuteTurbofan); }     \
-  TEST(RunWasmLiftoffCompiled_##name) { RunWasm_##name(kExecuteLiftoff); } \
+#define WASM_COMPILED_EXEC_TEST(name)                                \
+  void RunWasm_##name(WasmExecutionMode execution_mode);             \
+  TEST(RunWasmTurbofan_##name) { RunWasm_##name(kExecuteTurbofan); } \
+  TEST(RunWasmLiftoff_##name) { RunWasm_##name(kExecuteLiftoff); }   \
   void RunWasm_##name(WasmExecutionMode execution_mode)
 
 #define WASM_EXEC_TEST_WITH_TRAP(name)                   \
@@ -498,7 +498,7 @@ class WasmRunner : public WasmRunnerBase {
     if (trap_handler::UseTrapHandler()) return;          \
     RunWasm_##name(kExecuteTurbofan);                    \
   }                                                      \
-  TEST(RunWasmLiftoffCompiled_##name) {                  \
+  TEST(RunWasmLiftoff_##name) {                          \
     if (trap_handler::UseTrapHandler()) return;          \
     RunWasm_##name(kExecuteLiftoff);                     \
   }                                                      \
