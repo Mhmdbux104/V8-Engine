@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f80cf386_89021ad0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3713,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-30T17:38:17Z",
+      "side": 1,
+      "message": "What\u0027s the intuition for adding one here rather than somewhere higher up? That is, are there positive cases where this results in better names for functions inside the formal parameter?",
+      "revId": "2caebaabfefce220b976958df81a1bea4557cc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
