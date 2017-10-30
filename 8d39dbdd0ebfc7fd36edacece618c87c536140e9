@@ -329,6 +329,30 @@
       "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79bc5d43_2a88aab2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-10-30T13:02:52Z",
+      "side": 1,
+      "message": "As discussed in chat I removed the TaskRunnerDefaultImpl again. I imagined a shared temporary implementation for all platforms which should, however, eventually be removed again. However, there is no proper place where such an implementation could be in the code base.",
+      "parentUuid": "bf6186d4_3e578a81",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "8d39dbdd0ebfc7fd36edacece618c87c536140e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
