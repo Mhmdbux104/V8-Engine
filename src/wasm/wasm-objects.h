@@ -361,7 +361,7 @@ class WasmCompiledModule : public FixedArray {
   WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, obj->Is##TYPE(), private)
 
 #define WCM_WASM_OBJECT(TYPE, NAME) \
-  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), private)
+  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), public)
 
 #define WCM_SMALL_CONST_NUMBER(TYPE, NAME) \
  public:                                   \
@@ -393,8 +393,8 @@ class WasmCompiledModule : public FixedArray {
   MACRO(CONST_OBJECT, FixedArray, empty_function_tables)      \
   MACRO(CONST_OBJECT, FixedArray, empty_signature_tables)     \
   MACRO(SMALL_CONST_NUMBER, uint32_t, initial_pages)          \
-  MACRO(WEAK_LINK, WasmCompiledModule, next_instance)         \
-  MACRO(WEAK_LINK, WasmCompiledModule, prev_instance)         \
+  MACRO(WASM_OBJECT, WasmCompiledModule, next_instance)       \
+  MACRO(WASM_OBJECT, WasmCompiledModule, prev_instance)       \
   MACRO(WEAK_LINK, JSObject, owning_instance)                 \
   MACRO(WEAK_LINK, WasmModuleObject, wasm_module)
 
@@ -430,6 +430,8 @@ class WasmCompiledModule : public FixedArray {
   static void Reset(Isolate* isolate, WasmCompiledModule* module);
 
   uint32_t default_mem_size() const;
+  void SetOrResetNext(WasmCompiledModule*);
+  void SetOrResetPrev(WasmCompiledModule*);
 
 #define DECLARATION(KIND, TYPE, NAME) WCM_##KIND(TYPE, NAME)
   WCM_PROPERTY_TABLE(DECLARATION)

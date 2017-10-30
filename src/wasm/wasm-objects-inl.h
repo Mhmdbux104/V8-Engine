@@ -130,7 +130,7 @@ FORWARD_SHARED(bool, is_asm_js)
   WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, obj->Is##TYPE(), private)
 
 #define WCM_WASM_OBJECT(TYPE, NAME) \
-  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), private)
+  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), public)
 
 #define WCM_SMALL_CONST_NUMBER(TYPE, NAME)                 \
   TYPE WasmCompiledModule::NAME() const {                  \
