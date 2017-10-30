@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8109b067_17981f8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-10-30T10:36:27Z",
+      "side": 1,
+      "message": "At this point we have a scheduled exception, right? I think what should actually happen there is the scheduled exception is turned into a pending one, for example using RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION.",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "a4e2dab947836b6fd2fda9cf842314b9b04c36b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
