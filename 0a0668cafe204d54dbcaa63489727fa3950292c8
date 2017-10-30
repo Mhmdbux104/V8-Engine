@@ -188,6 +188,30 @@
       "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19beaaf_265e9411",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-10-30T17:06:48Z",
+      "side": 1,
+      "message": "This part of the API is badly named at present (since previously only parsing happened on the background and you would call compile on the main thread, but now the work I\u0027m doing adds compile steps to the background task, but you still need to call the same Compile function to finalize the compilation).",
+      "parentUuid": "6d86edbc_0e8502ef",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 38
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
