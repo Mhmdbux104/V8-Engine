@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f433a3c9_e764bc07",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-10-30T15:35:31Z",
+      "side": 1,
+      "message": "nit: please don\u0027t use auto",
+      "revId": "ed177a04d43657f9764653f438c0b9a7799ae040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a8da2d_2d8f3b99",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-10-30T15:35:31Z",
+      "side": 1,
+      "message": "nit: Please add a comment (or TODO) why the ArrayProtectorCell is used here, this could be quite confusing.",
+      "revId": "ed177a04d43657f9764653f438c0b9a7799ae040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac16a2c0_62a2fbba",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-10-30T15:35:31Z",
+      "side": 1,
+      "message": "random comment: actually, this seems fairly arbitrary for dict-elements (even though it doesn\u0027t seem to be used in that case).",
+      "revId": "ed177a04d43657f9764653f438c0b9a7799ae040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
