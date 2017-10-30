@@ -1,0 +1,271 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5f2b868_eecc69e6",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Does this need to be atomic?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58245b46_8e88e23d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "This can be constexpr, I think.",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f45bf6_55f7bf0d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Can you cast this directly to a uint32_t* and dereference that instead of doing the double cast?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea60f0ac_7a3bcf5d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Maybe add a comment on what tests are supposed to do with this.",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34151635_aeb4e9bd",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Why ++max?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f6fc94_3e0e952d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Is the owner parameter needed? Presumably the owner is `this`.",
+      "range": {
+        "startLine": 250,
+        "startChar": 18,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ece5fb3_eefd0484",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "What happens if `code_table_[index]` already has something? Are there limits on what\u0027s allowed to be overwritten? Down below it looks like it can be `lazy_builtin_`, but are other values allowed too?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76062f4a_075594a9",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "How about calling this LinkAll?\n\nThe style guide discourages function overloading: http://google.github.io/styleguide/cppguide.html#Function_Overloading",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2acb80d_2414915e",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Which program deals with this? The JS code?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d856a940_f2e59fa6",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "The GC uses commit failure as a signal to do a collection and try again in case we recover more space.\n\nShouldn\u0027t we return false in this case? Also, don\u0027t we want to Increment remaining_uncommitted_ instead?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09462686_36f098f4",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "Does anything in this function actually uncommit the memory? It looks like it just adjusts some counters.",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27eab60e_189febb5",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "This can be constexpr too. I don\u0027t think it particularly matters, especially here, but in general I\u0027ve been trying to prefer constexpr when possible because then you can use them in things like static_assert and constexpr functions.",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67eec52_e3a99f9e",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "It\u0027s a shame you have to manually delete all these. Could you remove it if you made active_ a std::unordered_set\u003cstd::unique_ptr\u003cNativeModule\u003e\u003e?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5543b98_c4fbe08f",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "I don\u0027t think the reinterpret_cast is needed here; %p works with any pointer.",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef9f4c9_880ac623",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-10-30T18:38:08Z",
+      "side": 1,
+      "message": "It might be good to have a comment about the different between AddCode and AddOwnedCode. For example, in the case of AddCode, who owns it?",
+      "range": {
+        "startLine": 287,
+        "startChar": 12,
+        "endLine": 287,
+        "endChar": 24
+      },
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
