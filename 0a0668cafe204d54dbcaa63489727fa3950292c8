@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b013c98f_c0c76c3e",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-30T11:34:35Z",
+      "side": 1,
+      "message": "nit: if this is a one-off, why not\n\n*src \u003d source_buffer_.release()\n\nThen you wouldn\u0027t need the done_ either, just check if (source_buffer_).",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 15
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
