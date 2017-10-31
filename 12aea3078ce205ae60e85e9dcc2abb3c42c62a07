@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a9f6ff8_9df5aff4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T04:07:44Z",
+      "side": 1,
+      "message": "This might not be worth it to be templated right away, but will be needed anyway for I64 ops. Calling this method out of the switch will add more to the code size for when we add CmpXchg, Load/Store ops. Because instead of just the separate extract methods as needed now, this would need two levels of switch statements + separate execute methods. Given that, it makes more sense to me to retain this implementation.",
+      "parentUuid": "0386ed5d_f5946969",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f234c46c_67813ba5",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4000490a_87caeebf",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T04:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f234c46c_67813ba5",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7b98be35_f0e2cdba",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T04:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894af823_00ec5f02",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2caff7c_5f389a7c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "cf1f611f_c2c23c96",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T04:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2caff7c_5f389a7c",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f8a82e_5abffd6d",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 9
@@ -84,6 +156,24 @@
       "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79bc7d8a_273a4154",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T04:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f8a82e_5abffd6d",
+      "revId": "12aea3078ce205ae60e85e9dcc2abb3c42c62a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
