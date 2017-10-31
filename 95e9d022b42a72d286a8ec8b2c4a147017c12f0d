@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b31a9826_5d44ab32",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-10-31T01:46:46Z",
+      "side": 1,
+      "message": "No longer need this variable, you can do `if (Check(...` instead.",
+      "revId": "95e9d022b42a72d286a8ec8b2c4a147017c12f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
