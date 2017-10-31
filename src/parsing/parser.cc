@@ -3216,6 +3216,19 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
   if (property->kind() == ClassLiteralProperty::FIELD && is_static) {
     DCHECK(allow_harmony_class_fields());
     class_info->static_fields->Add(property, zone());
+    if (property->is_computed_name()) {
+      class_info->computed_class_fields_count++;
+      // The computed property name is evaluated during class
+      // definition time and passed to the initializer function as a
+      // parameter.
+      bool is_duplicate;
+      Variable* computed_name_var = class_info->field_scope->DeclareParameter(
+          ast_value_factory()->empty_string(), TEMPORARY, false, false,
+          &is_duplicate, ast_value_factory(), kNoSourcePosition);
+      computed_name_var->set_is_used();
+      property->set_computed_name_var(computed_name_var);
+      class_info->properties->Add(property, zone());
+    }
   } else {
     class_info->properties->Add(property, zone());
   }
@@ -3260,7 +3273,8 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
     statements->Add(class_fields, zone());
     static_fields_initializer = factory()->NewFunctionLiteral(
         ast_value_factory()->empty_string(), class_info->field_scope,
-        statements, 0, 0, 0, FunctionLiteral::kNoDuplicateParameters,
+        statements, 0, class_info->computed_class_fields_count, 0,
+        FunctionLiteral::kNoDuplicateParameters,
         FunctionLiteral::kAnonymousExpression,
         FunctionLiteral::kShouldEagerCompile,
         class_info->field_scope->start_position(), true,
@@ -3271,6 +3285,7 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
       block_scope, class_info->variable, class_info->extends,
       class_info->constructor, class_info->properties,
       static_fields_initializer, pos, end_pos,
+      class_info->computed_class_fields_count,
       class_info->has_name_static_property,
       class_info->has_static_computed_names, class_info->is_anonymous);
 
