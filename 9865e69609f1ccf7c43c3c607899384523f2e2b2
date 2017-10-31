@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e16a7048_260335bf",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-31T04:54:22Z",
+      "side": 1,
+      "message": "That\u0027s the modifier for the setter. Because we need to set the pointers when building an instance. But might as well encapsulate this, as well as below.",
+      "parentUuid": "3340c855_45cb0d12",
+      "revId": "9865e69609f1ccf7c43c3c607899384523f2e2b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a71fb5f4_82dfa240",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "9865e69609f1ccf7c43c3c607899384523f2e2b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81232627_be17f118",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-10-31T04:54:22Z",
+      "side": 1,
+      "message": "Oh - yes. True :)",
+      "parentUuid": "a71fb5f4_82dfa240",
+      "revId": "9865e69609f1ccf7c43c3c607899384523f2e2b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
