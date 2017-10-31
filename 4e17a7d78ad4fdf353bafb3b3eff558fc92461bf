@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a2b8eae_ae93f467",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-31T17:55:51Z",
+      "side": 1,
+      "message": "Is this the correct bug? It just seems to mention a missing C header.",
+      "revId": "4e17a7d78ad4fdf353bafb3b3eff558fc92461bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54d49a9_5b3c5d15",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-10-31T17:55:51Z",
+      "side": 1,
+      "message": "Looks like orig gets changed above, so this code will change behavior?",
+      "revId": "4e17a7d78ad4fdf353bafb3b3eff558fc92461bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
