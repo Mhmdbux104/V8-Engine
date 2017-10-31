@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7552cce5_cb3484ee",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2017-10-31T09:57:22Z",
+      "side": 1,
+      "message": "Thank you for sharing your thoughts. A design document is a reasonable request... I was avoiding it because I\u0027m much slower at writing than at coding, so I was trying to get away with less writing :)\n\nI started writing the design document, and it lives at https://docs.google.com/document/d/1IgUeRLza0WC3uAzXxla5rH1bs5jUHKbLjsfU--zdYag/\n\nI have fully fleshed out the background and requirements, and tried to document the entire thought process that went into the current API proposal. I will soon document the IndexedDB-specific details, but I am sending this out now hoping that the overview of the changes is enough to picture what the IndexedDB implementation would look like.",
+      "parentUuid": "81c5c399_673bd6e1",
+      "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9392e45_e8c4fcfb",
         "filename": "include/v8.h",
         "patchSetId": 12
