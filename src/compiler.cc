@@ -1226,14 +1226,89 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
       parameters_end_pos, eval_scope_position, eval_position);
 }
 
+namespace {
+
+struct CompileTimerScope {
+ public:
+  explicit CompileTimerScope(Isolate* isolate,
+                             ScriptCompiler::CompileOptions compile_options,
+                             ScriptCompiler::NoCacheReason no_cache_reason)
+      : isolate_(isolate),
+        compile_options_(compile_options),
+        no_cache_reason_(no_cache_reason),
+        hit_compilation_cache_(false) {}
+  ~CompileTimerScope() { histogram_scope_.set_histogram(GetHistogram()); }
+
+  void set_hit_compilation_cache() { hit_compilation_cache_ = true; }
+
+ private:
+  Isolate* isolate_;
+  i::LazyTimedHistogramScope histogram_scope_;
+  ScriptCompiler::CompileOptions compile_options_;
+  ScriptCompiler::NoCacheReason no_cache_reason_;
+  bool hit_compilation_cache_;
+
+  TimedHistogram* GetHistogram() {
+    if (ShouldProduceCodeCache(compile_options_)) {
+      // Even if we hit the compilation cache, we currently recompile when we
+      // want to produce the code cache.
+      return isolate_->counters()->compile_script_with_produce_cache();
+    }
+
+    if (hit_compilation_cache_) {
+      // There's probably no need to distinguish the different compilation cache
+      // hits.
+      return isolate_->counters()->compile_script_with_compilation_cache_hit();
+    }
+
+    if (compile_options_ == ScriptCompiler::kConsumeCodeCache) {
+      return isolate_->counters()->compile_script_with_consume_cache();
+    }
+
+    switch (no_cache_reason_) {
+      case ScriptCompiler::kNoCacheNoReason:
+        return isolate_->counters()->compile_script_no_cache_no_reason();
+      case ScriptCompiler::kNoCacheBecauseCachingDisabled:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_caching_disabled();
+      case ScriptCompiler::kNoCacheBecauseNoResource:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_no_resource();
+      case ScriptCompiler::kNoCacheBecauseInlineScript:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_inline_script();
+      case ScriptCompiler::kNoCacheBecauseModule:
+        return isolate_->counters()->compile_script_no_cache_because_module();
+      case ScriptCompiler::kNoCacheBecauseStreamingSource:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_streaming_source();
+      case ScriptCompiler::kNoCacheBecauseInspector:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_inspector();
+      case ScriptCompiler::kNoCacheBecauseScriptTooSmall:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_script_too_small();
+      case ScriptCompiler::kNoCacheBecauseCacheTooCold:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_cache_too_cold();
+    }
+    UNREACHABLE();
+  }
+};
+
+}  // namespace
+
 MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     Handle<String> source, MaybeHandle<Object> maybe_script_name,
     int line_offset, int column_offset, ScriptOriginOptions resource_options,
     MaybeHandle<Object> maybe_source_map_url, Handle<Context> context,
     v8::Extension* extension, ScriptData** cached_data,
-    ScriptCompiler::CompileOptions compile_options, NativesFlag natives,
+    ScriptCompiler::CompileOptions compile_options,
+    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
     MaybeHandle<FixedArray> maybe_host_defined_options) {
   Isolate* isolate = source->GetIsolate();
+  CompileTimerScope compile_timer(isolate, compile_options, no_cache_reason);
+
   if (compile_options == ScriptCompiler::kNoCompileOptions) {
     cached_data = nullptr;
   } else if (compile_options == ScriptCompiler::kProduceParserCache ||
@@ -1289,6 +1364,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     } else {
       if (pair.has_shared()) {
         maybe_result = MaybeHandle<SharedFunctionInfo>(pair.shared(), isolate);
+        compile_timer.set_hit_compilation_cache();
       }
       if (pair.has_vector()) {
         vector = Handle<Cell>(pair.vector(), isolate);
