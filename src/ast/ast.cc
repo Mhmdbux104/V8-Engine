@@ -281,7 +281,8 @@ ClassLiteralProperty::ClassLiteralProperty(Expression* key, Expression* value,
                                            bool is_computed_name)
     : LiteralProperty(key, value, is_computed_name),
       kind_(kind),
-      is_static_(is_static) {}
+      is_static_(is_static),
+      computed_name_var_(nullptr) {}
 
 bool ObjectLiteral::Property::IsCompileTimeValue() const {
   return kind_ == CONSTANT ||
@@ -796,6 +797,17 @@ bool Literal::IsPropertyName() const {
   if (type() != kString) return false;
   uint32_t index;
   return !string_->AsArrayIndex(&index);
+}
+
+bool Literal::AsArrayIndex(uint32_t* index) const {
+  if (type() == kString) {
+    return string_->AsArrayIndex(index);
+  } else {
+    DCHECK_EQ(kSmi, type());
+    DCHECK_LE(0, smi_);
+    *index = smi_;
+    return true;
+  }
 }
 
 bool Literal::ToUint32(uint32_t* value) const {
