@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64545423_f26f8d66",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T21:32:02Z",
+      "side": 1,
+      "message": "As far as I can see, atomic.h isn\u0027t included as a header in gcc 4.8, but if cstdatomic.h was available, I wouldn\u0027t need to fall back to the intrinsics, and just use different headers based on gcc version. Except for maybe exchange, because I seem to remember there was a problem with that till gcc 4.8.3, but can\u0027t track down the exact bug associated with it. This should all go away once V8 upgrades to gcc 4.9/5.0. Is a longer comment needed here?",
+      "parentUuid": "4a2b8eae_ae93f467",
+      "revId": "4e17a7d78ad4fdf353bafb3b3eff558fc92461bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c54d49a9_5b3c5d15",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-31T17:55:51Z",
       "side": 1,
       "message": "Looks like orig gets changed above, so this code will change behavior?",
+      "revId": "4e17a7d78ad4fdf353bafb3b3eff558fc92461bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9304a836_6492d5f7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-10-31T21:32:02Z",
+      "side": 1,
+      "message": "Thanks for catching, fixed now (I think). Changed to keep orig, opcode in sync, so it\u0027s the right opcode being used here as well as below in ExecuteAtomicOp.",
+      "parentUuid": "c54d49a9_5b3c5d15",
       "revId": "4e17a7d78ad4fdf353bafb3b3eff558fc92461bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
