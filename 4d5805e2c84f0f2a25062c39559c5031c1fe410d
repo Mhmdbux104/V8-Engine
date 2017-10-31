@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80dafb6_75f6c4bc",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-10-31T10:33:31Z",
+      "side": 1,
+      "message": "is this necessary given the NumberLessThan below?",
+      "range": {
+        "startLine": 2425,
+        "startChar": 0,
+        "endLine": 2428,
+        "endChar": 58
+      },
+      "revId": "4d5805e2c84f0f2a25062c39559c5031c1fe410d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
