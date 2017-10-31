@@ -1783,7 +1783,9 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
   }
 
   RegisterList static_class_field_initializer_args;
-  if (expr->static_fields_initializer() != nullptr) {
+  FunctionLiteral* static_fields_initializer =
+      expr->static_fields_initializer();
+  if (static_fields_initializer != nullptr) {
     // Add +1 to account for the receiver.
     static_class_field_initializer_args = register_allocator()->NewRegisterList(
         1 + expr->computed_class_fields_count());
@@ -1802,9 +1804,18 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
                             HoleCheckMode::kElided);
   }
 
-  if (expr->static_fields_initializer() != nullptr) {
+  if (static_fields_initializer != nullptr) {
     Register initializer = register_allocator()->NewRegister();
-    VisitForRegisterValue(expr->static_fields_initializer(), initializer);
+    VisitForRegisterValue(static_fields_initializer, initializer);
+
+    if (FunctionLiteral::NeedsHomeObject(static_fields_initializer)) {
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+      builder()
+          ->LoadAccumulatorWithRegister(constructor)
+          .StoreHomeObjectProperty(initializer, feedback_index(slot),
+                                   language_mode());
+    }
+
     DCHECK_LE(1, static_class_field_initializer_args.register_count());
     // Only static computed fields are passed through as parameters to
     // the initializer function, regular fields are evaluated directly
@@ -1921,15 +1932,6 @@ void BytecodeGenerator::VisitClassLiteralProperties(
 void BytecodeGenerator::VisitInitializeClassFieldsStatement(
     InitializeClassFieldsStatement* expr) {
   Register constructor(builder()->Receiver());
-
-  if (expr->needs_home_object()) {
-    FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
-    builder()
-        ->LoadAccumulatorWithRegister(constructor)
-        .StoreHomeObjectProperty(Register::function_closure(),
-                                 feedback_index(slot), language_mode());
-  }
-
   Register key = register_allocator()->NewRegister();
   Register value = register_allocator()->NewRegister();
 

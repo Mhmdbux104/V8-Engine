@@ -3222,9 +3222,10 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
       // definition time and passed to the initializer function as a
       // parameter.
       bool is_duplicate;
-      Variable* computed_name_var = class_info->field_scope->DeclareParameter(
-          ast_value_factory()->empty_string(), TEMPORARY, false, false,
-          &is_duplicate, ast_value_factory(), kNoSourcePosition);
+      Variable* computed_name_var =
+          class_info->static_fields_scope->DeclareParameter(
+              ast_value_factory()->empty_string(), TEMPORARY, false, false,
+              &is_duplicate, ast_value_factory(), kNoSourcePosition);
       computed_name_var->set_is_used();
       property->set_computed_name_var(computed_name_var);
       class_info->properties->Add(property, zone());
@@ -3267,17 +3268,16 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
     // function() { .. static class fields initializer .. }
     ZoneList<Statement*>* statements = NewStatementList(1);
     InitializeClassFieldsStatement* class_fields =
-        factory()->NewInitializeClassFieldsStatement(
-            class_info->static_fields,
-            class_info->field_scope->NeedsHomeObject(), kNoSourcePosition);
+        factory()->NewInitializeClassFieldsStatement(class_info->static_fields,
+                                                     kNoSourcePosition);
     statements->Add(class_fields, zone());
     static_fields_initializer = factory()->NewFunctionLiteral(
-        ast_value_factory()->empty_string(), class_info->field_scope,
+        ast_value_factory()->empty_string(), class_info->static_fields_scope,
         statements, 0, class_info->computed_class_fields_count, 0,
         FunctionLiteral::kNoDuplicateParameters,
         FunctionLiteral::kAnonymousExpression,
         FunctionLiteral::kShouldEagerCompile,
-        class_info->field_scope->start_position(), true,
+        class_info->static_fields_scope->start_position(), true,
         GetNextFunctionLiteralId());
   }
 
