@@ -70,6 +70,24 @@
       "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565f627a_3a6bd8c0",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-11-01T16:11:50Z",
+      "side": 1,
+      "message": "Note that the main problem with using ByteArray is bug https://bugs.chromium.org/p/v8/issues/detail?id\u003d6967. The API methods for a ByteArray is not defined correct, and that is the reason I did this using a FixedArray.\n\nWhat is not clear, is whether I should wait for Mircea\u0027s CLs to land (which remove this problem), or should we focus on bug 6967 so that the code can be converted to use a byte array.",
+      "parentUuid": "b6291a8e_1bd32bb7",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
