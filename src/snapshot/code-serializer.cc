@@ -24,6 +24,10 @@ namespace internal {
 ScriptData* CodeSerializer::Serialize(Isolate* isolate,
                                       Handle<SharedFunctionInfo> info,
                                       Handle<String> source) {
+  if (info->is_incrementally_serialized()) {
+    return nullptr;
+  }
+
   base::ElapsedTimer timer;
   if (FLAG_profile_deserialization) timer.Start();
   if (FLAG_trace_serializer) {
@@ -40,9 +44,15 @@ ScriptData* CodeSerializer::Serialize(Isolate* isolate,
   ScriptData* ret = cs.Serialize(info);
 
   if (FLAG_profile_deserialization) {
+    int bytecode_length = info->bytecode_array()->length();
+    int bytecode_size_including_metadata =
+        info->bytecode_array()->SizeIncludingMetadata();
     double ms = timer.Elapsed().InMillisecondsF();
     int length = ret->length();
-    PrintF("[Serializing to %d bytes took %0.3f ms]\n", length, ms);
+    PrintF(
+        "[Serializing %d bytecodes (%d bytes including metadata) to %d bytes "
+        "took %0.3f ms]\n",
+        bytecode_length, bytecode_size_including_metadata, length, ms);
   }
 
   return ret;
@@ -99,12 +109,18 @@ void CodeSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
     UNREACHABLE();
   }
 
-  if (ElideObject(obj)) {
+  if ((obj->IsSharedFunctionInfo() &&
+       SharedFunctionInfo::cast(obj)->is_incrementally_serialized()) ||
+      ElideObject(obj)) {
     return SerializeObject(isolate()->heap()->undefined_value(), how_to_code,
                            where_to_point, skip);
   }
 
   if (obj->IsScript()) {
+    if (FLAG_stress_serializer) {
+      return SerializeObject(isolate()->heap()->undefined_value(), how_to_code,
+                             where_to_point, skip);
+    }
     // Wrapper object is a context-dependent JSValue. Reset it here.
     Script::cast(obj)->set_wrapper(isolate()->heap()->undefined_value());
   }
@@ -152,6 +168,7 @@ void CodeSerializer::SerializeCodeStub(Code* code_stub, HowToCode how_to_code,
   SerializerReference reference =
       reference_map()->AddAttachedReference(code_stub);
   if (FLAG_trace_serializer) {
+    PrintF("%*s", recursion_depth(), "");
     PrintF(" Encoding code stub %s as attached reference %d\n",
            CodeStub::MajorName(CodeStub::MajorKeyFromKey(stub_key)),
            reference.attached_reference_index());
