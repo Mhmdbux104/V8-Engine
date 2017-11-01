@@ -1226,14 +1226,103 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
       parameters_end_pos, eval_scope_position, eval_position);
 }
 
+namespace {
+
+struct CompileTimerScope {
+ public:
+  explicit CompileTimerScope(Isolate* isolate,
+                             ScriptCompiler::NoCacheReason no_cache_reason)
+      : isolate_(isolate),
+        no_cache_reason_(no_cache_reason),
+        hit_isolate_cache_(false),
+        producing_code_cache_(false),
+        consuming_code_cache_(false),
+        consuming_code_cache_failed_(false) {}
+  ~CompileTimerScope() { histogram_scope_.set_histogram(GetHistogram()); }
+
+  void set_hit_isolate_cache() { hit_isolate_cache_ = true; }
+
+  void set_producing_code_cache() { producing_code_cache_ = true; }
+
+  void set_consuming_code_cache() { consuming_code_cache_ = true; }
+
+  void set_consuming_code_cache_failed() {
+    consuming_code_cache_failed_ = true;
+  }
+
+ private:
+  Isolate* isolate_;
+  i::LazyTimedHistogramScope histogram_scope_;
+  ScriptCompiler::NoCacheReason no_cache_reason_;
+  bool hit_isolate_cache_;
+  bool producing_code_cache_;
+  bool consuming_code_cache_;
+  bool consuming_code_cache_failed_;
+
+  TimedHistogram* GetHistogram() {
+    if (producing_code_cache_) {
+      // Even if we hit the compilation cache, we currently recompile when we
+      // want to produce the code cache.
+      return isolate_->counters()->compile_script_with_produce_cache();
+    }
+
+    if (hit_isolate_cache_) {
+      // There's probably no need to distinguish the different isolate cache
+      // hits.
+      return isolate_->counters()->compile_script_with_isolate_cache_hit();
+    }
+
+    if (consuming_code_cache_) {
+      if (consuming_code_cache_failed_) {
+        return isolate_->counters()->compile_script_consume_failed();
+      }
+      return isolate_->counters()->compile_script_with_consume_cache();
+    }
+
+    switch (no_cache_reason_) {
+      case ScriptCompiler::kNoCacheNoReason:
+        return isolate_->counters()->compile_script_no_cache_no_reason();
+      case ScriptCompiler::kNoCacheBecauseCachingDisabled:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_caching_disabled();
+      case ScriptCompiler::kNoCacheBecauseNoResource:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_no_resource();
+      case ScriptCompiler::kNoCacheBecauseInlineScript:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_inline_script();
+      case ScriptCompiler::kNoCacheBecauseModule:
+        return isolate_->counters()->compile_script_no_cache_because_module();
+      case ScriptCompiler::kNoCacheBecauseStreamingSource:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_streaming_source();
+      case ScriptCompiler::kNoCacheBecauseInspector:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_inspector();
+      case ScriptCompiler::kNoCacheBecauseScriptTooSmall:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_script_too_small();
+      case ScriptCompiler::kNoCacheBecauseCacheTooCold:
+        return isolate_->counters()
+            ->compile_script_no_cache_because_cache_too_cold();
+    }
+    UNREACHABLE();
+  }
+};
+
+}  // namespace
+
 MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     Handle<String> source, MaybeHandle<Object> maybe_script_name,
     int line_offset, int column_offset, ScriptOriginOptions resource_options,
     MaybeHandle<Object> maybe_source_map_url, Handle<Context> context,
     v8::Extension* extension, ScriptData** cached_data,
-    ScriptCompiler::CompileOptions compile_options, NativesFlag natives,
+    ScriptCompiler::CompileOptions compile_options,
+    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
     MaybeHandle<FixedArray> maybe_host_defined_options) {
   Isolate* isolate = source->GetIsolate();
+  CompileTimerScope compile_timer(isolate, no_cache_reason);
+
   if (compile_options == ScriptCompiler::kNoCompileOptions) {
     cached_data = nullptr;
   } else if (compile_options == ScriptCompiler::kProduceParserCache ||
@@ -1265,6 +1354,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     if (!pair.has_shared() &&
         compile_options == ScriptCompiler::kConsumeCodeCache &&
         !isolate->debug()->is_loaded()) {
+      compile_timer.set_consuming_code_cache();
       // Then check cached code provided by embedder.
       HistogramTimerScope timer(isolate->counters()->compile_deserialize());
       RuntimeCallTimerScope runtimeTimer(isolate,
@@ -1286,9 +1376,11 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
         return inner_result;
       }
       // Deserializer failed. Fall through to compile.
+      compile_timer.set_consuming_code_cache_failed();
     } else {
       if (pair.has_shared()) {
         maybe_result = MaybeHandle<SharedFunctionInfo>(pair.shared(), isolate);
+        compile_timer.set_hit_isolate_cache();
       }
       if (pair.has_vector()) {
         vector = Handle<Cell>(pair.vector(), isolate);
@@ -1364,6 +1456,8 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
                                    vector);
       if (ShouldProduceCodeCache(compile_options) &&
           !ContainsAsmModule(script)) {
+        compile_timer.set_producing_code_cache();
+
         HistogramTimerScope histogram_timer(
             isolate->counters()->compile_serialize());
         RuntimeCallTimerScope runtimeTimer(isolate,

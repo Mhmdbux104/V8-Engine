@@ -257,6 +257,8 @@ class TimedHistogram : public Histogram {
   // Stop the timer and record the results. Log if isolate non-null.
   void Stop(base::ElapsedTimer* timer, Isolate* isolate);
 
+  HistogramTimerResolution resolution() const { return resolution_; }
+
  protected:
   friend class Counters;
   HistogramTimerResolution resolution_;
@@ -286,6 +288,29 @@ class TimedHistogramScope {
   Isolate* isolate_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(TimedHistogramScope);
+};
+
+// Helper class for scoping a TimedHistogram, where the histogram is selected at
+// stop time rather than start time.
+// TODO(leszeks): This is heavily reliant on TimedHistogram::Start() doing
+// nothing but starting the timer, and TimedHistogram::Stop() logging the sample
+// correctly even if Start() was not called. This happens to be true iff Stop()
+// is passed a null isolate, but that's an implementation detail of
+// TimedHistogram, and we shouldn't rely on it.
+class LazyTimedHistogramScope {
+ public:
+  LazyTimedHistogramScope() : histogram_(nullptr) { timer_.Start(); }
+  ~LazyTimedHistogramScope() {
+    if (histogram_ != nullptr) {
+      histogram_->Stop(&timer_, nullptr);
+    }
+  }
+
+  void set_histogram(TimedHistogram* histogram) { histogram_ = histogram; }
+
+ private:
+  base::ElapsedTimer timer_;
+  TimedHistogram* histogram_;
 };
 
 // A HistogramTimer allows distributions of non-nested timed results
@@ -1088,7 +1113,37 @@ class RuntimeCallTimerScope {
   HT(wasm_instantiate_wasm_module_time,                                        \
      V8.WasmInstantiateModuleMicroSeconds.wasm, 10000000, MICROSECOND)         \
   HT(wasm_instantiate_asm_module_time,                                         \
-     V8.WasmInstantiateModuleMicroSeconds.asm, 10000000, MICROSECOND)
+     V8.WasmInstantiateModuleMicroSeconds.asm, 10000000, MICROSECOND)          \
+  /* Total compilation time incl. caching/parsing for various cache states. */ \
+  HT(compile_script_with_produce_cache,                                        \
+     V8.CompileScriptMicroSeconds.ProduceCache, 1000000, MICROSECOND)          \
+  HT(compile_script_with_compilation_cache_hit,                                \
+     V8.CompileScriptMicroSeconds.IsolateCacheHit, 1000000, MICROSECOND)       \
+  HT(compile_script_with_consume_cache,                                        \
+     V8.CompileScriptMicroSeconds.ConsumeCache, 1000000, MICROSECOND)          \
+  HT(compile_script_consume_failed,                                            \
+     V8.CompileScriptMicroSeconds.ConsumeCache.Failed, 1000000, MICROSECOND)   \
+  HT(compile_script_no_cache_no_reason,                                        \
+     V8.CompileScriptMicroSeconds.NoCache.NoReason, 1000000, MICROSECOND)      \
+  HT(compile_script_no_cache_because_caching_disabled,                         \
+     V8.CompileScriptMicroSeconds.NoCache.CachingDisabled, 1000000,            \
+     MICROSECOND)                                                              \
+  HT(compile_script_no_cache_because_no_resource,                              \
+     V8.CompileScriptMicroSeconds.NoCache.NoResource, 1000000, MICROSECOND)    \
+  HT(compile_script_no_cache_because_inline_script,                            \
+     V8.CompileScriptMicroSeconds.NoCache.InlineScript, 1000000, MICROSECOND)  \
+  HT(compile_script_no_cache_because_module,                                   \
+     V8.CompileScriptMicroSeconds.NoCache.Module, 1000000, MICROSECOND)        \
+  HT(compile_script_no_cache_because_streaming_source,                         \
+     V8.CompileScriptMicroSeconds.NoCache.StreamingSource, 1000000,            \
+     MICROSECOND)                                                              \
+  HT(compile_script_no_cache_because_inspector,                                \
+     V8.CompileScriptMicroSeconds.NoCache.Inspector, 1000000, MICROSECOND)     \
+  HT(compile_script_no_cache_because_script_too_small,                         \
+     V8.CompileScriptMicroSeconds.NoCache.ScriptTooSmall, 1000000,             \
+     MICROSECOND)                                                              \
+  HT(compile_script_no_cache_because_cache_too_cold,                           \
+     V8.CompileScriptMicroSeconds.NoCache.CacheTooCold, 1000000, MICROSECOND)
 
 #define AGGREGATABLE_HISTOGRAM_TIMER_LIST(AHT) \
   AHT(compile_lazy, V8.CompileLazyMicroSeconds)
