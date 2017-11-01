@@ -49,6 +49,53 @@
     },
     {
       "key": {
+        "uuid": "d439d6e5_16ff53fe",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T13:44:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6dc2d2e3_53b0a354",
+      "range": {
+        "startLine": 1465,
+        "startChar": 9,
+        "endLine": 1465,
+        "endChar": 22
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05fbecdd_32255cdd",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T13:44:01Z",
+      "side": 1,
+      "message": "nit - how about ScriptCompileTimerScope since this only tracks script compiles, not any other compiles.",
+      "range": {
+        "startLine": 1231,
+        "startChar": 7,
+        "endLine": 1231,
+        "endChar": 24
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94e3cb89_d538ade0",
         "filename": "src/compiler.cc",
         "patchSetId": 3
@@ -84,6 +131,30 @@
       "side": 1,
       "message": "We can, though this goes against the idea of saving on histograms?",
       "parentUuid": "94e3cb89_d538ade0",
+      "range": {
+        "startLine": 1240,
+        "startChar": 44,
+        "endLine": 1240,
+        "endChar": 45
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b360289_3238ab25",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T13:44:01Z",
+      "side": 1,
+      "message": "We already have the histogram though, we are just moving it\u0027s timing to here",
+      "parentUuid": "8a5b5f43_c0feb509",
       "range": {
         "startLine": 1240,
         "startChar": 44,
@@ -225,6 +296,30 @@
       "side": 1,
       "message": "I think it\u0027s worth separating them out to a certain extent, e.g. in the way that we currently have a separate \"inline\" compilation time (which this replaces), but I agree that we don\u0027t necessarily need all of these. We could merge some of them, and/or drop the bin count on the ones we care about less?",
       "parentUuid": "29082405_c6f40802",
+      "range": {
+        "startLine": 1269,
+        "startChar": 6,
+        "endLine": 1293,
+        "endChar": 61
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0247699f_caeed59c",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T13:44:01Z",
+      "side": 1,
+      "message": "My intuition would be that the interesting ones would be kNoCacheBecauseInlineScript, kNoCacheBecauseModule, kNoCacheBecauseScriptTooSmall and possibly kNoCacheBecauseCacheTooCold, all the others I think could be grouped in a single bucket. WDYT?",
+      "parentUuid": "445baa49_607d3d2f",
       "range": {
         "startLine": 1269,
         "startChar": 6,
