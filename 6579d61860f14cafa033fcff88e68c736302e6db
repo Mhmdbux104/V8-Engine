@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b425aecc_7d2f0274",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T14:45:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fbecdd_32255cdd",
+      "range": {
+        "startLine": 1231,
+        "startChar": 7,
+        "endLine": 1231,
+        "endChar": 24
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94e3cb89_d538ade0",
         "filename": "src/compiler.cc",
         "patchSetId": 3
@@ -164,6 +188,30 @@
       "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07819305_e2fa3e89",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T14:45:13Z",
+      "side": 1,
+      "message": "Right, I was hoping to deprecate and remove that histogram. I\u0027ll move it to here for now, but long term I\u0027d want to remove it.",
+      "parentUuid": "1b360289_3238ab25",
+      "range": {
+        "startLine": 1240,
+        "startChar": 44,
+        "endLine": 1240,
+        "endChar": 45
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "My intuition would be that the interesting ones would be kNoCacheBecauseInlineScript, kNoCacheBecauseModule, kNoCacheBecauseScriptTooSmall and possibly kNoCacheBecauseCacheTooCold, all the others I think could be grouped in a single bucket. WDYT?",
       "parentUuid": "445baa49_607d3d2f",
+      "range": {
+        "startLine": 1269,
+        "startChar": 6,
+        "endLine": 1293,
+        "endChar": 61
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3698d0ff_e209239b",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T14:45:13Z",
+      "side": 1,
+      "message": "I don\u0027t think \"because module\" is interesting yet, because I don\u0027t think we have many modules in the wild. I\u0027ll add a todo to consider counting it separately in the future.\n\nOtherwise, done, and added an enum.",
+      "parentUuid": "0247699f_caeed59c",
       "range": {
         "startLine": 1269,
         "startChar": 6,
