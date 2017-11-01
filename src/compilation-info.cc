@@ -130,8 +130,7 @@ bool CompilationInfo::has_simple_parameters() {
 
 std::unique_ptr<char[]> CompilationInfo::GetDebugName() const {
   if (literal()) {
-    AllowHandleDereference allow_deref;
-    return literal()->debug_name()->ToCString();
+    return literal()->debug_name();
   }
   if (!shared_info().is_null()) {
     return shared_info()->DebugName()->ToCString();
