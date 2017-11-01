@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9134da4b_68e8ba3a",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T10:30:54Z",
+      "side": 1,
+      "message": "Wondering if we can get rid of the deprecated variants while we are here? Are they used elsewhere?",
+      "range": {
+        "startLine": 1465,
+        "startChar": 9,
+        "endLine": 1465,
+        "endChar": 22
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e3cb89_d538ade0",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T10:30:54Z",
+      "side": 1,
+      "message": "Can we add also add to a general compile_script histogram (perhaps just move the compile_script() histogram as well so that we still have an overview of overall script compile time, and perhaps also an enum histogram so that we can see the distribution of different cached / nocache reasons in one histogram?",
+      "range": {
+        "startLine": 1240,
+        "startChar": 44,
+        "endLine": 1240,
+        "endChar": 45
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9711cba0_32b90951",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T10:30:54Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on having the logic duplicated here to reason about what we do in the compilation pipeline, since it might go out of sync. What do you think of adding more setters (like set_hit_compilation_cache)  and drive the logic from outside?",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1252,
+        "endChar": 51
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155aa2ac_9852cfba",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T10:30:54Z",
+      "side": 1,
+      "message": "Could we have a more distinct name difference between compilation_cache and code_cache (it would be nice to rename the actual compilation cache to something like SFICache or similar since that\u0027s more like what it actually is, and code_cache is more like serialized code cache.",
+      "range": {
+        "startLine": 1258,
+        "startChar": 12,
+        "endLine": 1258,
+        "endChar": 30
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29082405_c6f40802",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T10:30:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need timing historgrams for each of these reasons. How about just timing histograms for the different code paths, and use an enum histogram to track the reason for no caching.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 6,
+        "endLine": 1293,
+        "endChar": 61
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
