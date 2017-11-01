@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b8ceb76_486cd68d",
+        "filename": "src/assembler.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "I added a GetIterator to WasmCode. It does currently mean we need to pull src/assembler.h to wasm-heap.h, but perhaps we can mitigate that, too, by splitting assembler.h accordingly.",
+      "parentUuid": "94671a4e_db08fec9",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fdf6df8_faa464f7",
         "filename": "src/compilation-info.cc",
         "patchSetId": 62
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5afa568a_f471d749",
+        "filename": "src/compilation-info.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "0fdf6df8_faa464f7",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ccc1174_970f1d85",
         "filename": "src/compiler/arm/code-generator-arm.cc",
         "patchSetId": 62
@@ -47,6 +83,24 @@
       "writtenOn": "2017-10-27T13:09:50Z",
       "side": 1,
       "message": "It would be good to unify this with the above case somehow, since the only difference is the relocation mode.",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1f2eee_babc1966",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "The difference is more involved, see lines 717 and 739, for example. In the v8::internal::Code case, we get a Handle\u003cCode\u003e (i.InputCode(0)). In our case, we get Address.\n\nI\u0027ll think of a way to compact this, though, just pointing out the difference is more involved.",
+      "parentUuid": "3ccc1174_970f1d85",
       "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "e43eeb00_febe34bb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406150b6_4310925d",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f5d31ae_87a52bc3",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 62
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "6f245279_cee5a53b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4445,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5d31ae_87a52bc3",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8945a312_c7fa89f2",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 62
@@ -135,6 +225,24 @@
       "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22531f75_0b032a4d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Oh - we can just use GetWasmInstanceOnStackTop!",
+      "parentUuid": "8945a312_c7fa89f2",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "13aa82d1_7c8379eb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 4874,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "That older one is a remnant from very beginning, I removed it.",
+      "parentUuid": "7ad0d37f_995553ed",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91fae69b_e3807417",
         "filename": "src/frames.cc",
         "patchSetId": 62
@@ -206,6 +332,24 @@
     },
     {
       "key": {
+        "uuid": "4b381df0_69ab691d",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Ah - thanks for noticing, it\u0027s a remnant from when I thought I needed to tell the assembler to special-case treatment for codegen-ing CODE_TARGETs to stubs/builtins when coming from wasm. That\u0027s not the case anymore.",
+      "parentUuid": "94ef1ebe_d0b0f554",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a702154_467961b8",
         "filename": "src/log.cc",
         "patchSetId": 62
@@ -223,6 +367,24 @@
     },
     {
       "key": {
+        "uuid": "68149f09_439d5826",
+        "filename": "src/log.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a702154_467961b8",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e50ef91_629a56b5",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 62
@@ -237,6 +399,24 @@
       "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9137c9a_89d4bfc3",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 62
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "We were passing the instance as a global handle address before. Not an issue anymore.",
+      "parentUuid": "1e50ef91_629a56b5",
+      "revId": "7f1de025ca006f7867a721b29e29b3f33aee82e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

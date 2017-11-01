@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6757d3b8_b42ec9de",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Not now, because module creation is per-isolate, but it will be once we share code. We\u0027ll need to do a brush-over then as to what needs synchronization anyway, so leaving it for then.",
+      "parentUuid": "d5f2b868_eecc69e6",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58245b46_8e88e23d",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -33,6 +51,24 @@
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feff052f_6027c138",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58245b46_8e88e23d",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2d9f5328_ef5afb80",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f45bf6_55f7bf0d",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea60f0ac_7a3bcf5d",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9393faf5_8072372f",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "There is one, in the .h file.",
+      "parentUuid": "ea60f0ac_7a3bcf5d",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34151635_aeb4e9bd",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -84,6 +156,24 @@
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d79e69b_7ecae707",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "clarified the code.",
+      "parentUuid": "34151635_aeb4e9bd",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "5cfbc78b_a57b13ae",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f6fc94_3e0e952d",
+      "range": {
+        "startLine": 250,
+        "startChar": 18,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ece5fb3_eefd0484",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -124,6 +238,24 @@
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec7f025_14a526e7",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "funneling all that through a wrapper with DCHECKS",
+      "parentUuid": "1ece5fb3_eefd0484",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "2223dd17_6cc242d5",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76062f4a_075594a9",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2acb80d_2414915e",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "1e6e4e5c_38f3beb5",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Yes - clarified",
+      "parentUuid": "d2acb80d_2414915e",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d856a940_f2e59fa6",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -172,6 +340,24 @@
       "writtenOn": "2017-10-30T18:38:08Z",
       "side": 1,
       "message": "The GC uses commit failure as a signal to do a collection and try again in case we recover more space.\n\nShouldn\u0027t we return false in this case? Also, don\u0027t we want to Increment remaining_uncommitted_ instead?",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e13ee62_c447ba51",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "True - we need to increment uncommitted and we return false.\n\nI didn\u0027t want to trigger collection here, primarily for dependency management reasons, but that may be something we\u0027d want to explore.",
+      "parentUuid": "d856a940_f2e59fa6",
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "3c81f9a9_eb118a0d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "No, uncommitting happens whole-sale at the moment, in WasmHeap::Free. This just adjusts counters and tells the GC. I can remove it to avoid confusion.",
+      "parentUuid": "09462686_36f098f4",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27eab60e_189febb5",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -209,6 +413,24 @@
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a97b18_54eda60f",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27eab60e_189febb5",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "7b139504_1a25e2a7",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "I think it may complicate what happens in DeleteNativeModule.",
+      "parentUuid": "a67eec52_e3a99f9e",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5543b98_c4fbe08f",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 77
@@ -243,6 +483,24 @@
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abd1538_7e122343",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 77
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "So did I, until gcc complained.",
+      "parentUuid": "b5543b98_c4fbe08f",
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +524,30 @@
       "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3183c0f1_6ad7f59f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef9f4c9_880ac623",
+      "range": {
+        "startLine": 287,
+        "startChar": 12,
+        "endLine": 287,
+        "endChar": 24
+      },
+      "revId": "b10016e7cd4e2579a39cdc69a10e35c40b8e7e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

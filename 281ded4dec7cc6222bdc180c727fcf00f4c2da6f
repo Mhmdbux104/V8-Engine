@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "52c04175_bde8f271",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "they may get stale; codesearch or any indexer (or grep) are more trustworthy.",
+      "parentUuid": "10cb01a5_9bd5f286",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2601b013_25b4463f",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 70
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0ec747ef_8dfbc144",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2601b013_25b4463f",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "687b1dcd_f956c25f",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 70
@@ -50,6 +86,24 @@
       "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b97f5f_9dd480fb",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687b1dcd_f956c25f",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -81,6 +135,24 @@
       "writtenOn": "2017-10-27T17:12:55Z",
       "side": 1,
       "message": "Hurray for destructors!",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa37cb4_894d4b42",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61425342_55948c22",
       "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "d5e97136_24d68e0c",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "can\u0027t, the return is byref, and we mutate it.",
+      "parentUuid": "362a2966_19b3452c",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e6a9f68_3fe44612",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 70
@@ -155,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "df3ca5ff_6a076da4",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Done - for the first 2, the following 2 are self-explanatory.",
+      "parentUuid": "b63253a3_51750329",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fd9ee51_79094b10",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 70
@@ -169,6 +277,24 @@
       "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56a64c3_0e7d1ba5",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be here :)",
+      "parentUuid": "3fd9ee51_79094b10",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +329,24 @@
       "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937afe99_6051f0ff",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 70
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-01T01:10:02Z",
+      "side": 1,
+      "message": "Ideally, VirtualMemory would have move semantics, but it doesn\u0027t and it turned out to be non-trivial to make it have them. So, akin what happens in space.cc, we pass it by pointer. It indicates failure by not being reserved (i.e. !vmem.IsReserved())",
+      "parentUuid": "326866e5_46c57adc",
+      "revId": "281ded4dec7cc6222bdc180c727fcf00f4c2da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
