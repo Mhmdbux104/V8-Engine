@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5147424_9a78e091",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "code cache",
+      "range": {
+        "startLine": 1438,
+        "startChar": 63,
+        "endLine": 1438,
+        "endChar": 67
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8911939a_caa1d421",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "nit - newline above",
+      "range": {
+        "startLine": 1260,
+        "startChar": 2,
+        "endLine": 1260,
+        "endChar": 29
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb1935c_95ce2e66",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "isolate compilation",
+      "range": {
+        "startLine": 1300,
+        "startChar": 28,
+        "endLine": 1300,
+        "endChar": 39
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a39d16_bc8952c1",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "GetCacheBehaviourTimedHistogram",
+      "range": {
+        "startLine": 1341,
+        "startChar": 18,
+        "endLine": 1341,
+        "endChar": 30
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b256233_1df49eb8",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 69
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a2b8c8_f9b3b76c",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "Is there anyway we could DCHECK this (or do you have a followup CL doing the TODO) ?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c747fab_92234c44",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-01T15:51:57Z",
+      "side": 1,
+      "message": "Can we DCHECK histogram_ is non-null instead?",
+      "range": {
+        "startLine": 308,
+        "startChar": 4,
+        "endLine": 308,
+        "endChar": 32
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
