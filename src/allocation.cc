@@ -106,18 +106,29 @@ void AlignedFree(void *ptr) {
 VirtualMemory::VirtualMemory() : address_(nullptr), size_(0) {}
 
 VirtualMemory::VirtualMemory(size_t size, void* hint)
-    : address_(base::OS::ReserveRegion(size, hint)), size_(size) {
+    : address_(nullptr), size_(0) {
+  size_t page_size = base::OS::AllocatePageSize();
+  address_ = base::OS::Allocate(hint, size, page_size,
+                                base::OS::MemoryPermission::kNoAccess);
+  if (address_ != nullptr) {
+    size_ = RoundUp(size, page_size);
 #if defined(LEAK_SANITIZER)
-  __lsan_register_root_region(address_, size_);
+    __lsan_register_root_region(address_, size_);
 #endif
+  }
 }
 
 VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
     : address_(nullptr), size_(0) {
-  address_ = base::OS::ReserveAlignedRegion(size, alignment, hint, &size_);
+  size_t page_size = base::OS::AllocatePageSize();
+  address_ = base::OS::Allocate(hint, size, alignment,
+                                base::OS::MemoryPermission::kNoAccess);
+  if (address_ != nullptr) {
+    size_ = RoundUp(size, page_size);
 #if defined(LEAK_SANITIZER)
-  __lsan_register_root_region(address_, size_);
+    __lsan_register_root_region(address_, size_);
 #endif
+  }
 }
 
 VirtualMemory::~VirtualMemory() {
