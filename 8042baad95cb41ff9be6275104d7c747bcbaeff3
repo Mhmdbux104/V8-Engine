@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "4d485572_fda771e4",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-11-01T18:18:17Z",
+      "side": 1,
+      "message": "Thanks for writing the design doc; it helps clarify the context a lot. I\u0027ve left a few quick comments, but generally I think I understand where you\u0027re coming from much better now. :)",
+      "parentUuid": "7552cce5_cb3484ee",
+      "revId": "8042baad95cb41ff9be6275104d7c747bcbaeff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9392e45_e8c4fcfb",
         "filename": "include/v8.h",
         "patchSetId": 12
