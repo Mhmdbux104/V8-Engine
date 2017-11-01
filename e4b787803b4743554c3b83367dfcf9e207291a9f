@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e81e22a_658575b9",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T16:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5147424_9a78e091",
+      "range": {
+        "startLine": 1438,
+        "startChar": 63,
+        "endLine": 1438,
+        "endChar": 67
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8911939a_caa1d421",
         "filename": "src/compiler.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8dbe76e6_dab1e304",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T16:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8911939a_caa1d421",
+      "range": {
+        "startLine": 1260,
+        "startChar": 2,
+        "endLine": 1260,
+        "endChar": 29
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bb1935c_95ce2e66",
         "filename": "src/compiler.cc",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "540f47c6_484468b6",
+        "filename": "src/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T16:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb1935c_95ce2e66",
+      "range": {
+        "startLine": 1300,
+        "startChar": 28,
+        "endLine": 1300,
+        "endChar": 39
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "88d099a4_e4bb1d2b",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T16:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b256233_1df49eb8",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 69
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8a2b8c8_f9b3b76c",
         "filename": "src/counters.h",
         "patchSetId": 7
@@ -128,6 +224,30 @@
       "writtenOn": "2017-11-01T15:51:57Z",
       "side": 1,
       "message": "Is there anyway we could DCHECK this (or do you have a followup CL doing the TODO) ?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f17924_7fb081a5",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T16:19:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure I have an easy way of DCHECKing behaviour here -- rather, I think I want to add it as a work item to general histogram/counter cleanup.",
+      "parentUuid": "b8a2b8c8_f9b3b76c",
       "range": {
         "startLine": 299,
         "startChar": 0,
@@ -160,6 +280,30 @@
       "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc10b96_403c3d48",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T16:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c747fab_92234c44",
+      "range": {
+        "startLine": 308,
+        "startChar": 4,
+        "endLine": 308,
+        "endChar": 32
+      },
+      "revId": "e4b787803b4743554c3b83367dfcf9e207291a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
