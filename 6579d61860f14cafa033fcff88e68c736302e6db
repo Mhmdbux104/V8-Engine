@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6dc2d2e3_53b0a354",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T11:44:26Z",
+      "side": 1,
+      "message": "Not sure, but it\u0027s an API thing so I\u0027d rather do it in a separate CL if at all.",
+      "parentUuid": "9134da4b_68e8ba3a",
+      "range": {
+        "startLine": 1465,
+        "startChar": 9,
+        "endLine": 1465,
+        "endChar": 22
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94e3cb89_d538ade0",
         "filename": "src/compiler.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-01T10:30:54Z",
       "side": 1,
       "message": "Can we add also add to a general compile_script histogram (perhaps just move the compile_script() histogram as well so that we still have an overview of overall script compile time, and perhaps also an enum histogram so that we can see the distribution of different cached / nocache reasons in one histogram?",
+      "range": {
+        "startLine": 1240,
+        "startChar": 44,
+        "endLine": 1240,
+        "endChar": 45
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5b5f43_c0feb509",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T11:44:26Z",
+      "side": 1,
+      "message": "We can, though this goes against the idea of saving on histograms?",
+      "parentUuid": "94e3cb89_d538ade0",
       "range": {
         "startLine": 1240,
         "startChar": 44,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1e77b951_6fa07741",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T11:44:26Z",
+      "side": 1,
+      "message": "Done, although we still need to keep some of the logic (e.g. how producing a code cache means that it\u0027s no longer an isolate cache hit).",
+      "parentUuid": "9711cba0_32b90951",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1252,
+        "endChar": 51
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "155aa2ac_9852cfba",
         "filename": "src/compiler.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9e30834a_2dcd5302",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T11:44:26Z",
+      "side": 1,
+      "message": "Renamed to \"isolate cache\".",
+      "parentUuid": "155aa2ac_9852cfba",
+      "range": {
+        "startLine": 1258,
+        "startChar": 12,
+        "endLine": 1258,
+        "endChar": 30
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29082405_c6f40802",
         "filename": "src/compiler.cc",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-11-01T10:30:54Z",
       "side": 1,
       "message": "I\u0027m not sure we need timing historgrams for each of these reasons. How about just timing histograms for the different code paths, and use an enum histogram to track the reason for no caching.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 6,
+        "endLine": 1293,
+        "endChar": 61
+      },
+      "revId": "6579d61860f14cafa033fcff88e68c736302e6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445baa49_607d3d2f",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-01T11:44:26Z",
+      "side": 1,
+      "message": "I think it\u0027s worth separating them out to a certain extent, e.g. in the way that we currently have a separate \"inline\" compilation time (which this replaces), but I agree that we don\u0027t necessarily need all of these. We could merge some of them, and/or drop the bin count on the ones we care about less?",
+      "parentUuid": "29082405_c6f40802",
       "range": {
         "startLine": 1269,
         "startChar": 6,
