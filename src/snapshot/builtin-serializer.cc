@@ -45,6 +45,16 @@ void BuiltinSerializer::SerializeBuiltinsAndHandlers() {
         isolate()->interpreter()->GetBytecodeHandler(bytecode, operand_scale));
   });
 
+  STATIC_ASSERT(BSU::kFirstHandlerIndex + BSU::kNumberOfHandlers ==
+                BSU::kNumberOfCodeObjects);
+
+  // The DeserializeLazy handlers are serialized by the StartupSerializer
+  // during strong root iteration.
+
+  DCHECK(isolate()->heap()->deserialize_lazy_handler_single()->IsCode());
+  DCHECK(isolate()->heap()->deserialize_lazy_handler_double()->IsCode());
+  DCHECK(isolate()->heap()->deserialize_lazy_handler_quadruple()->IsCode());
+
   // Pad with kNop since GetInt() might read too far.
   Pad();
 
