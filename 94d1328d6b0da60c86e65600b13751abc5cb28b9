@@ -45,6 +45,125 @@
       "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11eb0cd6_40165b24",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "Move this entire predicate that decodes the handler to LoadHandler.",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23aad47e_7baf07e4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "Can you factor this code out and share with similar code in CreateArrayIterator in code-stub-assembler.cc / if_isholey?",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c763ef9_3c1c7277",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "We can also support \"null\" as prototype.",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caad8b95_800acc25",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "Why not just pass in the mode here rather than a boolean? At least for StoreElementTransition we also pass in KeyedAccessStoreMode. Seems cleaner to me.",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4ffd45_7a424b95",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "We should move all the decoding of handlers to LoadHandler / StoreHandler. I want to make that the central API that can be used by the optimizing compiler as well. In the long run we should probably actually have LoadHandler instances that have getters/setters which decode/encode the underlying smi.",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce191fb8_17682771",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "For holey arrays we can also suppose just checking the elements backing store, since they contain holes OOB which is the same as reading through the prototype chain, since there\u0027s a hole-check (and conversion) before returning the value. [At least there should be if there isn\u0027t one already :) We should probably track this separately too...]",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfb9f3a_246f08bc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-02T15:28:23Z",
+      "side": 1,
+      "message": "I typically prefer the shorter JSObject::cast(*receiver)-\u003emap()",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
