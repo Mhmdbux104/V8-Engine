@@ -88,6 +88,24 @@
       "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6ad96e0_04a470e4",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-02T09:49:53Z",
+      "side": 1,
+      "message": "I think that bug should be fixed eventually (Michi agreed that IsFixedArrayBase should return true for ByteArrays). But this does not have highest priority, especially since Mirceas changes will refactor this whole implementation anyway.",
+      "parentUuid": "565f627a_3a6bd8c0",
+      "revId": "82ee3bcad023d661932f32ff3697944e024f87c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
