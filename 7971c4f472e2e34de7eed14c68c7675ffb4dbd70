@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ed76239_61b3799e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2269,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-02T00:43:23Z",
+      "side": 1,
+      "message": "Can you rename this to something like GetDebugName() while you\u0027re at it? The behavior of this function is far away from a simple getter. Also a comment would be great, I didn\u0027t know what this did previously. Does it bear any relation to SharedFunctionInfo::DebugName?\n\nFinally, IWYU nit: #include \u003cmemory\u003e",
+      "revId": "7971c4f472e2e34de7eed14c68c7675ffb4dbd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7725145_17daeaf1",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-02T00:43:23Z",
+      "side": 1,
+      "message": "Thanks for adding this; please add the \"n\" suffix here: \"%sn\" (as it\u0027s not part of the string we store in AstBigInt.",
+      "revId": "7971c4f472e2e34de7eed14c68c7675ffb4dbd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
