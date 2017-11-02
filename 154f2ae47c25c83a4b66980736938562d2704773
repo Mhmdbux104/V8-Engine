@@ -16,6 +16,24 @@
       "revId": "154f2ae47c25c83a4b66980736938562d2704773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039664d8_b9ce4929",
+        "filename": "src/runtime/runtime-collections.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-02T13:44:16Z",
+      "side": 1,
+      "message": "Sorry missed this comment, I will get it into a follow up CL.",
+      "parentUuid": "239e2fa9_c2c7df8c",
+      "revId": "154f2ae47c25c83a4b66980736938562d2704773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
