@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5568b138_c59aaab2",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-02T09:42:32Z",
+      "side": 1,
+      "message": "Feels hackish but AFAIK there\u0027s no better way to distinguish stack overflow.",
+      "revId": "a5e308f1a138be20fd3a45f65563869278a50997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
