@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bf4fd9c_5af00f9e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-02T12:29:30Z",
+      "side": 1,
+      "message": "Can we make opcode a {WasmOpcode} instead of casting at each use?",
+      "revId": "caee0242fb26ec091ecaf342ee801e394c366fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
