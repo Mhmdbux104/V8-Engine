@@ -3228,6 +3228,13 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
     class_info->static_fields->Add(property, zone());
     if (property->is_computed_name()) {
       int index = class_info->static_fields->length();
+      // We create a synthetic variable name here so that scope
+      // analysis doesn't dedupe the vars.
+      //
+      // TODO(gsathya): Ideally, this should just bypass scope
+      // analysis and we should allocate a slot directly on the
+      // context and just store the index in the AST, instead of
+      // storing the variable.
       const AstRawString* synthetic_name =
           ClassFieldVariableName(ast_value_factory(), index);
       // Force context allocation because the computed property

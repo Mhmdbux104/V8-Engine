@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/interpreter/bytecode-generator.h"
-#include <iostream>
+
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/compile-time-value.h"
 #include "src/ast/scopes.h"
@@ -1854,7 +1854,6 @@ void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
           .Bind(&done);
 
       if (property->kind() == ClassLiteral::Property::FIELD) {
-        std::cout << "hello" << std::endl;
         builder()->LoadAccumulatorWithRegister(key);
         BuildVariableAssignment(property->computed_name_var(), Token::INIT,
                                 HoleCheckMode::kElided);
@@ -1926,12 +1925,8 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
 
     if (property->is_computed_name()) {
       Variable* var = property->computed_name_var();
-      if (VariableLocation::LOOKUP == var->location()) {
-        std::cout << "true" << std::endl;
-      } else {
-        std::cout << "false" << std::endl;
-      }
-      // The computed name is already evaluated at class definition time.
+      // The computed name is already evaluated and stored in a
+      // variable at class definition time.
       BuildVariableLoad(var, HoleCheckMode::kElided);
       builder()->StoreAccumulatorInRegister(key);
     } else {
