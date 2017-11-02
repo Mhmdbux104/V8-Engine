@@ -88,6 +88,9 @@ Handle<Map> MapUpdater::ReconfigureToDataField(int descriptor,
                                                PropertyConstness constness,
                                                Representation representation,
                                                Handle<FieldType> field_type) {
+  printf("ReconfigureToDataField %p, is deprecated %d\n", *old_map_, old_map_->is_deprecated());
+  old_map_->Print();
+  old_map_->instance_descriptors()->Print();
   DCHECK_EQ(kInitialized, state_);
   DCHECK_LE(0, descriptor);
   DCHECK(!old_map_->is_dictionary_map());
@@ -126,10 +129,26 @@ Handle<Map> MapUpdater::ReconfigureToDataField(int descriptor,
   GeneralizeIfTransitionableFastElementsKind(
       &new_constness_, &new_representation_, &new_field_type_);
 
-  if (TryRecofigureToDataFieldInplace() == kEnd) return result_map_;
-  if (FindRootMap() == kEnd) return result_map_;
-  if (FindTargetMap() == kEnd) return result_map_;
+  if (TryRecofigureToDataFieldInplace() == kEnd) {
+    printf("TryToReconfigureFieldInPlace succeeded, returning map: %p\n", *result_map_);
+    return result_map_;
+  }
+  if (FindRootMap() == kEnd) {
+    printf("No root map, returning map: %p\n", *result_map_);
+    result_map_->Print();
+    result_map_->instance_descriptors()->Print();
+    return result_map_;
+  }
+  if (FindTargetMap() == kEnd) {
+    printf("No target map, returning map: %p\n", *result_map_);
+    result_map_->Print();
+    result_map_->instance_descriptors()->Print();
+    return result_map_;
+  }
   ConstructNewMap();
+  printf("ReconfigureToDataField new map: %p\n", *result_map_);
+  result_map_->Print();
+  result_map_->instance_descriptors()->Print();
   DCHECK_EQ(kEnd, state_);
   return result_map_;
 }
@@ -611,6 +630,7 @@ Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
 
   int root_nof = root_map_->NumberOfOwnDescriptors();
   Map* current = *root_map_;
+  printf("FindSplitMap: root map is %p (deprecated: %d)\n", current, current->is_deprecated());
   for (int i = root_nof; i < old_nof_; i++) {
     Name* name = descriptors->GetKey(i);
     PropertyDetails details = descriptors->GetDetails(i);
@@ -639,6 +659,13 @@ Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
       }
     }
     current = next;
+    printf("FindSplitMap: walking to %p (deprecated: %d)\n", current, current->is_deprecated());
+    Map* weird_map = reinterpret_cast<Map*>(0x7d31f0a07f1);
+    if (current == weird_map) {
+      printf("Saw the weird map later, here it is:\n");
+      current->Print();
+      current->instance_descriptors()->Print();
+    }
   }
   return handle(current, isolate_);
 }
@@ -647,6 +674,7 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
   Handle<DescriptorArray> new_descriptors = BuildDescriptorArray();
 
   Handle<Map> split_map = FindSplitMap(new_descriptors);
+  printf("split map is %p, is deprecated: %d\n", *split_map, split_map->is_deprecated());
   int split_nof = split_map->NumberOfOwnDescriptors();
   DCHECK_NE(old_nof_, split_nof);
 

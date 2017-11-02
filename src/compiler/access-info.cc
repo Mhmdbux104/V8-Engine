@@ -532,7 +532,11 @@ bool AccessInfoFactory::ComputePropertyAccessInfos(
     MapHandles const& maps, Handle<Name> name, AccessMode access_mode,
     ZoneVector<PropertyAccessInfo>* access_infos) {
   for (Handle<Map> map : maps) {
+    // Map* old_map = *map;
     if (Map::TryUpdate(map).ToHandle(&map)) {
+      // if (old_map != *map) {
+      //   map->set_migration_target(true);
+      // }
       PropertyAccessInfo access_info;
       if (!ComputePropertyAccessInfo(map, name, access_mode, &access_info)) {
         return false;

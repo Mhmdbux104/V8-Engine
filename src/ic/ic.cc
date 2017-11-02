@@ -424,7 +424,25 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
     return TypeError(MessageTemplate::kNonObjectPropertyLoad, object, name);
   }
 
+  if (object->IsJSObject()) {
+    // name->Print();
+    auto* f = GetHostFunction();
+    // f->shared()->name()->Print();
+
+    Vector<const uint8_t> str(reinterpret_cast<const uint8_t*>("fooo"), 4);
+    if (name->Equals(isolate()->heap()->type_string()) && f->shared()->name()->IsOneByteEqualTo(str)) {
+      Handle<JSObject> receiver = Handle<JSObject>::cast(object);
+      printf("IC saw interesting map %p, is migration target %d\n", receiver->map(), receiver_map()->is_migration_target());
+      receiver->map()->Print();
+      receiver->map()->instance_descriptors()->Print();
+    }
+  }
   bool use_ic = MigrateDeprecated(object) ? false : FLAG_use_ic;
+
+  // if (object->IsJSObject()) {
+  //   Handle<JSObject> receiver = Handle<JSObject>::cast(object);
+  //   printf("After migration: map %p, is map deprecated? %d, migration %d, use_ic %d\n", receiver->map(), receiver->map()->is_deprecated(), receiver->map()->is_migration_target(), use_ic);
+  // }
 
   if (state() != UNINITIALIZED) {
     JSObject::MakePrototypesFast(object, kStartAtReceiver, isolate());
@@ -513,9 +531,18 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name, Handle<Object> handler) {
   int handler_to_overwrite = -1;
   if (!nexus()->FindHandlers(&handlers, number_of_maps)) return false;
 
+  auto* f = GetHostFunction();
+  f->shared()->name()->Print();
+
+  // printf("UpdatePoly (%d, %d)\n", nexus()->slot().ToInt(), IsLoadIC());
+  // name->Print();
+
   for (int i = 0; i < number_of_maps; i++) {
     Handle<Map> current_map = maps.at(i);
     if (current_map->is_deprecated()) {
+      // printf("saw deprecated map %p\n", *current_map);
+      // current_map->Print();
+      // current_map->instance_descriptors()->Print();
       // Filter out deprecated maps to ensure their instances get migrated.
       ++deprecated_maps;
     } else if (map.is_identical_to(current_map)) {
@@ -547,9 +574,16 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name, Handle<Object> handler) {
   }
 
   number_of_valid_maps++;
+
+  // printf("UpdatePoly (%d, %d) maps %d deprecated %d overwrite %d\n", nexus()->slot().ToInt(), IsLoadIC(), number_of_valid_maps, deprecated_maps, handler_to_overwrite);
+
   if (number_of_valid_maps == 1) {
+    // printf("Kicking out deprecated map, new receiver map is %p, migration target %d\n", *(receiver_map()), receiver_map()->is_migration_target());
+    // receiver_map()->Print();
+    // receiver_map()->instance_descriptors()->Print();
     ConfigureVectorState(name, receiver_map(), handler);
   } else {
+    printf("Not kicking out deprecated map\n");
     if (is_keyed() && nexus()->FindFirstName() != *name) return false;
     if (handler_to_overwrite >= 0) {
       handlers[handler_to_overwrite] = handler;

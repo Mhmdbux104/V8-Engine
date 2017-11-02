@@ -4357,13 +4357,17 @@ Handle<Map> Map::CopyGeneralizeAllFields(Handle<Map> map,
   return new_map;
 }
 
-void Map::DeprecateTransitionTree() {
+void Map::DeprecateTransitionTree(int level) {
   if (is_deprecated()) return;
+  for (int i = 0; i < level; ++i) {
+    printf(" ");
+  }
+  printf("DeprecateTransitionTree %p\n", this);
   DisallowHeapAllocation no_gc;
   TransitionsAccessor transitions(this, &no_gc);
   int num_transitions = transitions.NumberOfTransitions();
   for (int i = 0; i < num_transitions; ++i) {
-    transitions.GetTarget(i)->DeprecateTransitionTree();
+    transitions.GetTarget(i)->DeprecateTransitionTree(level + 1);
   }
   DCHECK(!constructor_or_backpointer()->IsFunctionTemplateInfo());
   deprecate();
@@ -4595,8 +4599,10 @@ Handle<Map> Map::GeneralizeAllFields(Handle<Map> map) {
     if (details.location() == kField) {
       DCHECK_EQ(kData, details.kind());
       MapUpdater mu(isolate, map);
+      printf("GeneralizeAllFields calling ReconfigureToDataField\n");
       map = mu.ReconfigureToDataField(i, details.attributes(), kMutable,
                                       Representation::Tagged(), any_type);
+      printf("GeneralizeAllFields back\n");
     }
   }
   return map;
@@ -9383,6 +9389,7 @@ Handle<Map> Map::AddMissingTransitions(
   Handle<Map> map = split_map;
   for (int i = split_nof; i < nof_descriptors - 1; ++i) {
     Handle<Map> new_map = CopyDropDescriptors(map);
+    printf("AddMissingTransitions created %p\n", *new_map);
     InstallDescriptors(map, new_map, i, descriptors, full_layout_descriptor);
     map = new_map;
   }
@@ -9778,9 +9785,11 @@ Handle<Map> Map::ReconfigureExistingProperty(Handle<Map> map, int descriptor,
 
   MapUpdater mu(isolate, map);
   DCHECK_EQ(kData, kind);  // Only kData case is supported so far.
+  printf("ReconfigureExistingProperty calling ReconfigureToDataField\n");
   Handle<Map> new_map = mu.ReconfigureToDataField(
       descriptor, attributes, kDefaultFieldConstness, Representation::None(),
       FieldType::None(isolate));
+  printf("Back to ReconfigureExistingProperty\n");
   return new_map;
 }
 
