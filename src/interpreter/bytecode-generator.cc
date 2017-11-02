@@ -1852,6 +1852,15 @@ void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
           .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
           .CallRuntime(Runtime::kThrowStaticPrototypeError)
           .Bind(&done);
+
+      if (property->kind() == ClassLiteral::Property::FIELD) {
+        builder()->LoadAccumulatorWithRegister(key);
+        BuildVariableAssignment(property->computed_name_var(), Token::INIT,
+                                HoleCheckMode::kElided);
+        // We don't evaluate and define the field here, but do it in
+        // the initializer function.
+        continue;
+      }
     }
 
     VisitForRegisterValue(property->value(), value);
@@ -1913,7 +1922,17 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
   // TODO(gsathya): Fix evaluation order for computed properties.
   for (int i = 0; i < expr->fields()->length(); i++) {
     ClassLiteral::Property* property = expr->fields()->at(i);
-    BuildLoadPropertyKey(property, key);
+
+    if (property->is_computed_name()) {
+      Variable* var = property->computed_name_var();
+      // The computed name is already evaluated and stored in a
+      // variable at class definition time.
+      BuildVariableLoad(var, HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(key);
+    } else {
+      BuildLoadPropertyKey(property, key);
+    }
+
     DataPropertyInLiteralFlags flags = DataPropertyInLiteralFlag::kNoFlags;
     FeedbackSlot slot = feedback_spec()->AddStoreDataPropertyInLiteralICSlot();
 
