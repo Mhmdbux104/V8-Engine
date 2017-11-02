@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9661a30f_097e7c61",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-02T14:03:03Z",
+      "side": 1,
+      "message": "This should not mark phantom handles as pending.",
+      "range": {
+        "startLine": 2561,
+        "startChar": 43,
+        "endLine": 2561,
+        "endChar": 62
+      },
+      "revId": "4eb535e2eb1f82d1b1f67c975375dad132dc63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
