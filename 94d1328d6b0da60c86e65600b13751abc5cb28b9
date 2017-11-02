@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36853fd6_5e183385",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2369,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-11-02T14:54:01Z",
+      "side": 1,
+      "message": "unreachable code, CanTreatHoleAsUndefined(receiver_maps) is already checked in the outer if.",
+      "range": {
+        "startLine": 2365,
+        "startChar": 12,
+        "endLine": 2369,
+        "endChar": 13
+      },
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d423c304_2d36f5ea",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2374,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-11-02T14:54:01Z",
+      "side": 1,
+      "message": "always true, see above",
+      "range": {
+        "startLine": 2374,
+        "startChar": 16,
+        "endLine": 2374,
+        "endChar": 54
+      },
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
