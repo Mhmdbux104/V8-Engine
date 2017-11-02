@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ef20d7e3_014961b5",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-02T23:48:10Z",
+      "side": 1,
+      "message": "I did this because there\u0027s nothing else defined in the this scope apart from the computed property variables (.. well except the class variable). \n\nChanged",
+      "parentUuid": "acb6d5b9_35250f3f",
+      "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73ac2f34_3d8eccf8",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d7e766_d75ffdb1",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-02T23:48:10Z",
+      "side": 1,
+      "message": "Temporaries are stored on the declaration scope (the closure scope above the class block scope) which isn\u0027t what we want.",
+      "parentUuid": "73ac2f34_3d8eccf8",
+      "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
