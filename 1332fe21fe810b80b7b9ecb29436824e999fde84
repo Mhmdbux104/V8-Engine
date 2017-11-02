@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3c784b9_04c41df1",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "Given that some of these return one of their inputs, MutableBigInt as return type seems wrong. The RETURN_INPUT macro doesn\u0027t prevent a caller of one of these functions to modify the result. But as far as I can tell we actually never need the result to be a MutableBigInt?\n\nAlso the inputs never seem to be MutableBigInt. Can we change these functions to have the same signature as in BigInt?",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7f6428_17ab86cc",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "Should there be a pending exception in that case? Please put a DCHECK here.",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e315cf_2c958a4b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "Please put this DCHECK here.\nDCHECK_IMPLIES(length() \u003e 0, digit(length() - 1) !\u003d 0);  // MSD is non-zero.",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2863c7cd_206e45d4",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "Remove empty line.",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae82949_1ac870b4",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "Even if this copying is only used once, I\u0027d prefer it staying in its own function. I guess now its argument type should be BigIntBase and its result type MutableBigInt?",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3962d6_910d25fd",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to have its own function, too (e.g. InitializeDigits). Can then be reused in Initialize.",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7d70be_2083eec1",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "This looks problematic, as it may result in x getting modified by the caller of AbsoluteDivSmall. At a quick glance this seems possible in Divide.",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5d77c8_ced8198c",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "I still don\u0027t quite understand this comment. What restriction does FreshlyAllocatedBigInt enforce that MutableBigInt doesn\u0027t?\n\nTo me this class only exists because some bigint-external parts (the factory and the parsing stuff) need to work with mutable bigints but we don\u0027t want to put the whole MutableBigInt class into the header file. So I understand FreshlyAllocatedBigInt as an abstract version of MutableBigInt.\n\nMaybe I\u0027m misreading the comment and when you\u0027re saying \"purpose of this class\" you really mean \"purpose of this class and MutableBigInt\".",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79061a49_dd8fbb36",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-02T12:21:38Z",
+      "side": 1,
+      "message": "Should they be in FreshlyAllocatedBigInt?",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
