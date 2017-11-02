@@ -1455,6 +1455,7 @@ enum class ConcurrencyMode { kNotConcurrent, kConcurrent };
   C(PendingException, pending_exception)                  \
   C(PendingHandlerContext, pending_handler_context)       \
   C(PendingHandlerEntrypoint, pending_handler_entrypoint) \
+  C(PendingHandlerConstantPool, pending_handler_constant_pool) \
   C(PendingHandlerFP, pending_handler_fp)                 \
   C(PendingHandlerSP, pending_handler_sp)                 \
   C(ExternalCaughtException, external_caught_exception)   \
