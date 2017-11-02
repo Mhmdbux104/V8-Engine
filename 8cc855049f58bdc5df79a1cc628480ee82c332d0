@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a018150b_6029a5ef",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-02T09:01:35Z",
+      "side": 0,
+      "message": "Sorry, I don\u0027t have much context around this - why are these scopes being removed?",
+      "revId": "8cc855049f58bdc5df79a1cc628480ee82c332d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
