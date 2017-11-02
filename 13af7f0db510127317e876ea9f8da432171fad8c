@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "001fb08e_5a7e5e18",
+        "filename": "src/arm/code-stubs-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-02T17:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ab991f_3d2087aa",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 29
+      },
+      "revId": "13af7f0db510127317e876ea9f8da432171fad8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d84e5139_fd2d2836",
         "filename": "src/ia32/code-stubs-ia32.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "13af7f0db510127317e876ea9f8da432171fad8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dcbc175_5009c822",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-02T17:40:47Z",
+      "side": 1,
+      "message": "Done, also same for x64 then.",
+      "parentUuid": "d84e5139_fd2d2836",
+      "range": {
+        "startLine": 470,
+        "startChar": 2,
+        "endLine": 470,
+        "endChar": 31
+      },
+      "revId": "13af7f0db510127317e876ea9f8da432171fad8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
