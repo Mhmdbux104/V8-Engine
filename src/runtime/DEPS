@@ -1,0 +1,6 @@
+specific_include_rules = {
+  "runtime-interpreter\.cc": [
+    "+src/interpreter/bytecode-operands.h",
+  ],
+}
+

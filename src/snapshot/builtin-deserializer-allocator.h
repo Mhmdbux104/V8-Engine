@@ -9,6 +9,7 @@
 
 #include "src/globals.h"
 #include "src/heap/heap.h"
+#include "src/interpreter/interpreter.h"
 #include "src/snapshot/serializer-common.h"
 
 namespace v8 {
@@ -22,10 +23,14 @@ class BuiltinSnapshotUtils;
 
 class BuiltinDeserializerAllocator final {
   using BSU = BuiltinSnapshotUtils;
+  using Bytecode = interpreter::Bytecode;
+  using OperandScale = interpreter::OperandScale;
 
  public:
   BuiltinDeserializerAllocator(
       Deserializer<BuiltinDeserializerAllocator>* deserializer);
+
+  ~BuiltinDeserializerAllocator();
 
   // ------- Allocation Methods -------
   // Methods related to memory allocation during deserialization.
@@ -69,6 +74,10 @@ class BuiltinDeserializerAllocator final {
   // lazily deserializing a single builtin.
   void ReserveAndInitializeBuiltinsTableForBuiltin(int builtin_id);
 
+  // Creates reservations and initializes the builtins table in preparation for
+  // lazily deserializing a single builtin.
+  void ReserveForHandler(Bytecode bytecode, OperandScale operand_scale);
+
 #ifdef DEBUG
   bool ReservationsAreFullyUsed() const;
 #endif
@@ -104,6 +113,13 @@ class BuiltinDeserializerAllocator final {
   // BuiltinDeserializer instance, but we can't perform the cast during
   // construction since that makes vtable-based checks fail.
   Deserializer<BuiltinDeserializerAllocator>* const deserializer_;
+
+  // Stores allocated space for bytecode handlers during eager deserialization.
+  std::vector<Address>* handler_allocations_ = nullptr;
+
+  // Stores the allocated space for a single handler during lazy
+  // deserialization.
+  Address handler_allocation_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(BuiltinDeserializerAllocator)
 };
