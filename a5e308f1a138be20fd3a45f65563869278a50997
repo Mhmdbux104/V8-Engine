@@ -16,6 +16,24 @@
       "revId": "a5e308f1a138be20fd3a45f65563869278a50997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ee98ed_946a2513",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-02T13:49:29Z",
+      "side": 1,
+      "message": "Well, my suppression detection is equally \"bullet proof\" :)\n\nI assume \"result\" has no error type information, other than just the string message...",
+      "parentUuid": "5568b138_c59aaab2",
+      "revId": "a5e308f1a138be20fd3a45f65563869278a50997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
