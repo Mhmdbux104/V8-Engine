@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acb6d5b9_35250f3f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-02T23:31:12Z",
+      "side": 1,
+      "message": "This should be called on the Variable below, not on the whole scope.",
+      "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ac2f34_3d8eccf8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-02T23:31:12Z",
+      "side": 1,
+      "message": "Why do we now need variable declarations, and not just temporaries?",
+      "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
