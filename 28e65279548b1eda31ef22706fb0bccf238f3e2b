@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7808e7fa_1127349b",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-02T06:25:06Z",
+      "side": 1,
+      "message": "Please comment here that flipping the flag after V8 has been built is not supported.",
+      "range": {
+        "startLine": 319,
+        "startChar": 21,
+        "endLine": 319,
+        "endChar": 34
+      },
+      "revId": "28e65279548b1eda31ef22706fb0bccf238f3e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
