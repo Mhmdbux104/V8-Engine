@@ -212,10 +212,15 @@ bool Serializer<AllocatorT>::SerializeBuiltinReference(
   return true;
 }
 
-// static
 template <class AllocatorT>
-bool Serializer<AllocatorT>::ObjectIsBytecodeHandler(HeapObject* obj) {
+bool Serializer<AllocatorT>::ObjectIsBytecodeHandler(HeapObject* obj) const {
   if (!obj->IsCode()) return false;
+  Heap* heap = isolate()->heap();
+  if (obj == heap->deserialize_lazy_handler_single() ||
+      obj == heap->deserialize_lazy_handler_double() ||
+      obj == heap->deserialize_lazy_handler_quadruple()) {
+    return false;
+  }
   return (Code::cast(obj)->kind() == Code::BYTECODE_HANDLER);
 }
 

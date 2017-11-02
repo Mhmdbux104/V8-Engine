@@ -21,6 +21,7 @@ namespace internal {
 class Isolate;
 class BuiltinDeserializerAllocator;
 class Callable;
+class Code;
 class CompilationInfo;
 class CompilationJob;
 class FunctionLiteral;
@@ -48,6 +49,35 @@ class Interpreter {
   // Set the bytecode handler for |bytecode| and |operand_scale|.
   void SetBytecodeHandler(Bytecode bytecode, OperandScale operand_scale,
                           Code* handler);
+
+  void set_deserialize_lazy_handler(OperandScale operand_scale, Code* code) {
+    STATIC_ASSERT(BytecodeOperands::kOperandScaleCount == 3);
+    switch (operand_scale) {
+      case OperandScale::kSingle:
+        deserialize_lazy_handlers_[0] = code;
+        break;
+      case OperandScale::kDouble:
+        deserialize_lazy_handlers_[1] = code;
+        break;
+      case OperandScale::kQuadruple:
+        deserialize_lazy_handlers_[2] = code;
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+  Code* deserialize_lazy_handler(OperandScale operand_scale) const {
+    STATIC_ASSERT(BytecodeOperands::kOperandScaleCount == 3);
+    switch (operand_scale) {
+      case OperandScale::kSingle:
+        return deserialize_lazy_handlers_[0];
+      case OperandScale::kDouble:
+        return deserialize_lazy_handlers_[1];
+      case OperandScale::kQuadruple:
+        return deserialize_lazy_handlers_[2];
+    }
+    UNREACHABLE();
+  }
 
   // GC support.
   void IterateDispatchTable(RootVisitor* v);
@@ -86,6 +116,7 @@ class Interpreter {
   static const int kNumberOfBytecodes = static_cast<int>(Bytecode::kLast) + 1;
 
   Isolate* isolate_;
+  Code* deserialize_lazy_handlers_[kNumberOfWideVariants] = {nullptr};
   Address dispatch_table_[kDispatchTableSize];
   std::unique_ptr<uintptr_t[]> bytecode_dispatch_counters_table_;
 

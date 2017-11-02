@@ -60,7 +60,7 @@ void BuiltinDeserializer::DeserializeEagerBuiltinsAndHandlers() {
   for (int i = 0; i < BSU::kNumberOfBuiltins; i++) {
     if (IsLazyDeserializationEnabled() && Builtins::IsLazy(i)) {
       // Do nothing. These builtins have been replaced by DeserializeLazy in
-      // InitializeBuiltinsTable.
+      // InitializeFromReservations.
       DCHECK_EQ(builtins->builtin(Builtins::kDeserializeLazy),
                 builtins->builtin(i));
     } else {
@@ -77,18 +77,20 @@ void BuiltinDeserializer::DeserializeEagerBuiltinsAndHandlers() {
 
   // Deserialize bytecode handlers.
 
-  // The dispatch table has been initialized during memory reservation.
   Interpreter* interpreter = isolate()->interpreter();
-  DCHECK(isolate()->interpreter()->IsDispatchTableInitialized());
+  DCHECK(!isolate()->interpreter()->IsDispatchTableInitialized());
 
   BSU::ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
-    // TODO(jgruber): Replace with DeserializeLazy handler.
-
     // Bytecodes without a dedicated handler are patched up in a second pass.
     if (!BSU::BytecodeHasDedicatedHandler(bytecode, operand_scale)) return;
 
-    Code* code = DeserializeHandlerRaw(bytecode, operand_scale);
-    interpreter->SetBytecodeHandler(bytecode, operand_scale, code);
+    if (IsLazyDeserializationEnabled() && Bytecodes::IsLazy(bytecode)) {
+      interpreter->SetBytecodeHandler(bytecode, operand_scale,
+                                      GetDeserializeLazyHandler(operand_scale));
+    } else {
+      Code* code = DeserializeHandlerRaw(bytecode, operand_scale);
+      interpreter->SetBytecodeHandler(bytecode, operand_scale, code);
+    }
   });
 
   // Patch up holes in the dispatch table.
@@ -121,6 +123,13 @@ Code* BuiltinDeserializer::DeserializeBuiltin(int builtin_id) {
   allocator()->ReserveAndInitializeBuiltinsTableForBuiltin(builtin_id);
   DisallowHeapAllocation no_gc;
   return DeserializeBuiltinRaw(builtin_id);
+}
+
+Code* BuiltinDeserializer::DeserializeHandler(Bytecode bytecode,
+                                              OperandScale operand_scale) {
+  allocator()->ReserveForHandler(bytecode, operand_scale);
+  DisallowHeapAllocation no_gc;
+  return DeserializeHandlerRaw(bytecode, operand_scale);
 }
 
 Code* BuiltinDeserializer::DeserializeBuiltinRaw(int builtin_id) {
@@ -188,6 +197,21 @@ uint32_t BuiltinDeserializer::ExtractCodeObjectSize(int code_object_id) {
   source()->set_position(initial_position);
 
   return result;
+}
+
+Code* BuiltinDeserializer::GetDeserializeLazyHandler(
+    interpreter::OperandScale operand_scale) const {
+  STATIC_ASSERT(interpreter::BytecodeOperands::kOperandScaleCount == 3);
+  switch (operand_scale) {
+    case OperandScale::kSingle:
+      return Code::cast(isolate()->heap()->deserialize_lazy_handler_single());
+    case OperandScale::kDouble:
+      return Code::cast(isolate()->heap()->deserialize_lazy_handler_double());
+    case OperandScale::kQuadruple:
+      return Code::cast(
+          isolate()->heap()->deserialize_lazy_handler_quadruple());
+  }
+  UNREACHABLE();
 }
 
 }  // namespace internal

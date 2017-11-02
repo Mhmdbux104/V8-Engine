@@ -123,6 +123,11 @@ size_t Interpreter::GetDispatchTableIndex(Bytecode bytecode,
 void Interpreter::IterateDispatchTable(RootVisitor* v) {
   for (int i = 0; i < kDispatchTableSize; i++) {
     Address code_entry = dispatch_table_[i];
+    if (code_entry != nullptr) {
+      HeapObject* maybe_code =
+          HeapObject::FromAddress(code_entry - Code::kHeaderSize);
+      if (!maybe_code->IsCode()) continue;
+    }
     Object* code = code_entry == nullptr
                        ? nullptr
                        : Code::GetCodeFromTargetAddress(code_entry);
@@ -131,6 +136,12 @@ void Interpreter::IterateDispatchTable(RootVisitor* v) {
     if (code != old_code) {
       dispatch_table_[i] = reinterpret_cast<Code*>(code)->entry();
     }
+  }
+
+  for (int i = 0; i < kNumberOfWideVariants; i++) {
+    Object* code = deserialize_lazy_handlers_[i];
+    v->VisitRootPointer(Root::kDispatchTable, &code);
+    deserialize_lazy_handlers_[i] = reinterpret_cast<Code*>(code);
   }
 }
 

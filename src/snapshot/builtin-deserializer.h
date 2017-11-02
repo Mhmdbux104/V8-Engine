@@ -36,6 +36,11 @@ class BuiltinDeserializer final
   // lazily deserialized at runtime.
   Code* DeserializeBuiltin(int builtin_id);
 
+  // Deserializes the single given handler. This is used whenever a handler is
+  // lazily deserialized at runtime.
+  Code* DeserializeHandler(interpreter::Bytecode bytecode,
+                           interpreter::OperandScale operand_scale);
+
  private:
   // Deserializes the single given builtin. Assumes that reservations have
   // already been allocated.
@@ -56,6 +61,10 @@ class BuiltinDeserializer final
   }
 
   int CurrentCodeObjectId() const { return current_code_object_id_; }
+
+  // Convenience function to grab the handler off the heap's strong root list.
+  Code* GetDeserializeLazyHandler(
+      interpreter::OperandScale operand_scale) const;
 
  private:
   // Stores the code object currently being deserialized. The

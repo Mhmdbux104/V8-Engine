@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <iosfwd>
 #include <string>
+#include <vector>
 
 #include "src/globals.h"
 #include "src/interpreter/bytecode-operands.h"
@@ -674,6 +675,15 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
            bytecode == Bytecode::kDebugBreakWide;
   }
 
+  // Returns true if the bytecode can be lazily deserialized.
+  static constexpr bool IsLazy(Bytecode bytecode) {
+    // TODO(jgruber): kWide and kExtraWide don't necessarily need to be eager;
+    // when deserializing lazily and the current offset points at either, we
+    // could ensure they're deserialized as well as the 'real' following target
+    // bytecode.
+    return bytecode != Bytecode::kWide && bytecode != Bytecode::kExtraWide;
+  }
+
   // Returns the number of values which |bytecode| returns.
   static constexpr size_t ReturnCount(Bytecode bytecode) {
     return bytecode == Bytecode::kReturn ? 1 : 0;
@@ -849,6 +859,27 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
         return true;
       default:
         return false;
+    }
+  }
+
+  static std::vector<Bytecode> AllBytecodesUsingHandler(Bytecode bytecode) {
+#ifdef DEBUG
+    Bytecode dummy;
+#endif
+    switch (bytecode) {
+      case Bytecode::kLdaContextSlot:
+        DCHECK(
+            ReusesExistingHandler(Bytecode::kLdaImmutableContextSlot, &dummy));
+        DCHECK_EQ(bytecode, dummy);
+        return {bytecode, Bytecode::kLdaImmutableContextSlot};
+      case Bytecode::kLdaCurrentContextSlot:
+        DCHECK(ReusesExistingHandler(Bytecode::kLdaImmutableCurrentContextSlot,
+                                     &dummy));
+        DCHECK_EQ(bytecode, dummy);
+        return {bytecode, Bytecode::kLdaImmutableCurrentContextSlot};
+      default:
+        DCHECK(!ReusesExistingHandler(bytecode, &dummy));
+        return {bytecode};
     }
   }
 
