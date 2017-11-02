@@ -191,9 +191,7 @@ class BaseTestRunner(object):
                       default=False, action="store_true")
     parser.add_option("--outdir", help="Base directory with compile output",
                       default="out")
-    parser.add_option("--buildbot",
-                      help="Adapt to path structure used on buildbots",
-                      default=False, action="store_true")
+    parser.add_option("--buildbot", help="DEPRECATED!")
     parser.add_option("--arch",
                       help="The architecture to run tests for: %s")
     parser.add_option("-m", "--mode",
@@ -203,6 +201,8 @@ class BaseTestRunner(object):
                       default="")
     parser.add_option("--shell-dir", help="Directory containing executables",
                       default="")
+    parser.add_option("-v", "--verbose", help="Verbose output",
+                      default=False, action="store_true")
 
   def _add_parser_options(self, parser):
     pass
@@ -220,8 +220,7 @@ class BaseTestRunner(object):
   def _load_build_config(self, options):
     for outdir in self._possible_outdirs(options):
       try:
-        self.build_config = self._do_load_build_config(
-          outdir, options.mode, options.buildbot)
+        self.build_config = self._do_load_build_config(outdir, options.verbose)
       except TestRunnerError:
         pass
 
@@ -231,17 +230,28 @@ class BaseTestRunner(object):
 
     print 'Build found: %s' % self.outdir
 
-  # Returns possible build paths in order: gn, outdir, outdir/arch.mode
+  # Returns possible build paths in order:
+  # gn
+  # outdir
+  # outdir/arch.mode
+  # Each path is provided in two versions: <path> and <path>/mode for buildbot.
   def _possible_outdirs(self, options):
-    if options.gn:
-      yield self._get_gn_outdir()
-      return
+    def outdirs():
+      if options.gn:
+        yield self._get_gn_outdir()
+        return
 
-    yield options.outdir
-    if options.arch and options.mode:
-      yield os.path.join(options.outdir,
-                         '%s.%s' % (options.arch, options.mode))
-    return
+      yield options.outdir
+      if options.arch and options.mode:
+        yield os.path.join(options.outdir,
+                          '%s.%s' % (options.arch, options.mode))
+
+    for outdir in outdirs():
+      yield os.path.join(BASE_DIR, outdir)
+
+      # buildbot option
+      if options.mode:
+        yield os.path.join(BASE_DIR, outdir, options.mode)
 
   def _get_gn_outdir(self):
     gn_out_dir = os.path.join(BASE_DIR, DEFAULT_OUT_GN)
@@ -258,14 +268,12 @@ class BaseTestRunner(object):
       print(">>> Latest GN build found: %s" % latest_config)
       return os.path.join(DEFAULT_OUT_GN, latest_config)
 
-  def _do_load_build_config(self, outdir, mode, is_buildbot):
-    if is_buildbot:
-      build_config_path = os.path.join(
-        BASE_DIR, outdir, mode, "v8_build_config.json")
-    else:
-      build_config_path = os.path.join(
-        BASE_DIR, outdir, "v8_build_config.json")
+  def _do_load_build_config(self, outdir, verbose=False):
+    build_config_path = os.path.join(outdir, "v8_build_config.json")
     if not os.path.exists(build_config_path):
+      if verbose:
+        print('Missing build config in the output directory (%s)' %
+              build_config_path)
       raise TestRunnerError()
 
     with open(build_config_path) as f:
@@ -276,8 +284,7 @@ class BaseTestRunner(object):
               % build_config_path)
         raise TestRunnerError()
 
-    # In auto-detect mode the outdir is always where we found the build
-    # config.
+    # In auto-detect mode the outdir is always where we found the build config.
     # This ensures that we'll also take the build products from there.
     self.outdir = os.path.dirname(build_config_path)
 
@@ -286,7 +293,7 @@ class BaseTestRunner(object):
   def _process_default_options(self, options):
     # We don't use the mode for more path-magic.
     # Therefore transform the buildbot mode here to fix build_config value.
-    if options.buildbot and options.mode:
+    if options.mode:
       options.mode = self._buildbot_to_v8_mode(options.mode)
 
     build_config_mode = 'debug' if self.build_config.is_debug else 'release'
@@ -334,7 +341,7 @@ class BaseTestRunner(object):
       else:
         # If an output dir with a build was passed, test directly in that
         # directory.
-        self.shell_dir = os.path.join(BASE_DIR, self.outdir)
+        self.shell_dir = self.outdir
       if not os.path.exists(self.shell_dir):
           raise Exception('Could not find shell_dir: "%s"' % self.shell_dir)
 
