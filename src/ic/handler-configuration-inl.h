@@ -100,8 +100,10 @@ Handle<Smi> LoadHandler::LoadNonExistent(Isolate* isolate) {
 Handle<Smi> LoadHandler::LoadElement(Isolate* isolate,
                                      ElementsKind elements_kind,
                                      bool convert_hole_to_undefined,
-                                     bool is_js_array) {
+                                     bool is_js_array,
+                                     bool allow_out_of_bounds) {
   int config = KindBits::encode(kElement) |
+               AllowOutOfBoundsBits::encode(allow_out_of_bounds) |
                ElementsKindBits::encode(elements_kind) |
                ConvertHoleBits::encode(convert_hole_to_undefined) |
                IsJsArrayBits::encode(is_js_array);

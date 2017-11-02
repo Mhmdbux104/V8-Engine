@@ -870,8 +870,9 @@ KeyedAccessLoadMode KeyedLoadICNexus::GetKeyedAccessLoadMode() const {
   for (Handle<Object> const& handler : handlers) {
     if (handler->IsSmi()) {
       int const raw_handler = Handle<Smi>::cast(handler)->value();
-      if (LoadHandler::KindBits::decode(raw_handler) ==
-              LoadHandler::kIndexedString &&
+      LoadHandler::Kind const kind = LoadHandler::KindBits::decode(raw_handler);
+      if ((kind == LoadHandler::kElement ||
+           kind == LoadHandler::kIndexedString) &&
           LoadHandler::AllowOutOfBoundsBits::decode(raw_handler)) {
         mode = LOAD_IGNORE_OUT_OF_BOUNDS;
         break;
