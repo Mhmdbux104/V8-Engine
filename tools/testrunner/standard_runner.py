@@ -37,7 +37,7 @@ MORE_VARIANTS = [
   "stress",
   "stress_incremental_marking",
   "nooptimization",
-  "stress_asm_wasm",
+  "stress_background_compile",
   "wasm_traps",
 ]
 
