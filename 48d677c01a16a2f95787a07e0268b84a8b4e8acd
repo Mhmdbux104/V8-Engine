@@ -2,6 +2,207 @@
   "comments": [
     {
       "key": {
+        "uuid": "999f0245_36a9ed97",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "nit - just use range based for loop for (auto it : foreground_task_runner)  ? (also below)",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed545349_8e5029b6",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "if (foreground_taskrunner_.find(isolate) \u003d\u003d foreground_taskrunner_.end()) {",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 48
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3abe1659_ec31df0e",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "Any reason we need a separate ScheduleTask and can\u0027t just use PostTask?",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 51
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600dc6a6_69a75e0d",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "Just FYI - on the Chromium side we have base::WeakPtr which could be used for the link to the underlying taskrunner_ instead of shared_ptr here - that way the task runner would be free to be deleted even if there are outstanding TaskRunnerWrappers, and the wrappers would null check the weak pointer here before posting to the underlying runner. I think what you have here is fine and don\u0027t think it\u0027s worth pulling in WeakPtr, but something worth considering if you need to do something similar on the gin side.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 38
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d343041_9aa40b48",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "Do we need a shared lock between the default platform and the task runners? I think each task runner could just have it\u0027s own lock instead, WDYT?",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a192ba4e_ccbfc8ef",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "nit - foreground_task_runner_map_",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4364db39_7e32a2e0",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "With the comment above to avoid sharing the lock, we should take the lock here once that\u0027s done.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2df78e9_82460122",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "I think we should drain the task queue here (i.e., just reset it), WDYT?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab6354f_595e9f2c",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "Can you DCHECK delay_in_seconds is positive",
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7de27c41_f499ef4d",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 1
@@ -13,6 +214,46 @@
       "writtenOn": "2017-11-03T14:40:47Z",
       "side": 1,
       "message": "*terminated_\n*flag",
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ada0d46_f3032700",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "nit newline above",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 5
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93ba949_a4b57aca",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:25:15Z",
+      "side": 1,
+      "message": "and here",
       "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
