@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a266425_51560349",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-03T18:24:29Z",
+      "side": 1,
+      "message": "Are you looking for uintptr_t ? 😝",
+      "revId": "e28fc7896ebdbf7a28bca0546eaae7c4d85924b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
