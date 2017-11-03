@@ -52,13 +52,13 @@ typedef int (*F0)();
 
 #define __ masm->
 
-byte* AllocateExecutablePage(int* actual_size) {
-  size_t allocated = 0;
+byte* AllocateExecutablePage(size_t* allocated) {
+  size_t page_size = v8::base::OS::AllocatePageSize();
   void* result =
-      v8::base::OS::Allocate(Assembler::kMinimalBufferSize, &allocated,
+      v8::base::OS::Allocate(nullptr, page_size, page_size,
                              v8::base::OS::MemoryPermission::kReadWriteExecute);
   CHECK(result);
-  *actual_size = static_cast<int>(allocated);
+  *allocated = page_size;
   return static_cast<byte*>(result);
 }
 
@@ -109,9 +109,9 @@ static void TestMoveSmi(MacroAssembler* masm, Label* exit, int id, Smi* value) {
 TEST(SmiMove) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
   MacroAssembler* masm = &assembler;  // Create a pointer for the __ macro.
   EntryCode(masm);
@@ -192,9 +192,9 @@ void TestSmiCompare(MacroAssembler* masm, Label* exit, int id, int x, int y) {
 TEST(SmiCompare) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;
@@ -238,9 +238,9 @@ TEST(SmiCompare) {
 TEST(Integer32ToSmi) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;
@@ -335,9 +335,9 @@ TEST(Integer32ToSmi) {
 TEST(SmiCheck) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;
@@ -432,9 +432,9 @@ void TestSmiIndex(MacroAssembler* masm, Label* exit, int id, int x) {
 TEST(SmiIndex) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;
@@ -465,9 +465,9 @@ TEST(OperandOffset) {
 
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;
@@ -813,9 +813,9 @@ TEST(OperandOffset) {
 TEST(LoadAndStoreWithRepresentation) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;  // Create a pointer for the __ macro.
@@ -1080,9 +1080,9 @@ void TestFloat64x2Neg(MacroAssembler* masm, Label* exit, double x, double y) {
 TEST(SIMDMacros) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
-  int actual_size;
-  byte* buffer = AllocateExecutablePage(&actual_size);
-  MacroAssembler assembler(isolate, buffer, actual_size,
+  size_t allocated;
+  byte* buffer = AllocateExecutablePage(&allocated);
+  MacroAssembler assembler(isolate, buffer, static_cast<int>(allocated),
                            v8::internal::CodeObjectRequired::kYes);
 
   MacroAssembler* masm = &assembler;

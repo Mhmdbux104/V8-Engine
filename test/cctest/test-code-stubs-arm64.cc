@@ -41,19 +41,32 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+
+byte* AllocateExecutablePage(size_t requested, size_t* allocated) {
+  size_t page_size = v8::base::OS::AllocatePageSize();
+  void* result =
+      v8::base::OS::Allocate(nullptr, requested, page_size,
+                             v8::base::OS::MemoryPermission::kReadWriteExecute);
+  CHECK(result);
+  *allocated = page_size;
+  return static_cast<byte*>(result);
+}
+
+}  // namespace
+
 #define __ masm.
 
 ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
                                               Register destination_reg) {
-  // Allocate an executable page of memory.
-  size_t actual_size = 4 * Assembler::kMinimalBufferSize;
-  byte* buffer = static_cast<byte*>(v8::base::OS::Allocate(
-      actual_size, &actual_size,
-      v8::base::OS::MemoryPermission::kReadWriteExecute));
-  CHECK(buffer);
   HandleScope handles(isolate);
-  MacroAssembler masm(isolate, buffer, static_cast<int>(actual_size),
+
+  size_t allocated;
+  byte* buffer =
+      AllocateExecutablePage(4 * Assembler::kMinimalBufferSize, &allocated);
+  MacroAssembler masm(isolate, buffer, static_cast<int>(allocated),
                       v8::internal::CodeObjectRequired::kYes);
+
   DoubleToIStub stub(isolate, destination_reg);
 
   byte* start = stub.GetCode()->instruction_start();
@@ -116,7 +129,7 @@ ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,
 
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
-  Assembler::FlushICache(isolate, buffer, actual_size);
+  Assembler::FlushICache(isolate, buffer, allocated);
   return (reinterpret_cast<ConvertDToIFunc>(
       reinterpret_cast<intptr_t>(buffer)));
 }
