@@ -667,4 +667,27 @@ f();                                      // 0200
  {"start":61,"end":150,"count":1}]
 );
 
+TestCoverage(
+"binary operation expressions",
+`
+var i = 0;
+function cond() { return (i++ % 3) == 0; }
+!function() {                             // 0000
+  false || false || false;
+  false || true || false;
+  true || false || false;
+  cond() || cond() || cond(); i++;
+  cond() || cond() || cond(); i++;
+  cond() || cond() || cond(); i++;
+  false && false && false;
+  false && true && false;
+  true && false && false;
+  cond() && cond() && cond(); i++;
+  cond() && cond() && cond(); i++;
+  cond() && cond() && cond(); i++;
+}();                                      // 0200
+`,
+[]
+);
+
 %DebugToggleBlockCoverage(false);

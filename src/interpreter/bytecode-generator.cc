@@ -4092,17 +4092,26 @@ void BytecodeGenerator::VisitLogicalOrExpression(BinaryOperation* binop) {
   Expression* left = binop->left();
   Expression* right = binop->right();
 
+  int left_slot =
+      AllocateBlockCoverageSlotIfEnabled(binop, SourceRangeKind::kLeft);
+  int right_slot =
+      AllocateBlockCoverageSlotIfEnabled(binop, SourceRangeKind::kRight);
+
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
     if (left->ToBooleanIsTrue()) {
+      BuildIncrementBlockCoverageCounterIfEnabled(left_slot);
       builder()->Jump(test_result->NewThenLabel());
     } else if (left->ToBooleanIsFalse() && right->ToBooleanIsFalse()) {
+      BuildIncrementBlockCoverageCounterIfEnabled(left_slot);
+      BuildIncrementBlockCoverageCounterIfEnabled(right_slot);
       builder()->Jump(test_result->NewElseLabel());
     } else {
       VisitLogicalTest(Token::OR, left, right);
     }
     test_result->SetResultConsumedByTest();
   } else {
+<<<<<<< HEAD
     BytecodeLabels end_labels(zone());
     if (VisitLogicalOrSubExpression(left, &end_labels)) return;
     VisitForAccumulatorValue(right);
@@ -4120,6 +4129,23 @@ void BytecodeGenerator::VisitNaryLogicalOrExpression(NaryOperation* expr) {
       builder()->Jump(test_result->NewThenLabel());
     } else {
       VisitNaryLogicalTest(Token::OR, expr);
+=======
+    if (left->ToBooleanIsTrue()) {
+      BuildIncrementBlockCoverageCounterIfEnabled(left_slot);
+      VisitForAccumulatorValue(left);
+    } else if (left->ToBooleanIsFalse()) {
+      BuildIncrementBlockCoverageCounterIfEnabled(left_slot);
+      BuildIncrementBlockCoverageCounterIfEnabled(right_slot);
+      VisitForAccumulatorValue(right);
+    } else {
+      BytecodeLabel end_label;
+      BuildIncrementBlockCoverageCounterIfEnabled(left_slot);
+      TypeHint type_hint = VisitForAccumulatorValue(left);
+      builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint), &end_label);
+      BuildIncrementBlockCoverageCounterIfEnabled(right_slot);
+      VisitForAccumulatorValue(right);
+      builder()->Bind(&end_label);
+>>>>>>> 8cf7caf370... WIP (still broken)
     }
     test_result->SetResultConsumedByTest();
   } else {
