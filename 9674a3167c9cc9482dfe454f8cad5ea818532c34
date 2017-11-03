@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8c8f05e_a3f2b4ec",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-03T22:47:38Z",
+      "side": 1,
+      "message": "Oh, nice catch! I\u0027ll remember to never copy paste code. :)",
+      "parentUuid": "e22402a4_47ee0ce9",
+      "range": {
+        "startLine": 389,
+        "startChar": 54,
+        "endLine": 389,
+        "endChar": 66
+      },
+      "revId": "9674a3167c9cc9482dfe454f8cad5ea818532c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b27adbc_d4a98a6c",
         "filename": "test/inspector/runtime/runtime-get-properties-and-accessor.js",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-03T22:38:27Z",
       "side": 1,
       "message": "Wow, I didn\u0027t know that was possible!",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "9674a3167c9cc9482dfe454f8cad5ea818532c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02b7ce1_5b9ce6d1",
+        "filename": "test/inspector/runtime/runtime-get-properties-and-accessor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-03T22:47:38Z",
+      "side": 1,
+      "message": "JavaScript is the best language! You can do it for array as well, something like:\nvar {callFrames:[topCallFrame]} \u003d {callFrames:[..array of frames..]};",
+      "parentUuid": "1b27adbc_d4a98a6c",
       "range": {
         "startLine": 9,
         "startChar": 23,
