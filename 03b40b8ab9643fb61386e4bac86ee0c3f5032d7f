@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7df65a20_75428b70",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "They should, but we\u0027d need to make the tables native, which must be then part of this CL (can\u0027t be before). \n\nAfter investigating, I\u0027d prefer keeping that separate from this CL, it\u0027s a bit involved, and the current solution doesn\u0027t actually add runtime overhead - before, with Code*, there would have also been an add instruction to get to the instruction_start, just that that was emitted in the macro assembler, and now the offset calculation is visible here.",
+      "parentUuid": "7be653f9_2f9fec5f",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "260ec994_413a658f",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 79
@@ -33,6 +51,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94273e42_bc79c9f6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4214,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260ec994_413a658f",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2f32f1cc_0f9ea900",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4285,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1a085b_da892221",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7757316c_3b68d423",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 79
@@ -67,6 +121,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a2126c_63a8c63f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4417,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7757316c_3b68d423",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1156ef18_ace995c6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b94741e_44cb9795",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "110cb21c_85002458",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 79
@@ -101,6 +191,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c955bfaf_6fcfab3f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4905,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Yes, but the iterators for those are assuming JS objects, so this is to avoid bloating this CL. We could figure out what to do with those iterators; however, we\u0027d still be left with the lazy_compile_data, which currently needs to be managed because it holds on to managed objects. That would be addressed when function tables also become native.\n\nI\u0027d prefer we remove this link altogether when we solve the function tables problem, too, which I\u0027d prefer we did separately.",
+      "parentUuid": "110cb21c_85002458",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "d6edc137_1e127615",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4937,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Added a TODO, we can solve raising these events later.",
+      "parentUuid": "521ee8ed_ffe1743f",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89a06dec_84c458d6",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 79
@@ -135,6 +261,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dffa86e6_f1eadd4f",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "it\u0027s just for debugging, and since we create native modules on the main thread (still), it doesn\u0027t need to be thread safe.",
+      "parentUuid": "89a06dec_84c458d6",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "040f5e78_8c40e447",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "removed test_mode_; the API, however, is a port from \"how things already were\" (we had one on WasmCompiledModule).",
+      "parentUuid": "b7d409dd_a380f897",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da73ddec_e8c6d2c4",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 79
@@ -169,6 +331,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998dc244_9a6bab8e",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da73ddec_e8c6d2c4",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "a7ded2cb_83baadf7",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "removed the checks.",
+      "parentUuid": "01b40248_7190a264",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18603cc0_ab8527ee",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 79
@@ -203,6 +401,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc755f6_54495209",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18603cc0_ab8527ee",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "560897dc_cc47ab42",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "The behavior here is what the GC folks recommended (plus the call to inform on memory pressure). When we get to process-wide code management, we\u0027ll need to chat with them some more - they are aware of that, but we currently don\u0027t have a clear story.",
+      "parentUuid": "4eaa5f36_efa49eac",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2befed38_104419e6",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -237,6 +471,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66892efe_3b9ddba5",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2befed38_104419e6",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "f704644a_ad192d2e",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ceb6917_149a2885",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d12614ee_7c70fa38",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -271,6 +541,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f76fb116_f6d2b7e0",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12614ee_7c70fa38",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +596,24 @@
     },
     {
       "key": {
+        "uuid": "07b1011c_303f7671",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Yup. We shouldn\u0027t need this, but it\u0027s because we compile wrappers in a funny way (separate pipeline). When we address that, we should just use a CodeDesc and remove this function and the others below that take Handle\u003cCode\u003e. I would prefer doing that after this CL lands.",
+      "parentUuid": "8ccc8fb2_cdac6e0b",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3322c4f_64503451",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -322,6 +628,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1341e01d_a1daa0b4",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3322c4f_64503451",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -342,6 +666,24 @@
     },
     {
       "key": {
+        "uuid": "b9813019_6ee01885",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942394d1_4dedf6ef",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e8d93ae_6a2738b6",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -356,6 +698,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167c6711_864f855b",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e8d93ae_6a2738b6",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -376,6 +736,24 @@
     },
     {
       "key": {
+        "uuid": "6408fa1b_efdb5e22",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7691dee9_3e76c45f",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc33325c_eed26973",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -390,6 +768,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f8d1d4_8b5f0526",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "We want a page to be owned by one native module only. This is so that we can simplify marking pages execute only, and so we may efficiently allocate/de-allocate, without incurring unnecessary fragmentation or allocator code complexity. To further avoid fragmentation, a module\u0027s functions can be laid out one after the other, irrespective of page boundaries. \n\nThese 2 reasons mean we want to account for memory on a per-native module basis.\n\nAs discussed, the memory management concern could be decoupled from NativeModule, in its own data structure, relating NativeModule and the overall WasmCodeManager. I\u0027d prefer adding this additional concept later, though.",
+      "parentUuid": "bc33325c_eed26973",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +806,24 @@
     },
     {
       "key": {
+        "uuid": "79fda78c_ee44e18f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Agreed with the name",
+      "parentUuid": "074332f9_6c0a1a8d",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "535114db_1c313a86",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -424,6 +838,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64bc50f_3382ca67",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "One or the other - the WasmCodeManager will need to do per module accounting, so not super-sure having NativeModule appear stand-alone constructible or not changes much - same objects need to be present.",
+      "parentUuid": "535114db_1c313a86",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -444,6 +876,24 @@
     },
     {
       "key": {
+        "uuid": "7713b768_ea06acd4",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Relates to the design for New{...}",
+      "parentUuid": "2f1eb1a3_3f930041",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d507c6b9_03e52e24",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -458,6 +908,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca20798_ed9267df",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d507c6b9_03e52e24",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -478,6 +946,24 @@
     },
     {
       "key": {
+        "uuid": "152c25ac_57c7bf7a",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "WasmCodeManager is responsible for managing the memory given to a module.",
+      "parentUuid": "228f41ae_b8256361",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3004cf0_cd095deb",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -495,6 +981,24 @@
     },
     {
       "key": {
+        "uuid": "e7ee9f83_ee5b8d65",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "added a comment.",
+      "parentUuid": "e3004cf0_cd095deb",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d92d8aa_4ccbf983",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -509,6 +1013,24 @@
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f9b571_3d0d116c",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T23:06:57Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "0d92d8aa_4ccbf983",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
