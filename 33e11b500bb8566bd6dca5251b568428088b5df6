@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ebdea81_e15fca88",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T10:52:34Z",
+      "side": 1,
+      "message": "nit: This name is ambiguous, since it measures the \"asm.js module source size\" and not the \"WebAssembly binary module size\". Can we call it either \"asm_module_size_\" or \"module_source_size_\" instead? Also please add a comment mentioning the units (i.e. number of characters) similar to the above.",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 220,
+        "endChar": 18
+      },
+      "revId": "33e11b500bb8566bd6dca5251b568428088b5df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c1d864_486003b4",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T10:52:34Z",
+      "side": 1,
+      "message": "nit: s/translation/translate/ for consistency and also please add a comment mentioning the units (similar to the above comments).",
+      "range": {
+        "startLine": 221,
+        "startChar": 10,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "33e11b500bb8566bd6dca5251b568428088b5df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f23012_c8203156",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T10:52:34Z",
+      "side": 1,
+      "message": "nit: Could be moved to header now.",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "33e11b500bb8566bd6dca5251b568428088b5df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3096fda_d4d5e34e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T10:52:34Z",
+      "side": 1,
+      "message": "nit: Just use \"isolate\" here.",
+      "range": {
+        "startLine": 718,
+        "startChar": 39,
+        "endLine": 718,
+        "endChar": 59
+      },
+      "revId": "33e11b500bb8566bd6dca5251b568428088b5df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19534a65_754b873b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T10:52:34Z",
+      "side": 1,
+      "message": "nit: Is this field still needed now?",
+      "range": {
+        "startLine": 767,
+        "startChar": 2,
+        "endLine": 767,
+        "endChar": 20
+      },
+      "revId": "33e11b500bb8566bd6dca5251b568428088b5df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
