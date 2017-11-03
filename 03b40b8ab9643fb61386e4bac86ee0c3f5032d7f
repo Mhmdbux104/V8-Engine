@@ -1,0 +1,514 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7be653f9_2f9fec5f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This is another indirection. Why can\u0027t code tables point to the entrypoint directly?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260ec994_413a658f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4214,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Is it possible to instead use WasmCode* here instead of an address? This is completely untyped.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f1a085b_da892221",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4285,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we need to patch the code after compiling it, when we passed in {wasm_code} to the graph building.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7757316c_3b68d423",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4417,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "The only reason the native module is passed into this function is because we call this method on it to make a copy of the code. Why not just leave the return as before and put this call in the caller?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b94741e_44cb9795",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Same here, except we get the native module from the compiled module.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110cb21c_85002458",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4905,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "It seems weird that the machine code is stored in the native module and then the source positions and handler table are stored in the compiled module.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521ee8ed_ffe1743f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 4937,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Code is commented out here.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a06dec_84c458d6",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Why do we need instance ids? This isn\u0027t thread safe, btw.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d409dd_a380f897",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to have a \"test_mode_\" that changes behavior (used elsewhere).",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da73ddec_e8c6d2c4",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Comment is out of date.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b40248_7190a264",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "I don\u0027t think DCHECK\u0027ing the previous state of the table makes sent in a setter.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18603cc0_ab8527ee",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This DCHECK is just going to blow up when we have both liftoff and TurboFan operating, since we may overwrite the code table with TF code.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eaa5f36_efa49eac",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 79
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "The managing of all the committed sizes seems really brittle, since we have to keep informing the GC about the amount of external allocated memory. Also, when the code manager is process-wide instead of isolate-wide, there will be no single isolate to inform.\n\nTherefore I think this should be handled in the virtual memory management layer.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2befed38_104419e6",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Can we forward declare Code and other classes so that we don\u0027t need objects.h here?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ceb6917_149a2885",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "These too; consider ways to remove dependence on these.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12614ee_7c70fa38",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This utility method causes inclusion of assembler.h, which is an unnecessary entanglement. Just inline it for now.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85cfc809_430e8b61",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Just delete this if it is not implemented.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ccc8fb2_cdac6e0b",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This is a weird name. Does this copy the passed in code object?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3322c4f_64503451",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This comment is a somewhat random collection of facts about interpreter wrappers. It should instead document what this method does.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942394d1_4dedf6ef",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Give all parameters names.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8d93ae_6a2738b6",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Similar. Comment should document what the function does.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7691dee9_3e76c45f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Names for all parameters, here and below.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc33325c_eed26973",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Why are there per-module allocation pools, and not just in the code manager?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "074332f9_6c0a1a8d",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "I think we should rename this class to WasmCodeManager and make it dedicated to only managing code memory. (see other suggestions below).",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535114db_1c313a86",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "I think it\u0027s better if we can just do a proper new NativeModule() and pass in e.g. the code manager so that the native module\u0027s constructor can allocate regions.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1eb1a3_3f930041",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This is probably also better as a member function on NativeModule, since it should have a pointer to the code manager.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d507c6b9_03e52e24",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This isn\u0027t heap memory AFAICT, it\u0027s code memory, correct?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228f41ae_b8256361",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "This is should probably move to the destructor of a NativeModule.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3004cf0_cd095deb",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "What are \"active modules\"?",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d92d8aa_4ccbf983",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-03T18:17:24Z",
+      "side": 1,
+      "message": "Not sure what this function does or what it is for.",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
