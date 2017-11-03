@@ -1134,6 +1134,8 @@ class FastArraySliceCodeStubAssembler : public CodeStubAssembler {
     GotoIf(SmiAboveOrEqual(count, SmiConstant(max_fast_elements)),
            &try_simple_slice);
 
+    GotoIf(SmiLessThan(from, SmiConstant(0)), slow);
+
     Node* end = SmiAdd(from, count);
 
     Node* unmapped_elements = LoadFixedArrayElement(
