@@ -34,6 +34,7 @@ struct FunctionBody {
   uint32_t offset;    // offset in the module bytes, for error reporting
   const byte* start;  // start of the function body
   const byte* end;    // end of the function body
+  uint32_t byte_length() const { return static_cast<uint32_t>(end - start); }
 };
 
 static inline FunctionBody FunctionBodyForTesting(const byte* start,
