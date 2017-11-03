@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3a02309_b87410d9",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-03T22:28:14Z",
+      "side": 1,
+      "message": "I should remove this.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4351626_58f2eaa6",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-03T22:28:14Z",
+      "side": 1,
+      "message": "This is identical to platform-win32.cc. I\u0027ve commented there.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e76c86_fc7b3958",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-03T22:28:14Z",
+      "side": 1,
+      "message": "Fuchsia was using the OS::Free in platform-posix.cc before. I should probably eliminate this to make the change less risky.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc9c5f3_9ba08a34",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-03T22:28:14Z",
+      "side": 1,
+      "message": "This helper fn is almost equivalent to the old OS::ReserveRegion, except for \u0027prot\u0027 which is no longer limited to PROT_NONE.",
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d63785_cc17b7f5",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-03T22:28:14Z",
+      "side": 1,
+      "message": "Potentially an infinite loop, but I\u0027m not sure. Before, ReserveAlignedRegion would sometimes return unaligned memory, which seems bad.\n\npage_allocator makes a few tries, then trims the memory using MEM_DECOMMIT to at least free physical and paging space.",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 3
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b818f362_c70763b5",
+        "filename": "test/cctest/test-macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-03T22:28:14Z",
+      "side": 1,
+      "message": "There are a lot of copies of this function. But I couldn\u0027t think of a good place to put this. Ideas?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
