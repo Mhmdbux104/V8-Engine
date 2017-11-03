@@ -747,25 +747,29 @@ static void* RandomizedVirtualAlloc(size_t size, int action, int protection,
 
   if (use_aslr &&
       (protection == PAGE_EXECUTE_READWRITE || protection == PAGE_NOACCESS)) {
-    // For executable pages try and randomize the allocation address
+    // For executable or reserved pages try to randomize the allocation address.
     base = VirtualAlloc(hint, size, action, protection);
   }
 
-  // After three attempts give up and let the OS find an address to use.
-  if (base == NULL) base = VirtualAlloc(NULL, size, action, protection);
+  // On failure, let the OS find an address to use.
+  if (base == NULL) base = VirtualAlloc(nullptr, size, action, protection);
 
   return base;
 }
 
 }  // namespace
 
-void* OS::Allocate(const size_t requested, size_t* allocated,
-                   OS::MemoryPermission access, void* hint) {
-  // VirtualAlloc rounds allocated size to page size automatically.
-  size_t msize = RoundUp(requested, static_cast<int>(AllocatePageSize()));
+void* OS::Allocate(void* address, size_t size, size_t alignment,
+                   MemoryPermission access) {
+  size_t page_size = AllocatePageSize();
+  DCHECK_EQ(0, alignment % page_size);
+  address = AlignedAddress(address, alignment);
+  size_t request_size =
+      RoundUp(size + (alignment - page_size), static_cast<intptr_t>(page_size));
 
   // Windows XP SP2 allows Data Excution Prevention (DEP).
   int prot = PAGE_NOACCESS;
+  int flags = MEM_RESERVE;
   switch (access) {
     case OS::MemoryPermission::kNoAccess: {
       prot = PAGE_NOACCESS;
@@ -773,23 +777,31 @@ void* OS::Allocate(const size_t requested, size_t* allocated,
     }
     case OS::MemoryPermission::kReadWrite: {
       prot = PAGE_READWRITE;
+      flags |= MEM_COMMIT;
       break;
     }
     case OS::MemoryPermission::kReadWriteExecute: {
       prot = PAGE_EXECUTE_READWRITE;
+      flags |= MEM_COMMIT;
       break;
     }
   }
 
-  LPVOID mbase =
-      RandomizedVirtualAlloc(msize, MEM_COMMIT | MEM_RESERVE, prot, hint);
+  void* base = RandomizedVirtualAlloc(request_size, flags, prot, address);
+  if (base == nullptr) return nullptr;
 
-  if (mbase == NULL) return NULL;
+  uint8_t* aligned_base = RoundUp(static_cast<uint8_t*>(base), alignment);
+  size_t aligned_request_size = RoundUp(size, static_cast<intptr_t>(page_size));
+  while (aligned_base != base) {
+    // Try reducing the size by freeing and then allocating at the aligned base.
+    Free(base, request_size);
+    base =
+        RandomizedVirtualAlloc(aligned_request_size, flags, prot, aligned_base);
+    if (base == nullptr) return nullptr;
+    aligned_base = RoundUp(static_cast<uint8_t*>(base), alignment);
+  }
 
-  DCHECK_EQ(reinterpret_cast<uintptr_t>(mbase) % OS::AllocatePageSize(), 0);
-
-  *allocated = msize;
-  return mbase;
+  return static_cast<void*>(aligned_base);
 }
 
 void OS::Free(void* address, const size_t size) {
@@ -816,44 +828,6 @@ void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
     DWORD oldprotect;
     CHECK_NE(NULL, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
   }
-}
-
-// static
-void* OS::ReserveRegion(size_t size, void* hint) {
-  return RandomizedVirtualAlloc(size, MEM_RESERVE, PAGE_NOACCESS, hint);
-}
-
-void* OS::ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
-                               size_t* allocated) {
-  DCHECK_EQ(alignment % OS::AllocatePageSize(), 0);
-  hint = AlignedAddress(hint, alignment);
-  size_t request_size =
-      RoundUp(size + alignment, static_cast<intptr_t>(OS::AllocatePageSize()));
-  void* address = ReserveRegion(request_size, hint);
-  if (address == nullptr) {
-    *allocated = 0;
-    return nullptr;
-  }
-  uint8_t* base = RoundUp(static_cast<uint8_t*>(address), alignment);
-  // Try reducing the size by freeing and then reallocating a specific area.
-  bool result = ReleaseRegion(address, request_size);
-  USE(result);
-  DCHECK(result);
-  address = VirtualAlloc(base, size, MEM_RESERVE, PAGE_NOACCESS);
-  if (address != nullptr) {
-    request_size = size;
-    DCHECK(base == static_cast<uint8_t*>(address));
-  } else {
-    // Resizing failed, just go with a bigger area.
-    address = ReserveRegion(request_size, hint);
-    if (address == nullptr) {
-      *allocated = 0;
-      return nullptr;
-    }
-  }
-
-  *allocated = request_size;
-  return static_cast<void*>(address);
 }
 
 // static
