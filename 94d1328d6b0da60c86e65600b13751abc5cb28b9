@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2725f7b_54a51abd",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2369,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36853fd6_5e183385",
+      "range": {
+        "startLine": 2365,
+        "startChar": 12,
+        "endLine": 2369,
+        "endChar": 13
+      },
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d423c304_2d36f5ea",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "097f72ae_2710ed0e",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2374,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d423c304_2d36f5ea",
+      "range": {
+        "startLine": 2374,
+        "startChar": 16,
+        "endLine": 2374,
+        "endChar": 54
+      },
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11eb0cd6_40165b24",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1224234d_b50a6fe9",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11eb0cd6_40165b24",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "346ffbd7_c9883ae1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Changed it to use BranchIfNoElementsInPrototypes() instead.",
+      "parentUuid": "23aad47e_7baf07e4",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c763ef9_3c1c7277",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc03a13_6176d6e7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c763ef9_3c1c7277",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "9a0e534b_5028325c",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caad8b95_800acc25",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f4ffd45_7a424b95",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -130,6 +250,24 @@
       "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aaac0e8_2e5a6221",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4ffd45_7a424b95",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "f41e232f_6d176ce6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Yes, there is, but that should be done as a separate refactoring. Also I\u0027m not sure that\u0027ll bring benefits, since you still need to do the bounds check.",
+      "parentUuid": "ce191fb8_17682771",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcfb9f3a_246f08bc",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -164,6 +320,24 @@
       "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad294601_af56de16",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-03T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcfb9f3a_246f08bc",
+      "revId": "94d1328d6b0da60c86e65600b13751abc5cb28b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
