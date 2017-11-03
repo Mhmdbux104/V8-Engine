@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9734cc6_8bcff569",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-03T15:03:06Z",
+      "side": 1,
+      "message": "Was 2^30 the old maximal string length? I\u0027m curious why the old code checks `x11 \u003c 2^30` (vs. `x11 \u003c\u003d kMaxCharsSize` now).. Maybe an off-by-one?",
+      "revId": "0bc6f5b4acf279f7fed3e3bb766cec901afc8630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
