@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38100f9c_f49ffe39",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-03T20:13:35Z",
+      "side": 1,
+      "message": "Out of curiosity, is there any reason for 64 in particular?\n\nIt seems like a decent size to me. We should still be able to generate large modules, and chains that are longer that 64 are going to be difficult to debug anyway.",
+      "revId": "0b3b0f75731b12d62e1f27c70793a97a09298d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
