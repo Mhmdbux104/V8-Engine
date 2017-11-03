@@ -744,6 +744,43 @@ TEST(TraceMaps) {
   isolate->Dispose();
 }
 
+TEST(LogMaps) {
+  // Test that all Map details from Maps in the snapshot are logged properly.
+  SETUP_FLAGS();
+  i::FLAG_trace_maps = true;
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  {
+    ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
+    logger.StopLogging();
+    i::Heap* heap = reinterpret_cast<i::Isolate*>(isolate)->heap();
+    i::HeapIterator iterator(heap);
+    i::DisallowHeapAllocation no_gc;
+    const size_t kBufferSize = 512;
+    char log_line_suffix[kBufferSize] = {0};
+    // Iterate over all maps on the heap.
+    for (i::HeapObject* obj = iterator.next(); obj != nullptr;
+         obj = iterator.next()) {
+      if (!obj->IsMap()) continue;
+      // Look for the "map-details" in the log for the given Map's address.
+      v8::base::OS::SNPrintF(log_line_suffix, kBufferSize, ",%p,",
+                             reinterpret_cast<void*>(obj));
+      const char* pos = logger.FindLine("map-details,", log_line_suffix);
+      if (pos != nullptr) continue;
+
+      i::Map::cast(obj)->Print();
+      V8_Fatal(
+          __FILE__, __LINE__,
+          "Map (%p) was not properly logged during startup with --trace-maps!"
+          " Use logger::PrintLog() for more details.",
+          reinterpret_cast<void*>(obj));
+    }
+  }
+  i::FLAG_log_function_events = false;
+  isolate->Dispose();
+}
+
 TEST(ConsoleTimeEvents) {
   SETUP_FLAGS();
   v8::Isolate::CreateParams create_params;
