@@ -633,6 +633,7 @@ class InterpreterStoreNamedPropertyAssembler : public InterpreterAssembler {
     Node* context = GetContext();
     CallStub(ic.descriptor(), code_target, context, object, name, value,
              smi_slot, feedback_vector);
+    SetAccumulator(value);
     Dispatch();
   }
 };
@@ -675,6 +676,7 @@ IGNITION_HANDLER(StaKeyedProperty, InterpreterAssembler) {
   Node* context = GetContext();
   CallStub(ic.descriptor(), code_target, context, object, name, value, smi_slot,
            feedback_vector);
+  SetAccumulator(value);
   Dispatch();
 }
 
