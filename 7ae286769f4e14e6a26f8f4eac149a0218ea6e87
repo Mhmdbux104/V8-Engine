@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49e30826_8e4587e7",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-03T09:53:31Z",
+      "side": 1,
+      "message": "nit: Move up to AllocatePageSize (and also make size_t if easily possible).",
+      "range": {
+        "startLine": 180,
+        "startChar": 18,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "7ae286769f4e14e6a26f8f4eac149a0218ea6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4cf27ef_b94d05de",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-03T09:53:31Z",
+      "side": 1,
+      "message": "nit: No need for static_cast.",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 60
+      },
+      "revId": "7ae286769f4e14e6a26f8f4eac149a0218ea6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791b397d_802a1edd",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15660,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-03T09:53:31Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 15660,
+        "startChar": 7,
+        "endLine": 15660,
+        "endChar": 15
+      },
+      "revId": "7ae286769f4e14e6a26f8f4eac149a0218ea6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
