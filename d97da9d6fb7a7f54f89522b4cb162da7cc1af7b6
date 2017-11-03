@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "256acdf9_66f7cac8",
+        "filename": "src/log-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-03T14:42:14Z",
+      "side": 1,
+      "message": "Change this to \u0027breaks\u0027 while you are here?",
+      "revId": "d97da9d6fb7a7f54f89522b4cb162da7cc1af7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a22c449_40dd2e5b",
+        "filename": "src/log-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-03T14:42:14Z",
+      "side": 1,
+      "message": "characters",
+      "range": {
+        "startLine": 185,
+        "startChar": 32,
+        "endLine": 185,
+        "endChar": 41
+      },
+      "revId": "d97da9d6fb7a7f54f89522b4cb162da7cc1af7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
