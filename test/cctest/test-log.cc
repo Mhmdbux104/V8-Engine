@@ -123,7 +123,24 @@ class ScopedLoggerInitializer {
 
   Logger* logger() { return logger_; }
 
-  void PrintLog() { printf("%s", log_.start()); }
+  void PrintLog(int nofLines = 0) {
+    if (nofLines <= 0) {
+      printf("%s", log_.start());
+      return;
+    }
+    // Try to print the last {nofLines} of the log.
+    const char* start = log_.start();
+    const char* current = log_.end();
+    while (current > start && nofLines > 0) {
+      current--;
+      if (*current == '\n') nofLines--;
+    }
+    printf(
+        "======================================================\n"
+        "Last log lines:\n...%s\n"
+        "======================================================",
+        current);
+  }
 
   v8::Local<v8::String> GetLogString() {
     return v8::String::NewFromUtf8(isolate_, log_.start(),
@@ -146,12 +163,34 @@ class ScopedLoggerInitializer {
   // Find all log lines specified by the {prefix, suffix} pairs and ensure they
   // occurr in the specified order.
   void FindLogLines(const char* pairs[][2], size_t limit) {
-    const char* last_position = FindLine(pairs[0][0], pairs[0][1]);
+    const char* prefix = pairs[0][0];
+    const char* suffix = pairs[0][1];
+    const char* last_position = FindLine(prefix, suffix);
+    if (last_position == nullptr) {
+      PrintLog(50);
+      V8_Fatal(__FILE__, __LINE__, "Could not find log line: %s ... %s", prefix,
+               suffix);
+    }
     CHECK(last_position);
     for (size_t i = 1; i < limit; i++) {
       const char* position = FindLine(pairs[i][0], pairs[i][1]);
+      prefix = pairs[i][0];
+      suffix = pairs[i][1];
+      if (position == nullptr) {
+        PrintLog(50);
+        V8_Fatal(__FILE__, __LINE__, "Could not find log line: %s ... %s",
+                 prefix, suffix);
+      }
       // Check that all string positions are in order.
       CHECK_LT(last_position, position);
+      if (position <= last_position) {
+        PrintLog(50);
+        V8_Fatal(__FILE__, __LINE__,
+                 "Log statements not in expected order (prev=%p, current=%p): "
+                 "%s ... %s",
+                 reinterpret_cast<const void*>(last_position),
+                 reinterpret_cast<const void*>(position), prefix, suffix);
+      }
       last_position = position;
     }
   }
@@ -741,6 +780,43 @@ TEST(TraceMaps) {
     CHECK(logger.FindLine("map-details", ",0x"));
   }
   i::FLAG_trace_maps = false;
+  isolate->Dispose();
+}
+
+TEST(LogMaps) {
+  // Test that all Map details from Maps in the snapshot are logged properly.
+  SETUP_FLAGS();
+  i::FLAG_trace_maps = true;
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  {
+    ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
+    logger.StopLogging();
+    i::Heap* heap = reinterpret_cast<i::Isolate*>(isolate)->heap();
+    i::HeapIterator iterator(heap);
+    i::DisallowHeapAllocation no_gc;
+    const size_t kBufferSize = 512;
+    char log_line_suffix[kBufferSize] = {0};
+    // Iterate over all maps on the heap.
+    for (i::HeapObject* obj = iterator.next(); obj != nullptr;
+         obj = iterator.next()) {
+      if (!obj->IsMap()) continue;
+      // Look for the "map-details" in the log for the given Map's address.
+      v8::base::OS::SNPrintF(log_line_suffix, kBufferSize, ",%p,",
+                             reinterpret_cast<void*>(obj));
+      const char* pos = logger.FindLine("map-details,", log_line_suffix);
+      if (pos != nullptr) continue;
+
+      i::Map::cast(obj)->Print();
+      V8_Fatal(
+          __FILE__, __LINE__,
+          "Map (%p) was not properly logged during startup with --trace-maps!"
+          " Use logger::PrintLog() for more details.",
+          reinterpret_cast<void*>(obj));
+    }
+  }
+  i::FLAG_log_function_events = false;
   isolate->Dispose();
 }
 
