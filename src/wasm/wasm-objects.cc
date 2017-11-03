@@ -339,9 +339,11 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
         new_size > kMaxInt) {
       return Handle<JSArrayBuffer>::null();
     }
-    isolate->array_buffer_allocator()->SetProtection(
-        old_mem_start, new_size,
-        v8::ArrayBuffer::Allocator::Protection::kReadWrite);
+    if (!isolate->array_buffer_allocator()->SetProtection(
+            old_mem_start, new_size,
+            v8::ArrayBuffer::Allocator::Protection::kReadWrite)) {
+      return Handle<JSArrayBuffer>::null();
+    }
     reinterpret_cast<v8::Isolate*>(isolate)
         ->AdjustAmountOfExternalAllocatedMemory(pages * WasmModule::kPageSize);
     Handle<Object> length_obj = isolate->factory()->NewNumberFromSize(new_size);

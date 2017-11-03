@@ -185,10 +185,10 @@ class V8_BASE_EXPORT OS {
   static void SetReadAndExecutable(void* address, const size_t size);
 
   // Assign memory as a guard page so that access will cause an exception.
-  static void Guard(void* address, const size_t size);
+  static bool Guard(void* address, const size_t size);
 
   // Make a region of memory non-executable but readable and writable.
-  static void SetReadAndWritable(void* address, const size_t size, bool commit);
+  static bool SetReadAndWritable(void* address, const size_t size, bool commit);
 
   // Generate a random address to be used for hinting mmap().
   static void* GetRandomMmapAddr();
