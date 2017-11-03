@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbf0f4b8_05c6f0c2",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T12:27:23Z",
+      "side": 1,
+      "message": "This should be \"value \u003d\u003d 0\". In fact I find this super hard to read and would vote to write \"return value ^ 1\" instead.",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f22aba_29561014",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T12:27:23Z",
+      "side": 1,
+      "message": "nit: Lets be explicit here and write \"upper_half !\u003d 0\" instead.",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9dab677_31529c70",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T12:27:23Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a3b2cb_fa2f9c20",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T12:27:23Z",
+      "side": 1,
+      "message": "nit: We should be explicit here and say \"CountTrailingZero64\" here because doing this on \"Smi*\" is only OK to do on x64 and we should force this code to be revisited explicitly when it is ported.",
+      "range": {
+        "startLine": 1139,
+        "startChar": 35,
+        "endLine": 1139,
+        "endChar": 53
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37a1a69_1b0fef82",
+        "filename": "test/unittests/base/bits-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-03T12:27:23Z",
+      "side": 1,
+      "message": "nit: Please also test one or two negative values.",
+      "range": {
+        "startLine": 100,
+        "startChar": 11,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
