@@ -471,7 +471,7 @@ void v8::ArrayBuffer::Allocator::Free(void* data, size_t length,
   }
 }
 
-void v8::ArrayBuffer::Allocator::SetProtection(
+bool v8::ArrayBuffer::Allocator::SetProtection(
     void* data, size_t length,
     v8::ArrayBuffer::Allocator::Protection protection) {
   UNIMPLEMENTED();
@@ -510,18 +510,18 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
     }
   }
 
-  virtual void SetProtection(
+  virtual bool SetProtection(
       void* data, size_t length,
       v8::ArrayBuffer::Allocator::Protection protection) {
     switch (protection) {
       case v8::ArrayBuffer::Allocator::Protection::kNoAccess: {
-        base::OS::Guard(data, length);
-        return;
+        return base::OS::Guard(data, length);
       }
       case v8::ArrayBuffer::Allocator::Protection::kReadWrite: {
-        base::OS::SetReadAndWritable(data, length, true);
-        return;
+        return base::OS::SetReadAndWritable(data, length, true);
       }
+      default:
+        return false;
     }
   }
 };
