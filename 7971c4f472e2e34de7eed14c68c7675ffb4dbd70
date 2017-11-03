@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e6e72fc_aa8757c7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2269,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:54:26Z",
+      "side": 1,
+      "message": "Done. The logic for SharedFunctionInfo::DebugName seems similar (although it\u0027s calculated on the internalized strings, not extracted from this function).",
+      "parentUuid": "7ed76239_61b3799e",
+      "revId": "7971c4f472e2e34de7eed14c68c7675ffb4dbd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7725145_17daeaf1",
         "filename": "src/ast/prettyprinter.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "7971c4f472e2e34de7eed14c68c7675ffb4dbd70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e309f236_8c080714",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-03T21:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7725145_17daeaf1",
+      "revId": "7971c4f472e2e34de7eed14c68c7675ffb4dbd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
