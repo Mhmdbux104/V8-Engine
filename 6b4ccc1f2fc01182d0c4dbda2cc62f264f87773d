@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a9a6aa_20ba9185",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-03T01:41:04Z",
+      "side": 1,
+      "message": "typo - should be \"constant_pool_address\"",
+      "range": {
+        "startLine": 1226,
+        "startChar": 34,
+        "endLine": 1226,
+        "endChar": 55
+      },
+      "revId": "6b4ccc1f2fc01182d0c4dbda2cc62f264f87773d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
