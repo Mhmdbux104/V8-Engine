@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46ca4e89_17a91b07",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-03T22:57:35Z",
+      "side": 1,
+      "message": "Good idea, the latest change includes stores as well.",
+      "parentUuid": "56a08e7e_fbcae8db",
+      "revId": "ca6d6d86854af5c771dc99c4001139cfa9fd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf9f10ce_a19dc82c",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-10-30T09:19:10Z",
       "side": 1,
       "message": "Why is grow-memory difficult? Isn\u0027t it just like kExprI32Clz, it takes an integer as parameter and returns an integer?",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "ca6d6d86854af5c771dc99c4001139cfa9fd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1794d5d4_5c7e8ef9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-03T22:57:35Z",
+      "side": 1,
+      "message": "It\u0027s easy to add here, but I was concerned that the fuzzer might start to abuse it (I guess that\u0027s the point of a fuzzer...). I\u0027ll add grow_memory as a separate CL so that it can be independently reverted easily if it causes trouble.",
+      "parentUuid": "cf9f10ce_a19dc82c",
       "range": {
         "startLine": 218,
         "startChar": 28,
