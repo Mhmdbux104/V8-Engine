@@ -84,6 +84,11 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
     PrintF("[Deserializing context #%zu (%d bytes) took %0.3f ms]\n",
            context_index, bytes, ms);
   }
+
+  if (FLAG_trace_maps) {
+    LOG(isolate, LogMaps());
+  }
+
   return result;
 }
 
