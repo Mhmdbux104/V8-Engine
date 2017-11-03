@@ -69,6 +69,24 @@
       "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e911c607_9b0fcaca",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-03T17:11:33Z",
+      "side": 1,
+      "message": "Hmm, yeah. Given that this should be temporary, I\u0027m OK with landing like this, but I\u0027d like to see the TODO addressed ASAP to avoid all this extra machinery (synthetic names, synthetic variable declarations).",
+      "parentUuid": "a7d7e766_d75ffdb1",
+      "revId": "92b9ab091a6917d19da45fc99e28744cbef37e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
