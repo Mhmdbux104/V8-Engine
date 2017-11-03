@@ -37,8 +37,10 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
     void* memory = allocation_base;
 
     // Make the part we care about accessible.
-    isolate->array_buffer_allocator()->SetProtection(
-        memory, size, v8::ArrayBuffer::Allocator::Protection::kReadWrite);
+    if (!isolate->array_buffer_allocator()->SetProtection(
+            memory, size, v8::ArrayBuffer::Allocator::Protection::kReadWrite)) {
+      return nullptr;
+    }
 
     reinterpret_cast<v8::Isolate*>(isolate)
         ->AdjustAmountOfExternalAllocatedMemory(size);

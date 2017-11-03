@@ -145,8 +145,7 @@ bool VirtualMemory::Uncommit(void* address, size_t size) {
 
 bool VirtualMemory::Guard(void* address) {
   CHECK(InVM(address, base::OS::CommitPageSize()));
-  base::OS::Guard(address, base::OS::CommitPageSize());
-  return true;
+  return base::OS::Guard(address, base::OS::CommitPageSize());
 }
 
 size_t VirtualMemory::ReleasePartial(void* free_start) {
