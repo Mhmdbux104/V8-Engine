@@ -1635,6 +1635,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Set up %ArrayPrototype%.
     Handle<JSArray> proto =
         Handle<JSArray>::cast(factory->NewJSObject(array_function, TENURED));
+    if (FLAG_track_constant_fields && FLAG_modify_map_inplace) {
+      // This is necessary to ensure that constant functions stay constant
+      // after turning prototype to setup mode and back when constant field
+      // tracking is enabled.
+      JSObject::TransitionElementsKind(proto, TERMINAL_FAST_ELEMENTS_KIND);
+    }
     JSArray::Initialize(proto, 0);
     JSFunction::SetPrototype(array_function, proto);
     native_context()->set_initial_array_prototype(*proto);

@@ -1650,8 +1650,11 @@ Handle<JSFunction> Factory::NewFunction(Handle<String> name, Handle<Code> code,
   Handle<JSFunction> function =
       NewFunction(name, code, prototype, language_mode, prototype_mutability);
 
-  ElementsKind elements_kind =
-      type == JS_ARRAY_TYPE ? PACKED_SMI_ELEMENTS : HOLEY_SMI_ELEMENTS;
+  ElementsKind elements_kind = (type == JS_ARRAY_TYPE)
+                                   ? PACKED_SMI_ELEMENTS
+                                   : (type == JS_TYPED_ARRAY_TYPE)
+                                         ? HOLEY_SMI_ELEMENTS
+                                         : TERMINAL_FAST_ELEMENTS_KIND;
   Handle<Map> initial_map =
       NewMap(type, instance_size, elements_kind, inobject_properties);
   // TODO(littledan): Why do we have this is_generator test when
