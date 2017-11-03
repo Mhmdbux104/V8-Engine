@@ -424,11 +424,17 @@ bool HeapObject::IsDictionary() const {
   return IsHashTable() && this != GetHeap()->string_table();
 }
 
-bool Object::IsNameDictionary() const { return IsDictionary(); }
+bool HeapObject::IsGlobalDictionary() const {
+  return map() == GetHeap()->global_dictionary_map();
+}
 
-bool Object::IsGlobalDictionary() const { return IsDictionary(); }
+bool HeapObject::IsNameDictionary() const {
+  return map() == GetHeap()->name_dictionary_map() || IsGlobalDictionary();
+}
 
-bool Object::IsSeededNumberDictionary() const { return IsDictionary(); }
+bool HeapObject::IsSeededNumberDictionary() const {
+  return map() == GetHeap()->seeded_number_dictionary_map();
+}
 
 bool HeapObject::IsUnseededNumberDictionary() const {
   return map() == GetHeap()->unseeded_number_dictionary_map();
@@ -4778,7 +4784,15 @@ Object* GlobalDictionaryShape::Unwrap(Object* object) {
   return PropertyCell::cast(object)->name();
 }
 
+Map* GlobalDictionaryShape::GetMap(Isolate* isolate) {
+  return isolate->heap()->global_dictionary_map();
+}
+
 Name* NameDictionary::NameAt(int entry) { return Name::cast(KeyAt(entry)); }
+
+Map* NameDictionaryShape::GetMap(Isolate* isolate) {
+  return isolate->heap()->name_dictionary_map();
+}
 
 PropertyCell* GlobalDictionary::CellAt(int entry) {
   DCHECK(KeyAt(entry)->IsPropertyCell());
@@ -4840,6 +4854,9 @@ uint32_t SeededNumberDictionaryShape::HashForObject(Isolate* isolate,
                             isolate->heap()->HashSeed());
 }
 
+Map* SeededNumberDictionaryShape::GetMap(Isolate* isolate) {
+  return isolate->heap()->seeded_number_dictionary_map();
+}
 
 Handle<Object> NumberDictionaryShape::AsHandle(Isolate* isolate, uint32_t key) {
   return isolate->factory()->NewNumberFromUint(key);

@@ -9990,6 +9990,47 @@ void FixedArray::CopyTo(int pos, FixedArray* dest, int dest_pos,
   }
 }
 
+bool FixedArray::NeedsRehashing() {
+  switch (map()->instance_type()) {
+    case HASH_TABLE_TYPE:
+    case TRANSITION_ARRAY_TYPE:
+    case SMALL_ORDERED_HASH_MAP_TYPE:
+    case SMALL_ORDERED_HASH_SET_TYPE:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool FixedArray::CanBeRehashed() {
+  DCHECK(NeedsRehashing());
+  if (IsNameDictionary()) return true;
+  if (IsGlobalDictionary()) return true;
+  if (IsUnseededNumberDictionary()) return true;
+  if (IsSeededNumberDictionary()) return true;
+  if (IsTransitionArray()) return true;
+  if (IsSmallOrderedHashMap()) {
+    return SmallOrderedHashMap::cast(this)->NumberOfElements() == 0;
+  }
+  if (IsSmallOrderedHashMap()) {
+    return SmallOrderedHashMap::cast(this)->NumberOfElements() == 0;
+  }
+  return false;
+}
+
+void FixedArray::RehashBasedOnMap() {
+  if (IsGlobalDictionary()) {
+    GlobalDictionary::cast(this)->Rehash();
+  } else if (IsNameDictionary()) {
+    NameDictionary::cast(this)->Rehash();
+  } else if (IsSeededNumberDictionary()) {
+    SeededNumberDictionary::cast(this)->Rehash();
+  } else if (IsTransitionArray()) {
+    TransitionArray* array = TransitionArray::cast(this);
+    if (array->number_of_entries() > 1) array->Sort();
+  }
+}
+
 #ifdef DEBUG
 bool FixedArray::IsEqualTo(FixedArray* other) {
   if (length() != other->length()) return false;

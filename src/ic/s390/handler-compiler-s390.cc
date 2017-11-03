@@ -129,8 +129,12 @@ void PropertyHandlerCompiler::GenerateDictionaryNegativeLookup(
            FieldMemOperand(receiver, JSObject::kPropertiesOrHashOffset));
   // Check that the properties array is a dictionary.
   __ LoadP(map, FieldMemOperand(properties, HeapObject::kMapOffset));
-  __ CompareRoot(map, Heap::kHashTableMapRootIndex);
+  Label perform_lookup;
+  __ CompareRoot(map, Heap::kNameDictionaryMapRootIndex);
+  __ be(&perform_lookup);
+  __ CompareRoot(map, Heap::kGlobalDictionaryMapRootIndex);
   __ bne(miss_label);
+  __ bind(&perform_lookup);
 
   // Restore the temporarily used register.
   __ LoadP(properties,

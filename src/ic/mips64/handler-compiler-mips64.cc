@@ -131,8 +131,12 @@ void PropertyHandlerCompiler::GenerateDictionaryNegativeLookup(
   // Check that the properties array is a dictionary.
   __ Ld(map, FieldMemOperand(properties, HeapObject::kMapOffset));
   Register tmp = properties;
-  __ LoadRoot(tmp, Heap::kHashTableMapRootIndex);
+  Label perform_lookup;
+  __ LoadRoot(tmp, Heap::kNameDictionaryMapRootIndex);
+  __ Branch(&perform_lookup, eq, map, Operand(tmp));
+  __ LoadRoot(tmp, Heap::kGlobalDictionaryMapRootIndex);
   __ Branch(miss_label, ne, map, Operand(tmp));
+  __ bind(&perform_lookup);
 
   // Restore the temporarily used register.
   __ Ld(properties,

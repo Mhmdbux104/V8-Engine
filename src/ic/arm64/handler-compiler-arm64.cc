@@ -75,8 +75,11 @@ void PropertyHandlerCompiler::GenerateDictionaryNegativeLookup(
   __ Ldr(properties,
          FieldMemOperand(receiver, JSObject::kPropertiesOrHashOffset));
   // Check that the properties array is a dictionary.
+  Label perform_lookup;
   __ Ldr(map, FieldMemOperand(properties, HeapObject::kMapOffset));
-  __ JumpIfNotRoot(map, Heap::kHashTableMapRootIndex, miss_label);
+  __ JumpIfRoot(map, Heap::kNameDictionaryMapRootIndex, &perform_lookup);
+  __ JumpIfNotRoot(map, Heap::kGlobalDictionaryMapRootIndex, miss_label);
+  __ Bind(&perform_lookup);
 
   NameDictionaryLookupStub::GenerateNegativeLookup(
       masm, miss_label, &done, receiver, properties, name, scratch1);
