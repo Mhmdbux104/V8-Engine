@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7de27c41_f499ef4d",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-11-03T14:40:47Z",
+      "side": 1,
+      "message": "*terminated_\n*flag",
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
