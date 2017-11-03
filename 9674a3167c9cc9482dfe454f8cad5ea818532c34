@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22402a4_47ee0ce9",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-03T22:38:27Z",
+      "side": 1,
+      "message": "I find it strange that the set value looks the same as the get value.  Why isn\u0027t the set value something like `function nativeSetter(x) { o[property] \u003d x }`?",
+      "range": {
+        "startLine": 389,
+        "startChar": 54,
+        "endLine": 389,
+        "endChar": 66
+      },
+      "revId": "9674a3167c9cc9482dfe454f8cad5ea818532c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b27adbc_d4a98a6c",
+        "filename": "test/inspector/runtime/runtime-get-properties-and-accessor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-03T22:38:27Z",
+      "side": 1,
+      "message": "Wow, I didn\u0027t know that was possible!",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "9674a3167c9cc9482dfe454f8cad5ea818532c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
