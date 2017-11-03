@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51046126_2dca660a",
+        "filename": "src/ic/arm64/handler-compiler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "GlobalDictionary is not supported by the code below because GlobalDictionary has completely different layout than NameDictionary.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b625752_7bac9d88",
+        "filename": "src/ic/ia32/handler-compiler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f21f1b_7cad1f68",
+        "filename": "src/ic/mips/handler-compiler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a301c0_dc4a64b7",
+        "filename": "src/ic/mips64/handler-compiler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ea5e18_97a26a22",
+        "filename": "src/ic/ppc/handler-compiler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a3295b_7e0fdd3e",
+        "filename": "src/ic/s390/handler-compiler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880293c7_4b42590e",
+        "filename": "src/ic/x64/handler-compiler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe7706a_0c646de3",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Please remove \"|| IsGlobalDictionary()\". NameDictionary and GlobalDictionary are completely different kinds of dictionaries with incompatible layouts.",
+      "range": {
+        "startLine": 432,
+        "startChar": 50,
+        "endLine": 432,
+        "endChar": 74
+      },
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f904593b_de8c9a42",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9995,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "return !IsUnseededNumberDictionary();",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "385197c0_45b7da53",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10007,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Given that this function is probably hot, I\u0027d suggest to implement it as a switch + IsNameDictionary/IsGlobalDictionary/etc..",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39cee776_62641f4c",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10009,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "Do we need to rehash UnseededNumberDictionary?",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2e9a15_2ba984ba",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-03T15:13:17Z",
+      "side": 1,
+      "message": "IsFixedArray checks if the instance type is FIXED_ARRAY_TYPE or HASH_TABLE_TYPE, which means that we will never rehash transition arrays and ordered hash set and map.\n\nHow about moving NeedsRehashing() function to HeapObject?",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
