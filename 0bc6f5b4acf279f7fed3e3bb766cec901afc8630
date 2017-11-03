@@ -16,6 +16,24 @@
       "revId": "0bc6f5b4acf279f7fed3e3bb766cec901afc8630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9537da2_13fb1542",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-03T16:33:59Z",
+      "side": 1,
+      "message": "It should have been checking against 2^29 anyway, because the max string length was 2^28 so for two-byte strings the chars would have 2^29 byte length. I don\u0027t really know what the motivation behind this check is, because we can\u0027t create a string with chars byte length out of range unless something already went seriously wrong.",
+      "parentUuid": "c9734cc6_8bcff569",
+      "revId": "0bc6f5b4acf279f7fed3e3bb766cec901afc8630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
