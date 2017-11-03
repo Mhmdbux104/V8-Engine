@@ -213,8 +213,8 @@ void CompilationJob::RecordFunctionCompilation(
       Logger::ToNativeByScript(tag, *script);
   PROFILE(isolate, CodeCreateEvent(log_tag, *abstract_code, *shared,
                                    script_name, line_num, column_num));
-  if (!FLAG_log_function_events) return;
 
+  if (!FLAG_log_function_events) return;
   DisallowHeapAllocation no_gc;
 
   double ms = time_taken_to_prepare_.InMillisecondsF();
@@ -239,7 +239,7 @@ void CompilationJob::RecordFunctionCompilation(
 
   LOG(isolate, FunctionEvent(name.c_str(), nullptr, script->id(), ms,
                              shared->start_position(), shared->end_position(),
-                             shared->name()));
+                             shared->DebugName()));
 }
 
 // ----------------------------------------------------------------------------
