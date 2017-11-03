@@ -146,12 +146,29 @@ class ScopedLoggerInitializer {
   // Find all log lines specified by the {prefix, suffix} pairs and ensure they
   // occurr in the specified order.
   void FindLogLines(const char* pairs[][2], size_t limit) {
-    const char* last_position = FindLine(pairs[0][0], pairs[0][1]);
+    const char* prefix = pairs[0][0];
+    const char* suffix = pairs[0][1];
+    const char* last_position = FindLine(prefix, suffix);
+    if (last_position == nullptr) {
+      V8_Fatal(__FILE__, __LINE__, "Could not find log line: %s ... %s", prefix,
+               suffix);
+    }
     CHECK(last_position);
     for (size_t i = 1; i < limit; i++) {
-      const char* position = FindLine(pairs[i][0], pairs[i][1]);
+      prefix = pairs[i][0];
+      suffix = pairs[i][1];
+      const char* position = FindLine(prefix, suffix);
+      if (position == nullptr) {
+        V8_Fatal(__FILE__, __LINE__, "Could not find log line: %s ... %s",
+                 prefix, suffix);
+      }
       // Check that all string positions are in order.
-      CHECK_LT(last_position, position);
+      if (position <= last_position) {
+        V8_Fatal(__FILE__, __LINE__,
+                 "Log statements not in expected order (prev=%p, current=%p): "
+                 "%s ... %s",
+                 last_position, position, prefix, suffix);
+      }
       last_position = position;
     }
   }
@@ -785,22 +802,57 @@ TEST(LogFunctionEvents) {
   v8::Isolate* isolate = v8::Isolate::New(create_params);
   {
     ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
-    // Try to create many different kind of maps to make sure the logging won't
-    // crash. More detailed tests are implemented separately.
     const char* source_text =
         "function lazyNotExecutedFunction() { return 'lazy' };"
-        "function lazyFunction() { return 'lazy' };"
-        "lazyFunction();"
-        "(function eagerFunction(){ return 'eager' })();";
+        "function lazyFunction() { "
+        "  function lazyInnerFunction() { return 'lazy' };"
+        "  return lazyInnerFunction;"
+        "};"
+        "let innerFn = lazyFunction();"
+        "innerFn();"
+        "(function eagerFunction(){ return 'eager' })();"
+        "function Foo() { this.foo = function(){}; };"
+        "let i = new Foo(); i.foo();";
     CompileRun(source_text);
 
     logger.StopLogging();
 
-    // TODO(cbruni): Extend with parsing/first-execution log statements.
+    // TODO(cbruni): Extend with first-execution log statements.
     CHECK_NULL(
         logger.FindLine("function,compile-lazy,", ",lazyNotExecutedFunction"));
-    CHECK(logger.FindLine("function,compile-lazy,", ",lazyFunction"));
-    CHECK(logger.FindLine("function,compile,", ",eagerFunction"));
+    const char* pairs[][2] = {
+        // Step 1: parsing top-level script, preparsing functions
+        {"function,preparse-", ",lazyNotExecutedFunction"},
+        // Missing name for preparsing lazyInnerFunction
+        // {"function,preparse-", nullptr},
+        {"function,preparse-", ",lazyFunction"},
+        {"function,full-parse,", ",eagerFunction"},
+        // Missing name for inner preparsing of Foo.foo
+        // {"function,preparse-", nullptr},
+        {"function,preparse-", ",Foo"},
+        // Missing name for top-level script.
+        {"function,parse-script,", nullptr},
+
+        // Step 2: compiling top-level script and eager functions
+        // - Compiling script without name.
+        {"function,compile,,", nullptr},
+        {"function,compile,", ",eagerFunction"},
+
+        // Step 3: start executing script
+        // Step 4. - lazy parse, lazy compiling and execute skipped functions
+        //         - execute eager functions.
+        {"function,parse-function,", ",lazyFunction"},
+        {"function,compile-lazy,", ",lazyFunction"},
+
+        {"function,parse-function,", ",lazyInnerFunction"},
+        {"function,compile-lazy,", ",lazyInnerFunction"},
+
+        {"function,parse-function,", ",Foo"},
+        {"function,compile-lazy,", ",Foo"},
+        {"function,parse-function,", ",Foo.foo"},
+        {"function,compile-lazy,", ",Foo.foo"},
+    };
+    logger.FindLogLines(pairs, arraysize(pairs));
   }
   i::FLAG_log_function_events = false;
   isolate->Dispose();
