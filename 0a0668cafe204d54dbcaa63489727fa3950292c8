@@ -212,6 +212,30 @@
       "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b968357_7dbfbb95",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-03T20:14:17Z",
+      "side": 1,
+      "message": "I see now. Thank you for explaining.",
+      "parentUuid": "a19beaaf_265e9411",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 38
+      },
+      "revId": "0a0668cafe204d54dbcaa63489727fa3950292c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
