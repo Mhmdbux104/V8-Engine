@@ -16,6 +16,24 @@
       "revId": "e28fc7896ebdbf7a28bca0546eaae7c4d85924b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d10880_1d9d61a5",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-03T23:57:07Z",
+      "side": 1,
+      "message": "I believe that purpose of using ptr_t types is cases when I would like to make arithmetic operations on this values. In my case I just store it and void* looks good enough. ptr_t still requires reinterpret_cast for casting before void* and ptr_t type.",
+      "parentUuid": "2a266425_51560349",
+      "revId": "e28fc7896ebdbf7a28bca0546eaae7c4d85924b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

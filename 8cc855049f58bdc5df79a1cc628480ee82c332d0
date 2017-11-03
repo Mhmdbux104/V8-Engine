@@ -16,6 +16,24 @@
       "revId": "8cc855049f58bdc5df79a1cc628480ee82c332d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48c8dc2_ed94a7e5",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-03T23:57:07Z",
+      "side": 0,
+      "message": "These scopes are preventing reentering debugger listeners from JavaScript in debugger context. I think that existing these scopes in OnAsyncTaskEvent is mistake. I need to trigger break on some of these events on inspector side and it is valid use case. We have a lot of places where we prevent reentering break - at least OnDebugBreak listener by itself.\nSuppressDebug sounds good when we call JavaScript event listener and have no sense when we call native inspector listener.",
+      "parentUuid": "a018150b_6029a5ef",
+      "revId": "8cc855049f58bdc5df79a1cc628480ee82c332d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
