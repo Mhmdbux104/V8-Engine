@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48e1f5c4_0d0246f2",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-03T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf0f4b8_05c6f0c2",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55f22aba_29561014",
         "filename": "src/base/bits.h",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12270050_061b0df9",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-03T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f22aba_29561014",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "116cb8ac_106822fc",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-03T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9dab677_31529c70",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6a3b2cb_fa2f9c20",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ff9031cf_628ee905",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-03T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a3b2cb_fa2f9c20",
+      "range": {
+        "startLine": 1139,
+        "startChar": 35,
+        "endLine": 1139,
+        "endChar": 53
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a37a1a69_1b0fef82",
         "filename": "test/unittests/base/bits-unittest.cc",
         "patchSetId": 11
@@ -114,6 +210,30 @@
       "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365043a0_ade6b7f2",
+        "filename": "test/unittests/base/bits-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-03T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37a1a69_1b0fef82",
+      "range": {
+        "startLine": 100,
+        "startChar": 11,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "913397511e3314bcbf0bcde3d3803f39f418b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
