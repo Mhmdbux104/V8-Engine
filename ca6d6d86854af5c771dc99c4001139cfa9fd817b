@@ -81,6 +81,30 @@
       "revId": "ca6d6d86854af5c771dc99c4001139cfa9fd817b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f14a130_bf9edb8d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-03T23:45:50Z",
+      "side": 1,
+      "message": "CL to add grow_memory is here: https://crrev.com/c/754334",
+      "parentUuid": "1794d5d4_5c7e8ef9",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "ca6d6d86854af5c771dc99c4001139cfa9fd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
