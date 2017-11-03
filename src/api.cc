@@ -489,11 +489,16 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
   virtual void Free(void* data, size_t) { free(data); }
 
   virtual void* Reserve(size_t length) {
+    size_t page_size = base::OS::AllocatePageSize();
     void* address =
-        base::OS::ReserveRegion(length, base::OS::GetRandomMmapAddr());
+        base::OS::Allocate(base::OS::GetRandomMmapAddr(), length, page_size,
+                           base::OS::MemoryPermission::kNoAccess);
+    if (address != nullptr) {
+      length = RoundUp(length, page_size);
 #if defined(LEAK_SANITIZER)
-    __lsan_register_root_region(address, length);
+      __lsan_register_root_region(address, length);
 #endif
+    }
     return address;
   }
 
