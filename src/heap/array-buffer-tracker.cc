@@ -16,6 +16,9 @@ LocalArrayBufferTracker::~LocalArrayBufferTracker() {
 
 template <typename Callback>
 void LocalArrayBufferTracker::Process(Callback callback) {
+  std::vector<ArrayBufferAllocation>* backing_stores_to_free =
+      new std::vector<ArrayBufferAllocation>();
+
   JSArrayBuffer* new_buffer = nullptr;
   JSArrayBuffer* old_buffer = nullptr;
   size_t new_retained_size = 0;
@@ -45,7 +48,12 @@ void LocalArrayBufferTracker::Process(Callback callback) {
       it = array_buffers_.erase(it);
     } else if (result == kRemoveEntry) {
       // Size of freed memory is computed to avoid looking at dead objects.
-      old_buffer->FreeBackingStore();
+      void* allocation_base = old_buffer->allocation_base();
+      DCHECK_NOT_NULL(allocation_base);
+
+      backing_stores_to_free->emplace_back(allocation_base,
+                                           old_buffer->allocation_length(),
+                                           old_buffer->allocation_mode());
       it = array_buffers_.erase(it);
     } else {
       UNREACHABLE();
@@ -57,6 +65,11 @@ void LocalArrayBufferTracker::Process(Callback callback) {
         static_cast<intptr_t>(freed_memory));
   }
   retained_size_ = new_retained_size;
+
+  // Pass the backing stores that need to be freed to the main thread for later
+  // distribution.
+  // Heap takes ownership of this pointer.
+  heap_->AddABTAllocations(backing_stores_to_free);
 }
 
 void ArrayBufferTracker::FreeDeadInNewSpace(Heap* heap) {
@@ -89,6 +102,14 @@ void ArrayBufferTracker::FreeAll(Page* page) {
   }
 }
 
+void ArrayBufferTracker::PrepareToFreeAll(Page* page) {
+  LocalArrayBufferTracker* tracker = page->local_tracker();
+  if (tracker == nullptr) return;
+  tracker->PrepareToFreeAll();
+  DCHECK(tracker->IsEmpty());
+  page->ReleaseLocalTracker();
+}
+
 bool ArrayBufferTracker::ProcessBuffers(Page* page, ProcessingMode mode) {
   LocalArrayBufferTracker* tracker = page->local_tracker();
   if (tracker == nullptr) return true;
@@ -116,6 +137,12 @@ bool ArrayBufferTracker::IsTracked(JSArrayBuffer* buffer) {
     if (tracker == nullptr) return false;
     return tracker->IsTracked(buffer);
   }
+}
+
+void ArrayBufferTracker::FreeAllocation(Isolate* isolate,
+                                        ArrayBufferAllocation allocation) {
+  isolate->array_buffer_allocator()->Free(allocation.allocation_base,
+                                          allocation.length, allocation.mode);
 }
 
 }  // namespace internal

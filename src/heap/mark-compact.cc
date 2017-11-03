@@ -4266,6 +4266,7 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
             : NumberOfParallelPointerUpdateTasks(remembered_set_pages,
                                                  old_to_new_slots_);
     const int num_tasks = Max(array_buffer_pages, remembered_set_tasks);
+
     if (num_tasks > 0) {
       for (int i = 0; i < num_tasks; i++) {
         updating_job.AddTask(new PointersUpdatingTask(isolate()));
@@ -4555,11 +4556,11 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     // One unused page is kept, all further are released before sweeping them.
     if (non_atomic_marking_state()->live_bytes(p) == 0) {
       if (unused_page_present) {
-        if (FLAG_gc_verbose) {
+        if (FLAG_trace_gc_verbose) {
           PrintIsolate(isolate(), "sweeping: released page: %p",
                        static_cast<void*>(p));
         }
-        ArrayBufferTracker::FreeAll(p);
+        ArrayBufferTracker::PrepareToFreeAll(p);
         space->ReleasePage(p);
         continue;
       }
@@ -4570,7 +4571,11 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     will_be_swept++;
   }
 
-  if (FLAG_gc_verbose) {
+  // Start freeing all the array buffer backing stores that were on empty
+  // pages.
+  heap()->FreeBackingStoresOnBackgroundThread();
+
+  if (FLAG_trace_gc_verbose) {
     PrintIsolate(isolate(), "sweeping: space=%s initialized_for_sweeping=%d",
                  AllocationSpaceName(space->identity()), will_be_swept);
   }

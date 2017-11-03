@@ -211,6 +211,7 @@ Heap::Heap()
       dead_object_stats_(nullptr),
       scavenge_job_(nullptr),
       parallel_scavenge_semaphore_(0),
+      abt_semaphore_(0),
       idle_scavenge_observer_(nullptr),
       new_space_allocation_counter_(0),
       old_generation_allocation_counter_at_last_gc_(0),
@@ -1855,6 +1856,64 @@ class ScavengingTask final : public ItemParallelJob::Task {
   OneshotBarrier* const barrier_;
 };
 
+class LocalABTItem final : public ItemParallelJob::Item {
+ public:
+  explicit LocalABTItem(Page* page) : page_(page) {}
+  virtual ~LocalABTItem() {}
+
+  void Process() {
+    bool empty = ArrayBufferTracker::ProcessBuffers(
+        page_, ArrayBufferTracker::kUpdateForwardedRemoveOthers);
+    CHECK(empty);
+  }
+
+ private:
+  Page* const page_;
+};
+
+class ABTTask final : public ItemParallelJob::Task {
+ public:
+  explicit ABTTask(Isolate* isolate) : ItemParallelJob::Task(isolate) {}
+
+  void RunInParallel() final {
+    LocalABTItem* item = nullptr;
+    while ((item = GetItem<LocalABTItem>()) != nullptr) {
+      item->Process();
+      item->MarkFinished();
+    }
+  }
+};
+
+class ABTAllocationFreeingTask final : public CancelableTask {
+ public:
+  explicit ABTAllocationFreeingTask(Isolate* isolate)
+      : CancelableTask(isolate), isolate_(isolate), heap_(isolate->heap()) {}
+
+  virtual ~ABTAllocationFreeingTask() {}
+
+ private:
+  void RunInternal() final {
+    base::LockGuard<base::Mutex> guard(heap_->abt_mutex());
+    for (std::vector<ArrayBufferAllocation>* allocations :
+         *heap_->abt_allocations()) {
+      for (auto alloc : *allocations) {
+        ArrayBufferTracker::FreeAllocation(isolate_, alloc);
+      }
+      delete allocations;
+    }
+    heap_->abt_allocations()->clear();
+  }
+
+  Isolate* isolate_;
+  Heap* heap_;
+};
+
+void Heap::FreeBackingStoresOnBackgroundThread() {
+  ABTAllocationFreeingTask* task = new ABTAllocationFreeingTask(isolate());
+  V8::GetCurrentPlatform()->CallOnBackgroundThread(
+      task, v8::Platform::kShortRunningTask);
+}
+
 int Heap::NumberOfScavengeTasks() {
   if (!FLAG_parallel_scavenge) return 1;
   const int num_scavenge_tasks =
@@ -1900,6 +1959,16 @@ void Heap::Scavenge() {
   // live objects.
   new_space_->Flip();
   new_space_->ResetAllocationInfo();
+
+  // Do job for ABT.
+  ItemParallelJob abt_job(isolate()->cancelable_task_manager(),
+                          &abt_semaphore_);
+  // One item for the processing of each page.
+  for (Page* page : PageRange(this->new_space()->FromSpaceStart(),
+                              this->new_space()->FromSpaceEnd())) {
+    abt_job.AddTask(new ABTTask(this->isolate()));
+    abt_job.AddItem(new LocalABTItem(page));
+  }
 
   ItemParallelJob job(isolate()->cancelable_task_manager(),
                       &parallel_scavenge_semaphore_);
@@ -2001,8 +2070,10 @@ void Heap::Scavenge() {
 
   {
     TRACE_GC(tracer(), GCTracer::Scope::SCAVENGER_PROCESS_ARRAY_BUFFERS);
-    ArrayBufferTracker::FreeDeadInNewSpace(this);
+    abt_job.Run();
   }
+  FreeBackingStoresOnBackgroundThread();
+
   RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(this, [](MemoryChunk* chunk) {
     if (chunk->SweepingDone()) {
       RememberedSet<OLD_TO_NEW>::FreeEmptyBuckets(chunk);
@@ -5578,6 +5649,16 @@ void Heap::TearDown() {
     mark_compact_collector_->TearDown();
     delete mark_compact_collector_;
     mark_compact_collector_ = nullptr;
+  }
+
+  // TODO(petermarshall): Encapsulate
+  int i = 0;
+  for (std::vector<ArrayBufferAllocation>* allocations : abt_allocations_) {
+    for (auto alloc : *allocations) {
+      i++;
+      ArrayBufferTracker::FreeAllocation(isolate_, alloc);
+    }
+    delete allocations;
   }
 
   if (minor_mark_compact_collector_ != nullptr) {

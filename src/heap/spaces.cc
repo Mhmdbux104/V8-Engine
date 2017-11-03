@@ -1761,22 +1761,22 @@ void PagedSpace::EmptyAllocationInfo() {
 }
 
 void PagedSpace::ReleasePage(Page* page) {
-  DCHECK_EQ(
+  CHECK_EQ(
       0, heap()->incremental_marking()->non_atomic_marking_state()->live_bytes(
              page));
-  DCHECK_EQ(page->owner(), this);
+  CHECK_EQ(page->owner(), this);
 
   free_list_.EvictFreeListItems(page);
-  DCHECK(!free_list_.ContainsPageFreeListItems(page));
+  CHECK(!free_list_.ContainsPageFreeListItems(page));
 
   if (Page::FromAllocationAreaAddress(allocation_info_.top()) == page) {
-    DCHECK(!top_on_previous_step_);
+    CHECK(!top_on_previous_step_);
     allocation_info_.Reset(nullptr, nullptr);
   }
 
   // If page is still in a list, unlink it from that list.
   if (page->next_chunk() != nullptr) {
-    DCHECK_NOT_NULL(page->prev_chunk());
+    CHECK_NOT_NULL(page->prev_chunk());
     page->Unlink();
   }
   AccountUncommitted(page->size());

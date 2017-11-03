@@ -40,6 +40,7 @@ class TestMemoryAllocatorScope;
 class BytecodeArray;
 class CodeDataContainer;
 class JSArrayBuffer;
+struct ArrayBufferAllocation;
 
 using v8::MemoryPressureLevel;
 
@@ -1563,6 +1564,20 @@ class Heap {
   static const char* GarbageCollectionReasonToString(
       GarbageCollectionReason gc_reason);
 
+  // TODO(petermarshall): Where should this go?
+  void AddABTAllocations(std::vector<ArrayBufferAllocation>* allocations) {
+    base::LockGuard<base::Mutex> guard(&abt_mutex_);
+    abt_allocations_.push_back(allocations);
+  }
+
+  std::vector<std::vector<ArrayBufferAllocation>*>* abt_allocations() {
+    return &abt_allocations_;
+  }
+
+  base::Mutex* abt_mutex() { return &abt_mutex_; }
+
+  void FreeBackingStoresOnBackgroundThread();
+
  private:
   class SkipStoreBufferScope;
 
@@ -2362,6 +2377,10 @@ class Heap {
   MarkCompactCollector* mark_compact_collector_;
   MinorMarkCompactCollector* minor_mark_compact_collector_;
 
+  // For ArrayBufferTracker tasks.
+  base::Mutex abt_mutex_;
+  std::vector<std::vector<ArrayBufferAllocation>*> abt_allocations_;
+
   MemoryAllocator* memory_allocator_;
 
   StoreBuffer* store_buffer_;
@@ -2378,6 +2397,7 @@ class Heap {
 
   ScavengeJob* scavenge_job_;
   base::Semaphore parallel_scavenge_semaphore_;
+  base::Semaphore abt_semaphore_;
 
   AllocationObserver* idle_scavenge_observer_;
 
