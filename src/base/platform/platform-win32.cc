@@ -820,17 +820,17 @@ void OS::SetReadAndExecutable(void* address, const size_t size) {
            VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
 }
 
-void OS::Guard(void* address, const size_t size) {
+bool OS::Guard(void* address, const size_t size) {
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  return VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 }
 
-void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+bool OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
   if (commit) {
-    CHECK(VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE));
+    return VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE);
   } else {
     DWORD oldprotect;
-    CHECK_NE(NULL, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+    return VirtualProtect(address, size, PAGE_READWRITE, &oldprotect);
   }
 }
 

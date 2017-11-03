@@ -167,23 +167,23 @@ void OS::SetReadAndExecutable(void* address, const size_t size) {
 
 // Create guard pages.
 #if !V8_OS_FUCHSIA
-void OS::Guard(void* address, const size_t size) {
+bool OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  return VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 #else
-  mprotect(address, size, PROT_NONE);
+  return mprotect(address, size, PROT_NONE) == 0;
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
 
 // Make a region of memory readable and writable.
-void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+bool OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  CHECK_NOT_NULL(VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+  return VirtualProtect(address, size, PAGE_READWRITE, &oldprotect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_WRITE));
+  return mprotect(address, size, PROT_READ | PROT_WRITE) == 0;
 #endif
 }
 

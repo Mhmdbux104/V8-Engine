@@ -572,7 +572,7 @@ void MemoryChunk::SetReadAndWritable() {
     size_t unprotect_size = size() - MemoryAllocator::CodePageAreaStartOffset();
     DCHECK(IsAddressAligned(unprotect_start,
                             MemoryAllocator::GetCommitPageSize()));
-    base::OS::SetReadAndWritable(unprotect_start, unprotect_size, false);
+    CHECK(base::OS::SetReadAndWritable(unprotect_start, unprotect_size, false));
   }
 }
 
