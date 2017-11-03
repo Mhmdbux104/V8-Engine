@@ -17,6 +17,9 @@
 
 namespace v8 {
 namespace internal {
+namespace compiler {
+class CodeGenerator;
+}
 
 // Forward declarations.
 class CompilationInfo;
@@ -212,6 +215,7 @@ class V8_EXPORT_PRIVATE CompilationJob {
   ParseInfo* parse_info() const { return parse_info_; }
   CompilationInfo* compilation_info() const { return compilation_info_; }
   virtual size_t AllocatedMemory() const { return 0; }
+  virtual compiler::CodeGenerator* code_generator() const { return nullptr; }
 
  protected:
   // Overridden by the actual implementation.
