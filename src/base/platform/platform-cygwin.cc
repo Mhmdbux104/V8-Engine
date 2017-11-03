@@ -80,43 +80,55 @@ double CygwinTimezoneCache::LocalTimeOffset() {
                              (loc->tm_isdst > 0 ? 3600 * msPerSecond : 0));
 }
 
-// static
-void* OS::ReserveRegion(size_t size, void* hint) {
-  return RandomizedVirtualAlloc(size, MEM_RESERVE, PAGE_NOACCESS, hint);
-}
-
-// static
-void* OS::ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
-                               size_t* allocated) {
-  hint = AlignedAddress(hint, alignment);
-  DCHECK_EQ(alignment % OS::AllocatePageSize(), 0);
+void* OS::Allocate(void* address, size_t size, size_t alignment,
+                   MemoryPermission access) {
+  size_t page_size = AllocatePageSize();
+  DCHECK_EQ(0, alignment % page_size);
+  address = AlignedAddress(address, alignment);
   size_t request_size =
-      RoundUp(size + alignment, static_cast<intptr_t>(OS::AllocatePageSize()));
-  void* address = ReserveRegion(request_size, hint);
-  if (address == nullptr) {
-    *allocated = 0;
-    return nullptr;
-  }
-  uint8_t* base = RoundUp(static_cast<uint8_t*>(address), alignment);
-  // Try reducing the size by freeing and then reallocating a specific area.
-  bool result = ReleaseRegion(address, request_size);
-  USE(result);
-  DCHECK(result);
-  address = VirtualAlloc(base, size, MEM_RESERVE, PAGE_NOACCESS);
-  if (address != nullptr) {
-    request_size = size;
-    DCHECK(base == static_cast<uint8_t*>(address));
-  } else {
-    // Resizing failed, just go with a bigger area.
-    address = ReserveRegion(request_size, hint);
-    if (address == nullptr) {
-      *allocated = 0;
-      return nullptr;
+      RoundUp(size + (alignment - page_size), static_cast<intptr_t>(page_size));
+
+  // Windows XP SP2 allows Data Excution Prevention (DEP).
+  int prot = PAGE_NOACCESS;
+  int flags = MEM_RESERVE;
+  switch (access) {
+    case OS::MemoryPermission::kNoAccess: {
+      prot = PAGE_NOACCESS;
+      break;
+    }
+    case OS::MemoryPermission::kReadWrite: {
+      prot = PAGE_READWRITE;
+      flags |= MEM_COMMIT;
+      break;
+    }
+    case OS::MemoryPermission::kReadWriteExecute: {
+      prot = PAGE_EXECUTE_READWRITE;
+      flags |= MEM_COMMIT;
+      break;
     }
   }
 
-  *allocated = request_size;
-  return static_cast<void*>(address);
+  void* base = RandomizedVirtualAlloc(request_size, flags, prot, address);
+  if (base == nullptr) return nullptr;
+
+  uint8_t* aligned_base = RoundUp(static_cast<uint8_t*>(base), alignment);
+  size_t aligned_request_size = RoundUp(size, static_cast<intptr_t>(page_size));
+  while (aligned_base != base) {
+    // Try reducing the size by freeing and then allocating at the aligned base.
+    Free(base, request_size);
+    base =
+        RandomizedVirtualAlloc(aligned_request_size, flags, prot, aligned_base);
+    if (base == nullptr) return nullptr;
+    aligned_base = RoundUp(static_cast<uint8_t*>(base), alignment);
+  }
+
+  return static_cast<void*>(aligned_base);
+}
+
+void OS::Free(void* address, const size_t size) {
+  // TODO(1240712): VirtualFree has a return value which is ignored here.
+  VirtualFree(address, 0, MEM_RELEASE);
+  USE(size);
 }
 
 // static
