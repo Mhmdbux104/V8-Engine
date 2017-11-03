@@ -102,10 +102,12 @@ void LiftoffAssembler::emit_i32_add(Register dst, Register lhs, Register rhs) {
 #define DEFAULT_I32_BINOP(name, internal_name)                       \
   void LiftoffAssembler::emit_i32_##name(Register dst, Register lhs, \
                                          Register rhs) {             \
-    if (lhs.code() != dst.code()) {                                  \
-      mov(dst, lhs);                                                 \
+    if (dst == lhs) {                                                \
+      internal_name(dst, rhs);                                       \
+    } else {                                                         \
+      if (dst != rhs) mov(dst, lhs);                                 \
+      internal_name(dst, rhs);                                       \
     }                                                                \
-    internal_name(dst, rhs);                                         \
   }
 
 // clang-format off
