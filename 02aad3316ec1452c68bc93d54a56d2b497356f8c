@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "62aa2de3_fead6bb9",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-03T10:00:06Z",
+      "side": 1,
+      "message": "Why is fuchsia actually POSIX if it requires a different set of syscalls?",
+      "range": {
+        "startLine": 2602,
+        "startChar": 13,
+        "endLine": 2602,
+        "endChar": 23
+      },
+      "revId": "02aad3316ec1452c68bc93d54a56d2b497356f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ec1cdbe_a662ab37",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 5
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Hi Scott, it\u0027s not clear to me how much of this code is being run. Certainly there\u0027s a lot unimplemented now. Would the previous POSIX-ey code work on Fuchsia?\n\nHopefully some V8 folks can shed light on this.",
       "parentUuid": "1ec1cdbe_a662ab37",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 13
+      },
+      "revId": "02aad3316ec1452c68bc93d54a56d2b497356f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1798c02c_153f87fc",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-03T10:00:06Z",
+      "side": 1,
+      "message": "Thread::Start is used in a lot of places\nhttps://cs.chromium.org/chromium/src/v8/src/base/platform/platform-posix.cc?q\u003dplatform-posix.cc\u0026dr\u0026l\u003d739\n\nI would say that it is required.",
+      "parentUuid": "dcef5b1d_22aa996e",
       "range": {
         "startLine": 370,
         "startChar": 2,
