@@ -51,6 +51,8 @@ std::unique_ptr<V8Inspector> V8Inspector::create(v8::Isolate* isolate,
   return std::unique_ptr<V8Inspector>(new V8InspectorImpl(isolate, client));
 }
 
+const V8Inspector::RemoteAsyncTaskId V8Inspector::kEmptyAsyncTaskId = 0;
+
 V8InspectorImpl::V8InspectorImpl(v8::Isolate* isolate,
                                  V8InspectorClient* client)
     : m_isolate(isolate),
@@ -310,6 +312,20 @@ void V8InspectorImpl::asyncTaskFinished(void* task) {
 
 void V8InspectorImpl::allAsyncTasksCanceled() {
   m_debugger->allAsyncTasksCanceled();
+}
+
+V8Inspector::RemoteAsyncTaskId V8InspectorImpl::remoteAsyncTaskScheduled(
+    const StringView& taskName, const StringView& targetAsyncToken) {
+  return m_debugger->remoteAsyncTaskScheduled(taskName, targetAsyncToken);
+}
+
+void V8InspectorImpl::remoteAsyncTaskStarted(const StringView& sourceAsyncToken,
+                                             RemoteAsyncTaskId task) {
+  m_debugger->remoteAsyncTaskStarted(sourceAsyncToken, task);
+}
+
+void V8InspectorImpl::remoteAsyncTaskFinished(RemoteAsyncTaskId task) {
+  m_debugger->remoteAsyncTaskFinished(task);
 }
 
 v8::Local<v8::Context> V8InspectorImpl::regexContext() {

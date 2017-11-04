@@ -24,6 +24,8 @@ namespace {
 static const int kMaxAsyncTaskStacks = 128 * 1024;
 static const int kNoBreakpointId = 0;
 
+static const String16 kAnyTarget = "*";
+
 v8::MaybeLocal<v8::Array> collectionsEntries(v8::Local<v8::Context> context,
                                              v8::Local<v8::Value> value) {
   v8::Isolate* isolate = context->GetIsolate();
@@ -324,10 +326,17 @@ void V8Debugger::scheduleStepIntoAsync(
   m_stepIntoAsyncCallback = std::move(callback);
 }
 
-void V8Debugger::pauseOnAsyncTask(int targetContextGroupId, void* task) {
+void V8Debugger::pauseOnAsyncTask(int targetContextGroupId,
+                                  V8Inspector::RemoteAsyncTaskId task,
+                                  protocol::Maybe<String16> asyncToken) {
   DCHECK(targetContextGroupId);
   m_targetContextGroupId = targetContextGroupId;
-  m_taskWithScheduledBreak = task;
+  if (asyncToken.isJust()) {
+    m_remoteTaskWithScheduledBreak = task;
+    m_remoteAsyncTokenWithScheduledBreak = asyncToken.fromJust();
+  } else {
+    m_taskWithScheduledBreak = reinterpret_cast<void*>(task);
+  }
 }
 
 Response V8Debugger::continueToLocation(
@@ -398,6 +407,8 @@ void V8Debugger::handleProgramBreak(
   m_breakRequested = false;
   m_pauseOnAsyncCall = false;
   m_taskWithScheduledBreak = nullptr;
+  m_remoteTaskWithScheduledBreak = V8Inspector::kEmptyAsyncTaskId;
+  m_remoteAsyncTokenWithScheduledBreak = String16();
 
   bool scheduledOOMBreak = m_scheduledOOMBreak;
   bool scheduledAssertBreak = m_scheduledAssertBreak;
@@ -568,6 +579,20 @@ std::shared_ptr<AsyncStackTrace> V8Debugger::currentAsyncParent() {
 
 std::shared_ptr<AsyncStackTrace> V8Debugger::currentAsyncCreation() {
   return nullptr;
+}
+
+std::unique_ptr<RemoteAsyncStackTrace> V8Debugger::currentRemoteAsyncParent() {
+  if (m_currentRemoteAsyncParent.empty() ||
+      !m_currentRemoteAsyncParent.back()) {
+    return nullptr;
+  }
+  return m_currentRemoteAsyncParent.back()->clone();
+}
+
+std::shared_ptr<AsyncStackTrace> V8Debugger::getStackTrace(
+    V8Inspector::RemoteAsyncTaskId task) {
+  auto stackIt = m_remoteAsyncTaskStacks.find(task);
+  return stackIt->second.lock();
 }
 
 v8::MaybeLocal<v8::Value> V8Debugger::getTargetScopes(
@@ -773,6 +798,61 @@ void V8Debugger::asyncTaskFinished(void* task) {
   asyncTaskFinishedForStack(task);
 }
 
+V8Inspector::RemoteAsyncTaskId V8Debugger::remoteAsyncTaskScheduled(
+    const StringView& taskName, const StringView& targetAsyncToken) {
+  if (!m_maxAsyncCallStacks) return V8Inspector::kEmptyAsyncTaskId;
+  v8::HandleScope scope(m_isolate);
+  std::shared_ptr<AsyncStackTrace> asyncStack = AsyncStackTrace::capture(
+      this, currentContextGroupId(), toString16(taskName),
+      V8StackTraceImpl::maxCallStackSizeToCapture);
+  if (!asyncStack) return V8Inspector::kEmptyAsyncTaskId;
+
+  V8Inspector::RemoteAsyncTaskId task = ++m_lastRemoteAsyncTaskId;
+  m_remoteAsyncTaskStacks[task] = asyncStack;
+  m_allAsyncStacks.push_back(std::move(asyncStack));
+  ++m_asyncStacksCount;
+  collectOldAsyncStacksIfNeeded();
+
+  m_scheduledTargetAsyncToken = toString16(targetAsyncToken);
+  if (m_scheduledTargetAsyncToken.isEmpty()) {
+    m_scheduledTargetAsyncToken = kAnyTarget;
+  }
+
+  asyncTaskCandidateForStepping(reinterpret_cast<void*>(task));
+
+  m_scheduledTargetAsyncToken = String16();
+
+  return task;
+}
+
+void V8Debugger::remoteAsyncTaskStarted(const StringView& sourceAsyncToken,
+                                        V8Inspector::RemoteAsyncTaskId task) {
+  if (!m_maxAsyncCallStacks || task == V8Inspector::kEmptyAsyncTaskId) return;
+  m_currentAsyncParent.emplace_back();
+  m_currentAsyncCreation.emplace_back();
+  m_currentRemoteAsyncParent.push_back(
+      RemoteAsyncStackTrace::create(sourceAsyncToken, task));
+
+  if (m_breakRequested) return;
+  if (task == m_remoteTaskWithScheduledBreak &&
+      toString16(sourceAsyncToken) == m_remoteAsyncTokenWithScheduledBreak) {
+    v8::debug::DebugBreak(m_isolate);
+  }
+}
+
+void V8Debugger::remoteAsyncTaskFinished(V8Inspector::RemoteAsyncTaskId task) {
+  if (!m_maxAsyncCallStacks || task == V8Inspector::kEmptyAsyncTaskId) return;
+  m_currentAsyncParent.pop_back();
+  m_currentAsyncCreation.pop_back();
+  m_currentRemoteAsyncParent.pop_back();
+
+  if (task != m_remoteTaskWithScheduledBreak) return;
+  m_remoteTaskWithScheduledBreak = V8Inspector::kEmptyAsyncTaskId;
+  m_remoteAsyncTokenWithScheduledBreak = String16();
+  if (m_breakRequested) return;
+  v8::debug::CancelDebugBreak(m_isolate);
+}
+
 void V8Debugger::asyncTaskScheduledForStack(const String16& taskName,
                                             void* task, bool recurring) {
   if (!m_maxAsyncCallStackDepth) return;
@@ -827,6 +907,7 @@ void V8Debugger::asyncTaskStartedForStack(void* task) {
   } else {
     m_currentAsyncCreation.emplace_back();
   }
+  m_currentRemoteAsyncParent.emplace_back();
 }
 
 void V8Debugger::asyncTaskFinishedForStack(void* task) {
@@ -839,6 +920,7 @@ void V8Debugger::asyncTaskFinishedForStack(void* task) {
   DCHECK(m_currentAsyncParent.size() == m_currentAsyncCreation.size());
   m_currentAsyncParent.pop_back();
   m_currentAsyncCreation.pop_back();
+  m_currentRemoteAsyncParent.pop_back();
 
   if (m_recurringTasks.find(task) == m_recurringTasks.end()) {
     asyncTaskCanceledForStack(task);
