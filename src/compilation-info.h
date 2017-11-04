@@ -181,6 +181,11 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   bool IsOptimizing() const { return mode_ == OPTIMIZE; }
   bool IsStub() const { return mode_ == STUB; }
   bool IsWasm() const { return code_kind() == Code::WASM_FUNCTION; }
+  bool IsWasmToJs() const { return code_kind() == Code::WASM_TO_JS_FUNCTION; }
+  bool IsWasmToWasm() const {
+    return code_kind() == Code::WASM_TO_WASM_FUNCTION;
+  }
+
   void SetOptimizingForOsr(BailoutId osr_offset, JavaScriptFrame* osr_frame) {
     DCHECK(IsOptimizing());
     osr_offset_ = osr_offset;
