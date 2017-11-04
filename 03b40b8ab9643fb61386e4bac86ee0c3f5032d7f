@@ -579,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "45efae38_e0b12681",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-04T03:18:00Z",
+      "side": 1,
+      "message": "Done - added a rudimentary implementation.",
+      "parentUuid": "85cfc809_430e8b61",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ccc8fb2_cdac6e0b",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -859,6 +877,24 @@
     },
     {
       "key": {
+        "uuid": "110e7614_9125cddd",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-04T03:18:00Z",
+      "side": 1,
+      "message": "Thinking about it more - I\u0027d prefer it static, because a possible outcome is inability to allocate memory.",
+      "parentUuid": "c64bc50f_3382ca67",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f1eb1a3_3f930041",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 79
@@ -888,6 +924,24 @@
       "side": 1,
       "message": "Relates to the design for New{...}",
       "parentUuid": "2f1eb1a3_3f930041",
+      "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bab2890_f0df3b73",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 79
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-04T03:18:00Z",
+      "side": 1,
+      "message": "Actually, I take that back. I moved clone to NativeModule, most of it is NativeModule-specific.",
+      "parentUuid": "7713b768_ea06acd4",
       "revId": "03b40b8ab9643fb61386e4bac86ee0c3f5032d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
