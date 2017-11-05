@@ -213,6 +213,10 @@ class V8_EXPORT V8InspectorClient {
   virtual bool canExecuteScripts(int contextGroupId) { return true; }
 
   virtual void maxAsyncCallStackDepthChanged(int depth) {}
+
+  virtual std::unique_ptr<StringBuffer> asyncToken(int contextGroupId) {
+    return nullptr;
+  }
 };
 
 class V8_EXPORT V8Inspector {
@@ -236,6 +240,14 @@ class V8_EXPORT V8Inspector {
   virtual void asyncTaskStarted(void* task) = 0;
   virtual void asyncTaskFinished(void* task) = 0;
   virtual void allAsyncTasksCanceled() = 0;
+
+  typedef uintptr_t RemoteAsyncTaskId;
+  static const RemoteAsyncTaskId kEmptyAsyncTaskId;
+  virtual RemoteAsyncTaskId remoteAsyncTaskScheduled(
+      const StringView& taskName, const StringView& targetAsyncToken) = 0;
+  virtual void remoteAsyncTaskStarted(const StringView& sourceAsyncToken,
+                                      RemoteAsyncTaskId task) = 0;
+  virtual void remoteAsyncTaskFinished(RemoteAsyncTaskId task) = 0;
 
   // Exceptions instrumentation.
   virtual unsigned exceptionThrown(
