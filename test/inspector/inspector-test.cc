@@ -689,6 +689,17 @@ class InspectorExtension : public IsolateData::SetupGlobalTask {
         v8::FunctionTemplate::New(
             isolate, &InspectorExtension::MarkObjectAsNotInspectable));
     global->Set(ToV8String(isolate, "inspector"), inspector);
+
+    v8::Local<v8::ObjectTemplate> remoteAsyncTask =
+        v8::ObjectTemplate::New(isolate);
+    remoteAsyncTask->Set(
+        ToV8String(isolate, "scheduled"),
+        v8::FunctionTemplate::New(
+            isolate, &InspectorExtension::RemoteAsyncTaskScheduled));
+    remoteAsyncTask->Set(ToV8String(isolate, "run"),
+                         v8::FunctionTemplate::New(
+                             isolate, &InspectorExtension::RemoteAsyncTaskRun));
+    global->Set(ToV8String(isolate, "remoteAsyncTask"), remoteAsyncTask);
   }
 
  private:
@@ -826,6 +837,50 @@ class InspectorExtension : public IsolateData::SetupGlobalTask {
         ->SetPrivate(isolate->GetCurrentContext(), notInspectablePrivate,
                      v8::True(isolate))
         .ToChecked();
+  }
+
+  static void RemoteAsyncTaskScheduled(
+      const v8::FunctionCallbackInfo<v8::Value>& args) {
+    if (args.Length() != 2 || !args[0]->IsString() || !args[1]->IsString()) {
+      fprintf(stderr, "Internal error: scheduled('taskName', 'target').");
+      Exit();
+    }
+    v8::internal::Vector<uint16_t> name = ToVector(args[0].As<v8::String>());
+    v8_inspector::StringView name_view(name.start(), name.length());
+    v8::internal::Vector<uint16_t> target = ToVector(args[1].As<v8::String>());
+    v8_inspector::StringView target_view(target.start(), target.length());
+
+    v8::Local<v8::Context> context = args.GetIsolate()->GetCurrentContext();
+    IsolateData* data = IsolateData::FromContext(context);
+    v8_inspector::V8Inspector::RemoteAsyncTaskId task =
+        data->RemoteAsyncTaskScheduled(name_view, target_view);
+    args.GetReturnValue().Set(static_cast<uint32_t>(task));
+  }
+
+  static void RemoteAsyncTaskRun(
+      const v8::FunctionCallbackInfo<v8::Value>& args) {
+    if (args.Length() != 3 || !args[0]->IsInt32() || !args[1]->IsString() ||
+        !args[2]->IsFunction()) {
+      fprintf(stderr, "Internal error: run(taskId, 'sourceToken', function).");
+      Exit();
+    }
+    v8_inspector::V8Inspector::RemoteAsyncTaskId task =
+        args[0].As<v8::Int32>()->Value();
+    v8::internal::Vector<uint16_t> source = ToVector(args[1].As<v8::String>());
+    v8_inspector::StringView source_view(source.start(), source.length());
+
+    v8::Local<v8::Context> context = args.GetIsolate()->GetCurrentContext();
+    IsolateData* data = IsolateData::FromContext(context);
+
+    data->RemoteAsyncTaskStarted(source_view, task);
+    v8::Local<v8::Value> result;
+    if (args[2]
+            .As<v8::Function>()
+            ->Call(context, context->Global(), 0, nullptr)
+            .ToLocal(&result)) {
+      args.GetReturnValue().Set(result);
+    }
+    data->RemoteAsyncTaskFinished(task);
   }
 };
 
