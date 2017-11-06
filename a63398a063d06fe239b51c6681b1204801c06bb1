@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "387f7db1_70b8dc34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-06T11:02:18Z",
+      "side": 1,
+      "message": "that\u0027s not really possible without rewriting how bytecode generation works, because currently the bytecode generation is as single linear pass and the \"unnecessary store\" is not known to be unnecessary until we\u0027ve already committed to other bytecodes.",
+      "range": {
+        "startLine": 13,
+        "startChar": 145,
+        "endLine": 13,
+        "endChar": 244
+      },
+      "revId": "a63398a063d06fe239b51c6681b1204801c06bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d0f9056_a39a1b69",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-06T11:02:18Z",
+      "side": 1,
+      "message": "Let\u0027s only generate these loads (and stores) if the expression result scope is not an effect scope (i.e. if we\u0027re going to use the expression\u0027s result later). i.e.\n\n  if (!execution_result()-\u003eIsEffect()) {\n    execution_result()-\u003eIsEffect();\n  }",
+      "range": {
+        "startLine": 1523,
+        "startChar": 6,
+        "endLine": 1523,
+        "endChar": 52
+      },
+      "revId": "a63398a063d06fe239b51c6681b1204801c06bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f42841_c9f6b580",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-06T11:02:18Z",
+      "side": 1,
+      "message": "as above, only allocate the register in expression scopes that need the value.",
+      "range": {
+        "startLine": 2272,
+        "startChar": 43,
+        "endLine": 2272,
+        "endChar": 54
+      },
+      "revId": "a63398a063d06fe239b51c6681b1204801c06bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49eb7b0_2076c278",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-06T11:02:18Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of this \"fake\" SetAccumulator. It seems that the deoptimizer assumes that called stubs will assign their result to the accumulator -- so, I would feel more comfortable if we were to make this explicit, and add something like CallStubForAccumulator, SetAccumulatorWithCallStubResult, or similar, to the interpreter assembler.",
+      "range": {
+        "startLine": 639,
+        "startChar": 4,
+        "endLine": 639,
+        "endChar": 27
+      },
+      "revId": "a63398a063d06fe239b51c6681b1204801c06bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
