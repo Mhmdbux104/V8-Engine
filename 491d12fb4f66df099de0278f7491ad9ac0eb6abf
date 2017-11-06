@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3dbc671e_f3a40684",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d39099_67718256",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52760fa_2f36043d",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ad46170a_4de995ff",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52760fa_2f36043d",
+      "range": {
+        "startLine": 211,
+        "startChar": 32,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a26c7a_9201dc75",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 7
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "be326b11_2d2bd357",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61a26c7a_9201dc75",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d71233_8c2593cc",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ce286b_41cdd9c1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d71233_8c2593cc",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "8337d3ca_f0b35760",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c80ddc_c1e097b9",
+      "range": {
+        "startLine": 139,
+        "startChar": 58,
+        "endLine": 139,
+        "endChar": 71
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b64fc7e_273595aa",
         "filename": "src/ic/handler-configuration.h",
         "patchSetId": 7
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "69f61126_60e78301",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b64fc7e_273595aa",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 12
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cf86a00_9b37c9ed",
         "filename": "src/ic/ic.cc",
         "patchSetId": 7
@@ -133,6 +259,24 @@
       "writtenOn": "2017-11-06T10:50:30Z",
       "side": 1,
       "message": "This whole piece of code should probably go into LoadHandler::LoadApiGetter().",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19bb136_09e9d16b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Wrote it this way to keep it in sync with the rest of the code as explained offline. Let\u0027s decide how to restructure this later.",
+      "parentUuid": "1cf86a00_9b37c9ed",
       "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "7cd95611_e83fccab",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "I kinda like it like this...",
+      "parentUuid": "498a79ee_9f3dec1c",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ddfc64d_9b225376",
         "filename": "src/ic/ic.cc",
         "patchSetId": 7
@@ -187,6 +349,24 @@
       "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feadbaa5_c147631b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ddfc64d_9b225376",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "97aca156_9baaeb94",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea8eef7d_b1302d5a",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e638ba1b_aefac6ec",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 7
@@ -218,6 +416,24 @@
       "writtenOn": "2017-11-06T10:50:30Z",
       "side": 1,
       "message": "I think this check is not precise enough. There could be other Tuple3 objects in the system (for example, StoreICs create such data handlers).",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb6a6de_65513e11",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "I know, but data handlers never end up in the snapshot. The only Tuple3s (so far) ending up in the snapshot are CallHandlerInfos. This will noticeably crash if any other ends up here.",
+      "parentUuid": "e638ba1b_aefac6ec",
       "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -244,6 +460,30 @@
       "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abc33b7_f6ac4e40",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-06T14:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e19146ef_a128583f",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
