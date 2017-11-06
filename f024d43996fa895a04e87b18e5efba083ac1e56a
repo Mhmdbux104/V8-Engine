@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd3e9b4e_3b91b845",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T11:14:04Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this path handles negative |from| values properly.",
+      "revId": "f024d43996fa895a04e87b18e5efba083ac1e56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
