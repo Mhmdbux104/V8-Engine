@@ -1447,7 +1447,7 @@ double cos(double x) {
  *      the interval [0,0.34658]:
  *      Write
  *          R(r**2) = r*(exp(r)+1)/(exp(r)-1) = 2 + r*r/6 - r**4/360 + ...
- *      We use a special Remes algorithm on [0,0.34658] to generate
+ *      We use a special Remez algorithm on [0,0.34658] to generate
  *      a polynomial of degree 5 to approximate R. The maximum error
  *      of this polynomial approximation is bounded by 2**-59. In
  *      other words,
@@ -1503,12 +1503,11 @@ double exp(double x) {
       ln2LO[2] = {1.90821492927058770002e-10,    /* 0x3dea39ef, 0x35793c76 */
                   -1.90821492927058770002e-10},  /* 0xbdea39ef, 0x35793c76 */
       invln2 = 1.44269504088896338700e+00,       /* 0x3ff71547, 0x652b82fe */
-      P1 = 1.66666666666666019037e-01,           /* 0x3FC55555, 0x5555553E */
+      P1 = 1.66666666666666657415e-01,           /* 0x3FC55555, 0x55555555 */
       P2 = -2.77777777770155933842e-03,          /* 0xBF66C16C, 0x16BEBD93 */
       P3 = 6.61375632143793436117e-05,           /* 0x3F11566A, 0xAF25DE2C */
       P4 = -1.65339022054652515390e-06,          /* 0xBEBBBD41, 0xC5D26BF1 */
-      P5 = 4.13813679705723846039e-08,           /* 0x3E663769, 0x72BEA4D0 */
-      E = 2.718281828459045;                     /* 0x4005bf0a, 0x8b145769 */
+      P5 = 4.13813679705723846039e-08;           /* 0x3E663769, 0x72BEA4D0 */
 
   static volatile double
       huge = 1.0e+300,
@@ -1540,11 +1539,6 @@ double exp(double x) {
   /* argument reduction */
   if (hx > 0x3fd62e42) {   /* if  |x| > 0.5 ln2 */
     if (hx < 0x3FF0A2B2) { /* and |x| < 1.5 ln2 */
-      /* TODO(rtoy): We special case exp(1) here to return the correct
-       * value of E, as the computation below would get the last bit
-       * wrong. We should probably fix the algorithm instead.
-       */
-      if (x == 1.0) return E;
       hi = x - ln2HI[xsb];
       lo = ln2LO[xsb];
       k = 1 - xsb - xsb;
