@@ -16,6 +16,24 @@
       "revId": "0b3b0f75731b12d62e1f27c70793a97a09298d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74e64941_ecc49c30",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-06T10:00:44Z",
+      "side": 1,
+      "message": "no particular reason, just the reasoning you did yourself: it should be big enough to still generate all interesting cases. Making it even bigger would probably not hurt, but would also not gain us anything.",
+      "parentUuid": "38100f9c_f49ffe39",
+      "revId": "0b3b0f75731b12d62e1f27c70793a97a09298d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
