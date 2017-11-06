@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fcfafc_1046416e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2540,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-06T20:19:47Z",
+      "side": 1,
+      "message": "I don\u0027t really like how we pass these two nodes. I could instead just add an assignment node that contains these nodes here.. but I don\u0027t think that\u0027s strictly better either.",
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38afa126_8bf1745b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-06T20:19:47Z",
+      "side": 1,
+      "message": "ಠ_ಠ",
+      "range": {
+        "startLine": 3322,
+        "startChar": 7,
+        "endLine": 3322,
+        "endChar": 70
+      },
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
