@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "495a786d_9b820b77",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-06T13:07:30Z",
+      "side": 1,
+      "message": "Ah, makes sense. Done.",
+      "parentUuid": "a6cc6083_3d5ebc86",
+      "revId": "4caf52a176cdf0c43b2975cd1a56153b46b13bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ffb6b27_629cb881",
         "filename": "test/fuzzer/wasm-fuzzer-common.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "4caf52a176cdf0c43b2975cd1a56153b46b13bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5004e5_29d8ee2b",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-06T13:07:30Z",
+      "side": 1,
+      "message": "No, this code compiles and instantiates. Above, this is executed in two separate steps. But I just saw that I can also use SyncCompileAndInstantiate here, which makes the core more compact (two function calls instead of three).",
+      "parentUuid": "9ffb6b27_629cb881",
+      "revId": "4caf52a176cdf0c43b2975cd1a56153b46b13bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
