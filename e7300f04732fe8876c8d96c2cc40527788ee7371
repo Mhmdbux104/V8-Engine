@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e02dc533_720dec26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T09:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c86bc1a_434a0fa0",
+      "revId": "e7300f04732fe8876c8d96c2cc40527788ee7371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4efe36a2_ea3bbca6",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "e7300f04732fe8876c8d96c2cc40527788ee7371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f147e3_19604981",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T09:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4efe36a2_ea3bbca6",
+      "revId": "e7300f04732fe8876c8d96c2cc40527788ee7371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2c6990dc_4ff15229",
+        "filename": "src/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T09:39:23Z",
+      "side": 1,
+      "message": "Indeed. Thanks!\nDone",
+      "parentUuid": "e3f39353_ccdf5174",
+      "revId": "e7300f04732fe8876c8d96c2cc40527788ee7371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5503f5f9_2065cef5",
         "filename": "src/objects/map.h",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "e7300f04732fe8876c8d96c2cc40527788ee7371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e3c817_5717b1c6",
+        "filename": "src/objects/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T09:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5503f5f9_2065cef5",
+      "revId": "e7300f04732fe8876c8d96c2cc40527788ee7371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
