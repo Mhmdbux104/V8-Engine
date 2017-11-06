@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7875e5f6_854ecf16",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-06T09:53:56Z",
+      "side": 1,
+      "message": "Maybe call the function \"expected\"?",
+      "range": {
+        "startLine": 165,
+        "startChar": 34,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "e2f07e714d02acdb6208b0c9db33105d6d92ee1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538cc0f1_69811ad6",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-06T09:53:56Z",
+      "side": 1,
+      "message": "Apply {opcode} on two constants.",
+      "revId": "e2f07e714d02acdb6208b0c9db33105d6d92ee1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e782815_46fe1c38",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-06T09:53:56Z",
+      "side": 1,
+      "message": "Apply {opcode} on two parameters.",
+      "revId": "e2f07e714d02acdb6208b0c9db33105d6d92ee1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
