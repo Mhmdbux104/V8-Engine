@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2ab5c326_bea5f9a5",
+        "filename": "src/ic/arm64/handler-compiler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51046126_2dca660a",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b625752_7bac9d88",
         "filename": "src/ic/ia32/handler-compiler-ia32.cc",
         "patchSetId": 1
@@ -86,6 +104,24 @@
       "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248fb2ca_99d51f97",
+        "filename": "src/ic/ia32/handler-compiler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b625752_7bac9d88",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "39ba2824_17a8ac98",
+        "filename": "src/ic/mips/handler-compiler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f21f1b_7cad1f68",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a301c0_dc4a64b7",
         "filename": "src/ic/mips64/handler-compiler-mips64.cc",
         "patchSetId": 1
@@ -120,6 +174,24 @@
       "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91271ade_9dadda1b",
+        "filename": "src/ic/mips64/handler-compiler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a301c0_dc4a64b7",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "a101c313_698f019f",
+        "filename": "src/ic/ppc/handler-compiler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ea5e18_97a26a22",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a3295b_7e0fdd3e",
         "filename": "src/ic/s390/handler-compiler-s390.cc",
         "patchSetId": 1
@@ -157,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "306ca50c_38fec1e7",
+        "filename": "src/ic/s390/handler-compiler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a3295b_7e0fdd3e",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "880293c7_4b42590e",
         "filename": "src/ic/x64/handler-compiler-x64.cc",
         "patchSetId": 1
@@ -171,6 +279,24 @@
       "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89514e0_11d90792",
+        "filename": "src/ic/x64/handler-compiler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880293c7_4b42590e",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +340,24 @@
     },
     {
       "key": {
+        "uuid": "fcec91a6_de08a6f1",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9993,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Generally all hash tables should need rehashing unless explicitly whitelisted, so I think this is ok here. I added comments to the declaration.",
+      "parentUuid": "3d9a289d_06c0831d",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f904593b_de8c9a42",
         "filename": "src/objects.cc",
         "patchSetId": 1
@@ -228,6 +372,24 @@
       "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511aa66e_20fa7e85",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9995,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f904593b_de8c9a42",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +410,24 @@
     },
     {
       "key": {
+        "uuid": "44deb770_c102d5e3",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10007,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385197c0_45b7da53",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39cee776_62641f4c",
         "filename": "src/objects.cc",
         "patchSetId": 1
@@ -262,6 +442,24 @@
       "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef77ca5d_2bb884d8",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10009,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39cee776_62641f4c",
+      "revId": "43b9f4406001ecf639a0a50985dec42f6b4fc852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "943304ea_0f01324a",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "A bit more complicated than that. I added the suitable assertions and a TODO here.",
+      "parentUuid": "3a0960c1_ac2fc03e",
+      "range": {
+        "startLine": 3653,
+        "startChar": 6,
+        "endLine": 3653,
+        "endChar": 7
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8ea0bf1_a82d75e7",
         "filename": "src/transitions-inl.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a8ec92_101847ad",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ea0bf1_a82d75e7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d7f80f2_e24a0244",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62bd6ce0_5dd719df",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ffd19a7_63b58e38",
         "filename": "src/transitions.h",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d0b88de1_a887de80",
+        "filename": "src/transitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffd19a7_63b58e38",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5da92ab_8f42acb9",
         "filename": "src/transitions.h",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3e9a28_768c64ba",
+        "filename": "src/transitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T11:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5da92ab_8f42acb9",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 18
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
