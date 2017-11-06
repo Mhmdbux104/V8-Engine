@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a538cbfd_ea210268",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-06T15:12:44Z",
+      "side": 1,
+      "message": "current_memory and grow_memory have an extra 0 byte after the opcode, to leave room for multiple memories in the future. Right now, op doesn\u0027t let you use EmitWithU8 and include another constant.",
+      "parentUuid": "25a8a692_bff68441",
+      "revId": "81958f21a65556949871c758157ece14f5b547e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96677439_4c509c9d",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "81958f21a65556949871c758157ece14f5b547e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7874c644_e3df43ff",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-06T15:12:44Z",
+      "side": 1,
+      "message": "Yes, fixed.",
+      "parentUuid": "96677439_4c509c9d",
+      "range": {
+        "startLine": 268,
+        "startChar": 31,
+        "endLine": 268,
+        "endChar": 46
+      },
+      "revId": "81958f21a65556949871c758157ece14f5b547e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
