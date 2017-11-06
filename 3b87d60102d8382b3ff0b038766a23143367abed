@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75407145_ceefaf48",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-06T19:36:05Z",
+      "side": 1,
+      "message": "Note: exposing it here may seem unnecessary at this point. It\u0027ll be needed for off-the-gc. In the meantime, I could declare it ahead in the .cc file; I\u0027d prefer having it here for easier stitching with the off-the-gc change, but it\u0027s not a strong preference.",
+      "revId": "3b87d60102d8382b3ff0b038766a23143367abed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
