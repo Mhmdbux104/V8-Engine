@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e8d3577_1d9a5453",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-06T09:43:18Z",
+      "side": 1,
+      "message": "\"instruction\" or \"opcode\" instead of \"internal_name\"?",
+      "range": {
+        "startLine": 118,
+        "startChar": 36,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "16eb1abc2ef78d9c6aaa62331377bc82873445a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
