@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bd78fe6_59418b3a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T14:21:27Z",
+      "side": 1,
+      "message": "If we make sure JSTypedArrays serialization is not deferred (SerializerDeserializer::CanBeDeferred), the JSTypedArray should already be complete at this point. The backing store should already exist, so we could do the offset fix-up here instead of storing it for later.",
+      "range": {
+        "startLine": 185,
+        "startChar": 18,
+        "endLine": 185,
+        "endChar": 32
+      },
+      "revId": "596cbaee7ce6303686b932cd93ec1ae1613330c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
