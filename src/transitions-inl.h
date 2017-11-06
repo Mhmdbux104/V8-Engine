@@ -8,6 +8,7 @@
 #include "src/transitions.h"
 
 #include "src/ic/handler-configuration-inl.h"
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
@@ -31,12 +32,7 @@ TransitionArray* TransitionsAccessor::transitions() {
   return TransitionArray::cast(raw_transitions_);
 }
 
-// static
-TransitionArray* TransitionArray::cast(Object* object) {
-  DCHECK(object->IsTransitionArray());
-  return reinterpret_cast<TransitionArray*>(object);
-}
-
+CAST_ACCESSOR(TransitionArray)
 
 bool TransitionArray::HasPrototypeTransitions() {
   return get(kPrototypeTransitionsIndex) != Smi::kZero;
