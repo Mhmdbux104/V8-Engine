@@ -281,7 +281,12 @@ void WasmGenerator::Generate<kWasmI32>(DataRange data) {
         memop<kExprI32LoadMem16U>(),
 
         // current_memory
-        [this](DataRange) { builder_->EmitWithU8(kExprMemorySize, 0); }
+        [this](DataRange) { builder_->EmitWithU8(kExprMemorySize, 0); },
+        // grow_memory
+        [this](DataRange data) {
+          Generate<kWasmI32>(data);
+          builder_->EmitWithU8(kExprGrowMemory, 0);
+        }
         // TODO(eholk): add grow_memory too
     };
 
