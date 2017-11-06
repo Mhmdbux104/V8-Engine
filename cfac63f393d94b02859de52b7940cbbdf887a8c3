@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "f0b13951_d537476a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-06T20:53:07Z",
+      "side": 1,
+      "message": "Please invert this and make the non-field case have the early return. That\u0027d let you avoid indenting all the stuff below here.",
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38afa126_8bf1745b",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 6
@@ -35,6 +52,103 @@
         "startChar": 7,
         "endLine": 3322,
         "endChar": 70
+      },
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9bceba_d479491f",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-06T20:53:07Z",
+      "side": 1,
+      "message": "Please test that a property got added, e.g., by using Object.getOwnPropertyDescriptor.\n\nAlso, can you test shadowing behavior? Don\u0027t need a derived class to do that, you could shadow Object.prototype.hasOwnProperty for example.",
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af534a0_fdc4ff8f",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-06T20:53:07Z",
+      "side": 1,
+      "message": "This is modifying the global object, would be best not to do that in these tests. I think this test isn\u0027t particularly interesting anyway, the one below gets at the matter.",
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b50f17_38cc5601",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-06T20:53:07Z",
+      "side": 1,
+      "message": "let d\n\nAnd come to think of it, might as well run this whole test in strict mode (\"use strict\";) at the top, since all the class code runs in strict mode anyway.",
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4430a60_e93f6dc3",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-06T20:53:07Z",
+      "side": 1,
+      "message": "s/var/let/",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 5
+      },
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c0c0f8_635de0c3",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-06T20:53:07Z",
+      "side": 1,
+      "message": "s/var/let/ everywhere, actually, if you\u0027re going to use blocks instead of functions to separate tests.",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 5
       },
       "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
