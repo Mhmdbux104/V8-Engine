@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f8bc64e_470edb52",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-06T13:07:48Z",
+      "side": 0,
+      "message": "Nit: please avoid unrelated whitespace changes.",
+      "revId": "dad9e7e610e69e8ca0bea032c2c7a0ac86f83233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
