@@ -106,7 +106,7 @@ snippet: "
 "
 frame size: 4
 parameter count: 1
-bytecode array length: 40
+bytecode array length: 42
 bytecodes: [
                 B(Mov), R(closure), R(1),
   /*  113 E> */ B(StackCheck),
@@ -123,6 +123,7 @@ bytecodes: [
   /*  128 S> */ B(Ldar), R(this),
                 B(ThrowSuperNotCalledIfHole),
                 B(LdaSmi), I8(2),
+                B(Star), R(3),
   /*  136 E> */ B(StaNamedProperty), R(2), U8(0), U8(2),
                 B(Ldar), R(this),
                 B(ThrowSuperNotCalledIfHole),
@@ -147,9 +148,9 @@ snippet: "
     test = new B().constructor;
   })();
 "
-frame size: 3
+frame size: 4
 parameter count: 1
-bytecode array length: 36
+bytecode array length: 38
 bytecodes: [
                 B(Mov), R(closure), R(1),
   /*  112 E> */ B(StackCheck),
@@ -164,6 +165,7 @@ bytecodes: [
   /*  126 S> */ B(Ldar), R(this),
                 B(ThrowSuperNotCalledIfHole),
                 B(LdaSmi), I8(2),
+                B(Star), R(3),
   /*  134 E> */ B(StaNamedProperty), R(2), U8(0), U8(2),
                 B(Ldar), R(this),
                 B(ThrowSuperNotCalledIfHole),
