@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0ff2876_efd4f0b7",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-06T16:47:03Z",
+      "side": 1,
+      "message": "We\u0027re converting mode during option processing, which is after loading the build config.",
+      "parentUuid": "37f583fd_1f966e26",
+      "range": {
+        "startLine": 254,
+        "startChar": 45,
+        "endLine": 254,
+        "endChar": 57
+      },
+      "revId": "6d10259740d27895c1ffa9cc5c11608059408a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3298d319_9c86f6c9",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6d10259740d27895c1ffa9cc5c11608059408a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6252a3a2_5936e7e5",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-06T16:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3298d319_9c86f6c9",
+      "range": {
+        "startLine": 275,
+        "startChar": 15,
+        "endLine": 275,
+        "endChar": 22
+      },
+      "revId": "6d10259740d27895c1ffa9cc5c11608059408a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
