@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20edd42d_290e3e72",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T10:17:06Z",
+      "side": 1,
+      "message": "why are these handlers in the root list, and not in the builtins list?",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3f7e69_12565ef9",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T10:17:06Z",
+      "side": 1,
+      "message": "Can we have a unittest that tests all bytecodes on consistency of AllBytecodesUsingHandler and ReusesExistingHandler? So that we can be sure the list below is complete.",
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0628b17b_0a4311d6",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-06T10:17:06Z",
+      "side": 1,
+      "message": "Maybe make this part of Interpreter::GetBytecodeHandler?",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
