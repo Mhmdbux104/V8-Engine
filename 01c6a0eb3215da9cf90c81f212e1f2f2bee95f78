@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5fd0e34_3402b635",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-06T11:55:55Z",
+      "side": 1,
+      "message": "Nit, this is unnecessary, we all know they are forward declarations.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "01c6a0eb3215da9cf90c81f212e1f2f2bee95f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f5b42e_a8bd878d",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-06T11:55:55Z",
+      "side": 1,
+      "message": "I don\u0027t get this comment; the code below does log the function name (if it\u0027s non-null). What am I missing?",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 27
+      },
+      "revId": "01c6a0eb3215da9cf90c81f212e1f2f2bee95f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
