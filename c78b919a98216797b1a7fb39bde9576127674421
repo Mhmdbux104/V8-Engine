@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f827f935_8116d003",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-06T19:29:59Z",
+      "side": 1,
+      "message": "Please explain what these mean and how they are different from one another.",
+      "revId": "c78b919a98216797b1a7fb39bde9576127674421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
