@@ -192,12 +192,8 @@ void ResurrectingFinalizer(
   data.GetParameter()->ClearWeak();
 }
 
-}  // namespace
-
-TEST(Regress772299) {
-  CcTest::InitializeVM();
-  v8::Isolate* isolate = CcTest::isolate();
-
+template <typename GCFunction>
+void FinalizerKeepsPhantomAlive(v8::Isolate* isolate, GCFunction gc_function) {
   v8::Global<v8::Object> g1, g2;
   {
     v8::HandleScope scope(isolate);
@@ -205,6 +201,10 @@ TEST(Regress772299) {
         v8::Local<v8::Object>::New(isolate, v8::Object::New(isolate));
     v8::Local<v8::Object> o2 =
         v8::Local<v8::Object>::New(isolate, v8::Object::New(isolate));
+    CHECK(reinterpret_cast<Isolate*>(isolate)->heap()->InNewSpace(
+        *v8::Utils::OpenHandle(v8::Object::Cast(*o1))));
+    CHECK(reinterpret_cast<Isolate*>(isolate)->heap()->InNewSpace(
+        *v8::Utils::OpenHandle(v8::Object::Cast(*o2))));
     o1->Set(isolate->GetCurrentContext(), v8_str("link"), o2).FromJust();
     g1.Reset(isolate, o1);
     g2.Reset(isolate, o2);
@@ -215,11 +215,26 @@ TEST(Regress772299) {
     g2.SetWeak();
   }
 
-  CcTest::CollectAllAvailableGarbage();
+  gc_function();
   // Both, g1 and g2, should stay alive as the finalizer resurrects the root
   // object that transitively keeps the other one alive.
   CHECK(!g1.IsEmpty());
   CHECK(!g2.IsEmpty());
+}
+
+}  // namespace
+
+TEST(FinalizerKeepsPhantomAliveOnMarkCompact) {
+  // See crbug.com/772299.
+  CcTest::InitializeVM();
+  FinalizerKeepsPhantomAlive(CcTest::isolate(),
+                             []() { CcTest::CollectAllAvailableGarbage(); });
+}
+
+TEST(FinalizerKeepsPhantomAliveOnScavenge) {
+  CcTest::InitializeVM();
+  FinalizerKeepsPhantomAlive(CcTest::isolate(),
+                             []() { CcTest::CollectGarbage(i::NEW_SPACE); });
 }
 
 }  // namespace internal
