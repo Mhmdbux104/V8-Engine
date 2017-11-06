@@ -2,6 +2,228 @@
   "comments": [
     {
       "key": {
+        "uuid": "f0d39099_67718256",
+        "filename": "src/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "This counter seems to be unused.",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f52760fa_2f36043d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "Currently this function is can be used only for loads. I\u0027d suggest to perform the descriptor value decoding outside of this function to make it usable also for store handlers.\n\nAnd while you are here, maybe you can also start using this function in store dispatchers.",
+      "range": {
+        "startLine": 211,
+        "startChar": 32,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a26c7a_9201dc75",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "We should probably consider converting this sequence of equality checks into binary-search-like sequence.",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d71233_8c2593cc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "For readability:\n  CSA_ASSERT(this, WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiGetterHolderIsPrototype)));",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c80ddc_c1e097b9",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "WAT? :)",
+      "range": {
+        "startLine": 139,
+        "startChar": 58,
+        "endLine": 139,
+        "endChar": 71
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b64fc7e_273595aa",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "Maybe MaybeHandle?",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 12
+      },
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf86a00_9b37c9ed",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "This whole piece of code should probably go into LoadHandler::LoadApiGetter().",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ad8c85_0d439dfa",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "TRACE_HANDLER_STATS(isolate(), LoadIC_LoadApiGetterDH);",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498a79ee_9f3dec1c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "This is an extra work on LoadIC_LoadAccessorFromPrototypeDH path.",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddfc64d_9b225376",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8eef7d_b1302d5a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e638ba1b_aefac6ec",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T10:50:30Z",
+      "side": 1,
+      "message": "I think this check is not precise enough. There could be other Tuple3 objects in the system (for example, StoreICs create such data handlers).",
+      "revId": "491d12fb4f66df099de0278f7491ad9ac0eb6abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e19146ef_a128583f",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 7
