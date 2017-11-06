@@ -39,6 +39,7 @@ MORE_VARIANTS = [
   "nooptimization",
   "stress_asm_wasm",
   "wasm_traps",
+  "protect_code",
 ]
 
 EXHAUSTIVE_VARIANTS = MORE_VARIANTS + VARIANTS
