@@ -1968,8 +1968,10 @@ void Heap::Scavenge() {
                GCTracer::Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS);
       isolate()->global_handles()->MarkNewSpaceWeakUnmodifiedObjectsPending(
           &IsUnscavengedHeapObject);
-      isolate()->global_handles()->IterateNewSpaceWeakUnmodifiedRoots(
-          &root_scavenge_visitor);
+      isolate()
+          ->global_handles()
+          ->IterateNewSpaceWeakUnmodifiedRootsForFinalizers(
+              &root_scavenge_visitor);
       scavengers[kMainThreadId]->Process();
     }
 
@@ -1979,6 +1981,10 @@ void Heap::Scavenge() {
     }
   }
 
+  isoalte()
+      ->global_handles()
+      ->IterateNewSpaceWeakUnmodifiedRootsForPhantomHandles(
+          &IsUnscavengedHeapObject);
   UpdateNewSpaceReferencesInExternalStringTable(
       &UpdateNewSpaceReferenceInExternalStringTableEntry);
 
