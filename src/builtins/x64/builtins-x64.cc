@@ -2627,7 +2627,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     __ Move(rsi, Smi::kZero);
     __ CallRuntime(Runtime::kWasmCompileLazy);
     // Store returned instruction start in r11.
-    __ leap(r11, FieldOperand(rax, Code::kHeaderSize));
+    __ movq(r11, FieldOperand(rax, Foreign::kForeignAddressOffset));
 
     // Restore registers.
     for (int i = arraysize(xmm_regs) - 1; i >= 0; --i) {

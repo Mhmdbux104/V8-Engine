@@ -912,6 +912,9 @@ class PipelineWasmCompilationJob final : public CompilationJob {
 
  private:
   size_t AllocatedMemory() const override;
+  CodeGenerator* code_generator() const override {
+    return pipeline_.data_->code_generator();
+  }
 
   // Temporary regression check while we get the wasm code off the GC heap, and
   // until we decontextualize wasm code.
