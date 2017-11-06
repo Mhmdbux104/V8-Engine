@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4059459c_f41afd94",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-06T16:01:26Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as \"Generate\u003ckWasmI32, arg_type\u003e(data)\"?\nIn that case, we could even make it \"ValueType... arg_types\", and unconditionally call \"Generate\u003ckWasmI32, arg_types...\u003e(data)\". Isn\u0027t that cool? :)\nI am happy to upload a CL if you agree.",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "d1d48cce66441a12f6f9cbed33c0df388b99a40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64f489c_1852185b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-06T16:01:26Z",
+      "side": 1,
+      "message": "This is also equivalent to \"Generate\u003cT1, T2\u003e\".",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "d1d48cce66441a12f6f9cbed33c0df388b99a40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
