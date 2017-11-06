@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a0960c1_ac2fc03e",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-06T10:46:10Z",
+      "side": 1,
+      "message": "nit: \"else { UNREACHABLE(); }\"",
+      "range": {
+        "startLine": 3653,
+        "startChar": 6,
+        "endLine": 3653,
+        "endChar": 7
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ea0bf1_a82d75e7",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-06T10:46:10Z",
+      "side": 1,
+      "message": "nit: Please add the typical comment before this include ...\n\n// Has to be the last include (doesn\u0027t have include guards):",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62bd6ce0_5dd719df",
+        "filename": "src/transitions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-06T10:46:10Z",
+      "side": 1,
+      "message": "Please #include \"src/objects/object-macros-undef.h\"",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffd19a7_63b58e38",
+        "filename": "src/transitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-06T10:46:10Z",
+      "side": 1,
+      "message": "nit: Please add the typical comment before this include ...\n\n// Has to be the last include (doesn\u0027t have include guards):",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5da92ab_8f42acb9",
+        "filename": "src/transitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-06T10:46:10Z",
+      "side": 1,
+      "message": "Please #include \"src/objects/object-macros-undef.h\"",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 18
+      },
+      "revId": "0490abfb2870fca2b29ac226dacfc6e435ee0554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
