@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6637d048_90b4d16e",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T14:26:32Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "revId": "b944f5ce8d278f93d42e1ec3360aada701ade40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3921266f_0dd9df43",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-06T14:26:32Z",
+      "side": 1,
+      "message": "HeapObjects",
+      "range": {
+        "startLine": 126,
+        "startChar": 5,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "b944f5ce8d278f93d42e1ec3360aada701ade40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
