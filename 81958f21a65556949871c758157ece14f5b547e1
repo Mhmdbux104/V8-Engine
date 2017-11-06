@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a8a692_bff68441",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-06T10:14:27Z",
+      "side": 1,
+      "message": "why do you not just use\nop\u003ckExprGrowMemory, kWasmI32\u003e()\n?",
+      "revId": "81958f21a65556949871c758157ece14f5b547e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96677439_4c509c9d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-06T10:14:27Z",
+      "side": 1,
+      "message": "Do you mean \"kExprGrowMemory\" here?",
+      "range": {
+        "startLine": 268,
+        "startChar": 31,
+        "endLine": 268,
+        "endChar": 46
+      },
+      "revId": "81958f21a65556949871c758157ece14f5b547e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
