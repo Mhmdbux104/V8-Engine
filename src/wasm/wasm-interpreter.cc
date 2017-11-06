@@ -626,17 +626,13 @@ const char* OpcodeName(uint32_t val) {
 // Unwrap a wasm to js wrapper, return the callable heap object.
 // If the wrapper would throw a TypeError, return a null handle.
 Handle<HeapObject> UnwrapWasmToJSWrapper(Isolate* isolate,
-                                         Handle<Code> js_wrapper) {
-  DCHECK_EQ(Code::WASM_TO_JS_FUNCTION, js_wrapper->kind());
-  Handle<FixedArray> deopt_data(js_wrapper->deoptimization_data(), isolate);
-  DCHECK_EQ(2, deopt_data->length());
-  intptr_t js_imports_table_loc = static_cast<intptr_t>(
-      HeapNumber::cast(deopt_data->get(0))->value_as_bits());
-  Handle<FixedArray> js_imports_table(
-      reinterpret_cast<FixedArray**>(js_imports_table_loc));
-  int index = 0;
-  CHECK(deopt_data->get(1)->ToInt32(&index));
-  DCHECK_GT(js_imports_table->length(), index);
+                                         const wasm::WasmCode* wrapper) {
+  DCHECK_EQ(wasm::WasmCode::WasmToJsWrapper, wrapper->kind());
+  FixedArray* js_imports_table = wrapper->owner()
+                                     ->compiled_module()
+                                     ->owning_instance()
+                                     ->js_imports_table();
+  int index = 1 + 3 * static_cast<int>(wrapper->index());
   Handle<Object> obj(js_imports_table->get(index), isolate);
   if (obj->IsCallable()) {
     return Handle<HeapObject>::cast(obj);
@@ -981,11 +977,12 @@ class CodeMap {
                           : MaybeHandle<WasmInstanceObject>();
   }
 
-  Code* GetImportedFunction(uint32_t function_index) {
+  const wasm::WasmCode* GetImportedFunction(uint32_t function_index) {
     DCHECK(has_instance());
     DCHECK_GT(module_->num_imported_functions, function_index);
-    FixedArray* code_table = instance()->compiled_module()->ptr_to_code_table();
-    return Code::cast(code_table->get(static_cast<int>(function_index)));
+    const wasm::NativeModule* native_module =
+        instance()->compiled_module()->GetNativeModule();
+    return native_module->GetCode(function_index);
   }
 
   InterpreterCode* GetCode(const WasmFunction* function) {
@@ -2236,9 +2233,8 @@ class ThreadImpl {
     return {ExternalCallResult::EXTERNAL_RETURNED};
   }
 
-  // TODO(clemensh): Remove this, call JS via existing wasm-to-js wrapper, using
-  //                 CallExternalWasmFunction.
-  ExternalCallResult CallExternalJSFunction(Isolate* isolate, Handle<Code> code,
+  ExternalCallResult CallExternalJSFunction(Isolate* isolate,
+                                            const wasm::WasmCode* code,
                                             FunctionSig* signature) {
     Handle<HeapObject> target = UnwrapWasmToJSWrapper(isolate, code);
 
@@ -2293,7 +2289,7 @@ class ThreadImpl {
   }
 
   ExternalCallResult CallExternalWasmFunction(Isolate* isolate,
-                                              Handle<Code> code,
+                                              const wasm::WasmCode* code,
                                               FunctionSig* sig) {
     Handle<WasmDebugInfo> debug_info(codemap()->instance()->debug_info(),
                                      isolate);
@@ -2344,7 +2340,8 @@ class ThreadImpl {
     DCHECK(!arg_buffer_obj->IsHeapObject());
 
     Handle<Object> args[compiler::CWasmEntryParameters::kNumParameters];
-    args[compiler::CWasmEntryParameters::kCodeObject] = code;
+    args[compiler::CWasmEntryParameters::kCodeObject] =
+        isolate->factory()->NewForeign(code->instructions().start(), TENURED);
     args[compiler::CWasmEntryParameters::kArgumentsBuffer] = arg_buffer_obj;
 
     Handle<Object> receiver = isolate->factory()->undefined_value();
@@ -2387,26 +2384,22 @@ class ThreadImpl {
     return {ExternalCallResult::EXTERNAL_RETURNED};
   }
 
-  ExternalCallResult CallCodeObject(Isolate* isolate, Handle<Code> code,
-                                    FunctionSig* signature) {
+  ExternalCallResult CallWasmCode(Isolate* isolate, const wasm::WasmCode* code,
+                                  FunctionSig* signature) {
     DCHECK(AllowHandleAllocation::IsAllowed());
     DCHECK(AllowHeapAllocation::IsAllowed());
 
-    if (code->kind() == Code::WASM_FUNCTION) {
-      FixedArray* deopt_data = code->deoptimization_data();
-      DCHECK_EQ(2, deopt_data->length());
-      WasmInstanceObject* target_instance =
-          WasmInstanceObject::cast(WeakCell::cast(deopt_data->get(0))->value());
-      if (target_instance != codemap()->instance()) {
-        return CallExternalWasmFunction(isolate, code, signature);
-      }
-      int target_func_idx = Smi::ToInt(deopt_data->get(1));
-      DCHECK_LE(0, target_func_idx);
-      return {ExternalCallResult::INTERNAL,
-              codemap()->GetCode(target_func_idx)};
+    if (code->kind() == wasm::WasmCode::Function) {
+      DCHECK_EQ(*code->owner()->compiled_module()->owning_instance(),
+                codemap()->instance());
+      return {ExternalCallResult::INTERNAL, codemap()->GetCode(code->index())};
     }
-
-    return CallExternalJSFunction(isolate, code, signature);
+    if (code->kind() == wasm::WasmCode::WasmToJsWrapper) {
+      return CallExternalJSFunction(isolate, code, signature);
+    } else if (code->kind() == wasm::WasmCode::WasmToWasmWrapper) {
+      return CallExternalWasmFunction(isolate, code, signature);
+    }
+    return {ExternalCallResult::INVALID_FUNC};
   }
 
   ExternalCallResult CallImportedFunction(uint32_t function_index) {
@@ -2415,17 +2408,21 @@ class ThreadImpl {
     Isolate* isolate = codemap()->instance()->GetIsolate();
     HandleScope handle_scope(isolate);
 
-    Handle<Code> target(codemap()->GetImportedFunction(function_index),
-                        isolate);
-    return CallCodeObject(isolate, target,
-                          codemap()->module()->functions[function_index].sig);
+    const wasm::WasmCode* target =
+        codemap()->GetImportedFunction(function_index);
+    return CallWasmCode(isolate, target,
+                        codemap()->module()->functions[function_index].sig);
   }
 
   ExternalCallResult CallIndirectFunction(uint32_t table_index,
                                           uint32_t entry_index,
                                           uint32_t sig_index) {
-    if (!codemap()->has_instance() ||
-        !codemap()->instance()->compiled_module()->has_function_tables()) {
+    if (!codemap()->has_instance() || codemap()
+                                          ->instance()
+                                          ->compiled_module()
+                                          ->GetNativeModule()
+                                          ->function_tables()
+                                          .empty()) {
       // No instance. Rely on the information stored in the WasmModule.
       // TODO(wasm): This is only needed for testing. Refactor testing to use
       // the same paths as production.
@@ -2450,7 +2447,7 @@ class ThreadImpl {
         codemap()->instance()->compiled_module();
     Isolate* isolate = compiled_module->GetIsolate();
 
-    Code* target;
+    const wasm::WasmCode* target = nullptr;
     {
       DisallowHeapAllocation no_gc;
       // Get function to be called directly from the live instance to see latest
@@ -2462,16 +2459,17 @@ class ThreadImpl {
                 module()->signature_map.Find(module()->signatures[sig_index]));
 
       // Check signature.
-      FixedArray* sig_tables = compiled_module->ptr_to_signature_tables();
-      if (table_index >= static_cast<uint32_t>(sig_tables->length())) {
+      std::vector<GlobalHandleAddress>& sig_tables =
+          compiled_module->GetNativeModule()->signature_tables();
+      if (table_index >= sig_tables.size()) {
         return {ExternalCallResult::INVALID_FUNC};
       }
       // Reconstitute the global handle to sig_table, and, further below,
       // to the function table, from the address stored in the
       // respective table of tables.
       int table_index_as_int = static_cast<int>(table_index);
-      Handle<FixedArray> sig_table(reinterpret_cast<FixedArray**>(
-          WasmCompiledModule::GetTableValue(sig_tables, table_index_as_int)));
+      Handle<FixedArray> sig_table(
+          reinterpret_cast<FixedArray**>(sig_tables[table_index_as_int]));
       if (entry_index >= static_cast<uint32_t>(sig_table->length())) {
         return {ExternalCallResult::INVALID_FUNC};
       }
@@ -2481,12 +2479,17 @@ class ThreadImpl {
       }
 
       // Get code object.
-      FixedArray* fun_tables = compiled_module->ptr_to_function_tables();
-      DCHECK_EQ(sig_tables->length(), fun_tables->length());
-      Handle<FixedArray> fun_table(reinterpret_cast<FixedArray**>(
-          WasmCompiledModule::GetTableValue(fun_tables, table_index_as_int)));
+      std::vector<GlobalHandleAddress>& fun_tables =
+          compiled_module->GetNativeModule()->function_tables();
+      DCHECK_EQ(sig_tables.size(), fun_tables.size());
+      Handle<FixedArray> fun_table(
+          reinterpret_cast<FixedArray**>(fun_tables[table_index_as_int]));
       DCHECK_EQ(sig_table->length(), fun_table->length());
-      target = Code::cast(fun_table->get(static_cast<int>(entry_index)));
+      Address first_instr =
+          Foreign::cast(fun_table->get(static_cast<int>(entry_index)))
+              ->foreign_address();
+      target =
+          isolate->wasm_code_manager()->GetCodeFromStartAddress(first_instr);
     }
 
     // Call the code object. Use a new HandleScope to avoid leaking /
@@ -2494,7 +2497,7 @@ class ThreadImpl {
     HandleScope handle_scope(isolate);
     FunctionSig* signature =
         &codemap()->module()->signatures[table_index][sig_index];
-    return CallCodeObject(isolate, handle(target, isolate), signature);
+    return CallWasmCode(isolate, target, signature);
   }
 
   inline Activation current_activation() {

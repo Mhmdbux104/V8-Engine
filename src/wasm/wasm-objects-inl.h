@@ -167,11 +167,6 @@ bool WasmTableObject::has_maximum_length() {
 
 bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
 
-void WasmCompiledModule::ReplaceCodeTableForTesting(
-    Handle<FixedArray> testing_table) {
-  set_code_table(testing_table);
-}
-
 #include "src/objects/object-macros-undef.h"
 
 }  // namespace internal
