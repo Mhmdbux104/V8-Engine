@@ -202,12 +202,30 @@
                     { "name": "description", "type": "string", "optional": true, "description": "String label of this stack trace. For async traces this may be a name of the function that initiated the async call." },
                     { "name": "callFrames", "type": "array", "items": { "$ref": "CallFrame" }, "description": "JavaScript function name." },
                     { "name": "parent", "$ref": "StackTrace", "optional": true, "description": "Asynchronous JavaScript stack trace that preceded this stack, if available." },
+                    { "name": "remoteParent", "$ref": "RemoteStackTrace", "optional": true, "experimental": true, "description": "Remote asynchronous JavaScript stack trace that preceded this stack, if available." },
                     { "name": "promiseCreationFrame", "$ref": "CallFrame", "optional": true, "experimental": true, "description": "Creation frame of the Promise which produced the next synchronous trace when resolved, if available." }
                 ]
             },
             {
-                "id": "AsyncTaskId",
+                "id": "UniqueDebuggerId",
                 "type": "string",
+                "description": "Unique identifier of current target. Identifier can be used to find target that stores <code>RemoteStackTrace</code>.",
+                "experimental": true
+            },
+            {
+                "id": "AsyncStackId",
+                "type": "string",
+                "description": "Unique identifier of async stack. This stack can be resolved to <code>StackTrace</code> using <code>Debugger.getStackTrace</code> method.",
+                "experimental": true
+            },
+            {
+                "id": "RemoteStackTrace",
+                "type": "object",
+                "description": "Stack trace captured on another target. This stack trace can be resolved on target with given <code>debuggerId</code> by given <code>asyncStackId</code> using <code>Debugger.getStackTrace</code> method.",
+                "properties": [
+                    { "name": "asyncStackId", "$ref": "AsyncStackId" },
+                    { "name": "debuggerId", "$ref": "UniqueDebuggerId" }
+                ],
                 "experimental": true
             }
         ],
@@ -517,6 +535,9 @@
         "commands": [
             {
                 "name": "enable",
+                "returns": [
+                    { "name": "debuggerId", "$ref": "Runtime.UniqueDebuggerId", "optional": true, "experimental": true, "description": "Unique identifier of current target." }
+                ],
                 "description": "Enables debugger for the given page. Clients should not assume that the debugging has been enabled until the result for this command is received."
             },
             {
@@ -596,8 +617,21 @@
             {
                 "name": "pauseOnAsyncTask",
                 "parameters": [
-                    { "name": "asyncTaskId", "$ref": "Runtime.AsyncTaskId", "description": "Debugger will pause when given async task is started." }
+                    { "name": "asyncStackId", "$ref": "Runtime.AsyncStackId", "description": "Identifier of scheduled async stack." },
+                    { "name": "sourceDebuggerId", "$ref": "Runtime.UniqueDebuggerId", "optional": true, "description": "If set, debugger schedules pause when async stack scheduled in target with given <code>debuggerId</code> becomes current." }
                 ],
+                "description": "Schedules pause when given async stack becomes current stack.",
+                "experimental": true
+            },
+            {
+                "name": "getAsyncStackTrace",
+                "parameters": [
+                     { "name": "asyncStackId", "$ref": "Runtime.AsyncStackId", "description": "Async stack id reported as part of <code>Runtime.RemoteStackTrace</code>." }
+                ],
+                "returns": [
+                    { "name": "stackTrace", "$ref": "Runtime.StackTrace" }
+                ],
+                "description": "Returns stack trace with given async task id. This method is available only for async task reported as remote one.",
                 "experimental": true
             },
             {
@@ -653,6 +687,7 @@
                     { "name": "callFrames", "type": "array", "optional": true, "items": { "$ref": "CallFrame" }, "description": "New stack trace in case editing has happened while VM was stopped." },
                     { "name": "stackChanged", "type": "boolean", "optional": true, "description": "Whether current call stack  was modified after applying the changes." },
                     { "name": "asyncStackTrace", "$ref": "Runtime.StackTrace", "optional": true, "description": "Async stack trace, if any." },
+                    { "name": "remoteAsyncStackTrace", "$ref": "Runtime.RemoteStackTrace", "optional": true, "experimental": true, "description": "Remote async stack trace, if any." },
                     { "name": "exceptionDetails", "optional": true, "$ref": "Runtime.ExceptionDetails", "description": "Exception details if any." }
                 ],
                 "description": "Edits JavaScript source live."
@@ -664,7 +699,8 @@
                 ],
                 "returns": [
                     { "name": "callFrames", "type": "array", "items": { "$ref": "CallFrame" }, "description": "New stack trace." },
-                    { "name": "asyncStackTrace", "$ref": "Runtime.StackTrace", "optional": true, "description": "Async stack trace, if any." }
+                    { "name": "asyncStackTrace", "$ref": "Runtime.StackTrace", "optional": true, "description": "Async stack trace, if any." },
+                    { "name": "remoteAsyncStackTrace", "$ref": "Runtime.RemoteStackTrace", "optional": true, "experimental": true, "description": "Remote async stack trace, if any." }
                 ],
                 "description": "Restarts particular call frame from the beginning."
             },
@@ -804,7 +840,9 @@
                     { "name": "data", "type": "object", "optional": true, "description": "Object containing break-specific auxiliary properties." },
                     { "name": "hitBreakpoints", "type": "array", "optional": true, "items": { "type": "string" }, "description": "Hit breakpoints IDs" },
                     { "name": "asyncStackTrace", "$ref": "Runtime.StackTrace", "optional": true, "description": "Async stack trace, if any." },
-                    { "name": "scheduledAsyncTaskId", "$ref": "Runtime.AsyncTaskId", "optional": true, "experimental": true, "description": "Scheduled async task id." }
+                    { "name": "remoteAsyncStackTrace", "$ref": "Runtime.RemoteStackTrace", "optional": true, "description": "Remote async stack trace, if any." },
+                    { "name": "scheduledAsyncStackId", "$ref": "Runtime.AsyncStackId", "optional": true, "experimental": true, "description": "Scheduled async stack id." },
+                    { "name": "scheduledTargetDebuggerId", "$ref": "Runtime.UniqueDebuggerId", "optional": true, "experimental": true, "description": "If set then async stack will be used as current on another target. '*' means that target is unknown and protocol client should try to call <code>Debugger.pauseOnAsyncTask</code> on all known targets." }
                 ],
                 "description": "Fired when the virtual machine stopped on breakpoint or exception or any other stop criteria."
             },
