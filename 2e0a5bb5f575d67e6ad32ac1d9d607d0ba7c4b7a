@@ -22,6 +22,30 @@
       "revId": "2e0a5bb5f575d67e6ad32ac1d9d607d0ba7c4b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48131e97_6afcc0a0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-07T15:44:44Z",
+      "side": 0,
+      "message": "Ya, but in step 5, it is used to construct the WasmCompiledModule.",
+      "parentUuid": "4de8920a_b60fda96",
+      "range": {
+        "startLine": 3345,
+        "startChar": 6,
+        "endLine": 3345,
+        "endChar": 28
+      },
+      "revId": "2e0a5bb5f575d67e6ad32ac1d9d607d0ba7c4b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
