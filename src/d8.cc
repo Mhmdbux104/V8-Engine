@@ -160,16 +160,17 @@ class ShellArrayBufferAllocator : public ArrayBufferAllocatorBase {
   }
 #if USE_VM
   void* VirtualMemoryAllocate(size_t length) {
-    void* data = base::OS::ReserveRegion(length, nullptr);
-    if (data && !base::OS::CommitRegion(data, length, false)) {
-      base::OS::ReleaseRegion(data, length);
-      return nullptr;
-    }
+    size_t page_size = base::OS::AllocatePageSize();
+    void* address = base::OS::Allocate(nullptr, length, page_size,
+                                       base::OS::MemoryPermission::kReadWrite);
+    if (address != nullptr) {
+      length = RoundUp(length, page_size);
 #if defined(LEAK_SANITIZER)
-    __lsan_register_root_region(data, length);
+      __lsan_register_root_region(address, length);
 #endif
-    MSAN_MEMORY_IS_INITIALIZED(data, length);
-    return data;
+      MSAN_MEMORY_IS_INITIALIZED(address, length);
+    }
+    return address;
   }
 #endif
 };
