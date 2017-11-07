@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24603395_96ee99c0",
+        "filename": "src/compiler/dead-code-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-07T12:25:29Z",
+      "side": 1,
+      "message": "This would benefit from a comment.",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 3
+      },
+      "revId": "1c18d9daaba79f78c035a4a7d39c4ffd0315fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
