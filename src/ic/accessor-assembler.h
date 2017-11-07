@@ -179,7 +179,8 @@ class AccessorAssembler : public CodeStubAssembler {
   // If |transition| is nullptr then the normal field store is generated or
   // transitioning store otherwise.
   void HandleStoreICSmiHandlerCase(Node* handler_word, Node* holder,
-                                   Node* value, Node* transition, Label* miss);
+                                   Node* context, Node* value, Node* transition,
+                                   Label* miss);
   // If |transition| is nullptr then the normal field store is generated or
   // transitioning store otherwise.
   void HandleStoreFieldAndReturn(Node* handler_word, Node* holder,

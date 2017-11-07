@@ -805,7 +805,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
     BIND(&if_fast_smi);
     // Handle non-transitioning field stores.
-    HandleStoreICSmiHandlerCase(handler_word, holder, p->value, nullptr, miss);
+    HandleStoreICSmiHandlerCase(handler_word, holder, p->context, p->value,
+                                nullptr, miss);
 
     BIND(&if_proxy);
     HandleStoreToProxy(p, holder, miss, support_elements);
@@ -997,8 +998,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
                          IntPtrConstant(StoreHandler::kTransitionToField)));
 
     // Handle transitioning field stores.
-    HandleStoreICSmiHandlerCase(handler_word, holder, p->value, transition_map,
-                                miss);
+    HandleStoreICSmiHandlerCase(handler_word, holder, nullptr, p->value,
+                                transition_map, miss);
 
     BIND(&if_transition_to_constant);
     {
@@ -1049,7 +1050,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
   }
   BIND(&if_holder_object);
   {
-    Label if_store_global_proxy(this), if_api_setter(this);
+    Label if_store_global_proxy(this), if_api_setter(this), if_accessor(this);
     Node* holder = var_transition_map_or_holder.value();
 
     Node* smi_handler = smi_or_code;
@@ -1059,6 +1060,9 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kGlobalProxy)),
            &if_store_global_proxy);
+
+    GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kAccessor)),
+           &if_accessor);
 
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kApiSetter)),
            &if_api_setter);
@@ -1070,6 +1074,20 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     CSA_ASSERT(this,
                WordEqual(handler_kind, IntPtrConstant(StoreHandler::kProxy)));
     HandleStoreToProxy(p, holder, miss, support_elements);
+
+    BIND(&if_accessor);
+    {
+      Comment("accessor_store");
+      Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
+      Node* accessor_pair = LoadDescriptorValue(LoadMap(holder), descriptor);
+      CSA_ASSERT(this, IsAccessorPair(accessor_pair));
+      Node* setter =
+          LoadObjectField(accessor_pair, AccessorPair::kSetterOffset);
+      CSA_ASSERT(this, Word32BinaryNot(IsTheHole(setter)));
+
+      Callable callable = CodeFactory::Call(isolate());
+      Return(CallJS(callable, p->context, setter, p->receiver, p->value));
+    }
 
     BIND(&if_api_setter);
     {
@@ -1155,14 +1173,35 @@ void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
 }
 
 void AccessorAssembler::HandleStoreICSmiHandlerCase(Node* handler_word,
-                                                    Node* holder, Node* value,
+                                                    Node* holder, Node* context,
+                                                    Node* value,
                                                     Node* transition,
                                                     Label* miss) {
   Comment(transition ? "transitioning field store" : "field store");
+  Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
+
+  if (!transition) {
+    Label data(this);
+    GotoIf(WordNotEqual(handler_kind, IntPtrConstant(StoreHandler::kAccessor)),
+           &data);
+    {
+      Comment("accessor_store");
+      Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
+      Node* accessor_pair = LoadDescriptorValue(LoadMap(holder), descriptor);
+      CSA_CHECK(this, IsAccessorPair(accessor_pair));
+      Node* setter =
+          LoadObjectField(accessor_pair, AccessorPair::kSetterOffset);
+      CSA_CHECK(this, Word32BinaryNot(IsTheHole(setter)));
+
+      Callable callable = CodeFactory::Call(isolate());
+      Return(CallJS(callable, context, setter, holder, value));
+    }
+    BIND(&data);
+  }
 
 #ifdef DEBUG
-  Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
   if (transition) {
+    DCHECK_NULL(context);
     CSA_ASSERT(
         this,
         Word32Or(
