@@ -33,12 +33,12 @@ enum class MessageLoopBehavior : bool {
  * If |tracing_controller| is nullptr, the default platform will create a
  * v8::platform::TracingController instance and use it.
  */
-V8_PLATFORM_EXPORT v8::Platform* CreateDefaultPlatform(
+V8_PLATFORM_EXPORT std::unique_ptr<v8::Platform> CreateDefaultPlatform(
     int thread_pool_size = 0,
     IdleTaskSupport idle_task_support = IdleTaskSupport::kDisabled,
     InProcessStackDumping in_process_stack_dumping =
         InProcessStackDumping::kEnabled,
-    v8::TracingController* tracing_controller = nullptr);
+    std::unique_ptr<v8::TracingController> tracing_controller = {nullptr});
 
 /**
  * Pumps the message loop for the given isolate.
@@ -75,7 +75,8 @@ V8_PLATFORM_EXPORT void RunIdleTasks(v8::Platform* platform,
  */
 V8_PLATFORM_EXPORT void SetTracingController(
     v8::Platform* platform,
-    v8::platform::tracing::TracingController* tracing_controller);
+    std::unique_ptr<v8::platform::tracing::TracingController>
+        tracing_controller);
 
 }  // namespace platform
 }  // namespace v8
