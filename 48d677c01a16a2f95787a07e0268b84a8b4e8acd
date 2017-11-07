@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73c0afe8_af6a6499",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "999f0245_36a9ed97",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed545349_8e5029b6",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ff62a231_1978b8fe",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed545349_8e5029b6",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 48
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3abe1659_ec31df0e",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-03T21:25:15Z",
       "side": 1,
       "message": "Any reason we need a separate ScheduleTask and can\u0027t just use PostTask?",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 51
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c194850e_6084d9cb",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Yes, because we are within a lock here, and PostTask tries to acquire the lock as well.",
+      "parentUuid": "3abe1659_ec31df0e",
       "range": {
         "startLine": 162,
         "startChar": 39,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a151898f_1c3005e1",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "600dc6a6_69a75e0d",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 38
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d343041_9aa40b48",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa76e5e0_99ed92f5",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d343041_9aa40b48",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ae98949e_5163aabf",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a192ba4e_ccbfc8ef",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4364db39_7e32a2e0",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88dc12f6_03000938",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4364db39_7e32a2e0",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "eeeddb76_640324ff",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2df78e9_82460122",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ab6354f_595e9f2c",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 1
@@ -203,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "93183c2d_260acd33",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab6354f_595e9f2c",
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7de27c41_f499ef4d",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 1
@@ -217,6 +427,24 @@
       "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e81073f_9f2d8406",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de27c41_f499ef4d",
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "b8c0ec61_694467bf",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ada0d46_f3032700",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 5
+      },
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a93ba949_a4b57aca",
         "filename": "test/unittests/libplatform/default-platform-unittest.cc",
         "patchSetId": 1
@@ -257,6 +509,24 @@
       "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c65473_e00dc450",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T11:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93ba949_a4b57aca",
+      "revId": "48d677c01a16a2f95787a07e0268b84a8b4e8acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
