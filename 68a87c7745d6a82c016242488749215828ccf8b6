@@ -240,6 +240,23 @@
     },
     {
       "key": {
+        "uuid": "e31a5ed5_01e9beb6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-07T15:50:10Z",
+      "side": 1,
+      "message": "I\u0027m a little worried about the performance ramifications of source_range_map_-\u003eFind() here, open to suggestions about we might better preserve and fetch the ranges stored for the original BinaryOperation.",
+      "revId": "68a87c7745d6a82c016242488749215828ccf8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4694d7f9_d3f72a07",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 1
