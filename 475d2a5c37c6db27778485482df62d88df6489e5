@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b39ba96_9660a184",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "nit: move ifdef around the whole if block",
+      "range": {
+        "startLine": 498,
+        "startChar": 12,
+        "endLine": 498,
+        "endChar": 26
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3a02309_b87410d9",
         "filename": "src/base/platform/platform-cygwin.cc",
         "patchSetId": 13
@@ -22,6 +45,30 @@
       "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d310a8f_bb06ed4b",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3a02309_b87410d9",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8e553137_76723184",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4351626_58f2eaa6",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94e76c86_fc7b3958",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 13
@@ -59,6 +130,30 @@
       "writtenOn": "2017-11-03T22:28:14Z",
       "side": 1,
       "message": "Fuchsia was using the OS::Free in platform-posix.cc before. I should probably eliminate this to make the change less risky.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc41505_59a093e9",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Lets untangle Fuchsia in a different CL, yes.",
+      "parentUuid": "94e76c86_fc7b3958",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -88,6 +183,70 @@
     },
     {
       "key": {
+        "uuid": "67cff608_f5509756",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fc9c5f3_9ba08a34",
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc93b3e6_5cc3924b",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Thanks for fixing the comments.",
+      "range": {
+        "startLine": 754,
+        "startChar": 8,
+        "endLine": 754,
+        "endChar": 15
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed445e7_122d249d",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Can we factor this out into a utility function?",
+      "range": {
+        "startLine": 773,
+        "startChar": 10,
+        "endLine": 773,
+        "endChar": 16
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4d63785_cc17b7f5",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 13
@@ -99,6 +258,30 @@
       "writtenOn": "2017-11-03T22:28:14Z",
       "side": 1,
       "message": "Potentially an infinite loop, but I\u0027m not sure. Before, ReserveAlignedRegion would sometimes return unaligned memory, which seems bad.\n\npage_allocator makes a few tries, then trims the memory using MEM_DECOMMIT to at least free physical and paging space.",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 3
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352bca97_c6a24427",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "Yeah, I think we should limit the loop though and bail out if we cannot get an aligned address. Infinite loop at this low level just sets us up for long debugging sessions on tests that time out.",
+      "parentUuid": "a4d63785_cc17b7f5",
       "range": {
         "startLine": 802,
         "startChar": 0,
@@ -127,6 +310,53 @@
         "startChar": 0,
         "endLine": 51,
         "endChar": 1
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425da842_9a15263b",
+        "filename": "test/cctest/test-macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "You could create\n  test/cctest/test-assembler-utilities.h/cc",
+      "parentUuid": "b818f362_c70763b5",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a136fd64_ab0c72bb",
+        "filename": "test/unittests/base/platform/platform-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 183,
+        "startChar": 42,
+        "endLine": 183,
+        "endChar": 56
       },
       "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

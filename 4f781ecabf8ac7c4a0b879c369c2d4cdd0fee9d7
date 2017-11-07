@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43a44bb0_3b332184",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "46bcfdfe_69cf6297",
+      "range": {
+        "startLine": 285,
+        "startChar": 14,
+        "endLine": 285,
+        "endChar": 30
+      },
+      "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc7f0b17_24198560",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4fb85a4b_0aa56199",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "cc7f0b17_24198560",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 48
+      },
+      "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66070801_f797d6e7",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 13
@@ -64,6 +112,53 @@
         "startChar": 0,
         "endLine": 128,
         "endChar": 42
+      },
+      "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfbc0d32_c3c2044b",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "66070801_f797d6e7",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cef0526_a68326b8",
+        "filename": "test/cctest/test-macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-07T08:01:41Z",
+      "side": 0,
+      "message": "Not sure this is still used. If yes, can we add a DCHECK somewhere that we allocate more than that? \n\nOr maybe we should just allocate kMinimalBufferSize?",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 58
       },
       "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
