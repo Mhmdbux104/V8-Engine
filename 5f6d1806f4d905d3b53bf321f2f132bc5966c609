@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13f2851e_5fcc5ad0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-07T17:38:21Z",
+      "side": 1,
+      "message": "This isn\u0027t required anymore in master",
+      "revId": "5f6d1806f4d905d3b53bf321f2f132bc5966c609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733163a3_c24fd7aa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-07T17:38:21Z",
+      "side": 1,
+      "message": "Instead of using the parameter to hold the evaluated key, I changed to storing it in a context allocated variable.",
+      "revId": "5f6d1806f4d905d3b53bf321f2f132bc5966c609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
