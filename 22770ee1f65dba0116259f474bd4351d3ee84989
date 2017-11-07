@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e5b6be_a34d7d96",
+        "filename": "src/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-07T12:55:26Z",
+      "side": 1,
+      "message": "Please delete this counter.",
+      "revId": "22770ee1f65dba0116259f474bd4351d3ee84989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbc31ea7_e078b72d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-07T12:55:26Z",
+      "side": 1,
+      "message": "I think it would be nice to introduce a GetLanguageModeSmi(Node* vector, Node* slot).",
+      "revId": "0d3ed449ad22a44aba280f1d44054d943d22ca2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde887e0_635399e5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-07T12:55:26Z",
+      "side": 1,
+      "message": "Node* language_mode \u003d GetLanguageModeSmi(p-\u003evector, p-\u003eslot);",
+      "revId": "0d3ed449ad22a44aba280f1d44054d943d22ca2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
