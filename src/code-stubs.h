@@ -38,7 +38,6 @@ class Node;
   V(MathPow)                                  \
   V(ProfileEntryHook)                         \
   V(StoreSlowElement)                         \
-  V(NameDictionaryLookup)                     \
   /* --- TurboFanCodeStubs --- */             \
   V(ArrayNoArgumentConstructor)               \
   V(ArraySingleArgumentConstructor)           \
@@ -425,32 +424,6 @@ class TurboFanCodeStub : public CodeStub {
  private:
   DEFINE_CODE_STUB_BASE(TurboFanCodeStub, CodeStub);
 };
-
-}  // namespace internal
-}  // namespace v8
-
-#if V8_TARGET_ARCH_IA32
-#include "src/ia32/code-stubs-ia32.h"
-#elif V8_TARGET_ARCH_X64
-#include "src/x64/code-stubs-x64.h"
-#elif V8_TARGET_ARCH_ARM64
-#include "src/arm64/code-stubs-arm64.h"
-#elif V8_TARGET_ARCH_ARM
-#include "src/arm/code-stubs-arm.h"
-#elif V8_TARGET_ARCH_PPC
-#include "src/ppc/code-stubs-ppc.h"
-#elif V8_TARGET_ARCH_MIPS
-#include "src/mips/code-stubs-mips.h"
-#elif V8_TARGET_ARCH_MIPS64
-#include "src/mips64/code-stubs-mips64.h"
-#elif V8_TARGET_ARCH_S390
-#include "src/s390/code-stubs-s390.h"
-#else
-#error Unsupported target architecture.
-#endif
-
-namespace v8 {
-namespace internal {
 
 class StoreInterceptorStub : public TurboFanCodeStub {
  public:
