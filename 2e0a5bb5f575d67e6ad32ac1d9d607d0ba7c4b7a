@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4de8920a_b60fda96",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-07T08:59:42Z",
+      "side": 0,
+      "message": "It looks like job_-\u003eexport_wrappers_ can be removed. It\u0027s allocated in step 2, stored in the compiled module in step 5, and was then used in step 6 to store the wrappers. We now do this on the compiled module directly.",
+      "range": {
+        "startLine": 3345,
+        "startChar": 6,
+        "endLine": 3345,
+        "endChar": 28
+      },
+      "revId": "2e0a5bb5f575d67e6ad32ac1d9d607d0ba7c4b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
