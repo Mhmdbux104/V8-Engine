@@ -752,6 +752,25 @@ void AccessorAssembler::JumpIfDataProperty(Node* details, Label* writable,
   // Fall through if it's an accessor property.
 }
 
+void AccessorAssembler::HandleStoreICNativeDataProperty(
+    const StoreICParameters* p, Node* holder, Node* handler_word) {
+  Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
+  Node* accessor_info = LoadDescriptorValue(LoadMap(holder), descriptor);
+  CSA_CHECK(this, IsAccessorInfo(accessor_info));
+
+  VARIABLE(var_language_mode, MachineRepresentation::kTaggedSigned,
+           SmiConstant(LanguageMode::kStrict));
+  Label language_mode_determined(this);
+  BranchIfStrictMode(p->vector, p->slot, &language_mode_determined);
+  var_language_mode.Bind(SmiConstant(LanguageMode::kSloppy));
+  Goto(&language_mode_determined);
+  BIND(&language_mode_determined);
+
+  TailCallRuntime(Runtime::kStoreCallbackProperty, p->context, p->receiver,
+                  holder, accessor_info, p->name, p->value,
+                  var_language_mode.value());
+}
+
 void AccessorAssembler::HandleStoreICHandlerCase(
     const StoreICParameters* p, Node* handler, Label* miss,
     ElementSupport support_elements) {
@@ -804,9 +823,39 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     }
 
     BIND(&if_fast_smi);
-    // Handle non-transitioning field stores.
-    HandleStoreICSmiHandlerCase(handler_word, holder, p->context, p->value,
-                                nullptr, miss);
+    {
+      Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
+
+      Label data(this), accessor(this), native_data_property(this);
+      GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kAccessor)),
+             &accessor);
+      Branch(WordEqual(handler_kind,
+                       IntPtrConstant(StoreHandler::kNativeDataProperty)),
+             &native_data_property, &data);
+
+      BIND(&accessor);
+      {
+        Comment("accessor_store");
+        Node* descriptor =
+            DecodeWord<StoreHandler::DescriptorBits>(handler_word);
+        Node* accessor_pair = LoadDescriptorValue(LoadMap(holder), descriptor);
+        CSA_CHECK(this, IsAccessorPair(accessor_pair));
+        Node* setter =
+            LoadObjectField(accessor_pair, AccessorPair::kSetterOffset);
+        CSA_CHECK(this, Word32BinaryNot(IsTheHole(setter)));
+
+        Callable callable = CodeFactory::Call(isolate());
+        Return(CallJS(callable, p->context, setter, holder, p->value));
+      }
+
+      BIND(&native_data_property);
+      HandleStoreICNativeDataProperty(p, holder, handler_word);
+
+      BIND(&data);
+      // Handle non-transitioning field stores.
+      HandleStoreICSmiHandlerCase(handler_word, holder, p->value, nullptr,
+                                  miss);
+    }
 
     BIND(&if_proxy);
     HandleStoreToProxy(p, holder, miss, support_elements);
@@ -998,8 +1047,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
                          IntPtrConstant(StoreHandler::kTransitionToField)));
 
     // Handle transitioning field stores.
-    HandleStoreICSmiHandlerCase(handler_word, holder, nullptr, p->value,
-                                transition_map, miss);
+    HandleStoreICSmiHandlerCase(handler_word, holder, p->value, transition_map,
+                                miss);
 
     BIND(&if_transition_to_constant);
     {
@@ -1050,7 +1099,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
   }
   BIND(&if_holder_object);
   {
-    Label if_store_global_proxy(this), if_api_setter(this), if_accessor(this);
+    Label if_store_global_proxy(this), if_api_setter(this), if_accessor(this),
+        if_native_data_property(this);
     Node* holder = var_transition_map_or_holder.value();
 
     Node* smi_handler = smi_or_code;
@@ -1063,6 +1113,10 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kAccessor)),
            &if_accessor);
+
+    GotoIf(WordEqual(handler_kind,
+                     IntPtrConstant(StoreHandler::kNativeDataProperty)),
+           &if_native_data_property);
 
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kApiSetter)),
            &if_api_setter);
@@ -1088,6 +1142,9 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       Callable callable = CodeFactory::Call(isolate());
       Return(CallJS(callable, p->context, setter, p->receiver, p->value));
     }
+
+    BIND(&if_native_data_property);
+    HandleStoreICNativeDataProperty(p, holder, handler_word);
 
     BIND(&if_api_setter);
     {
@@ -1136,11 +1193,11 @@ void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
                                            ElementSupport support_elements) {
   VARIABLE(var_index, MachineType::PointerRepresentation());
   VARIABLE(var_unique, MachineRepresentation::kTagged);
-  VARIABLE(var_language_mode, MachineRepresentation::kTaggedSigned,
-           SmiConstant(LanguageMode::kStrict));
 
   Label if_index(this), if_unique_name(this), language_mode_determined(this),
       to_name_failed(this, Label::kDeferred);
+  VARIABLE(var_language_mode, MachineRepresentation::kTaggedSigned,
+           SmiConstant(LanguageMode::kStrict));
   BranchIfStrictMode(p->vector, p->slot, &language_mode_determined);
   var_language_mode.Bind(SmiConstant(LanguageMode::kSloppy));
   Goto(&language_mode_determined);
@@ -1173,35 +1230,13 @@ void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
 }
 
 void AccessorAssembler::HandleStoreICSmiHandlerCase(Node* handler_word,
-                                                    Node* holder, Node* context,
-                                                    Node* value,
+                                                    Node* holder, Node* value,
                                                     Node* transition,
                                                     Label* miss) {
   Comment(transition ? "transitioning field store" : "field store");
-  Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
-
-  if (!transition) {
-    Label data(this);
-    GotoIf(WordNotEqual(handler_kind, IntPtrConstant(StoreHandler::kAccessor)),
-           &data);
-    {
-      Comment("accessor_store");
-      Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
-      Node* accessor_pair = LoadDescriptorValue(LoadMap(holder), descriptor);
-      CSA_CHECK(this, IsAccessorPair(accessor_pair));
-      Node* setter =
-          LoadObjectField(accessor_pair, AccessorPair::kSetterOffset);
-      CSA_CHECK(this, Word32BinaryNot(IsTheHole(setter)));
-
-      Callable callable = CodeFactory::Call(isolate());
-      Return(CallJS(callable, context, setter, holder, value));
-    }
-    BIND(&data);
-  }
-
 #ifdef DEBUG
+  Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
   if (transition) {
-    DCHECK_NULL(context);
     CSA_ASSERT(
         this,
         Word32Or(
