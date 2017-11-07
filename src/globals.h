@@ -484,7 +484,7 @@ class ExternalReference;
 class FixedArray;
 class FunctionTemplateInfo;
 class MemoryChunk;
-class SeededNumberDictionary;
+class NumberDictionary;
 class UnseededNumberDictionary;
 class NameDictionary;
 class GlobalDictionary;

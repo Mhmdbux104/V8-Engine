@@ -745,9 +745,7 @@ void TestNumberDictionaryLookup() {
 
 }  // namespace
 
-TEST(SeededNumberDictionaryLookup) {
-  TestNumberDictionaryLookup<SeededNumberDictionary>();
-}
+TEST(NumberDictionaryLookup) { TestNumberDictionaryLookup<NumberDictionary>(); }
 
 TEST(UnseededNumberDictionaryLookup) {
   TestNumberDictionaryLookup<UnseededNumberDictionary>();
