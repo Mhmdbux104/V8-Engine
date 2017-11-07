@@ -18,20 +18,28 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
-#include "src/libplatform/task-queue.h"
+#include "src/base/platform/time.h"
 
 namespace v8 {
 namespace platform {
 
-class TaskQueue;
 class Thread;
 class WorkerThread;
+class DefaultForegroundTaskRunner;
+class DefaultBackgroundTaskRunner;
 
 class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
  public:
+  using TimeFunction = double (*)();
+  // The DefaultPlatform takes an optional {TimeFunction} as a parameter so that
+  // tests can overwrite it.
   explicit DefaultPlatform(
       IdleTaskSupport idle_task_support = IdleTaskSupport::kDisabled,
-      std::unique_ptr<v8::TracingController> tracing_controller = {nullptr});
+      std::unique_ptr<v8::TracingController> tracing_controller = {nullptr},
+      TimeFunction time_function = []() {
+        return base::TimeTicks::HighResolutionNow().ToInternalValue() /
+               static_cast<double>(base::Time::kMicrosecondsPerSecond);
+      });
   virtual ~DefaultPlatform();
 
   void SetThreadPoolSize(int thread_pool_size);
@@ -41,7 +49,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   bool PumpMessageLoop(
       v8::Isolate* isolate,
       MessageLoopBehavior behavior = MessageLoopBehavior::kDoNotWait);
-  void EnsureEventLoopInitialized(v8::Isolate* isolate);
+  void EnsureTaskRunnerInitialized(v8::Isolate* isolate);
 
   void RunIdleTasks(v8::Isolate* isolate, double idle_time_in_seconds);
 
@@ -50,6 +58,8 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
 
   // v8::Platform implementation.
   size_t NumberOfAvailableBackgroundThreads() override;
+  std::unique_ptr<TaskRunner> GetForegroundTaskRunner(v8::Isolate*) override;
+  std::unique_ptr<TaskRunner> GetBackgroundTaskRunner(v8::Isolate*) override;
   void CallOnBackgroundThread(Task* task,
                               ExpectedRuntime expected_runtime) override;
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override;
@@ -65,33 +75,25 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
  private:
   static const int kMaxThreadPoolSize;
 
-  Task* PopTaskInMainThreadQueue(v8::Isolate* isolate);
-  Task* PopTaskInMainThreadDelayedQueue(v8::Isolate* isolate);
-  IdleTask* PopTaskInMainThreadIdleQueue(v8::Isolate* isolate);
+  std::unique_ptr<Task> PopTaskInMainThreadQueue(v8::Isolate* isolate);
+  std::unique_ptr<Task> PopTaskInMainThreadDelayedQueue(v8::Isolate* isolate);
+  std::unique_ptr<IdleTask> PopTaskInMainThreadIdleQueue(v8::Isolate* isolate);
 
   void WaitForForegroundWork(v8::Isolate* isolate);
   void ScheduleOnForegroundThread(v8::Isolate* isolate, Task* task);
 
   base::Mutex lock_;
-  bool initialized_;
   int thread_pool_size_;
   IdleTaskSupport idle_task_support_;
-  std::vector<WorkerThread*> thread_pool_;
-  TaskQueue queue_;
-  std::map<v8::Isolate*, std::queue<Task*>> main_thread_queue_;
-  std::map<v8::Isolate*, std::queue<IdleTask*>> main_thread_idle_queue_;
-  std::map<v8::Isolate*, std::unique_ptr<base::Semaphore>> event_loop_control_;
+  std::shared_ptr<DefaultBackgroundTaskRunner> background_taskrunner_;
+  std::map<v8::Isolate*, std::shared_ptr<DefaultForegroundTaskRunner>>
+      foreground_taskrunner_map_;
 
-  typedef std::pair<double, Task*> DelayedEntry;
-  std::map<v8::Isolate*,
-           std::priority_queue<DelayedEntry, std::vector<DelayedEntry>,
-                               std::greater<DelayedEntry> > >
-      main_thread_delayed_queue_;
   std::unique_ptr<TracingController> tracing_controller_;
 
+  TimeFunction time_function_;
   DISALLOW_COPY_AND_ASSIGN(DefaultPlatform);
 };
-
 
 }  // namespace platform
 }  // namespace v8
