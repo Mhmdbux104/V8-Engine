@@ -159,6 +159,7 @@ class UploadCL(Step):
                      force=True,
                      bypass_hooks=True,
                      cq=self._options.use_commit_queue,
+                     cq_dry_run=self._options.use_dry_run,
                      cwd=cwd)
       print "CL uploaded."
     else:
@@ -198,6 +199,10 @@ class AutoRoll(ScriptsBase):
     parser.add_argument("--use-commit-queue",
                         help="Check the CQ bit on upload.",
                         default=True, action="store_true")
+    parser.add_argument("--use-dry-run",
+                        help="Use CQ dry run instead of a full run. Only used "
+                        "when --use-commit-queue is also passed.", default=True,
+                        action="store_true")
 
   def _ProcessOptions(self, options):  # pragma: no cover
     if not options.author or not options.reviewer:
