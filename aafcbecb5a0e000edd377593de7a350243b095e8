@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5f69d3e_ef97b5be",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-07T12:18:04Z",
+      "side": 1,
+      "message": "Nice cleanup!",
+      "revId": "aafcbecb5a0e000edd377593de7a350243b095e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74feaec3_13ec22c9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-07T12:18:04Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "aafcbecb5a0e000edd377593de7a350243b095e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
