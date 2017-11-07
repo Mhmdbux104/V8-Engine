@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93db6e7b_0379d520",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Nit: Simpler just to return the resulting vector (it also avoids misuse by passing a non-empty vector in).",
+      "revId": "3f4e962d73e97a8670b0afff3c0e04339efbbe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54293c8b_fa1c4be0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Note that I think this generates overlapping ranges: \n\na || b || c\n  [        [ \u003c- first iteration\n       [   [ \u003c- second iteration\n\nProbably fine since we clean this up later in post-processing.",
+      "revId": "3f4e962d73e97a8670b0afff3c0e04339efbbe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

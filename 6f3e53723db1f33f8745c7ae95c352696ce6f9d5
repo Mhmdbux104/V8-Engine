@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3e95ad5_78f056b4",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Nit: can be removed.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac130260_6adfee5c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4060,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "No need for this check here as we already have it in BlockCoverageBuilder::IncrementBlockCounter.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9520221_4a8a28c2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4068,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Nit: const std::vector\u003cint\u003e*.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2000ded0_c03cbe2a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4079,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Why this check? Is slots.size ever !\u003d subsequent_length()?\n\nEdit: I see now, there\u0027s an optimization in a later patchset. I\u0027d either pull this into a helper, or check for block_coverage_builder_ !\u003d nullptr as elsewhere.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "629615d4_4b549e92",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317c3d20_99abe711",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7222e208_1cef9a9c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f4c897_95581080",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Nit: Below the DCHECK to stay consistent with above :) Or next to AllocateNaryCoverageSlots.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d7d338_40e4a38a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Nit: The name is a bit misleading since we not only allocate slots but also generate one IncBlockCounter bytecode within. Also please add the \u0027IfEnabled\u0027 suffix.\n\nNit2: I\u0027d move this next to AllocateBlockCoverageSlotIfEnabled here and in the .h file.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6126ae61_271b761d",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-07T16:21:23Z",
+      "side": 1,
+      "message": "Nit: cast is not needed.",
+      "revId": "6f3e53723db1f33f8745c7ae95c352696ce6f9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
