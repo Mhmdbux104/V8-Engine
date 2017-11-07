@@ -139,6 +139,8 @@ class WasmGenerator {
     builder_->EmitWithU8(kExprMemorySize, 0);
   }
 
+  void grow_memory(DataRange data);
+
   using generate_fn = void (WasmGenerator::*const)(DataRange);
 
   template <size_t N>
@@ -162,6 +164,39 @@ class WasmGenerator {
     }
     WasmGenerator* gen;
   };
+
+  template <WasmOpcode memory_op, ValueType arg_type = kWasmStmt>
+  std::function<void(DataRange)> memop() {
+    return [this](DataRange data) {
+      const auto align = data.get<uint32_t>();
+      const auto offset = data.get<uint32_t>();
+
+      if (arg_type == kWasmStmt) {
+        // Generate the index
+        Generate<kWasmI32>(data);
+      } else {
+        const auto parts = data.split();
+
+        // Generate the index
+        Generate<kWasmI32>(parts.first);
+        // Generate the value
+        Generate<arg_type>(parts.second);
+      }
+
+      builder_->Emit(memory_op);
+      builder_->EmitU32V(align);
+      builder_->EmitU32V(offset);
+    };
+  }
+
+  template <ValueType T1, ValueType T2>
+  std::function<void(DataRange)> sequence() {
+    return [this](DataRange data) {
+      const auto parts = data.split();
+      Generate<T1>(parts.first);
+      Generate<T2>(parts.second);
+    };
+  }
 
  public:
   explicit WasmGenerator(WasmFunctionBuilder* fn) : builder_(fn) {}
@@ -289,8 +324,7 @@ void WasmGenerator::Generate<kWasmI32>(DataRange data) {
       &WasmGenerator::memop<kExprI32LoadMem16U>,
 
       &WasmGenerator::current_memory,
-      // TODO(eholk): add grow_memory too
-  };
+      &WasmGenerator::grow_memory};
 
   GenerateOneOf(alternates, data);
 }
@@ -386,6 +420,11 @@ void WasmGenerator::Generate<kWasmF64>(DataRange data) {
       &WasmGenerator::memop<kExprF64LoadMem>};
 
   GenerateOneOf(alternates, data);
+}
+
+void WasmGenerator::grow_memory(DataRange data) {
+  Generate<kWasmI32>(data);
+  builder_->EmitWithU8(kExprGrowMemory, 0);
 }
 
 void WasmGenerator::Generate(ValueType type, DataRange data) {
