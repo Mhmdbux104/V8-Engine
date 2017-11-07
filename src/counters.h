@@ -900,6 +900,8 @@ class RuntimeCallTimer final {
   V(StoreIC_StoreGlobalDH)                        \
   V(StoreIC_StoreGlobalTransitionDH)              \
   V(StoreIC_StoreInterceptorStub)                 \
+  V(StoreIC_StoreNativeDataPropertyDH)            \
+  V(StoreIC_StoreNativeDataPropertyOnPrototypeDH) \
   V(StoreIC_StoreNormalDH)                        \
   V(StoreIC_StoreScriptContextFieldStub)          \
   V(StoreIC_StoreTransitionDH)
