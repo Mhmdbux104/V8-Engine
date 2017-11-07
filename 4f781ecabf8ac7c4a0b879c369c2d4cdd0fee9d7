@@ -163,6 +163,30 @@
       "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7e5a04_a06fb22f",
+        "filename": "test/cctest/test-macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 0,
+      "message": "It seems useful to keep this. In my refactoring of AllocateExecutablePage, I now pass this as a parameter.",
+      "parentUuid": "5cef0526_a68326b8",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "4f781ecabf8ac7c4a0b879c369c2d4cdd0fee9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

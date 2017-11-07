@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3d392bd_0e5d7c01",
+        "filename": "src/allocation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "I\u0027ve eliminated this constructor. The #ifdef\u0027s can\u0027t wrap the body of the \u0027if\u0027 since I need to set size_ only if address_ is non-null.",
+      "parentUuid": "52a8dfc7_9c20d141",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 114,
+        "endChar": 19
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e5159fd_2fd1c7a9",
         "filename": "src/allocation.cc",
         "patchSetId": 13
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "8c0e9677_73c56e4e",
+        "filename": "src/allocation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5159fd_2fd1c7a9",
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d19d8d0_ffa33c1b",
         "filename": "src/allocation.cc",
         "patchSetId": 13
@@ -53,6 +95,30 @@
       "writtenOn": "2017-11-07T08:28:32Z",
       "side": 1,
       "message": "same as above",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 9
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2e2379_e3a2ab46",
+        "filename": "src/allocation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "See comment above.",
+      "parentUuid": "4d19d8d0_ffa33c1b",
       "range": {
         "startLine": 127,
         "startChar": 4,
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "3e98d4e3_aed5644c",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Done. Also eliminated change to \u0027length\u0027 argument.",
+      "parentUuid": "90b41f2a_9150a6fc",
+      "range": {
+        "startLine": 498,
+        "startChar": 12,
+        "endLine": 498,
+        "endChar": 26
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "854815b3_749b3c38",
         "filename": "src/arm/codegen-arm.cc",
         "patchSetId": 13
@@ -123,6 +213,30 @@
       "writtenOn": "2017-11-07T08:28:32Z",
       "side": 1,
       "message": "Do we really need this? It seems that we can just call base::OS::Allocate with 8::base::OS::AllocatePageSize.",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d760951_4f0b99a0",
+        "filename": "src/arm/codegen-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Since most (all?) platforms need this function, I\u0027ve added it to allocation.h/.cc, and named it AllocateSystemPage.\n\nAlso, we should be allocating the memory with read/write permissions, then setting them to read/execute which we already do with the call to SetReadAndExecutable. I\u0027ve changed the permissions to read/write.",
+      "parentUuid": "854815b3_749b3c38",
       "range": {
         "startLine": 23,
         "startChar": 6,
@@ -299,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "b9fd7423_129cba47",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "e8b2f0ee_2384e0a5",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fc9c5f3_9ba08a34",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 13
@@ -357,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "015e9da8_bfbfaa12",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc93b3e6_5cc3924b",
+      "range": {
+        "startLine": 754,
+        "startChar": 8,
+        "endLine": 754,
+        "endChar": 15
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed445e7_122d249d",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 13
@@ -377,6 +539,30 @@
       "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c8845c_daba1168",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed445e7_122d249d",
+      "range": {
+        "startLine": 773,
+        "startChar": 10,
+        "endLine": 773,
+        "endChar": 16
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -451,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "eecb5647_f60517c2",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Free can cause us to lose the memory due to a race. I\u0027ve added retry logic with a limit of 3 resize attempts.\n\nInterestingly, looking at page_allocator in Chromium, it appears we do use a potentially infinite loop there.\n\nhttps://cs.chromium.org/chromium/src/base/allocator/partition_allocator/page_allocator.cc?rcl\u003d3838a5e668e88682cfb24117880a709851b19960\u0026l\u003d251",
+      "parentUuid": "d66c5db0_edbf6103",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 3
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b818f362_c70763b5",
         "filename": "test/cctest/test-macro-assembler-arm.cc",
         "patchSetId": 13
@@ -498,6 +708,30 @@
     },
     {
       "key": {
+        "uuid": "9c7f54ec_f63d8951",
+        "filename": "test/cctest/test-macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "I created a utility function AllocateAssemblerBuffer in cctest.h. It doesn\u0027t seem too out of place to me there.\n\nI modified the function to take optional size (at least one caller needs more than Assembler::kMinimalBufferSize).",
+      "parentUuid": "425da842_9a15263b",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a136fd64_ab0c72bb",
         "filename": "test/unittests/base/platform/platform-unittest.cc",
         "patchSetId": 13
@@ -518,6 +752,30 @@
       "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4568fc1_7823ce9b",
+        "filename": "test/unittests/base/platform/platform-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-07T23:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a136fd64_ab0c72bb",
+      "range": {
+        "startLine": 183,
+        "startChar": 42,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
