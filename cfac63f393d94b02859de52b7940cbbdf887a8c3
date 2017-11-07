@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3e21b41c_1288c41d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-07T12:52:02Z",
+      "side": 1,
+      "message": "+1. Also, I think its easy to miss return inside this if.",
+      "parentUuid": "f0b13951_d537476a",
+      "revId": "cfac63f393d94b02859de52b7940cbbdf887a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38afa126_8bf1745b",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 6
