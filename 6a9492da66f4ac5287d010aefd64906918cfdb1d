@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1384d49e_b903d2de",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-07T19:27:37Z",
+      "side": 1,
+      "message": "\u0027targt\u0027 -\u003e \u0027target\u0027. Also call this \u0027UniqueDebuggerId\u0027, require that it is unique cross-target, generate it in your code, return from Debugger.enable ?",
+      "revId": "6a9492da66f4ac5287d010aefd64906918cfdb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d01458d_f5e642c0",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-07T19:27:37Z",
+      "side": 1,
+      "message": "AsyncStackId",
+      "revId": "6a9492da66f4ac5287d010aefd64906918cfdb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a242465a_288446d5",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-07T19:27:37Z",
+      "side": 1,
+      "message": "asyncStackId ?",
+      "revId": "6a9492da66f4ac5287d010aefd64906918cfdb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2873bc3c_d2ec724c",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-07T19:27:37Z",
+      "side": 1,
+      "message": "debuggerId ?",
+      "revId": "6a9492da66f4ac5287d010aefd64906918cfdb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa1d6d4_daee0490",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-07T19:27:37Z",
+      "side": 1,
+      "message": "getAsyncStackTrace ?",
+      "revId": "6a9492da66f4ac5287d010aefd64906918cfdb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
