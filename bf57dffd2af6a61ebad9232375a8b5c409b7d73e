@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d615b72b_00a957ba",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-07T10:18:35Z",
+      "side": 1,
+      "message": "Is it necessary to declare this function here, or could it just stay in an anonymous namespace in the .cc file?",
+      "revId": "bf57dffd2af6a61ebad9232375a8b5c409b7d73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
