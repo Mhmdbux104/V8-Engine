@@ -224,9 +224,9 @@ consts_misc = [
         'value': 'NameDictionary::kPrefixStartIndex' },
 
     { 'name': 'seedednumberdictionaryshape_prefix_size',
-        'value': 'SeededNumberDictionaryShape::kPrefixSize' },
+        'value': 'NumberDictionaryShape::kPrefixSize' },
     { 'name': 'seedednumberdictionaryshape_entry_size',
-        'value': 'SeededNumberDictionaryShape::kEntrySize' },
+        'value': 'NumberDictionaryShape::kEntrySize' },
 
     { 'name': 'unseedednumberdictionaryshape_prefix_size',
         'value': 'UnseededNumberDictionaryShape::kPrefixSize' },

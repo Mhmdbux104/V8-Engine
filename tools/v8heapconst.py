@@ -204,7 +204,7 @@ KNOWN_MAPS = {
   0x02e81: (172, "OrderedHashTableMap"),
   0x02ed1: (172, "NameDictionaryMap"),
   0x02f21: (172, "GlobalDictionaryMap"),
-  0x02f71: (172, "SeededNumberDictionaryMap"),
+  0x02f71: (172, "NumberDictionaryMap"),
   0x02fc1: (172, "UnseededNumberDictionaryMap"),
   0x03011: (171, "SloppyArgumentsElementsMap"),
   0x03061: (180, "SmallOrderedHashMapMap"),
