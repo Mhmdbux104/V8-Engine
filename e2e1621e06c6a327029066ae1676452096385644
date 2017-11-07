@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39038c0b_b1941856",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2309,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-07T23:36:17Z",
+      "side": 1,
+      "message": "Might as well move this into ParseClassFieldInitializer if you\u0027re going to do this refactor.",
+      "range": {
+        "startLine": 2309,
+        "startChar": 8,
+        "endLine": 2309,
+        "endChar": 51
+      },
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237718d9_d3196caa",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-07T23:36:17Z",
+      "side": 1,
+      "message": "You can just make this a function declaration, that\u0027ll be lexically-scoped.\n\nAnd \"ev4l\" is a little cute...how about \"run\"?",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 5
+      },
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c172a69_dcb1438e",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-07T23:36:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c8ac2a_3c2e4b20",
+        "filename": "test/mjsunit/harmony/public-static-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-07T23:36:17Z",
+      "side": 1,
+      "message": "Same here for naming and below.",
+      "range": {
+        "startLine": 261,
+        "startChar": 11,
+        "endLine": 261,
+        "endChar": 15
+      },
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
