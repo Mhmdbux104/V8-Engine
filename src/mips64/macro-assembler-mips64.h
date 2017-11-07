@@ -1126,13 +1126,6 @@ class MacroAssembler : public TurboAssembler {
                      Register map,
                      Register type_reg);
 
-  // Get value of the weak cell.
-  void GetWeakValue(Register value, Handle<WeakCell> cell);
-
-  // Load the value of the weak cell in the value register. Branch to the
-  // given miss label is the weak cell was cleared.
-  void LoadWeakValue(Register value, Handle<WeakCell> cell, Label* miss);
-
   // -------------------------------------------------------------------------
   // Runtime calls.
 
