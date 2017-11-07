@@ -4,6 +4,8 @@
 
 #include "test/inspector/isolate-data.h"
 
+#include <string>
+
 #include "src/inspector/test-interface.h"
 #include "test/inspector/task-runner.h"
 
@@ -309,6 +311,23 @@ void IsolateData::FireContextDestroyed(v8::Local<v8::Context> context) {
   inspector_->contextDestroyed(context);
 }
 
+v8_inspector::V8Inspector::RemoteAsyncTaskId
+IsolateData::RemoteAsyncTaskScheduled(const v8_inspector::StringView& name,
+                                      const v8_inspector::StringView& target) {
+  return inspector_->remoteAsyncTaskScheduled(name, target);
+}
+
+void IsolateData::RemoteAsyncTaskStarted(
+    const v8_inspector::StringView& sourceAsyncToken,
+    v8_inspector::V8Inspector::RemoteAsyncTaskId task) {
+  inspector_->remoteAsyncTaskStarted(sourceAsyncToken, task);
+}
+
+void IsolateData::RemoteAsyncTaskFinished(
+    v8_inspector::V8Inspector::RemoteAsyncTaskId task) {
+  inspector_->remoteAsyncTaskFinished(task);
+}
+
 void IsolateData::FreeContext(v8::Local<v8::Context> context) {
   int context_group_id = GetContextGroupId(context);
   auto it = contexts_.find(context_group_id);
@@ -404,4 +423,11 @@ void IsolateData::consoleAPIMessage(int contextGroupId,
 void IsolateData::maxAsyncCallStackDepthChanged(int depth) {
   if (!log_max_async_call_stack_depth_changed_) return;
   fprintf(stdout, "maxAsyncCallStackDepthChanged: %d\n", depth);
+}
+
+std::unique_ptr<v8_inspector::StringBuffer> IsolateData::uniqueDebuggerId(
+    int contextGroupId) {
+  std::string s = std::to_string(contextGroupId);
+  return v8_inspector::StringBuffer::create(v8_inspector::StringView(
+      reinterpret_cast<const uint8_t*>(s.data()), s.length()));
 }

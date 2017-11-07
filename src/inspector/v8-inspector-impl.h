@@ -97,6 +97,12 @@ class V8InspectorImpl : public V8Inspector {
   void asyncTaskFinished(void* task) override;
   void allAsyncTasksCanceled() override;
 
+  RemoteAsyncTaskId remoteAsyncTaskScheduled(
+      const StringView& taskName, const StringView& targetDebuggerId) override;
+  void remoteAsyncTaskStarted(const StringView& sourceDebuggerId,
+                              RemoteAsyncTaskId task) override;
+  void remoteAsyncTaskFinished(RemoteAsyncTaskId task) override;
+
   unsigned nextExceptionId() { return ++m_lastExceptionId; }
   void enableStackCapturingIfNeeded();
   void disableStackCapturingIfNeeded();
