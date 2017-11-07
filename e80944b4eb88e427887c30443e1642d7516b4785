@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "60091abb_22dbfc2b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-07T11:28:35Z",
+      "side": 1,
+      "message": "I am fine with the current solution. May be in the long term solution 2 appears to be cleaner, though it is not a strong opinion. May be leszeks@ has some thoughts on this.",
+      "parentUuid": "f3eb8f9f_c6cf675b",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d3f7e69_12565ef9",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 8
@@ -60,6 +84,23 @@
       "writtenOn": "2017-11-06T10:17:06Z",
       "side": 1,
       "message": "Can we have a unittest that tests all bytecodes on consistency of AllBytecodesUsingHandler and ReusesExistingHandler? So that we can be sure the list below is complete.",
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0df560_4d3f9d73",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3273,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-07T11:28:35Z",
+      "side": 1,
+      "message": "Also append operand_scale to debug_name?",
       "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +142,30 @@
       "side": 1,
       "message": "Something in that direction SGTM. I\u0027ll wait for other reviewers before making these changes.",
       "parentUuid": "0628b17b_0a4311d6",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c7cc9f4_4e956f80",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-07T11:28:35Z",
+      "side": 1,
+      "message": "Yang\u0027s suggestion SGTM.",
+      "parentUuid": "bbbed641_b382aaaf",
       "range": {
         "startLine": 66,
         "startChar": 20,
