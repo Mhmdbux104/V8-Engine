@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0ce3ca8_67bfbf51",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-07T11:49:22Z",
+      "side": 0,
+      "message": "Please also remove respective declarations from the header.",
+      "revId": "aafcbecb5a0e000edd377593de7a350243b095e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
