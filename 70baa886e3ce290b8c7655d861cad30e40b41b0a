@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91afcc74_6408efb6",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-07T10:50:30Z",
+      "side": 1,
+      "message": "nit: We should also s/seeded_number_dictionary_map/number_dictionary_map/, I am fine with just leaving a TODO for now if you want to land this CL as is.",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "70baa886e3ce290b8c7655d861cad30e40b41b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
