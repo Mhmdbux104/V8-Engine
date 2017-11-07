@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3788e887_5d9babf8",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-07T14:51:45Z",
+      "side": 1,
+      "message": "(In how this function is currently used, we run at most one iteration of this loop.)",
+      "revId": "8823943f0a670423751c9d73ee40b04e0233806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
