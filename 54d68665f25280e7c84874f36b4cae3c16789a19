@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f656563_34957858",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-08T15:47:32Z",
+      "side": 1,
+      "message": "huh, it\u0027s tempting to try and get rid of sequence too...",
+      "revId": "54d68665f25280e7c84874f36b4cae3c16789a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
