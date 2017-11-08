@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8af6acf4_fbbc39f5",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-11-08T22:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee405a04_5abf535b",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 59
+      },
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23216e7a_f2db43a3",
         "filename": "test/cctest/wasm/test-wasm-codegen.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7fd7342_b70626c2",
+        "filename": "test/cctest/wasm/test-wasm-codegen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-11-08T22:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23216e7a_f2db43a3",
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7efcaed9_516d3e73",
+        "filename": "test/cctest/wasm/test-wasm-codegen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-11-08T22:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d71aff_241cf73c",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34603ab3_9c70036e",
         "filename": "test/cctest/wasm/test-wasm-codegen.cc",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2017-11-08T22:33:21Z",
       "side": 1,
       "message": "nit: notification\n\nIs this guaranteed to force a GC? I see where this came from, but why not use:\n\nCcTest::CollectAllAvailableGarbage();\n\nin your tests, below?",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1344d60c_23056c5e",
+        "filename": "test/cctest/wasm/test-wasm-codegen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-11-08T22:46:23Z",
+      "side": 1,
+      "message": "Ok. I just copied the code above the the test module runner. Changing to what you suggest.",
+      "parentUuid": "34603ab3_9c70036e",
       "range": {
         "startLine": 50,
         "startChar": 29,
