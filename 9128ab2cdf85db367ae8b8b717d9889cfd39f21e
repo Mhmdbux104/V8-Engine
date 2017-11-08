@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf03acb8_621b1c43",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2017-11-08T19:49:33Z",
+      "side": 1,
+      "message": "hmm, on second thought, this only seems to abstract away the coverage stuff.\n\nMy uses of this abstract away the meat of tracking when a try block starts, and adding the handler, leaving coverage tracking to VisitTryCatchStatement/TryFinallyStatement (since other uses don\u0027t really need coverage tracking as they\u0027re all internal).\n\nThe abstraction I want will make it easy to build catch handlers and finally handlers, similar to JSC\u0027s pushTry() / popTry() / emitCatch(), leaving the AST node visitors to handle stuff that is only relevant to code which actually appears in the script (such as coverage tracking)\n\nWhat would you think of something like that?",
+      "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c19135ac_f93e5546",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
