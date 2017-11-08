@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fe0b26e_e5c40eb5",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-08T09:16:00Z",
+      "side": 1,
+      "message": "Please specify the kind of error here and below (TypeError or whatever is expected).",
+      "revId": "a942a0a502d13b349474ec311a52c6fa97b38192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
