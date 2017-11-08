@@ -209,6 +209,30 @@
       "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fc3144_ab06f628",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-08T16:33:19Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "e2d050ec_86f4d78e",
+      "range": {
+        "startLine": 177,
+        "startChar": 15,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
