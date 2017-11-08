@@ -16,6 +16,93 @@
       "revId": "8823943f0a670423751c9d73ee40b04e0233806e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d07604_285c610a",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-08T01:09:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3788e887_5d9babf8",
+      "revId": "8823943f0a670423751c9d73ee40b04e0233806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdeb8c54_d5325650",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-08T01:09:26Z",
+      "side": 1,
+      "message": "Please use digit_sub to make this branch-free. See the loop in lines 728-731 for an example (you can inline {difference} if you prefer).",
+      "range": {
+        "startLine": 748,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 34
+      },
+      "revId": "8823943f0a670423751c9d73ee40b04e0233806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139928d4_b175ce91",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-08T01:09:26Z",
+      "side": 1,
+      "message": "How do you feel about moving the length comparison in here? That would avoid some duplication (between actual code in the caller and DCHECK/static_assert here), make the caller more readable, and remove the length equality precondition documented in the comment. \nOn the downside, to make this truly flexible, you\u0027d have to add back the \"x-\u003elength() \u003e power_length\" check again, which current callers don\u0027t need...\n\nNow that this is a reusable helper, I have a mild preference to make it fully functional, but since there\u0027s a downside too, I\u0027m leaving the decision to you.",
+      "range": {
+        "startLine": 922,
+        "startChar": 12,
+        "endLine": 922,
+        "endChar": 39
+      },
+      "revId": "8823943f0a670423751c9d73ee40b04e0233806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14404fb5_7209f9be",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-08T01:09:26Z",
+      "side": 1,
+      "message": "nit: {} around multi-line \"if\" please",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 14
+      },
+      "revId": "8823943f0a670423751c9d73ee40b04e0233806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
