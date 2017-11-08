@@ -75,6 +75,11 @@ class LoadHandler {
   class AllowOutOfBoundsBits : public BitField<bool, KindBits::kNext, 1> {};
 
   //
+  // Encoding when KindBits contains kElement or kIndexedString.
+  //
+  class AllowOutOfBoundsBits : public BitField<bool, KindBits::kNext, 1> {};
+
+  //
   // Encoding when KindBits contains kElement.
   //
   class IsJsArrayBits : public BitField<bool, AllowOutOfBoundsBits::kNext, 1> {
