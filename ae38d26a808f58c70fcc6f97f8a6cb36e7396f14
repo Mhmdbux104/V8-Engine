@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7d3ba36_9d406b43",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T12:12:00Z",
+      "side": 1,
+      "message": "Nit: Could we change CSA::ThrowTypeError to return the CallRuntime result and use that instead?",
+      "revId": "ae38d26a808f58c70fcc6f97f8a6cb36e7396f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
