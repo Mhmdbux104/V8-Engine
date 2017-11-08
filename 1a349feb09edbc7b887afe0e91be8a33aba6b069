@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d0a725f_ab58d901",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-08T10:30:42Z",
+      "side": 1,
+      "message": "nit: You could do\n  GetProtectionAndFlagsFromPermission(access, \u0026prot, \u0026flags)\n\nNo strong preference though.",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b0ba0f_23213f3b",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-08T10:30:42Z",
+      "side": 1,
+      "message": "Can you add the retry limit here too?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcef50de_681d8f25",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-08T10:30:42Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 8
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2449177e_7ec2ea16",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-08T10:30:42Z",
+      "side": 1,
+      "message": "I see a lot of patterns that are like\n  page_size \u003d ....\n  alloc_size \u003d RoundUp(...)\n  address \u003d base::OS::Allocate(...., alloc_size,...)\n\nWould it make sense to unconditionally round up a passed size in base::OS::Allocate since it anyways is bound to page granularity?",
+      "range": {
+        "startLine": 177,
+        "startChar": 15,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

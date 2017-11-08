@@ -661,6 +661,30 @@
     },
     {
       "key": {
+        "uuid": "fa1c7143_dc3a6e2b",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-08T10:30:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eecb5647_f60517c2",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 3
+      },
+      "revId": "475d2a5c37c6db27778485482df62d88df6489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b818f362_c70763b5",
         "filename": "test/cctest/test-macro-assembler-arm.cc",
         "patchSetId": 13
