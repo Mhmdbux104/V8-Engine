@@ -34,6 +34,24 @@
       "revId": "54d68665f25280e7c84874f36b4cae3c16789a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef6f03f0_4e28e272",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-08T15:53:43Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s my feeling too.",
+      "parentUuid": "c7ef0d1e_9fb7e61b",
+      "revId": "54d68665f25280e7c84874f36b4cae3c16789a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
