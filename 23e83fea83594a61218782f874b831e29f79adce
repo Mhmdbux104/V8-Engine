@@ -16,6 +16,24 @@
       "revId": "23e83fea83594a61218782f874b831e29f79adce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3e6d84_095aa1c5",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-08T01:52:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532d86e6_dccb0e95",
+      "revId": "23e83fea83594a61218782f874b831e29f79adce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
