@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c175994a_e068c7e0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-08T09:51:51Z",
+      "side": 1,
+      "message": "Could you try to make this function constexpr?\nstatic constexpr uint8_t ...",
+      "revId": "782ccc5100a9d65e3b684588dc61679617857650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895214ed_f5a4b2b9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-08T09:51:51Z",
+      "side": 1,
+      "message": "Why do you use const here? and auto? I think uint8_t is not that much longer/more complicated to write, it\u0027s not worth to use auto here. Is it even uint8_t?",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 14
+      },
+      "revId": "782ccc5100a9d65e3b684588dc61679617857650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38fbee66_72979301",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-08T09:51:51Z",
+      "side": 1,
+      "message": "Same here. Why is is const? And I would prefer not to have the auto.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "782ccc5100a9d65e3b684588dc61679617857650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
