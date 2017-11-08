@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee405a04_5abf535b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T22:33:21Z",
+      "side": 1,
+      "message": "This is nice. Could you apply the same above while you\u0027re here?",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 59
+      },
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23216e7a_f2db43a3",
         "filename": "test/cctest/wasm/test-wasm-codegen.cc",
         "patchSetId": 2
@@ -13,6 +36,52 @@
       "writtenOn": "2017-11-08T22:12:51Z",
       "side": 1,
       "message": "Could you add a comment about how to interpret this table?",
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d71aff_241cf73c",
+        "filename": "test/cctest/wasm/test-wasm-codegen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T22:33:21Z",
+      "side": 1,
+      "message": "Nit: CallbackFn ?",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34603ab3_9c70036e",
+        "filename": "test/cctest/wasm/test-wasm-codegen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T22:33:21Z",
+      "side": 1,
+      "message": "nit: notification\n\nIs this guaranteed to force a GC? I see where this came from, but why not use:\n\nCcTest::CollectAllAvailableGarbage();\n\nin your tests, below?",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 42
+      },
       "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
