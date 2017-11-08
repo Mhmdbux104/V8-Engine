@@ -2581,6 +2581,9 @@ bool Heap::RootCanBeWrittenAfterInitialization(Heap::RootListIndex root_index) {
     case kApiSymbolTableRootIndex:
     case kApiPrivateSymbolTableRootIndex:
     case kMessageListenersRootIndex:
+    case kDeserializeLazyHandlerSingleRootIndex:
+    case kDeserializeLazyHandlerDoubleRootIndex:
+    case kDeserializeLazyHandlerQuadrupleRootIndex:
 // Smi values
 #define SMI_ENTRY(type, name, Name) case k##Name##RootIndex:
       SMI_ROOT_LIST(SMI_ENTRY)
@@ -6245,6 +6248,17 @@ void Heap::UnregisterStrongRoots(Object** start) {
   }
 }
 
+void Heap::SetDeserializeLazyHandlerSingle(Code* code) {
+  set_deserialize_lazy_handler_single(code);
+}
+
+void Heap::SetDeserializeLazyHandlerDouble(Code* code) {
+  set_deserialize_lazy_handler_double(code);
+}
+
+void Heap::SetDeserializeLazyHandlerQuadruple(Code* code) {
+  set_deserialize_lazy_handler_quadruple(code);
+}
 
 size_t Heap::NumberOfTrackedHeapObjectTypes() {
   return ObjectStats::OBJECT_STATS_COUNT;

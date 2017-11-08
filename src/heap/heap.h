@@ -240,6 +240,11 @@ using v8::MemoryPressureLevel;
   V(FixedArray, serialized_templates, SerializedTemplates)                     \
   V(FixedArray, serialized_global_proxy_sizes, SerializedGlobalProxySizes)     \
   V(TemplateList, message_listeners, MessageListeners)                         \
+  /* DeserializeLazy handlers for lazy bytecode deserialization */             \
+  V(Object, deserialize_lazy_handler_single, DeserializeLazyHandlerSingle)     \
+  V(Object, deserialize_lazy_handler_double, DeserializeLazyHandlerDouble)     \
+  V(Object, deserialize_lazy_handler_quadruple,                                \
+    DeserializeLazyHandlerQuadruple)                                           \
   /* JS Entries */                                                             \
   V(Code, js_entry_code, JsEntryCode)                                          \
   V(Code, js_construct_entry_code, JsConstructEntryCode)
@@ -1091,6 +1096,10 @@ class Heap {
 
   void RegisterStrongRoots(Object** start, Object** end);
   void UnregisterStrongRoots(Object** start);
+
+  void SetDeserializeLazyHandlerSingle(Code* code);
+  void SetDeserializeLazyHandlerDouble(Code* code);
+  void SetDeserializeLazyHandlerQuadruple(Code* code);
 
   // ===========================================================================
   // Inline allocation. ========================================================

@@ -13,11 +13,59 @@
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecodes.h"
+#include "src/interpreter/interpreter.h"
 #include "src/isolate-inl.h"
 #include "src/ostreams.h"
+#include "src/snapshot/snapshot.h"
 
 namespace v8 {
 namespace internal {
+
+RUNTIME_FUNCTION(Runtime_InterpreterDeserializeLazy) {
+  HandleScope scope(isolate);
+
+  DCHECK(FLAG_lazy_handler_deserialization);
+  DCHECK(FLAG_lazy_deserialization);
+  DCHECK_EQ(2, args.length());
+  CHECK(args[0]->IsSmi());
+  CHECK(args[1]->IsSmi());
+
+  using interpreter::Bytecode;
+  using interpreter::Bytecodes;
+  using interpreter::OperandScale;
+
+  Bytecode bytecode = Bytecodes::FromByte(args.smi_at(0));
+  OperandScale operand_scale = static_cast<OperandScale>(args.smi_at(1));
+
+  if (FLAG_trace_lazy_deserialization) {
+    PrintF("Lazy-deserializing handler %s\n",
+           Bytecodes::ToString(bytecode, operand_scale).c_str());
+  }
+
+  // Some handlers are reused for several bytecodes. If we encounter such a
+  // bytecode, find the canonical handler, deserialize it, and write it into all
+  // slots in the dispatch table that (re)use it.
+
+  Bytecode maybe_reused_bytecode;
+  const bool reuses_existing_handler =
+      Bytecodes::ReusesExistingHandler(bytecode, &maybe_reused_bytecode);
+
+  Bytecode handler_bytecode =
+      reuses_existing_handler ? maybe_reused_bytecode : bytecode;
+
+  DCHECK(Bytecodes::BytecodeHasHandler(handler_bytecode, operand_scale));
+  Code* code =
+      Snapshot::DeserializeHandler(isolate, handler_bytecode, operand_scale);
+
+  DCHECK(code->IsCode());
+  DCHECK_EQ(code->kind(), Code::BYTECODE_HANDLER);
+
+  for (Bytecode b : Bytecodes::AllBytecodesUsingHandler(handler_bytecode)) {
+    isolate->interpreter()->SetBytecodeHandler(b, operand_scale, code);
+  }
+
+  return code;
+}
 
 RUNTIME_FUNCTION(Runtime_InterpreterNewClosure) {
   HandleScope scope(isolate);
