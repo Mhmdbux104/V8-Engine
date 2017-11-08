@@ -74,7 +74,7 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
 }
 
 // static
-void OS::Guard(void* address, size_t size) {
+bool OS::Guard(void* address, size_t size) {
   CHECK_EQ(ZX_OK, zx_vmar_protect(zx_vmar_root_self(),
                                   reinterpret_cast<uintptr_t>(address), size,
                                   0 /*no permissions*/));
