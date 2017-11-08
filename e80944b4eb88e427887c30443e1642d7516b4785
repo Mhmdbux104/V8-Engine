@@ -250,6 +250,30 @@
     },
     {
       "key": {
+        "uuid": "d9be3079_74823300",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-08T11:16:42Z",
+      "side": 1,
+      "message": "Ah, let\u0027s leave it here, it\u0027s consistent with DispatchWide being in the assembler.",
+      "parentUuid": "ee957700_d057f547",
+      "range": {
+        "startLine": 1530,
+        "startChar": 27,
+        "endLine": 1530,
+        "endChar": 53
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c0df560_4d3f9d73",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
@@ -401,6 +425,30 @@
       "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c8cfbb_dc30ee3a",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-08T11:16:42Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation.",
+      "parentUuid": "7e621193_cf0fbb8c",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
