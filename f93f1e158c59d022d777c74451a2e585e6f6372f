@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3551e670_7496346a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-08T10:55:37Z",
+      "side": 1,
+      "message": "Does deserializing this work?\n\nWhen we initialize the heap and deserialize this descriptor array, the descriptor array map is not in the root list yet. So HeapObject::IsDescriptorArray() cannot possibly return a correct result yet.\n\nI think I ran into this issue before. The solution I would go for is to introduce an instance type here. Or make sure that the descriptor array map is deserialized before we come across any descriptor arrays, which can be brittle.",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "f93f1e158c59d022d777c74451a2e585e6f6372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
