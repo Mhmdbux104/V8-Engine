@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a6daed2_4d428bf6",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T12:24:49Z",
+      "side": 1,
+      "message": "Is there a reason the background task runner is initialized here, and forground ones in EnsureTaskRunnerInitialized ? Maybe as a follow-up CL we could have a EnsureTaskRunnerInitialized do the background one too if needed?",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514f42e0_3b90a1c1",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T12:24:49Z",
+      "side": 1,
+      "message": "Can this happen? I would rather just CHECK that a foreground task runner exists for the isolate.",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f8eb050_fbc57c40",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T12:24:49Z",
+      "side": 1,
+      "message": "Why do we need to hold the task runners lock out here? My intention of the comment to not share a lock was that the task runner would control it\u0027s lock itself. Can we instead move the logic of draining the ready delayed tasks into the task queue into PopTask in the task runner (so that any time it is asked to pop a task, it moves delayed tasks at the same time)?",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc274123_3f00e022",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T12:24:49Z",
+      "side": 1,
+      "message": "Nit - newline above",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b6b3d3_14d6f02f",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T12:24:49Z",
+      "side": 1,
+      "message": "Can we make this a SetTimeFunctionForTest function rather than being an argument on the constructor?",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
