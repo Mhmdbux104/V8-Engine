@@ -174,14 +174,14 @@ static void InitializeVM() {
 
 #else  // ifdef USE_SIMULATOR.
 // Run the test on real hardware or models.
-#define SETUP_SIZE(buf_size)                                     \
-  Isolate* isolate = CcTest::i_isolate();                        \
-  HandleScope scope(isolate);                                    \
-  CHECK_NOT_NULL(isolate);                                       \
-  size_t allocated;                                              \
-  byte* buffer = AllocateAssemblerBuffer(&allocated);            \
-  MacroAssembler masm(isolate, buf, static_cast<int>(allocated), \
-                      v8::internal::CodeObjectRequired::kYes);   \
+#define SETUP_SIZE(buf_size)                                       \
+  Isolate* isolate = CcTest::i_isolate();                          \
+  HandleScope scope(isolate);                                      \
+  CHECK_NOT_NULL(isolate);                                         \
+  size_t actual_size;                                              \
+  byte* buf = AllocateAssemblerBuffer(&actual_size);               \
+  MacroAssembler masm(isolate, buf, static_cast<int>(actual_size), \
+                      v8::internal::CodeObjectRequired::kYes);     \
   RegisterDump core;
 
 #define RESET()                                                                \
