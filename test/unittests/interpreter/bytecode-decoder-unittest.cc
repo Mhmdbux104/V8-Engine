@@ -12,6 +12,8 @@
 #include "test/unittests/interpreter/bytecode-utils.h"
 #include "test/unittests/test-utils.h"
 
+#define B(Name) static_cast<uint8_t>(Bytecode::k##Name)
+
 namespace v8 {
 namespace internal {
 namespace interpreter {
@@ -98,3 +100,5 @@ TEST(BytecodeDecoder, DecodeBytecodeAndOperands) {
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
+
+#undef B
