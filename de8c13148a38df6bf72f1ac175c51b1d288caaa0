@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a04064_70715d90",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-08T08:59:04Z",
+      "side": 1,
+      "message": "I was thinking of putting a STATIC_ASSERT here saying something like kMaxSafeInteger \u003c\u003d uint64_t_max - kDigitBits, but it feels a bit silly.",
+      "revId": "de8c13148a38df6bf72f1ac175c51b1d288caaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58997a27_9cdd568c",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-08T08:59:04Z",
+      "side": 1,
+      "message": "I wanted to follow AbsoluteCompare and simply return the difference of the two lengths here but the issue is that the difference could be outside int range.",
+      "revId": "de8c13148a38df6bf72f1ac175c51b1d288caaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
