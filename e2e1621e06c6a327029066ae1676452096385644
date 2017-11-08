@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8592214b_8248bc38",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2309,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-08T00:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39038c0b_b1941856",
+      "range": {
+        "startLine": 2309,
+        "startChar": 8,
+        "endLine": 2309,
+        "endChar": 51
+      },
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "237718d9_d3196caa",
         "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6173b645_4a7a1999",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-08T00:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237718d9_d3196caa",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 5
+      },
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c172a69_dcb1438e",
         "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
         "patchSetId": 7
@@ -62,6 +110,24 @@
       "revId": "e2e1621e06c6a327029066ae1676452096385644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f64374_85c9fa02",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-08T00:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c172a69_dcb1438e",
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "e2e1621e06c6a327029066ae1676452096385644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc67ce7_48e765dd",
+        "filename": "test/mjsunit/harmony/public-static-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-08T00:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c8ac2a_3c2e4b20",
+      "range": {
+        "startLine": 261,
+        "startChar": 11,
+        "endLine": 261,
+        "endChar": 15
+      },
+      "revId": "e2e1621e06c6a327029066ae1676452096385644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
