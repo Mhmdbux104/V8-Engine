@@ -22,6 +22,30 @@
       "revId": "596cbaee7ce6303686b932cd93ec1ae1613330c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e74726c_12e863ba",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-08T09:27:28Z",
+      "side": 1,
+      "message": "Yeah that is much better. Done",
+      "parentUuid": "6bd78fe6_59418b3a",
+      "range": {
+        "startLine": 185,
+        "startChar": 18,
+        "endLine": 185,
+        "endChar": 32
+      },
+      "revId": "596cbaee7ce6303686b932cd93ec1ae1613330c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
