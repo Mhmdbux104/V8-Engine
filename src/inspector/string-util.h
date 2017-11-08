@@ -87,6 +87,9 @@ class StringBufferImpl : public StringBuffer {
   DISALLOW_COPY_AND_ASSIGN(StringBufferImpl);
 };
 
+String16 asyncTaskIdToString(V8Inspector::RemoteAsyncTaskId task);
+V8Inspector::RemoteAsyncTaskId asyncTaskIdFromString(const StringView& task);
+
 }  //  namespace v8_inspector
 
 #endif  // V8_INSPECTOR_STRINGUTIL_H_

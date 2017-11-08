@@ -32,6 +32,7 @@
 
 #include <vector>
 
+#include "src/base/platform/platform.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/string-util.h"
 #include "src/inspector/v8-console-agent-impl.h"
@@ -50,6 +51,8 @@ std::unique_ptr<V8Inspector> V8Inspector::create(v8::Isolate* isolate,
                                                  V8InspectorClient* client) {
   return std::unique_ptr<V8Inspector>(new V8InspectorImpl(isolate, client));
 }
+
+const V8Inspector::RemoteAsyncTaskId V8Inspector::kEmptyAsyncTaskId = 0;
 
 V8InspectorImpl::V8InspectorImpl(v8::Isolate* isolate,
                                  V8InspectorClient* client)
@@ -232,6 +235,7 @@ void V8InspectorImpl::resetContextGroup(int contextGroupId) {
                  [](V8InspectorSessionImpl* session) { session->reset(); });
   m_contexts.erase(contextGroupId);
   m_debugger->wasmTranslation()->Clear();
+  m_contextGroupIdToDebuggerId.erase(contextGroupId);
 }
 
 void V8InspectorImpl::idleStarted() {
@@ -312,6 +316,20 @@ void V8InspectorImpl::allAsyncTasksCanceled() {
   m_debugger->allAsyncTasksCanceled();
 }
 
+V8Inspector::RemoteAsyncTaskId V8InspectorImpl::remoteAsyncTaskScheduled(
+    const StringView& taskName, const StringView& targetDebuggerId) {
+  return m_debugger->remoteAsyncTaskScheduled(taskName, targetDebuggerId);
+}
+
+void V8InspectorImpl::remoteAsyncTaskStarted(const StringView& sourceDebuggerId,
+                                             RemoteAsyncTaskId task) {
+  m_debugger->remoteAsyncTaskStarted(sourceDebuggerId, task);
+}
+
+void V8InspectorImpl::remoteAsyncTaskFinished(RemoteAsyncTaskId task) {
+  m_debugger->remoteAsyncTaskFinished(task);
+}
+
 v8::Local<v8::Context> V8InspectorImpl::regexContext() {
   if (m_regexContext.IsEmpty())
     m_regexContext.Reset(m_isolate, v8::Context::New(m_isolate));
@@ -372,4 +390,29 @@ void V8InspectorImpl::forEachSession(
   }
 }
 
+String16 V8InspectorImpl::getOrCreateDebuggerId(int contextGroupId) {
+  auto it = m_contextGroupIdToDebuggerId.find(contextGroupId);
+  if (it != m_contextGroupIdToDebuggerId.end()) {
+    return it->second;
+  }
+  auto contextGroupIt = m_contexts.find(contextGroupId);
+  if (contextGroupIt == m_contexts.end()) {
+    return String16();
+  }
+  int64_t low = v8::debug::GetNextRandomInt64(m_isolate);
+  int64_t hi = v8::debug::GetNextRandomInt64(m_isolate);
+  const size_t kBufferSize = 35;
+  char buffer[kBufferSize];
+  v8::base::OS::SNPrintF(buffer, kBufferSize, "(%08" PRIX64 "%08" PRIX64 ")",
+                         hi, low);
+  String16 id(buffer);
+  m_contextGroupIdToDebuggerId[contextGroupId] = id;
+  return id;
+}
+
+std::unique_ptr<StringBuffer> V8InspectorImpl::debuggerId(int contextGroupId) {
+  String16 id = getOrCreateDebuggerId(contextGroupId);
+  if (id.isEmpty()) return nullptr;
+  return StringBuffer::create(toStringView(id));
+}
 }  // namespace v8_inspector
