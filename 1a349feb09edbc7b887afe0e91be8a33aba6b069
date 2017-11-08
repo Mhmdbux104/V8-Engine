@@ -185,6 +185,30 @@
       "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d050ec_86f4d78e",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T15:29:56Z",
+      "side": 1,
+      "message": "The reason I\u0027ve avoided returning the actual size allocated is that Chromium\u0027s page_allocator AllocPages method doesn\u0027t do that. Eventually I want to use an embedder API as we unify memory management.\n\nWe really needed the actual size before, when it was possible that the base address wasn\u0027t aligned and allocated size could have been greater than the requested size. That shouldn\u0027t be true now.\n\nI\u0027d prefer the DCHECK approach.",
+      "parentUuid": "15054b69_7344f8c9",
+      "range": {
+        "startLine": 177,
+        "startChar": 15,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
