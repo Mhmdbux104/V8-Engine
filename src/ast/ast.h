@@ -987,6 +987,20 @@ class SloppyBlockFunctionStatement final : public Statement {
 
 class Literal final : public Expression {
  public:
+  enum Type {
+    kSmi,
+    kHeapNumber,
+    kBigInt,
+    kString,
+    kSymbol,
+    kBoolean,
+    kUndefined,
+    kNull,
+    kTheHole,
+  };
+
+  Type type() const { return TypeField::decode(bit_field_); }
+
   // Returns true if literal represents a property name (i.e. cannot be parsed
   // as array indices).
   bool IsPropertyName() const;
@@ -995,12 +1009,12 @@ class Literal final : public Expression {
     return string_;
   }
 
-  bool IsSmi() const { return type() == kSmi; }
   Smi* AsSmiLiteral() const {
     DCHECK_EQ(kSmi, type());
     return Smi::FromInt(smi_);
   }
 
+  // Returns true if literal represents a Number.
   bool IsNumber() const { return type() == kHeapNumber || type() == kSmi; }
   double AsNumber() const {
     DCHECK(IsNumber());
@@ -1014,30 +1028,21 @@ class Literal final : public Expression {
     }
   }
 
-  bool IsBigInt() const { return type() == kBigInt; }
   AstBigInt AsBigInt() const {
-    DCHECK(IsBigInt());
+    DCHECK_EQ(type(), kBigInt);
     return bigint_;
   }
 
   bool IsString() const { return type() == kString; }
   const AstRawString* AsRawString() {
-    DCHECK(IsString());
+    DCHECK_EQ(type(), kString);
     return string_;
   }
 
-  bool IsSymbol() const { return type() == kSymbol; }
   AstSymbol AsSymbol() {
-    DCHECK(IsSymbol());
+    DCHECK_EQ(type(), kSymbol);
     return symbol_;
   }
-
-  bool IsNull() const { return type() == kNull; }
-  bool IsUndefined() const { return type() == kUndefined; }
-  bool IsTheHole() const { return type() == kTheHole; }
-
-  bool IsTrue() const { return type() == kTrue; }
-  bool IsFalse() const { return type() == kFalse; }
 
   V8_EXPORT_PRIVATE bool ToBooleanIsTrue() const;
   bool ToBooleanIsFalse() const { return !ToBooleanIsTrue(); }
@@ -1057,22 +1062,7 @@ class Literal final : public Expression {
  private:
   friend class AstNodeFactory;
 
-  enum Type {
-    kSmi,
-    kHeapNumber,
-    kBigInt,
-    kString,
-    kSymbol,
-    kUndefined,
-    kNull,
-    kTheHole,
-    kTrue,
-    kFalse
-  };
-
   class TypeField : public BitField<Type, Expression::kNextBitFieldIndex, 4> {};
-
-  Type type() const { return TypeField::decode(bit_field_); }
 
   Literal(int smi, int position) : Expression(position, kLiteral), smi_(smi) {
     bit_field_ = TypeField::update(bit_field_, kSmi);
@@ -1098,9 +1088,13 @@ class Literal final : public Expression {
     bit_field_ = TypeField::update(bit_field_, kSymbol);
   }
 
+  Literal(bool boolean, int position)
+      : Expression(position, kLiteral), boolean_(boolean) {
+    bit_field_ = TypeField::update(bit_field_, kBoolean);
+  }
+
   Literal(Type type, int position) : Expression(position, kLiteral) {
-    DCHECK(type == kNull || type == kUndefined || type == kTheHole ||
-           type == kTrue || type == kFalse);
+    DCHECK(type == kNull || type == kUndefined || type == kTheHole);
     bit_field_ = TypeField::update(bit_field_, type);
   }
 
@@ -1110,6 +1104,7 @@ class Literal final : public Expression {
     double number_;
     AstSymbol symbol_;
     AstBigInt bigint_;
+    bool boolean_;
   };
 };
 
@@ -1827,18 +1822,15 @@ class NaryOperation final : public Expression {
   Expression* first() const { return first_; }
   void set_first(Expression* e) { first_ = e; }
   Expression* subsequent(size_t index) const {
-    if (index == 0) return second_;
-    return subsequent_[index - 1].expression;
+    return subsequent_[index].expression;
   }
   Expression* set_subsequent(size_t index, Expression* e) {
-    if (index == 0) return second_ = e;
-    return subsequent_[index - 1].expression = e;
+    return subsequent_[index].expression = e;
   }
 
-  size_t subsequent_length() const { return 1 + subsequent_.size(); }
+  size_t subsequent_length() const { return subsequent_.size(); }
   int subsequent_op_position(size_t index) const {
-    if (index == 0) return position();
-    return subsequent_[index - 1].op_position;
+    return subsequent_[index].op_position;
   }
 
   void AddSubsequent(Expression* expr, int pos) {
@@ -1849,33 +1841,32 @@ class NaryOperation final : public Expression {
   friend class AstNodeFactory;
 
   NaryOperation(Zone* zone, Token::Value op, Expression* first,
-                Expression* second, int pos)
-      : Expression(pos, kNaryOperation),
+                size_t initial_subsequent_size)
+      : Expression(kNoSourcePosition, kNaryOperation),
         first_(first),
-        second_(second),
         subsequent_(zone) {
     bit_field_ |= OperatorField::encode(op);
     DCHECK(Token::IsBinaryOp(op));
     DCHECK_NE(op, Token::EXP);
+    subsequent_.reserve(initial_subsequent_size);
   }
 
-  // Nary operations store the first operation (and so first two child
-  // expressions) inline, where the position of the first operation is the
-  // position of this expression. Subsequent child expressions are stored
-  // out-of-line, along with with their operation's position and feedback slot.
+  // Nary operations store the first (lhs) child expression inline, and the
+  // child expressions (rhs of each op) are stored out-of-line, along with
+  // their operation's position. Note that the Nary operation expression's
+  // position has no meaning.
   //
   // So an nary add:
   //
-  //    expr + expr + expr + expr + ...
+  //    expr + expr + expr + ...
   //
   // is stored as:
   //
-  //    (expr + expr) [(+ expr), (+ expr), ...]
-  //    '-----.-----' '-----------.-----------'
-  //        this        subsequent entry list
+  //    (expr) [(+ expr), (+ expr), ...]
+  //    '-.--' '-----------.-----------'
+  //    first    subsequent entry list
 
   Expression* first_;
-  Expression* second_;
 
   struct NaryOperationEntry {
     Expression* expression;
@@ -3031,10 +3022,7 @@ class AstNodeFactory final BASE_EMBEDDED {
   }
 
   Literal* NewBooleanLiteral(bool b, int pos) {
-    if (b) {
-      return new (zone_) Literal(Literal::kTrue, pos);
-    }
-    return new (zone_) Literal(Literal::kFalse, pos);
+    return new (zone_) Literal(b, pos);
   }
 
   Literal* NewNullLiteral(int pos) {
@@ -3156,8 +3144,8 @@ class AstNodeFactory final BASE_EMBEDDED {
   }
 
   NaryOperation* NewNaryOperation(Token::Value op, Expression* first,
-                                  Expression* second, int pos) {
-    return new (zone_) NaryOperation(zone_, op, first, second, pos);
+                                  size_t initial_subsequent_size) {
+    return new (zone_) NaryOperation(zone_, op, first, initial_subsequent_size);
   }
 
   CountOperation* NewCountOperation(Token::Value op,
