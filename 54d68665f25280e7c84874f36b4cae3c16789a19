@@ -16,6 +16,24 @@
       "revId": "54d68665f25280e7c84874f36b4cae3c16789a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7ef0d1e_9fb7e61b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-08T15:49:16Z",
+      "side": 1,
+      "message": "Yes, it\u0027s tempting, but I thought it\u0027s the name carries the semantics better than calling \"Generate\u003ckWasmStmt, kWasmI32\u003e\" directly.",
+      "parentUuid": "0f656563_34957858",
+      "revId": "54d68665f25280e7c84874f36b4cae3c16789a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
