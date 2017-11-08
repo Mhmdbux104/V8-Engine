@@ -137,10 +137,7 @@ size_t OS::AllocatePageSize() {
   return static_cast<size_t>(sysconf(_SC_PAGESIZE));
 }
 
-size_t OS::CommitPageSize() {
-  static size_t page_size = getpagesize();
-  return page_size;
-}
+size_t OS::CommitPageSize() { return sysconf(_SC_PAGESIZE); }
 
 void* OS::GetRandomMmapAddr() {
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
@@ -228,46 +225,44 @@ void OS::Free(void* address, const size_t size) {
   DCHECK_EQ(0, result);
 }
 
-void OS::SetReadAndExecutable(void* address, const size_t size) {
+bool OS::SetReadAndExecutable(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD old_protect;
-  CHECK_NOT_NULL(
-      VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
+  return VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_EXEC));
+  return 0 == mprotect(address, size, PROT_READ | PROT_EXEC);
 #endif
 }
 
 // Create guard pages.
 #if !V8_OS_FUCHSIA
-void OS::Guard(void* address, const size_t size) {
+bool OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  return VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 #else
-  mprotect(address, size, PROT_NONE);
+  return 0 == mprotect(address, size, PROT_NONE);
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
 
 // Make a region of memory readable and writable.
-void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+bool OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  CHECK_NOT_NULL(VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+  return VirtualProtect(address, size, PAGE_READWRITE, &oldprotect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_WRITE));
+  return 0 == mprotect(address, size, PROT_READ | PROT_WRITE);
 #endif
 }
 
 // Make a region of memory readable, writable, and executable.
-void OS::SetReadWriteAndExecutable(void* address, const size_t size) {
+bool OS::SetReadWriteAndExecutable(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  CHECK_NOT_NULL(
-      VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect));
+  return VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_WRITE | PROT_EXEC));
+  return 0 == mprotect(address, size, PROT_READ | PROT_WRITE | PROT_EXEC);
 #endif
 }
 
