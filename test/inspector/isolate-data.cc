@@ -4,6 +4,8 @@
 
 #include "test/inspector/isolate-data.h"
 
+#include <string>
+
 #include "src/inspector/test-interface.h"
 #include "test/inspector/task-runner.h"
 
@@ -307,6 +309,23 @@ void IsolateData::FireContextCreated(v8::Local<v8::Context> context,
 
 void IsolateData::FireContextDestroyed(v8::Local<v8::Context> context) {
   inspector_->contextDestroyed(context);
+}
+
+v8_inspector::V8Inspector::RemoteAsyncTaskId
+IsolateData::RemoteAsyncTaskScheduled(const v8_inspector::StringView& name,
+                                      const v8_inspector::StringView& target) {
+  return inspector_->remoteAsyncTaskScheduled(name, target);
+}
+
+void IsolateData::RemoteAsyncTaskStarted(
+    const v8_inspector::StringView& sourceAsyncToken,
+    v8_inspector::V8Inspector::RemoteAsyncTaskId task) {
+  inspector_->remoteAsyncTaskStarted(sourceAsyncToken, task);
+}
+
+void IsolateData::RemoteAsyncTaskFinished(
+    v8_inspector::V8Inspector::RemoteAsyncTaskId task) {
+  inspector_->remoteAsyncTaskFinished(task);
 }
 
 void IsolateData::FreeContext(v8::Local<v8::Context> context) {

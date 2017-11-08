@@ -1,0 +1,37 @@
+Test for step-into remote async task
+
+Running test: testMaster
+Enable async stacks in both context groups
+Break before remote async task scheduled
+Call pauseOnAsyncTask on target context group
+Trigger remote async task on target context group
+Dump stack trace
+boo (target.js:1:20)
+(anonymous) (target.js:0:16)
+-- remote-task --
+foo (source.js:2:31)
+(anonymous) (source.js:3:8)
+
+Restart frame and dump stack trace
+(anonymous) (target.js:0:16)
+-- remote-task --
+foo (source.js:2:31)
+(anonymous) (source.js:3:8)
+
+Running test: testGetStackTrace
+Synchronous stack
+-- remote-task --
+schedule (schedule.js:1:36)
+(anonymous) (sync.js:0:0)
+
+setTimeout stack
+-- remote-task --
+schedule (schedule.js:1:36)
+-- setTimeout --
+(anonymous) (sync.js:0:0)
+
+Promise.then
+-- remote-task --
+schedule (schedule.js:1:36)
+-- Promise.resolve --
+(anonymous) (sync.js:0:18)
