@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "068fcf4f_7f4548d9",
+        "filename": "src/allocation.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c3658c_a43c2a48",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dcc25c2_698c787b",
         "filename": "src/allocation.cc",
         "patchSetId": 20
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-08T12:41:11Z",
       "side": 1,
       "message": "drop v8::",
+      "range": {
+        "startLine": 110,
+        "startChar": 32,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf18db0_6936c25e",
+        "filename": "src/allocation.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "Done. Also changed one in AllocatePageSize.",
+      "parentUuid": "2dcc25c2_698c787b",
       "range": {
         "startLine": 110,
         "startChar": 32,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "92e0fe82_ae009b0f",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "We\u0027ll need this for the next CL, which unifies permission setting on allocated memory. I don\u0027t think the flags work out the same way there.",
+      "parentUuid": "1d0a725f_ab58d901",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05b0ba0f_23213f3b",
         "filename": "src/base/platform/platform-cygwin.cc",
         "patchSetId": 20
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-08T10:30:42Z",
       "side": 1,
       "message": "Can you add the retry limit here too?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b067367f_c47f7de6",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "Done, and without a memory leak ;)",
+      "parentUuid": "05b0ba0f_23213f3b",
       "range": {
         "startLine": 113,
         "startChar": 9,
@@ -110,6 +206,53 @@
         "startChar": 2,
         "endLine": 261,
         "endChar": 8
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393d2df3_d137ef5a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcef50de_681d8f25",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 8
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643e28e1_c7868299",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "Didn\u0027t realize before but this is a memory leak. The break needs to happen after Free.",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 62
       },
       "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -224,6 +367,30 @@
       "side": 1,
       "message": "Ack.",
       "parentUuid": "e2d050ec_86f4d78e",
+      "range": {
+        "startLine": 177,
+        "startChar": 15,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1a349feb09edbc7b887afe0e91be8a33aba6b069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff74b834_b38ffea6",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-08T18:21:10Z",
+      "side": 1,
+      "message": "To be most like the page_allocator API, I think we should require size to be page-aligned. This simplifies OS::Allocate slightly, but means call sites must ensure alignment. V8 doesn\u0027t have very many of those, so I\u0027ve made this change.",
+      "parentUuid": "b1fc3144_ab06f628",
       "range": {
         "startLine": 177,
         "startChar": 15,
