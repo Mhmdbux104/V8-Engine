@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "75e1a1b9_74c46d88",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "977d779f_b9e232c6",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "415c7622_faa66e7f",
         "filename": "src/heap/heap.h",
         "patchSetId": 8
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "54851317_31cebe21",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "415c7622_faa66e7f",
+      "range": {
+        "startLine": 244,
+        "startChar": 12,
+        "endLine": 244,
+        "endChar": 46
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d3f7e69_12565ef9",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 8
@@ -134,6 +182,24 @@
       "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42d6dd3_78e2610c",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "As discussed offline the handler reuse mechanism can probably be removed (this would make things much simpler in snapshot/). I\u0027ll follow up in another CL, either with removal or a unittest.",
+      "parentUuid": "2d3f7e69_12565ef9",
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "ee957700_d057f547",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "I added this here since both DispatchToBytecodeHandler and LoadBytecode are private to InterpreterAssembler. Do you prefer making them protected / adding DeserializeLazyAssembler as a friend class?",
+      "parentUuid": "b2ff516b_23aae745",
+      "range": {
+        "startLine": 1530,
+        "startChar": 27,
+        "endLine": 1530,
+        "endChar": 53
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c0df560_4d3f9d73",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
@@ -174,6 +264,24 @@
       "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a5f704_87310f98",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0df560_4d3f9d73",
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "7e621193_cf0fbb8c",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "Without this, we end up in an infinite loop trying to deserialize the DebugBreakN handler. The problem is the LoadBytecode() call in the DeserializeLazy handler, which reads from the debug bytecode array if breakpoints exist (while we\u0027re actually interested in the \u0027real\u0027 bytecode the bytecode array copy).\n\nSee the footnote in https://docs.google.com/document/d/1oQdUidgamGh6clwF18xuHsX8b7bPsIq59-1DfZT7K24/edit#heading\u003dh.f55tyjlg3637 for a perhaps slightly better explanation.",
+      "parentUuid": "d6230b78_044790ba",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "833c29f3_2697d39c",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 8
@@ -292,6 +424,30 @@
       "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eef11ec_2c50b0e1",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-08T10:39:57Z",
+      "side": 1,
+      "message": "Thanks, good catch. I changed LogBytecodeHandlers to only log non-DeserializeLazy handlers.",
+      "parentUuid": "833c29f3_2697d39c",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "e80944b4eb88e427887c30443e1642d7516b4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
