@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8f9d08e_40307900",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-08T07:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93db6e7b_0379d520",
+      "revId": "3f4e962d73e97a8670b0afff3c0e04339efbbe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54293c8b_fa1c4be0",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "3f4e962d73e97a8670b0afff3c0e04339efbbe53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6e853f_d4ae3c8e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-08T07:34:37Z",
+      "side": 1,
+      "message": "seems reasonable to me to just let this be cleaned up in the post-processing, rather than trying to be clever 👍",
+      "parentUuid": "54293c8b_fa1c4be0",
+      "revId": "3f4e962d73e97a8670b0afff3c0e04339efbbe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
