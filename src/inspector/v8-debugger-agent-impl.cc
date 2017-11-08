@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "src/base/platform/platform.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
@@ -370,13 +371,21 @@ void V8DebuggerAgentImpl::enableImpl() {
   }
 }
 
-Response V8DebuggerAgentImpl::enable() {
+Response V8DebuggerAgentImpl::enable(String16* outDebuggerId) {
   if (enabled()) return Response::OK();
 
   if (!m_inspector->client()->canExecuteScripts(m_session->contextGroupId()))
     return Response::Error("Script execution is prohibited");
 
   enableImpl();
+
+  int64_t low = v8::debug::GetNextRandomInt64(m_isolate);
+  int64_t hi = v8::debug::GetNextRandomInt64(m_isolate);
+  const size_t kBufferSize = 35;
+  char buffer[kBufferSize];
+  v8::base::OS::SNPrintF(buffer, kBufferSize, "(%08" PRIX64 "%08" PRIX64 ")",
+                         hi, low);
+  *outDebuggerId = String16(buffer);
   return Response::OK();
 }
 
@@ -816,6 +825,7 @@ Response V8DebuggerAgentImpl::setScriptSource(
     Maybe<protocol::Array<protocol::Debugger::CallFrame>>* newCallFrames,
     Maybe<bool>* stackChanged,
     Maybe<protocol::Runtime::StackTrace>* asyncStackTrace,
+    Maybe<protocol::Runtime::RemoteStackTrace>* remoteAsyncStackTrace,
     Maybe<protocol::Runtime::ExceptionDetails>* optOutCompileError) {
   if (!enabled()) return Response::Error(kDebuggerNotEnabled);
 
@@ -858,13 +868,15 @@ Response V8DebuggerAgentImpl::setScriptSource(
   if (!response.isSuccess()) return response;
   *newCallFrames = std::move(callFrames);
   *asyncStackTrace = currentAsyncStackTrace();
+  *remoteAsyncStackTrace = currentRemoteAsyncStackTrace();
   return Response::OK();
 }
 
 Response V8DebuggerAgentImpl::restartFrame(
     const String16& callFrameId,
     std::unique_ptr<Array<CallFrame>>* newCallFrames,
-    Maybe<protocol::Runtime::StackTrace>* asyncStackTrace) {
+    Maybe<protocol::Runtime::StackTrace>* asyncStackTrace,
+    Maybe<protocol::Runtime::RemoteStackTrace>* remoteAsyncStackTrace) {
   if (!isPaused()) return Response::Error(kDebuggerNotPaused);
   InjectedScript::CallFrameScope scope(m_session, callFrameId);
   Response response = scope.initialize();
@@ -880,6 +892,7 @@ Response V8DebuggerAgentImpl::restartFrame(
   response = currentCallFrames(newCallFrames);
   if (!response.isSuccess()) return response;
   *asyncStackTrace = currentAsyncStackTrace();
+  *remoteAsyncStackTrace = currentRemoteAsyncStackTrace();
   return Response::OK();
 }
 
@@ -976,14 +989,32 @@ void V8DebuggerAgentImpl::scheduleStepIntoAsync(
                                     m_session->contextGroupId());
 }
 
-Response V8DebuggerAgentImpl::pauseOnAsyncTask(const String16& inAsyncTaskId) {
-  bool isOk = false;
-  int64_t task = inAsyncTaskId.toInteger64(&isOk);
-  if (!isOk) {
-    return Response::Error("Invalid asyncTaskId");
+Response V8DebuggerAgentImpl::pauseOnAsyncTask(
+    const String16& inAsyncStackId, Maybe<String16> inSourceDebuggerId) {
+  V8Inspector::RemoteAsyncTaskId task =
+      asyncTaskIdFromString(toStringView(inAsyncStackId));
+  if (task == V8Inspector::kEmptyAsyncTaskId) {
+    return Response::Error("Invalid asyncStackId");
   }
-  m_debugger->pauseOnAsyncTask(m_session->contextGroupId(),
-                               reinterpret_cast<void*>(task));
+  m_debugger->pauseOnAsyncTask(m_session->contextGroupId(), task,
+                               std::move(inSourceDebuggerId));
+  return Response::OK();
+}
+
+Response V8DebuggerAgentImpl::getAsyncStackTrace(
+    const String16& inAsyncStackId,
+    std::unique_ptr<protocol::Runtime::StackTrace>* outStackTrace) {
+  V8Inspector::RemoteAsyncTaskId task =
+      asyncTaskIdFromString(toStringView(inAsyncStackId));
+  if (task == V8Inspector::kEmptyAsyncTaskId) {
+    return Response::Error("Invalid asyncStackId");
+  }
+  auto stack = m_debugger->getAsyncStackTrace(task);
+  if (!stack) {
+    return Response::Error("Stack is unavailable");
+  }
+  *outStackTrace = stack->buildInspectorObject(
+      nullptr, m_debugger->maxAsyncCallChainDepth());
   return Response::OK();
 }
 
@@ -1288,6 +1319,14 @@ V8DebuggerAgentImpl::currentAsyncStackTrace() {
       m_debugger->maxAsyncCallChainDepth() - 1);
 }
 
+std::unique_ptr<protocol::Runtime::RemoteStackTrace>
+V8DebuggerAgentImpl::currentRemoteAsyncStackTrace() {
+  std::unique_ptr<RemoteAsyncStackTrace> asyncRemoteParent =
+      m_debugger->currentRemoteAsyncParent();
+  if (!asyncRemoteParent) return nullptr;
+  return asyncRemoteParent->buildInspectorObject();
+}
+
 bool V8DebuggerAgentImpl::isPaused() const {
   return m_debugger->isPausedInContextGroup(m_session->contextGroupId());
 }
@@ -1489,17 +1528,26 @@ void V8DebuggerAgentImpl::didPause(
   Response response = currentCallFrames(&protocolCallFrames);
   if (!response.isSuccess()) protocolCallFrames = Array<CallFrame>::create();
 
-  Maybe<String16> scheduledAsyncTaskId;
+  Maybe<String16> scheduledAsyncStackId;
   void* rawScheduledAsyncTask = m_debugger->scheduledAsyncTask();
   if (rawScheduledAsyncTask) {
     String16Builder builder;
     builder.appendNumber(reinterpret_cast<size_t>(rawScheduledAsyncTask));
-    scheduledAsyncTaskId = builder.toString();
+    scheduledAsyncStackId = builder.toString();
+  }
+
+  Maybe<String16> scheduledTargetDebuggerId;
+  String16 debuggerScheduledTargetDebuggerId =
+      m_debugger->scheduledTargetDebuggerId();
+  if (!debuggerScheduledTargetDebuggerId.isEmpty()) {
+    scheduledTargetDebuggerId = debuggerScheduledTargetDebuggerId;
   }
 
   m_frontend.paused(std::move(protocolCallFrames), breakReason,
                     std::move(breakAuxData), std::move(hitBreakpointIds),
-                    currentAsyncStackTrace(), std::move(scheduledAsyncTaskId));
+                    currentAsyncStackTrace(), currentRemoteAsyncStackTrace(),
+                    std::move(scheduledAsyncStackId),
+                    std::move(scheduledTargetDebuggerId));
 }
 
 void V8DebuggerAgentImpl::didContinue() {
