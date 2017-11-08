@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07a32ec_0fe6d061",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-08T21:55:11Z",
+      "side": 1,
+      "message": "I think this test may be enforcing the opposite of the behavior we want. Right now Wasm is tied to whether you can do JS eval, but I think what we want with wasm-eval is that even if eval() is disallowed, we can still use Wasm.",
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
