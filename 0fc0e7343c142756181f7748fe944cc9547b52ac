@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64c8af96_cbf8061e",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T11:44:04Z",
+      "side": 1,
+      "message": "Nit - rather than #ifdef we normally just USE(dummy); for debug only variables",
+      "revId": "0fc0e7343c142756181f7748fe944cc9547b52ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26cad92_9295ae6b",
+        "filename": "src/runtime/runtime-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-08T11:44:04Z",
+      "side": 1,
+      "message": "Nit - use CONVERT_SMI_ARG_CHECKED ?",
+      "revId": "0fc0e7343c142756181f7748fe944cc9547b52ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
