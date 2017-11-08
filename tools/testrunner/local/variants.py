@@ -13,6 +13,7 @@ ALL_VARIANT_FLAGS = {
   "nooptimization": [["--noopt"]],
   "stress_asm_wasm": [["--validate-asm", "--stress-validate-asm", "--suppress-asm-messages"]],
   "wasm_traps": [["--wasm_trap_handler", "--invoke-weak-callbacks"]],
+  "protect_code": [["--write-protect-code-memory"]],
 }
 
 # FAST_VARIANTS implies no --always-opt.
@@ -26,7 +27,9 @@ FAST_VARIANT_FLAGS = {
   "nooptimization": [["--noopt"]],
   "stress_asm_wasm": [["--validate-asm", "--stress-validate-asm", "--suppress-asm-messages"]],
   "wasm_traps": [["--wasm_trap_handler", "--invoke-weak-callbacks"]],
+  "protect_code": [["--write-protect-code-memory"]],
 }
 
 ALL_VARIANTS = set(["default", "stress", "stress_incremental_marking",
-                    "nooptimization", "stress_asm_wasm", "wasm_traps"])
+                    "nooptimization", "stress_asm_wasm", "wasm_traps",
+                    "protect_code"])
