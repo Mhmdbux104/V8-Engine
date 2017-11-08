@@ -22,6 +22,30 @@
       "revId": "f93f1e158c59d022d777c74451a2e585e6f6372f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87490bab_5b15ff0d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-08T11:26:48Z",
+      "side": 1,
+      "message": "It must work and it seems to.\n\nThe situation with descriptor array map is exactly the same as we have for fixed arrays now.\nIt is handled by having a notion of \"partial\" maps. In the bootsrapper we start with creating a basic maps without descriptor arrays (meta_map, fixed_array_map, etc. and descriptor_array_map as of this CL), then we create the empty descriptor object and after that we finalize partial maps by putting the empty descriptor into all partial maps (see changes in setup-heap-internal.cc).\n\nI guess the fact that the descriptor_array_map is created as a \"partial\" map guarantees that we don\u0027t have the problem you are mentioning.\n\nAnd we don\u0027t call IsDescriptorArray() or IsFixedArray() in the bootstrapper before we create the respective maps.",
+      "parentUuid": "3551e670_7496346a",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "f93f1e158c59d022d777c74451a2e585e6f6372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
