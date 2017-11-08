@@ -51,6 +51,24 @@
       "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3cf60_8a6b3849",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-11-08T22:31:01Z",
+      "side": 1,
+      "message": "Note: I made DisallowWasmCodegen() behave the same way as DisallowCodegenFromStrings(), to be consisten. When true is passed in, the callback returns false. When false is passed in, the callback is undefined. Therefore, these tests don\u0027t test the case when the callbacks return false.",
+      "parentUuid": "b3385188_a8606ed9",
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
