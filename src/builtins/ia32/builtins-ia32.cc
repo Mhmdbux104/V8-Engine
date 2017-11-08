@@ -2668,7 +2668,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     __ Move(esi, Smi::kZero);
     __ CallRuntime(Runtime::kWasmCompileLazy);
     // Store returned instruction start in edi.
-    __ lea(edi, FieldOperand(eax, Code::kHeaderSize));
+    __ mov(edi, FieldOperand(eax, Foreign::kForeignAddressOffset));
 
     // Restore registers.
     for (int i = arraysize(xmm_regs) - 1; i >= 0; --i) {
