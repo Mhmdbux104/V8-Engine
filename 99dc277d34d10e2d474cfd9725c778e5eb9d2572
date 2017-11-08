@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "23216e7a_f2db43a3",
+        "filename": "test/cctest/wasm/test-wasm-codegen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-08T22:12:51Z",
+      "side": 1,
+      "message": "Could you add a comment about how to interpret this table?",
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c07a32ec_0fe6d061",
         "filename": "test/mjsunit/wasm/disallow-codegen.js",
         "patchSetId": 2
@@ -16,6 +33,24 @@
       "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3385188_a8606ed9",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-11-08T22:12:51Z",
+      "side": 1,
+      "message": "Per offline discussion, we have the infrastructure to support the behavior we want, but it will be driven by Chrome. The corresponding cctest verifies we can get the behavior we want.",
+      "parentUuid": "c07a32ec_0fe6d061",
+      "revId": "99dc277d34d10e2d474cfd9725c778e5eb9d2572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
