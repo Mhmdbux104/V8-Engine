@@ -46,6 +46,30 @@
       "revId": "f93f1e158c59d022d777c74451a2e585e6f6372f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfbc5f5_040ef160",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-09T12:41:12Z",
+      "side": 1,
+      "message": "Ok, I see what you mean. I implemented the solution we discussed offline.",
+      "parentUuid": "87490bab_5b15ff0d",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "f93f1e158c59d022d777c74451a2e585e6f6372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
