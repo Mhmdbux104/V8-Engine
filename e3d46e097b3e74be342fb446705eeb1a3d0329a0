@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "f3b5bdda_2dca3356",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-09T16:30:26Z",
+      "side": 1,
+      "message": "I like this suggestion a lot; we can also add a sanity check that makes sure you\u0027re not asking for an element outside the vector. A bit more of a change than I can sneak in before heading to work this morning, so I will work on having the patch finished towards the end of the work day today.",
+      "parentUuid": "19fb29b5_33998f96",
+      "range": {
+        "startLine": 4077,
+        "startChar": 4,
+        "endLine": 4077,
+        "endChar": 45
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5881880a_b4209305",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 8
