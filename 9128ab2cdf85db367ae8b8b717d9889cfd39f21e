@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09e9618c_b3912934",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:39:09Z",
+      "side": 1,
+      "message": "This seems separate from the coverage logic here. Let\u0027s discuss TryCatch handlers separately on your doc.",
+      "parentUuid": "cf03acb8_621b1c43",
+      "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c19135ac_f93e5546",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121ec65d_4da6ac91",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4540,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:39:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c260ef59_e2ed240d",
+      "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
