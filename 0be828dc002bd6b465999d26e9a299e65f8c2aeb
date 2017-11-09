@@ -22,6 +22,30 @@
       "revId": "0be828dc002bd6b465999d26e9a299e65f8c2aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a0f244_2d124921",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2017-11-09T17:55:37Z",
+      "side": 1,
+      "message": "Hello, I am kind of confused by the question. Could you explain a bit more please? Which old code did you refer to?",
+      "parentUuid": "e714d0e3_22ad6a60",
+      "range": {
+        "startLine": 1566,
+        "startChar": 37,
+        "endLine": 1566,
+        "endChar": 42
+      },
+      "revId": "0be828dc002bd6b465999d26e9a299e65f8c2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
