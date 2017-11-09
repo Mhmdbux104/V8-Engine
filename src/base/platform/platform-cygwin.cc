@@ -28,13 +28,13 @@ namespace base {
 
 namespace {
 
-// The VirtualMemory implementation is taken from platform-win32.cc.
-// The mmap-based virtual memory implementation as it is used on most posix
+// The memory allocation implementation is taken from platform-win32.cc.
+// The mmap-based memory allocation implementation as it is used on most posix
 // platforms does not work well because Cygwin does not support MAP_FIXED.
-// This causes VirtualMemory::Commit to not always commit the memory region
+// This causes Commit and Uncommit to not always commit the memory region
 // specified.
 
-int GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
+DWORD GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
   switch (access) {
     case OS::MemoryPermission::kNoAccess:
       return PAGE_NOACCESS;
@@ -42,21 +42,23 @@ int GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
       return PAGE_READWRITE;
     case OS::MemoryPermission::kReadWriteExecute:
       return PAGE_EXECUTE_READWRITE;
+    case OS::MemoryPermission::kReadExecute:
+      return PAGE_EXECUTE_READ;
   }
   UNREACHABLE();
 }
 
-static void* RandomizedVirtualAlloc(size_t size, int action, int protection,
-                                    void* hint) {
+void* RandomizedVirtualAlloc(size_t size, int action, DWORD protect,
+                             void* hint) {
   LPVOID base = nullptr;
 
-  if (protection == PAGE_EXECUTE_READWRITE || protection == PAGE_NOACCESS) {
-    // For exectutable pages try and randomize the allocation address
-    base = VirtualAlloc(hint, size, action, protection);
+  // For executable pages try to use the address hint.
+  if (protect == PAGE_EXECUTE_READWRITE || protect == PAGE_EXECUTE_READ) {
+    base = VirtualAlloc(hint, size, action, protect);
   }
 
-  // After three attempts give up and let the OS find an address to use.
-  if (base == nullptr) base = VirtualAlloc(nullptr, size, action, protection);
+  // Otherwise, let the OS find an address to use.
+  if (base == nullptr) base = VirtualAlloc(nullptr, size, action, protect);
 
   return base;
 }
@@ -92,6 +94,7 @@ double CygwinTimezoneCache::LocalTimeOffset() {
                              (loc->tm_isdst > 0 ? 3600 * msPerSecond : 0));
 }
 
+// static
 void* OS::Allocate(void* address, size_t size, size_t alignment,
                    MemoryPermission access) {
   size_t page_size = AllocatePageSize();
@@ -104,9 +107,9 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   int flags = (access == OS::MemoryPermission::kNoAccess)
                   ? MEM_RESERVE
                   : MEM_RESERVE | MEM_COMMIT;
-  int prot = GetProtectionFromMemoryPermission(access);
+  DWORD protect = GetProtectionFromMemoryPermission(access);
 
-  void* base = RandomizedVirtualAlloc(request_size, flags, prot, address);
+  void* base = RandomizedVirtualAlloc(request_size, flags, protect, address);
   if (base == nullptr) return nullptr;
 
   uint8_t* aligned_base = RoundUp(static_cast<uint8_t*>(base), alignment);
@@ -117,7 +120,7 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
     // base. Retry logic is needed since we may lose the memory due to a race.
     Free(base, request_size);
     if (resize_attempts == kMaxResizeAttempts) return nullptr;
-    base = RandomizedVirtualAlloc(size, flags, prot, aligned_base);
+    base = RandomizedVirtualAlloc(size, flags, protect, aligned_base);
     if (base == nullptr) return nullptr;
     aligned_base = RoundUp(static_cast<uint8_t*>(base), alignment);
     resize_attempts++;
@@ -126,16 +129,32 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   return static_cast<void*>(aligned_base);
 }
 
-void OS::Free(void* address, const size_t size) {
-  // TODO(1240712): VirtualFree has a return value which is ignored here.
-  VirtualFree(address, 0, MEM_RELEASE);
+// static
+bool OS::Free(void* address, const size_t size) {
+  DCHECK_EQ(0, static_cast<uintptr_t>(address) % AllocatePageSize());
+  DCHECK_EQ(0, size % AllocatePageSize());
   USE(size);
+  return VirtualFree(address, 0, MEM_RELEASE) != 0;
+}
+
+// static
+bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
+  DCHECK_EQ(0, size % CommitPageSize());
+  DWORD protect = GetProtectionFromMemoryPermission(access);
+  DWORD old_protect;
+  bool result = VirtualProtect(address, size, protect, &old_protect) != 0;
+  if (old_protect == PAGE_NOACCESS && protect != old_protect) {
+    // Memory was only reserved. It needs to be committed.
+    return VirtualAlloc(address, size, MEM_COMMIT, protect) != nullptr;
+  }
+  return result;
 }
 
 // static
 bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
-  int prot = is_executable ? PAGE_EXECUTE_READWRITE : PAGE_READWRITE;
-  if (nullptr == VirtualAlloc(address, size, MEM_COMMIT, prot)) {
+  DWORD protect = is_executable ? PAGE_EXECUTE_READWRITE : PAGE_READWRITE;
+  if (nullptr == VirtualAlloc(address, size, MEM_COMMIT, protect)) {
     return false;
   }
   return true;
@@ -144,11 +163,6 @@ bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
 // static
 bool OS::UncommitRegion(void* address, size_t size) {
   return VirtualFree(address, size, MEM_DECOMMIT) != 0;
-}
-
-// static
-bool OS::ReleaseRegion(void* address, size_t size) {
-  return VirtualFree(address, 0, MEM_RELEASE) != 0;
 }
 
 // static
