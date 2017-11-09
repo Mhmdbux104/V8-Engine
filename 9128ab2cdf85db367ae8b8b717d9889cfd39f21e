@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c260ef59_e2ed240d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-09T09:46:14Z",
+      "side": 1,
+      "message": "There\u0027s probably new uses incoming with https://chromium-review.googlesource.com/c/v8/v8/+/754564/, not sure we should pull out the rug under his CL. wdyt?",
+      "parentUuid": "c19135ac_f93e5546",
+      "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e3b9963_bbc82273",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 1
@@ -56,6 +74,30 @@
       "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd06dc0_93903370",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-09T09:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3b9963_bbc82273",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 3
+      },
+      "revId": "9128ab2cdf85db367ae8b8b717d9889cfd39f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
