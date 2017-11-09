@@ -46,6 +46,30 @@
       "revId": "0be828dc002bd6b465999d26e9a299e65f8c2aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66179a1_feddba3f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-09T18:09:33Z",
+      "side": 1,
+      "message": "In the above line (1566), we use \"std::atomic\u003cstd::type\u003e\" on the left hand side, and \"type\" on the right hand side. Why not \"std::atomic\u003ctype\u003e\", which seems like the correct type to me?",
+      "parentUuid": "85a0f244_2d124921",
+      "range": {
+        "startLine": 1566,
+        "startChar": 37,
+        "endLine": 1566,
+        "endChar": 42
+      },
+      "revId": "0be828dc002bd6b465999d26e9a299e65f8c2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
