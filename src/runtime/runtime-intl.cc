@@ -481,11 +481,9 @@ RUNTIME_FUNCTION(Runtime_CurrencyDigits) {
 
   CONVERT_ARG_HANDLE_CHECKED(String, currency, 0);
 
-  // TODO(littledan): Avoid transcoding the string twice
-  v8::String::Utf8Value currency_string(v8_isolate,
-                                        v8::Utils::ToLocal(currency));
+  v8::String::Value currency_string(v8_isolate, v8::Utils::ToLocal(currency));
   icu::UnicodeString currency_icu =
-      icu::UnicodeString::fromUTF8(*currency_string);
+      icu::UnicodeString(*currency_string, currency_string.length());
 
   DisallowHeapAllocation no_gc;
   UErrorCode status = U_ZERO_ERROR;
