@@ -1515,12 +1515,13 @@ Reduction JSBuiltinReducer::ReduceCollectionIteratorNext(
       Node* efalse0 = eloop;
       {
         // Mark the {receiver} as exhausted.
+        Handle<HeapObject> table = entry_size == 1
+                                       ? factory()->empty_ordered_hash_set()
+                                       : factory()->empty_ordered_hash_map();
         efalse0 = graph()->NewNode(
             simplified()->StoreField(
                 AccessBuilder::ForJSCollectionIteratorTable()),
-            receiver,
-            jsgraph()->HeapConstant(factory()->empty_ordered_hash_table()),
-            efalse0, if_false0);
+            receiver, jsgraph()->HeapConstant(table), efalse0, if_false0);
 
         controls[0] = if_false0;
         effects[0] = efalse0;
