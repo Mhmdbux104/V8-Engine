@@ -41,7 +41,10 @@ class PerfJitLogger : public CodeEventLogger {
   PerfJitLogger();
   virtual ~PerfJitLogger();
 
-  void CodeMoveEvent(AbstractCode* from, Address to) override;
+  // Code relocation is not supported.
+  // TODO(all): Investigate the impact of ignoring CodeMove events and implement
+  // support for it if needed.
+  void CodeMoveEvent(AbstractCode* from, Address to) override {}
   void CodeDisableOptEvent(AbstractCode* code,
                            SharedFunctionInfo* shared) override {}
 
