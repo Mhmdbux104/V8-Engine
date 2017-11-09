@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "967bae6f_07c22d9e",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-09T16:24:31Z",
+      "side": 1,
+      "message": "This simply iterates the heap and logs all maps, right? Even ones for which we already logged?\n\nYou can get the newly allocated maps here in fairly easily. Take a look at Deserializer\u003cAllocatorT\u003e::Rehash() for an example.\n\nThis should also be done for the startup snapshot? Or are context-independent maps not interesting?",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "7acd0152ed5e0181e14a578104310c2413ce0d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
