@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c830c8c_4804ad57",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3640,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-09T12:58:35Z",
+      "side": 1,
+      "message": "This seems wrong. We can rehash descriptor arrays of any size. This size condition is already in NeedsRehashing, and that should suffice.\n\nLet\u0027s just return IsDescriptorArrayTemplate()",
+      "range": {
+        "startLine": 3640,
+        "startChar": 15,
+        "endLine": 3640,
+        "endChar": 30
+      },
+      "revId": "43b1e58158df780a40de674c1c3e61113ef48eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
