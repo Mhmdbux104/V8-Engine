@@ -22,6 +22,30 @@
       "revId": "c0bcb258be5c8521024baeda9cd4bfeab22709c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b99dabd_2e6478f1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-09T08:16:28Z",
+      "side": 1,
+      "message": "+1 on having \"something\" at the field declaration. Even if it is just a hint to look at this comment. I usually look at the decl instead of grepping for all the uses.",
+      "parentUuid": "41421d59_958db5dc",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 67
+      },
+      "revId": "c0bcb258be5c8521024baeda9cd4bfeab22709c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
