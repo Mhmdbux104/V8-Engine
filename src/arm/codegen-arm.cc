@@ -170,7 +170,7 @@ MemCopyUint8Function CreateMemCopyUint8Function(Isolate* isolate,
   DCHECK(!RelocInfo::RequiresRelocation(isolate, desc));
 
   Assembler::FlushICache(isolate, buffer, allocated);
-  base::OS::SetReadAndExecutable(buffer, allocated);
+  CHECK(base::OS::SetReadAndExecutable(buffer, allocated));
   return FUNCTION_CAST<MemCopyUint8Function>(buffer);
 #endif
 }
@@ -260,7 +260,7 @@ MemCopyUint16Uint8Function CreateMemCopyUint16Uint8Function(
   masm.GetCode(isolate, &desc);
 
   Assembler::FlushICache(isolate, buffer, allocated);
-  base::OS::SetReadAndExecutable(buffer, allocated);
+  CHECK(base::OS::SetReadAndExecutable(buffer, allocated));
 
   return FUNCTION_CAST<MemCopyUint16Uint8Function>(buffer);
 #endif
