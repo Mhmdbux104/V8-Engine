@@ -498,10 +498,9 @@ bool CounterMap::Match(void* key1, void* key2) {
   return strcmp(name1, name2) == 0;
 }
 
-
-ScriptCompiler::CachedData* CompileForCachedData(
-    Local<String> source, Local<Value> name,
-    ScriptCompiler::CompileOptions compile_options) {
+ScriptCompiler::CachedData* Shell::CompileForCachedData(Local<String> source,
+                                                        Local<Value> name) {
+  ScriptCompiler::CompileOptions compile_options = options.compile_options;
   int source_length = source->Length();
   uint16_t* source_buffer = new uint16_t[source_length];
   source->Write(source_buffer, 0, source_length);
@@ -523,10 +522,10 @@ ScriptCompiler::CachedData* CompileForCachedData(
   temp_isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
   ScriptCompiler::CachedData* result = nullptr;
+
   {
     Isolate::Scope isolate_scope(temp_isolate);
     HandleScope handle_scope(temp_isolate);
-    Context::Scope context_scope(Context::New(temp_isolate));
     Local<String> source_copy =
         v8::String::NewFromTwoByte(temp_isolate, source_buffer,
                                    v8::NewStringType::kNormal, source_length)
@@ -541,15 +540,35 @@ ScriptCompiler::CachedData* CompileForCachedData(
       name_copy = v8::Undefined(temp_isolate);
     }
     ScriptCompiler::Source script_source(source_copy, ScriptOrigin(name_copy));
-    if (!ScriptCompiler::CompileUnboundScript(temp_isolate, &script_source,
-                                              compile_options)
-             .IsEmpty() &&
-        script_source.GetCachedData()) {
-      int length = script_source.GetCachedData()->length;
-      uint8_t* cache = new uint8_t[length];
-      memcpy(cache, script_source.GetCachedData()->data, length);
-      result = new ScriptCompiler::CachedData(
-          cache, length, ScriptCompiler::CachedData::BufferOwned);
+
+    if (options.execute_before_caching) {
+      PerIsolateData data(temp_isolate);
+      Local<Context> context = Shell::CreateEvaluationContext(temp_isolate);
+      Context::Scope context_scope(context);
+      MaybeLocal<UnboundScript> maybe_compiled =
+          ScriptCompiler::CompileUnboundScript(temp_isolate, &script_source,
+                                               compile_options);
+      Local<UnboundScript> compiled;
+      if (maybe_compiled.ToLocal(&compiled)) {
+        MaybeLocal<Value> maybe_result =
+            compiled->BindToCurrentContext()->Run(context);
+        if (Shell::EmptyMessageQueues(temp_isolate) &&
+            !maybe_result.IsEmpty()) {
+          result = ScriptCompiler::CreateCodeCache(compiled, source_copy);
+        }
+      }
+    } else {
+      Context::Scope context_scope(Context::New(temp_isolate));
+      if (!ScriptCompiler::CompileUnboundScript(temp_isolate, &script_source,
+                                                compile_options)
+               .IsEmpty() &&
+          script_source.GetCachedData()) {
+        int length = script_source.GetCachedData()->length;
+        uint8_t* cache = new uint8_t[length];
+        memcpy(cache, script_source.GetCachedData()->data, length);
+        result = new ScriptCompiler::CachedData(
+            cache, length, ScriptCompiler::CachedData::BufferOwned);
+      }
     }
   }
   temp_isolate->Dispose();
@@ -560,9 +579,9 @@ ScriptCompiler::CachedData* CompileForCachedData(
 
 
 // Compile a string within the current v8 context.
-MaybeLocal<Script> Shell::CompileString(
-    Isolate* isolate, Local<String> source, Local<Value> name,
-    ScriptCompiler::CompileOptions compile_options) {
+MaybeLocal<Script> Shell::CompileString(Isolate* isolate, Local<String> source,
+                                        Local<Value> name) {
+  ScriptCompiler::CompileOptions compile_options = options.compile_options;
   Local<Context> context(isolate->GetCurrentContext());
   ScriptOrigin origin(name);
   if (compile_options == ScriptCompiler::kNoCompileOptions) {
@@ -570,8 +589,7 @@ MaybeLocal<Script> Shell::CompileString(
     return ScriptCompiler::Compile(context, &script_source, compile_options);
   }
 
-  ScriptCompiler::CachedData* data =
-      CompileForCachedData(source, name, compile_options);
+  ScriptCompiler::CachedData* data = CompileForCachedData(source, name);
   ScriptCompiler::Source cached_source(source, origin, data);
   if (compile_options == ScriptCompiler::kProduceCodeCache) {
     compile_options = ScriptCompiler::kConsumeCodeCache;
@@ -604,8 +622,7 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
         Local<Context>::New(isolate, data->realms_[data->realm_current_]);
     Context::Scope context_scope(realm);
     Local<Script> script;
-    if (!Shell::CompileString(isolate, source, name, options.compile_options)
-             .ToLocal(&script)) {
+    if (!Shell::CompileString(isolate, source, name).ToLocal(&script)) {
       // Print errors that happened during compilation.
       if (report_exceptions) ReportException(isolate, &try_catch);
       return false;
@@ -2778,6 +2795,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
         options.compile_options = v8::ScriptCompiler::kProduceParserCache;
       } else if (strncmp(value, "=none", 6) == 0) {
         options.compile_options = v8::ScriptCompiler::kNoCompileOptions;
+      } else if (strncmp(value, "=deferred", 10) == 0) {
+        options.compile_options = v8::ScriptCompiler::kProduceCodeCache;
+        options.execute_before_caching = true;
       } else {
         printf("Unknown option to --cache.\n");
         return false;
