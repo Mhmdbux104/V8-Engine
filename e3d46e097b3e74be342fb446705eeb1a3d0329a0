@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a6929942_08785b9a",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-09T16:04:44Z",
+      "side": 1,
+      "message": "This was the path I was going down initially; with trying to be clever about storing source ranges initially on the BinaryOperation, and then trying to roll them into a NaryOperation once the chaining behavior began:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/754564/1/src/parsing/parser.cc#310\n\nMy concern was that it felt like logic was getting fairly complicated...\n\nWe later realized we don\u0027t need to actually store coverage for both the left and right side of the binary operation, so for both the Binary and Nary operation we just need to record a source-range for each new element observed -- If you have any thoughts Jakob about how we could keep the relative simplicity we\u0027ve landed on without storing Expression source-ranges? \n\nIs this a deal breaker for you Ross?",
+      "parentUuid": "c57ae886_6155278d",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "810f5ceb_5b87eb4f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 8
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I think it\u0027s needed because slots is an empty array otherwise.",
       "parentUuid": "810f5ceb_5b87eb4f",
+      "range": {
+        "startLine": 4077,
+        "startChar": 4,
+        "endLine": 4077,
+        "endChar": 45
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b17bf91_21c183d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-09T16:04:44Z",
+      "side": 1,
+      "message": "would it be more straightforward if we switched back to:\n\nif (!slots.empty()) {\n\n}\n\nI think that this has the added advantage that I could better address your suggestion below",
+      "parentUuid": "8ef639be_a0f1fd1e",
       "range": {
         "startLine": 4077,
         "startChar": 4,
