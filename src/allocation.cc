@@ -129,9 +129,7 @@ VirtualMemory::VirtualMemory(size_t size, void* hint, size_t alignment)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    bool result = base::OS::ReleaseRegion(address(), size());
-    DCHECK(result);
-    USE(result);
+    Release();
   }
 }
 
@@ -151,9 +149,11 @@ bool VirtualMemory::Uncommit(void* address, size_t size) {
 }
 
 bool VirtualMemory::Guard(void* address) {
-  CHECK(InVM(address, base::OS::CommitPageSize()));
-  base::OS::Guard(address, base::OS::CommitPageSize());
-  return true;
+  size_t page_size = base::OS::CommitPageSize();
+  CHECK(InVM(address, page_size));
+  bool result = base::OS::SetPermissions(address, page_size,
+                                         base::OS::MemoryPermission::kNoAccess);
+  return result;
 }
 
 size_t VirtualMemory::ReleasePartial(void* free_start) {
@@ -185,9 +185,7 @@ void VirtualMemory::Release() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-  bool result = base::OS::ReleaseRegion(address, size);
-  USE(result);
-  DCHECK(result);
+  CHECK(base::OS::Free(address, size));
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {
@@ -221,6 +219,7 @@ bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
   V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
   VirtualMemory second_try(size, hint, alignment);
   result->TakeControl(&second_try);
+  DCHECK(result->IsReserved());
   return result->IsReserved();
 }
 
