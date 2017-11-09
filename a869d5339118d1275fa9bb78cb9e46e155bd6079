@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "118f764f_d53403ab",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T17:35:58Z",
+      "side": 1,
+      "message": "Could you move this inside the scope below so that the args RegisterList can be freed once it\u0027s no longer used, and just use a new register for saving the class constructor (as below, the register optimizer should optimize away register moves, and this should give smaller frame size with less registers allocated at once.\n\nAs an aside - there is never any point putting a RegisterAllocationScope on the outer scope of a expression visitor function since we always open a new register allocation scope when visiting a new expression, so the registers will be freed at the same point (after the expression is visited) in either case.",
+      "range": {
+        "startLine": 1782,
+        "startChar": 2,
+        "endLine": 1782,
+        "endChar": 47
+      },
+      "revId": "a869d5339118d1275fa9bb78cb9e46e155bd6079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8618ea_baf92be4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T17:35:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer we didn\u0027t do this - could you instead just save the value in a register and reload it into the accumulator at the end of the function unconditionally - the bytecode register optimizer should get rid of these load / stores automatically if nothing touches the accumulator between these two points anyway.",
+      "range": {
+        "startLine": 1844,
+        "startChar": 2,
+        "endLine": 1844,
+        "endChar": 47
+      },
+      "revId": "a869d5339118d1275fa9bb78cb9e46e155bd6079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
