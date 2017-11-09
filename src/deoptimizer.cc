@@ -27,11 +27,7 @@ static MemoryChunk* AllocateCodeChunk(MemoryAllocator* allocator) {
   MemoryChunk* chunk = allocator->AllocateChunk(
       Deoptimizer::GetMaxDeoptTableSize(), MemoryAllocator::GetCommitPageSize(),
       EXECUTABLE, nullptr);
-  if (FLAG_write_protect_code_memory) {
-    // TODO(hpayer): Ensure code memory chunk allocation gives us rx by default.
-    chunk->SetReadAndWritable();
-    chunk->SetReadAndExecutable();
-  }
+  chunk->SetReadAndExecutable();
   return chunk;
 }
 

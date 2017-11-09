@@ -412,9 +412,8 @@ bool MemoryAllocator::CanFreeMemoryChunk(MemoryChunk* chunk) {
          !mc->sweeper().sweeping_in_progress();
 }
 
-bool MemoryAllocator::CommitMemory(Address base, size_t size,
-                                   Executability executable) {
-  if (!base::OS::CommitRegion(base, size, executable == EXECUTABLE)) {
+bool MemoryAllocator::CommitMemory(Address base, size_t size) {
+  if (!base::OS::CommitRegion(base, size)) {
     return false;
   }
   UpdateAllocatedSpaceLimits(base, base + size);
@@ -535,14 +534,9 @@ void MemoryChunk::SetReadAndExecutable() {
   // Decrementing the write_unprotect_counter_ and changing the page
   // protection mode has to be atomic.
   base::LockGuard<base::Mutex> guard(page_protection_change_mutex_);
-  if (write_unprotect_counter_ == 0) {
-    // This is a corner case that may happen when we have a
-    // CodeSpaceMemoryModificationScope open and this page was newly
-    // added.
-    return;
-  }
+  // The write_unprotect_counter_ can be zero if a page was newly added.
   write_unprotect_counter_--;
-  DCHECK_LE(write_unprotect_counter_, 2);
+  DCHECK_LE(write_unprotect_counter_, 1);
   if (write_unprotect_counter_ == 0) {
     Address protect_start =
         address() + MemoryAllocator::CodePageAreaStartOffset();
@@ -724,8 +718,7 @@ bool MemoryChunk::CommitArea(size_t requested) {
     if (reservation_.IsReserved()) {
       Executability executable =
           IsFlagSet(IS_EXECUTABLE) ? EXECUTABLE : NOT_EXECUTABLE;
-      if (!heap()->memory_allocator()->CommitMemory(start, length,
-                                                    executable)) {
+      if (!heap()->memory_allocator()->CommitMemory(start, length)) {
         return false;
       }
     } else {
