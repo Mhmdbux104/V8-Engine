@@ -701,6 +701,11 @@ class MemoryChunk {
   // If Value() == 0 => The memory is read and executable.
   // If Value() >= 1 => The Memory is read and writable (and maybe executable).
   // The maximum value can right now only be 3.
+  // The value is initialized with 1 when the MemmoryChunk is initialized after
+  // allocation since MemoryChunks are allocated rw based on the assumption that
+  // they will be used immediatelly for an object allocation. The caller that
+  // triggers the page allocation is responsible to make the MemoryChunk rx
+  // and decrement the counter.
   uintptr_t write_unprotect_counter_;
 
   // Byte allocated on the page, which includes all objects on the page
