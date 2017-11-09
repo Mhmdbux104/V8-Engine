@@ -25,10 +25,10 @@ void* OS::Allocate(const size_t requested, size_t* allocated,
 }
 
 // static
-void OS::Guard(void* address, size_t size) {
-  CHECK_EQ(ZX_OK, zx_vmar_protect(zx_vmar_root_self(),
+bool OS::Guard(void* address, size_t size) {
+  return ZX_OK == zx_vmar_protect(zx_vmar_root_self(),
                                   reinterpret_cast<uintptr_t>(address), size,
-                                  0 /*no permissions*/));
+                                  0 /*no permissions*/);
 }
 
 // static
