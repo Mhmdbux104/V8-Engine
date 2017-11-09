@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10e03f2e_d7d14ba4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-09T13:44:25Z",
+      "side": 1,
+      "message": "If you\u0027re wondering, this offers up to a 2x gain. Unfortunately, the previous Map/Set allocate table doesn\u0027t take initial size as a consideration so no gains here.  This could be done in a follow up.\n\nPerf results comparing estimate vs no estimate: https://github.com/peterwmwong/v8-perf/blob/master/weakcollection-constructor/README-fastpath-compare-estimate-size.md",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10c2982b_e216443d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-09T13:44:25Z",
+      "side": 1,
+      "message": "If you\u0027re wondering about the gains the above fast paths provide, it\u0027s pretty significant (up to 3.8x)\nhttps://github.com/peterwmwong/v8-perf/blob/master/weakcollection-constructor/README-fastpath-noLoadKeyValueFastPath.md",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
