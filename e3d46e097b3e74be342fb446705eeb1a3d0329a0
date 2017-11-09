@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f40ae6d_e7e5bb0b",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on adding Expression source ranges just for use by the sub-expressions in BinaryOperation and NaryOperation nodes. Would there be anyway to associate the source ranges with BinaryOperation / NaryOperation instead. I realise this would be tricky for NaryOperation - maybe jgruber has thoughts?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810f5ceb_5b87eb4f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "No need for any of the \"if (block_coverage_builder_)\" since BuildIncrementBlockCoverageCounterIfEnabled does this internally (here and below).",
+      "range": {
+        "startLine": 4077,
+        "startChar": 4,
+        "endLine": 4077,
+        "endChar": 45
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5881880a_b4209305",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4078,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "Could we move this into the end of VisitLogicalTestSubExpression (so that the block coverage for the next expression is incremented at the end of visiting the previous expression) - this would reduce the number of places we increment block coverage since we wouldn\u0027t need to increment separately below (l:4084-4087) or in VisitLogicalTest since it would all be covered by calls to VisitLogicalTestSubExpression",
+      "range": {
+        "startLine": 4078,
+        "startChar": 6,
+        "endLine": 4078,
+        "endChar": 49
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e0f13d_c38b688c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4124,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "right_coverage_slot (thoughout, inluding parameters and in bytecode-generator.h)",
+      "range": {
+        "startLine": 4124,
+        "startChar": 6,
+        "endLine": 4124,
+        "endChar": 16
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4419d6_5c6be8d8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4151,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "coverage_slots (thoughout, inluding parameters and in bytecode-generator.h)",
+      "range": {
+        "startLine": 4151,
+        "startChar": 19,
+        "endLine": 4151,
+        "endChar": 24
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801ea5e0_1f031d1b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4166,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "Same comment as VisitLogicalTestSubExpression - if we move this into the end of VisitLogical[And/Or]SubExpression  this would reduce the number of places we increment block coverage to single bottlenecks in VisitLogical[And/Or]Expression and VisitLogicalTestSubExpression with the above comment.",
+      "range": {
+        "startLine": 4166,
+        "startChar": 8,
+        "endLine": 4166,
+        "endChar": 51
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acdf7dce_a9630489",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4230,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-09T12:28:56Z",
+      "side": 1,
+      "message": "Same comment as VisitLogicalOrSubExpression",
+      "range": {
+        "startLine": 4228,
+        "startChar": 6,
+        "endLine": 4230,
+        "endChar": 7
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
