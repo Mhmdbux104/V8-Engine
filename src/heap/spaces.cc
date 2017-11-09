@@ -443,7 +443,7 @@ void MemoryAllocator::FreeMemory(Address base, size_t size,
     code_range()->FreeRawMemory(base, size);
   } else {
     DCHECK(executable == NOT_EXECUTABLE || !code_range()->valid());
-    bool result = base::OS::ReleaseRegion(base, size);
+    bool result = base::OS::Free(base, size);
     USE(result);
     DCHECK(result);
   }
@@ -540,7 +540,8 @@ void MemoryChunk::SetReadAndExecutable() {
         address() + MemoryAllocator::CodePageAreaStartOffset();
     DCHECK(
         IsAddressAligned(protect_start, MemoryAllocator::GetCommitPageSize()));
-    base::OS::SetReadAndExecutable(protect_start, area_size());
+    CHECK(base::OS::SetPermissions(protect_start, area_size(),
+                                   base::OS::MemoryPermission::kReadExecute));
   }
 }
 
@@ -557,7 +558,8 @@ void MemoryChunk::SetReadAndWritable() {
         address() + MemoryAllocator::CodePageAreaStartOffset();
     DCHECK(IsAddressAligned(unprotect_start,
                             MemoryAllocator::GetCommitPageSize()));
-    base::OS::SetReadAndWritable(unprotect_start, area_size(), false);
+    CHECK(base::OS::SetPermissions(unprotect_start, area_size(),
+                                   base::OS::MemoryPermission::kReadWrite));
   }
 }
 
@@ -573,7 +575,9 @@ void MemoryChunk::SetReadWriteAndExecutable() {
       address() + MemoryAllocator::CodePageAreaStartOffset();
   DCHECK(
       IsAddressAligned(unprotect_start, MemoryAllocator::GetCommitPageSize()));
-  base::OS::SetReadWriteAndExecutable(unprotect_start, area_size());
+  CHECK(
+      base::OS::SetPermissions(unprotect_start, area_size(),
+                               base::OS::MemoryPermission::kReadWriteExecute));
 }
 
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,

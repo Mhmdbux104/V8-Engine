@@ -129,9 +129,7 @@ VirtualMemory::VirtualMemory(size_t size, void* hint, size_t alignment)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    bool result = base::OS::ReleaseRegion(address(), size());
-    DCHECK(result);
-    USE(result);
+    Release();
   }
 }
 
@@ -152,8 +150,9 @@ bool VirtualMemory::Uncommit(void* address, size_t size) {
 
 bool VirtualMemory::Guard(void* address) {
   CHECK(InVM(address, base::OS::CommitPageSize()));
-  base::OS::Guard(address, base::OS::CommitPageSize());
-  return true;
+  bool result = base::OS::SetPermissions(address, base::OS::CommitPageSize(),
+                                         base::OS::MemoryPermission::kNoAccess);
+  return result;
 }
 
 size_t VirtualMemory::ReleasePartial(void* free_start) {
@@ -185,7 +184,7 @@ void VirtualMemory::Release() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-  bool result = base::OS::ReleaseRegion(address, size);
+  bool result = base::OS::Free(address, size);
   USE(result);
   DCHECK(result);
 }
