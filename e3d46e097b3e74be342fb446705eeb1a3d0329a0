@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c57ae886_6155278d",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-09T14:34:05Z",
+      "side": 1,
+      "message": "I don\u0027t have any good suggestions.. If we use Binary/NaryOperation ranges, we have to handle the Binary-\u003eNary conversion manually and add some complexity there. No strong opinion either way.",
+      "parentUuid": "2f40ae6d_e7e5bb0b",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "810f5ceb_5b87eb4f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-09T12:28:56Z",
       "side": 1,
       "message": "No need for any of the \"if (block_coverage_builder_)\" since BuildIncrementBlockCoverageCounterIfEnabled does this internally (here and below).",
+      "range": {
+        "startLine": 4077,
+        "startChar": 4,
+        "endLine": 4077,
+        "endChar": 45
+      },
+      "revId": "e3d46e097b3e74be342fb446705eeb1a3d0329a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef639be_a0f1fd1e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-09T14:34:05Z",
+      "side": 1,
+      "message": "I think it\u0027s needed because slots is an empty array otherwise.",
+      "parentUuid": "810f5ceb_5b87eb4f",
       "range": {
         "startLine": 4077,
         "startChar": 4,
