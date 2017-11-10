@@ -71,6 +71,28 @@ void LocalArrayBufferTracker::Free(Callback should_free) {
   retained_size_ = new_retained_size;
 }
 
+void LocalArrayBufferTracker::PrepareToFreeAll() {
+  std::vector<ArrayBufferAllocation>* backing_stores_to_free =
+      new std::vector<ArrayBufferAllocation>();
+
+  for (JSArrayBuffer* buffer : array_buffers_) {
+    backing_stores_to_free->emplace_back(buffer->allocation_base(),
+                                         buffer->allocation_length(),
+                                         buffer->allocation_mode());
+  }
+  // We freed all the buffers.
+  heap_->update_external_memory_concurrently_freed(
+      static_cast<intptr_t>(retained_size_));
+  retained_size_ = 0;
+
+  array_buffers_.clear();
+
+  // Pass the backing stores that need to be freed to the main thread for later
+  // distribution.
+  // Heap takes ownership of this pointer.
+  heap_->AddABTAllocations(backing_stores_to_free);
+}
+
 template <typename MarkingState>
 void ArrayBufferTracker::FreeDead(Page* page, MarkingState* marking_state) {
   // Callers need to ensure having the page lock.
