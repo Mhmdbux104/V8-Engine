@@ -19,14 +19,20 @@ class Map;
 // index it was originally generated from.
 class FieldIndex final {
  public:
+  enum PropertyType { kTagged, kDouble, kWord32 };
+
   FieldIndex() : bit_field_(0) {}
 
   static FieldIndex ForPropertyIndex(const Map* map, int index,
-                                     bool is_double = false);
-  static FieldIndex ForInObjectOffset(int offset, const Map* map = nullptr);
+                                     PropertyType type = kTagged);
+  static FieldIndex ForInObjectOffset(int offset, PropertyType type,
+                                      const Map* map = nullptr);
   static FieldIndex ForDescriptor(const Map* map, int descriptor_index);
   static FieldIndex ForLoadByFieldIndex(const Map* map, int index);
-  static FieldIndex FromFieldAccessStubKey(int key);
+
+  static PropertyType FieldEncoding(Representation representation) {
+    return representation.IsDouble() ? kDouble : kTagged;
+  }
 
   int GetLoadByFieldIndex() const;
 
@@ -37,16 +43,15 @@ class FieldIndex final {
   bool is_hidden_field() const { return IsHiddenField::decode(bit_field_); }
 
   bool is_double() const {
-    return IsDoubleBits::decode(bit_field_);
+    return PropertyTypeBits::decode(bit_field_) == kDouble;
   }
 
-  int offset() const {
-    return index() * kPointerSize;
-  }
+  int offset() const { return OffsetBits::decode(bit_field_); }
 
   // Zero-indexed from beginning of the object.
   int index() const {
-    return IndexBits::decode(bit_field_);
+    DCHECK_EQ(0, offset() % kPointerSize);
+    return offset() / kPointerSize;
   }
 
   int outobject_array_index() const {
@@ -66,8 +71,8 @@ class FieldIndex final {
   }
 
   int GetFieldAccessStubKey() const {
-    return bit_field_ &
-        (IsInObjectBits::kMask | IsDoubleBits::kMask | IndexBits::kMask);
+    return bit_field_ & (IsInObjectBits::kMask | PropertyTypeBits::kMask |
+                         OffsetBits::kMask);
   }
 
   bool operator==(FieldIndex const& other) const {
@@ -76,42 +81,42 @@ class FieldIndex final {
   bool operator!=(FieldIndex const& other) const { return !(*this == other); }
 
  private:
-  FieldIndex(bool is_inobject, int local_index, bool is_double,
+  FieldIndex(bool is_inobject, int offset, PropertyType type,
              int inobject_properties, int first_inobject_property_offset,
              bool is_hidden = false) {
     DCHECK_EQ(first_inobject_property_offset & (kPointerSize - 1), 0);
     bit_field_ = IsInObjectBits::encode(is_inobject) |
-      IsDoubleBits::encode(is_double) |
-      FirstInobjectPropertyOffsetBits::encode(first_inobject_property_offset) |
-      IsHiddenField::encode(is_hidden) |
-      IndexBits::encode(local_index) |
-      InObjectPropertyBits::encode(inobject_properties);
+                 PropertyTypeBits::encode(type) |
+                 FirstInobjectPropertyOffsetBits::encode(
+                     first_inobject_property_offset) |
+                 IsHiddenField::encode(is_hidden) | OffsetBits::encode(offset) |
+                 InObjectPropertyBits::encode(inobject_properties);
   }
-
-  explicit FieldIndex(int bit_field) : bit_field_(bit_field) {}
 
   int first_inobject_property_offset() const {
     DCHECK(!is_hidden_field());
     return FirstInobjectPropertyOffsetBits::decode(bit_field_);
   }
 
-  static const int kIndexBitsSize = kDescriptorIndexBitCount + 1;
+  static const int kOffsetBitsSize =
+      (kDescriptorIndexBitCount + 1 + kPointerSizeLog2);
 
   // Index from beginning of object.
-  class IndexBits: public BitField<int, 0, kIndexBitsSize> {};
-  class IsInObjectBits: public BitField<bool, IndexBits::kNext, 1> {};
-  class IsDoubleBits: public BitField<bool, IsInObjectBits::kNext, 1> {};
+  class OffsetBits : public BitField64<int, 0, kOffsetBitsSize> {};
+  class IsInObjectBits : public BitField64<bool, OffsetBits::kNext, 1> {};
+  class PropertyTypeBits
+      : public BitField64<PropertyType, IsInObjectBits::kNext, 2> {};
   // Number of inobject properties.
-  class InObjectPropertyBits
-      : public BitField<int, IsDoubleBits::kNext, kDescriptorIndexBitCount> {};
+  class InObjectPropertyBits : public BitField64<int, PropertyTypeBits::kNext,
+                                                 kDescriptorIndexBitCount> {};
   // Offset of first inobject property from beginning of object.
   class FirstInobjectPropertyOffsetBits
-      : public BitField<int, InObjectPropertyBits::kNext, 7> {};
+      : public BitField64<int, InObjectPropertyBits::kNext, 7> {};
   class IsHiddenField
-      : public BitField<bool, FirstInobjectPropertyOffsetBits::kNext, 1> {};
-  STATIC_ASSERT(IsHiddenField::kNext <= 32);
+      : public BitField64<bool, FirstInobjectPropertyOffsetBits::kNext, 1> {};
+  STATIC_ASSERT(IsHiddenField::kNext <= 64);
 
-  int bit_field_;
+  uint64_t bit_field_;
 };
 
 }  // namespace internal
