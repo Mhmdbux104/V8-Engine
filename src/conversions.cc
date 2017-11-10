@@ -184,10 +184,23 @@ class StringToIntHelper {
     DCHECK(subject->IsFlat());
   }
 
+  // Used for the StringToBigInt operation.
+  StringToIntHelper(Isolate* isolate, Handle<String> subject)
+      : isolate_(isolate),
+        subject_(subject),
+        allow_binary_and_octal_prefixes_(true),
+        allow_trailing_junk_(false) {
+    DCHECK(subject->IsFlat());
+  }
+
   // Used for parsing BigInt literals, where the input is a Zone-allocated
   // buffer of one-byte digits, along with an optional radix prefix.
   StringToIntHelper(Isolate* isolate, const uint8_t* subject, int length)
-      : isolate_(isolate), raw_one_byte_subject_(subject), length_(length) {}
+      : isolate_(isolate),
+        raw_one_byte_subject_(subject),
+        length_(length),
+        allow_binary_and_octal_prefixes_(true),
+        allow_trailing_junk_(false) {}
   virtual ~StringToIntHelper() {}
 
  protected:
@@ -220,21 +233,16 @@ class StringToIntHelper {
   // Subclasses get access to internal state:
   enum State { kRunning, kError, kJunk, kEmpty, kZero, kDone };
 
+  enum class Sign { kNegative, kPositive, kNone };
+
   Isolate* isolate() { return isolate_; }
   int radix() { return radix_; }
   int cursor() { return cursor_; }
   int length() { return length_; }
-  bool negative() { return negative_; }
+  bool negative() { return sign_ == Sign::kNegative; }
+  Sign sign() { return sign_; }
   State state() { return state_; }
   void set_state(State state) { state_ = state; }
-
-  bool AllowOctalRadixPrefix() const {
-    return raw_one_byte_subject_ != nullptr;
-  }
-
-  bool AllowBinaryRadixPrefix() const {
-    return raw_one_byte_subject_ != nullptr;
-  }
 
  private:
   template <class Char>
@@ -248,8 +256,10 @@ class StringToIntHelper {
   int radix_ = 0;
   int cursor_ = 0;
   int length_ = 0;
-  bool negative_ = false;
+  Sign sign_ = Sign::kNone;
   bool leading_zero_ = false;
+  bool allow_binary_and_octal_prefixes_ = false;
+  bool allow_trailing_junk_ = true;
   State state_ = kRunning;
 };
 
@@ -300,12 +310,13 @@ void StringToIntHelper::DetectRadixInternal(Char current, int length) {
     if (current == end) {
       return set_state(kJunk);
     }
+    sign_ = Sign::kPositive;
   } else if (*current == '-') {
     ++current;
     if (current == end) {
       return set_state(kJunk);
     }
-    negative_ = true;
+    sign_ = Sign::kNegative;
   }
 
   if (radix_ == 0) {
@@ -318,12 +329,12 @@ void StringToIntHelper::DetectRadixInternal(Char current, int length) {
         radix_ = 16;
         ++current;
         if (current == end) return set_state(kJunk);
-      } else if (AllowOctalRadixPrefix() &&
+      } else if (allow_binary_and_octal_prefixes_ &&
                  (*current == 'o' || *current == 'O')) {
         radix_ = 8;
         ++current;
         DCHECK(current != end);
-      } else if (AllowBinaryRadixPrefix() &&
+      } else if (allow_binary_and_octal_prefixes_ &&
                  (*current == 'b' || *current == 'B')) {
         radix_ = 2;
         ++current;
@@ -419,6 +430,11 @@ void StringToIntHelper::ParseInternal(Char start) {
     // Update the value and skip the part in the string.
     ResultMultiplyAdd(multiplier, part);
   } while (!done);
+
+  if (!allow_trailing_junk_ &&
+      AdvanceToNonspace(isolate_->unicode_cache(), &current, end)) {
+    return set_state(kJunk);
+  }
 
   return set_state(kDone);
 }
@@ -842,12 +858,16 @@ class BigIntParseIntHelper : public StringToIntHelper {
   enum class EmptyStringResult { kSyntaxError, kZero, kUnreachable };
 
   // Used for BigInt.parseInt API, where the input is a Heap-allocated String.
-  BigIntParseIntHelper(Isolate* isolate, Handle<String> string, int radix,
-                       EmptyStringResult empty_string_result,
-                       ShouldThrow should_throw)
+  BigIntParseIntHelper(Isolate* isolate, Handle<String> string, int radix)
       : StringToIntHelper(isolate, string, radix),
-        empty_string_result_(empty_string_result),
-        should_throw_(should_throw) {}
+        empty_string_result_(EmptyStringResult::kSyntaxError),
+        should_throw_(kThrowOnError) {}
+
+  // Used for StringToBigInt operation (BigInt constructor and == operator).
+  BigIntParseIntHelper(Isolate* isolate, Handle<String> string)
+      : StringToIntHelper(isolate, string),
+        empty_string_result_(EmptyStringResult::kZero),
+        should_throw_(kDontThrow) {}
 
   // Used for parsing BigInt literals, where the input is a buffer of
   // one-byte ASCII digits, along with an optional radix prefix.
@@ -858,6 +878,13 @@ class BigIntParseIntHelper : public StringToIntHelper {
 
   MaybeHandle<BigInt> GetResult() {
     ParseInt();
+    // For StringToBigInt, only decimal numbers may include a sign.
+    //
+    // TODO(adamk): Use something better than should_throw_ as the marker
+    // that we want the StringToBigInt behavior here.
+    if (should_throw_ == kDontThrow && sign() != Sign::kNone && radix() != 10) {
+      return MaybeHandle<BigInt>();
+    }
     if (state() == kEmpty) {
       if (empty_string_result_ == EmptyStringResult::kSyntaxError) {
         set_state(kJunk);
@@ -921,16 +948,12 @@ class BigIntParseIntHelper : public StringToIntHelper {
 
 MaybeHandle<BigInt> BigIntParseInt(Isolate* isolate, Handle<String> string,
                                    int radix) {
-  BigIntParseIntHelper helper(
-      isolate, string, radix,
-      BigIntParseIntHelper::EmptyStringResult::kSyntaxError, kThrowOnError);
+  BigIntParseIntHelper helper(isolate, string, radix);
   return helper.GetResult();
 }
 
 MaybeHandle<BigInt> StringToBigInt(Isolate* isolate, Handle<String> string) {
-  BigIntParseIntHelper helper(isolate, string, 10,
-                              BigIntParseIntHelper::EmptyStringResult::kZero,
-                              kDontThrow);
+  BigIntParseIntHelper helper(isolate, string);
   return helper.GetResult();
 }
 
