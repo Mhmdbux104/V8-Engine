@@ -50,10 +50,10 @@ void UpdateHandlerDataCodePointer(int index, void* base);
 /// UpdateHandlerDataCodePointer and ReleaseHandlerData, or -1 on failure.
 int RegisterHandlerData(void* base, size_t size,
                         size_t num_protected_instructions,
-                        ProtectedInstructionData* protected_instructions);
+                        const ProtectedInstructionData* protected_instructions);
 
 /// Removes the data from the master list and frees any memory, if necessary.
-void ReleaseHandlerData(int index);
+void ReleaseHandlerData(size_t index);
 
 #if V8_OS_WIN
 #define THREAD_LOCAL __declspec(thread)

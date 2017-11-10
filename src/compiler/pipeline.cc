@@ -912,6 +912,9 @@ class PipelineWasmCompilationJob final : public CompilationJob {
 
  private:
   size_t AllocatedMemory() const override;
+  CodeGenerator* code_generator() const override {
+    return pipeline_.data_->code_generator();
+  }
 
   // Temporary regression check while we get the wasm code off the GC heap, and
   // until we decontextualize wasm code.
@@ -1009,7 +1012,8 @@ void PipelineWasmCompilationJob::ValidateImmovableEmbeddedObjects() const {
         target->IsSmi() || Heap::IsImmovable(HeapObject::cast(target));
     bool is_wasm = target->IsCode() &&
                    (Code::cast(target)->kind() == Code::WASM_FUNCTION ||
-                    Code::cast(target)->kind() == Code::WASM_TO_JS_FUNCTION);
+                    Code::cast(target)->kind() == Code::WASM_TO_JS_FUNCTION ||
+                    Code::cast(target)->kind() == Code::WASM_TO_WASM_FUNCTION);
     bool is_allowed_stub = false;
     if (target->IsCode()) {
       Code* code = Code::cast(target);
@@ -1748,6 +1752,7 @@ struct VerifyGraphPhase {
     switch (data->info()->code_kind()) {
       case Code::WASM_FUNCTION:
       case Code::WASM_TO_JS_FUNCTION:
+      case Code::WASM_TO_WASM_FUNCTION:
       case Code::JS_TO_WASM_FUNCTION:
       case Code::WASM_INTERPRETER_ENTRY:
       case Code::C_WASM_ENTRY:
