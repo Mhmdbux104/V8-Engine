@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe5a8141_35fd8bda",
+        "filename": "AUTHORS",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-10T09:51:42Z",
+      "side": 1,
+      "message": "Thanks, CLA check done, too.",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "a037c8730a0e54f590a70d85ecff4e212e648df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
