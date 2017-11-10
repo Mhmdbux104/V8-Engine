@@ -182,6 +182,8 @@ class Module : public Struct {
   // To set status to kErrored, RecordError should be used.
   void SetStatus(Status status);
   void RecordError();
+  static void Reset(Handle<Module> module);
+  static void ResetGraph(Handle<Module> module);
 
 #ifdef DEBUG
   // For --trace-module-status.
