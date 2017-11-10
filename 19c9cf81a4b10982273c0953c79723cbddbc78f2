@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cccc978f_bf1116af",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327535d8_e8c5efb0",
+      "range": {
+        "startLine": 114,
+        "startChar": 46,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95680c3a_2a8e8e1a",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6103a27_4eaad402",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95680c3a_2a8e8e1a",
+      "range": {
+        "startLine": 122,
+        "startChar": 66,
+        "endLine": 122,
+        "endChar": 78
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2ab3756c_35b78816",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a9b597_e82f7f34",
+      "range": {
+        "startLine": 260,
+        "startChar": 26,
+        "endLine": 260,
+        "endChar": 30
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a61ca426_049af143",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb06aa53_3c544059",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a61ca426_049af143",
+      "range": {
+        "startLine": 280,
+        "startChar": 24,
+        "endLine": 280,
+        "endChar": 57
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "28ea68d4_e1b6c012",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec762832_9176a9b9",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 22
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da1ebf66_2d858106",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-11-10T09:20:40Z",
       "side": 1,
       "message": "That\u0027s the correspondent to no deopt points in the deopt fuzzer I guess. If max is 1, isn\u0027t there still a very small fuzzable potential?",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 18
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90989fa1_bd1c2432",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Right, if max is 1.x (x \u003e 0) we still can set flag to 1 and start incremental marking during the execution.",
+      "parentUuid": "da1ebf66_2d858106",
       "range": {
         "startLine": 312,
         "startChar": 7,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e52ec3d6_5601e714",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "From 1 to 14 different stress incremental marking values and 10 stress compaction values, so 10-140 tests from each test, 16970 test cases in total (mjsunit + webkit).\nIf it\u0027s too slow we could get random sample of it.",
+      "parentUuid": "3039d0d0_253d5365",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 52
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "291ff38b_d139d27b",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad271ff_9622854e",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291ff38b_d139d27b",
+      "range": {
+        "startLine": 324,
+        "startChar": 60,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "b6f0b81e_1aa74ac8",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83670a4_73eb9608",
+      "range": {
+        "startLine": 336,
+        "startChar": 42,
+        "endLine": 336,
+        "endChar": 61
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "657bf28b_e270298c",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "b7ef83d2_9d8200ba",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "657bf28b_e270298c",
+      "range": {
+        "startLine": 392,
+        "startChar": 6,
+        "endLine": 392,
+        "endChar": 28
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29c40b3_78d3e759",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -243,6 +483,30 @@
       "writtenOn": "2017-11-10T09:20:40Z",
       "side": 1,
       "message": "Do we print this at every GC?",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 12
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdcf252_5d6c6ea2",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T10:24:33Z",
+      "side": 1,
+      "message": "Even more often, we print it every time we have to decide if we should start incremental marking:\nhttps://cs.chromium.org/chromium/src/v8/src/heap/heap.cc?type\u003dcs\u0026q\u003dkhardlimit\u0026sq\u003dpackage:chromium\u0026l\u003d5319",
+      "parentUuid": "e29c40b3_78d3e759",
       "range": {
         "startLine": 406,
         "startChar": 4,
