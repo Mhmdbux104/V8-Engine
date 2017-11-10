@@ -218,8 +218,7 @@ class InternalEscapableScope : public v8::EscapableHandleScope {
       : v8::EscapableHandleScope(reinterpret_cast<v8::Isolate*>(isolate)) {}
 };
 
-// TODO(jochen): This should be #ifdef DEBUG
-#ifdef V8_CHECK_MICROTASKS_SCOPES_CONSISTENCY
+#ifdef DEBUG
 void CheckMicrotasksScopesConsistency(i::Isolate* isolate) {
   auto handle_scope_implementer = isolate->handle_scope_implementer();
   if (handle_scope_implementer->microtasks_policy() ==
@@ -228,7 +227,7 @@ void CheckMicrotasksScopesConsistency(i::Isolate* isolate) {
            !handle_scope_implementer->DebugMicrotasksScopeDepthIsZero());
   }
 }
-#endif
+#endif  // DEBUG
 
 template <bool do_callback>
 class CallDepthScope {
@@ -258,10 +257,9 @@ class CallDepthScope {
     }
     if (!escaped_) isolate_->handle_scope_implementer()->DecrementCallDepth();
     if (do_callback) isolate_->FireCallCompletedCallback();
-// TODO(jochen): This should be #ifdef DEBUG
-#ifdef V8_CHECK_MICROTASKS_SCOPES_CONSISTENCY
+#ifdef DEBUG
     if (do_callback) CheckMicrotasksScopesConsistency(isolate_);
-#endif
+#endif  // DEBUG
   }
 
   void Escape() {
