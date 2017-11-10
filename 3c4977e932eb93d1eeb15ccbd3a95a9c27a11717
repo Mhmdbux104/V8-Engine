@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca30ae1f_d5604a21",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-10T18:48:19Z",
+      "side": 1,
+      "message": "Please use the V8_DEPRECATE_SOON macro instead.",
+      "revId": "3c4977e932eb93d1eeb15ccbd3a95a9c27a11717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
