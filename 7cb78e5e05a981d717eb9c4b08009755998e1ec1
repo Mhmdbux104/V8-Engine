@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e84d38a4_54b3675e",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-10T12:15:26Z",
+      "side": 1,
+      "message": "Basing this on the entry size looks fragile. Can we instead pass in the empty table map as an argument to this helper function?",
+      "range": {
+        "startLine": 1518,
+        "startChar": 35,
+        "endLine": 1518,
+        "endChar": 50
+      },
+      "revId": "7cb78e5e05a981d717eb9c4b08009755998e1ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b218b2d_682b9ef0",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-10T12:15:26Z",
+      "side": 1,
+      "message": "nit: Lets add \"// Allocate the empty OrderedHashSet.\" just for readability.",
+      "range": {
+        "startLine": 588,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 43
+      },
+      "revId": "7cb78e5e05a981d717eb9c4b08009755998e1ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0085d7e_2f5dad06",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-10T12:15:26Z",
+      "side": 1,
+      "message": "nit: s/OrderedHashMap/OrderedHashSet/",
+      "range": {
+        "startLine": 589,
+        "startChar": 29,
+        "endLine": 589,
+        "endChar": 43
+      },
+      "revId": "7cb78e5e05a981d717eb9c4b08009755998e1ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
