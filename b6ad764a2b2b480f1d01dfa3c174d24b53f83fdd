@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5b03573c_fbf8dcae",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e701cd59_08bbba80",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "514f42e0_3b90a1c1",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 2

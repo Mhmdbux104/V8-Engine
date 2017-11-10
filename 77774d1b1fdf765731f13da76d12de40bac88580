@@ -1,0 +1,550 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ead3d291_559a2006",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Can we just remove this function entirely and create the background task runner in the platform\u0027s constructor?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b678dc95_1393e3be",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Maybe just inline this function to PumpMessageLoop since it\u0027s pretty simple now",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 63
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f324cea0_cc8a7423",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "ditto - I think this can be inlined",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 43
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870c71b0_e43d3c9f",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Do we need EnsureEventLoopInitialized if we are going to also check that the task runner exists whenever the caller gets a foreground task runner? Maybe just do it here and drop EnsureEventLoopInitialized. Alternatively CHECK the task runner exists here and make it explicit that the caller needs to EnsureEventLoopInitialized before getting a task runner.",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 44
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b717250_8920547b",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "time_function_ should always be defined, right? Please just return time_function_().",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 31
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7eaec1e_80869ae0",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "weird indentation - did this pass git cl format?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 3
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafa01f2_14f9267e",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "nit - move down to be above SetTimeFunctionForTesting",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eef23b4_7201d228",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "nit - Initialized",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb11c2ed_b2383db8",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc414f13_8342b218",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "private",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e242fe09_3d495762",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "add parameter name",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd438061_26d7c0cf",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Add parameter names",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2688642b_dc6ca93e",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "No longer defined, please delete",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a8b56be_f04384c3",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Please set this in the constructor (and just use DefaultTimeFunction instead of a lamda)",
+      "range": {
+        "startLine": 97,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f28574_316741ab",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "PostTaskLocked (to document the lock should be held)",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9aac1ae_9c79338f",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Could you DCHECK that the lock is held here",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26768a4c_d0c3ae19",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "nit - move this into PostTaskLocked please",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719b3ba8_b02826df",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "PopTaskFromDelayedQueueLocked",
+      "range": {
+        "startLine": 79,
+        "startChar": 51,
+        "endLine": 79,
+        "endChar": 74
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75deab09_09591fe2",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "DCHECK the lock is held",
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06bdb33c_19e1b574",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Could you add a helper for this, i.e., TimeNow() or similar just for readability",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d103578_e19751e2",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "use case",
+      "range": {
+        "startLine": 136,
+        "startChar": 17,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa47007_eaa0041b",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Could we move this to a seperate file please - i.e., have default-foreground-task-runner.cc and default-background-task-runner.cc",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 1
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a16748_067f8b07",
+        "filename": "src/libplatform/default-taskrunner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "Comment no longer valid",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f527a08_a62af053",
+        "filename": "src/libplatform/default-taskrunner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T16:35:08Z",
+      "side": 1,
+      "message": "nit - group these and add a comment that they implement the TaskRunner interface",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
