@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ac59914_ccf48bf4",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-10T17:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6378788_d85cf10d",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "a426ca674ad3bba67fb8d64f37e6ee6a10dd2ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8ec5c2e_c1ea4aa7",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a426ca674ad3bba67fb8d64f37e6ee6a10dd2ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3746cb_f5754c5b",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-10T17:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ec5c2e_c1ea4aa7",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 6
+      },
+      "revId": "a426ca674ad3bba67fb8d64f37e6ee6a10dd2ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
