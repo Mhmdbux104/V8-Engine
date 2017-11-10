@@ -2170,34 +2170,6 @@ Local<Primitive> PrimitiveArray::Get(int index) {
   return ToApiHandle<Primitive>(i_item);
 }
 
-Module::Status Module::GetStatus() const {
-  i::Handle<i::Module> self = Utils::OpenHandle(this);
-  switch (self->status()) {
-    case i::Module::kUninstantiated:
-    case i::Module::kPreInstantiating:
-      return kUninstantiated;
-    case i::Module::kInstantiating:
-      return kInstantiating;
-    case i::Module::kInstantiated:
-      return kInstantiated;
-    case i::Module::kEvaluating:
-      return kEvaluating;
-    case i::Module::kEvaluated:
-      return kEvaluated;
-    case i::Module::kErrored:
-      return kErrored;
-  }
-  UNREACHABLE();
-}
-
-Local<Value> Module::GetException() const {
-  Utils::ApiCheck(GetStatus() == kErrored, "v8::Module::GetException",
-                  "Module status must be kErrored");
-  i::Handle<i::Module> self = Utils::OpenHandle(this);
-  i::Isolate* isolate = self->GetIsolate();
-  return ToApiHandle<Value>(i::handle(self->GetException(), isolate));
-}
-
 int Module::GetModuleRequestsLength() const {
   i::Handle<i::Module> self = Utils::OpenHandle(this);
   return self->info()->module_requests()->length();
@@ -2229,11 +2201,11 @@ Location Module::GetModuleRequestLocation(int i) const {
 }
 
 Local<Value> Module::GetModuleNamespace() {
-  Utils::ApiCheck(
-      GetStatus() == kEvaluated, "v8::Module::GetModuleNamespace",
-      "v8::Module::GetModuleNamespace can only be used on a module with "
-      "status kEvaluated");
   i::Handle<i::Module> self = Utils::OpenHandle(this);
+  Utils::ApiCheck(
+      self->status() == i::Module::kEvaluated, "v8::Module::GetModuleNamespace",
+      "v8::Module::GetModuleNamespace can only be used on a module that has "
+      "been successfully evaluated");
   i::Handle<i::JSModuleNamespace> module_namespace =
       i::Module::GetModuleNamespace(self);
   return ToApiHandle<Value>(module_namespace);
