@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cea17c0_19d5a170",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "So, this is called on one debugger, while the other two methods are called on another?\n\nIf so, should we unify the two below with regular ones, and leave this one special?\nI don\u0027t see any difference between void* and uintptr_t - let\u0027s use the same type maybe?",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f04006_c429bba5",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "Let\u0027s replace all \"targets\" with \"debugger\".",
+      "range": {
+        "startLine": 224,
+        "startChar": 64,
+        "endLine": 224,
+        "endChar": 70
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e36dd7_760727e1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 621,
+        "startChar": 183,
+        "endLine": 621,
+        "endChar": 189
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e41d2e_b686a0e1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "I am not sure I understand this. If you already have a stack - it happened before. Do we assume the same stack will happen again?",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7fd867_eaabbf38",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "stacks",
+      "range": {
+        "startLine": 634,
+        "startChar": 118,
+        "endLine": 634,
+        "endChar": 122
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1d362f_e2d3c80f",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "scheduledDebuggerId",
+      "range": {
+        "startLine": 845,
+        "startChar": 31,
+        "endLine": 845,
+        "endChar": 56
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48ced4e_518f3d3e",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "debuggerId",
+      "range": {
+        "startLine": 61,
+        "startChar": 50,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b632028_e987f8d8",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "This should be RemoteAsyncStackId according to patch description and protocol.",
+      "range": {
+        "startLine": 88,
+        "startChar": 19,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a51173d_60a9b7ee",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "Can we cleanup asyncCreation beforehand? Might make this code simpler a bit.",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a832efd_e7f82d92",
+        "filename": "test/inspector/inspector-test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-10T15:30:22Z",
+      "side": 1,
+      "message": "Don\u0027t you need two isolates (and inspectors) to properly test this? Or are you using two context groups instead?",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
