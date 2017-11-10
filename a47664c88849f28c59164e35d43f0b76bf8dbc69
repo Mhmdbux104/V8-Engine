@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78d77f62_fbbcc1ec",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "Yes, they are called on separate debuggers.\nWe can try to unify, but remoteAsyncTaskStarted at least takes sourceDebuggerId as an argument. This argument does not have any sense for regular asyncTaskStarted. I prefer to explicitly split these two APIs and give some additional signal that everything related to remote async tasks (5% cases) are not the same as regular local async stacks (95% of cases).\nI prefer not to use void pointer as well. It make some sense in case with local async tasks since it is easy to find some object that have similar lifetime as async task and there is no this kind of object for remote async task. And for example making ++ on void* is a little painful and can produce collisions with existing pointers in program. As well I would like to explicitly split two APIs and makes not possible to pass one task ids as arguments for another API.\nI see the point that less methods in API is almost always better and if we can merge some of them it is usually good but in this case remote vs local async tasks looks different enough to have two different API methods.",
+      "parentUuid": "1cea17c0_19d5a170",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9f04006_c429bba5",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 17
@@ -39,6 +57,30 @@
       "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d00574_f143f7cd",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f04006_c429bba5",
+      "range": {
+        "startLine": 224,
+        "startChar": 64,
+        "endLine": 224,
+        "endChar": 70
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "4633c394_b5c1edef",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e36dd7_760727e1",
+      "range": {
+        "startLine": 621,
+        "startChar": 183,
+        "endLine": 621,
+        "endChar": 189
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2e41d2e_b686a0e1",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 17
@@ -76,6 +142,24 @@
       "writtenOn": "2017-11-10T15:30:22Z",
       "side": 1,
       "message": "I am not sure I understand this. If you already have a stack - it happened before. Do we assume the same stack will happen again?",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c11bde8e_6dc2de04",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "When you schedule async stack - it is not current - it is scheduled. It becomes current stack when remoteAsyncTaskStarted call.",
+      "parentUuid": "d2e41d2e_b686a0e1",
       "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "277b35ee_b05d1a50",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7fd867_eaabbf38",
+      "range": {
+        "startLine": 634,
+        "startChar": 118,
+        "endLine": 634,
+        "endChar": 122
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a1d362f_e2d3c80f",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 17
@@ -125,6 +233,30 @@
       "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9434f27e_3791d845",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1d362f_e2d3c80f",
+      "range": {
+        "startLine": 845,
+        "startChar": 31,
+        "endLine": 845,
+        "endChar": 56
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "6f6fb178_1a3b701c",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48ced4e_518f3d3e",
+      "range": {
+        "startLine": 61,
+        "startChar": 50,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b632028_e987f8d8",
         "filename": "src/inspector/v8-debugger.h",
         "patchSetId": 17
@@ -162,6 +318,30 @@
       "writtenOn": "2017-11-10T15:30:22Z",
       "side": 1,
       "message": "This should be RemoteAsyncStackId according to patch description and protocol.",
+      "range": {
+        "startLine": 88,
+        "startChar": 19,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ecbcc7_eaef33e9",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "It is debugger method which implements agent method. Agent method converts stackId into taskId. TaskId is used for V8Inspector APIs and it sounds better to me then asyncStackId and aligned with existing local asyncTask related methods.",
+      "parentUuid": "7b632028_e987f8d8",
       "range": {
         "startLine": 88,
         "startChar": 19,
@@ -191,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "7f583fa9_6a9b1902",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "I will cleanup it as soon as we check that we need only one stack for all events (I have work in progress patch that adds missing stacks for events).",
+      "parentUuid": "7a51173d_60a9b7ee",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a832efd_e7f82d92",
         "filename": "test/inspector/inspector-test.cc",
         "patchSetId": 17
@@ -202,6 +400,24 @@
       "writtenOn": "2017-11-10T15:30:22Z",
       "side": 1,
       "message": "Don\u0027t you need two isolates (and inspectors) to properly test this? Or are you using two context groups instead?",
+      "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4e3dda_4db933fe",
+        "filename": "test/inspector/inspector-test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-10T16:20:28Z",
+      "side": 1,
+      "message": "I use two context group instead and it looks good enough and trigger the same code paths. I will have most of coverage on blink side for each worker instrumentation.",
+      "parentUuid": "4a832efd_e7f82d92",
       "revId": "a47664c88849f28c59164e35d43f0b76bf8dbc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
