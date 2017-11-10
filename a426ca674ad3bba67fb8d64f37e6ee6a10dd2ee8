@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6378788_d85cf10d",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-10T12:05:07Z",
+      "side": 1,
+      "message": "nit: No static needed. That function is already in an anon namespace.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "a426ca674ad3bba67fb8d64f37e6ee6a10dd2ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ec5c2e_c1ea4aa7",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-10T12:05:07Z",
+      "side": 1,
+      "message": "nit: see above.",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 6
+      },
+      "revId": "a426ca674ad3bba67fb8d64f37e6ee6a10dd2ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
