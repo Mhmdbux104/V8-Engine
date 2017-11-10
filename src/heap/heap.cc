@@ -5328,7 +5328,9 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
 
       if (FLAG_stress_incremental_marking_percentage > 0) {
         if (static_cast<int>(current_percent) >=
-            FLAG_stress_incremental_marking_percentage) {
+            stress_incremental_marking_percentage_) {
+          stress_incremental_marking_percentage_ =
+              NextStressIncrementalMarkingLimit();
           return IncrementalMarkingLimit::kHardLimit;
         }
       }
@@ -5481,6 +5483,11 @@ bool Heap::SetUp() {
   SetGetExternallyAllocatedMemoryInBytesCallback(
       DefaultGetExternallyAllocatedMemoryInBytesCallback);
 
+  if (FLAG_stress_incremental_marking_percentage > 0) {
+    stress_incremental_marking_percentage_ =
+        NextStressIncrementalMarkingLimit();
+  }
+
   return true;
 }
 
@@ -5515,6 +5522,11 @@ void Heap::ClearStackLimits() {
 void Heap::PrintAllocationsHash() {
   uint32_t hash = StringHasher::GetHashCore(raw_allocations_hash_);
   PrintF("\n### Allocations = %u, hash = 0x%08x\n", allocations_count(), hash);
+}
+
+int Heap::NextStressIncrementalMarkingLimit() {
+  return isolate()->fuzzer_rng()->NextInt(
+      FLAG_stress_incremental_marking_percentage + 1);
 }
 
 void Heap::PrintReachedIncrementalMarkingLimit() {
