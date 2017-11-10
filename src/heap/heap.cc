@@ -1047,6 +1047,11 @@ HistogramTimer* Heap::GCTypeTimer(GarbageCollector collector) {
   }
 }
 
+bool CompareSharedFunctionInfo(SharedFunctionInfo* a, SharedFunctionInfo* b) {
+  if (a->script() != b->script()) return a->script() < b->script();
+  return a->start_position_and_type() < b->start_position_and_type();
+}
+
 void Heap::CollectAllGarbage(int flags, GarbageCollectionReason gc_reason,
                              const v8::GCCallbackFlags gc_callback_flags) {
   // Since we are ignoring the return value, the exact choice of space does
@@ -1055,6 +1060,100 @@ void Heap::CollectAllGarbage(int flags, GarbageCollectionReason gc_reason,
   set_current_gc_flags(flags);
   CollectGarbage(OLD_SPACE, gc_reason, gc_callback_flags);
   set_current_gc_flags(kNoGCFlags);
+}
+
+void ReportSharedFunctionInfoStats(Heap* heap) {
+  if (heap->CommittedMemory() < 32 * MB) {
+    return;
+  }
+  std::vector<SharedFunctionInfo*> sf;
+
+  std::map<SharedFunctionInfo*, int> sf_to_jsfunction_count;
+
+  std::map<Script*, int> script_to_total_sf;
+  std::map<Script*, std::vector<SharedFunctionInfo*>> script_to_uncompiled_sf;
+
+  HeapObjectIterator obj_it(heap->old_space());
+  for (HeapObject* obj = obj_it.Next(); obj != nullptr; obj = obj_it.Next()) {
+    if (obj->IsSharedFunctionInfo()) {
+      sf.push_back(SharedFunctionInfo::cast(obj));
+    }
+    if (obj->IsJSFunction()) {
+      JSFunction* fun = JSFunction::cast(obj);
+      SharedFunctionInfo* shared = fun->shared();
+      sf_to_jsfunction_count[shared]++;
+    }
+  }
+
+  int unused = 0;
+  int compiled = 0;
+  int duplicates = 0;
+  std::sort(sf.begin(), sf.end(), CompareSharedFunctionInfo);
+  for (int i = 0; i < static_cast<int>(sf.size()); i++) {
+    if (sf_to_jsfunction_count.count(sf[i]) == 0) unused++;
+    Script* script = Script::cast(sf[i]->script());
+    if (sf[i]->is_compiled()) {
+      compiled++;
+    } else {
+      script_to_uncompiled_sf[script].push_back(sf[i]);
+    }
+    script_to_total_sf[script]++;
+    if (i > 0) {
+      if (!CompareSharedFunctionInfo(sf[i], sf[i - 1]) &&
+          !CompareSharedFunctionInfo(sf[i - 1], sf[i])) {
+        duplicates++;
+      }
+    }
+  }
+
+  printf("\n\nSTART_OF_REPORT\n\n");
+  printf("Unused shared function infos: %d\n", unused);
+  printf("Compiled shared function infos: %d\n", compiled);
+  printf("Duplicate shared function infos: %d\n", duplicates);
+  printf("Total shared function infos: %d\n", static_cast<int>(sf.size()));
+  printf("Size of shared function info: %d\n", sf[0]->Size());
+
+  std::vector<std::pair<int, Script*>> uncompiled;
+  for (auto x : script_to_uncompiled_sf) {
+    uncompiled.push_back(
+        std::make_pair(-static_cast<int>(x.second.size()), x.first));
+  }
+  sort(uncompiled.begin(), uncompiled.end());
+  for (auto x : uncompiled) {
+    Object* name = x.second->GetNameOrSourceURL();
+    if (name->IsHeapObject() && !name->IsUndefined(heap->isolate())) {
+      printf("\n\n\n");
+      printf("SCRIPT ");
+      HeapObject::cast(name)->Print();
+      printf("=========================\n");
+      std::vector<SharedFunctionInfo*> xs = script_to_uncompiled_sf[x.second];
+      int uncompiled_count = -x.first;
+      printf("%d uncompiled out of %d SharedFunctionInfos\n", uncompiled_count,
+             script_to_total_sf[x.second]);
+      int index = 1;
+      for (SharedFunctionInfo* sf : xs) {
+        Script* script = Script::cast(sf->script());
+        int line = script->GetLineNumber(sf->start_position());
+        int column = script->GetColumnNumber(sf->start_position());
+        printf("Function #%d out of %d\n", index++, uncompiled_count);
+        printf("Line %d, column %d\n", line, column);
+        printf("Name ");
+        sf->DebugName()->Print();
+        std::ostringstream os;
+        sf->PrintSourceCode(os);
+        printf("%s\n", os.str().c_str());
+        printf("-------------------------\n");
+      }
+      printf("END_OF_SCRIPT ");
+      HeapObject::cast(name)->Print();
+      printf("\n");
+    } else {
+      printf("%d uncompiled out of %d in %p\n", -x.first,
+             script_to_total_sf[x.second], x.second);
+    }
+  }
+  printf("=========================\n");
+  printf("\n\nEND_OF_REPORT\n\n");
 }
 
 void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
@@ -1092,7 +1191,7 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
       break;
     }
   }
-
+  ReportSharedFunctionInfoStats(this);
   set_current_gc_flags(kNoGCFlags);
   new_space_->Shrink();
   UncommitFromSpace();
@@ -1246,7 +1345,6 @@ bool Heap::CollectGarbage(AllocationSpace space,
     StartIncrementalMarkingIfAllocationLimitIsReached(
         kNoGCFlags, kGCCallbackScheduleIdleGarbageCollection);
   }
-
   return next_gc_likely_to_collect_more;
 }
 
