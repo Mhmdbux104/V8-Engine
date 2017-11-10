@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "336e8ed1_2edc79a8",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-10T21:55:31Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO to investigate why size isn\u0027t always AllocatePageSize-aligned on Windows. I tried to track down Commit/Allocate page size confusion but I wasn\u0027t able to quiet this DCHECK. size is Commit page size aligned however.\n\nSee for example failures:\nhttps://build.chromium.org/p/tryserver.v8/builders/v8_win64_dbg/builds/598",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 813,
+        "endChar": 45
+      },
+      "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
