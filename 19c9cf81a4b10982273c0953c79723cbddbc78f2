@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "347d0ff6_5481c396",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T11:44:34Z",
+      "side": 1,
+      "message": "We obviously can, my bad.\n\nWe collect the information about reached limit in the same place as we decide to start incremental marking, so limit_under_1 \u003e\u003d flag will never be true.\nTo fuzz for values under 1 we would have to either:\n1. pass float instead of int as a flag\n2. start incremental marking a little bit earlier, e.g. when reached limit \u003e\u003d flag - 0.5",
+      "parentUuid": "2e51eba5_4e2e72e4",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 18
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3039d0d0_253d5365",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4

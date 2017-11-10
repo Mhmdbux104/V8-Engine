@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9edad2c6_60b83e82",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T11:44:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f9d1776_59ba7807",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 76
+      },
+      "revId": "a2925dd5cbae55273334a93fb184c9830b97854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "232e7ddd_1ce98f13",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a2925dd5cbae55273334a93fb184c9830b97854c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d083ae2d_d4e092c6",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-10T11:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232e7ddd_1ce98f13",
+      "range": {
+        "startLine": 397,
+        "startChar": 29,
+        "endLine": 397,
+        "endChar": 30
+      },
+      "revId": "a2925dd5cbae55273334a93fb184c9830b97854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
