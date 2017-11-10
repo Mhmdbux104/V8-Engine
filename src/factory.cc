@@ -1853,6 +1853,8 @@ Handle<Code> Factory::NewCode(
   code->set_stub_key(stub_key);
   code->set_handler_table(*handler_table);
   code->set_source_position_table(*source_position_table);
+  // TODO(mtrofin): remove this nex line when we don't need
+  // FLAG_wasm_jit_to_native
   code->set_protected_instructions(*empty_fixed_array(), SKIP_WRITE_BARRIER);
   code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
   code->set_builtin_index(-1);
