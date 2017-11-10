@@ -2192,6 +2192,8 @@
         '../include/libplatform/v8-tracing.h',
         'libplatform/default-platform.cc',
         'libplatform/default-platform.h',
+        'libplatform/default-taskrunner.cc',
+        'libplatform/default-taskrunner.h',
         'libplatform/task-queue.cc',
         'libplatform/task-queue.h',
         'libplatform/tracing/trace-buffer.cc',
