@@ -22,6 +22,29 @@
       "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b03dd0_b53d97e9",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-10T22:45:47Z",
+      "side": 1,
+      "message": "This is the key to getting permissions to work without an explicit \u0027commit\u0027 flag like the one on SetReadAndWritable. It does make an extra system call in the case when permissions change from NoAccess to the other values.",
+      "range": {
+        "startLine": 824,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 3
+      },
+      "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
