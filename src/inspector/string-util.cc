@@ -151,4 +151,17 @@ StringBufferImpl::StringBufferImpl(String16& string) {
   m_string = toStringView(m_owner);
 }
 
+String16 asyncTaskIdToString(V8Inspector::RemoteAsyncTaskId task) {
+  String16Builder builder;
+  builder.appendNumber(task);
+  return builder.toString();
+}
+
+V8Inspector::RemoteAsyncTaskId asyncTaskIdFromString(const StringView& task) {
+  bool isOk = false;
+  int64_t rawTask = toString16(task).toInteger64(&isOk);
+  if (!isOk) return V8Inspector::kEmptyAsyncTaskId;
+  return rawTask;
+}
+
 }  // namespace v8_inspector

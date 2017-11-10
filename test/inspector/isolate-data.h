@@ -71,6 +71,15 @@ class IsolateData : public v8_inspector::V8InspectorClient {
   void FireContextDestroyed(v8::Local<v8::Context> context);
   void FreeContext(v8::Local<v8::Context> context);
 
+  v8_inspector::V8Inspector::RemoteAsyncTaskId RemoteAsyncTaskScheduled(
+      const v8_inspector::StringView& name,
+      const v8_inspector::StringView& target);
+  void RemoteAsyncTaskStarted(
+      const v8_inspector::StringView& sourceAsyncToken,
+      v8_inspector::V8Inspector::RemoteAsyncTaskId task);
+  void RemoteAsyncTaskFinished(
+      v8_inspector::V8Inspector::RemoteAsyncTaskId task);
+
  private:
   struct VectorCompare {
     bool operator()(const v8::internal::Vector<uint16_t>& lhs,
