@@ -4055,7 +4055,8 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
 
   int total_size = number_of_fields + unused;
   int external = total_size - inobject;
-  Handle<PropertyArray> array = isolate->factory()->NewPropertyArray(external);
+  Handle<PropertyArray> array;
+  if (external > 0) array = isolate->factory()->NewPropertyArray(external);
 
   // We use this array to temporarily store the inobject properties.
   Handle<FixedArray> inobject_props =
@@ -4177,6 +4178,8 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
 
   if (external > 0) {
     object->SetProperties(*array);
+  } else {
+    object->SetProperties(isolate->heap()->empty_fixed_array());
   }
 
   // Create filler object past the new instance size.
@@ -4379,6 +4382,10 @@ int Map::NumberOfFields() const {
     if (descriptors->GetDetails(i).location() == kField) result++;
   }
   return result;
+}
+
+bool Map::HasOutOfObjectProperties() const {
+  return GetInObjectProperties() < NumberOfFields();
 }
 
 void DescriptorArray::GeneralizeAllFields() {
@@ -6304,8 +6311,10 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   }
 
   // Allocate the property array for the fields.
-  Handle<PropertyArray> fields =
-      factory->NewPropertyArray(number_of_allocated_fields);
+  Handle<PropertyArray> fields;
+  if (number_of_allocated_fields > 0) {
+    fields = factory->NewPropertyArray(number_of_allocated_fields);
+  }
 
   bool is_transitionable_elements_kind =
       IsTransitionableFastElementsKind(old_map->elements_kind());
@@ -6383,8 +6392,11 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
 
   // Transform the object.
   object->synchronized_set_map(*new_map);
-
-  object->SetProperties(*fields);
+  if (number_of_allocated_fields > 0) {
+    object->SetProperties(*fields);
+  } else {
+    object->SetProperties(isolate->heap()->empty_fixed_array());
+  }
   DCHECK(object->IsJSObject());
 
   // Check that it really works.
@@ -6471,6 +6483,7 @@ Object* SetHashAndUpdateProperties(HeapObject* properties, int hash) {
 
   if (properties->IsPropertyArray()) {
     PropertyArray::cast(properties)->SetHash(hash);
+    DCHECK_LT(0, PropertyArray::cast(properties)->length());
     return properties;
   }
 
@@ -6522,6 +6535,8 @@ void JSReceiver::SetIdentityHash(int hash) {
 }
 
 void JSReceiver::SetProperties(HeapObject* properties) {
+  DCHECK_IMPLIES(properties->IsPropertyArray(),
+                 0 < PropertyArray::cast(properties)->length());
   DisallowHeapAllocation no_gc;
   Isolate* isolate = properties->GetIsolate();
   int hash = GetIdentityHashHelper(isolate, this);
