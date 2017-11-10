@@ -520,16 +520,16 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
   virtual void SetProtection(
       void* data, size_t length,
       v8::ArrayBuffer::Allocator::Protection protection) {
+    base::OS::MemoryPermission permission =
+        base::OS::MemoryPermission::kNoAccess;
     switch (protection) {
-      case v8::ArrayBuffer::Allocator::Protection::kNoAccess: {
-        base::OS::Guard(data, length);
-        return;
-      }
-      case v8::ArrayBuffer::Allocator::Protection::kReadWrite: {
-        base::OS::SetReadAndWritable(data, length, true);
-        return;
-      }
+      case v8::ArrayBuffer::Allocator::Protection::kNoAccess:
+        break;
+      case v8::ArrayBuffer::Allocator::Protection::kReadWrite:
+        permission = base::OS::MemoryPermission::kReadWrite;
+        break;
     }
+    CHECK(base::OS::SetPermissions(data, length, permission));
   }
 };
 
