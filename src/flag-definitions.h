@@ -685,6 +685,9 @@ DEFINE_BOOL(stress_compaction, false,
 DEFINE_INT(stress_compaction_percentage, 0,
            "Stress GC compaction by selecting X percent of pages as evacuation "
            "candidates. It overrides stress_compaction.")
+DEFINE_BOOL(fuzzer_trace_im_limit, false,
+            "print maximum incremental marking limit reached wihout causing "
+            "incremental marking")
 DEFINE_BOOL(stress_incremental_marking, false,
             "force incremental marking for small heaps and run it more often")
 DEFINE_INT(stress_incremental_marking_percentage, 0,
