@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "2e51eba5_4e2e72e4",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T10:48:45Z",
+      "side": 1,
+      "message": "Why can\u0027t we start when it\u0027s at exactly 1.0? I assume below 1 makes no sense as we can only pass integers and 0 switches off the feature? How about we still fuzz (a bit) with 1.0 for values under 1?",
+      "parentUuid": "90989fa1_bd1c2432",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 18
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3039d0d0_253d5365",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 4
@@ -328,6 +352,30 @@
       "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ca891a_60bab794",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T10:48:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e52ec3d6_5601e714",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 52
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -516,6 +564,30 @@
       "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa409b48_2b9c8579",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T10:48:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cdcf252_5d6c6ea2",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 12
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
