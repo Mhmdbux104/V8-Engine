@@ -1259,8 +1259,7 @@ Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name) {
                      PropertyCell);
 }
 
-
-Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+Handle<WeakCell> Factory::NewWeakCellRaw(Handle<HeapObject> value) {
   // It is safe to dereference the value because we are embedding it
   // in cell and not inspecting its fields.
   AllowDeferredHandleDereference convert_to_cell;
@@ -1268,6 +1267,20 @@ Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
                      WeakCell);
 }
 
+Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+  if (value->IsJSFunction()) {
+    Handle<JSFunction> function = Handle<JSFunction>::cast(value);
+    if (function->weak_cell() != Smi::kZero) {
+      return handle(WeakCell::cast(function->weak_cell()));
+    }
+
+    Handle<WeakCell> new_weak_cell = NewWeakCellRaw(value);
+    function->set_weak_cell(*new_weak_cell);
+    return new_weak_cell;
+  }
+  DCHECK(!value->IsJSFunction());
+  return NewWeakCellRaw(value);
+}
 
 Handle<TransitionArray> Factory::NewTransitionArray(int capacity) {
   CALL_HEAP_FUNCTION(isolate(),
@@ -1552,6 +1565,7 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
   function->initialize_elements();
   function->set_shared(*info);
   function->set_code(info->code());
+  function->set_weak_cell(Smi::kZero);
   function->set_context(*context_or_undefined);
   function->set_feedback_vector_cell(*undefined_cell());
   int header_size;

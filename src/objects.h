@@ -4093,6 +4093,8 @@ class JSFunction: public JSObject {
   // ES6 section 19.2.3.5 Function.prototype.toString ( ).
   static Handle<String> ToString(Handle<JSFunction> function);
 
+  DECL_ACCESSORS(weak_cell, Object)
+
 // Layout description.
 #define JS_FUNCTION_FIELDS(V)                              \
   /* Pointer fields. */                                    \
@@ -4101,6 +4103,7 @@ class JSFunction: public JSObject {
   V(kFeedbackVectorOffset, kPointerSize)                   \
   V(kEndOfStrongFieldsOffset, 0)                           \
   V(kCodeOffset, kPointerSize)                             \
+  V(kWeakCellOffset, kPointerSize)                         \
   /* Size of JSFunction object without prototype field. */ \
   V(kSizeWithoutPrototype, 0)                              \
   V(kPrototypeOrInitialMapOffset, kPointerSize)            \
