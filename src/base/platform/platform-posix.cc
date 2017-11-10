@@ -158,10 +158,7 @@ size_t OS::AllocatePageSize() {
   return static_cast<size_t>(sysconf(_SC_PAGESIZE));
 }
 
-size_t OS::CommitPageSize() {
-  static size_t page_size = getpagesize();
-  return page_size;
-}
+size_t OS::CommitPageSize() { return sysconf(_SC_PAGESIZE); }
 
 void* OS::GetRandomMmapAddr() {
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
@@ -269,52 +266,55 @@ bool OS::Free(void* address, const size_t size) {
 }
 #endif  // !V8_OS_CYGWIN && !V8_OS_FUCHSIA
 
-void OS::SetReadAndExecutable(void* address, const size_t size) {
+bool OS::SetReadAndExecutable(void* address, const size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
 #if V8_OS_CYGWIN
   DWORD old_protect;
-  CHECK_NOT_NULL(
-      VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
+  return VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_EXEC));
+  return 0 == mprotect(address, size, PROT_READ | PROT_EXEC);
 #endif
 }
 
 // Create guard pages.
 #if !V8_OS_FUCHSIA
-void OS::Guard(void* address, const size_t size) {
+bool OS::Guard(void* address, const size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+  return VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 #else
-  mprotect(address, size, PROT_NONE);
+  return 0 == mprotect(address, size, PROT_NONE);
 #endif
 }
 #endif  // !V8_OS_FUCHSIA
 
 // Make a region of memory readable and writable.
-void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+bool OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+  DCHECK(IsPageAlignedRange(address, size));
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  CHECK_NOT_NULL(VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+  return VirtualProtect(address, size, PAGE_READWRITE, &oldprotect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_WRITE));
+  return 0 == mprotect(address, size, PROT_READ | PROT_WRITE);
 #endif
 }
 
 // Make a region of memory readable, writable, and executable.
-void OS::SetReadWriteAndExecutable(void* address, const size_t size) {
+bool OS::SetReadWriteAndExecutable(void* address, const size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
 #if V8_OS_CYGWIN
   DWORD oldprotect;
-  CHECK_NOT_NULL(
-      VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect));
+  return VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect);
 #else
-  CHECK_EQ(0, mprotect(address, size, PROT_READ | PROT_WRITE | PROT_EXEC));
+  return 0 == mprotect(address, size, PROT_READ | PROT_WRITE | PROT_EXEC);
 #endif
 }
 
 #if !V8_OS_CYGWIN && !V8_OS_FUCHSIA
 // static
 bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
+  DCHECK(IsPageAlignedRange(address, size));
   int prot = PROT_READ | PROT_WRITE | (is_executable ? PROT_EXEC : 0);
 #if !V8_OS_AIX
   if (MAP_FAILED == mmap(address, size, prot,
@@ -330,6 +330,7 @@ bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
 
 // static
 bool OS::UncommitRegion(void* address, size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
 #if !V8_OS_AIX
   int map_flags = MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED;
 #if !V8_OS_FREEBSD && !V8_OS_QNX
@@ -347,6 +348,7 @@ bool OS::UncommitRegion(void* address, size_t size) {
 
 // static
 bool OS::ReleasePartialRegion(void* address, size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
   return munmap(address, size) == 0;
 }
 

@@ -808,50 +808,58 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
 
 // static
 bool OS::Free(void* address, const size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
+  USE(size);
   return VirtualFree(address, 0, MEM_RELEASE) != 0;
 }
 
-void OS::SetReadAndExecutable(void* address, const size_t size) {
+bool OS::SetReadAndExecutable(void* address, const size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
   DWORD old_protect;
-  CHECK_NE(NULL,
-           VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
+  return VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect);
 }
 
-void OS::Guard(void* address, const size_t size) {
-  DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+bool OS::Guard(void* address, const size_t size) {
+  DCHECK(IsPageAlignedRange(address, size));
+  // Windows requires guard pages to be committed, so we VirtualAlloc to both
+  // commit and change the protection.
+  return VirtualAlloc(address, size, MEM_COMMIT, PAGE_NOACCESS) == address;
 }
 
-void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+bool OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
+  DCHECK(IsPageAlignedRange(address, size));
   if (commit) {
-    CHECK(VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE));
+    return VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE) == address;
   } else {
     DWORD oldprotect;
-    CHECK_NE(NULL, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+    return VirtualProtect(address, size, PAGE_READWRITE, &oldprotect);
   }
 }
 
 // Make a region of memory readable, writable, and executable.
-void OS::SetReadWriteAndExecutable(void* address, const size_t size) {
+bool OS::SetReadWriteAndExecutable(void* address, const size_t size) {
   DWORD oldprotect;
-  CHECK_NE(NULL,
-           VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect));
+  return VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect);
 }
 
 // static
 bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
+  DCHECK_NOT_NULL(address);
+  DCHECK(IsPageAlignedRange(address, size));
   DWORD protect = is_executable ? PAGE_EXECUTE_READWRITE : PAGE_READWRITE;
   return VirtualAlloc(address, size, MEM_COMMIT, protect) != nullptr;
 }
 
 // static
 bool OS::UncommitRegion(void* address, size_t size) {
-  return VirtualFree(address, size, MEM_DECOMMIT) != 0;
+  DCHECK(IsPageAlignedRange(address, size));
+  return VirtualFree(address, size, MEM_DECOMMIT);
 }
 
 // static
 bool OS::ReleasePartialRegion(void* address, size_t size) {
-  return VirtualFree(address, size, MEM_DECOMMIT) != 0;
+  DCHECK(IsPageAlignedRange(address, size));
+  return VirtualFree(address, size, MEM_DECOMMIT);
 }
 
 // static
