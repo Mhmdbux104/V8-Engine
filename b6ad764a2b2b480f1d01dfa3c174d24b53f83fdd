@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e701cd59_08bbba80",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-10T13:51:48Z",
+      "side": 1,
+      "message": "Maybe the name was misleading. I created two functions now:\nEnsureBackgroundTaskRunnerExists, which ensures that the background taskrunner exists; and\nEnsureForegroundTasRunnerExists(Isolate), which ensures that the foreground taskrunner for the given isolate exists. The reason why there are two functions is that for the background taskrunner we don\u0027t need the isolate for initialization.",
+      "parentUuid": "7a6daed2_4d428bf6",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "514f42e0_3b90a1c1",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c9bf5a_72b64a9e",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-10T13:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514f42e0_3b90a1c1",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "63595533_01fc1477",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-10T13:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f8eb050_fbc57c40",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc274123_3f00e022",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 2
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "147d20cb_7e927086",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-10T13:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc274123_3f00e022",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b6b3d3_14d6f02f",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 2
@@ -90,6 +168,24 @@
       "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4b5acb_0d675dad",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-10T13:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b6b3d3_14d6f02f",
+      "revId": "b6ad764a2b2b480f1d01dfa3c174d24b53f83fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
