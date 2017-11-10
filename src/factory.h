@@ -867,6 +867,8 @@ class V8_EXPORT_PRIVATE Factory final {
   // Create a JSArray with no elements and no length.
   Handle<JSArray> NewJSArray(ElementsKind elements_kind,
                              PretenureFlag pretenure = NOT_TENURED);
+
+  Handle<WeakCell> NewWeakCellRaw(Handle<HeapObject> value);
 };
 
 // Utility class to simplify argument handling around JSFunction creation.

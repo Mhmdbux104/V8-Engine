@@ -7927,18 +7927,58 @@ Node* CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
 Node* CodeStubAssembler::CreateWeakCellInFeedbackVector(Node* feedback_vector,
                                                         Node* slot,
                                                         Node* value) {
-  Node* size = IntPtrConstant(WeakCell::kSize);
-  Node* cell = Allocate(size, CodeStubAssembler::kPretenured);
+  // FIXME: helper function for weak cell creation (if none yet).
+  // value can be JSFunction or BoundFunction?
+  CSA_SLOW_ASSERT(this, TaggedIsNotSmi(value));
 
-  // Initialize the WeakCell.
-  DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
-  StoreMapNoWriteBarrier(cell, Heap::kWeakCellMapRootIndex);
-  StoreObjectField(cell, WeakCell::kValueOffset, value);
+  Label just_store(this), end(this), is_jsfunction(this);
 
+  VARIABLE(var_cell, MachineRepresentation::kTagged);
+
+  GotoIf(HasInstanceType(value, JS_FUNCTION_TYPE), &is_jsfunction);
+
+  {
+    Node* size = IntPtrConstant(WeakCell::kSize);
+    Node* cell = Allocate(size, CodeStubAssembler::kPretenured);
+
+    // Initialize the WeakCell.
+    DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
+    StoreMapNoWriteBarrier(cell, Heap::kWeakCellMapRootIndex);
+    StoreObjectField(cell, WeakCell::kValueOffset, value);
+    var_cell.Bind(cell);
+    Goto(&just_store);
+  }
+
+  BIND(&is_jsfunction);
+  {
+    // Check if there's already a weak cell in the JSFunction.
+    Node* maybe_cell = LoadObjectField(value, JSFunction::kWeakCellOffset);
+    var_cell.Bind(maybe_cell);
+    GotoIfNot(WordEqual(maybe_cell, SmiConstant(0)), &just_store);
+
+    {
+      Node* size = IntPtrConstant(WeakCell::kSize);
+      Node* new_cell = Allocate(size, CodeStubAssembler::kPretenured);
+
+      // Create and initialize the WeakCell.
+      DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
+      StoreMapNoWriteBarrier(new_cell, Heap::kWeakCellMapRootIndex);
+      StoreObjectField(new_cell, WeakCell::kValueOffset, value);
+      StoreObjectField(value, JSFunction::kWeakCellOffset, new_cell);
+      var_cell.Bind(new_cell);
+      Goto(&just_store);
+    }
+  }
+
+  BIND(&just_store);
   // Store the WeakCell in the feedback vector.
-  StoreFeedbackVectorSlot(feedback_vector, slot, cell, UPDATE_WRITE_BARRIER, 0,
+  CSA_ASSERT(this, IsWeakCell(var_cell.value()));
+  StoreFeedbackVectorSlot(feedback_vector, slot, var_cell.value(),
+                          UPDATE_WRITE_BARRIER, 0,
                           CodeStubAssembler::SMI_PARAMETERS);
-  return cell;
+  Goto(&end);
+  BIND(&end);
+  return var_cell.value();
 }
 
 void CodeStubAssembler::HandleSlackTracking(Node* context, Node* object,
@@ -10577,6 +10617,8 @@ Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
                        Heap::kEmptyFixedArrayRootIndex);
   StoreObjectFieldRoot(fun, JSFunction::kFeedbackVectorOffset,
                        Heap::kUndefinedCellRootIndex);
+  StoreObjectFieldRoot(fun, JSFunction::kWeakCellOffset,
+                       Heap::kUndefinedValueRootIndex);
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kSharedFunctionInfoOffset,
                                  shared_info);
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kContextOffset, context);
