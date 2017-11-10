@@ -740,13 +740,15 @@ DWORD GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
       return PAGE_READWRITE;
     case OS::MemoryPermission::kReadWriteExecute:
       return PAGE_EXECUTE_READWRITE;
+    case OS::MemoryPermission::kReadExecute:
+      return PAGE_EXECUTE_READ;
   }
   UNREACHABLE();
 }
 
 void* RandomizedVirtualAlloc(size_t size, DWORD flags, DWORD protect,
                              void* hint) {
-  LPVOID base = NULL;
+  LPVOID base = nullptr;
   static BOOL use_aslr = -1;
 #ifdef V8_HOST_ARCH_32_BIT
   // Don't bother randomizing on 32-bit hosts, because they lack the room and
@@ -757,14 +759,13 @@ void* RandomizedVirtualAlloc(size_t size, DWORD flags, DWORD protect,
   use_aslr = TRUE;
 #endif
 
-  if (use_aslr &&
-      (protect == PAGE_EXECUTE_READWRITE || protect == PAGE_NOACCESS)) {
+  if (use_aslr && protect != PAGE_READWRITE) {
     // For executable or reserved pages try to randomize the allocation address.
     base = VirtualAlloc(hint, size, flags, protect);
   }
 
   // On failure, let the OS find an address to use.
-  if (base == NULL) base = VirtualAlloc(nullptr, size, flags, protect);
+  if (base == nullptr) base = VirtualAlloc(nullptr, size, flags, protect);
 
   return base;
 }
@@ -781,10 +782,10 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   // Add the maximum misalignment so we are guaranteed an aligned base address.
   size_t request_size = size + (alignment - page_size);
 
-  int flags = (access == OS::MemoryPermission::kNoAccess)
-                  ? MEM_RESERVE
-                  : MEM_RESERVE | MEM_COMMIT;
-  int protect = GetProtectionFromMemoryPermission(access);
+  DWORD flags = (access == OS::MemoryPermission::kNoAccess)
+                    ? MEM_RESERVE
+                    : MEM_RESERVE | MEM_COMMIT;
+  DWORD protect = GetProtectionFromMemoryPermission(access);
 
   void* base = RandomizedVirtualAlloc(request_size, flags, protect, address);
   if (base == nullptr) return nullptr;
@@ -808,34 +809,24 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
 
 // static
 bool OS::Free(void* address, const size_t size) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % AllocatePageSize());
+  // DCHECK_EQ(0, size % AllocatePageSize());
+  USE(size);
   return VirtualFree(address, 0, MEM_RELEASE) != 0;
 }
 
-void OS::SetReadAndExecutable(void* address, const size_t size) {
+// static
+bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
+  DCHECK_EQ(0, size % CommitPageSize());
+  DWORD protect = GetProtectionFromMemoryPermission(access);
   DWORD old_protect;
-  CHECK_NE(NULL,
-           VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect));
-}
-
-void OS::Guard(void* address, const size_t size) {
-  DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
-}
-
-void OS::SetReadAndWritable(void* address, const size_t size, bool commit) {
-  if (commit) {
-    CHECK(VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE));
-  } else {
-    DWORD oldprotect;
-    CHECK_NE(NULL, VirtualProtect(address, size, PAGE_READWRITE, &oldprotect));
+  bool result = VirtualProtect(address, size, protect, &old_protect) != 0;
+  if (!result) {
+    // Memory was only reserved. It needs to be committed.
+    return VirtualAlloc(address, size, MEM_COMMIT, protect) != nullptr;
   }
-}
-
-// Make a region of memory readable, writable, and executable.
-void OS::SetReadWriteAndExecutable(void* address, const size_t size) {
-  DWORD oldprotect;
-  CHECK_NE(NULL,
-           VirtualProtect(address, size, PAGE_EXECUTE_READWRITE, &oldprotect));
+  return result;
 }
 
 // static
