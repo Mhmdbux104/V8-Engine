@@ -282,10 +282,7 @@ class GCFuzzer(base_runner.BaseTestRunner):
     print('>>> Collection phase')
     for s in suites:
       analysis_flags = [
-        # > 100% to not influence default incremental marking, but we need this
-        # flag to print reached incremental marking limit.
-        '--stress_incremental_marking_percentage', '200',
-        '--trace_incremental_marking',
+        '--fuzzer_trace_reached_im_limit'
       ]
       s.tests = map(lambda t: t.CopyAddingFlags(t.variant, analysis_flags),
                     s.tests)
@@ -330,13 +327,14 @@ class GCFuzzer(base_runner.BaseTestRunner):
 
         if options.verbose:
           distribution = list(distribution)
-          print "%s %s (max=%.02f)" % (t.path, distribution, max_percent)
+          print ("%s %s (max im limit=%.02f)" %
+                 (t.path, distribution, max_percent))
         for im, compaction in distribution:
           fuzzing_flags = [
             "--stress_incremental_marking_percentage", str(im),
             "--stress_compaction_percentage", str(compaction),
           ]
-          if options.random_seed:
+          if options.fuzzer_random_seed:
             fuzzing_flags += [
               '--fuzzer_random_seed', str(options.fuzzer_random_seed)
             ]
@@ -395,31 +393,15 @@ class GCFuzzer(base_runner.BaseTestRunner):
 
   # Parses test stdout and returns what was the highest reached percent of the
   # incremental marking limit (0-100).
-  # Skips values above 100% since they already trigger incremental marking.
   @staticmethod
   def _get_max_limit_reached(test):
-    def is_im_line(l):
-      return 'IncrementalMarking' in l and '% of the memory limit reached' in l
-
-    def line_to_percent(l):
-      return filter(lambda part: '%' in part, l.split(' '))[0]
-
-    def percent_str_to_float(s):
-      return float(s[:-1])
-
     if not (test.output and test.output.stdout):
       return None
 
-    im_lines = filter(is_im_line, test.output.stdout.splitlines())
-    percents_str = map(line_to_percent, im_lines)
-    percents = map(percent_str_to_float, percents_str)
-
-    # Skip >= 100%.
-    percents = filter(lambda p: p < 100, percents)
-
-    if not percents:
-      return None
-    return max(percents)
+    for l in test.output.stdout.splitlines():
+      if l.startswith('### Incremental marking max limit reached ='):
+        return float(l.split(' ')[7])
+    return None
 
 
 if __name__ == '__main__':
