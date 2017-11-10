@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a4cbf43_584d6a31",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T13:38:53Z",
+      "side": 1,
+      "message": "nit: You could also return 0 and above you wouldn\u0027t need the not max_percent check...",
+      "range": {
+        "startLine": 421,
+        "startChar": 13,
+        "endLine": 421,
+        "endChar": 17
+      },
+      "revId": "a9c3022ccaf5ff997c79bdbd63763c7405593ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
