@@ -341,14 +341,17 @@ bool AddDescriptorsByTemplate(
   map->InitializeDescriptors(*descriptors,
                              LayoutDescriptor::FastPointerLayout());
 
-  // Commit the changes.
-  receiver->set_map(*map);
   if (elements_dictionary->NumberOfElements() > 0) {
     if (!SubstituteValues<NumberDictionary>(isolate, elements_dictionary,
                                             receiver, args)) {
       return false;
     }
-    receiver->map()->set_elements_kind(DICTIONARY_ELEMENTS);
+    map->set_elements_kind(DICTIONARY_ELEMENTS);
+  }
+
+  // Atomically commit the changes.
+  receiver->synchronized_set_map(*map);
+  if (elements_dictionary->NumberOfElements() > 0) {
     receiver->set_elements(*elements_dictionary);
   }
   return true;
@@ -412,45 +415,47 @@ bool AddDescriptorsByTemplate(
     CHECK_EQ(*dict, *properties_dictionary);
   }
 
-  // Commit the changes.
-  receiver->set_map(*map);
-  receiver->set_raw_properties_or_hash(*properties_dictionary);
   if (elements_dictionary->NumberOfElements() > 0) {
     if (!SubstituteValues<NumberDictionary>(isolate, elements_dictionary,
                                             receiver, args)) {
       return false;
     }
-    receiver->map()->set_elements_kind(DICTIONARY_ELEMENTS);
+    map->set_elements_kind(DICTIONARY_ELEMENTS);
+  }
+
+  // Atomically commit the changes.
+  receiver->synchronized_set_map(*map);
+  receiver->set_raw_properties_or_hash(*properties_dictionary);
+  if (elements_dictionary->NumberOfElements() > 0) {
     receiver->set_elements(*elements_dictionary);
   }
   return true;
 }
 
-Handle<JSObject> CreateClassPrototype(Isolate* isolate,
-                                      Handle<Object> prototype_parent,
-                                      Handle<JSFunction> constructor) {
+Handle<JSObject> CreateClassPrototype(Isolate* isolate) {
   Factory* factory = isolate->factory();
 
-  // Reserve in-object space for "constructor" property.
-  const int kInobjectFields = 0;  // 1;
+  const int kInobjectFields = 0;
 
-  Handle<Map> map = factory->NewMap(
-      JS_OBJECT_TYPE, JSObject::kHeaderSize + kInobjectFields * kPointerSize);
-  map->set_is_prototype_map(true);
-  map->SetInObjectProperties(kInobjectFields);
-  Map::SetPrototype(map, prototype_parent);
-  map->SetConstructor(*constructor);
-  Map::SetShouldBeFastPrototypeMap(map, true, isolate);
-  Handle<JSObject> prototype = factory->NewJSObjectFromMap(map);
-  constructor->set_prototype_or_initial_map(*prototype);
-  return prototype;
+  // Just use some JSObject map of certain size.
+  Handle<Map> map = factory->ObjectLiteralMapFromCache(
+      isolate->native_context(), kInobjectFields);
+
+  return factory->NewJSObjectFromMap(map);
 }
 
 bool InitClassPrototype(Isolate* isolate,
                         Handle<ClassBoilerplate> class_boilerplate,
                         Handle<JSObject> prototype,
+                        Handle<Object> prototype_parent,
                         Handle<JSFunction> constructor, Arguments& args) {
   Handle<Map> map(prototype->map(), isolate);
+  map = Map::CopyDropDescriptors(map);
+  map->set_is_prototype_map(true);
+  Map::SetPrototype(map, prototype_parent);
+  constructor->set_prototype_or_initial_map(*prototype);
+  map->SetConstructor(*constructor);
+  Map::SetShouldBeFastPrototypeMap(map, true, isolate);
 
   Handle<FixedArray> computed_properties(
       class_boilerplate->instance_computed_properties(), isolate);
@@ -585,15 +590,14 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
     }
   }
 
-  Handle<JSObject> prototype =
-      CreateClassPrototype(isolate, prototype_parent, constructor);
+  Handle<JSObject> prototype = CreateClassPrototype(isolate);
   DCHECK_EQ(*constructor, args[ClassBoilerplate::kConstructorArgumentIndex]);
   args[ClassBoilerplate::kPrototypeArgumentIndex] = *prototype;
 
   if (!InitClassConstructor(isolate, class_boilerplate, constructor_parent,
                             constructor, args) ||
-      !InitClassPrototype(isolate, class_boilerplate, prototype, constructor,
-                          args)) {
+      !InitClassPrototype(isolate, class_boilerplate, prototype,
+                          prototype_parent, constructor, args)) {
     DCHECK(isolate->has_pending_exception());
     return MaybeHandle<Object>();
   }
