@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "327535d8_e8c5efb0",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "Add TODO to change this.",
+      "range": {
+        "startLine": 114,
+        "startChar": 46,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95680c3a_2a8e8e1a",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "Same here...",
+      "range": {
+        "startLine": 122,
+        "startChar": 66,
+        "endLine": 122,
+        "endChar": 78
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a9b597_e82f7f34",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "What random seed do we use? We should continue passing it from the options, so that issues are easier to reproduce.",
+      "range": {
+        "startLine": 260,
+        "startChar": 26,
+        "endLine": 260,
+        "endChar": 30
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a61ca426_049af143",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "reached incremental marking limit\nor\nincremental marking limit reached",
+      "range": {
+        "startLine": 280,
+        "startChar": 24,
+        "endLine": 280,
+        "endChar": 57
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec762832_9176a9b9",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "Alternatively, we could still fuzz the tests that worked, like in the deopt fuzzer and just remember the exit code.",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 22
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1ebf66_2d858106",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "That\u0027s the correspondent to no deopt points in the deopt fuzzer I guess. If max is 1, isn\u0027t there still a very small fuzzable potential?",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 18
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3039d0d0_253d5365",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "This looks like a combinatoric explosion. What values would we usually get when combining both approaches?",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 52
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291ff38b_d139d27b",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "Please add comment that 0 switches the feature off.",
+      "range": {
+        "startLine": 324,
+        "startChar": 60,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83670a4_73eb9608",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "I\u0027d make a separate fuzzer random seed option that defaults to the value of the normal random seed.",
+      "range": {
+        "startLine": 336,
+        "startChar": 42,
+        "endLine": 336,
+        "endChar": 61
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657bf28b_e270298c",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "Please comment method and mention what range the return value has.",
+      "range": {
+        "startLine": 392,
+        "startChar": 6,
+        "endLine": 392,
+        "endChar": 28
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29c40b3_78d3e759",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-10T09:20:40Z",
+      "side": 1,
+      "message": "Do we print this at every GC?",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 12
+      },
+      "revId": "19c9cf81a4b10982273c0953c79723cbddbc78f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
