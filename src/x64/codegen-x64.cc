@@ -32,7 +32,7 @@ UnaryMathFunctionWithIsolate CreateSqrtFunction(Isolate* isolate) {
   DCHECK(!RelocInfo::RequiresRelocation(isolate, desc));
 
   Assembler::FlushICache(isolate, buffer, allocated);
-  base::OS::SetReadAndExecutable(buffer, allocated);
+  CHECK(base::OS::SetReadAndExecutable(buffer, allocated));
   return FUNCTION_CAST<UnaryMathFunctionWithIsolate>(buffer);
 }
 
