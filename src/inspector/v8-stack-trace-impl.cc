@@ -30,12 +30,15 @@ std::vector<std::shared_ptr<StackFrame>> toFramesVector(
   return frames;
 }
 
-void calculateAsyncChain(V8Debugger* debugger, int contextGroupId,
-                         std::shared_ptr<AsyncStackTrace>* asyncParent,
-                         std::shared_ptr<AsyncStackTrace>* asyncCreation,
-                         int* maxAsyncDepth) {
+void calculateAsyncChain(
+    V8Debugger* debugger, int contextGroupId,
+    std::shared_ptr<AsyncStackTrace>* asyncParent,
+    std::shared_ptr<AsyncStackTrace>* asyncCreation,
+    std::unique_ptr<RemoteAsyncStackTrace>* asyncRemoteParent,
+    int* maxAsyncDepth) {
   *asyncParent = debugger->currentAsyncParent();
   *asyncCreation = debugger->currentAsyncCreation();
+  *asyncRemoteParent = debugger->currentRemoteAsyncParent();
   if (maxAsyncDepth) *maxAsyncDepth = debugger->maxAsyncCallChainDepth();
 
   DCHECK(!*asyncParent || !*asyncCreation ||
@@ -48,6 +51,7 @@ void calculateAsyncChain(V8Debugger* debugger, int contextGroupId,
       (*asyncParent)->contextGroupId() != contextGroupId) {
     asyncParent->reset();
     asyncCreation->reset();
+    asyncRemoteParent->reset();
     if (maxAsyncDepth) *maxAsyncDepth = 0;
     return;
   }
@@ -65,7 +69,9 @@ std::unique_ptr<protocol::Runtime::StackTrace> buildInspectorObjectCommon(
     const std::vector<std::shared_ptr<StackFrame>>& frames,
     const String16& description,
     const std::shared_ptr<AsyncStackTrace>& asyncParent,
-    const std::shared_ptr<AsyncStackTrace>& asyncCreation, int maxAsyncDepth) {
+    const std::shared_ptr<AsyncStackTrace>& asyncCreation,
+    const std::unique_ptr<RemoteAsyncStackTrace>& remoteAsyncParent,
+    int maxAsyncDepth) {
   if (asyncParent && frames.empty() &&
       description == asyncParent->description() && !asyncCreation) {
     return asyncParent->buildInspectorObject(nullptr, maxAsyncDepth);
@@ -84,6 +90,9 @@ std::unique_ptr<protocol::Runtime::StackTrace> buildInspectorObjectCommon(
   if (asyncParent && maxAsyncDepth > 0) {
     stackTrace->setParent(asyncParent->buildInspectorObject(asyncCreation.get(),
                                                             maxAsyncDepth - 1));
+  }
+  if (remoteAsyncParent && maxAsyncDepth > 0) {
+    stackTrace->setRemoteParent(remoteAsyncParent->buildInspectorObject());
   }
   return stackTrace;
 }
@@ -156,11 +165,15 @@ std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::create(
   int maxAsyncDepth = 0;
   std::shared_ptr<AsyncStackTrace> asyncParent;
   std::shared_ptr<AsyncStackTrace> asyncCreation;
+  std::unique_ptr<RemoteAsyncStackTrace> remoteAsyncParent;
   calculateAsyncChain(debugger, contextGroupId, &asyncParent, &asyncCreation,
-                      &maxAsyncDepth);
-  if (frames.empty() && !asyncCreation && !asyncParent) return nullptr;
-  return std::unique_ptr<V8StackTraceImpl>(new V8StackTraceImpl(
-      std::move(frames), maxAsyncDepth, asyncParent, asyncCreation));
+                      &remoteAsyncParent, &maxAsyncDepth);
+  if (frames.empty() && !asyncCreation && !asyncParent && !remoteAsyncParent) {
+    return nullptr;
+  }
+  return std::unique_ptr<V8StackTraceImpl>(
+      new V8StackTraceImpl(std::move(frames), maxAsyncDepth, asyncParent,
+                           asyncCreation, std::move(remoteAsyncParent)));
 }
 
 // static
@@ -181,18 +194,21 @@ std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::capture(
 V8StackTraceImpl::V8StackTraceImpl(
     std::vector<std::shared_ptr<StackFrame>> frames, int maxAsyncDepth,
     std::shared_ptr<AsyncStackTrace> asyncParent,
-    std::shared_ptr<AsyncStackTrace> asyncCreation)
+    std::shared_ptr<AsyncStackTrace> asyncCreation,
+    std::unique_ptr<RemoteAsyncStackTrace> remoteAsyncParent)
     : m_frames(std::move(frames)),
       m_maxAsyncDepth(maxAsyncDepth),
       m_asyncParent(asyncParent),
-      m_asyncCreation(asyncCreation) {}
+      m_asyncCreation(asyncCreation),
+      m_remoteAsyncParent(std::move(remoteAsyncParent)) {}
 
 V8StackTraceImpl::~V8StackTraceImpl() {}
 
 std::unique_ptr<V8StackTrace> V8StackTraceImpl::clone() {
   return std::unique_ptr<V8StackTrace>(
       new V8StackTraceImpl(m_frames, 0, std::shared_ptr<AsyncStackTrace>(),
-                           std::shared_ptr<AsyncStackTrace>()));
+                           std::shared_ptr<AsyncStackTrace>(),
+                           std::unique_ptr<RemoteAsyncStackTrace>()));
 }
 
 bool V8StackTraceImpl::isEmpty() const { return m_frames.empty(); }
@@ -220,7 +236,8 @@ StringView V8StackTraceImpl::topFunctionName() const {
 std::unique_ptr<protocol::Runtime::StackTrace>
 V8StackTraceImpl::buildInspectorObjectImpl() const {
   return buildInspectorObjectCommon(m_frames, String16(), m_asyncParent.lock(),
-                                    m_asyncCreation.lock(), m_maxAsyncDepth);
+                                    m_asyncCreation.lock(), m_remoteAsyncParent,
+                                    m_maxAsyncDepth);
 }
 
 std::unique_ptr<protocol::Runtime::API::StackTrace>
@@ -308,10 +325,13 @@ std::shared_ptr<AsyncStackTrace> AsyncStackTrace::capture(
 
   std::shared_ptr<AsyncStackTrace> asyncParent;
   std::shared_ptr<AsyncStackTrace> asyncCreation;
+  std::unique_ptr<RemoteAsyncStackTrace> remoteAsyncParent;
   calculateAsyncChain(debugger, contextGroupId, &asyncParent, &asyncCreation,
-                      nullptr);
+                      &remoteAsyncParent, nullptr);
 
-  if (frames.empty() && !asyncCreation && !asyncParent) return nullptr;
+  if (frames.empty() && !asyncCreation && !asyncParent && !remoteAsyncParent) {
+    return nullptr;
+  }
 
   // When async call chain is empty but doesn't contain useful schedule stack
   // and parent async call chain contains creationg stack but doesn't
@@ -326,30 +346,32 @@ std::shared_ptr<AsyncStackTrace> AsyncStackTrace::capture(
   if (!contextGroupId && asyncParent) {
     contextGroupId = asyncParent->m_contextGroupId;
   }
-  return std::shared_ptr<AsyncStackTrace>(
-      new AsyncStackTrace(contextGroupId, description, std::move(frames),
-                          asyncParent, asyncCreation));
+  return std::shared_ptr<AsyncStackTrace>(new AsyncStackTrace(
+      contextGroupId, description, std::move(frames), asyncParent,
+      asyncCreation, std::move(remoteAsyncParent)));
 }
 
 AsyncStackTrace::AsyncStackTrace(
     int contextGroupId, const String16& description,
     std::vector<std::shared_ptr<StackFrame>> frames,
     std::shared_ptr<AsyncStackTrace> asyncParent,
-    std::shared_ptr<AsyncStackTrace> asyncCreation)
+    std::shared_ptr<AsyncStackTrace> asyncCreation,
+    std::unique_ptr<RemoteAsyncStackTrace> remoteAsyncParent)
     : m_contextGroupId(contextGroupId),
       m_description(description),
       m_frames(std::move(frames)),
       m_asyncParent(asyncParent),
-      m_asyncCreation(asyncCreation) {
+      m_asyncCreation(asyncCreation),
+      m_remoteAsyncParent(std::move(remoteAsyncParent)) {
   DCHECK(m_contextGroupId);
 }
 
 std::unique_ptr<protocol::Runtime::StackTrace>
 AsyncStackTrace::buildInspectorObject(AsyncStackTrace* asyncCreation,
                                       int maxAsyncDepth) const {
-  return buildInspectorObjectCommon(m_frames, m_description,
-                                    m_asyncParent.lock(),
-                                    m_asyncCreation.lock(), maxAsyncDepth);
+  return buildInspectorObjectCommon(
+      m_frames, m_description, m_asyncParent.lock(), m_asyncCreation.lock(),
+      m_remoteAsyncParent, maxAsyncDepth);
 }
 
 int AsyncStackTrace::contextGroupId() const { return m_contextGroupId; }
@@ -365,5 +387,28 @@ std::weak_ptr<AsyncStackTrace> AsyncStackTrace::creation() const {
 }
 
 bool AsyncStackTrace::isEmpty() const { return m_frames.empty(); }
+
+// static
+std::unique_ptr<RemoteAsyncStackTrace> RemoteAsyncStackTrace::create(
+    const StringView& sourceDebuggerId, V8Inspector::RemoteAsyncTaskId task) {
+  return std::unique_ptr<RemoteAsyncStackTrace>(
+      new RemoteAsyncStackTrace(sourceDebuggerId, task));
+}
+
+std::unique_ptr<RemoteAsyncStackTrace> RemoteAsyncStackTrace::clone() const {
+  return create(toStringView(m_sourceDebuggerId), m_task);
+}
+
+std::unique_ptr<protocol::Runtime::RemoteStackTrace>
+RemoteAsyncStackTrace::buildInspectorObject() const {
+  return protocol::Runtime::RemoteStackTrace::create()
+      .setDebuggerId(m_sourceDebuggerId)
+      .setAsyncStackId(asyncTaskIdToString(m_task))
+      .build();
+}
+
+RemoteAsyncStackTrace::RemoteAsyncStackTrace(
+    const StringView& debuggerId, V8Inspector::RemoteAsyncTaskId task)
+    : m_sourceDebuggerId(toString16(debuggerId)), m_task(task) {}
 
 }  // namespace v8_inspector

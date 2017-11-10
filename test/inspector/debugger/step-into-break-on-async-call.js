@@ -15,18 +15,18 @@ InspectorTest.runAsyncTestSuite([
     });
     await pausedPromise;
     Protocol.Debugger.stepInto({breakOnAsyncCall: true});
-    let {params:{callFrames, scheduledAsyncTaskId}} = await Protocol.Debugger.oncePaused();
+    let {params:{callFrames, scheduledAsyncStackId}} = await Protocol.Debugger.oncePaused();
     session.logCallFrames(callFrames);
-    if (scheduledAsyncTaskId) {
-      InspectorTest.log('scheduledAsyncTaskId is set');
+    if (scheduledAsyncStackId) {
+      InspectorTest.log('scheduledAsyncStackId is set');
     }
-    Protocol.Debugger.pauseOnAsyncTask({asyncTaskId: scheduledAsyncTaskId});
+    Protocol.Debugger.pauseOnAsyncTask({asyncStackId: scheduledAsyncStackId});
     pausedPromise = Protocol.Debugger.oncePaused();
     Protocol.Debugger.resume();
-    ({params:{callFrames, scheduledAsyncTaskId}} = await pausedPromise);
+    ({params:{callFrames, scheduledAsyncStackId}} = await pausedPromise);
     session.logCallFrames(callFrames);
-    if (!scheduledAsyncTaskId) {
-      InspectorTest.log('scheduledAsyncTaskId is empty');
+    if (!scheduledAsyncStackId) {
+      InspectorTest.log('scheduledAsyncStackId is empty');
     }
     await Protocol.Debugger.disable();
   },
@@ -39,18 +39,18 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Runtime.evaluate({expression: 'p.then(() => 42)//# sourceURL=test.js'});
     await pausedPromise;
     Protocol.Debugger.stepInto({breakOnAsyncCall: true});
-    let {params:{callFrames, scheduledAsyncTaskId}} = await Protocol.Debugger.oncePaused();
+    let {params:{callFrames, scheduledAsyncStackId}} = await Protocol.Debugger.oncePaused();
     session.logCallFrames(callFrames);
-    if (scheduledAsyncTaskId) {
-      InspectorTest.log('scheduledAsyncTaskId is set');
+    if (scheduledAsyncStackId) {
+      InspectorTest.log('scheduledAsyncStackId is set');
     }
-    Protocol.Debugger.pauseOnAsyncTask({asyncTaskId: scheduledAsyncTaskId});
+    Protocol.Debugger.pauseOnAsyncTask({asyncStackId: scheduledAsyncStackId});
     pausedPromise = Protocol.Debugger.oncePaused();
     Protocol.Debugger.resume();
-    ({params:{callFrames, scheduledAsyncTaskId}} = await pausedPromise);
+    ({params:{callFrames, scheduledAsyncStackId}} = await pausedPromise);
     session.logCallFrames(callFrames);
-    if (!scheduledAsyncTaskId) {
-      InspectorTest.log('scheduledAsyncTaskId is empty');
+    if (!scheduledAsyncStackId) {
+      InspectorTest.log('scheduledAsyncStackId is empty');
     }
     await Protocol.Debugger.disable();
   }

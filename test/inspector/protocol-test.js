@@ -38,7 +38,8 @@ InspectorTest.logMessage = function(originalMessage) {
     message.id = "<messageId>";
 
   const nonStableFields = new Set(["objectId", "scriptId", "exceptionId", "timestamp",
-    "executionContextId", "callFrameId", "breakpointId", "bindRemoteObjectFunctionId", "formatterObjectId" ]);
+    "executionContextId", "callFrameId", "breakpointId", "bindRemoteObjectFunctionId", "formatterObjectId",
+    "debuggerId" ]);
   var objects = [ message ];
   while (objects.length) {
     var object = objects.shift();
