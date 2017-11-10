@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80ef9688_3ee95348",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-10T11:11:59Z",
+      "side": 1,
+      "message": "nit - drop the _reg prefix on these names (and below) - it\u0027s clear from the type.",
+      "range": {
+        "startLine": 1786,
+        "startChar": 30,
+        "endLine": 1786,
+        "endChar": 34
+      },
+      "revId": "f35a641b114cbb6c994878a3b97933616897d947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
