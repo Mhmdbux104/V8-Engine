@@ -1800,6 +1800,7 @@ class Heap {
   inline void UpdateAllocationsHash(uint32_t value);
   void PrintAllocationsHash();
 
+  int NextStressIncrementalMarkingLimit();
   void PrintReachedIncrementalMarkingLimit();
 
   void AddToRingBuffer(const char* string);
@@ -2293,6 +2294,10 @@ class Heap {
   // What was the maximum incremental marking limit reached that didn't cause
   // incremental marking.
   double max_incremental_marking_limit_reached_;
+
+  // For causing early incremental marking
+  // (stress_incremental_marking_percentage flag enables it).
+  int stress_incremental_marking_percentage_;
 
   // How many mark-sweep collections happened.
   unsigned int ms_count_;
