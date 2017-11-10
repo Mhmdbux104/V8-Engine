@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50948c0e_e1042d0d",
+        "filename": "src/js/weak-collection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 0,
+      "message": "Seems unused now. Likewise JSWeakCollection::Initialize.",
+      "revId": "2328e4d196cc987b76ed8208a1f23cff40e7c250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315240d4_84797ba4",
+        "filename": "src/js/weak-collection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 0,
+      "message": "Seems unused now :)",
+      "revId": "2328e4d196cc987b76ed8208a1f23cff40e7c250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

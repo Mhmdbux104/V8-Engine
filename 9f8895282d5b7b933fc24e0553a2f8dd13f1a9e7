@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "67aadb37_ba732353",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Nit: has been not been",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10e03f2e_d7d14ba4",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -19,6 +36,160 @@
     },
     {
       "key": {
+        "uuid": "532d94c0_e390ae85",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Very cool.",
+      "parentUuid": "10e03f2e_d7d14ba4",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99274c33_80afbaf1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s change CSA::ThrowTypeError to return the result.",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01c3937_730eb103",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK this.",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0493b81_03de6369",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Likewise for IsNull",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4256af_5bd36b2b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Why not CSA_ASSERT this instead?",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c007fec3_5b7aceb9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "I think this can also be an assertion.",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12718bc3_7669c13c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "This needs a write barrier. AllocateTable might cause a GC and move collection to OLD_SPACE.",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19363158_4ea58910",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Possible optimization for a follow-up (please add a TODO): if the prototype is unmodified we could skip this and do a direct builtin call (instead of CallJS) later. Might be a quite significant speedup for large maps/sets.",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801b9d3c_e654c7a6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "A helper for this would be nice in CSA (also at the other use-site here).",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10c2982b_e216443d",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -30,6 +201,58 @@
       "writtenOn": "2017-11-09T13:44:25Z",
       "side": 1,
       "message": "If you\u0027re wondering about the gains the above fast paths provide, it\u0027s pretty significant (up to 3.8x)\nhttps://github.com/peterwmwong/v8-perf/blob/master/weakcollection-constructor/README-fastpath-noLoadKeyValueFastPath.md",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d974dc2d_f4a9aad5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10c2982b_e216443d",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "005a5c0f_a385bde9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "TODO",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30b62e9_39d7687e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-10T15:44:20Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t this equal to `length` above?",
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
