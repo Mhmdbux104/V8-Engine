@@ -1800,6 +1800,8 @@ class Heap {
   inline void UpdateAllocationsHash(uint32_t value);
   void PrintAllocationsHash();
 
+  void PrintReachedIncrementalMarkingLimit();
+
   void AddToRingBuffer(const char* string);
   void GetFromRingBuffer(char* buffer);
 
@@ -2287,6 +2289,10 @@ class Heap {
 
   // Running hash over allocations performed.
   uint32_t raw_allocations_hash_;
+
+  // What was the maximum incremental marking limit reached that didn't cause
+  // incremental marking.
+  double max_incremental_marking_limit_reached_;
 
   // How many mark-sweep collections happened.
   unsigned int ms_count_;
