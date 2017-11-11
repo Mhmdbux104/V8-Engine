@@ -45,6 +45,30 @@
       "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "043615e0_5d823fef",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-11T00:30:26Z",
+      "side": 1,
+      "message": "Technically there\u0027s an issue here that the permissions are being set on an entire allocatable page (64K) while this API generally operates in terms of committable pages (4K). This issue existed before though.",
+      "parentUuid": "89b03dd0_b53d97e9",
+      "range": {
+        "startLine": 824,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 3
+      },
+      "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
