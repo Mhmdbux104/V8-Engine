@@ -288,8 +288,9 @@ class V8_EXPORT CpuProfiler {
 
   /**
    * Synchronously collect current stack sample in all profilers attached to
-   * the |isolate|. The call does not affect number of ticks recorded for
-   * the current top node.
+   * the |isolate|. Must be called on the isolate VM thread.
+   * Recording the forced sample does not contribute to the aggregated
+   * profile statistics.
    */
   static void CollectSample(Isolate* isolate);
 
@@ -323,13 +324,6 @@ class V8_EXPORT CpuProfiler {
    * If the title given is empty, finishes the last profile started.
    */
   CpuProfile* StopProfiling(Local<String> title);
-
-  /**
-   * Force collection of a sample. Must be called on the VM thread.
-   * Recording the forced sample does not contribute to the aggregated
-   * profile statistics.
-   */
-  void CollectSample();
 
   /**
    * Tells the profiler whether the embedder is idle.

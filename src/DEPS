@@ -21,6 +21,7 @@ include_rules = [
   "+src/interpreter/bytecodes.h",
   "+src/interpreter/interpreter.h",
   "+src/interpreter/setup-interpreter.h",
+  "-src/profiler",
   "-src/trap-handler",
   "+src/trap-handler/trap-handler.h",
   "+testing/gtest/include/gtest/gtest_prod.h",
