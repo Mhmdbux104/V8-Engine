@@ -7310,14 +7310,6 @@ class V8_EXPORT Isolate {
    */
   HeapProfiler* GetHeapProfiler();
 
-  /**
-   * Returns CPU profiler for this isolate. Will return NULL unless the isolate
-   * is initialized. It is the embedder's responsibility to stop all CPU
-   * profiling activities if it has started any.
-   */
-  V8_DEPRECATE_SOON("CpuProfiler should be created with CpuProfiler::New call.",
-                    CpuProfiler* GetCpuProfiler());
-
   /** Returns true if this isolate has a current context. */
   bool InContext();
 
