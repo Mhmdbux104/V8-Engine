@@ -69,6 +69,30 @@
       "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ff48e4_9f63c9e5",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-11T00:39:30Z",
+      "side": 1,
+      "message": "Hold on a sec\u0027, reading VirtualAlloc docs indicates this is not a problem. The rounding depends on whether we\u0027re MEM_COMMIT or MEM_RESERVE\u0027ing.",
+      "parentUuid": "043615e0_5d823fef",
+      "range": {
+        "startLine": 824,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 3
+      },
+      "revId": "8170c8b20ff2001b8e7e4356d92b031ef64893fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
