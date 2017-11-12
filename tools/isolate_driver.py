@@ -316,10 +316,9 @@ def main():
   # Make sure all paths are relative to the isolate file. This is an
   # expectation of the go binaries. In gn, this script is not called
   # relative to the isolate file, but relative to the product dir.
-  new_base = os.path.abspath(os.path.dirname(args[isolate]))
-  rebase_directories(args, new_base)
-  assert args[isolate] == os.path.basename(args[isolate])
-  os.chdir(new_base)
+  rebase_directories(args, SRC_DIR)
+  #assert args[isolate] == os.path.basename(args[isolate])
+  os.chdir(SRC_DIR)
 
   create_wrapper(args, isolate, isolated)
 
