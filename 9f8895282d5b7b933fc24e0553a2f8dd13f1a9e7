@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4731a33a_96107f25",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67aadb37_ba732353",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10e03f2e_d7d14ba4",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4b92abcc_e4a45936",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "If we did this we would need to update all current uses of ThrowTypeError to also call Unreachable().\nWould it be better to pass additional optional arguments (if_exception, var_exception) to ThrowTypeError() that would call GotoIfException()?\n\nThen this builtin code would become:\n\nThrowTypeError(context, MessageTemplate::kIteratorValueNotAnObject, key_value, nullptr, nullptr, if_exception, var_exception);",
+      "parentUuid": "99274c33_80afbaf1",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c01c3937_730eb103",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -85,6 +121,24 @@
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5040fae4_3a0fb2cb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01c3937_730eb103",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f8c1ef97_e02e665e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0493b81_03de6369",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b4256af_5bd36b2b",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -119,6 +191,24 @@
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cfbb2a_d169cf62",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4256af_5bd36b2b",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "790d13d1_3f283536",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c007fec3_5b7aceb9",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12718bc3_7669c13c",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -153,6 +261,24 @@
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86bd077_ea0967a1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12718bc3_7669c13c",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "0253508f_07b26d09",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done, added todo. I actually started out focusing on this fast path until I figured out I had no way of tracking whether the prototype was unmodified (we don\u0027t track WeakMap/WeakSet map on the native context): https://cs.chromium.org/chromium/src/v8/src/bootstrapper.cc?q\u003dbootstrapper.cc\u0026dr\u0026l\u003d5152-5153",
+      "parentUuid": "19363158_4ea58910",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "801b9d3c_e654c7a6",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -187,6 +331,24 @@
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55c3d07_7eed1dac",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801b9d3c_e654c7a6",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -242,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "c4c39826_f5d8adbc",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "What did you have in mind?",
+      "parentUuid": "005a5c0f_a385bde9",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d30b62e9_39d7687e",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -256,6 +436,24 @@
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20847cd9_1bc5c744",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-12T15:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30b62e9_39d7687e",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
