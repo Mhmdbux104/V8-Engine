@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65659eb0_7e952aaf",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4059,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-13T09:22:29Z",
+      "side": 1,
+      "message": "Instead of the checks here, let\u0027s just call isolate-\u003efactory()-\u003eNewPropertyArray(0) anyway which will return the canonical empty property array. In SetHashAndUpdateProperties, we can handle the empty property array case.",
+      "revId": "227d459a9a56607fc747cb0f1fd4c93d30ae7f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
