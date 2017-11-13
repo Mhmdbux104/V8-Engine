@@ -22,6 +22,69 @@
       "revId": "0e1ae14d7e92468ca8ff38887ffc64000f83d8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6fbad7_0ae695c8",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-13T15:32:22Z",
+      "side": 1,
+      "message": "s/the/a/",
+      "range": {
+        "startLine": 683,
+        "startChar": 29,
+        "endLine": 683,
+        "endChar": 32
+      },
+      "revId": "0e1ae14d7e92468ca8ff38887ffc64000f83d8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46594e2e_8435f88b",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-13T15:32:22Z",
+      "side": 1,
+      "message": "s/standard/regular marking start/",
+      "range": {
+        "startLine": 684,
+        "startChar": 27,
+        "endLine": 684,
+        "endChar": 35
+      },
+      "revId": "0e1ae14d7e92468ca8ff38887ffc64000f83d8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c944b82e_214cfb7f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-13T15:32:22Z",
+      "side": 1,
+      "message": "Starts marking when stress_marking_percentage_% of the marking start limit is reached.",
+      "revId": "0e1ae14d7e92468ca8ff38887ffc64000f83d8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
