@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2354e1dd_f719f85b",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "No, because it has to be called after SetThreadPoolSize. If we want this, we should do it in a separate CL IMO.",
+      "parentUuid": "ead3d291_559a2006",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b678dc95_1393e3be",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5aa2cc_3f6c80f9",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b678dc95_1393e3be",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 63
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "744df4d2_80617320",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f324cea0_cc8a7423",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 43
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "870c71b0_e43d3c9f",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-10T16:35:08Z",
       "side": 1,
       "message": "Do we need EnsureEventLoopInitialized if we are going to also check that the task runner exists whenever the caller gets a foreground task runner? Maybe just do it here and drop EnsureEventLoopInitialized. Alternatively CHECK the task runner exists here and make it explicit that the caller needs to EnsureEventLoopInitialized before getting a task runner.",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 44
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dae04f6_aa8942bb",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "I removed the code in EnsureEventLoopInitialized now. I want to remove EnsureEventLoopInitialized in a separate CL because it is an API change.",
+      "parentUuid": "870c71b0_e43d3c9f",
       "range": {
         "startLine": 225,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "939ec380_a37ffb28",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "No, that was a mistake. time_function_ should only be defined when it is set with SetTimeFunctionForTesting. The reason is that this way I can set the time_function_ of the TaskRunners only when the TimeFunction was customized by SetTimeFunctionForTesting.",
+      "parentUuid": "4b717250_8920547b",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 31
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7eaec1e_80869ae0",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726f89af_7a8882d8",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Weird. Somehow git cl format just does not work for me. Done.",
+      "parentUuid": "f7eaec1e_80869ae0",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 3
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e09dc7c6_904e001c",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aafa01f2_14f9267e",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eef23b4_7201d228",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a14f51_8b05f9e0",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eef23b4_7201d228",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "97e02bc8_2f7d5516",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb11c2ed_b2383db8",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc414f13_8342b218",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53b5c3c_71e00e19",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "No, this function is shared with the DefaultForegroundTaskRunner to make sure that they both use the same time function per default.",
+      "parentUuid": "dc414f13_8342b218",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "89d51f13_8196b01d",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e242fe09_3d495762",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd438061_26d7c0cf",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 4
@@ -275,6 +539,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c061c4_e3110d6c",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done. This does not improve readability though IMO, and it requires a line break in the declaration, which reduces readability IMO.",
+      "parentUuid": "cd438061_26d7c0cf",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "b5cebd77_68d3226a",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2688642b_dc6ca93e",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a8b56be_f04384c3",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 4
@@ -321,6 +633,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031865dc_61941b31",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Thanks for noticing it, I actually wanted to initialize it with nullptr. The reason is that this way I can check for the existence of time_function_ when we construct a TaskRunner to only call SetTimeFunctionForTesting when there actually exists a custom TimeFunction.",
+      "parentUuid": "8a8b56be_f04384c3",
+      "range": {
+        "startLine": 97,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "c769b16c_85e660d0",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f28574_316741ab",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9aac1ae_9c79338f",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 4
@@ -358,6 +718,30 @@
       "writtenOn": "2017-11-10T16:35:08Z",
       "side": 1,
       "message": "Could you DCHECK that the lock is held here",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf407c3_5b7689ed",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Is it possible to check if a lock is held? I could not find a good way, so instead I added a LockGuard reference to the signature so you can only post a task if you have a LockGuard.",
+      "parentUuid": "e9aac1ae_9c79338f",
       "range": {
         "startLine": 32,
         "startChar": 2,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "f474c4d2_d7546ec7",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26768a4c_d0c3ae19",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "719b3ba8_b02826df",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 4
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "e5b11984_fad1fccc",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "719b3ba8_b02826df",
+      "range": {
+        "startLine": 79,
+        "startChar": 51,
+        "endLine": 79,
+        "endChar": 74
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75deab09_09591fe2",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 4
@@ -433,6 +865,24 @@
     },
     {
       "key": {
+        "uuid": "e29aa38c_1dfcedb9",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "75deab09_09591fe2",
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06bdb33c_19e1b574",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 4
@@ -444,6 +894,30 @@
       "writtenOn": "2017-11-10T16:35:08Z",
       "side": 1,
       "message": "Could you add a helper for this, i.e., TimeNow() or similar just for readability",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a5dfece_131a3a5f",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "I called it MonotonicallyIncreasingTime, to use the same name as for the default platform.",
+      "parentUuid": "06bdb33c_19e1b574",
       "range": {
         "startLine": 82,
         "startChar": 15,
@@ -479,6 +953,30 @@
     },
     {
       "key": {
+        "uuid": "1244fa4a_aed99c78",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d103578_e19751e2",
+      "range": {
+        "startLine": 136,
+        "startChar": 17,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fa47007_eaa0041b",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 4
@@ -499,6 +997,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c0e32b_1e0331e6",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa47007_eaa0041b",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 1
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -525,6 +1047,30 @@
     },
     {
       "key": {
+        "uuid": "33968295_d67da3ee",
+        "filename": "src/libplatform/default-taskrunner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a16748_067f8b07",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f527a08_a62af053",
         "filename": "src/libplatform/default-taskrunner.h",
         "patchSetId": 4
@@ -545,6 +1091,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3102033_85df4c44",
+        "filename": "src/libplatform/default-taskrunner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T13:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f527a08_a62af053",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
