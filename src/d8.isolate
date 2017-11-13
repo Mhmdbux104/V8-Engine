@@ -3,9 +3,6 @@
 # found in the LICENSE file.
 {
   'variables': {
-    'command': [
-      '<(PRODUCT_DIR)/d8<(EXECUTABLE_SUFFIX)',
-    ],
     'files': [
       '<(PRODUCT_DIR)/d8<(EXECUTABLE_SUFFIX)',
     ],

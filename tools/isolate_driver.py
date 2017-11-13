@@ -202,28 +202,18 @@ def post_process_deps(build_dir, dependencies):
   return filter(is_exe, map(filter_item, dependencies))
 
 
-def create_wrapper(args, isolate_index, isolated_index):
+def create_wrapper(args, isolate_index, isolated_indexm, build_dir, temp_isolate):
   """Creates a wrapper .isolate that add dynamic libs.
 
   The original .isolate is not modified.
   """
-  cwd = os.getcwd()
   isolate = args[isolate_index]
   # The code assumes the .isolate file is always specified path-less in cwd. Fix
   # if this assumption doesn't hold true.
-  assert os.path.basename(isolate) == isolate, isolate
-
-  # This will look like ../out/Debug. This is based against cwd. Note that this
-  # must equal the value provided as PRODUCT_DIR.
-  build_dir = os.path.dirname(args[isolated_index])
-
-  # This will look like chrome/unit_tests.isolate. It is based against SRC_DIR.
-  # It's used to calculate temp_isolate.
-  src_isolate = os.path.relpath(os.path.join(cwd, isolate), SRC_DIR)
+  #assert os.path.basename(isolate) == isolate, isolate
 
   # The wrapping .isolate. This will look like
   # ../out/Debug/gen/chrome/unit_tests.isolate.
-  temp_isolate = os.path.join(build_dir, 'gen', src_isolate)
   temp_isolate_dir = os.path.dirname(temp_isolate)
 
   # Relative path between the new and old .isolate file.
@@ -313,15 +303,23 @@ def main():
     print >> sys.stderr, 'Internal failure'
     return 1
 
+  cwd = os.getcwd()
+  isolate_dir = args[isolate]
+  build_dir = os.path.abspath(os.path.dirname(args[isolated]))
+  src_isolate = os.path.relpath(os.path.join(cwd, isolate_dir), SRC_DIR)
+  temp_isolate = os.path.join(build_dir, 'gen', src_isolate)
+  temp_isolate_dir = os.path.dirname(temp_isolate)
+  new_base = temp_isolate_dir
+
   # Make sure all paths are relative to the isolate file. This is an
   # expectation of the go binaries. In gn, this script is not called
   # relative to the isolate file, but relative to the product dir.
-  new_base = os.path.abspath(os.path.dirname(args[isolate]))
+  #new_base = os.path.abspath(os.path.dirname(args[isolate]))
   rebase_directories(args, new_base)
-  assert args[isolate] == os.path.basename(args[isolate])
+  #assert args[isolate] == os.path.basename(args[isolate])
   os.chdir(new_base)
 
-  create_wrapper(args, isolate, isolated)
+  create_wrapper(args, isolate, isolated, build_dir, temp_isolate)
 
   # In 'prepare' mode just collect all required information for postponed
   # isolated.py invocation later, store it in *.isolated.gen.json file.
