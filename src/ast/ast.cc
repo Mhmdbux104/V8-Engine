@@ -828,6 +828,15 @@ bool Literal::IsPropertyName() const {
   return !string_->AsArrayIndex(&index);
 }
 
+bool Literal::AsArrayIndex(uint32_t* index) const {
+  if (type() == kString) {
+    return string_->AsArrayIndex(index);
+  } else {
+    // TODO(ishell): remove ToArrayIndex() in favor of AsArrayIndex().
+    return ToArrayIndex(index);
+  }
+}
+
 bool Literal::ToUint32(uint32_t* value) const {
   switch (type()) {
     case kSmi:
@@ -836,6 +845,9 @@ bool Literal::ToUint32(uint32_t* value) const {
       return true;
     case kHeapNumber:
       return DoubleToUint32IfEqualToSelf(AsNumber(), value);
+    case kBigInt:
+      // TODO(ishell): support kBigInt here.
+      UNREACHABLE();
     default:
       return false;
   }
