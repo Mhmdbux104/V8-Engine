@@ -135,7 +135,16 @@ void V8_Fatal(const char* file, int line, const char* format, ...) {
   if (v8::base::g_print_stack_trace) v8::base::g_print_stack_trace();
 
   fflush(stderr);
-  v8::base::OS::Abort();
+
+  // To ease debugging, also put the string on the stack.
+  {
+    char buffer[256];
+    va_list arguments2;
+    va_start(arguments2, format);
+    vsnprintf(buffer, sizeof(buffer), format, arguments2);
+    va_end(arguments2);
+    v8::base::OS::Abort();
+  }
 }
 
 void V8_Dcheck(const char* file, int line, const char* message) {

@@ -3047,6 +3047,12 @@ class RepresentationSelector {
         // Assume the output is tagged.
         return SetOutput(node, MachineRepresentation::kTagged);
 
+      case IrOpcode::kDead: {
+        const char* deadVersion = jsgraph_->WhichDeadNode(node);
+        V8_Fatal(__FILE__, __LINE__, "Unexpected dead opcode %s, node #%i\n.",
+                 deadVersion, node->id());
+        break;
+      }
       default:
         V8_Fatal(
             __FILE__, __LINE__,
@@ -3092,7 +3098,7 @@ class RepresentationSelector {
       DCHECK_EQ(0, node->op()->EffectOutputCount());
     }
 
-    node->ReplaceUses(jsgraph_->Dead());
+    node->ReplaceUses(jsgraph_->Dead(JSGraph::DeadCustomer::Unspecified));
 
     node->NullAllInputs();  // The {node} is now dead.
   }
