@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b632904_5224616f",
+        "filename": "src/heap/array-buffer-collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-13T21:40:54Z",
+      "side": 1,
+      "message": "No need for SetUp or TearDown. Just move the teardown logic to the dtor.",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fed350c_10955aee",
+        "filename": "src/heap/array-buffer-tracker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-13T21:40:54Z",
+      "side": 1,
+      "message": "We should probably unify JSArrayBuffer::FreeBackingStore to point to a common static function. This way we make sure that we never go out of sync.",
+      "range": {
+        "startLine": 141,
+        "startChar": 37,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d0cbfe_9744acac",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-13T21:40:54Z",
+      "side": 1,
+      "message": "We should relax this one here. We usually introduce caps and hard limits so that we don\u0027t go overboard. (See NumberOfParallelScavengeTasks.)\n\n\nAlso: Can we split up the CL into two, so that we can evaluate the concurrent freeing and the parallelization separately?",
+      "range": {
+        "startLine": 2036,
+        "startChar": 9,
+        "endLine": 2036,
+        "endChar": 13
+      },
+      "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
