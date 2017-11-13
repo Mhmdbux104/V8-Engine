@@ -3,9 +3,6 @@
 # found in the LICENSE file.
 {
   'variables': {
-    'command': [
-      '../run-tests.py',
-    ],
     'files': [
       '<(PRODUCT_DIR)/v8_build_config.json',
       '../run-tests.py',

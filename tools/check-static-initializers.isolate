@@ -3,9 +3,6 @@
 # found in the LICENSE file.
 {
   'variables': {
-    'command': [
-      'check-static-initializers.sh',
-    ],
     'files': [
       'check-static-initializers.sh',
     ],
