@@ -120,9 +120,8 @@ void* OS::ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
 }
 
 // static
-bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
-  int prot = is_executable ? PAGE_EXECUTE_READWRITE : PAGE_READWRITE;
-  if (nullptr == VirtualAlloc(address, size, MEM_COMMIT, prot)) {
+bool OS::CommitRegion(void* address, size_t size) {
+  if (nullptr == VirtualAlloc(address, size, MEM_COMMIT, PAGE_READWRITE)) {
     return false;
   }
   return true;
