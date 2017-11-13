@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 namespace test {
 
-Handle<Object> RunJS(v8::Isolate* isolate, const char* script) {
+Handle<T> RunJS(v8::Isolate* isolate, const char* script) {
   return Utils::OpenHandle(
       *v8::Script::Compile(
            isolate->GetCurrentContext(),

@@ -84,6 +84,12 @@ TestWithIsolateAndZone::~TestWithIsolateAndZone() {}
 
 Factory* TestWithIsolate::factory() const { return isolate()->factory(); }
 
+template <typename T>
+Handle<T> TestWithIsolate::RunJS(const char* script) {
+  Handle<Object> result = RunJS<T>(::v8::TestWithIsolate::isolate(), script);
+  return Handle<T>::cast(result);
+}
+
 base::RandomNumberGenerator* TestWithIsolate::random_number_generator() const {
   return isolate()->random_number_generator();
 }

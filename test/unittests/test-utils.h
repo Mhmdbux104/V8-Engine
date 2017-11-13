@@ -91,6 +91,8 @@ class TestWithIsolate : public virtual ::v8::TestWithIsolate {
   Isolate* isolate() const {
     return reinterpret_cast<Isolate*>(::v8::TestWithIsolate::isolate());
   }
+  template <typename T = Object>
+  Handle<T> RunJS(const char* script);
   base::RandomNumberGenerator* random_number_generator() const;
 
  private:
