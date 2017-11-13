@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af5a49d2_15d0ac68",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-13T15:30:38Z",
+      "side": 1,
+      "message": "nit: maybe rather:\nat random points",
+      "range": {
+        "startLine": 683,
+        "startChar": 26,
+        "endLine": 683,
+        "endChar": 45
+      },
+      "revId": "0e1ae14d7e92468ca8ff38887ffc64000f83d8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
