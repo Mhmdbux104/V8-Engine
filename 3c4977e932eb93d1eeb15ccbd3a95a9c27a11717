@@ -16,6 +16,24 @@
       "revId": "3c4977e932eb93d1eeb15ccbd3a95a9c27a11717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4723e808_f073248e",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T09:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca30ae1f_d5604a21",
+      "revId": "3c4977e932eb93d1eeb15ccbd3a95a9c27a11717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
