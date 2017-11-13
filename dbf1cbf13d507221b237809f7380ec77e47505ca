@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f9e7c32_5c53039b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-13T15:43:24Z",
+      "side": 1,
+      "message": "Couldn\u0027t you make the scope even smaller by moving this line above the scope, or even better, by putting {} around the scope and {set_deoptimization_data}?",
+      "revId": "dbf1cbf13d507221b237809f7380ec77e47505ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
