@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ecb483e_d34da9fb",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 19
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-13T18:11:25Z",
+      "side": 1,
+      "message": "Foreign/External?",
+      "range": {
+        "startLine": 222,
+        "startChar": 23,
+        "endLine": 222,
+        "endChar": 39
+      },
+      "revId": "5ca2e079a96e054be27893237caa616323bf448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c287cb1f_746abdd1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 19
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-13T18:11:25Z",
+      "side": 1,
+      "message": "originDebuggerId",
+      "range": {
+        "startLine": 621,
+        "startChar": 31,
+        "endLine": 621,
+        "endChar": 47
+      },
+      "revId": "5ca2e079a96e054be27893237caa616323bf448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41bf7a5_f85cdc72",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 19
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-13T18:11:25Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "5ca2e079a96e054be27893237caa616323bf448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
