@@ -17,6 +17,7 @@
 namespace v8_inspector {
 
 class AsyncStackTrace;
+class RemoteAsyncStackTrace;
 class V8Debugger;
 class WasmTranslation;
 
@@ -78,7 +79,8 @@ class V8StackTraceImpl : public V8StackTrace {
  private:
   V8StackTraceImpl(std::vector<std::shared_ptr<StackFrame>> frames,
                    int maxAsyncDepth,
-                   std::shared_ptr<AsyncStackTrace> asyncParent);
+                   std::shared_ptr<AsyncStackTrace> asyncParent,
+                   std::unique_ptr<RemoteAsyncStackTrace> remoteAsyncParent);
 
   class StackFrameIterator {
    public:
@@ -97,6 +99,7 @@ class V8StackTraceImpl : public V8StackTrace {
   std::vector<std::shared_ptr<StackFrame>> m_frames;
   int m_maxAsyncDepth;
   std::weak_ptr<AsyncStackTrace> m_asyncParent;
+  std::unique_ptr<RemoteAsyncStackTrace> m_remoteAsyncParent;
 
   DISALLOW_COPY_AND_ASSIGN(V8StackTraceImpl);
 };
@@ -123,15 +126,36 @@ class AsyncStackTrace {
  private:
   AsyncStackTrace(int contextGroupId, const String16& description,
                   std::vector<std::shared_ptr<StackFrame>> frames,
-                  std::shared_ptr<AsyncStackTrace> asyncParent);
+                  std::shared_ptr<AsyncStackTrace> asyncParent,
+                  std::unique_ptr<RemoteAsyncStackTrace> remoteAsyncParent);
 
   int m_contextGroupId;
   String16 m_description;
 
   std::vector<std::shared_ptr<StackFrame>> m_frames;
   std::weak_ptr<AsyncStackTrace> m_asyncParent;
+  std::unique_ptr<RemoteAsyncStackTrace> m_remoteAsyncParent;
 
   DISALLOW_COPY_AND_ASSIGN(AsyncStackTrace);
+};
+
+class RemoteAsyncStackTrace {
+ public:
+  static std::unique_ptr<RemoteAsyncStackTrace> create(
+      const StringView& sourceDebuggerId, V8Inspector::RemoteAsyncTaskId task);
+  std::unique_ptr<RemoteAsyncStackTrace> clone() const;
+
+  std::unique_ptr<protocol::Runtime::RemoteStackTrace> buildInspectorObject()
+      const;
+
+ private:
+  RemoteAsyncStackTrace(const StringView& sourceDebuggerId,
+                        V8Inspector::RemoteAsyncTaskId task);
+
+  String16 m_sourceDebuggerId;
+  V8Inspector::RemoteAsyncTaskId m_task;
+
+  DISALLOW_COPY_AND_ASSIGN(RemoteAsyncStackTrace);
 };
 
 }  // namespace v8_inspector

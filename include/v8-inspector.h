@@ -237,6 +237,16 @@ class V8_EXPORT V8Inspector {
   virtual void asyncTaskFinished(void* task) = 0;
   virtual void allAsyncTasksCanceled() = 0;
 
+  virtual std::unique_ptr<StringBuffer> debuggerId(int contextGroupId) = 0;
+
+  typedef uintptr_t RemoteAsyncTaskId;
+  static const RemoteAsyncTaskId kEmptyAsyncTaskId;
+  virtual RemoteAsyncTaskId remoteAsyncTaskScheduled(
+      const StringView& taskName, const StringView& targetDebuggerId) = 0;
+  virtual void remoteAsyncTaskStarted(const StringView& sourceDebuggerId,
+                                      RemoteAsyncTaskId task) = 0;
+  virtual void remoteAsyncTaskFinished(RemoteAsyncTaskId task) = 0;
+
   // Exceptions instrumentation.
   virtual unsigned exceptionThrown(
       v8::Local<v8::Context>, const StringView& message,

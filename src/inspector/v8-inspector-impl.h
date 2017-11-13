@@ -97,6 +97,14 @@ class V8InspectorImpl : public V8Inspector {
   void asyncTaskFinished(void* task) override;
   void allAsyncTasksCanceled() override;
 
+  std::unique_ptr<StringBuffer> debuggerId(int contextGroupId) override;
+
+  RemoteAsyncTaskId remoteAsyncTaskScheduled(
+      const StringView& taskName, const StringView& targetDebuggerId) override;
+  void remoteAsyncTaskStarted(const StringView& sourceDebuggerId,
+                              RemoteAsyncTaskId task) override;
+  void remoteAsyncTaskFinished(RemoteAsyncTaskId task) override;
+
   unsigned nextExceptionId() { return ++m_lastExceptionId; }
   void enableStackCapturingIfNeeded();
   void disableStackCapturingIfNeeded();
@@ -114,6 +122,8 @@ class V8InspectorImpl : public V8Inspector {
                       std::function<void(InspectedContext*)> callback);
   void forEachSession(int contextGroupId,
                       std::function<void(V8InspectorSessionImpl*)> callback);
+
+  String16 getOrCreateDebuggerId(int contextGroupId);
 
  private:
   v8::Isolate* m_isolate;
@@ -142,6 +152,8 @@ class V8InspectorImpl : public V8Inspector {
   ConsoleStorageMap m_consoleStorageMap;
 
   protocol::HashMap<int, int> m_contextIdToGroupIdMap;
+
+  protocol::HashMap<int, String16> m_contextGroupIdToDebuggerId;
 
   std::unique_ptr<V8Console> m_console;
 

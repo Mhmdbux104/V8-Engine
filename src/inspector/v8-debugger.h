@@ -21,6 +21,7 @@
 namespace v8_inspector {
 
 class AsyncStackTrace;
+class RemoteAsyncStackTrace;
 class StackFrame;
 class V8Debugger;
 class V8DebuggerAgentImpl;
@@ -55,7 +56,9 @@ class V8Debugger : public v8::debug::DebugDelegate {
   void scheduleStepIntoAsync(
       std::unique_ptr<ScheduleStepIntoAsyncCallback> callback,
       int targetContextGroupId);
-  void pauseOnAsyncTask(int targetContextGroupId, void* task);
+  void pauseOnAsyncTask(int targetContextGroupId,
+                        V8Inspector::RemoteAsyncTaskId task,
+                        protocol::Maybe<String16> debuggerId);
 
   Response continueToLocation(int targetContextGroupId,
                               V8DebuggerScript* script,
@@ -78,6 +81,10 @@ class V8Debugger : public v8::debug::DebugDelegate {
   void setAsyncCallStackDepth(V8DebuggerAgentImpl*, int);
 
   std::shared_ptr<AsyncStackTrace> currentAsyncParent();
+  std::unique_ptr<RemoteAsyncStackTrace> currentRemoteAsyncParent();
+
+  std::shared_ptr<AsyncStackTrace> getAsyncStackTrace(
+      V8Inspector::RemoteAsyncTaskId task);
 
   std::shared_ptr<StackFrame> symbolize(v8::Local<v8::StackFrame> v8Frame);
 
@@ -97,6 +104,12 @@ class V8Debugger : public v8::debug::DebugDelegate {
   void asyncTaskFinished(void* task);
   void allAsyncTasksCanceled();
 
+  V8Inspector::RemoteAsyncTaskId remoteAsyncTaskScheduled(
+      const StringView& taskName, const StringView& targetDebuggerId);
+  void remoteAsyncTaskStarted(const StringView& sourceDebuggerId,
+                              V8Inspector::RemoteAsyncTaskId task);
+  void remoteAsyncTaskFinished(V8Inspector::RemoteAsyncTaskId task);
+
   void muteScriptParsedEvents();
   void unmuteScriptParsedEvents();
 
@@ -108,6 +121,7 @@ class V8Debugger : public v8::debug::DebugDelegate {
   void dumpAsyncTaskStacksStateForTest();
 
   void* scheduledAsyncTask() { return m_scheduledAsyncTask; }
+  String16 scheduledDebuggerId() const { return m_scheduledDebuggerId; }
 
  private:
   void clearContinueToLocation();
@@ -180,11 +194,17 @@ class V8Debugger : public v8::debug::DebugDelegate {
   AsyncTaskToStackTrace m_asyncTaskStacks;
   protocol::HashSet<void*> m_recurringTasks;
 
+  using RemoteAsyncTaskToStackTrace =
+      protocol::HashMap<V8Inspector::RemoteAsyncTaskId,
+                        std::weak_ptr<AsyncStackTrace>>;
+  RemoteAsyncTaskToStackTrace m_remoteAsyncTaskStacks;
   int m_maxAsyncCallStacks;
   int m_maxAsyncCallStackDepth;
 
   std::vector<void*> m_currentTasks;
   std::vector<std::shared_ptr<AsyncStackTrace>> m_currentAsyncParent;
+  std::vector<std::unique_ptr<RemoteAsyncStackTrace>>
+      m_currentRemoteAsyncParent;
 
   void collectOldAsyncStacksIfNeeded();
   int m_asyncStacksCount = 0;
@@ -202,6 +222,13 @@ class V8Debugger : public v8::debug::DebugDelegate {
   v8::debug::ExceptionBreakState m_pauseOnExceptionsState;
   bool m_pauseOnAsyncCall = false;
   void* m_scheduledAsyncTask = nullptr;
+  String16 m_scheduledDebuggerId;
+
+  V8Inspector::RemoteAsyncTaskId m_lastRemoteAsyncTaskId =
+      V8Inspector::kEmptyAsyncTaskId;
+  V8Inspector::RemoteAsyncTaskId m_remoteTaskWithScheduledBreak =
+      V8Inspector::kEmptyAsyncTaskId;
+  String16 m_remoteDebuggerIdWithScheduledBreak;
 
   WasmTranslation m_wasmTranslation;
 
