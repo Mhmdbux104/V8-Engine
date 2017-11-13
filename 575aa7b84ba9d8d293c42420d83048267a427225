@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "423508a8_56d62faf",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-13T18:07:21Z",
+      "side": 0,
+      "message": "Shouldn\u0027t this go through a deprecation period too?",
+      "revId": "575aa7b84ba9d8d293c42420d83048267a427225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0b307b_a997d90d",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7318,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-13T18:07:21Z",
+      "side": 0,
+      "message": "Please change this to V8_DEPRECATE. It can then be removed completely after the next branch point.",
+      "revId": "575aa7b84ba9d8d293c42420d83048267a427225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
