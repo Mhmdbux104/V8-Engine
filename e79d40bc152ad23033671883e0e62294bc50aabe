@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1077a25b_a98c2838",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-14T08:23:53Z",
+      "side": 1,
+      "message": "Michi, I think we need this one here. I didn\u0027t find any scope that will capture the code allocations below.",
+      "revId": "e79d40bc152ad23033671883e0e62294bc50aabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
