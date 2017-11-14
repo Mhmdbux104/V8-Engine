@@ -754,6 +754,30 @@
     },
     {
       "key": {
+        "uuid": "308665b0_6423aad3",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "Hmm, not in the V8 mutex implementation (it is in Chromium). Passing the lockguard SGTM, thanks.",
+      "parentUuid": "ccf407c3_5b7689ed",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26768a4c_d0c3ae19",
         "filename": "src/libplatform/default-taskrunner.cc",
         "patchSetId": 4
@@ -927,6 +951,30 @@
       "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffca1995_16ce05bd",
+        "filename": "src/libplatform/default-taskrunner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a5dfece_131a3a5f",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "77774d1b1fdf765731f13da76d12de40bac88580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

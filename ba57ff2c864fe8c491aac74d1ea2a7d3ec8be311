@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "153acead_7db92f92",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "Can we instead just explicitly pass a time function to the task runner\u0027s constructor and only have SetTimeFunctionForTesting on DefaultPlatform (that way we can avoid this one reference to DefaultPlatform from DefaultTaskRunner).",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "462c1e79_3015b973",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "const - https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c38ace05_9e05a4af",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "nit - newline before closing namespace",
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391764b2_716127a6",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "nit - call this time_function_for_testing if it\u0027s only used when testing.",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa6ee87_297694ae",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "Can we just DCHECK there are no foreground_task_runners in the map (i.e., this is the first thing done by testing code).",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 3
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abfc496_bac53c0a",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "Move this back to be private once TimeFunction is passed to DefaultTaskRunner\u0027s constructor as mentioned above.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72173a3d_acc10bb9",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T12:22:50Z",
+      "side": 1,
+      "message": "Set this in the constructor please",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
