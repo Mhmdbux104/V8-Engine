@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69e17a56_08f7c4f3",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-14T07:16:01Z",
+      "side": 1,
+      "message": "Will replace \"empty\" by \"unused\" before landing.",
+      "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
