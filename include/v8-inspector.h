@@ -215,6 +215,15 @@ class V8_EXPORT V8InspectorClient {
   virtual void maxAsyncCallStackDepthChanged(int depth) {}
 };
 
+struct V8_EXPORT V8UnresolvedStackTrace {
+  uintptr_t id;
+  std::pair<int64_t, int64_t> debugger_id;
+
+  V8UnresolvedStackTrace(uintptr_t id,
+                         const std::pair<int64_t, int64_t> debugger_id);
+  ~V8UnresolvedStackTrace() = default;
+};
+
 class V8_EXPORT V8Inspector {
  public:
   static std::unique_ptr<V8Inspector> create(v8::Isolate*, V8InspectorClient*);
@@ -236,6 +245,12 @@ class V8_EXPORT V8Inspector {
   virtual void asyncTaskStarted(void* task) = 0;
   virtual void asyncTaskFinished(void* task) = 0;
   virtual void allAsyncTasksCanceled() = 0;
+
+  // This stack trace can be passed between processes.
+  virtual std::unique_ptr<V8UnresolvedStackTrace> captureUnresolvedStackTrace(
+      const StringView& taskName) = 0;
+  virtual void externalAsyncTaskStarted(V8UnresolvedStackTrace* parent) = 0;
+  virtual void externalAsyncTaskFinished(V8UnresolvedStackTrace* parent) = 0;
 
   // Exceptions instrumentation.
   virtual unsigned exceptionThrown(

@@ -97,6 +97,11 @@ class V8InspectorImpl : public V8Inspector {
   void asyncTaskFinished(void* task) override;
   void allAsyncTasksCanceled() override;
 
+  std::unique_ptr<V8UnresolvedStackTrace> captureUnresolvedStackTrace(
+      const StringView& taskName) override;
+  void externalAsyncTaskStarted(V8UnresolvedStackTrace* parent) override;
+  void externalAsyncTaskFinished(V8UnresolvedStackTrace* parent) override;
+
   unsigned nextExceptionId() { return ++m_lastExceptionId; }
   void enableStackCapturingIfNeeded();
   void disableStackCapturingIfNeeded();

@@ -370,12 +370,14 @@ void V8DebuggerAgentImpl::enableImpl() {
   }
 }
 
-Response V8DebuggerAgentImpl::enable() {
+Response V8DebuggerAgentImpl::enable(String16* outDebuggerId) {
   if (enabled()) return Response::OK();
 
   if (!m_inspector->client()->canExecuteScripts(m_session->contextGroupId()))
     return Response::Error("Script execution is prohibited");
 
+  *outDebuggerId = debuggerIdToString(
+      m_debugger->debuggerIdFor(m_session->contextGroupId()));
   enableImpl();
   return Response::OK();
 }
@@ -713,6 +715,13 @@ Response V8DebuggerAgentImpl::continueToLocation(
       m_session->contextGroupId(), script, std::move(location),
       targetCallFrames.fromMaybe(
           protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any));
+}
+
+Response V8DebuggerAgentImpl::resolveStackTrace(
+    std::unique_ptr<protocol::Runtime::UnresolvedStackTrace>
+        inUnresolvedStackTrace,
+    std::unique_ptr<protocol::Runtime::StackTrace>* outStackTrace) {
+  return Response::Error("not implemented");
 }
 
 bool V8DebuggerAgentImpl::isFunctionBlackboxed(const String16& scriptId,

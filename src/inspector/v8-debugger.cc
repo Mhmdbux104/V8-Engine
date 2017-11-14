@@ -558,6 +558,14 @@ std::shared_ptr<AsyncStackTrace> V8Debugger::currentAsyncParent() {
   return m_currentAsyncParent.empty() ? nullptr : m_currentAsyncParent.back();
 }
 
+std::unique_ptr<V8UnresolvedStackTrace> V8Debugger::currentExternalParent() {
+  return m_currentExternalParent.empty() || !m_currentExternalParent.back()
+             ? nullptr
+             : std::make_unique<V8UnresolvedStackTrace>(
+                   m_currentExternalParent.back()->id,
+                   m_currentExternalParent.back()->debugger_id);
+}
+
 v8::MaybeLocal<v8::Value> V8Debugger::getTargetScopes(
     v8::Local<v8::Context> context, v8::Local<v8::Value> value,
     ScopeTargetKind kind) {
@@ -724,6 +732,40 @@ void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
   if (!maxAsyncCallStackDepth) allAsyncTasksCanceled();
 }
 
+std::unique_ptr<V8UnresolvedStackTrace> V8Debugger::captureUnresolvedStackTrace(
+    const StringView& taskName) {
+  if (!m_maxAsyncCallStacks) return nullptr;
+  v8::HandleScope scope(m_isolate);
+  std::shared_ptr<AsyncStackTrace> asyncStack = AsyncStackTrace::capture(
+      this, currentContextGroupId(), toString16(taskName),
+      V8StackTraceImpl::maxCallStackSizeToCapture);
+  if (!asyncStack) return nullptr;
+
+  uintptr_t id = ++m_lastStackTraceId;
+  m_resolvedStackTraces[id] = asyncStack;
+  m_allAsyncStacks.push_back(std::move(asyncStack));
+  ++m_asyncStacksCount;
+  collectOldAsyncStacksIfNeeded();
+
+  int groupId = currentContextGroupId();
+  DCHECK(groupId);
+  return std::make_unique<V8UnresolvedStackTrace>(id, debuggerIdFor(groupId));
+}
+
+void V8Debugger::externalAsyncTaskStarted(V8UnresolvedStackTrace* parent) {
+  if (!m_maxAsyncCallStacks || !parent) return;
+  m_currentExternalParent.push_back(std::make_unique<V8UnresolvedStackTrace>(
+      parent->id, parent->debugger_id));
+  m_currentAsyncParent.emplace_back();
+}
+
+void V8Debugger::externalAsyncTaskFinished(V8UnresolvedStackTrace* parent) {
+  if (!m_maxAsyncCallStacks || !parent) return;
+  if (m_currentExternalParent.empty()) return;
+  m_currentExternalParent.pop_back();
+  m_currentAsyncParent.pop_back();
+}
+
 void V8Debugger::asyncTaskScheduled(const StringView& taskName, void* task,
                                     bool recurring) {
   asyncTaskScheduledForStack(toString16(taskName), task, recurring);
@@ -783,6 +825,7 @@ void V8Debugger::asyncTaskStartedForStack(void* task) {
   } else {
     m_currentAsyncParent.emplace_back();
   }
+  m_currentExternalParent.emplace_back();
 }
 
 void V8Debugger::asyncTaskFinishedForStack(void* task) {
@@ -793,6 +836,7 @@ void V8Debugger::asyncTaskFinishedForStack(void* task) {
   m_currentTasks.pop_back();
 
   m_currentAsyncParent.pop_back();
+  m_currentExternalParent.pop_back();
 
   if (m_recurringTasks.find(task) == m_recurringTasks.end()) {
     asyncTaskCanceledForStack(task);
@@ -923,6 +967,17 @@ void V8Debugger::setMaxAsyncTaskStacksForTest(int limit) {
   m_maxAsyncCallStacks = 0;
   collectOldAsyncStacksIfNeeded();
   m_maxAsyncCallStacks = limit;
+}
+
+std::pair<int64_t, int64_t> V8Debugger::debuggerIdFor(int contextGroupId) {
+  auto it = m_contextGroupIdToDebuggerId.find(contextGroupId);
+  if (it != m_contextGroupIdToDebuggerId.end()) return it->second;
+  std::pair<int64_t, int64_t> debuggerId(
+      v8::debug::GetNextRandomInt64(m_isolate),
+      v8::debug::GetNextRandomInt64(m_isolate));
+  m_contextGroupIdToDebuggerId.insert(
+      it, std::make_pair(contextGroupId, debuggerId));
+  return debuggerId;
 }
 
 void V8Debugger::dumpAsyncTaskStacksStateForTest() {
