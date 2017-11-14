@@ -16,6 +16,23 @@
       "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "791251eb_3f329f01",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-14T13:39:49Z",
+      "side": 1,
+      "message": "Does the order for merging matter?\n\nIf not, it might be clearer to write this as a single loop. E.g. iterate from the bottom of the stack (index 0) to the top, and just dispatch on the range in which the index lies. Or, you could keep this as two loops: one for the merged stack slots (by iterating from 0 to num_locals, and then arity to end) and then a second loop for the non-merged in-between values. I think that would be clearer than having lambdas.",
+      "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
