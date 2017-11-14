@@ -34,10 +34,6 @@ class ArrayBufferTracker : public AllStatic {
   inline static void RegisterNew(Heap* heap, JSArrayBuffer* buffer);
   inline static void Unregister(Heap* heap, JSArrayBuffer* buffer);
 
-  // Identifies all backing store pointers for dead JSArrayBuffers in new space.
-  // Does not take any locks and can only be called during Scavenge.
-  static void PrepareToFreeDeadInNewSpace(Heap* heap);
-
   // Number of array buffer bytes retained from new space.
   static size_t RetainedInNewSpace(Heap* heap);
 
