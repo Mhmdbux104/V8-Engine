@@ -158,7 +158,8 @@ Node* CollectionsBuiltinsAssembler::AllocateOrderedHashTable() {
   CSA_ASSERT(this,
              IntPtrLessThanOrEqual(
                  length_intptr, IntPtrConstant(FixedArray::kMaxRegularLength)));
-  Heap::RootListIndex map_index = Heap::kOrderedHashTableMapRootIndex;
+  Heap::RootListIndex map_index =
+      static_cast<Heap::RootListIndex>(CollectionType::GetMapRootIndex());
   // TODO(gsathya): Directly store correct in AllocateFixedArray,
   // instead of overwriting here.
   StoreMapNoWriteBarrier(table, map_index);
@@ -1435,7 +1436,7 @@ TF_BUILTIN(MapIteratorPrototypeNext, CollectionsBuiltinsAssembler) {
   BIND(&return_end);
   {
     StoreObjectFieldRoot(receiver, JSMapIterator::kTableOffset,
-                         Heap::kEmptyOrderedHashTableRootIndex);
+                         Heap::kEmptyOrderedHashMapRootIndex);
     Goto(&return_value);
   }
 }
@@ -1642,7 +1643,7 @@ TF_BUILTIN(SetIteratorPrototypeNext, CollectionsBuiltinsAssembler) {
   BIND(&return_end);
   {
     StoreObjectFieldRoot(receiver, JSSetIterator::kTableOffset,
-                         Heap::kEmptyOrderedHashTableRootIndex);
+                         Heap::kEmptyOrderedHashSetRootIndex);
     Goto(&return_value);
   }
 }
