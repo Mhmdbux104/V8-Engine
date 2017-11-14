@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0893558a_2783cd6b",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-14T14:07:37Z",
+      "side": 1,
+      "message": "This (old) comment is a little confusing. Now that you understand this code, can you update it?\n\nSuggestion:\nSlots are pointer sized, so alignment greater than a pointer size requires allocating additional slots.",
+      "revId": "c9853e2288ac9c3563fd7b5b68b7bb5836bcdc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3291b263_df463ffd",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-14T14:07:37Z",
+      "side": 1,
+      "message": "What about putting the LinkageLocation into the PushParameter? Even though it is accessible from the call descriptor, maybe it makes sense to keep it together to prevent confusion.",
+      "revId": "c9853e2288ac9c3563fd7b5b68b7bb5836bcdc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392cc06f_bf2dda89",
+        "filename": "src/compiler/instruction-selector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-14T14:07:37Z",
+      "side": 1,
+      "message": "Thank you :)",
+      "revId": "c9853e2288ac9c3563fd7b5b68b7bb5836bcdc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
