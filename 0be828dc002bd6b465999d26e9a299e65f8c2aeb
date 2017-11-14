@@ -94,6 +94,30 @@
       "revId": "0be828dc002bd6b465999d26e9a299e65f8c2aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042bfd9f_a232cd3c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-11-14T00:10:48Z",
+      "side": 1,
+      "message": "type is going to be one of uint8_t, uint16_t or uint32_t. In C++ you\u0027re meant to include \u003ccstdint\u003e which puts these names in the std:: namespace. But AFAIK, all C++ implementations also put the names in the global namespace too. I don\u0027t think it makes a big difference either way.",
+      "parentUuid": "7d5cd108_eb930da3",
+      "range": {
+        "startLine": 1566,
+        "startChar": 37,
+        "endLine": 1566,
+        "endChar": 42
+      },
+      "revId": "0be828dc002bd6b465999d26e9a299e65f8c2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
