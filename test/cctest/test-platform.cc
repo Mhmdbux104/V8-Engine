@@ -19,7 +19,7 @@ TEST(OSReserveMemory) {
   CHECK_NE(0, mem_size);
   CHECK_NOT_NULL(mem_addr);
   size_t block_size = 4 * KB;
-  CHECK(OS::CommitRegion(mem_addr, block_size, false));
+  CHECK(OS::CommitRegion(mem_addr, block_size));
   // Check whether we can write to memory.
   int* addr = static_cast<int*>(mem_addr);
   addr[KB - 1] = 2;
