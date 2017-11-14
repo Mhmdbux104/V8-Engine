@@ -379,6 +379,7 @@ using v8::MemoryPressureLevel;
   } while (false)
 
 class AllocationObserver;
+class ArrayBufferCollector;
 class ArrayBufferTracker;
 class ConcurrentMarking;
 class GCIdleTimeAction;
@@ -1005,6 +1006,10 @@ class Heap {
 
   MinorMarkCompactCollector* minor_mark_compact_collector() {
     return minor_mark_compact_collector_;
+  }
+
+  ArrayBufferCollector* array_buffer_collector() {
+    return array_buffer_collector_;
   }
 
   // ===========================================================================
@@ -1674,6 +1679,7 @@ class Heap {
   static const int kInitialFeedbackCapacity = 256;
 
   static const int kMaxScavengerTasks = 8;
+  static const int kMaxBufferTasks = 8;
 
   Heap();
 
@@ -2375,6 +2381,8 @@ class Heap {
   MarkCompactCollector* mark_compact_collector_;
   MinorMarkCompactCollector* minor_mark_compact_collector_;
 
+  ArrayBufferCollector* array_buffer_collector_;
+
   MemoryAllocator* memory_allocator_;
 
   StoreBuffer* store_buffer_;
@@ -2391,6 +2399,7 @@ class Heap {
 
   ScavengeJob* scavenge_job_;
   base::Semaphore parallel_scavenge_semaphore_;
+  base::Semaphore abt_semaphore_;
 
   AllocationObserver* idle_scavenge_observer_;
 
