@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d513ac0c_b880fc16",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "These stack trace ids are intended to be passed between debuggers and be resolved later. This allows to track cross-debugger calls and step between them if a single client connects to multiple debuggers.",
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30afbc24_1b71e147",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "V8StackTraceId,\nV8StackTraceId::IsInvalid()",
+      "range": {
+        "startLine": 218,
+        "startChar": 17,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bca8a0_3cc7c37f",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "storeCurrentStackTrace",
+      "range": {
+        "startLine": 250,
+        "startChar": 50,
+        "endLine": 250,
+        "endChar": 77
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0837e49c_45344743",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "Return by value.",
+      "range": {
+        "startLine": 250,
+        "startChar": 10,
+        "endLine": 250,
+        "endChar": 49
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb34e98_f2d6e9b8",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "description",
+      "range": {
+        "startLine": 251,
+        "startChar": 24,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365e31b6_8c7dda44",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "const ref?",
+      "range": {
+        "startLine": 252,
+        "startChar": 40,
+        "endLine": 252,
+        "endChar": 63
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24059616_9bd8352e",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 21
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "Inline this.",
+      "range": {
+        "startLine": 220,
+        "startChar": 23,
+        "endLine": 220,
+        "endChar": 35
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cba15cd3_707556c2",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 21
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "StackTraceId",
+      "range": {
+        "startLine": 226,
+        "startChar": 23,
+        "endLine": 226,
+        "endChar": 43
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06fc462d_5913dca1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 21
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "External stack traces come from another debugger and can be resolved there. This allows to track cross-debugger calls. See Runtime.StackTrace and Debugger.paused for usages.",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 28
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259fb101_25a3c9d9",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 21
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-14T23:51:25Z",
+      "side": 1,
+      "message": "getStackTrace",
+      "range": {
+        "startLine": 657,
+        "startChar": 25,
+        "endLine": 657,
+        "endChar": 42
+      },
+      "revId": "2fce55d838278899dfbda579d17e01b8503bcd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
