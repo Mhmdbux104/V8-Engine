@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d4f1ce3_6eafdf74",
+        "filename": "test/unittests/counters-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-14T09:04:34Z",
+      "side": 1,
+      "message": "Something missing here.",
+      "revId": "5b60841adb57c012172f91af1845a203b9416a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
