@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29a7a880_1b2bec98",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-14T14:08:40Z",
+      "side": 1,
+      "message": "Not 100% sure how this should work.",
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
