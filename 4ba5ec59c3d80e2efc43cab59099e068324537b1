@@ -51,6 +51,24 @@
       "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd629fe_23928cb3",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-14T14:31:25Z",
+      "side": 1,
+      "message": "Ok, I think I would still prefer to do this with two loops instead of using lambdas.",
+      "parentUuid": "79254d1f_ace54f79",
+      "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
