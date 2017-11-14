@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b1b6070_028a9d24",
+        "filename": "src/heap/array-buffer-collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-14T13:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b632904_5224616f",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fed350c_10955aee",
         "filename": "src/heap/array-buffer-tracker.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a5b4491_ba31b27e",
+        "filename": "src/heap/array-buffer-tracker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-14T13:12:17Z",
+      "side": 1,
+      "message": "I moved this common static function to JSArrayBuffer::FreeBackingStore. It takes a JSArrayBuffer::Allocation (Moved from ArrayBufferAllocation in array-buffer-tracker.h).",
+      "parentUuid": "7fed350c_10955aee",
+      "range": {
+        "startLine": 141,
+        "startChar": 37,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0d0cbfe_9744acac",
         "filename": "src/heap/heap.cc",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4775b2d6_7aed17c2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-14T13:12:17Z",
+      "side": 1,
+      "message": "Ok added a limit of 8. Split CL - see https://chromium-review.googlesource.com/c/v8/v8/+/768737 for the concurrent freeing part.",
+      "parentUuid": "a0d0cbfe_9744acac",
+      "range": {
+        "startLine": 2036,
+        "startChar": 9,
+        "endLine": 2036,
+        "endChar": 13
+      },
+      "revId": "252073e9e93f5152a0bc7e6ec3e7a9a9b5f2d710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
