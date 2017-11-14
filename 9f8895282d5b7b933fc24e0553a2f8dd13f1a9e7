@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "573f8d53_dacd8b3c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-14T08:12:31Z",
+      "side": 1,
+      "message": "Hmm, right and there\u0027s quite a few call sites. I\u0027m fine with your current solution (i.e. not making any changes), given that this case - throwing and immediately dispatching through GotoIfException - is still rather uncommon.",
+      "parentUuid": "4b92abcc_e4a45936",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c01c3937_730eb103",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -419,6 +437,24 @@
       "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fd3f41_d3ce5d98",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-14T08:12:31Z",
+      "side": 1,
+      "message": "Oops. This was a TODO for myself while reviewing, please ignore.",
+      "parentUuid": "c4c39826_f5d8adbc",
+      "revId": "9f8895282d5b7b933fc24e0553a2f8dd13f1a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
