@@ -54,6 +54,7 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   function_literal_id_ = shared->function_literal_id();
   set_language_mode(shared->language_mode());
   set_asm_wasm_broken(shared->is_asm_wasm_broken());
+  set_has_class_instance_fields(shared->has_class_instance_fields());
 
   Handle<Script> script(Script::cast(shared->script()));
   set_script(script);

@@ -2329,6 +2329,14 @@ class FunctionLiteral final : public Expression {
     bit_field_ = DontOptimizeReasonField::update(bit_field_, reason);
   }
 
+  bool has_class_instance_fields() const {
+    return HasClassInstanceFields::decode(bit_field_);
+  }
+
+  void set_has_class_instance_fields() {
+    bit_field_ = HasClassInstanceFields::update(bit_field_, true);
+  }
+
   bool IsAnonymousFunctionDefinition() const {
     return is_anonymous_expression();
   }
@@ -2345,10 +2353,10 @@ class FunctionLiteral final : public Expression {
     function_literal_id_ = function_literal_id;
   }
 
-  void set_instance_class_fields_initializer(Variable* initializer) {
+  void set_instance_class_fields_initializer(VariableProxy* initializer) {
     instance_class_fields_initializer_ = initializer;
   }
-  Variable* instance_class_fields_initializer() {
+  VariableProxy* instance_class_fields_initializer() {
     return instance_class_fields_initializer_;
   }
 
@@ -2365,7 +2373,7 @@ class FunctionLiteral final : public Expression {
       int expected_property_count, int parameter_count, int function_length,
       FunctionType function_type, ParameterFlag has_duplicate_parameters,
       EagerCompileHint eager_compile_hint, int position, bool has_braces,
-      int function_literal_id,
+      int function_literal_id, bool has_class_instance_fields,
       ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr)
       : Expression(position, kFunctionLiteral),
         expected_property_count_(expected_property_count),
@@ -2385,7 +2393,8 @@ class FunctionLiteral final : public Expression {
                   Pretenure::encode(false) |
                   HasDuplicateParameters::encode(has_duplicate_parameters ==
                                                  kHasDuplicateParameters) |
-                  DontOptimizeReasonField::encode(kNoReason);
+                  DontOptimizeReasonField::encode(kNoReason) |
+                  HasClassInstanceFields::encode(has_class_instance_fields);
     if (eager_compile_hint == kShouldEagerCompile) SetShouldEagerCompile();
     DCHECK_EQ(body == nullptr, expected_property_count < 0);
   }
@@ -2396,6 +2405,8 @@ class FunctionLiteral final : public Expression {
   class HasDuplicateParameters : public BitField<bool, Pretenure::kNext, 1> {};
   class DontOptimizeReasonField
       : public BitField<BailoutReason, HasDuplicateParameters::kNext, 8> {};
+  class HasClassInstanceFields
+      : public BitField<bool, DontOptimizeReasonField::kNext, 1> {};
 
   int expected_property_count_;
   int parameter_count_;
@@ -2410,7 +2421,7 @@ class FunctionLiteral final : public Expression {
   const AstConsString* raw_inferred_name_;
   Handle<String> inferred_name_;
   int function_literal_id_;
-  Variable* instance_class_fields_initializer_;
+  VariableProxy* instance_class_fields_initializer_;
   ProducedPreParsedScopeData* produced_preparsed_scope_data_;
 };
 
@@ -2495,12 +2506,12 @@ class ClassLiteral final : public Expression {
     instance_fields_initializer_function_ = initializer;
   }
 
-  Variable* instance_fields_initializer_var() const {
-    return instance_fields_initializer_var_;
+  VariableProxy* instance_fields_initializer_proxy() const {
+    return instance_fields_initializer_proxy_;
   }
 
-  void set_instance_fields_initializer_var(Variable* var) {
-    instance_fields_initializer_var_ = var;
+  void set_instance_fields_initializer_proxy(VariableProxy* proxy) {
+    instance_fields_initializer_proxy_ = proxy;
   }
 
  private:
@@ -2510,9 +2521,10 @@ class ClassLiteral final : public Expression {
                FunctionLiteral* constructor, ZoneList<Property*>* properties,
                FunctionLiteral* static_fields_initializer,
                FunctionLiteral* instance_fields_initializer_function,
-               Variable* instance_fields_initializer_var, int start_position,
-               int end_position, bool has_name_static_property,
-               bool has_static_computed_names, bool is_anonymous)
+               VariableProxy* instance_fields_initializer_proxy,
+               int start_position, int end_position,
+               bool has_name_static_property, bool has_static_computed_names,
+               bool is_anonymous)
       : Expression(start_position, kClassLiteral),
         end_position_(end_position),
         scope_(scope),
@@ -2523,7 +2535,7 @@ class ClassLiteral final : public Expression {
         static_fields_initializer_(static_fields_initializer),
         instance_fields_initializer_function_(
             instance_fields_initializer_function),
-        instance_fields_initializer_var_(instance_fields_initializer_var) {
+        instance_fields_initializer_proxy_(instance_fields_initializer_proxy) {
     bit_field_ |= HasNameStaticProperty::encode(has_name_static_property) |
                   HasStaticComputedNames::encode(has_static_computed_names) |
                   IsAnonymousExpression::encode(is_anonymous);
@@ -2537,7 +2549,7 @@ class ClassLiteral final : public Expression {
   ZoneList<Property*>* properties_;
   FunctionLiteral* static_fields_initializer_;
   FunctionLiteral* instance_fields_initializer_function_;
-  Variable* instance_fields_initializer_var_;
+  VariableProxy* instance_fields_initializer_proxy_;
   class HasNameStaticProperty
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
   class HasStaticComputedNames
@@ -3258,13 +3270,14 @@ class AstNodeFactory final BASE_EMBEDDED {
       FunctionLiteral::ParameterFlag has_duplicate_parameters,
       FunctionLiteral::FunctionType function_type,
       FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
-      bool has_braces, int function_literal_id,
+      bool has_braces, int function_literal_id, bool has_class_instance_fields,
       ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr) {
     return new (zone_) FunctionLiteral(
         zone_, name, ast_value_factory_, scope, body, expected_property_count,
         parameter_count, function_length, function_type,
         has_duplicate_parameters, eager_compile_hint, position, has_braces,
-        function_literal_id, produced_preparsed_scope_data);
+        function_literal_id, has_class_instance_fields,
+        produced_preparsed_scope_data);
   }
 
   // Creates a FunctionLiteral representing a top-level script, the
@@ -3280,7 +3293,7 @@ class AstNodeFactory final BASE_EMBEDDED {
         FunctionLiteral::kAnonymousExpression,
         FunctionLiteral::kNoDuplicateParameters,
         FunctionLiteral::kShouldLazyCompile, 0, true,
-        FunctionLiteral::kIdTypeTopLevel);
+        FunctionLiteral::kIdTypeTopLevel, false);
   }
 
   ClassLiteral::Property* NewClassLiteralProperty(
@@ -3296,7 +3309,7 @@ class AstNodeFactory final BASE_EMBEDDED {
       ZoneList<ClassLiteral::Property*>* properties,
       FunctionLiteral* static_fields_initializer,
       FunctionLiteral* instance_fields_initializer_function,
-      Variable* instance_fields_initializer_var, int start_position,
+      VariableProxy* instance_fields_initializer_var, int start_position,
       int end_position, bool has_name_static_property,
       bool has_static_computed_names, bool is_anonymous) {
     return new (zone_) ClassLiteral(

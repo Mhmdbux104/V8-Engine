@@ -166,7 +166,8 @@ void Parser::SetCachedData(ParseInfo* info) {
 
 FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
                                             bool call_super, int pos,
-                                            int end_pos) {
+                                            int end_pos,
+                                            bool has_class_instance_fields) {
   int expected_property_count = -1;
   const int parameter_count = 0;
 
@@ -178,6 +179,7 @@ FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
   function_scope->set_start_position(pos);
   function_scope->set_end_position(pos);
   ZoneList<Statement*>* body = nullptr;
+  VariableProxy* instance_fields_initializer_proxy = nullptr;
 
   {
     FunctionState function_state(&function_state_, &scope_, function_scope);
@@ -205,13 +207,20 @@ FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
     }
 
     expected_property_count = function_state.expected_property_count();
+
+    if (has_class_instance_fields) {
+      instance_fields_initializer_proxy = NewUnresolved(
+          ast_value_factory()->dot_instance_fields_initializer_string());
+    }
   }
 
   FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
       name, function_scope, body, expected_property_count, parameter_count,
       parameter_count, FunctionLiteral::kNoDuplicateParameters,
       FunctionLiteral::kAnonymousExpression, default_eager_compile_hint(), pos,
-      true, GetNextFunctionLiteralId());
+      true, GetNextFunctionLiteralId(), has_class_instance_fields);
+  function_literal->set_instance_class_fields_initializer(
+      instance_fields_initializer_proxy);
 
   return function_literal;
 }
@@ -916,7 +925,8 @@ FunctionLiteral* Parser::DoParseFunction(ParseInfo* info,
     } else if (IsDefaultConstructor(kind)) {
       DCHECK_EQ(scope(), outer);
       result = DefaultConstructor(raw_name, IsDerivedConstructor(kind),
-                                  info->start_position(), info->end_position());
+                                  info->start_position(), info->end_position(),
+                                  info->has_class_instance_fields());
     } else {
       result = ParseFunctionLiteral(
           raw_name, Scanner::Location::invalid(), kSkipFunctionNameCheck, kind,
@@ -2734,7 +2744,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
       function_name, scope, body, expected_property_count, num_parameters,
       function_length, duplicate_parameters, function_type, eager_compile_hint,
-      pos, true, function_literal_id, produced_preparsed_scope_data);
+      pos, true, function_literal_id, false, produced_preparsed_scope_data);
   function_literal->set_function_token_position(function_token_pos);
 
   if (should_infer_name) {
@@ -3275,7 +3285,7 @@ FunctionLiteral* Parser::CreateInitializerFunction(
       FunctionLiteral::kNoDuplicateParameters,
       FunctionLiteral::kAnonymousExpression,
       FunctionLiteral::kShouldEagerCompile, scope->start_position(), true,
-      GetNextFunctionLiteralId());
+      GetNextFunctionLiteralId(), false);
 }
 
 // This method generates a ClassLiteral AST node.
@@ -3298,7 +3308,7 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   bool has_default_constructor = class_info->constructor == nullptr;
   if (has_default_constructor) {
     class_info->constructor =
-        DefaultConstructor(name, has_extends, pos, end_pos);
+        DefaultConstructor(name, has_extends, pos, end_pos, false);
   }
 
   if (name != nullptr) {
@@ -3313,26 +3323,26 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   }
 
   FunctionLiteral* instance_fields_initializer_function = nullptr;
-  Variable* instance_fields_initializer_var = nullptr;
+  VariableProxy* instance_fields_initializer_proxy = nullptr;
   if (class_info->has_instance_class_fields) {
     instance_fields_initializer_function = CreateInitializerFunction(
         class_info->instance_fields_scope, class_info->instance_fields);
 
-    instance_fields_initializer_var = CreateSyntheticContextVariable(
+    Variable* instance_fields_initializer_var = CreateSyntheticContextVariable(
         ast_value_factory()->dot_instance_fields_initializer_string(),
         CHECK_OK);
+    instance_fields_initializer_proxy =
+        factory()->NewVariableProxy(instance_fields_initializer_var);
     class_info->constructor->set_instance_class_fields_initializer(
-        instance_fields_initializer_var);
-
-    // TODO(gsathya): Add support for lazy parsing instance class fields.
-    class_info->constructor->SetShouldEagerCompile();
+        instance_fields_initializer_proxy);
+    class_info->constructor->set_has_class_instance_fields();
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->variable, class_info->extends,
       class_info->constructor, class_info->properties,
       static_fields_initializer, instance_fields_initializer_function,
-      instance_fields_initializer_var, pos, end_pos,
+      instance_fields_initializer_proxy, pos, end_pos,
       class_info->has_name_static_property,
       class_info->has_static_computed_names, class_info->is_anonymous);
 

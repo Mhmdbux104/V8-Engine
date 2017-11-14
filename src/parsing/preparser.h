@@ -672,7 +672,7 @@ class PreParserFactory {
       FunctionLiteral::ParameterFlag has_duplicate_parameters,
       FunctionLiteral::FunctionType function_type,
       FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
-      bool has_braces, int function_literal_id,
+      bool has_braces, int function_literal_id, bool has_class_instance_fields,
       ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr) {
     DCHECK_NULL(produced_preparsed_scope_data);
     return PreParserExpression::Default();
