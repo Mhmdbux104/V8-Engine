@@ -30,11 +30,16 @@ class ArrayBufferCollector {
   void AddGarbageAllocations(
       std::vector<JSArrayBuffer::Allocation>* allocations);
 
+  // Calls FreeAllocations() on a background thread.
+  void FreeAllocationsOnBackgroundThread();
+
+ private:
   // Begin freeing the allocations added through AddGarbageAllocations. Also
   // called by TearDown.
   void FreeAllocations();
 
- private:
+  class FreeingTask;
+
   Heap* heap_;
   base::Mutex allocations_mutex_;
   std::vector<std::vector<JSArrayBuffer::Allocation>*> allocations_;
