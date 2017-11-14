@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a20d05_ff706d19",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-14T15:07:56Z",
+      "side": 1,
+      "message": "Just to clarify: percent is in [0,1), e.g. never 1.0, hence percent * (pages + 1) \u003c\u003d pages will always hold, right?",
+      "range": {
+        "startLine": 915,
+        "startChar": 11,
+        "endLine": 915,
+        "endChar": 18
+      },
+      "revId": "1ffaeae5b1f7c5bf3424441399cd6e78fcb7afb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
