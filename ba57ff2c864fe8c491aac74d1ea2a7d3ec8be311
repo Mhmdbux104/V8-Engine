@@ -316,6 +316,30 @@
       "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e0d86d6_e3b605f5",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-14T15:17:20Z",
+      "side": 1,
+      "message": "My opinion is there should be a single place to see where members are initialized, and since some of these need to be initialized in the constructor I think they should all be initialized there.",
+      "parentUuid": "fbffcf90_a22daded",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
