@@ -189,38 +189,62 @@ void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
   DCHECK(stack_state.empty());
   DCHECK_GE(source.stack_height(), stack_base);
   stack_state.resize(stack_base + arity);
-  auto slot = stack_state.begin();
 
   // TODO(clemensh): Avoid using registers which are already in use in source.
-  PinnedRegisterScope used_regs;
-  auto InitStackSlot = [this, &used_regs, &slot](const VarState& src) {
-    Register reg = no_reg;
-    if (src.is_reg() && !used_regs.has(src.reg)) {
-      reg = src.reg;
-    } else if (has_unused_register(used_regs)) {
-      reg = unused_register(used_regs);
+  auto SetReg = [&](VarState& dst, Register reg) {
+    dst = VarState(reg);
+    inc_used(reg);
+  };
+  // InitMergeStackSlot: Try to reuse the register which is being used in {src},
+  // or use an unused register if available.
+  auto InitMergeStackSlot = [&](VarState& dst, const VarState& src) {
+    if (src.is_reg() && is_free(src.reg)) {
+      SetReg(dst, src.reg);
+    } else if (has_unused_register()) {
+      SetReg(dst, unused_register());
     } else {
       // Keep this a stack slot (which is the initial value).
-      DCHECK(slot->is_stack());
-      ++slot;
-      return;
+      DCHECK(src.is_stack());
+      DCHECK(dst.is_stack());
     }
-    *slot = VarState(reg);
-    ++slot;
-    inc_used(reg);
-    used_regs.pin(reg);
+  };
+  // InitNonMergeStackSlot: Keep existing constants, as this is no merge. Just
+  // ensure that we don't reuse a register we assigned previously.
+  auto InitNonMergeStackSlot = [&](VarState& dst, const VarState& src) {
+    if (src.is_reg()) {
+      if (is_used(src.reg)) {
+        // Keep this a stack slot (which is the initial value).
+        DCHECK(dst.is_stack());
+        return;
+      }
+      SetReg(dst, src.reg);
+    } else if (src.is_const()) {
+      dst = src;
+    } else {
+      // Keep this a stack slot (which is the initial value).
+      DCHECK(src.is_stack());
+      DCHECK(dst.is_stack());
+    }
   };
 
-  auto source_slot = source.stack_state.begin();
-  for (uint32_t i = 0; i < stack_base; ++i, ++source_slot) {
-    InitStackSlot(*source_slot);
+  // |------locals------|--(in between)--|--(discarded)--|----merge----|
+  //  <-- num_locals -->                 ^stack_base      <-- arity -->
+
+  // First, initialize merge slots.
+  for (uint32_t rem_arity = arity; rem_arity > 0; --rem_arity) {
+    InitMergeStackSlot(*(stack_state.end() - rem_arity),
+                       *(source.stack_state.end() - rem_arity));
   }
-  DCHECK_GE(source.stack_height(), stack_base + arity);
-  source_slot = source.stack_state.end() - arity;
-  for (uint32_t i = 0; i < arity; ++i, ++source_slot) {
-    InitStackSlot(*source_slot);
+  // Then, initialize locals.
+  for (uint32_t i = 0; i < num_locals; ++i) {
+    InitMergeStackSlot(stack_state[i], source.stack_state[i]);
   }
-  DCHECK_EQ(slot, stack_state.end());
+  // Last, initialize the section in between. Here, constants are allowed, but
+  // registers which are already used for the merge region or locals must be
+  // spilled.
+  for (uint32_t i = num_locals; i < stack_base; ++i) {
+    InitNonMergeStackSlot(stack_state[i], source.stack_state[i]);
+  }
   last_spilled_reg = source.last_spilled_reg;
 }
 
