@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1612586_ed52229f",
+        "filename": "test/mjsunit/regress/regress-781218.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-14T07:47:44Z",
+      "side": 1,
+      "message": "Hmm, have you tried this test before your change? As far as I remember, adding just one element to the hash table did not flush the bug because we always look the object up in the hash table, even if the hash does not exist. So if there is just one element, we should always find it. In the test I sent you, I actually had to add another element to the hash table to flush the bug.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "eab2f2e654da8c0edfdd8a47a73432b07127321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
