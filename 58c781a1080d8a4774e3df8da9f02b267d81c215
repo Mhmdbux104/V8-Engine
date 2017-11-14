@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9340179f_9bc309c5",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-14T10:15:35Z",
+      "side": 1,
+      "message": "Suggestion: While trying to match the sizes (which looks good), I got the feeling that committed_memory_ should not live on the NativeModule but there should rather be a side data structure hanging off WasmCodeManager.",
+      "range": {
+        "startLine": 653,
+        "startChar": 12,
+        "endLine": 653,
+        "endChar": 49
+      },
+      "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
