@@ -33,6 +33,24 @@
       "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79254d1f_ace54f79",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-14T13:58:13Z",
+      "side": 1,
+      "message": "Yes, the order matters. Not for correctness, but for code quality. The things we process first have a higher chance of finding an unused register, so we want to process the hottest slots first.",
+      "parentUuid": "791251eb_3f329f01",
+      "revId": "4ba5ec59c3d80e2efc43cab59099e068324537b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
