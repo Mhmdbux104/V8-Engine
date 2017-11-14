@@ -186,48 +186,16 @@ void DefaultPlatform::RunIdleTasks(v8::Isolate* isolate,
   }
 }
 
-namespace {
-
-// A wrapper for the TaskRunner to comply with the platform API interface. The
-// TaskRunner has to be returned as a unique_ptr but is available as a
-// shared_ptr on the default platform.
-class TaskRunnerWrapper : public NON_EXPORTED_BASE(TaskRunner) {
- public:
-  TaskRunnerWrapper(std::shared_ptr<TaskRunner> task_runner)
-      : task_runner_(task_runner) {}
-
-  void PostTask(std::unique_ptr<Task> task) override {
-    task_runner_->PostTask(std::move(task));
-  }
-
-  void PostDelayedTask(std::unique_ptr<Task> task,
-                       double delay_in_seconds) override {
-    task_runner_->PostDelayedTask(std::move(task), delay_in_seconds);
-  }
-
-  void PostIdleTask(std::unique_ptr<IdleTask> task) override {
-    task_runner_->PostIdleTask(std::move(task));
-  }
-
-  bool IdleTasksEnabled() override { return task_runner_->IdleTasksEnabled(); }
-
- private:
-  std::shared_ptr<TaskRunner> task_runner_;
-};
-
-}  // namespace
-
-std::unique_ptr<TaskRunner> DefaultPlatform::GetForegroundTaskRunner(
+std::shared_ptr<TaskRunner> DefaultPlatform::GetForegroundTaskRunner(
     v8::Isolate* isolate) {
   EnsureForegroundTaskRunnerInitialized(isolate);
-  return base::make_unique<TaskRunnerWrapper>(
-      foreground_task_runner_map_[isolate]);
+  return foreground_task_runner_map_[isolate];
 }
 
-std::unique_ptr<TaskRunner> DefaultPlatform::GetBackgroundTaskRunner(
+std::shared_ptr<TaskRunner> DefaultPlatform::GetBackgroundTaskRunner(
     v8::Isolate*) {
   EnsureBackgroundTaskRunnerInitialized();
-  return base::make_unique<TaskRunnerWrapper>(background_task_runner_);
+  return background_task_runner_;
 }
 
 void DefaultPlatform::CallOnBackgroundThread(Task* task,

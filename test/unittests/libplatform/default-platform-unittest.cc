@@ -70,7 +70,7 @@ TEST(DefaultPlatformTest, PumpMessageLoopWithTaskRunner) {
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatform platform;
-  std::unique_ptr<TaskRunner> taskrunner =
+  std::shared_ptr<TaskRunner> taskrunner =
       platform.GetForegroundTaskRunner(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
@@ -118,7 +118,7 @@ TEST(DefaultPlatformTest, PumpMessageLoopDelayedWithTaskRunner) {
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
-  std::unique_ptr<TaskRunner> taskrunner =
+  std::shared_ptr<TaskRunner> taskrunner =
       platform.GetForegroundTaskRunner(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
@@ -210,7 +210,7 @@ TEST(DefaultPlatformTest, RunIdleTasksWithTaskRunner) {
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
-  std::unique_ptr<TaskRunner> taskrunner =
+  std::shared_ptr<TaskRunner> taskrunner =
       platform.GetForegroundTaskRunner(isolate);
 
   StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
@@ -263,7 +263,7 @@ TEST(DefaultPlatformTest, RunBackgroundTask) {
 
   DefaultPlatform platform;
   platform.SetThreadPoolSize(1);
-  std::unique_ptr<TaskRunner> taskrunner =
+  std::shared_ptr<TaskRunner> taskrunner =
       platform.GetBackgroundTaskRunner(isolate);
 
   base::Semaphore sem(0);
@@ -281,14 +281,14 @@ TEST(DefaultPlatformTest, NoIdleTasksInBackground) {
   Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
   DefaultPlatform platform;
   platform.SetThreadPoolSize(1);
-  std::unique_ptr<TaskRunner> taskrunner =
+  std::shared_ptr<TaskRunner> taskrunner =
       platform.GetBackgroundTaskRunner(isolate);
   EXPECT_FALSE(taskrunner->IdleTasksEnabled());
 }
 
 TEST(DefaultPlatformTest, PostTaskAfterPlatformTermination) {
-  std::unique_ptr<TaskRunner> foreground_taskrunner;
-  std::unique_ptr<TaskRunner> background_taskrunner;
+  std::shared_ptr<TaskRunner> foreground_taskrunner;
+  std::shared_ptr<TaskRunner> background_taskrunner;
   {
     int dummy;
     Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);

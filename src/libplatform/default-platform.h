@@ -57,9 +57,9 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
 
   // v8::Platform implementation.
   size_t NumberOfAvailableBackgroundThreads() override;
-  std::unique_ptr<TaskRunner> GetForegroundTaskRunner(
+  std::shared_ptr<TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate) override;
-  std::unique_ptr<TaskRunner> GetBackgroundTaskRunner(
+  std::shared_ptr<TaskRunner> GetBackgroundTaskRunner(
       v8::Isolate* isolate) override;
   void CallOnBackgroundThread(Task* task,
                               ExpectedRuntime expected_runtime) override;
