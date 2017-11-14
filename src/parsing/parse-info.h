@@ -80,6 +80,8 @@ class V8_EXPORT_PRIVATE ParseInfo {
   FLAG_ACCESSOR(kCollectTypeProfile, collect_type_profile,
                 set_collect_type_profile)
   FLAG_ACCESSOR(kIsAsmWasmBroken, is_asm_wasm_broken, set_asm_wasm_broken)
+  FLAG_ACCESSOR(kHasClassInstanceFields, has_class_instance_fields,
+                set_has_class_instance_fields)
   FLAG_ACCESSOR(kBlockCoverageEnabled, block_coverage_enabled,
                 set_block_coverage_enabled)
 #undef FLAG_ACCESSOR
@@ -257,6 +259,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kCollectTypeProfile = 1 << 11,
     kBlockCoverageEnabled = 1 << 12,
     kIsAsmWasmBroken = 1 << 13,
+    kHasClassInstanceFields = 1 << 14,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------

@@ -1033,8 +1033,9 @@ void BytecodeGenerator::GenerateBytecodeBody() {
   // Perform a stack-check before the body.
   builder()->StackCheck(info()->literal()->start_position());
 
-  if (IsBaseConstructor(function_kind()) &&
-      info()->literal()->instance_class_fields_initializer() != nullptr) {
+  if (info()->literal()->has_class_instance_fields() &&
+      IsBaseConstructor(function_kind())) {
+    DCHECK_NOT_NULL(info()->literal()->instance_class_fields_initializer());
     BuildInstanceFieldInitialization(
         info()->literal()->instance_class_fields_initializer());
   }
@@ -1834,7 +1835,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
     // initializers.
 
     builder()->LoadAccumulatorWithRegister(initializer);
-    BuildVariableAssignment(expr->instance_fields_initializer_var(),
+    BuildVariableAssignment(expr->instance_fields_initializer_proxy()->var(),
                             Token::INIT, HoleCheckMode::kElided);
     builder()->LoadAccumulatorWithRegister(constructor);
   }
@@ -1989,10 +1990,10 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
 }
 
 void BytecodeGenerator::BuildInstanceFieldInitialization(
-    Variable* initializer_var) {
+    VariableProxy* initializer_proxy) {
   RegisterList args = register_allocator()->NewRegisterList(1);
   Register initializer = register_allocator()->NewRegister();
-  BuildVariableLoad(initializer_var, HoleCheckMode::kElided);
+  BuildVariableLoad(initializer_proxy->var(), HoleCheckMode::kElided);
 
   builder()
       ->StoreAccumulatorInRegister(initializer)
