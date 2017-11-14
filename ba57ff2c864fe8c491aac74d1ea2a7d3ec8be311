@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1bfca7be_20ba0b9a",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Yes. IMO the best implementation would have been though to just set the time_function also in the constructor of the default platform with default value, as it was in the first implementation. I think it is inconsistent to set the time function with SetTimeFunctionForTesting in the default platform, and to set it in the task runner with the constructor. Setting the time function is the constructor of the default platform would have allowed a cleaner implementation as well.",
+      "parentUuid": "153acead_7db92f92",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "462c1e79_3015b973",
         "filename": "src/libplatform/default-foreground-task-runner.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "23e2f084_fac7a04a",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462c1e79_3015b973",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c38ace05_9e05a4af",
         "filename": "src/libplatform/default-foreground-task-runner.cc",
         "patchSetId": 7
@@ -62,6 +110,24 @@
       "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c9b935_1adad041",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38ace05_9e05a4af",
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "3373dfa2_10f31dfc",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391764b2_716127a6",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfa6ee87_297694ae",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 7
@@ -108,6 +198,30 @@
       "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eabb6fc_ff3fb703",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa6ee87_297694ae",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 3
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "e3291a0f_c79f83b8",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0abfc496_bac53c0a",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72173a3d_acc10bb9",
         "filename": "src/libplatform/default-platform.h",
         "patchSetId": 7
@@ -154,6 +292,30 @@
       "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbffcf90_a22daded",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-14T13:46:35Z",
+      "side": 1,
+      "message": "Done. But why?",
+      "parentUuid": "72173a3d_acc10bb9",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "ba57ff2c864fe8c491aac74d1ea2a7d3ec8be311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
