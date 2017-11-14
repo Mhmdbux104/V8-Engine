@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07ea29af_85c3c866",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 10599,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-14T09:20:59Z",
+      "side": 1,
+      "message": "Please move this line closer to the stores - after the allocation.",
+      "revId": "58ed742471030d3cdb7e5ae173cfa9ccc0bf5ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5d779a_fd813817",
+        "filename": "src/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-14T09:20:59Z",
+      "side": 1,
+      "message": "This check can be removed.",
+      "revId": "58ed742471030d3cdb7e5ae173cfa9ccc0bf5ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bdd1bc_d2bc24b0",
+        "filename": "src/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-14T09:20:59Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "58ed742471030d3cdb7e5ae173cfa9ccc0bf5ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcfa5334_29f052a3",
+        "filename": "src/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-14T09:20:59Z",
+      "side": 1,
+      "message": "Please add a comment\n// Create a WeakCell for given heap object. This function does not check\n// if a weak cell is already cached somewhere inside the object.\nor something like that.",
+      "revId": "58ed742471030d3cdb7e5ae173cfa9ccc0bf5ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cdf02b7_149679ec",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4096,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-14T09:20:59Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "58ed742471030d3cdb7e5ae173cfa9ccc0bf5ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
