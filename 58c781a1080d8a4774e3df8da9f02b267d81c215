@@ -22,6 +22,30 @@
       "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89eebb3f_f5fb1163",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-14T15:24:07Z",
+      "side": 1,
+      "message": "I would still need to know how much to adjust by when deleting a NativeModule.",
+      "parentUuid": "9340179f_9bc309c5",
+      "range": {
+        "startLine": 653,
+        "startChar": 12,
+        "endLine": 653,
+        "endChar": 49
+      },
+      "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
