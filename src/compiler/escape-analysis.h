@@ -10,7 +10,7 @@
 #include "src/compiler/js-graph.h"
 #include "src/compiler/persistent-map.h"
 #include "src/globals.h"
-#include "src/objects/name.h"
+#include "src/objects/string.h"
 
 namespace v8 {
 namespace internal {
@@ -124,8 +124,8 @@ class VirtualObject : public Dependable {
     if (offset % kPointerSize != 0) {
       // We do not support fields that are not word-aligned. Bail out by
       // treating the object as escaping. This can only happen for
-      // {Name::kHashFieldOffset} on 64bit big endian architectures.
-      DCHECK_EQ(Name::kHashFieldOffset, offset);
+      // {String::kLengthField} on 64bit architectures.
+      DCHECK_EQ(String::kLengthOffset, offset);
       return Nothing<Variable>();
     }
     CHECK(!HasEscaped());

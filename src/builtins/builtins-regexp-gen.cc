@@ -711,8 +711,9 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
 
       Label if_isoob(this, Label::kDeferred);
       GotoIfNot(TaggedIsSmi(lastindex), &if_isoob);
-      TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
-      GotoIfNot(SmiLessThanOrEqual(lastindex, string_length), &if_isoob);
+      TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
+      GotoIfNot(IntPtrLessThanOrEqual(SmiUntag(lastindex), string_length),
+                &if_isoob);
       Goto(&run_exec);
 
       BIND(&if_isoob);
@@ -1055,8 +1056,9 @@ Node* RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
                                            bool is_fastpath) {
   Isolate* isolate = this->isolate();
 
+  TNode<IntPtrT> const int_zero = IntPtrConstant(0);
   TNode<IntPtrT> const int_one = IntPtrConstant(1);
-  TVARIABLE(Smi, var_length, SmiConstant(0));
+  TVARIABLE(Int32T, var_length, Int32Constant(0));
   TVARIABLE(IntPtrT, var_flags);
 
   Node* const is_dotall_enabled = IsDotAllEnabled(isolate);
@@ -1070,13 +1072,13 @@ Node* RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
     Node* const flags_smi = LoadObjectField(regexp, JSRegExp::kFlagsOffset);
     var_flags = SmiUntag(flags_smi);
 
-#define CASE_FOR_FLAG(FLAG)                          \
-  do {                                               \
-    Label next(this);                                \
-    GotoIfNot(IsSetWord(var_flags, FLAG), &next);    \
-    var_length = SmiAdd(var_length, SmiConstant(1)); \
-    Goto(&next);                                     \
-    BIND(&next);                                     \
+#define CASE_FOR_FLAG(FLAG)                              \
+  do {                                                   \
+    Label next(this);                                    \
+    GotoIfNot(IsSetWord(var_flags, FLAG), &next);        \
+    var_length = Int32Add(var_length, Int32Constant(1)); \
+    Goto(&next);                                         \
+    BIND(&next);                                         \
   } while (false)
 
     CASE_FOR_FLAG(JSRegExp::kGlobal);
@@ -1106,7 +1108,7 @@ Node* RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
     Label if_isflagset(this);                                              \
     BranchIfToBooleanIsTrue(flag, &if_isflagset, &next);                   \
     BIND(&if_isflagset);                                                   \
-    var_length = SmiAdd(var_length, SmiConstant(1));                       \
+    var_length = Int32Add(var_length, Int32Constant(1));                   \
     var_flags = Signed(WordOr(var_flags, IntPtrConstant(FLAG)));           \
     Goto(&next);                                                           \
     BIND(&next);                                                           \
@@ -2084,8 +2086,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
 
         // Advance last index if the match is the empty string.
 
-        TNode<Smi> const match_length = LoadStringLengthAsSmi(match);
-        GotoIfNot(SmiEqual(match_length, SmiConstant(0)), &loop);
+        Node* const match_length = LoadStringLength(match);
+        GotoIfNot(Word32Equal(match_length, Int32Constant(0)), &loop);
 
         Node* last_index = LoadLastIndex(context, regexp, is_fastpath);
         if (is_fastpath) {
@@ -2919,8 +2921,8 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
       TNode<Smi> const subject_end = LoadStringLengthAsSmi(string);
 
       Label if_replaceisempty(this), if_replaceisnotempty(this);
-      TNode<Smi> const replace_length = LoadStringLengthAsSmi(replace_string);
-      Branch(SmiEqual(replace_length, SmiConstant(0)), &if_replaceisempty,
+      Node* const replace_length = LoadStringLength(replace_string);
+      Branch(Word32Equal(replace_length, Int32Constant(0)), &if_replaceisempty,
              &if_replaceisnotempty);
 
       BIND(&if_replaceisempty);
