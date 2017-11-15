@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "57649ff6_d79e4513",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c784b9_04c41df1",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be7f6428_17ab86cc",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115d5b2e_668010f1",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "I can\u0027t -- in the error case, we don\u0027t have an isolate.",
+      "parentUuid": "be7f6428_17ab86cc",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e2ac1abb_ba0ceb95",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e315cf_2c958a4b",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2863c7cd_206e45d4",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67824ee9_dee197a8",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2863c7cd_206e45d4",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "20f37c1c_d936062e",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae82949_1ac870b4",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f3962d6_910d25fd",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ef4bed_f0b88515",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3962d6_910d25fd",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "afe65195_092ac363",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done. Great find!",
+      "parentUuid": "3b7d70be_2083eec1",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5d77c8_ced8198c",
         "filename": "src/objects/bigint.h",
         "patchSetId": 4
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "b0176688_67a57b97",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7b5d77c8_ced8198c",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79061a49_dd8fbb36",
         "filename": "src/objects/bigint.h",
         "patchSetId": 4
@@ -149,6 +293,24 @@
       "writtenOn": "2017-11-02T12:21:38Z",
       "side": 1,
       "message": "Should they be in FreshlyAllocatedBigInt?",
+      "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2270cc_4ae4d16c",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-15T04:30:09Z",
+      "side": 1,
+      "message": "Having them here means that \"BigInt\" is *the* interface for BigInt-related operations (and \"FreshlyAllocatedBigInt\" is just an object type). I think this is a reasonable way to organize the code, but it does come down to taste: since they are all static, there are no technical reasons for them being here or elsewhere. Would you prefer writing \"FreshlyAllocatedBigInt::AllocateFor(...)\" over \"BigInt::AllocateFor(...)\"?",
+      "parentUuid": "79061a49_dd8fbb36",
       "revId": "1332fe21fe810b80b7b9ecb29436824e999fde84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
