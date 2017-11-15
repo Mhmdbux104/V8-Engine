@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "77aff583_b28b4713",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-15T10:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7705e1fc_23c00cb0",
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de3072f3_65f1c221",
         "filename": "src/heap/array-buffer-collector.cc",
         "patchSetId": 19
@@ -57,6 +75,30 @@
       "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e46fbb_f0d5777e",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-15T10:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3072f3_65f1c221",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "13a89085_8d3efff6",
+        "filename": "src/heap/array-buffer-collector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-15T10:17:33Z",
+      "side": 1,
+      "message": "Oo good point. We\u0027ll also need it in MinorMarkCompactCollector::UpdatePointersAfterEvacuation.",
+      "parentUuid": "054cbb38_3d27f81a",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfb3e9a4_9749241b",
         "filename": "src/heap/array-buffer-collector.h",
         "patchSetId": 19
@@ -103,6 +169,30 @@
       "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b215838_08921362",
+        "filename": "src/heap/array-buffer-collector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-15T10:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb3e9a4_9749241b",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
