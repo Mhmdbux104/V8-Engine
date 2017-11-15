@@ -79,6 +79,9 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   virtual TNode<Object> AllocateTable(Variant variant, TNode<Context> context,
                                       TNode<IntPtrT> at_least_space_for) = 0;
 
+  // Returns `undefined` if value is the hole.  Otherwise, returns value.
+  TNode<Object> DefaultHoleToUndefined(TNode<Object> value);
+
   // Main entry point for a collection constructor builtin.
   void GenerateConstructor(Variant variant,
                            const int constructor_function_index,
@@ -97,6 +100,11 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
                                       TNode<BoolT> is_fast_jsarray);
 
   void GotoIfNotJSReceiver(Node* const obj, Label* if_not_receiver);
+
+  // Loads an element from a fixed double array.  If the element is the hole,
+  // returns `undefined`.
+  TNode<Object> LoadDoubleUndefinedIfHole(TNode<Object> elements,
+                                          TNode<IntPtrT> index);
 
   // Loads key and value variables with the first and second elements of an
   // array.  If the array lacks 2 elements, undefined is used.
@@ -117,8 +125,8 @@ TNode<Object> BaseCollectionsAssembler::AddConstructorEntry(
     TVARIABLE(Object, key);
     TVARIABLE(Object, value);
     LoadKeyValue(context, key_value, &key, &value, if_exception, var_exception);
-    Node* key_n = key;
-    Node* value_n = value;
+    TNode<Object> key_n = DefaultHoleToUndefined(key);
+    TNode<Object> value_n = DefaultHoleToUndefined(value);
     TNode<Object> add_call =
         UncheckedCast<Object>(CallJS(CodeFactory::Call(isolate()), context,
                                      add_function, collection, key_n, value_n));
@@ -141,7 +149,8 @@ TNode<Object> BaseCollectionsAssembler::AddConstructorEntry(
   } else {  // variant == kSet
     DCHECK(variant == kSet);
     return UncheckedCast<Object>(CallJS(CodeFactory::Call(isolate()), context,
-                                        add_function, collection, key_value));
+                                        add_function, collection,
+                                        DefaultHoleToUndefined(key_value)));
   }
 }
 
@@ -204,11 +213,9 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
                      AllocateHeapNumberWithValue(element));
     } else {
       auto set_entry = [&](Node* index) {
-        TNode<Float64T> element =
-            UncheckedCast<Float64T>(LoadFixedDoubleArrayElement(
-                elements, index, MachineType::Float64(), 0, INTPTR_PARAMETERS));
-        AddConstructorEntry(kSet, context, collection, add_func,
-                            AllocateHeapNumberWithValue(element));
+        TNode<Object> entry =
+            LoadDoubleUndefinedIfHole(elements, UncheckedCast<IntPtrT>(index));
+        AddConstructorEntry(kSet, context, collection, add_func, entry);
       };
       BuildFastLoop(IntPtrConstant(0), length, set_entry, 1,
                     ParameterMode::INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
@@ -288,6 +295,12 @@ TNode<Object> BaseCollectionsAssembler::AllocateJSCollectionSlow(
                                                       new_target));
 }
 
+TNode<Object> BaseCollectionsAssembler::DefaultHoleToUndefined(
+    TNode<Object> value) {
+  return Select<Object>(IsTheHole(value), [=] { return UndefinedConstant(); },
+                        [=] { return value; }, MachineRepresentation::kTagged);
+}
+
 void BaseCollectionsAssembler::GenerateConstructor(
     Variant variant, const int constructor_function_index,
     Handle<String> constructor_function_name, int collection_tableoffset) {
@@ -357,6 +370,25 @@ void BaseCollectionsAssembler::GotoIfNotJSReceiver(Node* const obj,
   GotoIfNot(IsJSReceiver(obj), if_not_receiver);
 }
 
+TNode<Object> BaseCollectionsAssembler::LoadDoubleUndefinedIfHole(
+    TNode<Object> elements, TNode<IntPtrT> index) {
+  TVARIABLE(Object, entry);
+  Label if_hole(this, Label::kDeferred), next(this);
+  TNode<Float64T> element = UncheckedCast<Float64T>(LoadFixedDoubleArrayElement(
+      elements, index, MachineType::Float64(), 0, INTPTR_PARAMETERS, &if_hole));
+  {  // not hole
+    entry = AllocateHeapNumberWithValue(element);
+    Goto(&next);
+  }
+  BIND(&if_hole);
+  {
+    entry = UndefinedConstant();
+    Goto(&next);
+  }
+  BIND(&next);
+  return entry;
+}
+
 void BaseCollectionsAssembler::LoadKeyValue(TNode<Context> context,
                                             TNode<Object> maybe_array,
                                             TVariable<Object>* key,
@@ -410,20 +442,14 @@ void BaseCollectionsAssembler::LoadKeyValue(TNode<Context> context,
       }
       BIND(&if_one);
       {
-        *key = AllocateHeapNumberWithValue(LoadFixedDoubleArrayElement(
-            elements, IntPtrConstant(0), MachineType::Float64(), 0,
-            INTPTR_PARAMETERS));
+        *key = LoadDoubleUndefinedIfHole(elements, IntPtrConstant(0));
         *value = UndefinedConstant();
         Goto(&exit);
       }
       BIND(&if_two);
       {
-        *key = AllocateHeapNumberWithValue(LoadFixedDoubleArrayElement(
-            elements, IntPtrConstant(0), MachineType::Float64(), 0,
-            INTPTR_PARAMETERS));
-        *value = AllocateHeapNumberWithValue(LoadFixedDoubleArrayElement(
-            elements, IntPtrConstant(1), MachineType::Float64(), 0,
-            INTPTR_PARAMETERS));
+        *key = LoadDoubleUndefinedIfHole(elements, IntPtrConstant(0));
+        *value = LoadDoubleUndefinedIfHole(elements, IntPtrConstant(1));
         Goto(&exit);
       }
     }
