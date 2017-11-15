@@ -194,7 +194,12 @@ class V8_BASE_EXPORT OS {
   // function. This is only a temporary function and will go away soon.
   static void SetReadWriteAndExecutable(void* address, const size_t size);
 
-  static bool CommitRegion(void* address, size_t size, bool is_executable);
+  static void* ReserveRegion(size_t size, void* hint);
+
+  static void* ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
+                                    size_t* allocated);
+
+  static bool CommitRegion(void* address, size_t size);
 
   static bool UncommitRegion(void* address, size_t size);
 

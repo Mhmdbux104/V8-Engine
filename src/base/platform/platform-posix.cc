@@ -314,16 +314,69 @@ void OS::SetReadWriteAndExecutable(void* address, const size_t size) {
 
 #if !V8_OS_CYGWIN && !V8_OS_FUCHSIA
 // static
-bool OS::CommitRegion(void* address, size_t size, bool is_executable) {
-  int prot = PROT_READ | PROT_WRITE | (is_executable ? PROT_EXEC : 0);
+void* OS::ReserveRegion(size_t size, void* hint) {
+  int map_flags = MAP_PRIVATE | MAP_ANONYMOUS;
+#if !V8_OS_AIX && !V8_OS_FREEBSD && !V8_OS_QNX
+  map_flags |= MAP_NORESERVE;
+#endif
+#if V8_OS_QNX
+  map_flags |= MAP_LAZY;
+#endif  // V8_OS_QNX
+  void* result = mmap(hint, size, PROT_NONE, map_flags, kMmapFd, kMmapFdOffset);
+  if (result == MAP_FAILED) return nullptr;
+
+  return result;
+}
+
+// static
+void* OS::ReserveAlignedRegion(size_t size, size_t alignment, void* hint,
+                               size_t* allocated) {
+  DCHECK_EQ(0, alignment % OS::AllocatePageSize());
+  hint = AlignedAddress(hint, alignment);
+  size_t request_size =
+      RoundUp(size + alignment, static_cast<intptr_t>(OS::AllocatePageSize()));
+  void* result = ReserveRegion(request_size, hint);
+  if (result == nullptr) {
+    *allocated = 0;
+    return nullptr;
+  }
+
+  uint8_t* base = static_cast<uint8_t*>(result);
+  uint8_t* aligned_base = RoundUp(base, alignment);
+  DCHECK_LE(base, aligned_base);
+
+  // Unmap extra memory reserved before and after the desired block.
+  if (aligned_base != base) {
+    size_t prefix_size = static_cast<size_t>(aligned_base - base);
+    OS::Free(base, prefix_size);
+    request_size -= prefix_size;
+  }
+
+  size_t aligned_size = RoundUp(size, OS::AllocatePageSize());
+  DCHECK_LE(aligned_size, request_size);
+
+  if (aligned_size != request_size) {
+    size_t suffix_size = request_size - aligned_size;
+    OS::Free(aligned_base + aligned_size, suffix_size);
+    request_size -= suffix_size;
+  }
+
+  DCHECK(aligned_size == request_size);
+
+  *allocated = aligned_size;
+  return static_cast<void*>(aligned_base);
+}
+
+// static
+bool OS::CommitRegion(void* address, size_t size) {
 #if !V8_OS_AIX
-  if (MAP_FAILED == mmap(address, size, prot,
+  if (MAP_FAILED == mmap(address, size, PROT_READ | PROT_WRITE,
                          MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, kMmapFd,
                          kMmapFdOffset)) {
     return false;
   }
 #else
-  if (mprotect(address, size, prot) == -1) return false;
+  if (mprotect(address, size, PROT_READ | PROT_WRITE) == -1) return false;
 #endif  // !V8_OS_AIX
   return true;
 }
