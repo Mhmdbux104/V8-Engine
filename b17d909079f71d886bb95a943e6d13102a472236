@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f12230f4_69ec8835",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8446,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-15T14:06:42Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on these two methods, they seem to imply that there\u0027s a value which there isn\u0027t. Do you need them for generic Maybe\u003cT\u003e somewhere? Otherwise I\u0027d prefer something like a single \"CheckJust\" or \"EnsureJust\".",
+      "range": {
+        "startLine": 8446,
+        "startChar": 17,
+        "endLine": 8446,
+        "endChar": 26
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171c6687_568c9d17",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8468,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-15T14:06:42Z",
+      "side": 1,
+      "message": "would it be easier to have a constructor that takes a boolean value for has_value?",
+      "range": {
+        "startLine": 8466,
+        "startChar": 4,
+        "endLine": 8468,
+        "endChar": 17
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b3d305_aa9a6216",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8473,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-15T14:06:42Z",
+      "side": 1,
+      "message": "maybe let\u0027s rename this e.g. to \u0027is_valid_\u0027 to avoid confusion",
+      "range": {
+        "startLine": 8473,
+        "startChar": 7,
+        "endLine": 8473,
+        "endChar": 17
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
