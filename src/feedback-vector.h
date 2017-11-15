@@ -492,7 +492,7 @@ STATIC_ASSERT(WeakCell::kSize >= 2 * kPointerSize);
 STATIC_ASSERT(WeakCell::kValueOffset ==
               AllocationSite::kTransitionInfoOrBoilerplateOffset);
 STATIC_ASSERT(WeakCell::kValueOffset == FixedArray::kLengthOffset);
-STATIC_ASSERT(WeakCell::kValueOffset == Name::kHashFieldSlot);
+STATIC_ASSERT(WeakCell::kValueOffset == Name::kHashFieldOffset);
 // Verify that an empty hash field looks like a tagged object, but can't
 // possibly be confused with a pointer.
 STATIC_ASSERT((Name::kEmptyHashField & kHeapObjectTag) == kHeapObjectTag);
