@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "586c293d_b8da6ca8",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-15T18:12:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 13?",
+      "range": {
+        "startLine": 260,
+        "startChar": 31,
+        "endLine": 260,
+        "endChar": 33
+      },
+      "revId": "9a4b334fc6c201f4c350f22d5487c18e3371044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
