@@ -22,6 +22,30 @@
       "revId": "9a4b334fc6c201f4c350f22d5487c18e3371044d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a11f4c4_e62564d9",
+        "filename": "src/allocation.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-15T15:47:09Z",
+      "side": 0,
+      "message": "lol",
+      "parentUuid": "d83af7bd_e4e2b109",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "9a4b334fc6c201f4c350f22d5487c18e3371044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

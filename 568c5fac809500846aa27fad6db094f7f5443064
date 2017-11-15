@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75e51463_7ca03d01",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-15T15:47:09Z",
+      "side": 1,
+      "message": "Working on some follow up CLs I realized that page_allocator does this, which I think is probably what we should do here:\n\n  if (page_accessibility \u003d\u003d PageInaccessible) {\n    return VirtualFree(address, length, MEM_DECOMMIT) !\u003d 0;\n  } else {\n    DWORD access_flag \u003d GetAccessFlags(page_accessibility);\n    return !!VirtualAlloc(address, length, MEM_COMMIT, access_flag);\n  }",
+      "range": {
+        "startLine": 837,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 16
+      },
+      "revId": "568c5fac809500846aa27fad6db094f7f5443064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
