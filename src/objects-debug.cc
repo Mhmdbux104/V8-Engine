@@ -712,6 +712,7 @@ void JSFunction::JSFunctionVerify() {
   if (has_prototype_slot()) {
     VerifyObjectField(kPrototypeOrInitialMapOffset);
   }
+  CHECK(weak_cell() == Smi::kZero || weak_cell()->IsWeakCell());
 }
 
 
