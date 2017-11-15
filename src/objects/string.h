@@ -157,8 +157,7 @@ class String : public Name {
   INLINE(Vector<const Char> GetCharVector());
 
   // Get and set the length of the string.
-  inline int length() const;
-  inline void set_length(int value);
+  DECL_INT32_ACCESSORS(length);
 
   // Get and set the length of the string using acquire loads and release
   // stores.
@@ -336,8 +335,8 @@ class String : public Name {
   inline bool IsFlat();
 
   // Layout description.
-  static const int kLengthOffset = Name::kSize;
-  static const int kSize = kLengthOffset + kPointerSize;
+  static const int kLengthOffset = Name::kPrefixSize;
+  static const int kSize = kLengthOffset + kIntSize;
 
   // Max char codes.
   static const int32_t kMaxOneByteCharCode = unibrow::Latin1::kMaxChar;
