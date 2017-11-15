@@ -408,8 +408,6 @@ TEST(FinalizerKeepsPhantomAliveOnScavenge) {
   TestFinalizerKeepsPhantomAlive(
       CcTest::isolate(),
       [](v8::Global<v8::Object>* g1, v8::Global<v8::Object>* g2) {
-        g1->MarkIndependent();
-        g2->MarkIndependent();
         CcTest::CollectGarbage(i::NEW_SPACE);
       });
 }
