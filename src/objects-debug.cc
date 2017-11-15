@@ -708,6 +708,7 @@ void JSBoundFunction::JSBoundFunctionVerify() {
 void JSFunction::JSFunctionVerify() {
   CHECK(IsJSFunction());
   CHECK(code()->IsCode());
+  CHECK(weak_cell() == Smi::kZero || weak_cell()->IsWeakCell());
   CHECK(map()->is_callable());
   if (has_prototype_slot()) {
     VerifyObjectField(kPrototypeOrInitialMapOffset);
