@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0292ad99_414107f5",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13783,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-15T18:19:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee783e58_ef33662d",
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2822dd6a_0ee810c2",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0313845a_40db9622",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-15T18:19:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2822dd6a_0ee810c2",
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df55d7d3_6108dd32",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42c6bee_68c5239a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-15T18:19:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df55d7d3_6108dd32",
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -73,6 +127,30 @@
       "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50ceb99_db7e5b37",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-15T18:19:38Z",
+      "side": 1,
+      "message": "Thanks! This is a really good suggestion. I was thinking about how ugly the API looked with passing \u0027false\u0027 everywhere and couldn\u0027t think of a better way. (... but this is no longer required with the change georg required)",
+      "parentUuid": "35d010ae_ec1ee6f0",
+      "range": {
+        "startLine": 429,
+        "startChar": 39,
+        "endLine": 429,
+        "endChar": 64
+      },
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
