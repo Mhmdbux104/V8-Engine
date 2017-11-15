@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a73a541e_0c1292df",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Historical note: this was structured as\n\n  GotoIf(not_smi || oob)\n\non purpose since we save one jump and both conditions are unlikely. It\u0027s probably slightly faster the way it used to be.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eefbffa_e66bdc93",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Nit: AsSmi and SmiLessThanOrEqual on the next line.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc7730d_44db134d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Nit: No strong preference but all these asserts would be simpler as SmiLessThan(match_from, Load..AsSmi)",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "566078f8_8131f545",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "These can probably be removed now that we use SmiConstant below. Also in the method above.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d89162a_53c9e9b5",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "FYI We have these asserts in StringCharCodeAt already (same at other callsites).",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7c1b35_18cc045c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Isn\u0027t .value() more readable than static_cast? :)",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5ecf3b_996845df",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Nit: comment needs to be updated.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4302b5b5_7ca77c5d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4684,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "This changes behavior for negative substr_length, I think we should stick with unsigned comparison here.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f22e1a_f7064aa5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4783,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Also here.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa8704e_722fed6c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-15T09:54:43Z",
+      "side": 1,
+      "message": "Nit: Just noticed we could use IsPrivateSymbol here to avoid duplication.",
+      "revId": "8049cbf39fd8efcdcedc49707f3870cbcf88f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
