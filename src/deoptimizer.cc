@@ -3435,12 +3435,14 @@ Handle<Object> TranslatedState::MaterializeCapturedObjectAt(
       // We temporarily allocated a JSFunction for the {Object} function
       // within the current context, to break cycles in the object graph.
       // The correct function and context will be set below once available.
+      STATIC_ASSERT(JSFunction::kSizeWithoutPrototype == 8 * kPointerSize);
       Handle<Object> properties = materializer.FieldAt(value_index);
       Handle<Object> elements = materializer.FieldAt(value_index);
       Handle<Object> shared = materializer.FieldAt(value_index);
       Handle<Object> context = materializer.FieldAt(value_index);
       Handle<Object> vector_cell = materializer.FieldAt(value_index);
       Handle<Object> code = materializer.FieldAt(value_index);
+      Handle<Object> weak_cell = materializer.FieldAt(value_index);
       bool has_prototype_slot = map->has_prototype_slot();
       Handle<Object> prototype;
       if (has_prototype_slot) {
@@ -3453,6 +3455,7 @@ Handle<Object> TranslatedState::MaterializeCapturedObjectAt(
       object->set_context(Context::cast(*context));
       object->set_feedback_vector_cell(Cell::cast(*vector_cell));
       object->set_code(Code::cast(*code));
+      object->set_weak_cell(*weak_cell);
       if (has_prototype_slot) {
         object->set_prototype_or_initial_map(*prototype);
       }
