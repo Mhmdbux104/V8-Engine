@@ -8423,18 +8423,61 @@ class Maybe {
   friend Maybe<U> Just(const U& u);
 };
 
-
 template <class T>
 inline Maybe<T> Nothing() {
   return Maybe<T>();
 }
-
 
 template <class T>
 inline Maybe<T> Just(const T& t) {
   return Maybe<T>(t);
 }
 
+// A template specialization of Maybe<T> for the case of T = void.
+template <>
+class Maybe<void> {
+ public:
+  V8_INLINE bool IsNothing() const { return !has_value_; }
+  V8_INLINE bool IsJust() const { return has_value_; }
+
+  /**
+   * An alias for |FromJust|. Will crash if the Maybe<> is nothing.
+   */
+  V8_INLINE void ToChecked() const { return FromJust(); }
+
+  /**
+   * Converts this Maybe<> to a value of type void. If this Maybe<> is
+   * nothing (empty), V8 will crash the process.
+   */
+  V8_INLINE void FromJust() const {
+    if (V8_UNLIKELY(!IsJust())) V8::FromJustIsNothing();
+  }
+
+  V8_INLINE bool operator==(const Maybe& other) const {
+    return IsJust() == other.IsJust();
+  }
+
+  V8_INLINE bool operator!=(const Maybe& other) const {
+    return !operator==(other);
+  }
+
+ private:
+  static Maybe<void> CreateJust() {
+    Maybe<void> maybe;
+    maybe.has_value_ = true;
+    return maybe;
+  }
+
+  Maybe() : has_value_(false) {}
+
+  bool has_value_;
+
+  template <class U>
+  friend Maybe<U> Nothing();
+  friend Maybe<void> JustVoid();
+};
+
+inline Maybe<void> JustVoid() { return Maybe<void>::CreateJust(); }
 
 /**
  * An external exception handler.
