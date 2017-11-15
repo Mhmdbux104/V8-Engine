@@ -81,9 +81,15 @@ MaybeHandle<BigInt> BigInt::Divide(Handle<BigInt> x, Handle<BigInt> y) {
     return x->GetIsolate()->factory()->NewBigIntFromInt(0);
   }
   Handle<BigInt> quotient;
+  bool result_sign = x->sign() != y->sign();
   if (y->length() == 1) {
+    digit_t divisor = y->digit(0);
+    if (divisor == 1) {
+      if (result_sign == x->sign()) return x;
+      return UnaryMinus(x);
+    }
     digit_t remainder;
-    AbsoluteDivSmall(x, y->digit(0), &quotient, &remainder);
+    AbsoluteDivSmall(x, divisor, &quotient, &remainder);
   } else {
     AbsoluteDivLarge(x, y, &quotient, nullptr);
   }
@@ -103,8 +109,10 @@ MaybeHandle<BigInt> BigInt::Remainder(Handle<BigInt> x, Handle<BigInt> y) {
   if (AbsoluteCompare(x, y) < 0) return x;
   Handle<BigInt> remainder;
   if (y->length() == 1) {
+    digit_t divisor = y->digit(0);
+    if (divisor == 1) return x->GetIsolate()->factory()->NewBigIntFromInt(0);
     digit_t remainder_digit;
-    AbsoluteDivSmall(x, y->digit(0), nullptr, &remainder_digit);
+    AbsoluteDivSmall(x, divisor, nullptr, &remainder_digit);
     if (remainder_digit == 0) {
       return x->GetIsolate()->factory()->NewBigIntFromInt(0);
     }
@@ -1035,11 +1043,6 @@ void BigInt::AbsoluteDivSmall(Handle<BigInt> x, digit_t divisor,
   DCHECK_NE(divisor, 0);
   DCHECK(!x->is_zero());  // Callers check anyway, no need to handle this.
   *remainder = 0;
-  if (divisor == 1) {
-    if (quotient != nullptr) *quotient = x;
-    return;
-  }
-
   int length = x->length();
   if (quotient != nullptr) {
     if ((*quotient).is_null()) {
