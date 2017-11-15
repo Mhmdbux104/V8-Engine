@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a60e8a6_369bc567",
+        "filename": "test/mjsunit/wasm/interpreter.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-15T18:20:07Z",
+      "side": 1,
+      "message": "Instead of \u00270\u0027 you could use the return value of addImport here to make the test more robust.",
+      "range": {
+        "startLine": 447,
+        "startChar": 35,
+        "endLine": 447,
+        "endChar": 36
+      },
+      "revId": "4978e086d7e01125057807b101dde8cd434a40b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
