@@ -46,6 +46,30 @@
       "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e1d9b0_ea81a5ea",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-15T08:40:22Z",
+      "side": 1,
+      "message": "Sure, but considering that all memory management operations are in WasmCodeManager, it didn\u0027t feel right to have committed memory counter on the NativeModule.",
+      "parentUuid": "89eebb3f_f5fb1163",
+      "range": {
+        "startLine": 653,
+        "startChar": 12,
+        "endLine": 653,
+        "endChar": 49
+      },
+      "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
