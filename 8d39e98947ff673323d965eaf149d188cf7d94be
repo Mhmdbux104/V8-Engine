@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "524d0df9_8e7a163d",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-15T12:02:53Z",
+      "side": 1,
+      "message": "This whole method uses a weird mix of {section_buffer()} and {section_buffer_}. Can you please change this to section_buffer_ everywhere?",
+      "range": {
+        "startLine": 388,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 34
+      },
+      "revId": "8d39e98947ff673323d965eaf149d188cf7d94be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1ab8760_d58a77e6",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-15T12:02:53Z",
+      "side": 1,
+      "message": "Nit: Looks like you can use {ArrayVector(data)} here.",
+      "range": {
+        "startLine": 472,
+        "startChar": 16,
+        "endLine": 472,
+        "endChar": 59
+      },
+      "revId": "8d39e98947ff673323d965eaf149d188cf7d94be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
