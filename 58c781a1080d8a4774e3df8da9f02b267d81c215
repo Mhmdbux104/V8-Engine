@@ -70,6 +70,30 @@
       "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b31d3bc_9eeb5272",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-15T15:58:50Z",
+      "side": 1,
+      "message": "(capturing offline chat) we couldn\u0027t come up with anything else than a hash table on WasmCodeManager, which seems to add unnecessary overhead, especially when observing the NativeModule carries allocation responsibilities, so doing its own accounting fits with that.",
+      "parentUuid": "35e1d9b0_ea81a5ea",
+      "range": {
+        "startLine": 653,
+        "startChar": 12,
+        "endLine": 653,
+        "endChar": 49
+      },
+      "revId": "58c781a1080d8a4774e3df8da9f02b267d81c215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
