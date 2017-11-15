@@ -22,6 +22,30 @@
       "revId": "2b63f1f1d3b546440614bd2b7e5c267888c3553f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6d9e67_c4b48c38",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-15T12:08:14Z",
+      "side": 1,
+      "message": "EnsureForegroundTaskRunnerInitialized was only called here, so I inlined the whole function.",
+      "parentUuid": "e51fe502_ebec79e9",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "2b63f1f1d3b546440614bd2b7e5c267888c3553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
