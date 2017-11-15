@@ -90,19 +90,21 @@ class MjsunitTestSuite(testsuite.TestSuite):
       files.append("--module")
     files.append(testfilename)
 
-    all_files = []
-    all_files += files
+    all_files = list(files)
     if context.isolates:
-      all_files.append("--isolate")
-      all_files += files
+      all_files += ["--isolate"] + files
 
+    return all_files, flags
+
+  def GetEnvForTestCase(self, testcase):
+    source = self.GetSourceForTest(testcase)
     env_match = ENV_PATTERN.search(source)
+    env = {}
     if env_match:
       for env_pair in env_match.group(1).strip().split():
         var, value = env_pair.split('=')
-        testcase.env[var] = value
-
-    return all_files, flags
+        env[var] = value
+    return env
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())

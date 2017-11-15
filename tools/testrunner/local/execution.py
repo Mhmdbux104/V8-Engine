@@ -107,6 +107,7 @@ def GetCommand(test, context):
 
 def _GetInstructions(test, context):
   command = GetCommand(test, context)
+  env = test.suite.GetEnvForTestCase(test)
   timeout = context.timeout
   if ("--stress-opt" in test.flags or
       "--stress-opt" in context.mode_flags or
@@ -116,9 +117,10 @@ def _GetInstructions(test, context):
     timeout *= 2
   # FIXME(machenbach): Make this more OO. Don't expose default outcomes or
   # the like.
+
   if statusfile.IsSlow(test.outcomes or [statusfile.PASS]):
     timeout *= 2
-  return Instructions(command, test.id, timeout, context.verbose, test.env)
+  return Instructions(command, test.id, timeout, context.verbose, env)
 
 
 class Job(object):

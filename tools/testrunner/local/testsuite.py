@@ -261,6 +261,9 @@ class TestSuite(object):
     """Returns a tuple of (files, flags) for this test case."""
     raise NotImplementedError
 
+  def GetEnvForTestCase(self, testcase):
+    return {}
+
   def GetSourceForTest(self, testcase):
     return "(no source available)"
 
