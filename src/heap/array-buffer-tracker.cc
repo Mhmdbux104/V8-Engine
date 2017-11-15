@@ -77,15 +77,6 @@ void LocalArrayBufferTracker::Process(Callback callback) {
       backing_stores_to_free);
 }
 
-void ArrayBufferTracker::PrepareToFreeDeadInNewSpace(Heap* heap) {
-  DCHECK_EQ(heap->gc_state(), Heap::HeapState::SCAVENGE);
-  for (Page* page : PageRange(heap->new_space()->FromSpaceStart(),
-                              heap->new_space()->FromSpaceEnd())) {
-    bool empty = ProcessBuffers(page, kUpdateForwardedRemoveOthers);
-    CHECK(empty);
-  }
-}
-
 size_t ArrayBufferTracker::RetainedInNewSpace(Heap* heap) {
   size_t retained_size = 0;
   for (Page* page : PageRange(heap->new_space()->ToSpaceStart(),
