@@ -4,6 +4,7 @@
 
 #include "src/inspector/string-util.h"
 
+#include "src/base/platform/platform.h"
 #include "src/conversions.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/unicode-cache.h"
@@ -149,6 +150,57 @@ std::unique_ptr<StringBufferImpl> StringBufferImpl::adopt(String16& string) {
 StringBufferImpl::StringBufferImpl(String16& string) {
   m_owner.swap(string);
   m_string = toStringView(m_owner);
+}
+
+String16 debuggerIdToString(const std::pair<int64_t, int64_t>& debuggerId) {
+  const size_t kBufferSize = 35;
+  char buffer[kBufferSize];
+  v8::base::OS::SNPrintF(buffer, kBufferSize, "(%08" PRIX64 "%08" PRIX64 ")",
+                         debuggerId.first, debuggerId.second);
+  return String16(buffer);
+}
+
+String16 stackTraceIdToString(uintptr_t id) {
+  String16Builder builder;
+  builder.appendNumber(reinterpret_cast<size_t>(id));
+  return builder.toString();
+}
+
+namespace {
+int64_t parseHex(const String16& str, bool* isOk) {
+  std::string data = str.utf8();
+  DCHECK_EQ(data.length(), 16);
+  int64_t result = 0;
+  int64_t mul = 1;
+  for (auto it = data.rbegin(); it != data.rend(); ++it) {
+    if (*it >= '0' && *it <= '9') {
+      result += mul * (*it - '0');
+    } else if (*it >= 'A' && *it <= 'F') {
+      result += mul * (*it - 'A' + 10);
+    } else {
+      *isOk = false;
+      return 0;
+    }
+    mul <<= 4;
+  }
+  *isOk = true;
+  return result;
+}
+}  // namespace
+
+V8StackTraceId parseStackTraceId(const String16& idString,
+                                 const String16& debuggerIdString) {
+  bool isOk = false;
+  int64_t id = idString.toInteger64(&isOk);
+  if (!isOk) return V8StackTraceId();
+  // (01234567890ABCDEF01234567890ABCDEF)
+  if (debuggerIdString.length() != 34) return V8StackTraceId();
+  int64_t fst = parseHex(debuggerIdString.substring(1, 16), &isOk);
+  if (!isOk) return V8StackTraceId();
+  int64_t snd = parseHex(debuggerIdString.substring(17, 16), &isOk);
+  if (!isOk) return V8StackTraceId();
+  if (!fst || !snd) return V8StackTraceId();
+  return V8StackTraceId(id, std::make_pair(fst, snd));
 }
 
 }  // namespace v8_inspector
