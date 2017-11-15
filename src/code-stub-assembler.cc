@@ -1494,16 +1494,19 @@ TNode<Uint32T> CodeStubAssembler::LoadNameHash(SloppyTNode<Name> name,
   return Unsigned(Word32Shr(hash_field, Int32Constant(Name::kHashShift)));
 }
 
+TNode<Int32T> CodeStubAssembler::LoadStringLength(SloppyTNode<String> object) {
+  CSA_ASSERT(this, IsString(object));
+  return LoadObjectField<Int32T>(object, String::kLengthOffset);
+}
+
 TNode<IntPtrT> CodeStubAssembler::LoadStringLengthAsWord(
     SloppyTNode<String> object) {
-  return SmiUntag(LoadStringLengthAsSmi(object));
+  return ChangeInt32ToIntPtr(LoadStringLength(object));
 }
 
 TNode<Smi> CodeStubAssembler::LoadStringLengthAsSmi(
     SloppyTNode<String> object) {
-  CSA_ASSERT(this, IsString(object));
-  return CAST(LoadObjectField(object, String::kLengthOffset,
-                              MachineType::TaggedPointer()));
+  return SmiTag(LoadStringLengthAsWord(object));
 }
 
 Node* CodeStubAssembler::PointerToSeqStringData(Node* seq_string) {
@@ -2113,11 +2116,11 @@ Node* CodeStubAssembler::AllocateSeqOneByteString(int length,
   DCHECK(Heap::RootIsImmortalImmovable(Heap::kOneByteStringMapRootIndex));
   StoreMapNoWriteBarrier(result, Heap::kOneByteStringMapRootIndex);
   StoreObjectFieldNoWriteBarrier(result, SeqOneByteString::kLengthOffset,
-                                 SmiConstant(length),
-                                 MachineRepresentation::kTagged);
+                                 Int32Constant(length),
+                                 MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, SeqOneByteString::kHashFieldOffset,
-                                 IntPtrConstant(String::kEmptyHashField),
-                                 MachineType::PointerRepresentation());
+                                 Int32Constant(String::kEmptyHashField),
+                                 MachineRepresentation::kWord32);
   return result;
 }
 
@@ -2136,7 +2139,7 @@ Node* CodeStubAssembler::IsZeroOrFixedArray(Node* object) {
 }
 
 Node* CodeStubAssembler::AllocateSeqOneByteString(Node* context,
-                                                  TNode<Smi> length,
+                                                  TNode<Int32T> length,
                                                   AllocationFlags flags) {
   Comment("AllocateSeqOneByteString");
   CSA_SLOW_ASSERT(this, IsZeroOrFixedArray(context));
@@ -2145,10 +2148,10 @@ Node* CodeStubAssembler::AllocateSeqOneByteString(Node* context,
   // Compute the SeqOneByteString size and check if it fits into new space.
   Label if_lengthiszero(this), if_sizeissmall(this),
       if_notsizeissmall(this, Label::kDeferred), if_join(this);
-  GotoIf(SmiEqual(length, SmiConstant(0)), &if_lengthiszero);
+  GotoIf(Word32Equal(length, Int32Constant(0)), &if_lengthiszero);
 
   Node* raw_size = GetArrayAllocationSize(
-      SmiUntag(length), UINT8_ELEMENTS, INTPTR_PARAMETERS,
+      ChangeInt32ToIntPtr(length), UINT8_ELEMENTS, INTPTR_PARAMETERS,
       SeqOneByteString::kHeaderSize + kObjectAlignmentMask);
   Node* size = WordAnd(raw_size, IntPtrConstant(~kObjectAlignmentMask));
   Branch(IntPtrLessThanOrEqual(size, IntPtrConstant(kMaxRegularHeapObjectSize)),
@@ -2161,10 +2164,10 @@ Node* CodeStubAssembler::AllocateSeqOneByteString(Node* context,
     DCHECK(Heap::RootIsImmortalImmovable(Heap::kOneByteStringMapRootIndex));
     StoreMapNoWriteBarrier(result, Heap::kOneByteStringMapRootIndex);
     StoreObjectFieldNoWriteBarrier(result, SeqOneByteString::kLengthOffset,
-                                   length, MachineRepresentation::kTagged);
+                                   length, MachineRepresentation::kWord32);
     StoreObjectFieldNoWriteBarrier(result, SeqOneByteString::kHashFieldOffset,
-                                   IntPtrConstant(String::kEmptyHashField),
-                                   MachineType::PointerRepresentation());
+                                   Int32Constant(String::kEmptyHashField),
+                                   MachineRepresentation::kWord32);
     var_result.Bind(result);
     Goto(&if_join);
   }
@@ -2172,8 +2175,8 @@ Node* CodeStubAssembler::AllocateSeqOneByteString(Node* context,
   BIND(&if_notsizeissmall);
   {
     // We might need to allocate in large object space, go to the runtime.
-    Node* result =
-        CallRuntime(Runtime::kAllocateSeqOneByteString, context, length);
+    Node* result = CallRuntime(Runtime::kAllocateSeqOneByteString, context,
+                               ChangeInt32ToTagged(length));
     var_result.Bind(result);
     Goto(&if_join);
   }
@@ -2198,16 +2201,16 @@ Node* CodeStubAssembler::AllocateSeqTwoByteString(int length,
   DCHECK(Heap::RootIsImmortalImmovable(Heap::kStringMapRootIndex));
   StoreMapNoWriteBarrier(result, Heap::kStringMapRootIndex);
   StoreObjectFieldNoWriteBarrier(result, SeqTwoByteString::kLengthOffset,
-                                 SmiConstant(Smi::FromInt(length)),
-                                 MachineRepresentation::kTagged);
+                                 Int32Constant(length),
+                                 MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, SeqTwoByteString::kHashFieldOffset,
-                                 IntPtrConstant(String::kEmptyHashField),
-                                 MachineType::PointerRepresentation());
+                                 Int32Constant(String::kEmptyHashField),
+                                 MachineRepresentation::kWord32);
   return result;
 }
 
 Node* CodeStubAssembler::AllocateSeqTwoByteString(Node* context,
-                                                  TNode<Smi> length,
+                                                  TNode<Int32T> length,
                                                   AllocationFlags flags) {
   CSA_SLOW_ASSERT(this, IsFixedArray(context));
   Comment("AllocateSeqTwoByteString");
@@ -2216,10 +2219,10 @@ Node* CodeStubAssembler::AllocateSeqTwoByteString(Node* context,
   // Compute the SeqTwoByteString size and check if it fits into new space.
   Label if_lengthiszero(this), if_sizeissmall(this),
       if_notsizeissmall(this, Label::kDeferred), if_join(this);
-  GotoIf(SmiEqual(length, SmiConstant(0)), &if_lengthiszero);
+  GotoIf(Word32Equal(length, Int32Constant(0)), &if_lengthiszero);
 
   Node* raw_size = GetArrayAllocationSize(
-      SmiUntag(length), UINT16_ELEMENTS, INTPTR_PARAMETERS,
+      ChangeInt32ToIntPtr(length), UINT16_ELEMENTS, INTPTR_PARAMETERS,
       SeqOneByteString::kHeaderSize + kObjectAlignmentMask);
   Node* size = WordAnd(raw_size, IntPtrConstant(~kObjectAlignmentMask));
   Branch(IntPtrLessThanOrEqual(size, IntPtrConstant(kMaxRegularHeapObjectSize)),
@@ -2232,10 +2235,10 @@ Node* CodeStubAssembler::AllocateSeqTwoByteString(Node* context,
     DCHECK(Heap::RootIsImmortalImmovable(Heap::kStringMapRootIndex));
     StoreMapNoWriteBarrier(result, Heap::kStringMapRootIndex);
     StoreObjectFieldNoWriteBarrier(result, SeqTwoByteString::kLengthOffset,
-                                   length, MachineRepresentation::kTagged);
+                                   length, MachineRepresentation::kWord32);
     StoreObjectFieldNoWriteBarrier(result, SeqTwoByteString::kHashFieldOffset,
-                                   IntPtrConstant(String::kEmptyHashField),
-                                   MachineType::PointerRepresentation());
+                                   Int32Constant(String::kEmptyHashField),
+                                   MachineRepresentation::kWord32);
     var_result.Bind(result);
     Goto(&if_join);
   }
@@ -2243,8 +2246,8 @@ Node* CodeStubAssembler::AllocateSeqTwoByteString(Node* context,
   BIND(&if_notsizeissmall);
   {
     // We might need to allocate in large object space, go to the runtime.
-    Node* result =
-        CallRuntime(Runtime::kAllocateSeqTwoByteString, context, length);
+    Node* result = CallRuntime(Runtime::kAllocateSeqTwoByteString, context,
+                               ChangeInt32ToTagged(length));
     var_result.Bind(result);
     Goto(&if_join);
   }
@@ -2260,7 +2263,7 @@ Node* CodeStubAssembler::AllocateSeqTwoByteString(Node* context,
 }
 
 Node* CodeStubAssembler::AllocateSlicedString(
-    Heap::RootListIndex map_root_index, TNode<Smi> length, Node* parent,
+    Heap::RootListIndex map_root_index, TNode<Int32T> length, Node* parent,
     Node* offset) {
   CSA_ASSERT(this, IsString(parent));
   CSA_ASSERT(this, TaggedIsSmi(offset));
@@ -2268,10 +2271,10 @@ Node* CodeStubAssembler::AllocateSlicedString(
   DCHECK(Heap::RootIsImmortalImmovable(map_root_index));
   StoreMapNoWriteBarrier(result, map_root_index);
   StoreObjectFieldNoWriteBarrier(result, SlicedString::kLengthOffset, length,
-                                 MachineRepresentation::kTagged);
+                                 MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, SlicedString::kHashFieldOffset,
-                                 IntPtrConstant(String::kEmptyHashField),
-                                 MachineType::PointerRepresentation());
+                                 Int32Constant(String::kEmptyHashField),
+                                 MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, SlicedString::kParentOffset, parent,
                                  MachineRepresentation::kTagged);
   StoreObjectFieldNoWriteBarrier(result, SlicedString::kOffsetOffset, offset,
@@ -2279,14 +2282,14 @@ Node* CodeStubAssembler::AllocateSlicedString(
   return result;
 }
 
-Node* CodeStubAssembler::AllocateSlicedOneByteString(TNode<Smi> length,
+Node* CodeStubAssembler::AllocateSlicedOneByteString(TNode<Int32T> length,
                                                      Node* parent,
                                                      Node* offset) {
   return AllocateSlicedString(Heap::kSlicedOneByteStringMapRootIndex, length,
                               parent, offset);
 }
 
-Node* CodeStubAssembler::AllocateSlicedTwoByteString(TNode<Smi> length,
+Node* CodeStubAssembler::AllocateSlicedTwoByteString(TNode<Int32T> length,
                                                      Node* parent,
                                                      Node* offset) {
   return AllocateSlicedString(Heap::kSlicedStringMapRootIndex, length, parent,
@@ -2294,7 +2297,7 @@ Node* CodeStubAssembler::AllocateSlicedTwoByteString(TNode<Smi> length,
 }
 
 Node* CodeStubAssembler::AllocateConsString(Heap::RootListIndex map_root_index,
-                                            TNode<Smi> length, Node* first,
+                                            TNode<Int32T> length, Node* first,
                                             Node* second,
                                             AllocationFlags flags) {
   CSA_ASSERT(this, IsString(first));
@@ -2303,10 +2306,10 @@ Node* CodeStubAssembler::AllocateConsString(Heap::RootListIndex map_root_index,
   DCHECK(Heap::RootIsImmortalImmovable(map_root_index));
   StoreMapNoWriteBarrier(result, map_root_index);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kLengthOffset, length,
-                                 MachineRepresentation::kTagged);
+                                 MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kHashFieldOffset,
-                                 IntPtrConstant(String::kEmptyHashField),
-                                 MachineType::PointerRepresentation());
+                                 Int32Constant(String::kEmptyHashField),
+                                 MachineRepresentation::kWord32);
   bool const new_space = !(flags & kPretenured);
   if (new_space) {
     StoreObjectFieldNoWriteBarrier(result, ConsString::kFirstOffset, first,
@@ -2320,21 +2323,21 @@ Node* CodeStubAssembler::AllocateConsString(Heap::RootListIndex map_root_index,
   return result;
 }
 
-Node* CodeStubAssembler::AllocateOneByteConsString(TNode<Smi> length,
+Node* CodeStubAssembler::AllocateOneByteConsString(TNode<Int32T> length,
                                                    Node* first, Node* second,
                                                    AllocationFlags flags) {
   return AllocateConsString(Heap::kConsOneByteStringMapRootIndex, length, first,
                             second, flags);
 }
 
-Node* CodeStubAssembler::AllocateTwoByteConsString(TNode<Smi> length,
+Node* CodeStubAssembler::AllocateTwoByteConsString(TNode<Int32T> length,
                                                    Node* first, Node* second,
                                                    AllocationFlags flags) {
   return AllocateConsString(Heap::kConsStringMapRootIndex, length, first,
                             second, flags);
 }
 
-Node* CodeStubAssembler::NewConsString(Node* context, TNode<Smi> length,
+Node* CodeStubAssembler::NewConsString(Node* context, TNode<Int32T> length,
                                        Node* left, Node* right,
                                        AllocationFlags flags) {
   CSA_ASSERT(this, IsFixedArray(context));
@@ -4351,15 +4354,15 @@ Node* CodeStubAssembler::IsPrimitiveInstanceType(Node* instance_type) {
 }
 
 Node* CodeStubAssembler::IsPrivateSymbol(Node* object) {
-  return Select(
-      IsSymbol(object),
-      [=] {
-        TNode<Symbol> symbol = CAST(object);
-        TNode<Int32T> flags =
-            SmiToWord32(LoadObjectField<Smi>(symbol, Symbol::kFlagsOffset));
-        return IsSetWord32(flags, 1 << Symbol::kPrivateBit);
-      },
-      [=] { return Int32Constant(0); }, MachineRepresentation::kWord32);
+  return Select(IsSymbol(object),
+                [=] {
+                  TNode<Symbol> symbol = CAST(object);
+                  TNode<Uint32T> flags =
+                      LoadObjectField<Uint32T>(symbol, Symbol::kFlagsOffset);
+                  return IsSetWord32(flags, Symbol::IsPrivateBit::kMask);
+                },
+                [=] { return Int32Constant(0); },
+                MachineRepresentation::kWord32);
 }
 
 Node* CodeStubAssembler::IsNativeContext(Node* object) {
@@ -4616,7 +4619,7 @@ Node* CodeStubAssembler::StringFromCharCode(Node* code) {
 // 0 <= |from_index| <= |from_index| + |character_count| < from_string.length.
 Node* CodeStubAssembler::AllocAndCopyStringCharacters(
     Node* context, Node* from, Node* from_instance_type,
-    TNode<IntPtrT> from_index, TNode<Smi> character_count) {
+    TNode<IntPtrT> from_index, TNode<Int32T> character_count) {
   Label end(this), one_byte_sequential(this), two_byte_sequential(this);
   Variable var_result(this, MachineRepresentation::kTagged);
 
@@ -4628,8 +4631,8 @@ Node* CodeStubAssembler::AllocAndCopyStringCharacters(
   {
     Node* result = AllocateSeqOneByteString(context, character_count);
     CopyStringCharacters(from, result, from_index, IntPtrConstant(0),
-                         SmiUntag(character_count), String::ONE_BYTE_ENCODING,
-                         String::ONE_BYTE_ENCODING);
+                         ChangeInt32ToIntPtr(character_count),
+                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
     var_result.Bind(result);
 
     Goto(&end);
@@ -4640,8 +4643,8 @@ Node* CodeStubAssembler::AllocAndCopyStringCharacters(
   {
     Node* result = AllocateSeqTwoByteString(context, character_count);
     CopyStringCharacters(from, result, from_index, IntPtrConstant(0),
-                         SmiUntag(character_count), String::TWO_BYTE_ENCODING,
-                         String::TWO_BYTE_ENCODING);
+                         ChangeInt32ToIntPtr(character_count),
+                         String::TWO_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
     var_result.Bind(result);
 
     Goto(&end);
@@ -4674,19 +4677,20 @@ Node* CodeStubAssembler::SubString(Node* context, Node* string, Node* from,
     CSA_ASSERT(this, TaggedIsPositiveSmi(to));
   }
 
-  TNode<Smi> const substr_length = SmiSub(to, from);
-  TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
+  TNode<Int32T> const substr_length =
+      TruncateWordToWord32(SmiUntag(SmiSub(to, from)));
+  TNode<Int32T> const string_length = LoadStringLength(string);
 
   // Begin dispatching based on substring length.
 
   Label original_string_or_invalid_length(this);
-  GotoIf(SmiAboveOrEqual(substr_length, string_length),
+  GotoIf(Int32GreaterThanOrEqual(substr_length, string_length),
          &original_string_or_invalid_length);
 
   // A real substring (substr_length < string_length).
 
   Label single_char(this);
-  GotoIf(SmiEqual(substr_length, SmiConstant(1)), &single_char);
+  GotoIf(Word32Equal(substr_length, Int32Constant(1)), &single_char);
 
   // TODO(jgruber): Add an additional case for substring of length == 0?
 
@@ -4705,8 +4709,9 @@ Node* CodeStubAssembler::SubString(Node* context, Node* string, Node* from,
       Label next(this);
 
       // Short slice.  Copy instead of slicing.
-      GotoIf(SmiLessThan(substr_length, SmiConstant(SlicedString::kMinLength)),
-             &next);
+      GotoIf(
+          Int32LessThan(substr_length, Int32Constant(SlicedString::kMinLength)),
+          &next);
 
       // Allocate new sliced string.
 
@@ -4775,11 +4780,11 @@ Node* CodeStubAssembler::SubString(Node* context, Node* string, Node* from,
   {
     if (flags == SubStringFlags::NONE) {
       // Longer than original string's length or negative: unsafe arguments.
-      GotoIf(SmiAbove(substr_length, string_length), &runtime);
+      GotoIf(Int32GreaterThan(substr_length, string_length), &runtime);
     } else {
       // with flag SubStringFlags::FROM_TO_ARE_BOUNDED, the only way we can
       // get here is if substr_length is equal to string_length.
-      CSA_ASSERT(this, SmiEqual(substr_length, string_length));
+      CSA_ASSERT(this, Word32Equal(substr_length, string_length));
     }
 
     // Equal length - check if {from, to} == {0, str.length}.
@@ -5032,25 +5037,25 @@ Node* CodeStubAssembler::StringAdd(Node* context, Node* left, Node* right,
       done(this, &result), done_native(this, &result);
   Counters* counters = isolate()->counters();
 
-  TNode<Smi> left_length = LoadStringLengthAsSmi(left);
-  GotoIf(SmiNotEqual(SmiConstant(0), left_length), &check_right);
+  TNode<Int32T> left_length = LoadStringLength(left);
+  GotoIf(Word32NotEqual(Int32Constant(0), left_length), &check_right);
   result.Bind(right);
   Goto(&done_native);
 
   BIND(&check_right);
-  TNode<Smi> right_length = LoadStringLengthAsSmi(right);
-  GotoIf(SmiNotEqual(SmiConstant(0), right_length), &cons);
+  TNode<Int32T> right_length = LoadStringLength(right);
+  GotoIf(Word32NotEqual(Int32Constant(0), right_length), &cons);
   result.Bind(left);
   Goto(&done_native);
 
   BIND(&cons);
   {
-    TNode<Smi> new_length = SmiAdd(left_length, right_length);
+    TNode<Int32T> new_length = Int32Add(left_length, right_length);
 
     // If new length is greater than String::kMaxLength, goto runtime to
     // throw. Note: we also need to invalidate the string length protector, so
     // can't just throw here directly.
-    GotoIf(SmiGreaterThan(new_length, SmiConstant(String::kMaxLength)),
+    GotoIf(Int32GreaterThan(new_length, Int32Constant(String::kMaxLength)),
            &runtime);
 
     VARIABLE(var_left, MachineRepresentation::kTagged, left);
@@ -5058,7 +5063,7 @@ Node* CodeStubAssembler::StringAdd(Node* context, Node* left, Node* right,
     Variable* input_vars[2] = {&var_left, &var_right};
     Label non_cons(this, 2, input_vars);
     Label slow(this, Label::kDeferred);
-    GotoIf(SmiLessThan(new_length, SmiConstant(ConsString::kMinLength)),
+    GotoIf(Int32LessThan(new_length, Int32Constant(ConsString::kMinLength)),
            &non_cons);
 
     result.Bind(NewConsString(context, new_length, var_left.value(),
@@ -5081,8 +5086,8 @@ Node* CodeStubAssembler::StringAdd(Node* context, Node* left, Node* right,
     GotoIf(IsSetWord32(xored_instance_types, kStringEncodingMask), &runtime);
     GotoIf(IsSetWord32(ored_instance_types, kStringRepresentationMask), &slow);
 
-    TNode<IntPtrT> word_left_length = SmiUntag(left_length);
-    TNode<IntPtrT> word_right_length = SmiUntag(right_length);
+    TNode<IntPtrT> word_left_length = ChangeInt32ToIntPtr(left_length);
+    TNode<IntPtrT> word_right_length = ChangeInt32ToIntPtr(right_length);
 
     Label two_byte(this);
     GotoIf(Word32Equal(Word32And(ored_instance_types,
