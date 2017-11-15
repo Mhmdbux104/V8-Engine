@@ -16,6 +16,93 @@
       "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7705e1fc_23c00cb0",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-15T08:58:57Z",
+      "side": 1,
+      "message": "The counter was originally designed to be updated after everything was freed.\n\nFor the concurrent sweeper we already update them only on the next MC GC. I think it\u0027s fine to keep the update call here.",
+      "parentUuid": "29a7a880_1b2bec98",
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3072f3_65f1c221",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-15T08:58:57Z",
+      "side": 1,
+      "message": "We should have a backup mechanism in case concurrency is disabled/restricted.\n\nSee MemoryAllocator::Unmapper::FreeQueuedChunks. I think you can piggy-back on\n  (heap_-\u003euse_tasks() \u0026\u0026 FLAG_concurrent_sweeping)",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054cbb38_3d27f81a",
+        "filename": "src/heap/array-buffer-collector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-15T08:58:57Z",
+      "side": 1,
+      "message": "There\u0027s another call to this required from MarkCompactCollector. Right after the phase with the scope MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAP_SPACE.\n\nOtherwise we would only free buffers upon the next scavenge.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb3e9a4_9749241b",
+        "filename": "src/heap/array-buffer-collector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-15T08:58:57Z",
+      "side": 1,
+      "message": "nit: move above FreeAllocations().",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "f5bc12d2f646b5b79f6f63da38b4ec7331aa1317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
