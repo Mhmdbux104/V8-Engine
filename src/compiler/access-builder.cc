@@ -174,6 +174,15 @@ FieldAccess AccessBuilder::ForJSFunctionCode() {
 }
 
 // static
+FieldAccess AccessBuilder::ForJSFunctionWeakCell() {
+  FieldAccess access = {kTaggedBase,           JSFunction::kWeakCellOffset,
+                        Handle<Name>(),        MaybeHandle<Map>(),
+                        Type::OtherInternal(), MachineType::TaggedPointer(),
+                        kPointerWriteBarrier};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForJSBoundFunctionBoundTargetFunction() {
   FieldAccess access = {
       kTaggedBase,         JSBoundFunction::kBoundTargetFunctionOffset,
