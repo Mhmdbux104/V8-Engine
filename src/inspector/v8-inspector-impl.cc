@@ -51,6 +51,14 @@ std::unique_ptr<V8Inspector> V8Inspector::create(v8::Isolate* isolate,
   return std::unique_ptr<V8Inspector>(new V8InspectorImpl(isolate, client));
 }
 
+V8StackTraceId::V8StackTraceId() : id(0), debugger_id(std::make_pair(0, 0)) {}
+
+V8StackTraceId::V8StackTraceId(uintptr_t id,
+                               const std::pair<int64_t, int64_t> debugger_id)
+    : id(id), debugger_id(debugger_id) {}
+
+bool V8StackTraceId::IsInvalid() const { return !id; }
+
 V8InspectorImpl::V8InspectorImpl(v8::Isolate* isolate,
                                  V8InspectorClient* client)
     : m_isolate(isolate),
@@ -285,6 +293,19 @@ void V8InspectorImpl::exceptionRevoked(v8::Local<v8::Context> context,
 std::unique_ptr<V8StackTrace> V8InspectorImpl::captureStackTrace(
     bool fullStack) {
   return m_debugger->captureStackTrace(fullStack);
+}
+
+V8StackTraceId V8InspectorImpl::storeCurrentStackTrace(
+    const StringView& description) {
+  return m_debugger->storeCurrentStackTrace(description);
+}
+
+void V8InspectorImpl::externalAsyncTaskStarted(const V8StackTraceId& parent) {
+  m_debugger->externalAsyncTaskStarted(parent);
+}
+
+void V8InspectorImpl::externalAsyncTaskFinished(const V8StackTraceId& parent) {
+  m_debugger->externalAsyncTaskFinished(parent);
 }
 
 void V8InspectorImpl::asyncTaskScheduled(const StringView& taskName, void* task,
