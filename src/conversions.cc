@@ -878,15 +878,13 @@ class BigIntParseIntHelper : public StringToIntHelper {
           return MaybeHandle<BigInt>();
         }
       case kZero:
-        return isolate()->factory()->NewBigIntFromInt(0);
+        return BigInt::Zero(isolate());
       case kError:
         DCHECK_EQ(should_throw_ == kThrowOnError,
                   isolate()->has_pending_exception());
         return MaybeHandle<BigInt>();
       case kDone:
-        result_->set_sign(negative());
-        result_->RightTrim();
-        return result_;
+        return BigInt::Finalize(result_, negative());
       case kEmpty:
       case kRunning:
         break;
@@ -901,7 +899,7 @@ class BigIntParseIntHelper : public StringToIntHelper {
     // Optimization opportunity: Would it makes sense to scan for trailing
     // junk before allocating the result?
     int charcount = length() - cursor();
-    MaybeHandle<BigInt> maybe =
+    MaybeHandle<FreshlyAllocatedBigInt> maybe =
         BigInt::AllocateFor(isolate(), radix(), charcount, should_throw_);
     if (!maybe.ToHandle(&result_)) {
       set_state(kError);
@@ -909,12 +907,12 @@ class BigIntParseIntHelper : public StringToIntHelper {
   }
 
   virtual void ResultMultiplyAdd(uint32_t multiplier, uint32_t part) {
-    result_->InplaceMultiplyAdd(static_cast<uintptr_t>(multiplier),
-                                static_cast<uintptr_t>(part));
+    BigInt::InplaceMultiplyAdd(result_, static_cast<uintptr_t>(multiplier),
+                               static_cast<uintptr_t>(part));
   }
 
  private:
-  Handle<BigInt> result_;
+  Handle<FreshlyAllocatedBigInt> result_;
   EmptyStringResult empty_string_result_;
   ShouldThrow should_throw_;
 };
