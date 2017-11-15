@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb537969_9c90bcb9",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-15T21:55:49Z",
+      "side": 1,
+      "message": "Super-nit: remove extra space here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "580442618b2f9706b2e0c675fd220b5bd6b613a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
