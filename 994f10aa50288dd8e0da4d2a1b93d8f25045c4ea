@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee783e58_ef33662d",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13783,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-15T12:24:47Z",
+      "side": 1,
+      "message": "Please rename to something more expressive as discussed.",
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2822dd6a_0ee810c2",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-15T12:24:47Z",
+      "side": 1,
+      "message": "Please document the purpose of this.",
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df55d7d3_6108dd32",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-15T12:24:47Z",
+      "side": 1,
+      "message": "I think it might be nicer to create the unresolved variable proxy here, and avoid the new argument to DefaultConstructor and ParseFunctionLiteral.",
+      "revId": "994f10aa50288dd8e0da4d2a1b93d8f25045c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35d010ae_ec1ee6f0",
         "filename": "src/parsing/parser.h",
         "patchSetId": 7
