@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aed57742_da118635",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-16T03:47:54Z",
+      "side": 1,
+      "message": "I\u0027m can\u0027t tell if this was intentionally removed.",
+      "revId": "4464fa3360ea4609b0890233a0afee22e460fbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
