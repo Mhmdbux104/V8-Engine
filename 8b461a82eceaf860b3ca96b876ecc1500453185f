@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52b674e1_de79b97d",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-16T10:34:37Z",
+      "side": 1,
+      "message": "Instead of spelling out the field name, how about something like \"... this class constructor needs to call out to an instance fields initializer. This flag is set when creating the SharedFunctionInfo as a reminder to emit the initializer call when generating code later.\"",
+      "revId": "8b461a82eceaf860b3ca96b876ecc1500453185f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
