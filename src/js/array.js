@@ -155,8 +155,23 @@ function DoJoin(array, length, is_array, separator, use_locale) {
 
   // Construct an array for the elements.
   var elements = new InternalArray(length);
-  for (var i = 0; i < length; i++) {
-    elements[i] = ConvertToString(use_locale, array[i]);
+
+  var use_fast_path = false;
+  if (!use_locale && is_array && %TryJoinFastPath(array)) {
+    use_fast_path = true;
+    for (var i = 0; i < length; i++) {
+      if (!IS_STRING(array[i])) {
+        use_fast_path = false;
+        break;
+      }
+    }
+  }
+  if (use_fast_path) {
+    %CopyArrayContents(array, elements);
+  } else {
+    for (var i = 0; i < length; i++) {
+      elements[i] = ConvertToString(use_locale, array[i]);
+    }
   }
 
   if (separator === '') {
