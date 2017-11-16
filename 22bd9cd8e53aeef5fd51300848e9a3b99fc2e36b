@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8dd510ec_6cb6723f",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-16T16:50:39Z",
+      "side": 1,
+      "message": "Renamed to HasErrorsToReport",
+      "parentUuid": "e43fd903_5b63bb4c",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "22bd9cd8e53aeef5fd51300848e9a3b99fc2e36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81eb5d8f_7aab7f65",
         "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-16T15:30:37Z",
       "side": 1,
       "message": "Not for this CL, because it\u0027d be a behaviour change, but should kReportErrors also return true here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "22bd9cd8e53aeef5fd51300848e9a3b99fc2e36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a8b703_0e4b64bf",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-16T16:50:39Z",
+      "side": 1,
+      "message": "No, I don\u0027t want to report a job as having failed until it has actually reported the errors (since it\u0027s not finished until that point).",
+      "parentUuid": "81eb5d8f_7aab7f65",
       "range": {
         "startLine": 47,
         "startChar": 7,
