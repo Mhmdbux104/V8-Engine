@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7185a6e9_94e6e366",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-16T11:38:50Z",
+      "side": 0,
+      "message": "From what I can tell, state_ is never null.",
+      "revId": "a596bef708b58d60504ed68167903e6676dbb3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
