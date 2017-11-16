@@ -40,6 +40,8 @@ namespace internal {
   F(TransitionElementsKind, 2, 1)        \
   F(RemoveArrayHoles, 2, 1)              \
   F(MoveArrayContents, 2, 1)             \
+  F(CopyArrayContents, 2, 1)             \
+  F(TryJoinFastPath, 1, 1)               \
   F(EstimateNumberOfElements, 1, 1)      \
   F(GetArrayKeys, 2, 1)                  \
   F(TrySliceSimpleNonFastElements, 3, 1) \
