@@ -82,13 +82,13 @@ TEST_F(UnoptimizedCompileJobTest, StateTransitions) {
       FLAG_stack_size));
 
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kInitial, job);
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kReadyToCompile, job);
-  job->StepNextOnMainThread(isolate());
+  job->Compile(false);
   ASSERT_FALSE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kCompiled, job);
-  job->StepNextOnMainThread(isolate());
+  job->FinalizeOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kDone, job);
   job->ResetOnMainThread(isolate());
@@ -101,11 +101,11 @@ TEST_F(UnoptimizedCompileJobTest, SyntaxError) {
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), &script),
       FLAG_stack_size));
 
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->Compile(false);
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->ReportErrorsOnMainThread(isolate());
   ASSERT_TRUE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kFailed, job);
   ASSERT_TRUE(isolate()->has_pending_exception());
@@ -130,11 +130,11 @@ TEST_F(UnoptimizedCompileJobTest, CompileAndRun) {
   std::unique_ptr<UnoptimizedCompileJob> job(new UnoptimizedCompileJob(
       isolate(), tracer(), handle(f->shared()), FLAG_stack_size));
 
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->Compile(false);
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->FinalizeOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kDone, job);
 
@@ -160,11 +160,11 @@ TEST_F(UnoptimizedCompileJobTest, CompileFailureToAnalyse) {
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), &script),
       100));
 
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->Compile(false);
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->ReportErrorsOnMainThread(isolate());
   ASSERT_TRUE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kFailed, job);
   ASSERT_TRUE(isolate()->has_pending_exception());
@@ -186,11 +186,11 @@ TEST_F(UnoptimizedCompileJobTest, CompileFailureToFinalize) {
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), &script),
       50));
 
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->Compile(false);
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->ReportErrorsOnMainThread(isolate());
   ASSERT_TRUE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kFailed, job);
   ASSERT_TRUE(isolate()->has_pending_exception());
@@ -207,7 +207,7 @@ class CompileTask : public Task {
   ~CompileTask() override {}
 
   void Run() override {
-    job_->StepNextOnBackgroundThread();
+    job_->Compile(true);
     ASSERT_FALSE(job_->IsFailed());
     semaphore_->Signal();
   }
@@ -231,7 +231,7 @@ TEST_F(UnoptimizedCompileJobTest, CompileOnBackgroundThread) {
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), &script),
       100));
 
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
 
   base::Semaphore semaphore(0);
@@ -240,7 +240,7 @@ TEST_F(UnoptimizedCompileJobTest, CompileOnBackgroundThread) {
   V8::GetCurrentPlatform()->CallOnBackgroundThread(background_task,
                                                    Platform::kShortRunningTask);
   semaphore.Wait();
-  job->StepNextOnMainThread(isolate());
+  job->FinalizeOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kDone, job);
 
@@ -260,11 +260,11 @@ TEST_F(UnoptimizedCompileJobTest, LazyInnerFunctions) {
   std::unique_ptr<UnoptimizedCompileJob> job(new UnoptimizedCompileJob(
       isolate(), tracer(), handle(f->shared()), FLAG_stack_size));
 
-  job->StepNextOnMainThread(isolate());
+  job->PrepareOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->Compile(false);
   ASSERT_FALSE(job->IsFailed());
-  job->StepNextOnMainThread(isolate());
+  job->FinalizeOnMainThread(isolate());
   ASSERT_FALSE(job->IsFailed());
   ASSERT_JOB_STATUS(UnoptimizedCompileJob::Status::kDone, job);
 

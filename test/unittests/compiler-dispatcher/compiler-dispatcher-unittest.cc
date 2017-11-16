@@ -78,7 +78,7 @@ class CompilerDispatcherTest : public TestWithNativeContext {
 
   static UnoptimizedCompileJob::Status GetUnoptimizedJobStatus(
       const CompilerDispatcherJob* job) {
-    CHECK_EQ(CompilerDispatcherJob::kUnoptimizedCompile, job->type());
+    CHECK_EQ(CompilerDispatcherJob::Type::kUnoptimizedCompile, job->type());
     return job->AsUnoptimizedCompileJob()->status();
   }
 
