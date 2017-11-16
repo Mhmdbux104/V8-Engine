@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60a1277d_fc80e5a3",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-16T20:48:58Z",
+      "side": 1,
+      "message": "Before landing these fields should probably be handled in some way that avoids allocating them for scopes that don\u0027t have two source ranges.",
+      "revId": "7e8c2b0c959c5fc739eaae5e85795560ec9d7a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7808e1f8_4ea22023",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForOfLoop.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-16T20:48:58Z",
+      "side": 1,
+      "message": "The eval cache uses the start position of the enclosing scope as part of the cache key for the eval. Since this position is still unique, I think this change is fine.",
+      "revId": "7e8c2b0c959c5fc739eaae5e85795560ec9d7a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
