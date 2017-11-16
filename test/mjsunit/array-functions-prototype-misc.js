@@ -139,7 +139,7 @@ for (var use_real_arrays = 0; use_real_arrays <= 1; use_real_arrays++) {
     // allows us to test some borderline stuff relative to the standard.
     the_prototype["" + (pos + 1)] = 'baz';
 
-    if (use_real_arrays) {
+    if (0) {
       // It seems quite clear from ECMAScript spec 15.4.4.5.  Just call Get on
       // every integer in the range.
       // IE, Safari get this right.
