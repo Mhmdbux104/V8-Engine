@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df5b5ff_354932bd",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T15:52:36Z",
+      "side": 1,
+      "message": "I thought we could just iterate over the merge slots (i.e. one loop), and then we hit the boundary, switch to iterating over the locals, but this is also fine.",
+      "revId": "6b0604ae35ed80f0c3e56b708548b913d454fa5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
