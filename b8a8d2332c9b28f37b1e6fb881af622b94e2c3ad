@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57161ba4_10153ea6",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-16T13:50:23Z",
+      "side": 1,
+      "message": "Can you add a comment above OS::MemoryPermission::kReadWriteExecute:\n\n//TODO(hpayer): Remove this flag. Memory should never be rwx.",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "b8a8d2332c9b28f37b1e6fb881af622b94e2c3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
