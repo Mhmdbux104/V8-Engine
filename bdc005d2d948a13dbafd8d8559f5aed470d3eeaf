@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "752cc5b4_99a212a0",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-16T12:52:46Z",
+      "side": 1,
+      "message": "What about just dropping this method, renaming the other to AsArrayIndex and adding kString as a case to ToUint32?",
+      "revId": "bdc005d2d948a13dbafd8d8559f5aed470d3eeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8133db57_c73dea87",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-16T12:52:46Z",
+      "side": 1,
+      "message": "Are bitints allows as property names? Bigints and Numbers don\u0027t coerce (https://github.com/tc39/proposal-bigint) Even if they would be, shouldn\u0027t their string representation contain the \"n\" at the end (all property keys are strings); meaning they aren\u0027t valid indices anyway?",
+      "revId": "bdc005d2d948a13dbafd8d8559f5aed470d3eeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
