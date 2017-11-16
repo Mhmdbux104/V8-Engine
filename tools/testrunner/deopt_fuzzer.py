@@ -302,6 +302,8 @@ class DeoptFuzzer(base_runner.BaseTestRunner):
     for s in suites:
       s.ReadStatusFile(variables)
       s.ReadTestCases(ctx)
+      for t in s.tests:
+        t.flags += s.GetStatusfileFlags(t)
       if len(args) > 0:
         s.FilterTestCasesByArgs(args)
       s.FilterTestCasesByStatus(False)
