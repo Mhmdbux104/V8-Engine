@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b3e8505_cf761f7d",
+        "filename": "src/api.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-16T15:35:44Z",
+      "side": 1,
+      "message": "nit: Why not just DISALLOW_IMPLICIT_CONSTRUCTORS(HandleScopeImplementerOffsets)?",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 44
+      },
+      "revId": "c81f627603b7ed34a73e431e1d9b0ed580b8dbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
