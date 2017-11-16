@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "790cdd48_c91803ee",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-16T13:36:48Z",
+      "side": 1,
+      "message": "Maybe move this under the host_cpu \u003d\u003d \"x64\" section? E.g. side by side with the existing v8_current_cpu \u003d\u003d \"arm64\" || v8_current_cpu \u003d\u003d \"mips64el\" condition.",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "f0b640cb430324244364de2358591feeffd1cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
