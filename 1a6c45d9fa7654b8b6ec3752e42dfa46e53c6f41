@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fef0059f_bc4482b4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "I wonder if we should flatten string \u0026 replace_string. Esp. in the global case, as otherwise each SubString / StringAdd call will go into runtime (super slow).",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85984188_e466d632",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "Nit: const bool kIsFastPath",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23200c1e_1b6a1390",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "FYI: This second call to REPEBWithoutResult will increase builtin size quite a bit. Could we perhaps refactor to reuse all of this code between the global/nonglobal case? Especially since string building is also very similar.",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553b3775_e866acde",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "Nit: kIsFastPath",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec51da55_09dab091",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "Likewise SubString.",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5448cb41_d338ab4a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "Likewise, StringAdd is pretty heavy. Maybe we should call the StringAdd stub instead. (Similar to CSA::ToString_Inline)",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d93eb4_2c456420",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "Let\u0027s move this into if_replaceisempty and assert IsPositiveSmi.",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d9448c_6a5f0f8d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-16T17:39:31Z",
+      "side": 1,
+      "message": "Please rename to if_nofurthermatches or similar, it\u0027s a bit clearer that way.",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
