@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "53f06e83_b3fcbb41",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8446,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-16T13:50:20Z",
+      "side": 1,
+      "message": "I would prefer to remove them entirely then -- we\u0027re already not 100% compatible with Maybe\u003cT\u003e because there\u0027s no \"FromMaybe\" or \"To\" with an out parameter.",
+      "parentUuid": "326f284e_00d8303b",
+      "range": {
+        "startLine": 8446,
+        "startChar": 17,
+        "endLine": 8446,
+        "endChar": 26
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "171c6687_568c9d17",
         "filename": "include/v8.h",
         "patchSetId": 2
