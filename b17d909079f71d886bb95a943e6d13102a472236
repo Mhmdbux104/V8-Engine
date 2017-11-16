@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "326f284e_00d8303b",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8446,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-11-16T13:02:51Z",
+      "side": 1,
+      "message": "Hmm, I thought that Maybe\u003cvoid\u003e is just a specialization of Maybe\u003cT\u003e, so it\u0027s better to make Maybe\u003cvoid\u003e the same or similar to Maybe\u003cT\u003e as much as possible.\n\nIf Maybe\u003cT\u003e in general supports CheckJust or EnsureJust, then it makes sense and it\u0027s quite consistent.  However, Maybe\u003cT\u003e::FromJust() is already used in order to play the role of CheckJust().  So I don\u0027t think it\u0027s a good idea to add CheckJust/EnsureJust to Maybe\u003cT\u003e in general.\n\n\nIf you really don\u0027t like these two methods, I\u0027d rather prefer removing these two methods.  CHECK(maybe.IsJust()) behaves mostly equivalent, and regardless of whether CheckJust/EnsureJust exists or not, the call sites need to handle type void specifically.\n\n\nBy the way, luckily I don\u0027t need these two functions right away.  But I think it\u0027s possible that I (or someone else) would like to use them in future.\n\nWhat do you think?",
+      "parentUuid": "f12230f4_69ec8835",
+      "range": {
+        "startLine": 8446,
+        "startChar": 17,
+        "endLine": 8446,
+        "endChar": 26
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "171c6687_568c9d17",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "27619ba5_78f15267",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8468,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-11-16T13:02:51Z",
+      "side": 1,
+      "message": "Done, but with defining a own private type Just.  Because I\u0027m afraid of trouble that it\u0027s confused with Maybe\u003cbool\u003e(bool).  (I knew it must not happen, though, maybe I\u0027m too nervous.)",
+      "parentUuid": "171c6687_568c9d17",
+      "range": {
+        "startLine": 8466,
+        "startChar": 4,
+        "endLine": 8468,
+        "endChar": 17
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3b3d305_aa9a6216",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "b17d909079f71d886bb95a943e6d13102a472236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b398a372_e287fed6",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8473,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-11-16T13:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b3d305_aa9a6216",
+      "range": {
+        "startLine": 8473,
+        "startChar": 7,
+        "endLine": 8473,
+        "endChar": 17
+      },
+      "revId": "b17d909079f71d886bb95a943e6d13102a472236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
