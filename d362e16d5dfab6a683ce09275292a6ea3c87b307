@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "081cb0fa_f75cbb0e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-16T06:57:15Z",
+      "side": 1,
+      "message": "What about some better name? TruncateTaggedPointerToBit?",
+      "range": {
+        "startLine": 1065,
+        "startChar": 30,
+        "endLine": 1065,
+        "endChar": 60
+      },
+      "revId": "d362e16d5dfab6a683ce09275292a6ea3c87b307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
