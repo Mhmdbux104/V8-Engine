@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea04c756_4e7f3f4f",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1136302
+      },
+      "writtenOn": "2017-11-16T09:54:41Z",
+      "side": 1,
+      "message": "AsIntN and AsUintN should continue to return Handle\u003cBigInt\u003e.",
+      "revId": "bfcb51717502d7a387816035a4958d6ce137e931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
