@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af564eef_61ae792f",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-16T11:32:41Z",
+      "side": 1,
+      "message": "Just:\n  Object* key;\n  if (!source_dict-\u003eToKey(isolate, i, \u0026key)) continue;\nbecause this ToKey() call does IsKey() which does IsLive() again.",
+      "revId": "58aa6c1a25a54268696593d1b8634f8ac9152330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
