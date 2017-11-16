@@ -22,6 +22,30 @@
       "revId": "2ad5a7cdd34d9f9594c54bb29a1c0f510f9aba13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7561e2ce_7c285c63",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-16T12:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45dfd21b_9e293488",
+      "range": {
+        "startLine": 71,
+        "startChar": 27,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "2ad5a7cdd34d9f9594c54bb29a1c0f510f9aba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
