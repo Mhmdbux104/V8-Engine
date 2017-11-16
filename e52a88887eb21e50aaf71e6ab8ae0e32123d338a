@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6e3419c_ce610bb8",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abcddc9_cccc596f",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e77c80d0_ab8de607",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2017-11-16T14:17:06Z",
       "side": 1,
       "message": "Is it possible to just create the unique_ptr for this entry and not create it above.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c06f344_bbaba47e",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "We need to know where to insert, which means we need insert_before, which needs {code}. I think alternatives would be more complicated.",
+      "parentUuid": "e77c80d0_ab8de607",
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2fc343ea_4447aeba",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "9cf3d614_3c7bfe73",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d5552b4_95f68c03",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 11
@@ -64,6 +118,24 @@
       "writtenOn": "2017-11-16T14:17:06Z",
       "side": 1,
       "message": "IMO inlining this method with an appropriate would be clearer.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdff5ca2_ec903cdd",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "It does a bit of logic, and we\u0027ll likely want to keep a factoring here when we move to code sharing, and the logic would be more complex then.",
+      "parentUuid": "7d5552b4_95f68c03",
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "944e93a4_6b6cae6d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "changed to 4. Is there an overhead to constexpr? I had it const originally, but changed to constexpr at +eholk\u0027s suggestion. See the rationale here: https://chromium-review.googlesource.com/c/v8/v8/+/674086/77/src/wasm/wasm-heap.cc#675",
+      "parentUuid": "ef5fcc88_7ee530b0",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fe64e1e_ebfeb1a4",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 11
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "003d531e_afec81c9",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "For Clone, not for ctor - see here: https://chromium-review.googlesource.com/c/v8/v8/+/674086/79/src/wasm/wasm-heap.h#350  (also the comment on the line below there)\n\nFor the ctor, we may not be able to reserve memory. My argument was that it\u0027s simpler to return a nullptr than to have to deal with some kind of empty NativeModule.\n\nFor Clone, it works fine because it can be both an instance member of NativeModule, and return nullptr on failure.",
+      "parentUuid": "2fe64e1e_ebfeb1a4",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47e6e3f5_28c85732",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 11
@@ -115,6 +223,24 @@
       "writtenOn": "2017-11-16T14:17:06Z",
       "side": 1,
       "message": "I don\u0027t understand why we have the WasmCodeManager own the native modules.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48fe29f3_d0ea862d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T15:57:40Z",
+      "side": 1,
+      "message": "Ugh, yes, this is a bit convoluted (and I can add a comment). Here\u0027s what happens. \n\nIdeally, we\u0027d use Managed. However, for wasm, we have the InstanceFinalizer. In it, we need to get to the NativeModule. Finalization order isn\u0027t guaranteed. If the Managed\u003cT\u003e finalizer is called first, the Foreign holding on to the pointer is still alive (pre-mortem finalization), but the value in it is now a dangling pointer.\n\nI took the approach of mimicking the behavior in Managed - we hold on a list of things to clean up (the active_ list), and we clean them in finalizers or when the Isolate (and, thus, the WasmCodeManager) is destroyed. The main thing is that the finalizer in question here is for the WasmCompiledModule, which deletes the NativeModule and also resets the WasmCompiledModule field.",
+      "parentUuid": "47e6e3f5_28c85732",
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
