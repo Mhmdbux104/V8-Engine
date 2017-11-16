@@ -155,8 +155,12 @@ function DoJoin(array, length, is_array, separator, use_locale) {
 
   // Construct an array for the elements.
   var elements = new InternalArray(length);
-  for (var i = 0; i < length; i++) {
-    elements[i] = ConvertToString(use_locale, array[i]);
+  if (use_locale) {
+    for (var i = 0; i < length; i++) {
+      elements[i] = ConvertToString(use_locale, array[i]);
+    }
+  } else {
+    elements = array;
   }
 
   if (separator === '') {
