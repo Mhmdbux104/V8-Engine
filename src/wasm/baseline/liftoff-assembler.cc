@@ -16,10 +16,11 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-// Note: "State" suffix added to avoid jumbo conflicts with liftoff-compiler.cc
-constexpr auto kRegisterState = LiftoffAssembler::VarState::kRegister;
-constexpr auto kConstantState = LiftoffAssembler::VarState::kConstant;
-constexpr auto kStackState = LiftoffAssembler::VarState::kStack;
+// Note: "Var" prefix added to avoid jumbo conflicts with liftoff-compiler.cc.
+constexpr auto kVarGpRegState = LiftoffAssembler::VarState::kGpRegister;
+constexpr auto kVarFpRegState = LiftoffAssembler::VarState::kFpRegister;
+constexpr auto kVarConstState = LiftoffAssembler::VarState::kConstant;
+constexpr auto kVarStackState = LiftoffAssembler::VarState::kStack;
 
 namespace {
 
@@ -37,14 +38,27 @@ class StackTransferRecipe {
 
   void Execute() {
     // TODO(clemensh): Find suitable schedule.
-    for (RegisterMove& rm : register_moves) {
+    for (auto& rm : gp_register_moves) {
       asm_->Move(rm.dst, rm.src);
     }
+    for (auto& rm : fp_register_moves) {
+      // TODO(clemensh): Choose between Movess and Movesd.
+      asm_->Movss(rm.dst, rm.src);
+    }
     for (RegisterLoad& rl : register_loads) {
-      if (rl.is_constant_load) {
-        asm_->LoadConstant(rl.dst, rl.constant);
-      } else {
-        asm_->Fill(rl.dst, rl.stack_slot);
+      switch (rl.type) {
+        case kGpConstant:
+          asm_->LoadConstant(rl.dst_gp, rl.constant);
+          break;
+        case kFpConstant:
+          asm_->LoadConstant(rl.dst_fp, rl.constant);
+          break;
+        case kGpStack:
+          asm_->Fill(rl.dst_gp, rl.stack_slot);
+          break;
+        case kFpStack:
+          asm_->Fill(rl.dst_fp, rl.stack_slot);
+          break;
       }
     }
   }
@@ -54,33 +68,29 @@ class StackTransferRecipe {
     const LiftoffAssembler::VarState& dst = dst_state.stack_state[dst_index];
     const LiftoffAssembler::VarState& src =
         __ cache_state()->stack_state[src_index];
-    switch (dst.loc) {
-      case kConstantState:
+    switch (dst.loc()) {
+      case kVarConstState:
         DCHECK_EQ(dst, src);
         break;
-      case kRegisterState:
-        switch (src.loc) {
-          case kConstantState:
-            LoadConstant(dst.reg, WasmValue(src.i32_const));
-            break;
-          case kRegisterState:
-            if (dst.reg != src.reg) MoveRegister(dst.reg, src.reg);
-            break;
-          case kStackState:
-            LoadStackSlot(dst.reg, src_index);
-            break;
-        }
+      case kVarGpRegState:
+        LoadRegister<LiftoffAssembler::kGpReg>(dst.gp_reg(), src, src_index);
         break;
-      case kStackState:
-        switch (src.loc) {
-          case kConstantState:
+      case kVarFpRegState:
+        LoadRegister<LiftoffAssembler::kFpReg>(dst.fp_reg(), src, src_index);
+        break;
+      case kVarStackState:
+        switch (src.loc()) {
+          case kVarConstState:
             // TODO(clemensh): Handle other types than i32.
-            asm_->Spill(dst_index, WasmValue(src.i32_const));
+            asm_->Spill(dst_index, src.constant());
             break;
-          case kRegisterState:
-            asm_->Spill(dst_index, src.reg);
+          case kVarGpRegState:
+            asm_->Spill(dst_index, src.gp_reg());
             break;
-          case kStackState:
+          case kVarFpRegState:
+            asm_->Spill(dst_index, src.fp_reg());
+            break;
+          case kVarStackState:
             if (src_index == dst_index) break;
             // TODO(clemensh): Implement other types than i32.
             asm_->MoveStackValue(dst_index, src_index, wasm::kWasmI32);
@@ -89,38 +99,76 @@ class StackTransferRecipe {
     }
   }
 
-  void MoveRegister(Register dst, Register src) {
-    register_moves.emplace_back(dst, src);
+  template <LiftoffAssembler::RegClass rc>
+  void LoadRegister(LiftoffAssembler::Reg<rc> dst,
+                    const LiftoffAssembler::VarState& src, uint32_t src_index) {
+    switch (src.loc()) {
+      case kVarConstState:
+        LoadConstant(dst, src.constant());
+        break;
+      case kVarGpRegState:
+      case kVarFpRegState:
+        DCHECK_EQ(src.loc(),
+                  rc == kLiftoffGpReg ? kVarGpRegState : kVarFpRegState);
+        if (dst == src.reg<rc>()) break;
+        MoveRegister(dst, src.reg<rc>());
+        break;
+      case kVarStackState:
+        LoadStackSlot(dst, src_index);
+        break;
+    }
   }
 
-  void LoadConstant(Register dst, WasmValue value) {
+  void MoveRegister(Register dst, Register src) {
+    gp_register_moves.emplace_back(dst, src);
+  }
+
+  void MoveRegister(DoubleRegister dst, DoubleRegister src) {
+    fp_register_moves.emplace_back(dst, src);
+  }
+
+  template <typename Reg>
+  void LoadConstant(Reg dst, WasmValue value) {
     register_loads.emplace_back(dst, value);
   }
 
-  void LoadStackSlot(Register dst, uint32_t stack_index) {
+  template <typename Reg>
+  void LoadStackSlot(Reg dst, uint32_t stack_index) {
     register_loads.emplace_back(dst, stack_index);
   }
 
  private:
+  // TODO(clemensh): Reduce the size of these structs by packing the fields
+  // better.
+  template <typename Reg>
   struct RegisterMove {
-    Register dst;
-    Register src;
-    RegisterMove(Register dst, Register src) : dst(dst), src(src) {}
+    Reg dst;
+    Reg src;
+    RegisterMove(Reg dst, Reg src) : dst(dst), src(src) {}
   };
+  enum RegisterLoadType { kGpConstant, kFpConstant, kGpStack, kFpStack };
   struct RegisterLoad {
-    Register dst;
-    bool is_constant_load;  // otherwise load it from the stack.
+    RegisterLoadType type;
+    union {
+      Register dst_gp;
+      DoubleRegister dst_fp;
+    };
     union {
       uint32_t stack_slot;
       WasmValue constant;
     };
     RegisterLoad(Register dst, WasmValue constant)
-        : dst(dst), is_constant_load(true), constant(constant) {}
+        : type(kGpConstant), dst_gp(dst), constant(constant) {}
+    RegisterLoad(DoubleRegister dst, WasmValue constant)
+        : type(kFpConstant), dst_fp(dst), constant(constant) {}
     RegisterLoad(Register dst, uint32_t stack_slot)
-        : dst(dst), is_constant_load(false), stack_slot(stack_slot) {}
+        : type(kGpStack), dst_gp(dst), stack_slot(stack_slot) {}
+    RegisterLoad(DoubleRegister dst, uint32_t stack_slot)
+        : type(kFpStack), dst_fp(dst), stack_slot(stack_slot) {}
   };
 
-  std::vector<RegisterMove> register_moves;
+  std::vector<RegisterMove<Register>> gp_register_moves;
+  std::vector<RegisterMove<DoubleRegister>> fp_register_moves;
   std::vector<RegisterLoad> register_loads;
   LiftoffAssembler* asm_;
 };
@@ -137,13 +185,16 @@ void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
   auto slot = stack_state.begin();
 
   // TODO(clemensh): Avoid using registers which are already in use in source.
-  PinnedRegisterScope used_regs;
-  auto InitStackSlot = [this, &used_regs, &slot](const VarState& src) {
+  PinnedRegScope<kGpReg> used_gp_regs;
+  auto InitStackSlot = [this, &used_gp_regs, &slot](const VarState& src) {
     Register reg = no_reg;
-    if (src.is_reg() && !used_regs.has(src.reg)) {
-      reg = src.reg;
-    } else if (has_unused_register(used_regs)) {
-      reg = unused_register(used_regs);
+    // TODO(clemensh): We need type information here in order to decide which
+    // type or register to use.
+    DCHECK(!src.is_fp_reg());  // unimplemented.
+    if (src.is_gp_reg() && !used_gp_regs.has(src.gp_reg())) {
+      reg = src.gp_reg();
+    } else if (gp.has_unused_register(used_gp_regs)) {
+      reg = gp.unused_register(used_gp_regs);
     } else {
       // Keep this a stack slot (which is the initial value).
       DCHECK(slot->is_stack());
@@ -152,8 +203,8 @@ void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
     }
     *slot = VarState(reg);
     ++slot;
-    inc_used(reg);
-    used_regs.pin(reg);
+    gp.inc_used(reg);
+    used_gp_regs.pin(reg);
   };
 
   auto source_slot = source.stack_state.begin();
@@ -166,23 +217,19 @@ void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
     InitStackSlot(*source_slot);
   }
   DCHECK_EQ(slot, stack_state.end());
-  last_spilled_reg = source.last_spilled_reg;
+  gp.set_last_spilled_reg(source.gp.get_last_spilled_reg());
 }
 
 void LiftoffAssembler::CacheState::Steal(CacheState& source) {
   stack_state.swap(source.stack_state);
-  used_registers = source.used_registers;
-  memcpy(register_use_count, source.register_use_count,
-         sizeof(register_use_count));
-  last_spilled_reg = source.last_spilled_reg;
+  gp.CopyFrom(source.gp);
+  fp.CopyFrom(source.fp);
 }
 
 void LiftoffAssembler::CacheState::Split(const CacheState& source) {
   stack_state = source.stack_state;
-  used_registers = source.used_registers;
-  memcpy(register_use_count, source.register_use_count,
-         sizeof(register_use_count));
-  last_spilled_reg = source.last_spilled_reg;
+  gp.CopyFrom(source.gp);
+  fp.CopyFrom(source.fp);
 }
 
 LiftoffAssembler::LiftoffAssembler(Isolate* isolate)
@@ -192,19 +239,6 @@ LiftoffAssembler::~LiftoffAssembler() {
   if (num_locals_ > kInlineLocalTypes) {
     free(more_local_types_);
   }
-}
-
-Register LiftoffAssembler::GetBinaryOpTargetRegister(
-    ValueType type, PinnedRegisterScope pinned_regs) {
-  auto& slot_lhs = *(cache_state_.stack_state.end() - 2);
-  if (slot_lhs.loc == kRegisterState && GetNumUses(slot_lhs.reg) == 1) {
-    return slot_lhs.reg;
-  }
-  auto& slot_rhs = *(cache_state_.stack_state.end() - 1);
-  if (slot_rhs.loc == kRegisterState && GetNumUses(slot_rhs.reg) == 1) {
-    return slot_rhs.reg;
-  }
-  return GetUnusedRegister(type, pinned_regs);
 }
 
 void LiftoffAssembler::MergeFullStackWith(CacheState& target) {
@@ -238,68 +272,28 @@ void LiftoffAssembler::MergeStackWith(CacheState& target, uint32_t arity) {
 
 void LiftoffAssembler::Spill(uint32_t index) {
   auto& slot = cache_state_.stack_state[index];
-  switch (slot.loc) {
-    case kRegisterState:
-      Spill(index, slot.reg);
-      cache_state_.dec_used(slot.reg);
-      break;
-    case kConstantState:
-      Spill(index, WasmValue(slot.i32_const));
-      break;
-    case kStackState:
+  switch (slot.loc()) {
+    case kVarStackState:
       return;
+    case kVarGpRegState:
+      Spill(index, slot.gp_reg());
+      cache_state_.gp.dec_used(slot.gp_reg());
+      break;
+    case kVarFpRegState:
+      Spill(index, slot.fp_reg());
+      cache_state_.fp.dec_used(slot.fp_reg());
+      break;
+    case kVarConstState:
+      Spill(index, slot.constant());
+      break;
   }
-  slot.loc = kStackState;
+  slot = VarState();
 }
 
 void LiftoffAssembler::SpillLocals() {
   for (uint32_t i = 0; i < num_locals_; ++i) {
     Spill(i);
   }
-}
-
-Register LiftoffAssembler::PopToRegister(ValueType type,
-                                         PinnedRegisterScope pinned_regs) {
-  DCHECK(!cache_state_.stack_state.empty());
-  VarState slot = cache_state_.stack_state.back();
-  cache_state_.stack_state.pop_back();
-  switch (slot.loc) {
-    case kRegisterState:
-      cache_state_.dec_used(slot.reg);
-      return slot.reg;
-    case kConstantState: {
-      Register reg = GetUnusedRegister(type, pinned_regs);
-      LoadConstant(reg, WasmValue(slot.i32_const));
-      return reg;
-    }
-    case kStackState: {
-      Register reg = GetUnusedRegister(type, pinned_regs);
-      Fill(reg, cache_state_.stack_height());
-      return reg;
-    }
-  }
-  UNREACHABLE();
-}
-
-Register LiftoffAssembler::SpillRegister(ValueType type,
-                                         PinnedRegisterScope pinned_regs) {
-  DCHECK_EQ(kWasmI32, type);
-
-  // Spill one cached value to free a register.
-  Register spill_reg = cache_state_.GetNextSpillReg(pinned_regs);
-  int remaining_uses = cache_state_.register_use_count[spill_reg.code()];
-  DCHECK_LT(0, remaining_uses);
-  for (uint32_t idx = cache_state_.stack_height() - 1;; --idx) {
-    DCHECK_GT(cache_state_.stack_height(), idx);
-    auto& slot = cache_state_.stack_state[idx];
-    if (!slot.is_reg() || slot.reg != spill_reg) continue;
-    Spill(idx, spill_reg);
-    slot.loc = kStackState;
-    if (--remaining_uses == 0) break;
-  }
-  cache_state_.register_use_count[spill_reg.code()] = 0;
-  cache_state_.used_registers &= ~spill_reg.bit();
-  return spill_reg;
 }
 
 void LiftoffAssembler::set_num_locals(uint32_t num_locals) {

@@ -10,13 +10,15 @@
 #include "src/counters.h"
 #include "src/macro-assembler-inl.h"
 #include "src/wasm/function-body-decoder-impl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
 namespace internal {
 namespace wasm {
 
-constexpr auto kRegister = LiftoffAssembler::VarState::kRegister;
+constexpr auto kGpRegister = LiftoffAssembler::VarState::kGpRegister;
+constexpr auto kFpRegister = LiftoffAssembler::VarState::kFpRegister;
 constexpr auto kConstant = LiftoffAssembler::VarState::kConstant;
 constexpr auto kStack = LiftoffAssembler::VarState::kStack;
 
@@ -94,6 +96,46 @@ class LiftoffCompiler {
     }
   }
 
+  template <LiftoffRegClass rc>
+  void ProcessParameter(uint32_t param_idx, uint32_t input_location) {
+    compiler::LinkageLocation param_loc =
+        call_desc_->GetInputLocation(input_location);
+    using Reg = LiftoffAssembler::Reg<rc>;
+    if (param_loc.IsRegister()) {
+      DCHECK(!param_loc.IsAnyRegister());
+      Reg param_reg = Reg::from_code(param_loc.AsRegister());
+      if (param_reg.bit() & LiftoffAssembler::kCacheRegs<rc>) {
+        // This is a cache register, just use it.
+        __ PushRegister(param_reg);
+      } else {
+        // No cache register. Push to the stack.
+        __ Spill(param_idx, param_reg);
+        __ cache_state()->stack_state.emplace_back();
+      }
+    } else if (param_loc.IsCallerFrameSlot()) {
+      Reg tmp_reg = __ GetUnusedRegister<rc>();
+      __ LoadCallerFrameSlot(tmp_reg, -param_loc.AsCallerFrameSlot());
+      __ PushRegister(tmp_reg);
+    } else {
+      UNIMPLEMENTED();
+    }
+  }
+
+  void ProcessParameter(uint32_t param_idx, uint32_t input_location) {
+    LiftoffRegClass rc =
+        LiftoffAssembler::reg_class_for(__ local_type(param_idx));
+    switch (rc) {
+      case kLiftoffGpReg:
+        ProcessParameter<kLiftoffGpReg>(param_idx, input_location);
+        break;
+      case kLiftoffFpReg:
+        ProcessParameter<kLiftoffFpReg>(param_idx, input_location);
+        break;
+      case kLiftoffNoReg:
+        UNREACHABLE();
+    }
+  }
+
   void StartFunctionBody(Decoder* decoder, Control* block) {
     if (!kLiftoffAssemblerImplementedOnThisPlatform) {
       unsupported(decoder, "platform");
@@ -107,42 +149,44 @@ class LiftoffCompiler {
     uint32_t num_params = static_cast<uint32_t>(call_desc_->ParameterCount()) -
                           kFirstActualParameterIndex;
     for (uint32_t i = 0; i < __ num_locals(); ++i) {
-      // We can currently only handle i32 parameters and locals.
-      if (__ local_type(i) != kWasmI32) {
-        unsupported(decoder, "non-i32 param/local");
-        return;
+      switch (__ local_type(i)) {
+        case kWasmI32:
+        case kWasmF32:
+          // supported.
+          break;
+        case kWasmI64:
+          unsupported(decoder, "i64 param/local");
+          return;
+        case kWasmF64:
+          unsupported(decoder, "f64 param/local");
+          return;
+        default:
+          unsupported(decoder, "exotic param/local");
+          return;
       }
     }
+    // First input is the call target.
+    constexpr int kParameterStartInInputs = 1;
+    // Store the context parameter to a special stack slot.
+    compiler::LinkageLocation context_loc =
+        call_desc_->GetInputLocation(kParameterStartInInputs);
+    DCHECK(context_loc.IsRegister());
+    DCHECK(!context_loc.IsAnyRegister());
+    Register context_reg = Register::from_code(context_loc.AsRegister());
+    __ SpillContext(context_reg);
     uint32_t param_idx = 0;
     for (; param_idx < num_params; ++param_idx) {
-      // First input is the call target.
-      constexpr int kParameterStartInInputs = kFirstActualParameterIndex + 1;
-      compiler::LinkageLocation param_loc =
-          call_desc_->GetInputLocation(param_idx + kParameterStartInInputs);
-      if (param_loc.IsRegister()) {
-        DCHECK(!param_loc.IsAnyRegister());
-        Register param_reg = Register::from_code(param_loc.AsRegister());
-        if (param_reg.bit() & __ kGpCacheRegs) {
-          // This is a cache register, just use it.
-          __ PushRegister(param_reg);
-        } else {
-          // No cache register. Push to the stack.
-          __ Spill(param_idx, param_reg);
-          __ cache_state()->stack_state.emplace_back();
-        }
-      } else if (param_loc.IsCallerFrameSlot()) {
-        Register tmp_reg = __ GetUnusedRegister(__ local_type(param_idx));
-        __ LoadCallerFrameSlot(tmp_reg, -param_loc.AsCallerFrameSlot());
-        __ PushRegister(tmp_reg);
-      } else {
-        UNIMPLEMENTED();
-      }
+      ProcessParameter(param_idx, param_idx + kParameterStartInInputs +
+                                      kFirstActualParameterIndex);
     }
     for (; param_idx < __ num_locals(); ++param_idx) {
       ValueType type = decoder->GetLocalType(param_idx);
       switch (type) {
         case kWasmI32:
-          __ cache_state()->stack_state.emplace_back(0);
+          __ cache_state()->stack_state.emplace_back(WasmValue(int32_t{0}));
+          break;
+        case kWasmF32:
+          __ cache_state()->stack_state.emplace_back(WasmValue(float{0}));
           break;
         default:
           UNIMPLEMENTED();
@@ -211,50 +255,62 @@ class LiftoffCompiler {
 
   void UnOp(Decoder* decoder, WasmOpcode opcode, FunctionSig*,
             const Value& value, Value* result) {
-    unsupported(decoder, "unary operation");
+    unsupported(decoder, WasmOpcodes::OpcodeName(opcode));
   }
 
-  void BinOp(Decoder* decoder, WasmOpcode opcode, FunctionSig*,
-             const Value& lhs, const Value& rhs, Value* result) {
-    void (LiftoffAssembler::*emit_fn)(Register, Register, Register);
-#define CASE_EMIT_FN(opcode, fn)            \
-  case WasmOpcode::kExpr##opcode:           \
-    emit_fn = &LiftoffAssembler::emit_##fn; \
-    break;
-    switch (opcode) {
-      CASE_EMIT_FN(I32Add, i32_add)
-      CASE_EMIT_FN(I32Sub, i32_sub)
-      CASE_EMIT_FN(I32Mul, i32_mul)
-      CASE_EMIT_FN(I32And, i32_and)
-      CASE_EMIT_FN(I32Ior, i32_or)
-      CASE_EMIT_FN(I32Xor, i32_xor)
-      default:
-        return unsupported(decoder, WasmOpcodes::OpcodeName(opcode));
-    }
-#undef CASE_EMIT_FN
-
-    LiftoffAssembler::PinnedRegisterScope pinned_regs;
-    Register target_reg =
-        pinned_regs.pin(__ GetBinaryOpTargetRegister(kWasmI32));
-    Register rhs_reg = pinned_regs.pin(__ PopToRegister(kWasmI32, pinned_regs));
-    Register lhs_reg = __ PopToRegister(kWasmI32, pinned_regs);
+  template <LiftoffAssembler::RegClass rc,
+            typename Reg = LiftoffAssembler::Reg<rc>>
+  void BinOp(void (LiftoffAssembler::*emit_fn)(Reg, Reg, Reg)) {
+    LiftoffAssembler::PinnedRegScope<rc> pinned_regs;
+    Reg target_reg = pinned_regs.pin(__ GetBinaryOpTargetRegister<rc>());
+    Reg rhs_reg = pinned_regs.pin(__ PopToRegister<rc>(pinned_regs));
+    Reg lhs_reg = __ PopToRegister<rc>(pinned_regs);
     (asm_->*emit_fn)(target_reg, lhs_reg, rhs_reg);
     __ PushRegister(target_reg);
   }
 
+  void BinOp(Decoder* decoder, WasmOpcode opcode, FunctionSig*,
+             const Value& lhs, const Value& rhs, Value* result) {
+#define CASE_I32_BINOP(opcode, fn) \
+  case WasmOpcode::kExpr##opcode:  \
+    return BinOp<kLiftoffGpReg>(&LiftoffAssembler::emit_##fn);
+#define CASE_F32_BINOP(opcode, fn)                      \
+  case WasmOpcode::kExpr##opcode:                       \
+    BinOp<kLiftoffFpReg>(&LiftoffAssembler::emit_##fn); \
+    break;
+    switch (opcode) {
+      CASE_I32_BINOP(I32Add, i32_add)
+      CASE_I32_BINOP(I32Sub, i32_sub)
+      CASE_I32_BINOP(I32Mul, i32_mul)
+      CASE_I32_BINOP(I32And, i32_and)
+      CASE_I32_BINOP(I32Ior, i32_ior)
+      CASE_I32_BINOP(I32Xor, i32_eor)
+      CASE_F32_BINOP(F32Add, f32_add)
+      CASE_F32_BINOP(F32Sub, f32_sub)
+      CASE_F32_BINOP(F32Mul, f32_mul)
+      default:
+        return unsupported(decoder, WasmOpcodes::OpcodeName(opcode));
+    }
+#undef CASE_EMIT_FN
+  }
+
   void I32Const(Decoder* decoder, Value* result, int32_t value) {
-    __ cache_state()->stack_state.emplace_back(value);
+    __ cache_state()->stack_state.emplace_back(WasmValue(value));
     CheckStackSizeLimit(decoder);
   }
 
   void I64Const(Decoder* decoder, Value* result, int64_t value) {
     unsupported(decoder, "i64.const");
   }
+
   void F32Const(Decoder* decoder, Value* result, float value) {
-    unsupported(decoder, "f32.const");
+    __ cache_state()->stack_state.emplace_back(WasmValue(value));
+    CheckStackSizeLimit(decoder);
   }
+
   void F64Const(Decoder* decoder, Value* result, double value) {
-    unsupported(decoder, "f64.const");
+    __ cache_state()->stack_state.emplace_back(WasmValue(value));
+    CheckStackSizeLimit(decoder);
   }
 
   void Drop(Decoder* decoder, const Value& value) {
@@ -271,10 +327,18 @@ class LiftoffCompiler {
     }
     if (!values.is_empty()) {
       if (values.size() > 1) unsupported(decoder, "multi-return");
-      // TODO(clemensh): Handle other types.
-      DCHECK_EQ(kWasmI32, values[0].type);
-      Register reg = __ PopToRegister(kWasmI32);
-      __ MoveToReturnRegister(reg);
+      auto rc = LiftoffAssembler::reg_class_for(values[0].type);
+      if (rc == kLiftoffGpReg) {
+        // TODO(clemensh): Handle other types.
+        DCHECK_EQ(kWasmI32, values[0].type);
+        Register reg = __ PopToRegister<kLiftoffGpReg>();
+        __ MoveToReturnRegister<kLiftoffGpReg>(reg);
+      } else {
+        DCHECK_EQ(kLiftoffFpReg, rc);
+        DCHECK_EQ(kWasmF32, values[0].type);
+        DoubleRegister reg = __ PopToRegister<kLiftoffFpReg>();
+        __ MoveToReturnRegister<kLiftoffFpReg>(reg);
+      }
     }
     __ LeaveFrame(StackFrame::WASM_COMPILED);
     __ Ret();
@@ -283,57 +347,105 @@ class LiftoffCompiler {
   void GetLocal(Decoder* decoder, Value* result,
                 const LocalIndexOperand<validate>& operand) {
     auto& slot = __ cache_state()->stack_state[operand.index];
-    switch (slot.loc) {
-      case kRegister:
-        __ PushRegister(slot.reg);
+    // TODO(clemensh): Handle other types.
+    DCHECK(operand.type == kWasmI32 || operand.type == kWasmF32);
+    switch (slot.loc()) {
+      case kGpRegister:
+        __ PushRegister(slot.gp_reg());
+        break;
+      case kFpRegister:
+        __ PushRegister(slot.fp_reg());
         break;
       case kConstant:
-        __ cache_state()->stack_state.emplace_back(slot.i32_const);
+        __ cache_state()->stack_state.emplace_back(slot.constant());
         break;
       case kStack: {
-        Register reg = __ GetUnusedRegister(__ local_type(operand.index));
-        __ Fill(reg, operand.index);
-        __ PushRegister(reg);
-      } break;
+        auto rc = LiftoffAssembler::reg_class_for(operand.type);
+        if (rc == kLiftoffGpReg) {
+          Register reg = __ GetUnusedRegister<kLiftoffGpReg>();
+          __ Fill(reg, operand.index);
+          __ PushRegister(reg);
+        } else {
+          DCHECK_EQ(kLiftoffFpReg, rc);
+          DoubleRegister reg = __ GetUnusedRegister<kLiftoffFpReg>();
+          __ Fill(reg, operand.index);
+          __ PushRegister(reg);
+        }
+        break;
+      }
     }
     CheckStackSizeLimit(decoder);
+  }
+
+  template <LiftoffRegClass rc>
+  void LoadTopOfStackIntoNewReg(LiftoffAssembler::VarState& dst_slot) {
+    LiftoffAssembler::Reg<rc> target_reg = __ GetUnusedRegister<rc>();
+    __ Fill(target_reg, __ cache_state()->stack_height() - 1);
+    dst_slot = LiftoffAssembler::VarState(target_reg);
+    __ cache_state()->reg_state<rc>().inc_used(target_reg);
+  }
+
+  void SetLocalFromStackSlot(LiftoffAssembler::VarState& dst_slot,
+                             uint32_t local_index) {
+    auto& state = *__ cache_state();
+    switch (dst_slot.loc()) {
+      case kGpRegister:
+        if (state.gp.get_use_count(dst_slot.gp_reg()) > 1) {
+          state.gp.dec_used(dst_slot.gp_reg());
+          LoadTopOfStackIntoNewReg<kLiftoffGpReg>(dst_slot);
+        } else {
+          __ Fill(dst_slot.gp_reg(), state.stack_height() - 1);
+        }
+        break;
+      case kFpRegister:
+        if (state.fp.get_use_count(dst_slot.fp_reg()) > 1) {
+          state.fp.dec_used(dst_slot.fp_reg());
+          LoadTopOfStackIntoNewReg<kLiftoffFpReg>(dst_slot);
+        } else {
+          __ Fill(dst_slot.fp_reg(), state.stack_height() - 1);
+        }
+        break;
+      case kConstant:
+      case kStack: {
+        LiftoffRegClass rc =
+            LiftoffAssembler::reg_class_for(__ local_type(local_index));
+        switch (rc) {
+          case kLiftoffGpReg:
+            LoadTopOfStackIntoNewReg<kLiftoffGpReg>(dst_slot);
+            break;
+          case kLiftoffFpReg:
+            LoadTopOfStackIntoNewReg<kLiftoffFpReg>(dst_slot);
+            break;
+          case kLiftoffNoReg:
+            UNREACHABLE();
+        }
+        break;
+      }
+    }
   }
 
   void SetLocal(uint32_t local_index, bool is_tee) {
     auto& state = *__ cache_state();
     auto& source_slot = state.stack_state.back();
     auto& target_slot = state.stack_state[local_index];
-    switch (source_slot.loc) {
-      case kRegister:
+    switch (source_slot.loc()) {
+      case kGpRegister:
         __ DropStackSlot(&target_slot);
         target_slot = source_slot;
-        if (is_tee) state.inc_used(target_slot.reg);
+        if (is_tee) state.gp.inc_used(target_slot.gp_reg());
+        break;
+      case kFpRegister:
+        __ DropStackSlot(&target_slot);
+        target_slot = source_slot;
+        if (is_tee) state.fp.inc_used(target_slot.fp_reg());
         break;
       case kConstant:
         __ DropStackSlot(&target_slot);
         target_slot = source_slot;
         break;
-      case kStack: {
-        switch (target_slot.loc) {
-          case kRegister:
-            if (state.register_use_count[target_slot.reg.code()] == 1) {
-              __ Fill(target_slot.reg, state.stack_height() - 1);
-              break;
-            } else {
-              state.dec_used(target_slot.reg);
-              // and fall through to use a new register.
-            }
-          case kConstant:
-          case kStack: {
-            Register target_reg =
-                __ GetUnusedRegister(__ local_type(local_index));
-            __ Fill(target_reg, state.stack_height() - 1);
-            target_slot = LiftoffAssembler::VarState(target_reg);
-            state.inc_used(target_reg);
-          } break;
-        }
+      case kStack:
+        SetLocalFromStackSlot(target_slot, local_index);
         break;
-      }
     }
     if (!is_tee) __ cache_state()->stack_state.pop_back();
   }
@@ -350,30 +462,28 @@ class LiftoffCompiler {
 
   void GetGlobal(Decoder* decoder, Value* result,
                  const GlobalIndexOperand<validate>& operand) {
-    unsupported(decoder, "get_global");
-    /*
     auto* global = &env_->module->globals[operand.index];
-    Address global_addr =
-        reinterpret_cast<Address>(env_->globals_start + global->offset);
     if (global->type != kWasmI32) return unsupported(decoder, "non-i32 global");
-    Register dst = __ GetUnusedRegister(global->type);
-    __ Load(dst, global_addr, RelocInfo::WASM_GLOBAL_REFERENCE);
-    __ PushRegister(dst);
-    */
+    LiftoffAssembler::PinnedRegScope<kLiftoffGpReg> pinned;
+    Register addr = pinned.pin(__ GetUnusedRegister<kLiftoffGpReg>());
+    __ LoadpFromContext(addr, offsetof(WasmContext, globals_start));
+    Register value = pinned.pin(__ GetUnusedRegister<kLiftoffGpReg>(pinned));
+    int size = 1 << ElementSizeLog2Of(global->type);
+    __ Load<kLiftoffGpReg>(value, addr, no_reg, global->offset, size, pinned);
+    __ PushRegister(value);
+    CheckStackSizeLimit(decoder);
   }
 
   void SetGlobal(Decoder* decoder, const Value& value,
                  const GlobalIndexOperand<validate>& operand) {
-    unsupported(decoder, "set_global");
-    /*
     auto* global = &env_->module->globals[operand.index];
-    Address global_addr =
-        reinterpret_cast<Address>(env_->globals_start + global->offset);
     if (global->type != kWasmI32) return unsupported(decoder, "non-i32 global");
-    LiftoffAssembler::PinnedRegisterScope pinned_regs;
-    Register reg = pinned_regs.pin(__ PopToRegister(global->type));
-    __ Store(global_addr, reg, pinned_regs, RelocInfo::WASM_GLOBAL_REFERENCE);
-    */
+    LiftoffAssembler::PinnedRegScope<kLiftoffGpReg> pinned;
+    Register addr = pinned.pin(__ GetUnusedRegister<kLiftoffGpReg>());
+    __ LoadpFromContext(addr, offsetof(WasmContext, globals_start));
+    Register reg = pinned.pin(__ PopToRegister<kLiftoffGpReg>(pinned));
+    int size = 1 << ElementSizeLog2Of(global->type);
+    __ Store<kLiftoffGpReg>(addr, no_reg, global->offset, reg, size, pinned);
   }
 
   void Unreachable(Decoder* decoder) { unsupported(decoder, "unreachable"); }
@@ -394,7 +504,7 @@ class LiftoffCompiler {
 
   void BrIf(Decoder* decoder, const Value& cond, Control* target) {
     Label cont_false;
-    Register value = __ PopToRegister(kWasmI32);
+    Register value = __ PopToRegister<kLiftoffGpReg>();
     __ JumpIfZero(value, &cont_false);
 
     Br(decoder, target);
@@ -408,16 +518,42 @@ class LiftoffCompiler {
   void Else(Decoder* decoder, Control* if_block) {
     unsupported(decoder, "else");
   }
+
   void LoadMem(Decoder* decoder, ValueType type, MachineType mem_type,
-               const MemoryAccessOperand<validate>& operand, const Value& index,
-               Value* result) {
-    unsupported(decoder, "memory load");
+               const MemoryAccessOperand<validate>& operand,
+               const Value& index_val, Value* result) {
+    if (type != kWasmI32) return unsupported(decoder, "non-i32 load");
+    if (!FLAG_wasm_trap_handler || !V8_TRAP_HANDLER_SUPPORTED) {
+      return unsupported(decoder, "non-traphandler");
+    }
+    LiftoffAssembler::PinnedRegScope<kLiftoffGpReg> pinned;
+    Register index = pinned.pin(__ PopToRegister<kLiftoffGpReg>());
+    Register addr = pinned.pin(__ GetUnusedRegister<kLiftoffGpReg>(pinned));
+    __ LoadpFromContext(addr, offsetof(WasmContext, mem_start));
+    Register value = pinned.pin(__ GetUnusedRegister<kLiftoffGpReg>(pinned));
+    int size = 1 << ElementSizeLog2Of(type);
+    __ Load<kLiftoffGpReg>(value, addr, index, operand.offset, size, pinned);
+    __ PushRegister(value);
+    CheckStackSizeLimit(decoder);
   }
+
   void StoreMem(Decoder* decoder, ValueType type, MachineType mem_type,
                 const MemoryAccessOperand<validate>& operand,
-                const Value& index, const Value& value) {
-    unsupported(decoder, "memory store");
+                const Value& index_val, const Value& value_val) {
+    if (type != kWasmI32) return unsupported(decoder, "non-i32 load");
+    if (!FLAG_wasm_trap_handler || !V8_TRAP_HANDLER_SUPPORTED) {
+      return unsupported(decoder, "non-traphandler");
+    }
+    LiftoffAssembler::PinnedRegScope<kLiftoffGpReg> pinned;
+    Register value = pinned.pin(__ PopToRegister<kLiftoffGpReg>());
+    Register index = pinned.pin(__ PopToRegister<kLiftoffGpReg>(pinned));
+    Register addr = pinned.pin(__ GetUnusedRegister<kLiftoffGpReg>(pinned));
+    __ LoadpFromContext(addr, offsetof(WasmContext, mem_start));
+    int size = 1 << ElementSizeLog2Of(type);
+    __ Store<kLiftoffGpReg>(addr, index, operand.offset, value, size, pinned);
+    __ PushRegister(value);
   }
+
   void CurrentMemoryPages(Decoder* decoder, Value* result) {
     unsupported(decoder, "current_memory");
   }
@@ -469,9 +605,9 @@ class LiftoffCompiler {
   }
 
  private:
-  LiftoffAssembler* asm_;
-  compiler::CallDescriptor* call_desc_;
-  compiler::ModuleEnv* env_;
+  LiftoffAssembler* const asm_;
+  compiler::CallDescriptor* const call_desc_;
+  compiler::ModuleEnv* const env_;
   bool ok_ = true;
 
   // TODO(clemensh): Remove this limitation by allocating more stack space if
