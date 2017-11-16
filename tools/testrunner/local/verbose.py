@@ -46,10 +46,11 @@ def PrintReport(tests):
   total = len(tests)
   skipped = timeout = nocrash = passes = fail_ok = fail = 0
   for t in tests:
-    if "outcomes" not in dir(t) or not t.outcomes:
+    outcomes = t.suite.GetOutcomesForTestCase(t)
+    if not outcomes:
       passes += 1
       continue
-    o = t.outcomes
+    o = outcomes
     if statusfile.DoSkip(o):
       skipped += 1
       continue

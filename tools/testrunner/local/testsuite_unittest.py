@@ -34,22 +34,19 @@ class TestSuiteTest(unittest.TestCase):
         'baz/*': set(['PASS', 'SLOW']),
       },
     }
-    suite.FilterTestCasesByStatus(warn_unused_rules=False)
+    suite.FilterTestCasesByStatus()
     self.assertEquals(
         [TestCase(suite, 'baz/bar')],
         suite.tests,
     )
-    self.assertEquals(set(['PASS', 'FAIL', 'SLOW']), suite.tests[0].outcomes)
+    outcomes = suite.GetOutcomesForTestCase(suite.tests[0])
+    self.assertEquals(set(['PASS', 'FAIL', 'SLOW']), outcomes)
 
   def test_filter_testcases_by_status_second_pass(self):
     suite = TestSuite('foo', 'bar')
 
     test1 = TestCase(suite, 'foo/bar')
     test2 = TestCase(suite, 'baz/bar')
-
-    # Contrived outcomes from filtering by variant-independent rules.
-    test1.outcomes = set(['PREV'])
-    test2.outcomes = set(['PREV'])
 
     suite.tests = [
       test1.CopyAddingFlags(variant='default', flags=[]),
@@ -75,7 +72,7 @@ class TestSuiteTest(unittest.TestCase):
         'foo/*': set(['PASS', 'SLOW']),
       },
     }
-    suite.FilterTestCasesByStatus(warn_unused_rules=False, variants=True)
+    suite.FilterTestCasesByStatus()
     self.assertEquals(
         [
           TestCase(suite, 'foo/bar', flags=['-v']),
@@ -84,13 +81,14 @@ class TestSuiteTest(unittest.TestCase):
         suite.tests,
     )
 
+    outcomes = map(suite.GetOutcomesForTestCase, suite.tests[0:2])
     self.assertEquals(
-        set(['PASS', 'SLOW', 'PREV']),
-        suite.tests[0].outcomes,
+        set(['PASS', 'SLOW']),
+        outcomes[0],
     )
     self.assertEquals(
-        set(['PASS', 'FAIL', 'SLOW', 'PREV']),
-        suite.tests[1].outcomes,
+        set(['PASS', 'FAIL', 'SLOW']),
+        outcomes[1],
     )
 
 
