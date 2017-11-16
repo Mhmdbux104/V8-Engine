@@ -2877,12 +2877,7 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
   CSA_ASSERT(this, IsString(string));
 
   Label out(this);
-  VARIABLE(var_result, MachineRepresentation::kTagged);
-
-  // Load the last match info.
-  Node* const native_context = LoadNativeContext(context);
-  Node* const last_match_info =
-      LoadContextElement(native_context, Context::REGEXP_LAST_MATCH_INFO_INDEX);
+  VARIABLE(var_result, MachineRepresentation::kTagged, EmptyStringConstant());
 
   // Is {regexp} global?
   Label if_isglobal(this), if_isnonglobal(this);
@@ -2893,13 +2888,94 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
 
   BIND(&if_isglobal);
   {
-    // Hand off global regexps to runtime.
+    bool is_fastpath = true;
+    Node* const is_unicode =
+        FlagGetter(context, regexp, JSRegExp::kUnicode, is_fastpath);
     FastStoreLastIndex(regexp, smi_zero);
-    Node* const result =
-        CallRuntime(Runtime::kStringReplaceGlobalRegExpWithString, context,
-                    string, regexp, replace_string, last_match_info);
-    var_result.Bind(result);
-    Goto(&out);
+
+    Label if_didnotmatch(this);
+    VARIABLE(var_match_indices, MachineRepresentation::kTagged);
+    VARIABLE(var_last_match_end, MachineRepresentation::kTagged, smi_zero);
+
+    Variable* vars[] = {&var_result, &var_last_match_end};
+    Label loop(this, 2, vars);
+
+    TNode<Smi> const original_string_length = LoadStringLengthAsSmi(string);
+    Goto(&loop);
+
+    BIND(&loop);
+    {
+      var_match_indices.Bind(RegExpPrototypeExecBodyWithoutResult(
+          context, regexp, string, &if_didnotmatch, true));
+
+      // Successful match.
+      {
+        Node* const match_start = LoadFixedArrayElement(
+            var_match_indices.value(), RegExpMatchInfo::kFirstCaptureIndex);
+        Node* const match_end = LoadFixedArrayElement(
+            var_match_indices.value(), RegExpMatchInfo::kFirstCaptureIndex + 1);
+
+        Label if_replaceisempty(this), if_replaceisnotempty(this);
+        TNode<Smi> const replace_length = LoadStringLengthAsSmi(replace_string);
+        Branch(SmiEqual(replace_length, smi_zero), &if_replaceisempty,
+               &if_replaceisnotempty);
+
+        BIND(&if_replaceisempty);
+        {
+          // Print("replace is empty");
+          Node* const first_part = SubString(
+              context, string, var_last_match_end.value(), match_start);
+
+          Node* const result =
+              StringAdd(context, var_result.value(), first_part);
+          var_result.Bind(result);
+
+          var_last_match_end.Bind(match_end);
+
+          // Print("match length", match_length);
+          // Print("start, ", match_start);
+          // Print("end, ", match_end);
+
+          GotoIf(SmiNotEqual(match_end, match_start), &loop);
+          // If match is the empty string, we have to increment lastIndex.
+          Node* const this_index = FastLoadLastIndex(regexp);
+          Node* const next_index =
+              AdvanceStringIndex(string, this_index, is_unicode, is_fastpath);
+          FastStoreLastIndex(regexp, next_index);
+          Goto(&loop);
+        }
+
+        BIND(&if_replaceisnotempty);
+        {
+          // Print("replace is not empty");
+          Node* const first_part = SubString(
+              context, string, var_last_match_end.value(), match_start);
+
+          Node* result = StringAdd(context, var_result.value(), first_part);
+          result = StringAdd(context, result, replace_string);
+          var_result.Bind(result);
+
+          var_last_match_end.Bind(match_end);
+
+          GotoIf(SmiNotEqual(match_end, match_start), &loop);
+          // If match is the empty string, we have to increment lastIndex.
+          Node* const this_index = FastLoadLastIndex(regexp);
+          Node* const next_index =
+              AdvanceStringIndex(string, this_index, is_unicode, is_fastpath);
+          FastStoreLastIndex(regexp, next_index);
+          Goto(&loop);
+        }
+      }
+    }
+
+    BIND(&if_didnotmatch);
+    {
+      Node* const last_part = SubString(
+          context, string, var_last_match_end.value(), original_string_length);
+      Node* const result = StringAdd(context, var_result.value(), last_part);
+      var_result.Bind(result);
+      Goto(&out);
+    }
   }
 
   BIND(&if_isnonglobal);
