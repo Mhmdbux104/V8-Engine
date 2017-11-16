@@ -9088,7 +9088,11 @@ class Internals {
   // the implementation of v8.
   static const int kHeapObjectMapOffset = 0;
   static const int kMapInstanceTypeOffset = 1 * kApiPointerSize + kApiIntSize;
+#ifdef V8_HOST_ARCH_32_BIT
   static const int kStringResourceOffset = 3 * kApiPointerSize;
+#else
+  static const int kStringResourceOffset = 2 * kApiPointerSize;
+#endif
 
   static const int kOddballKindOffset = 4 * kApiPointerSize + sizeof(double);
   static const int kForeignAddressOffset = kApiPointerSize;

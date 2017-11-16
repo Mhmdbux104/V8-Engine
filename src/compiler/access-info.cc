@@ -609,7 +609,7 @@ bool AccessInfoFactory::LookupSpecialFieldAccessor(
       // The String::length property is always a smi in the range
       // [0, String::kMaxLength].
       field_type = type_cache_.kStringLengthType;
-      field_representation = MachineRepresentation::kTaggedSigned;
+      field_representation = MachineRepresentation::kWord32;
     } else if (map->IsJSArrayMap()) {
       DCHECK(Name::Equals(factory()->length_string(), name));
       // The JSArray::length property is a smi in the range

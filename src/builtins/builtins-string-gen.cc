@@ -564,7 +564,6 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
   Node* context = Parameter(BuiltinDescriptor::kContext);
 
   CodeStubArguments arguments(this, ChangeInt32ToIntPtr(argc));
-  TNode<Smi> smi_argc = SmiTag(arguments.GetLength());
   // Check if we have exactly one argument (plus the implicit receiver), i.e.
   // if the parent frame is not an arguments adaptor frame.
   Label if_oneargument(this), if_notoneargument(this);
@@ -588,7 +587,7 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
   {
     Label two_byte(this);
     // Assume that the resulting string contains only one-byte characters.
-    Node* one_byte_result = AllocateSeqOneByteString(context, smi_argc);
+    Node* one_byte_result = AllocateSeqOneByteString(context, argc);
 
     TVARIABLE(IntPtrT, var_max_index);
     var_max_index = IntPtrConstant(0);
@@ -621,7 +620,7 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
     // At least one of the characters in the string requires a 16-bit
     // representation.  Allocate a SeqTwoByteString to hold the resulting
     // string.
-    Node* two_byte_result = AllocateSeqTwoByteString(context, smi_argc);
+    Node* two_byte_result = AllocateSeqTwoByteString(context, argc);
 
     // Copy the characters that have already been put in the 8-bit string into
     // their corresponding positions in the new 16-bit string.
@@ -673,32 +672,28 @@ TF_BUILTIN(StringPrototypeCharAt, CodeStubAssembler) {
 
   // Convert the {position} to a Smi and check that it's in bounds of the
   // {receiver}.
-  {
-    Label return_emptystring(this, Label::kDeferred);
-    position =
-        ToInteger(context, position, CodeStubAssembler::kTruncateMinusZero);
-    GotoIfNot(TaggedIsSmi(position), &return_emptystring);
+  Label return_emptystring(this, Label::kDeferred);
+  position =
+      ToInteger(context, position, CodeStubAssembler::kTruncateMinusZero);
+  GotoIfNot(TaggedIsSmi(position), &return_emptystring);
 
-    // Determine the actual length of the {receiver} String.
-    TNode<Smi> receiver_length = LoadStringLengthAsSmi(receiver);
+  TNode<IntPtrT> int_pos = SmiUntag(position);
 
-    // Return "" if the Smi {position} is outside the bounds of the {receiver}.
-    Label if_positioninbounds(this);
-    Branch(SmiAboveOrEqual(position, receiver_length), &return_emptystring,
-           &if_positioninbounds);
+  // Determine the actual length of the {receiver} String.
+  TNode<IntPtrT> receiver_length = LoadStringLengthAsWord(receiver);
 
-    BIND(&return_emptystring);
-    Return(EmptyStringConstant());
+  // Return "" if the Smi {position} is outside the bounds of the {receiver}.
+  Label if_positioninbounds(this);
+  Branch(UintPtrGreaterThanOrEqual(int_pos, receiver_length),
+         &return_emptystring, &if_positioninbounds);
 
-    BIND(&if_positioninbounds);
-  }
+  BIND(&return_emptystring);
+  Return(EmptyStringConstant());
+
+  BIND(&if_positioninbounds);
 
   // Load the character code at the {position} from the {receiver}.
-  CSA_ASSERT(this, IntPtrLessThan(SmiUntag(position),
-                                  LoadStringLengthAsWord(receiver)));
-  CSA_ASSERT(this,
-             IntPtrGreaterThanOrEqual(SmiUntag(position), IntPtrConstant(0)));
-  Node* code = StringCharCodeAt(receiver, SmiUntag(position));
+  Node* code = StringCharCodeAt(receiver, int_pos);
 
   // And return the single character string with only that {code}.
   Node* result = StringFromCharCode(code);
@@ -722,12 +717,13 @@ TF_BUILTIN(StringPrototypeCharCodeAt, CodeStubAssembler) {
         ToInteger(context, position, CodeStubAssembler::kTruncateMinusZero);
     GotoIfNot(TaggedIsSmi(position), &return_nan);
 
+    TNode<IntPtrT> int_pos = SmiUntag(position);
     // Determine the actual length of the {receiver} String.
-    TNode<Smi> receiver_length = LoadStringLengthAsSmi(receiver);
+    TNode<IntPtrT> receiver_length = LoadStringLengthAsWord(receiver);
 
     // Return NaN if the Smi {position} is outside the bounds of the {receiver}.
     Label if_positioninbounds(this);
-    Branch(SmiAboveOrEqual(position, receiver_length), &return_nan,
+    Branch(UintPtrGreaterThanOrEqual(int_pos, receiver_length), &return_nan,
            &if_positioninbounds);
 
     BIND(&return_nan);
@@ -1224,7 +1220,7 @@ TF_BUILTIN(StringPrototypeRepeat, StringBuiltinsAssembler) {
   Node* const string =
       ToThisString(context, receiver, "String.prototype.repeat");
   Node* const is_stringempty =
-      SmiEqual(LoadStringLengthAsSmi(string), SmiConstant(0));
+      Word32Equal(LoadStringLength(string), Int32Constant(0));
 
   VARIABLE(var_count, MachineRepresentation::kTagged,
            ToInteger(context, count, CodeStubAssembler::kTruncateMinusZero));
@@ -1585,7 +1581,7 @@ class StringPadAssembler : public StringBuiltinsAssembler {
     TNode<Smi> const string_length = LoadStringLengthAsSmi(receiver_string);
 
     TVARIABLE(String, var_fill_string, StringConstant(" "));
-    TVARIABLE(IntPtrT, var_fill_length, IntPtrConstant(1));
+    TVARIABLE(Int32T, var_fill_length, Int32Constant(1));
 
     Label argc_2(this), dont_pad(this), invalid_string_length(this), pad(this);
 
@@ -1612,14 +1608,14 @@ class StringPadAssembler : public StringBuiltinsAssembler {
       GotoIf(IsUndefined(fill), &pad);
 
       var_fill_string = ToString_Inline(context, fill);
-      var_fill_length = LoadStringLengthAsWord(var_fill_string);
+      var_fill_length = LoadStringLength(var_fill_string);
 
-      Branch(IntPtrGreaterThan(var_fill_length, IntPtrConstant(0)), &pad,
+      Branch(Int32GreaterThan(var_fill_length, Int32Constant(0)), &pad,
              &dont_pad);
     }
     BIND(&pad);
     {
-      CSA_ASSERT(this, IntPtrGreaterThan(var_fill_length, IntPtrConstant(0)));
+      CSA_ASSERT(this, Int32GreaterThan(var_fill_length, Int32Constant(0)));
       CSA_ASSERT(this, SmiGreaterThan(max_length, string_length));
 
       Callable stringadd_callable =
@@ -1629,7 +1625,7 @@ class StringPadAssembler : public StringBuiltinsAssembler {
       VARIABLE(var_pad, MachineRepresentation::kTagged);
 
       Label single_char_fill(this), multi_char_fill(this), return_result(this);
-      Branch(IntPtrEqual(var_fill_length, IntPtrConstant(1)), &single_char_fill,
+      Branch(Word32Equal(var_fill_length, Int32Constant(1)), &single_char_fill,
              &multi_char_fill);
 
       // Fast path for a single character fill.  No need to calculate number of
@@ -1643,13 +1639,11 @@ class StringPadAssembler : public StringBuiltinsAssembler {
       }
       BIND(&multi_char_fill);
       {
-        TNode<Int32T> const fill_length_word32 =
-            TruncateWordToWord32(var_fill_length);
         TNode<Int32T> const pad_length_word32 = SmiToWord32(pad_length);
         TNode<Int32T> const repetitions_word32 =
-            Int32Div(pad_length_word32, fill_length_word32);
+            Int32Div(pad_length_word32, var_fill_length);
         TNode<Int32T> const remaining_word32 =
-            Int32Mod(pad_length_word32, fill_length_word32);
+            Int32Mod(pad_length_word32, var_fill_length);
 
         var_pad.Bind(CallBuiltin(Builtins::kStringRepeat, context,
                                  static_cast<Node*>(var_fill_string),
@@ -1867,7 +1861,7 @@ TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
   // If the separator string is empty then return the elements in the subject.
   {
     Label next(this);
-    GotoIfNot(SmiEqual(LoadStringLengthAsSmi(separator_string), SmiConstant(0)),
+    GotoIfNot(Word32Equal(LoadStringLength(separator_string), Int32Constant(0)),
               &next);
 
     Node* const result = CallRuntime(Runtime::kStringToArray, context,
