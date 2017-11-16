@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f825664_d4257471",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-16T11:46:53Z",
+      "side": 1,
+      "message": "Is it possible that the name contains another /? Maybe call split(\u0027/\u0027, 1) instead? Maybe use _ as variable name for \"name\".",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "fdbae71f1053f204e1e7481fb752a20124a9dd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c72a37_d052b90f",
+        "filename": "test/inspector/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-16T11:46:53Z",
+      "side": 1,
+      "message": "nit: I\u0027d rather inline if it\u0027s not used twice... also in other files where this applies.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "fdbae71f1053f204e1e7481fb752a20124a9dd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
