@@ -17,14 +17,12 @@ DefaultBackgroundTaskRunner::DefaultBackgroundTaskRunner(
   }
 }
 
-DefaultBackgroundTaskRunner::~DefaultBackgroundTaskRunner() {
-  base::LockGuard<base::Mutex> guard(&lock_);
-  queue_.Terminate();
-}
-
 void DefaultBackgroundTaskRunner::Terminate() {
   base::LockGuard<base::Mutex> guard(&lock_);
   terminated_ = true;
+  queue_.Terminate();
+  // Clearing the thread pool lets all worker threads join.
+  thread_pool_.clear();
 }
 
 void DefaultBackgroundTaskRunner::PostTask(std::unique_ptr<Task> task) {

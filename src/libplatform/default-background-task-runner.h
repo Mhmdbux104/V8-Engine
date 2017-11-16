@@ -19,8 +19,6 @@ class V8_PLATFORM_EXPORT DefaultBackgroundTaskRunner
  public:
   DefaultBackgroundTaskRunner(uint32_t thread_pool_size);
 
-  ~DefaultBackgroundTaskRunner();
-
   void Terminate();
 
   // v8::TaskRunner implementation.
