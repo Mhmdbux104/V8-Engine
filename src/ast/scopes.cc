@@ -336,6 +336,9 @@ void Scope::SetDefaults() {
   start_position_ = kNoSourcePosition;
   end_position_ = kNoSourcePosition;
 
+  start_position2_ = kNoSourcePosition;
+  end_position2_ = kNoSourcePosition;
+
   num_stack_slots_ = 0;
   num_heap_slots_ = Context::MIN_CONTEXT_SLOTS;
 
@@ -1701,8 +1704,13 @@ void Scope::Print(int n) {
     function = AsDeclarationScope()->function_var();
   }
 
-  PrintF(" { // (%p) (%d, %d)\n", reinterpret_cast<void*>(this),
-         start_position(), end_position());
+  PrintF(" { // (%p) (%d, %d)", reinterpret_cast<void*>(this), start_position(),
+         end_position());
+  if (has_second_position()) {
+    PrintF(", (%d, %d)\n", start_position2(), end_position2());
+  }
+  PrintF("\n");
+
   if (is_hidden()) {
     Indent(n1, "// is hidden\n");
   }

@@ -330,6 +330,19 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     end_position_ = statement_pos;
   }
 
+  // Some scopes have a second start/end position.
+  bool has_second_position() const {
+    DCHECK_IMPLIES(start_position2_ == kNoSourcePosition,
+                   end_position2_ == kNoSourcePosition);
+    DCHECK_IMPLIES(start_position2_ != kNoSourcePosition,
+                   end_position2_ > start_position2_);
+    return start_position2_ != kNoSourcePosition;
+  }
+  int start_position2() const { return start_position2_; }
+  void set_start_position2(int pos) { start_position2_ = pos; }
+  int end_position2() const { return end_position2_; }
+  void set_end_position2(int pos) { end_position2_ = pos; }
+
   // Scopes created for desugaring are hidden. I.e. not visible to the debugger.
   bool is_hidden() const { return is_hidden_; }
   void set_is_hidden() { is_hidden_ = true; }
@@ -552,6 +565,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Source positions.
   int start_position_;
   int end_position_;
+
+  int start_position2_;
+  int end_position2_;
 
   // Computed via AllocateVariables.
   int num_stack_slots_;

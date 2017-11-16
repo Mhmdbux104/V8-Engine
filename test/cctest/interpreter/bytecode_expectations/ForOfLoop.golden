@@ -214,7 +214,7 @@ bytecodes: [
                 B(Star), R(16),
                 B(LdaZero),
                 B(Star), R(20),
-                B(LdaSmi), I8(37),
+                B(LdaSmi), I8(25),
                 B(Star), R(21),
                 B(LdaSmi), I8(41),
                 B(Star), R(22),

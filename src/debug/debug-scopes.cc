@@ -974,7 +974,9 @@ void ScopeIterator::GetNestedScopeChain(Isolate* isolate, Scope* scope,
     int beg_pos = inner_scope->start_position();
     int end_pos = inner_scope->end_position();
     DCHECK((beg_pos >= 0 && end_pos >= 0) || inner_scope->is_hidden());
-    if (beg_pos <= position && position < end_pos) {
+    if ((beg_pos <= position && position < end_pos) ||
+        (position < inner_scope->end_position2() &&
+         position >= inner_scope->start_position2())) {
       GetNestedScopeChain(isolate, inner_scope, position);
       return;
     }

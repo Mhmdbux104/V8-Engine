@@ -5640,8 +5640,10 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
     {
       BlockState inner_state(&scope_, inner_block_scope);
+      inner_block_scope->set_start_position(peek_position());
       ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
                                 nullptr, CHECK_OK);
+      inner_block_scope->set_end_position(scanner()->location().end_pos);
     }
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = scanner()->location().beg_pos;
@@ -5767,7 +5769,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
   if (inner_block_scope != nullptr) {
     for_scope = inner_block_scope->outer_scope();
     DCHECK(for_scope == scope());
-    inner_block_scope->set_start_position(scanner()->location().beg_pos);
+    inner_block_scope->set_start_position2(scanner()->location().beg_pos);
   }
 
   ExpressionT each_variable = impl()->NullExpression();
@@ -5787,7 +5789,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
     body_block->statements()->Add(body, zone());
 
     if (inner_block_scope != nullptr) {
-      inner_block_scope->set_end_position(scanner()->location().end_pos);
+      inner_block_scope->set_end_position2(scanner()->location().end_pos);
       body_block->set_scope(inner_block_scope->FinalizeBlockScope());
     }
   }
