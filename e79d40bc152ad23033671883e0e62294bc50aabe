@@ -16,6 +16,24 @@
       "revId": "e79d40bc152ad23033671883e0e62294bc50aabe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07e534f_99438b6e",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-16T09:25:51Z",
+      "side": 1,
+      "message": "Ack. SGTM.",
+      "parentUuid": "1077a25b_a98c2838",
+      "revId": "e79d40bc152ad23033671883e0e62294bc50aabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
