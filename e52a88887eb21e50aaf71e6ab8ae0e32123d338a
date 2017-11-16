@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4abcddc9_cccc596f",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "Is this needed on any platform besides X64? If not, we should probably just use #if V8_TARGET_ARCH_X64 with a comment. If so, then we should maybe factor this to another file to keep platform-specific code separated.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e77c80d0_ab8de607",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "Is it possible to just create the unique_ptr for this entry and not create it above.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf3d614_3c7bfe73",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "This comment is confusing and it\u0027s not clear how it relates to the implementation here.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5552b4_95f68c03",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "IMO inlining this method with an appropriate would be clearer.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5fcc88_7ee530b0",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "const will probably do. I think this multiplier is more like 4x in practice.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe64e1e_ebfeb1a4",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "I thought we had agreed not to put allocation methods on the CodeManager, but instead to pass the code manager to the NativeModule constructor.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e6e3f5_28c85732",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T14:17:06Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we have the WasmCodeManager own the native modules.",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
