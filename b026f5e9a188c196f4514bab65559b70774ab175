@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ba0e5df_c0110a0d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-16T15:08:57Z",
+      "side": 1,
+      "message": "nit: rename to Prepared for consistency?\n(I don\u0027t feel strongly about this actually, ReadyToCompile might be better given that \"Compile\" is the real meat of the job).",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "b026f5e9a188c196f4514bab65559b70774ab175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc67e77_dd0463e8",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-16T15:08:57Z",
+      "side": 1,
+      "message": "not needed anymore?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "b026f5e9a188c196f4514bab65559b70774ab175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa87cf7_89b394e8",
+        "filename": "test/unittests/compiler-dispatcher/unoptimized-compile-job-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-16T15:08:57Z",
+      "side": 1,
+      "message": "throughout tests, change to CompilerDispatcherJob::Status",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "b026f5e9a188c196f4514bab65559b70774ab175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
