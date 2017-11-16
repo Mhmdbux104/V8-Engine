@@ -244,6 +244,24 @@
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6580338_5ace14ac",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T16:04:21Z",
+      "side": 1,
+      "message": "Ok. As originally written, a Managed\u003cT\u003e that does allocation clears the foreign address after calling the destructor, so there shouldn\u0027t be a dangling pointer. Perhaps that has changed.\n\nWhen we have sharing of code across isolates, the code manager will survive longer than individual modules, so it makes sense to destruct them when Managed\u003cT\u003e does--I foresee that Managed\u003cT\u003e will become Shared\u003cT\u003e for all heap-wrappers into the shared WASM engine, and then this will be easier to migrate.",
+      "parentUuid": "48fe29f3_d0ea862d",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
