@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a679989_baf7e37e",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-16T14:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8cb11b_31942f25",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "a519f46e457baf48c6abd2cba05d90a40d391047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee7780b9_b6edf99c",
         "filename": "test/mjsunit/testcfg.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "99d441a4_6fd25911",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-16T14:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7780b9_b6edf99c",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 21
+      },
+      "revId": "a519f46e457baf48c6abd2cba05d90a40d391047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d08349e3_83d8df70",
         "filename": "tools/testrunner/local/execution.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-16T13:07:54Z",
       "side": 1,
       "message": "We could also let GetParametersForTestCase determine files, flags and env. Return all of it and it would be part of a formal command. Then we don\u0027t need to call two functions and deal with opening the source files twice...",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "a519f46e457baf48c6abd2cba05d90a40d391047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9267b00_58de8067",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-16T14:41:03Z",
+      "side": 1,
+      "message": "I will create some Command class in the future that will enclose all the information like files, flags, env, shell.",
+      "parentUuid": "d08349e3_83d8df70",
       "range": {
         "startLine": 109,
         "startChar": 12,
