@@ -285,6 +285,39 @@ RUNTIME_FUNCTION(Runtime_MoveArrayContents) {
 }
 
 
+// Copy contents of argument 0 (an array) to argument 1 (an array)
+RUNTIME_FUNCTION(Runtime_CopyArrayContents) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, from, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, to, 1);
+  JSObject::ValidateElements(*from);
+  JSObject::ValidateElements(*to);
+
+  Handle<FixedArrayBase> new_elements(from->elements());
+  ElementsKind from_kind = from->GetElementsKind();
+  Handle<Map> new_map = JSObject::GetElementsTransitionMap(to, from_kind);
+  JSObject::SetMapAndElements(to, new_map, new_elements);
+  to->set_length(from->length());
+
+  JSObject::ValidateElements(*to);
+  return *to;
+}
+
+
+RUNTIME_FUNCTION(Runtime_TryJoinFastPath) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, array, 0);
+  if (isolate->IsArraySpeciesLookupChainIntact() &&
+      array->HasArrayPrototype(isolate) &&
+      JSObject::PrototypeHasNoElements(isolate, *array)) {
+    return isolate->heap()->true_value();
+  }
+  return isolate->heap()->false_value();
+}
+
+
 // How many elements does this object/array have?
 RUNTIME_FUNCTION(Runtime_EstimateNumberOfElements) {
   DisallowHeapAllocation no_gc;
