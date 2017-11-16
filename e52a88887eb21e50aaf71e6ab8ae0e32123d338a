@@ -262,6 +262,24 @@
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0cbed8_8b52663b",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-16T16:34:21Z",
+      "side": 1,
+      "message": "I remember that. \n\nThis CL, I think, changed the finalization to post-mortem for Managed: https://chromium-review.googlesource.com/c/v8/v8/+/539578\n\nIt seems we should revert that, but I\u0027d prefer doing that separate from this immediate effort. WDYT?",
+      "parentUuid": "f6580338_5ace14ac",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
