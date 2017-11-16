@@ -1007,14 +1007,15 @@ void V8DebuggerAgentImpl::scheduleStepIntoAsync(
                                     m_session->contextGroupId());
 }
 
-Response V8DebuggerAgentImpl::pauseOnAsyncTask(const String16& inAsyncTaskId) {
+Response V8DebuggerAgentImpl::pauseOnAsyncCall(
+    std::unique_ptr<protocol::Runtime::StackTraceId> inStackTraceId) {
   bool isOk = false;
-  int64_t task = inAsyncTaskId.toInteger64(&isOk);
+  int64_t id = inStackTraceId->getId().toInteger64(&isOk);
   if (!isOk) {
-    return Response::Error("Invalid asyncTaskId");
+    return Response::Error("Invalid stack trace id");
   }
-  m_debugger->pauseOnAsyncTask(m_session->contextGroupId(),
-                               reinterpret_cast<void*>(task));
+  m_debugger->pauseOnAsyncCall(m_session->contextGroupId(), id,
+                               inStackTraceId->getDebuggerId());
   return Response::OK();
 }
 
@@ -1529,12 +1530,16 @@ void V8DebuggerAgentImpl::didPause(
   Response response = currentCallFrames(&protocolCallFrames);
   if (!response.isSuccess()) protocolCallFrames = Array<CallFrame>::create();
 
-  Maybe<String16> scheduledAsyncTaskId;
-  void* rawScheduledAsyncTask = m_debugger->scheduledAsyncTask();
+  Maybe<protocol::Runtime::StackTraceId> scheduledAsyncTaskId;
+  uintptr_t rawScheduledAsyncTask =
+      reinterpret_cast<uintptr_t>(m_debugger->scheduledAsyncTask());
   if (rawScheduledAsyncTask) {
-    String16Builder builder;
-    builder.appendNumber(reinterpret_cast<size_t>(rawScheduledAsyncTask));
-    scheduledAsyncTaskId = builder.toString();
+    scheduledAsyncTaskId =
+        protocol::Runtime::StackTraceId::create()
+            .setId(stackTraceIdToString(rawScheduledAsyncTask))
+            .setDebuggerId(debuggerIdToString(
+                m_debugger->debuggerIdFor(m_session->contextGroupId())))
+            .build();
   }
 
   m_frontend.paused(std::move(protocolCallFrames), breakReason,
