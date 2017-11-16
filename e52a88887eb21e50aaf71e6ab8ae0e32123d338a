@@ -280,6 +280,24 @@
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f339ff_00739261",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-16T16:46:41Z",
+      "side": 1,
+      "message": "I don\u0027t think we should revert that behavior, just null-out the FinalizerWithHandler pointer there so that we don\u0027t have a dangling pointer that we try to destruct twice.",
+      "parentUuid": "3b0cbed8_8b52663b",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
