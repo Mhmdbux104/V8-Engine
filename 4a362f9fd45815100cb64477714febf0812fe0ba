@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46781e2c_5186e7e5",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-16T10:18:52Z",
+      "side": 1,
+      "message": "Nit: return result_sign \u003d\u003d x-\u003esign() ? x : UnaryMinus(x);",
+      "revId": "4a362f9fd45815100cb64477714febf0812fe0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0438a6c0_c30169fb",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-16T10:18:52Z",
+      "side": 1,
+      "message": "Nit: Maybe get isolate just once at the top of the function.",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "4a362f9fd45815100cb64477714febf0812fe0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
