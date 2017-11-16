@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd8cb11b_31942f25",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-16T13:07:54Z",
+      "side": 1,
+      "message": "Note, this code got copied around over time. Please also apply this simplification to the other places:\nhttps://cs.chromium.org/search/?q\u003d%22--isolate%22+file:%5Esrc/v8/test/+package:%5Echromium$\u0026type\u003dcs\n\nThe isolate feature should probably move uniformly to the testsuite class.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "a519f46e457baf48c6abd2cba05d90a40d391047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7780b9_b6edf99c",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-16T13:07:54Z",
+      "side": 1,
+      "message": "Maybe we should start caching this, since it\u0027s called from different places now. Or maybe move the source for test function into the testsuite in a generic way and handle the caching there...\n\nE.g. test262 implemented its own caching.\n\nMaybe, for now only add a TODO to unblock changes. Opening the files twice, should not impact that much...",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 21
+      },
+      "revId": "a519f46e457baf48c6abd2cba05d90a40d391047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d08349e3_83d8df70",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-16T13:07:54Z",
+      "side": 1,
+      "message": "We could also let GetParametersForTestCase determine files, flags and env. Return all of it and it would be part of a formal command. Then we don\u0027t need to call two functions and deal with opening the source files twice...",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "a519f46e457baf48c6abd2cba05d90a40d391047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
