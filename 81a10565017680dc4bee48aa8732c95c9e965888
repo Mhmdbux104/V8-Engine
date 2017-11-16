@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec5b5052_1344167f",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "\u003e Nit: Maybe name this Finalize or Freeze, as ToBigInt already has a different meaning in the bigint context. (I got briefly confused by this when reading some code using ToBigInt.)\n\nDone. (Since both \"Finalize\" and \"Freeze\" have other meanings already too, I went for \"MakeImmutable\".)\n\n\u003e I\u0027m also not convinced that the MaybeHandle function signature is more convenient than taking and returning a Handle directly. In particular I don\u0027t like that we have to do ToBigInt(foo).ToHandleChecked() at the end of most functions (where foo is of type Handle\u003cBigInt\u003e).\n\nDone. (Since we have several use cases of both, I\u0027ve introduced an overloaded version.)",
+      "parentUuid": "754b1c6e_0427be88",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57b7062f_86ae66f9",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaa29863_0c7c02a1",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b7062f_86ae66f9",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b49aac88_50cd2a21",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done. (You don\u0027t like bug fixes? Hardening that flushes out bug is best hardening...)",
+      "parentUuid": "d3365414_f2e54b7d",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2247907_db2c7d30",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3afcba1b_6a0ebb0d",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2247907_db2c7d30",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "560c85c9_deddf6c6",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea57ac00_96aa906c",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3407fc2_4832e192",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 7
@@ -107,6 +203,24 @@
       "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f62ece_e5e3265a",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3407fc2_4832e192",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "89f9c974_40a388e1",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "971ef1e2_2b629f8e",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ada73c5_329dcec3",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 7
@@ -141,6 +273,24 @@
       "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187d9f01_2ab5a2eb",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ada73c5_329dcec3",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "f32be580_b93781cc",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1f72e0_98b14e10",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f689609a_b93dd95a",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 7
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "bcc3d1b7_150c1543",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done and done.",
+      "parentUuid": "f689609a_b93dd95a",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5526f5f_429ad1cb",
         "filename": "test/mjsunit/harmony/bigint/regressions.js",
         "patchSetId": 7
@@ -192,6 +378,24 @@
       "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1b6567_1ae9faeb",
+        "filename": "test/mjsunit/harmony/bigint/regressions.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-16T00:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5526f5f_429ad1cb",
+      "revId": "81a10565017680dc4bee48aa8732c95c9e965888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
