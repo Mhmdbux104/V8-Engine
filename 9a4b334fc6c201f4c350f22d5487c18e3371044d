@@ -22,6 +22,30 @@
       "revId": "9a4b334fc6c201f4c350f22d5487c18e3371044d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243dfca8_a0251870",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-16T12:43:31Z",
+      "side": 1,
+      "message": "Yeah this was a merge change I guess. Looks like you\u0027ve taken 13 with the instance field change, so nothing to do here I think.",
+      "parentUuid": "586c293d_b8da6ca8",
+      "range": {
+        "startLine": 260,
+        "startChar": 31,
+        "endLine": 260,
+        "endChar": 33
+      },
+      "revId": "9a4b334fc6c201f4c350f22d5487c18e3371044d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
