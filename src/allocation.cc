@@ -140,12 +140,14 @@ void VirtualMemory::Reset() {
 
 bool VirtualMemory::Commit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  return base::OS::CommitRegion(address, size);
+  return base::OS::SetPermissions(address, size,
+                                  base::OS::MemoryPermission::kReadWrite);
 }
 
 bool VirtualMemory::Uncommit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  return base::OS::UncommitRegion(address, size);
+  return base::OS::SetPermissions(address, size,
+                                  base::OS::MemoryPermission::kNoAccess);
 }
 
 bool VirtualMemory::Guard(void* address) {
@@ -185,9 +187,7 @@ void VirtualMemory::Release() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-  bool result = base::OS::Free(address, size);
-  USE(result);
-  DCHECK(result);
+  CHECK(base::OS::Free(address, size));
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {

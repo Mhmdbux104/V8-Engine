@@ -414,7 +414,8 @@ bool MemoryAllocator::CanFreeMemoryChunk(MemoryChunk* chunk) {
 
 bool MemoryAllocator::CommitMemory(Address base, size_t size,
                                    Executability executable) {
-  if (!base::OS::CommitRegion(base, size)) {
+  if (!base::OS::SetPermissions(base, size,
+                                base::OS::MemoryPermission::kReadWrite)) {
     return false;
   }
   UpdateAllocatedSpaceLimits(base, base + size);
@@ -443,9 +444,7 @@ void MemoryAllocator::FreeMemory(Address base, size_t size,
     code_range()->FreeRawMemory(base, size);
   } else {
     DCHECK(executable == NOT_EXECUTABLE || !code_range()->valid());
-    bool result = base::OS::Free(base, size);
-    USE(result);
-    DCHECK(result);
+    CHECK(base::OS::Free(base, size));
   }
 }
 
@@ -541,8 +540,8 @@ void MemoryChunk::SetReadAndExecutable() {
     size_t page_size = MemoryAllocator::GetCommitPageSize();
     DCHECK(IsAddressAligned(protect_start, page_size));
     size_t protect_size = RoundUp(area_size(), page_size);
-    base::OS::SetPermissions(protect_start, protect_size,
-                             base::OS::MemoryPermission::kReadExecute);
+    CHECK(base::OS::SetPermissions(protect_start, protect_size,
+                                   base::OS::MemoryPermission::kReadExecute));
   }
 }
 
@@ -560,8 +559,8 @@ void MemoryChunk::SetReadAndWritable() {
     size_t page_size = MemoryAllocator::GetCommitPageSize();
     DCHECK(IsAddressAligned(unprotect_start, page_size));
     size_t unprotect_size = RoundUp(area_size(), page_size);
-    base::OS::SetPermissions(unprotect_start, unprotect_size,
-                             base::OS::MemoryPermission::kReadWrite);
+    CHECK(base::OS::SetPermissions(unprotect_start, unprotect_size,
+                                   base::OS::MemoryPermission::kReadWrite));
   }
 }
 
@@ -578,8 +577,9 @@ void MemoryChunk::SetReadWriteAndExecutable() {
   size_t page_size = MemoryAllocator::GetCommitPageSize();
   DCHECK(IsAddressAligned(unprotect_start, page_size));
   size_t unprotect_size = RoundUp(area_size(), page_size);
-  base::OS::SetPermissions(unprotect_start, unprotect_size,
-                           base::OS::MemoryPermission::kReadWriteExecute);
+  CHECK(
+      base::OS::SetPermissions(unprotect_start, unprotect_size,
+                               base::OS::MemoryPermission::kReadWriteExecute));
 }
 
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
@@ -630,8 +630,9 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
       size_t page_size = MemoryAllocator::GetCommitPageSize();
       DCHECK(IsAddressAligned(area_start, page_size));
       size_t area_size = RoundUp(area_end - area_start, page_size);
-      base::OS::SetPermissions(area_start, area_size,
-                               base::OS::MemoryPermission::kReadWriteExecute);
+      CHECK(base::OS::SetPermissions(
+          area_start, area_size,
+          base::OS::MemoryPermission::kReadWriteExecute));
     }
   }
 
@@ -1120,7 +1121,9 @@ bool MemoryAllocator::CommitBlock(Address start, size_t size,
 
 
 bool MemoryAllocator::UncommitBlock(Address start, size_t size) {
-  if (!base::OS::UncommitRegion(start, size)) return false;
+  if (!base::OS::SetPermissions(start, size,
+                                base::OS::MemoryPermission::kNoAccess))
+    return false;
   isolate_->counters()->memory_allocated()->Decrement(static_cast<int>(size));
   return true;
 }
@@ -1178,16 +1181,15 @@ bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
   size_t header_size = CodePageGuardStartOffset();
   if (vm->Commit(header, header_size)) {
     // Create guard page after the header.
-    if (vm->Guard(start + CodePageGuardStartOffset())) {
+    if (vm->Guard(start + header_size)) {
       // Commit page body (executable).
       Address body = start + CodePageAreaStartOffset();
-      size_t body_size = commit_size - CodePageGuardStartOffset();
+      size_t body_size =
+          ::RoundUp(commit_size - header_size, GetCommitPageSize());
       if (vm->Commit(body, body_size)) {
         // Create guard page before the end.
         if (vm->Guard(start + reserved_size - CodePageGuardSize())) {
-          UpdateAllocatedSpaceLimits(start, start + CodePageAreaStartOffset() +
-                                                commit_size -
-                                                CodePageGuardStartOffset());
+          UpdateAllocatedSpaceLimits(start, body + commit_size - header_size);
           return true;
         }
         vm->Uncommit(body, body_size);
