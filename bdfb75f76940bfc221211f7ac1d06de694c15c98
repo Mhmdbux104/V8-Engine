@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ccc1a26_268c1bd3",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-16T00:05:56Z",
+      "side": 1,
+      "message": "I don\u0027t think these are used anywhere.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "bdfb75f76940bfc221211f7ac1d06de694c15c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
