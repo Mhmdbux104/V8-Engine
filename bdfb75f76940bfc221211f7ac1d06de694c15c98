@@ -22,6 +22,23 @@
       "revId": "bdfb75f76940bfc221211f7ac1d06de694c15c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724688eb_e93442f2",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-16T09:55:54Z",
+      "side": 1,
+      "message": "I don\u0027t get why this scope can be moved now. If this function is being called during wasm execution (e.g. for a table grow), then the wasm code is rx before, and has to be turned to rw to patch it, no?",
+      "revId": "bdfb75f76940bfc221211f7ac1d06de694c15c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
