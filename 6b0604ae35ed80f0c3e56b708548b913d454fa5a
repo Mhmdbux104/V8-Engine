@@ -16,6 +16,24 @@
       "revId": "6b0604ae35ed80f0c3e56b708548b913d454fa5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d57905_f0dbdd7d",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-16T16:59:13Z",
+      "side": 1,
+      "message": "I tried several things, and could not come up with something nicer. Detecting when to wrap around to the locals is not that easy, since each section can also be empty. So we need to have something like this {range} counter anyway.\nLanding as is then.",
+      "parentUuid": "3df5b5ff_354932bd",
+      "revId": "6b0604ae35ed80f0c3e56b708548b913d454fa5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
