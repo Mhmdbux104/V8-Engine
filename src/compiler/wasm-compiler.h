@@ -183,6 +183,17 @@ Handle<Code> CompileWasmInterpreterEntry(Isolate* isolate, uint32_t func_index,
                                          wasm::FunctionSig* sig,
                                          Handle<WasmInstanceObject> instance);
 
+// Add deoptimization data to the given code object. This is used for generating
+// stack traces, calling imported functions in the interpreter, knowing which
+// function to compile in a lazy compile stub, and more.
+// The deopt data will be a newly allocated FixedArray of length 2, where the
+// first element is a WeakCell containing the WasmInstanceObject, and the second
+// element is the function index.
+void AddWasmDeoptData(Isolate*, Handle<Code>,
+                      MaybeHandle<WeakCell> weak_instance, int func_index);
+void AddWasmDeoptData(Isolate*, Handle<Code>, MaybeHandle<WasmInstanceObject>,
+                      int func_index);
+
 enum CWasmEntryParameters {
   kCodeObject,
   kArgumentsBuffer,
