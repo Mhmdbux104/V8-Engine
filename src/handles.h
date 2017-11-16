@@ -209,7 +209,8 @@ class MaybeHandle final {
   }
 
   // Convert to a Handle with a type that can be upcasted to.
-  template <typename S>
+  template <typename S,
+            typename = typename std::enable_if<std::is_base_of<S, T>::value>>
   V8_INLINE bool ToHandle(Handle<S>* out) const {
     if (location_ == nullptr) {
       *out = Handle<T>::null();
