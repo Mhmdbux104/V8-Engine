@@ -16,6 +16,24 @@
       "revId": "6009106e0cdb4a024b6e350e0edc535984be1b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db63ace_ded866d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T15:21:06Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t know that.",
+      "parentUuid": "55e34515_109972c1",
+      "revId": "6009106e0cdb4a024b6e350e0edc535984be1b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
