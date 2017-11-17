@@ -7,7 +7,7 @@
 {
   'variables': {
     'v8_code': 1,
-    'unittests_sources': [  ### gcmole(all) ###
+    'v8_unittests_sources': [  ### gcmole(all) ###
       'api/access-check-unittest.cc',
       'api/exception-unittest.cc',
       'api/interceptor-unittest.cc',
@@ -167,35 +167,35 @@
       'wasm/wasm-module-builder-unittest.cc',
       'wasm/wasm-opcodes-unittest.cc',
     ],
-    'unittests_sources_arm': [  ### gcmole(arch:arm) ###
+    'v8_unittests_sources_arm': [  ### gcmole(arch:arm) ###
       'compiler/arm/instruction-selector-arm-unittest.cc',
     ],
-    'unittests_sources_arm64': [  ### gcmole(arch:arm64) ###
+    'v8_unittests_sources_arm64': [  ### gcmole(arch:arm64) ###
       'compiler/arm64/instruction-selector-arm64-unittest.cc',
     ],
-    'unittests_sources_ia32': [  ### gcmole(arch:ia32) ###
+    'v8_unittests_sources_ia32': [  ### gcmole(arch:ia32) ###
       'compiler/ia32/instruction-selector-ia32-unittest.cc',
     ],
-    'unittests_sources_mips': [  ### gcmole(arch:mips) ###
+    'v8_unittests_sources_mips': [  ### gcmole(arch:mips) ###
       'compiler/mips/instruction-selector-mips-unittest.cc',
     ],
-    'unittests_sources_mips64': [  ### gcmole(arch:mips64) ###
+    'v8_unittests_sources_mips64': [  ### gcmole(arch:mips64) ###
       'compiler/mips64/instruction-selector-mips64-unittest.cc',
     ],
-    'unittests_sources_x64': [  ### gcmole(arch:x64) ###
+    'v8_unittests_sources_x64': [  ### gcmole(arch:x64) ###
       'compiler/x64/instruction-selector-x64-unittest.cc',
     ],
-    'unittests_sources_ppc': [  ### gcmole(arch:ppc) ###
+    'v8_unittests_sources_ppc': [  ### gcmole(arch:ppc) ###
       'compiler/ppc/instruction-selector-ppc-unittest.cc',
     ],
-    'unittests_sources_s390': [  ### gcmole(arch:s390) ###
+    'v8_unittests_sources_s390': [  ### gcmole(arch:s390) ###
       'compiler/s390/instruction-selector-s390-unittest.cc',
     ],
   },
   'includes': ['../../gypfiles/toolchain.gypi', '../../gypfiles/features.gypi'],
   'targets': [
     {
-      'target_name': 'unittests',
+      'target_name': 'v8_unittests',
       'type': 'executable',
       'variables': {
         'optimize': 'max',
@@ -212,57 +212,57 @@
         '../..',
       ],
       'sources': [
-        '<@(unittests_sources)',
+        '<@(v8_unittests_sources)',
       ],
       'conditions': [
         ['v8_target_arch=="arm"', {
           'sources': [
-            '<@(unittests_sources_arm)',
+            '<@(v8_unittests_sources_arm)',
           ],
         }],
         ['v8_target_arch=="arm64"', {
           'sources': [
-            '<@(unittests_sources_arm64)',
+            '<@(v8_unittests_sources_arm64)',
           ],
         }],
         ['v8_target_arch=="ia32"', {
           'sources': [
-            '<@(unittests_sources_ia32)',
+            '<@(v8_unittests_sources_ia32)',
           ],
         }],
         ['v8_target_arch=="mips"', {
           'sources': [
-            '<@(unittests_sources_mips)',
+            '<@(v8_unittests_sources_mips)',
           ],
         }],
         ['v8_target_arch=="mipsel"', {
           'sources': [
-            '<@(unittests_sources_mips)',
+            '<@(v8_unittests_sources_mips)',
           ],
         }],
         ['v8_target_arch=="mips64"', {
           'sources': [
-            '<@(unittests_sources_mips64)',
+            '<@(v8_unittests_sources_mips64)',
           ],
         }],
         ['v8_target_arch=="mips64el"', {
           'sources': [
-            '<@(unittests_sources_mips64)',
+            '<@(v8_unittests_sources_mips64)',
           ],
         }],
         ['v8_target_arch=="x64"', {
           'sources': [
-            '<@(unittests_sources_x64)',
+            '<@(v8_unittests_sources_x64)',
           ],
         }],
         ['v8_target_arch=="ppc" or v8_target_arch=="ppc64"', {
           'sources': [
-            '<@(unittests_sources_ppc)',
+            '<@(v8_unittests_sources_ppc)',
           ],
         }],
         ['v8_target_arch=="s390" or v8_target_arch=="s390x"', {
           'sources': [
-            '<@(unittests_sources_s390)',
+            '<@(v8_unittests_sources_s390)',
           ],
         }],
         ['OS=="aix"', {
@@ -284,16 +284,16 @@
     ['test_isolation_mode != "noop"', {
       'targets': [
         {
-          'target_name': 'unittests_run',
+          'target_name': 'v8_unittests_run',
           'type': 'none',
           'dependencies': [
-            'unittests',
+            'v8_unittests',
           ],
           'includes': [
             '../../gypfiles/isolate.gypi',
           ],
           'sources': [
-            'unittests.isolate',
+            'v8_unittests.isolate',
           ],
         },
       ],

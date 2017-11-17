@@ -17,7 +17,7 @@
     'mjsunit/mjsunit.isolate',
     'mkgrokdump/mkgrokdump.isolate',
     'preparser/preparser.isolate',
-    'unittests/unittests.isolate',
+    'unittests/v8_unittests.isolate',
     'wasm-spec-tests/wasm-spec-tests.isolate',
     'webkit/webkit.isolate',
   ],
