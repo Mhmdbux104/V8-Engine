@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd1d0afc_db2cb748",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s just load this when it\u0027s used in if_nofurthermatches below; and please keep an empty line before the comment.",
+      "revId": "a84ccce8911e51bccc5f9a8a8c8b589ca60bccc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b980b2f9_d6d999d0",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 1,
+      "message": "Since we\u0027re here: see https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-regexp-gen.cc?l\u003d3019\u0026rcl\u003d7ac478bd65bddd4dc7eacff74b4bd56516a6d4d7 for the newer way to check flags (we don\u0027t need the WordEqual(flag, zero) below).",
+      "revId": "a84ccce8911e51bccc5f9a8a8c8b589ca60bccc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8188818_0b9a2656",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 1,
+      "message": "Nit: FastFlagGetter.",
+      "revId": "a84ccce8911e51bccc5f9a8a8c8b589ca60bccc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb565b82_76e72117",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 1,
+      "message": "Suggestion for reducing code size further: we could save one inlined copy of SubString and StringAdd if we partially merge this with if_replaceisnotempty below; the initial code is identical in both cases. If you want to do this, it\u0027d also be fine as a follow-up.",
+      "revId": "a84ccce8911e51bccc5f9a8a8c8b589ca60bccc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

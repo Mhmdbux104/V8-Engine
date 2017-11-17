@@ -34,6 +34,23 @@
       "revId": "473fb7d6afbff06fa90e7e39b87b540e8a8e2ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c42dd70_cdf52133",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 0,
+      "message": "Let\u0027s keep this TODO. There\u0027s still a couple of potential optimizations here.",
+      "revId": "473fb7d6afbff06fa90e7e39b87b540e8a8e2ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

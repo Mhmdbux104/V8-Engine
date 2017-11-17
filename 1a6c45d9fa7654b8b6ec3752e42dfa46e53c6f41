@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6c322973_dd923ea2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 1,
+      "message": "ToDirectStringAssembler can do pseudo-flattening where no allocation is required (e.g. a ConsString with an empty side). Probably not too helpful in real code..\n\nBut I think flattening here is definitely preferable rather than doing it in substr/stringadd. We could check whether it\u0027s needed, and if so call into runtime. Fine in a follow-up though.",
+      "parentUuid": "fd82ceb0_5c52150d",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85984188_e466d632",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 8
@@ -244,6 +262,24 @@
       "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0676281_4b8ac513",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T11:36:24Z",
+      "side": 1,
+      "message": "Right - sorry for the noise.",
+      "parentUuid": "2adf4c25_30e3a24a",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
