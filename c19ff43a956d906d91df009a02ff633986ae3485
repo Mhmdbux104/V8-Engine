@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a892ab_7999e491",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "Isn\u0027t that the logic that you removed? Why remove it then?",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b2d3fc_c35ecffe",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "From the usage below it seems it\u0027s 2-level dict and should be addressed as [variant][testpath] to the the list of outcomes. Please update the comment.",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5598aa5b_534575ed",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "How is that different from self.rules above? Also see below my suggestion on renaming the field to \"prefix_rules\".",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b01d2307_9cffc07c",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "Previously the flags were only added for tests that are not skipped (see check on line 183 in the base version of this file). In new code this function is executed for all tests, e.g. on line 452 in \ntools/testrunner/objects/testcase.py. Was this intentional? If yes, I\u0027d recommend to make this logical change in a follow-up CL.",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3918cc_7f2e4c0b",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "Is this replacing the logic removed from test/test262/testcfg.py on line 173. Are you sure it won\u0027t affect any other tests? Also I don\u0027t see split() being called there. What format do you expect outcome object to be in?",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768e3dab_8554494a",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "These asserts were not in the original code. I\u0027d recommend to add them in a follow-up CL.",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289f9281_4a440f73",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-17T19:55:21Z",
+      "side": 1,
+      "message": "What if rule in wildcards has \u0027*\u0027 in the middle? If that\u0027s not allowed, I\u0027d recommend to rename \"wildcards\" to \"prefix_rules\" everywhere and to update all places where wildcard rules are defined to not include the asterisk. It will make this code a lot more straightforward and easier to read:\n\n  for prefix, rule_outcomes in self.prefix_rules.iteritems():\n    if test_name.startswith(prefix):\n      outcomes |\u003d rule_outcomes",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 44
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
