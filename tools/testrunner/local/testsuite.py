@@ -143,8 +143,6 @@ class TestSuite(object):
   def GetStatusfileFlags(self, test):
     flags = []
     for outcome in self.GetOutcomesForTestCase(test):
-      if outcome.startswith('Flags: '):
-        flags += outcome.split()[1:]
       if outcome.startswith('--'):
         flags += outcome.split()
     return flags
