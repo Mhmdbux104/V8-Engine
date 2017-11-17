@@ -22,6 +22,30 @@
       "revId": "f0b640cb430324244364de2358591feeffd1cbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc6202a_2115c024",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-11-17T10:15:03Z",
+      "side": 1,
+      "message": "If I put it there, I will need to set _cpus variable to some random value, otherwise the value of v8_snpashot_toolchain will be overwritten in line 96. I don\u0027t find this a good solution because of code readability.\n\nOne more thing: if this patch landed, the cross compilation on MIPS bots at  google will fail. The MIPS bots at google compile without snapshots, but with GN snapshots are always generated regardless of the settings. With this patch the snapshots using MIPS BE binaries, and the compilation will fail there. I reported the issue https://bugs.chromium.org/p/v8/issues/detail?id\u003d7089, the patch will need to wait until this issue gets resolved before it can land.",
+      "parentUuid": "790cdd48_c91803ee",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "f0b640cb430324244364de2358591feeffd1cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
