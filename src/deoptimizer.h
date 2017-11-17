@@ -40,7 +40,7 @@ class TranslatedValue {
   friend class TranslatedState;
   friend class TranslatedFrame;
 
-  enum Kind {
+  enum Kind : uint8_t {
     kInvalid,
     kTagged,
     kInt32,
@@ -56,11 +56,22 @@ class TranslatedValue {
     kDuplicatedObject  // Duplicated object of a deferred object.
   };
 
+  enum MaterializationState {
+    kUninitialized,
+    kAllocated,
+    kFinished,
+  };
+
   TranslatedValue(TranslatedState* container, Kind kind)
       : kind_(kind), container_(container) {}
   Kind kind() const { return kind_; }
+  MaterializationState materialization_state() const {
+    return materialization_state_;
+  }
   void Handlify();
   int GetChildrenCount() const;
+  void EnsureAllocated();
+  Handle<Object> Initialize(const DisallowHeapAllocation& no_allocation);
 
   static TranslatedValue NewDeferredObject(TranslatedState* container,
                                            int length, int object_index);
@@ -76,15 +87,18 @@ class TranslatedValue {
   Isolate* isolate() const;
   void MaterializeSimple();
 
+  void set_uninitialized_storage(Handle<HeapObject> storage);
+  void set_initialized_storage(Handle<Object> storage);
+  void mark_finished() { materialization_state_ = kFinished; }
+
   Kind kind_;
+  MaterializationState materialization_state_ = kUninitialized;
   TranslatedState* container_;  // This is only needed for materialization of
                                 // objects and constructing handles (to get
                                 // to the isolate).
 
-  MaybeHandle<Object> value_;  // Before handlification, this is always null,
-                               // after materialization it is never null,
-                               // in between it is only null if the value needs
-                               // to be materialized.
+  Handle<Object> storage_;  // {storage_} is only valid if materialization state
+                            // is not {kUninitialized}.
 
   struct MaterializedObjectInfo {
     int id_;
@@ -288,11 +302,31 @@ class TranslatedState {
                                                FILE* trace_file);
 
   void UpdateFromPreviouslyMaterializedObjects();
-  Handle<Object> MaterializeAt(int frame_index, int* value_index);
-  Handle<Object> MaterializeObjectAt(int object_index);
-  class CapturedObjectMaterializer;
-  Handle<Object> MaterializeCapturedObjectAt(TranslatedValue* slot,
-                                             int frame_index, int* value_index);
+  void MaterializeFixedDoubleArray(TranslatedFrame* frame, int* value_index,
+                                   TranslatedValue* slot, Handle<Map> map);
+  void MaterializeMutableHeapNumber(TranslatedFrame* frame, int* value_index,
+                                    TranslatedValue* slot);
+  void EnsureConsStringAllocated(TranslatedFrame* frame, int* value_index,
+                                 TranslatedValue* slot);
+  void EnsurePropertyArrayAllocatedAt(TranslatedFrame* frame, int* value_index,
+                                      TranslatedValue* properties_slot,
+                                      Handle<Map> map);
+  void EnsureObjectAllocatedAt(int object_index);
+  void SkipSlots(int slots_to_skip, TranslatedFrame* frame, int* value_index);
+  void EnsureAllocatedAt(TranslatedFrame* frame, int* value_index);
+  Handle<Object> InitializeAt(TranslatedFrame* frame, int* value_index,
+                              const DisallowHeapAllocation& no_allocation);
+  Handle<Object> InitializeObjectAt(
+      int object_index, const DisallowHeapAllocation& no_allocation);
+  Handle<Object> InitializePropertyArrayAt(
+      TranslatedFrame* frame, int* value_index, TranslatedValue* slot,
+      Handle<Map> map, const DisallowHeapAllocation& no_allocation);
+  Handle<Object> InitializeObjectWithTaggedFieldsAt(
+      TranslatedFrame* frame, int* value_index, TranslatedValue* slot,
+      Handle<Map> map, const DisallowHeapAllocation& no_allocation);
+  Handle<Object> InitializeConsString(
+      TranslatedFrame* frame, int* value_index, TranslatedValue* slot,
+      Handle<Map> map, const DisallowHeapAllocation& no_allocation);
 
   static uint32_t GetUInt32Slot(Address fp, int slot_index);
   static Float32 GetFloatSlot(Address fp, int slot_index);
