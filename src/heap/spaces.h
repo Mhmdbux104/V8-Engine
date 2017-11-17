@@ -2287,6 +2287,9 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
 
   Address top_on_previous_step_;
 
+  // State indicating if the space was put in a rw state.
+  bool active_rw_scope_;
+
   friend class IncrementalMarking;
   friend class MarkCompactCollector;
 

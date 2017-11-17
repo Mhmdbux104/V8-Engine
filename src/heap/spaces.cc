@@ -1749,6 +1749,8 @@ void PagedSpace::ReleasePage(Page* page) {
 
 void PagedSpace::SetReadAndExecutable() {
   DCHECK(identity() == CODE_SPACE);
+  DCHECK(active_rw_scope_);
+  active_rw_scope_ = false;
   for (Page* page : *this) {
     page->SetReadAndExecutable();
   }
@@ -1756,6 +1758,8 @@ void PagedSpace::SetReadAndExecutable() {
 
 void PagedSpace::SetReadAndWritable() {
   DCHECK(identity() == CODE_SPACE);
+  DCHECK(!active_rw_scope_);
+  active_rw_scope_ = true;
   for (Page* page : *this) {
     page->SetReadAndWritable();
   }
