@@ -14,6 +14,33 @@
 namespace v8 {
 namespace internal {
 
+RUNTIME_FUNCTION(Runtime_IsArrayBuffer) {
+  SealHandleScope shs(isolate);
+  DCHECK_EQ(1, args.length());
+  return isolate->heap()->ToBoolean(args[0]->IsJSArrayBuffer() &&
+                                    !JSArrayBuffer::cast(args[0])->is_shared());
+}
+
+RUNTIME_FUNCTION(Runtime_IsSharedArrayBuffer) {
+  SealHandleScope shs(isolate);
+  DCHECK_EQ(1, args.length());
+  return isolate->heap()->ToBoolean(args[0]->IsJSArrayBuffer() &&
+                                    JSArrayBuffer::cast(args[0])->is_shared());
+}
+
+#define FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION(Type, type, TYPE, ctype, s) \
+  RUNTIME_FUNCTION(Runtime_HasFixed##Type##Elements) {                        \
+    SealHandleScope shs(isolate);                                             \
+    DCHECK_EQ(1, args.length());                                              \
+    return isolate->heap()->ToBoolean(                                        \
+        args[0]->IsJSTypedArray() &&                                          \
+        JSTypedArray::cast(args[0])->HasFixed##Type##Elements());             \
+  }
+
+TYPED_ARRAYS(FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION)
+
+#undef FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION
+
 RUNTIME_FUNCTION(Runtime_ArrayBufferGetByteLength) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());

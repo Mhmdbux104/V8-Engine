@@ -32,29 +32,29 @@ var speciesSymbol = utils.ImportNow("species_symbol");
 var toStringTagSymbol = utils.ImportNow("to_string_tag_symbol");
 
 macro TYPED_ARRAYS(FUNCTION)
-FUNCTION(Uint8Array, 1)
-FUNCTION(Int8Array, 1)
-FUNCTION(Uint16Array, 2)
-FUNCTION(Int16Array, 2)
-FUNCTION(Uint32Array, 4)
-FUNCTION(Int32Array, 4)
-FUNCTION(Float32Array, 4)
-FUNCTION(Float64Array, 8)
-FUNCTION(Uint8ClampedArray, 1)
+FUNCTION(Uint8, 1)
+FUNCTION(Int8, 1)
+FUNCTION(Uint16, 2)
+FUNCTION(Int16, 2)
+FUNCTION(Uint32, 4)
+FUNCTION(Int32, 4)
+FUNCTION(Float32, 4)
+FUNCTION(Float64, 8)
+FUNCTION(Uint8Clamped, 1)
 endmacro
 
 macro DECLARE_GLOBALS(NAME, SIZE)
-var GlobalNAME = global.NAME;
+var GlobalNAMEArray = global.NAMEArray;
 endmacro
 
 TYPED_ARRAYS(DECLARE_GLOBALS)
 
 macro IS_ARRAYBUFFER(arg)
-(%_ClassOf(arg) === 'ArrayBuffer')
+(%IsArrayBuffer(arg))
 endmacro
 
 macro IS_SHAREDARRAYBUFFER(arg)
-(%_ClassOf(arg) === 'SharedArrayBuffer')
+(%IsSharedArrayBuffer(arg))
 endmacro
 
 macro IS_TYPEDARRAY(arg)
@@ -103,13 +103,12 @@ function ValidateTypedArray(array, methodName) {
 }
 
 function TypedArrayDefaultConstructor(typedArray) {
-  switch (%_ClassOf(typedArray)) {
 macro TYPED_ARRAY_CONSTRUCTOR_CASE(NAME, ELEMENT_SIZE)
-    case "NAME":
-      return GlobalNAME;
+  if (%HasFixedNAMEElements(typedArray)) {
+    return GlobalNAMEArray;
+  }
 endmacro
 TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTOR_CASE)
-  }
   // The TypeError should not be generated since all callers should
   // have already called ValidateTypedArray.
   throw %make_type_error(kIncompatibleMethodReceiver,
@@ -136,7 +135,7 @@ function TypedArraySpeciesCreate(exemplar, arg0, arg1, arg2) {
 }
 
 macro TYPED_ARRAY_CONSTRUCTOR(NAME, ELEMENT_SIZE)
-function NAMEConstructByIterable(obj, iterable, iteratorFn) {
+function NAMEArrayConstructByIterable(obj, iterable, iteratorFn) {
   if (%IterableToListCanBeElided(iterable)) {
     // This .length access is unobservable, because it being observable would
     // mean that iteration has side effects, and we wouldn't reach this path.
@@ -164,7 +163,7 @@ function NAMEConstructByIterable(obj, iterable, iteratorFn) {
 }
 
 // ES#sec-typedarray-typedarray TypedArray ( typedArray )
-function NAMEConstructByTypedArray(obj, typedArray) {
+function NAMEArrayConstructByTypedArray(obj, typedArray) {
   // TODO(littledan): Throw on detached typedArray
   var srcData = %TypedArrayGetBuffer(typedArray);
   var length = %_TypedArrayGetLength(typedArray);
@@ -184,30 +183,30 @@ function NAMEConstructByTypedArray(obj, typedArray) {
   }
 }
 
-function NAMEConstructor(arg1, arg2, arg3) {
+function NAMEArrayConstructor(arg1, arg2, arg3) {
   if (!IS_UNDEFINED(new.target)) {
     if (IS_ARRAYBUFFER(arg1) || IS_SHAREDARRAYBUFFER(arg1)) {
       %typed_array_construct_by_array_buffer(
           this, arg1, arg2, arg3, ELEMENT_SIZE);
     } else if (IS_TYPEDARRAY(arg1)) {
-      NAMEConstructByTypedArray(this, arg1);
+      NAMEArrayConstructByTypedArray(this, arg1);
     } else if (IS_RECEIVER(arg1)) {
       var iteratorFn = arg1[iteratorSymbol];
       if (IS_UNDEFINED(iteratorFn)) {
         %typed_array_construct_by_array_like(
             this, arg1, arg1.length, ELEMENT_SIZE);
       } else {
-        NAMEConstructByIterable(this, arg1, iteratorFn);
+        NAMEArrayConstructByIterable(this, arg1, iteratorFn);
       }
     } else {
       %typed_array_construct_by_length(this, arg1, ELEMENT_SIZE);
     }
   } else {
-    throw %make_type_error(kConstructorNotFunction, "NAME")
+    throw %make_type_error(kConstructorNotFunction, "NAMEArray")
   }
 }
 
-function NAMESubArray(begin, end) {
+function NAMEArraySubArray(begin, end) {
   var beginInt = TO_INTEGER(begin);
   if (!IS_UNDEFINED(end)) {
     var endInt = TO_INTEGER(end);
@@ -246,13 +245,12 @@ TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTOR)
 DEFINE_METHOD(
   GlobalTypedArray.prototype,
   subarray(begin, end) {
-    switch (%_ClassOf(this)) {
 macro TYPED_ARRAY_SUBARRAY_CASE(NAME, ELEMENT_SIZE)
-      case "NAME":
-        return %_Call(NAMESubArray, this, begin, end);
+    if (%HasFixedNAMEElements(this)) {
+      return %_Call(NAMEArraySubArray, this, begin, end);
+    }
 endmacro
 TYPED_ARRAYS(TYPED_ARRAY_SUBARRAY_CASE)
-    }
     throw %make_type_error(kIncompatibleMethodReceiver,
                         "get %TypedArray%.prototype.subarray", this);
   }
@@ -452,17 +450,17 @@ function TypedArrayConstructor() {
 
 
 macro SETUP_TYPED_ARRAY(NAME, ELEMENT_SIZE)
-  %SetCode(GlobalNAME, NAMEConstructor);
-  %FunctionSetPrototype(GlobalNAME, new GlobalObject());
-  %InternalSetPrototype(GlobalNAME, GlobalTypedArray);
-  %InternalSetPrototype(GlobalNAME.prototype, GlobalTypedArray.prototype);
+  %SetCode(GlobalNAMEArray, NAMEArrayConstructor);
+  %FunctionSetPrototype(GlobalNAMEArray, new GlobalObject());
+  %InternalSetPrototype(GlobalNAMEArray, GlobalTypedArray);
+  %InternalSetPrototype(GlobalNAMEArray.prototype, GlobalTypedArray.prototype);
 
-  %AddNamedProperty(GlobalNAME, "BYTES_PER_ELEMENT", ELEMENT_SIZE,
+  %AddNamedProperty(GlobalNAMEArray, "BYTES_PER_ELEMENT", ELEMENT_SIZE,
                     READ_ONLY | DONT_ENUM | DONT_DELETE);
 
-  %AddNamedProperty(GlobalNAME.prototype,
-                    "constructor", global.NAME, DONT_ENUM);
-  %AddNamedProperty(GlobalNAME.prototype,
+  %AddNamedProperty(GlobalNAMEArray.prototype,
+                    "constructor", global.NAMEArray, DONT_ENUM);
+  %AddNamedProperty(GlobalNAMEArray.prototype,
                     "BYTES_PER_ELEMENT", ELEMENT_SIZE,
                     READ_ONLY | DONT_ENUM | DONT_DELETE);
 endmacro
