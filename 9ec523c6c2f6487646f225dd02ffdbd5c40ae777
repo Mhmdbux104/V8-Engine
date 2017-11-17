@@ -16,6 +16,24 @@
       "revId": "9ec523c6c2f6487646f225dd02ffdbd5c40ae777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6960bbdb_9be9e3e3",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-17T10:26:23Z",
+      "side": 1,
+      "message": "In dubio pro reo, I would say :)\nIn this case, \"Isolate*\" is just as obvious as \"Isolate* isolate\", same for Handle\u003cCode\u003e. I guess that this is the intention of the style guide: Add a name to clarify what to pass here, and optionally omit it if it\u0027s obvious.",
+      "parentUuid": "5c4abb4f_bbec6ef0",
+      "revId": "9ec523c6c2f6487646f225dd02ffdbd5c40ae777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
