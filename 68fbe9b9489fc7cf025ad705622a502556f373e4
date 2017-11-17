@@ -22,6 +22,30 @@
       "revId": "68fbe9b9489fc7cf025ad705622a502556f373e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7297363d_22f57c18",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T17:50:45Z",
+      "side": 1,
+      "message": "It\u0027s initialized in each test suite to the name of the directory under v8/test. There is only the unittests suite using this gtest default suite. And its directory and v8 side test suite name is \"unittests\" still.\n\nWe could also rename that, but it\u0027s much more work and doesn\u0027t solve more on the chromium side.",
+      "parentUuid": "a7d3033d_33a12154",
+      "range": {
+        "startLine": 367,
+        "startChar": 16,
+        "endLine": 367,
+        "endChar": 17
+      },
+      "revId": "68fbe9b9489fc7cf025ad705622a502556f373e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
