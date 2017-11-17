@@ -341,12 +341,6 @@ Node* IntrinsicsGenerator::Call(Node* args_reg, Node* arg_count,
   return nullptr;  // We never return from the CallJSAndDispatch above.
 }
 
-Node* IntrinsicsGenerator::ClassOf(Node* args_reg, Node* arg_count,
-                                   Node* context) {
-  Node* value = __ LoadRegister(args_reg);
-  return __ ClassOf(value);
-}
-
 Node* IntrinsicsGenerator::CreateAsyncFromSyncIterator(Node* args_reg,
                                                        Node* arg_count,
                                                        Node* context) {
