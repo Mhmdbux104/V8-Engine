@@ -860,29 +860,51 @@ Handle<String> JsonParser<seq_one_byte>::ScanJsonString() {
   }
 
   int beg_pos = position_;
+  int position = position_;
+  uc32 c0 = c0_;
   // Fast case for Latin1 only without escape characters.
   do {
     // Check for control character (0x00-0x1f) or unterminated string (<0).
-    if (c0_ < 0x20) return Handle<String>::null();
-    if (c0_ != '\\') {
-      if (seq_one_byte || c0_ <= String::kMaxOneByteCharCode) {
-        Advance();
-      } else {
-        return SlowScanJsonString<SeqTwoByteString, uc16>(source_, beg_pos,
-                                                          position_);
-      }
-    } else {
+    if (c0 == '\\') {
+      c0_ = c0;
+      position_ = position;
       return SlowScanJsonString<SeqOneByteString, uint8_t>(source_, beg_pos,
                                                            position_);
     }
-  } while (c0_ != '"');
+    if (c0 < 0x20) {
+      c0_ = c0;
+      position_ = position;
+      return Handle<String>::null();
+    }
+
+    if (seq_one_byte || c0 <= String::kMaxOneByteCharCode) {
+      position++;
+      if (position >= source_length_) {
+        c0_ = kEndOfString;
+        position_ = position;
+        return Handle<String>::null();
+      } else if (seq_one_byte) {
+        c0 = seq_source_->SeqOneByteStringGet(position);
+      } else {
+        c0 = source_->Get(position);
+      }
+    } else {
+      c0_ = c0;
+      position_ = position;
+      return SlowScanJsonString<SeqTwoByteString, uc16>(source_, beg_pos,
+                                                        position_);
+    }
+  } while (c0 != '"');
+
+  position_ = position;
+
   int length = position_ - beg_pos;
   Handle<String> result =
       factory()->NewRawOneByteString(length, pretenure_).ToHandleChecked();
   uint8_t* dest = SeqOneByteString::cast(*result)->GetChars();
   String::WriteToFlat(*source_, dest, beg_pos, position_);
 
-  DCHECK_EQ('"', c0_);
+  DCHECK_EQ('"', c0);
   // Advance past the last '"'.
   AdvanceSkipWhitespace();
   return result;
