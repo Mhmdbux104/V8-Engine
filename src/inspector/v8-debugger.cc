@@ -761,6 +761,7 @@ V8StackTraceId V8Debugger::storeCurrentStackTrace(
 
   uintptr_t id = ++m_lastStackTraceId;
   m_storedStackTraces[id] = asyncStack;
+  asyncStack->setId(id);
   m_allAsyncStacks.push_back(std::move(asyncStack));
   ++m_asyncStacksCount;
   collectOldAsyncStacksIfNeeded();
@@ -768,6 +769,15 @@ V8StackTraceId V8Debugger::storeCurrentStackTrace(
   asyncTaskCandidateForStepping(reinterpret_cast<void*>(id));
 
   return V8StackTraceId(id, debuggerIdFor(contextGroupId));
+}
+
+V8StackTraceId V8Debugger::storeStackTrace(
+    std::shared_ptr<AsyncStackTrace> asyncStack) {
+  if (!asyncStack) return V8StackTraceId();
+  uintptr_t id = ++m_lastStackTraceId;
+  m_storedStackTraces[id] = asyncStack;
+  asyncStack->setId(id);
+  return V8StackTraceId(id, debuggerIdFor(asyncStack->contextGroupId()));
 }
 
 void V8Debugger::externalAsyncTaskStarted(const V8StackTraceId& parent) {
