@@ -463,12 +463,6 @@ Mirror.prototype.isIterator = function() {
 };
 
 
-Mirror.prototype.toText = function() {
-  // Simpel to text which is used when on specialization in subclass.
-  return "#<" + this.constructor.name + ">";
-};
-
-
 /**
  * Base class for all value mirror objects.
  * @param {string} type The type of the mirror
@@ -518,11 +512,6 @@ function UndefinedMirror() {
 inherits(UndefinedMirror, ValueMirror);
 
 
-UndefinedMirror.prototype.toText = function() {
-  return 'undefined';
-};
-
-
 /**
  * Mirror object for null.
  * @constructor
@@ -532,11 +521,6 @@ function NullMirror() {
   %_Call(ValueMirror, this, MirrorType.NULL_TYPE, null);
 }
 inherits(NullMirror, ValueMirror);
-
-
-NullMirror.prototype.toText = function() {
-  return 'null';
-};
 
 
 /**
@@ -551,11 +535,6 @@ function BooleanMirror(value) {
 inherits(BooleanMirror, ValueMirror);
 
 
-BooleanMirror.prototype.toText = function() {
-  return this.value_ ? 'true' : 'false';
-};
-
-
 /**
  * Mirror object for number values.
  * @param {number} value The number value reflected by this mirror
@@ -566,11 +545,6 @@ function NumberMirror(value) {
   %_Call(ValueMirror, this, MirrorType.NUMBER_TYPE, value);
 }
 inherits(NumberMirror, ValueMirror);
-
-
-NumberMirror.prototype.toText = function() {
-  return %NumberToString(this.value_);
-};
 
 
 /**
@@ -597,11 +571,6 @@ StringMirror.prototype.getTruncatedValue = function(maxLength) {
   return this.value_;
 };
 
-StringMirror.prototype.toText = function() {
-  return this.getTruncatedValue(kMaxProtocolStringLength);
-};
-
-
 /**
  * Mirror object for a Symbol
  * @param {Object} value The Symbol
@@ -619,11 +588,6 @@ SymbolMirror.prototype.description = function() {
 }
 
 
-SymbolMirror.prototype.toText = function() {
-  return %SymbolDescriptiveString(%ValueOf(this.value_));
-}
-
-
 /**
  * Mirror object for objects.
  * @param {object} value The object reflected by this mirror
@@ -635,11 +599,6 @@ function ObjectMirror(value, type) {
   %_Call(ValueMirror, this, type, value);
 }
 inherits(ObjectMirror, ValueMirror);
-
-
-ObjectMirror.prototype.className = function() {
-  return %_ClassOf(this.value_);
-};
 
 
 ObjectMirror.prototype.constructorFunction = function() {
@@ -768,21 +727,6 @@ ObjectMirror.prototype.referencedBy = function(opt_max_objects) {
   }
 
   return result;
-};
-
-
-ObjectMirror.prototype.toText = function() {
-  var name;
-  var ctor = this.constructorFunction();
-  if (!ctor.isFunction()) {
-    name = this.className();
-  } else {
-    name = ctor.name();
-    if (!name) {
-      name = this.className();
-    }
-  }
-  return '#<' + name + '>';
 };
 
 
@@ -960,11 +904,6 @@ FunctionMirror.prototype.scope = function(index) {
 };
 
 
-FunctionMirror.prototype.toText = function() {
-  return this.source();
-};
-
-
 FunctionMirror.prototype.context = function() {
   if (this.resolved()) {
     if (!this._context)
@@ -990,11 +929,6 @@ function UnresolvedFunctionMirror(value) {
   this.resolved_ = false;
 }
 inherits(UnresolvedFunctionMirror, FunctionMirror);
-
-
-UnresolvedFunctionMirror.prototype.className = function() {
-  return 'Function';
-};
 
 
 UnresolvedFunctionMirror.prototype.constructorFunction = function() {
@@ -1081,12 +1015,6 @@ function DateMirror(value) {
 inherits(DateMirror, ObjectMirror);
 
 
-DateMirror.prototype.toText = function() {
-  var s = JSONStringify(this.value_);
-  return s.substring(1, s.length - 1);  // cut quotes
-};
-
-
 /**
  * Mirror object for regular expressions.
  * @param {RegExp} value The RegExp object reflected by this mirror
@@ -1153,12 +1081,6 @@ RegExpMirror.prototype.unicode = function() {
 };
 
 
-RegExpMirror.prototype.toText = function() {
-  // Simpel to text which is used when on specialization in subclass.
-  return "/" + this.source() + "/";
-};
-
-
 /**
  * Mirror object for error objects.
  * @param {Error} value The error object reflected by this mirror
@@ -1177,18 +1099,6 @@ inherits(ErrorMirror, ObjectMirror);
  */
 ErrorMirror.prototype.message = function() {
   return this.value_.message;
-};
-
-
-ErrorMirror.prototype.toText = function() {
-  // Use the same text representation as in messages.js.
-  var text;
-  try {
-    text = %ErrorToString(this.value_);
-  } catch (e) {
-    text = '#<Error>';
-  }
-  return text;
 };
 
 
@@ -1445,12 +1355,6 @@ PropertyMirror.prototype.canDelete = function() {
 
 
 PropertyMirror.prototype.name = function() {
-  return this.name_;
-};
-
-
-PropertyMirror.prototype.toText = function() {
-  if (IS_SYMBOL(this.name_)) return %SymbolDescriptiveString(this.name_);
   return this.name_;
 };
 
@@ -1960,85 +1864,6 @@ FrameMirror.prototype.evaluate = function(source, throw_on_side_effect = false) 
 };
 
 
-FrameMirror.prototype.invocationText = function() {
-  // Format frame invoaction (receiver, function and arguments).
-  var result = '';
-  var func = this.func();
-  var receiver = this.receiver();
-  if (this.isConstructCall()) {
-    // For constructor frames display new followed by the function name.
-    result += 'new ';
-    result += func.name() ? func.name() : '[anonymous]';
-  } else if (this.isDebuggerFrame()) {
-    result += '[debugger]';
-  } else {
-    // If the receiver has a className which is 'global' don't display it.
-    var display_receiver =
-      !receiver.className || (receiver.className() != 'global');
-    if (display_receiver) {
-      result += receiver.toText();
-    }
-    // Try to find the function as a property in the receiver. Include the
-    // prototype chain in the lookup.
-    var property = GetUndefinedMirror();
-    if (receiver.isObject()) {
-      for (var r = receiver;
-           !r.isNull() && property.isUndefined();
-           r = r.protoObject()) {
-        property = r.lookupProperty(func);
-      }
-    }
-    if (!property.isUndefined()) {
-      // The function invoked was found on the receiver. Use the property name
-      // for the backtrace.
-      if (!property.isIndexed()) {
-        if (display_receiver) {
-          result += '.';
-        }
-        result += property.toText();
-      } else {
-        result += '[';
-        result += property.toText();
-        result += ']';
-      }
-      // Also known as - if the name in the function doesn't match the name
-      // under which it was looked up.
-      if (func.name() && func.name() != property.name()) {
-        result += '(aka ' + func.name() + ')';
-      }
-    } else {
-      // The function invoked was not found on the receiver. Use the function
-      // name if available for the backtrace.
-      if (display_receiver) {
-        result += '.';
-      }
-      result += func.name() ? func.name() : '[anonymous]';
-    }
-  }
-
-  // Render arguments for normal frames.
-  if (!this.isDebuggerFrame()) {
-    result += '(';
-    for (var i = 0; i < this.argumentCount(); i++) {
-      if (i != 0) result += ', ';
-      if (this.argumentName(i)) {
-        result += this.argumentName(i);
-        result += '=';
-      }
-      result += this.argumentValue(i).toText();
-    }
-    result += ')';
-  }
-
-  if (this.isAtReturn()) {
-    result += ' returning ';
-    result += this.returnValue().toText();
-  }
-
-  return result;
-};
-
-
 FrameMirror.prototype.sourceAndPositionText = function() {
   // Format source and position.
   var result = '';
@@ -2072,43 +1897,10 @@ FrameMirror.prototype.sourceAndPositionText = function() {
 };
 
 
-FrameMirror.prototype.localsText = function() {
-  // Format local variables.
-  var result = '';
-  var locals_count = this.localCount();
-  if (locals_count > 0) {
-    for (var i = 0; i < locals_count; ++i) {
-      result += '      var ';
-      result += this.localName(i);
-      result += ' = ';
-      result += this.localValue(i).toText();
-      if (i < locals_count - 1) result += '\n';
-    }
-  }
-
-  return result;
-};
-
-
 FrameMirror.prototype.restart = function() {
   var result = %LiveEditRestartFrame(this.break_id_, this.index_);
   if (IS_UNDEFINED(result)) {
     result = "Failed to find requested frame";
-  }
-  return result;
-};
-
-
-FrameMirror.prototype.toText = function(opt_locals) {
-  var result = '';
-  result += '#' + (this.index() <= 9 ? '0' : '') + this.index();
-  result += ' ';
-  result += this.invocationText();
-  result += ' ';
-  result += this.sourceAndPositionText();
-  if (opt_locals) {
-    result += '\n';
-    result += this.localsText();
   }
   return result;
 };
@@ -2364,22 +2156,6 @@ ScriptMirror.prototype.evalFromLocation = function() {
     var position = this.script_.eval_from_script_position;
     return eval_from_script.locationFromPosition(position, true);
   }
-};
-
-
-ScriptMirror.prototype.toText = function() {
-  var result = '';
-  result += this.name();
-  result += ' (lines: ';
-  if (this.lineOffset() > 0) {
-    result += this.lineOffset();
-    result += '-';
-    result += this.lineOffset() + this.lineCount() - 1;
-  } else {
-    result += this.lineCount();
-  }
-  result += ')';
-  return result;
 };
 
 
