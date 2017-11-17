@@ -16,6 +16,24 @@
       "revId": "53d3af7d41586fe64350a0d2bd1cfa8d35869dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c5ab79_65feab1e",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-17T16:51:49Z",
+      "side": 1,
+      "message": "Ya, if we change its implementation, it\u0027ll do something else than LookupCode. Right now, the value of having a different API is that it\u0027s easy to find those places where we mean \u0027I have the start address, I need the WasmCode\u0027 vs \u0027I have an interior pointer\u0027",
+      "parentUuid": "683774d6_4669aaa7",
+      "revId": "53d3af7d41586fe64350a0d2bd1cfa8d35869dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
