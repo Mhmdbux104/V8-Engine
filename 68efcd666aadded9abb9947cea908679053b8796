@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16c26b11_a72b2001",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-17T15:47:43Z",
+      "side": 0,
+      "message": "For now I moved reading flags after creating variants.",
+      "parentUuid": "a2417aef_f795c466",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "68efcd666aadded9abb9947cea908679053b8796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "994ef84f_30a326cf",
         "filename": "tools/testrunner/local/testsuite_unittest.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "68efcd666aadded9abb9947cea908679053b8796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e07b3b_108e003d",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-17T15:47:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "994ef84f_30a326cf",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "68efcd666aadded9abb9947cea908679053b8796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
