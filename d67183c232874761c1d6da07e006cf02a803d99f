@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b98eb9_9109fb1e",
+        "filename": "src/debug/debug-scope-iterator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-17T16:05:16Z",
+      "side": 1,
+      "message": "I remember that in the caller (https://github.com/v8/v8/blob/e83ee94565a7abcd077dd70e2d08ae0624473328/src/inspector/v8-debugger.cc#L683) we check against bound functions. This should no longer be necessary.",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 77
+      },
+      "revId": "d67183c232874761c1d6da07e006cf02a803d99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
