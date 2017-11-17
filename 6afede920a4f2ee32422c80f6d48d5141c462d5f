@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03d7d18e_09f1a295",
+        "filename": "src/js/array.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T08:01:28Z",
+      "side": 1,
+      "message": "My worry is that this will slow down everything but the fast path. Did you bench with long arrays where every element is a string but the last element?\n\nTwo additional runtime calls also add significant overhead.",
+      "revId": "6afede920a4f2ee32422c80f6d48d5141c462d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a909286_7d66d03e",
+        "filename": "src/js/array.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T08:01:28Z",
+      "side": 1,
+      "message": "Likewise this additional iteration over the whole array.",
+      "revId": "6afede920a4f2ee32422c80f6d48d5141c462d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85dd7bd_59303fde",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-17T08:01:28Z",
+      "side": 1,
+      "message": "Note this doesn\u0027t actually deep-copy, but sets the same FixedArray as elements of two different JSArray objects. That seems very brittle, modifications to one array will affect the other.",
+      "revId": "6afede920a4f2ee32422c80f6d48d5141c462d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
