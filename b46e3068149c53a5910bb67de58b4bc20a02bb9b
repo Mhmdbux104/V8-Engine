@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13fdaa0e_90fc1812",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T16:06:30Z",
+      "side": 1,
+      "message": "Won\u0027t we have the same flags twice? It usually doesn\u0027t really matter, but it\u0027d make the cmd-lines longer... I think you can just remove the upper pass, since right now, no status file check looks at flags. In particular it shouldn\u0027t look at flags it produced itself. So what I said earlier was wrong.",
+      "range": {
+        "startLine": 459,
+        "startChar": 10,
+        "endLine": 459,
+        "endChar": 44
+      },
+      "revId": "b46e3068149c53a5910bb67de58b4bc20a02bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
