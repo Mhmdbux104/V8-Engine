@@ -2281,10 +2281,12 @@ void InstructionSelector::VisitAtomicExchange(Node* node) {
   inputs[input_count++] = g.UseUniqueRegister(value);
   InstructionOperand outputs[1];
   outputs[0] = g.UseUniqueRegister(node);
-  InstructionOperand temp[1];
-  temp[0] = g.TempRegister();
+  InstructionOperand temp[2];
+  size_t temp_count = 0;
+  temp[temp_count++] = g.TempRegister();
+  temp[temp_count++] = g.TempRegister();
   InstructionCode code = opcode | AddressingModeField::encode(addressing_mode);
-  Emit(code, 1, outputs, input_count, inputs, 1, temp);
+  Emit(code, 1, outputs, input_count, inputs, temp_count, temp);
 }
 
 void InstructionSelector::VisitAtomicCompareExchange(Node* node) {
@@ -2319,11 +2321,13 @@ void InstructionSelector::VisitAtomicCompareExchange(Node* node) {
   inputs[input_count++] = g.UseUniqueRegister(new_value);
   InstructionOperand outputs[1];
   outputs[0] = g.UseUniqueRegister(node);
-  InstructionOperand temp[2];
-  temp[0] = g.TempRegister();
-  temp[1] = g.TempRegister();
+  InstructionOperand temp[3];
+  size_t temp_count = 0;
+  temp[temp_count++] = g.TempRegister();
+  temp[temp_count++] = g.TempRegister();
+  temp[temp_count++] = g.TempRegister();
   InstructionCode code = opcode | AddressingModeField::encode(addressing_mode);
-  Emit(code, 1, outputs, input_count, inputs, 2, temp);
+  Emit(code, 1, outputs, input_count, inputs, temp_count, temp);
 }
 
 void InstructionSelector::VisitAtomicBinaryOperation(

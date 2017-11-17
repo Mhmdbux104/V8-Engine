@@ -439,8 +439,8 @@ Condition FlagsConditionToCondition(FlagsCondition condition) {
     __ bind(&exchange);                                                       \
     __ add(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1));        \
     __ load_instr(i.OutputRegister(0), i.TempRegister(0));                    \
-    __ store_instr(i.TempRegister(0), i.InputRegister(2), i.TempRegister(0)); \
-    __ teq(i.TempRegister(0), Operand(0));                                    \
+    __ store_instr(i.TempRegister(1), i.InputRegister(2), i.TempRegister(0)); \
+    __ teq(i.TempRegister(1), Operand(0));                                    \
     __ b(ne, &exchange);                                                      \
     __ dmb(ISH);                                                              \
   } while (0)
@@ -455,8 +455,8 @@ Condition FlagsConditionToCondition(FlagsCondition condition) {
     __ load_instr(i.OutputRegister(0), i.TempRegister(0));                    \
     __ teq(i.TempRegister(1), Operand(i.OutputRegister(0)));                  \
     __ b(ne, &exit);                                                          \
-    __ store_instr(i.TempRegister(0), i.InputRegister(3), i.TempRegister(0)); \
-    __ teq(i.TempRegister(0), Operand(0));                                    \
+    __ store_instr(i.TempRegister(2), i.InputRegister(3), i.TempRegister(0)); \
+    __ teq(i.TempRegister(2), Operand(0));                                    \
     __ b(ne, &compareExchange);                                               \
     __ bind(&exit);                                                           \
     __ dmb(ISH);                                                              \
