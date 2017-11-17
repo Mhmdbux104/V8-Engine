@@ -69,6 +69,24 @@
       "revId": "bdc005d2d948a13dbafd8d8559f5aed470d3eeaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c60bb9b2_b04a2bc3",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-17T05:55:13Z",
+      "side": 1,
+      "message": "BigInts are allowed to be property keys and their string representation does not contain \u0027n\u0027 at the end, so they will be valid indices.",
+      "parentUuid": "d64bee67_63596c88",
+      "revId": "bdc005d2d948a13dbafd8d8559f5aed470d3eeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
