@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1945de2d_12fc80c2",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-17T18:23:09Z",
+      "side": 1,
+      "message": "setParentId",
+      "revId": "5f6b3cc3f372bbde9dbcb44c656248a304f81bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1d647b_9440974a",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-17T18:23:09Z",
+      "side": 1,
+      "message": "optional",
+      "revId": "5f6b3cc3f372bbde9dbcb44c656248a304f81bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
