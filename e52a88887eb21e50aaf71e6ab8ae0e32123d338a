@@ -298,6 +298,24 @@
       "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df92e5a6_8414fa40",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-17T05:46:02Z",
+      "side": 1,
+      "message": "I updated the \u0027master CL\u0027 with a Managed-based implementation, and it appears the problem I described doesn\u0027t happen anymore. It\u0027s because now WasmCompiledModules link eachother with strong links, which I introduced in the \u0027master CL\u0027 (and then merged) after I did the {active_} design.\n\nThe main thing that happens now there is that the InstanceFinalizer is pre-mortem, while Managed is post-mortem. I\u0027ll doublecheck with the GC folks ordering happens in this case.",
+      "parentUuid": "04f339ff_00739261",
+      "revId": "e52a88887eb21e50aaf71e6ab8ae0e32123d338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
