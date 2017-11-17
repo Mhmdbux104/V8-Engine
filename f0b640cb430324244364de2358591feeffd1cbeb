@@ -46,6 +46,30 @@
       "revId": "f0b640cb430324244364de2358591feeffd1cbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c861ae5f_c617a2d9",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:53:26Z",
+      "side": 1,
+      "message": "Ack. Note that those bots are on gyp. Switching them to GN is on the radar, but would be blocked on the filed bug. I assume this CL is not blocked.",
+      "parentUuid": "9fc6202a_2115c024",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "f0b640cb430324244364de2358591feeffd1cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
