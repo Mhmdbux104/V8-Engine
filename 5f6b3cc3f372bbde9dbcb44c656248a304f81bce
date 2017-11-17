@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f6fccc5_1c8228ce",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-17T19:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1945de2d_12fc80c2",
+      "revId": "5f6b3cc3f372bbde9dbcb44c656248a304f81bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b1d647b_9440974a",
         "filename": "src/inspector/v8-stack-trace-impl.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "5f6b3cc3f372bbde9dbcb44c656248a304f81bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "481f9564_08f2b9b7",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-17T19:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b1d647b_9440974a",
+      "revId": "5f6b3cc3f372bbde9dbcb44c656248a304f81bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
