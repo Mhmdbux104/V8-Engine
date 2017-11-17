@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9042d058_f3a7bab2",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "Maybe add a comment or TODO? Ideally we\u0027d move this factor into the default value of the timeout.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d39004e_8aeb63c9",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "Note to self: I wonder if this is stable sort. If it\u0027s not it might change the test suite order of all the tests not marked as slow. I\u0027m seeing some unittests quite early in the output, which shouldn\u0027t be there...",
+      "range": {
+        "startLine": 212,
+        "startChar": 15,
+        "endLine": 212,
+        "endChar": 19
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be91012_cff18836",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "Maybe in a separate CL we could try to move the \"or PASS\" part into GetOutcomesForTestCase. Not sure if always correct...",
+      "range": {
+        "startLine": 373,
+        "startChar": 23,
+        "endLine": 373,
+        "endChar": 74
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304f0e11_a29d1a1d",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "We should just deprecate one of the two versions in a follow up. No benefit in having both. Probably the mozilla case is easier to migrate to the other as there are only two occurrences.",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50eddd7c_f03db82e",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "nit: for readability I\u0027d inline:\nsuite.GetOutcomesForTestCase(suite.tests[0])\n\nsimilar below",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acaaf170_c94a97d0",
+        "filename": "tools/testrunner/local/verbose.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "nit: Maybe change all o below to outcomes. More readable and doesn\u0027t create additional lines.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db492c9d_c9ec66f3",
+        "filename": "tools/testrunner/local/verbose.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "Note to self: This shouldn\u0027t exist in the status files anymore. So we could remove it here too.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0443aa_c68d2f8b",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 1,
+      "message": "Maybe move two lines below as the next 2 lines will just remove some tests?",
+      "range": {
+        "startLine": 410,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 44
+      },
+      "revId": "898f9a65b7e48173fb295344b385260028a21023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

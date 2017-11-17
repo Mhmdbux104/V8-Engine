@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2417aef_f795c466",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 0,
+      "message": "Note that this changed order now. The flags from status file that you removed below are now withing testcase.flags - probably even before the variant flags. Like that we can\u0027t overwrite variant flags in status files anymore.\n\nBut to be pragmatic: This is also not currently used to overwrite variants. It\u0027s only used in test262 to switch on certain unshipped features.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "68efcd666aadded9abb9947cea908679053b8796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994ef84f_30a326cf",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-17T12:40:00Z",
+      "side": 0,
+      "message": "Since now we always merge the variant-less and the variant case, maybe simulate this by adding a rule below with fake outcome for the variant-less case:\n\u0027\u0027: {\n  \u0027foo/bar\u0027: set([\u0027PREV\u0027]),\n  \u0027baz/bar\u0027: set([\u0027PREV\u0027]),\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "68efcd666aadded9abb9947cea908679053b8796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
