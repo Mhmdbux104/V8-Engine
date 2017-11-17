@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fd82ceb0_5c52150d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2876,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-17T10:38:25Z",
+      "side": 1,
+      "message": "Yeah I wonder. Can we flatten in CSA or would we need to call to C++, assuming that it will pay off later?",
+      "parentUuid": "fef0059f_bc4482b4",
+      "revId": "1a6c45d9fa7654b8b6ec3752e42dfa46e53c6f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85984188_e466d632",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 8
