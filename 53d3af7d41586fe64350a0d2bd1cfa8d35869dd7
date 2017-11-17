@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683774d6_4669aaa7",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-17T16:39:27Z",
+      "side": 1,
+      "message": "Is it expected that this does something different than LookupCode in the future? If not, then we might as well inline.\n\nAlso, if you want to keep the TODO, then make it a TODO(wasm).\n\nWe have the informal convention that performance improvements are unassigned, while cleanup or unimplemented functionality should be assigned.",
+      "revId": "53d3af7d41586fe64350a0d2bd1cfa8d35869dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
