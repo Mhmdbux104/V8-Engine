@@ -65,7 +65,6 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   LOG_CODE_EVENT(isolate, LogCodeObjects());
   LOG_CODE_EVENT(isolate, LogBytecodeHandlers());
   LOG_CODE_EVENT(isolate, LogCompiledFunctions());
-
   isolate->builtins()->MarkInitialized();
 
   // If needed, print the dissassembly of deserialized code objects.

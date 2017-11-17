@@ -84,6 +84,7 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
     PrintF("[Deserializing context #%zu (%d bytes) took %0.3f ms]\n",
            context_index, bytes, ms);
   }
+
   return result;
 }
 
