@@ -363,4 +363,5 @@ class GoogleTestSuite(TestSuite):
     return StandardVariantGenerator
 
   def GetShellForTestCase(self, testcase):
-    return self.name
+    # Prefix all gtest executables with v8_ to be unique within chromium.
+    return 'v8_' + self.name

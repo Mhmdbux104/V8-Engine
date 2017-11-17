@@ -19,7 +19,7 @@ group("gn_all") {
     deps += [
       "cctest:cctest",
       "cctest:generate-bytecode-expectations",
-      "unittests:unittests",
+      "unittests:v8_unittests",
     ]
   }
 
@@ -190,12 +190,12 @@ v8_isolate_run("preparser") {
   isolate = "preparser/preparser.isolate"
 }
 
-v8_isolate_run("unittests") {
+v8_isolate_run("v8_unittests") {
   deps = [
-    "unittests:unittests",
+    "unittests:v8_unittests",
   ]
 
-  isolate = "unittests/unittests.isolate"
+  isolate = "unittests/v8_unittests.isolate"
 }
 
 v8_isolate_run("wasm_spec_tests") {
