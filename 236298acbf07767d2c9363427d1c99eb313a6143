@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466dbcac_2a3be329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-17T17:45:19Z",
+      "side": 1,
+      "message": "Is the \"drive-by\" still included in this CL?",
+      "revId": "236298acbf07767d2c9363427d1c99eb313a6143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
