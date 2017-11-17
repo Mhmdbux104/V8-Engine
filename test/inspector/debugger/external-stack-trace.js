@@ -151,7 +151,7 @@ InspectorTest.runAsyncTestSuite([
         });
         InspectorTest.log(`-- ${stackTrace.description} --`);
         callFrames = stackTrace.callFrames;
-        externalAsyncStackTrace = stackTrace.externalParent;
+        externalAsyncStackTrace = stackTrace.parentId;
       } else {
         break;
       }
