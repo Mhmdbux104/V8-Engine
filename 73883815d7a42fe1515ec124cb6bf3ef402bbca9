@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ead5a84_c7c50122",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-18T19:10:42Z",
+      "side": 1,
+      "message": "When is this \"sometimes\"? I only see the fix for when ToString fails, but I don\u0027t see how the issue with verbose TryCatch is addressed.",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "73883815d7a42fe1515ec124cb6bf3ef402bbca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
