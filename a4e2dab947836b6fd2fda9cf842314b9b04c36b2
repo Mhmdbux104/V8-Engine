@@ -22,6 +22,30 @@
       "revId": "a4e2dab947836b6fd2fda9cf842314b9b04c36b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6da830_f2c1281e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-11-18T18:35:54Z",
+      "side": 1,
+      "message": "I am not sure I understand what you are asking here – when/where should that happen?\n\nAlso, all of the trouble happens *after* the scheduled exception has been promoted to a pending one already anyway.",
+      "parentUuid": "8109b067_17981f8b",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "a4e2dab947836b6fd2fda9cf842314b9b04c36b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
