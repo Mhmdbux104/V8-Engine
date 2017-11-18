@@ -22,6 +22,30 @@
       "revId": "73883815d7a42fe1515ec124cb6bf3ef402bbca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d111eac2_db41870d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-11-18T19:19:17Z",
+      "side": 1,
+      "message": "It’s the combination for `ToString()` failing *and* there being a verbose `TryCatch` on the stack, I think. The commit message was written with the assumption that those phenomena are different — I’ve updated it to try and be a bite more clear here.",
+      "parentUuid": "7ead5a84_c7c50122",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "73883815d7a42fe1515ec124cb6bf3ef402bbca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
