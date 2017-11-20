@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cebf5b34_2ad34c33",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-11-20T10:40:32Z",
+      "side": 1,
+      "message": "We should restrict this to live uses.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 41
+      },
+      "revId": "5a6be869b67fd627fd31f0ad4055b0c9a1b40c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a0d999_1f61a68d",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-11-20T10:40:32Z",
+      "side": 1,
+      "message": "Contrary to what I said before, I actually think we should not restrict control projection checking to live nodes. Instead, we should assert that all uses are live. The problem is that CollectControlProjections ( https://cs.chromium.org/chromium/src/v8/src/compiler/node-properties.cc?l\u003d297 ) assumes the use list to only contain live nodes, so this is actually a graph invariant.\n\nSame for the {Switch} projections below.",
+      "range": {
+        "startLine": 248,
+        "startChar": 7,
+        "endLine": 248,
+        "endChar": 30
+      },
+      "revId": "5a6be869b67fd627fd31f0ad4055b0c9a1b40c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
