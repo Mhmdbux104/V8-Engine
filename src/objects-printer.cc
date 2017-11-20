@@ -1105,6 +1105,7 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {  // NOLINT
   os << "\n - kind = " << shared()->kind();
   os << "\n - context = " << Brief(context());
   os << "\n - code = " << Brief(code());
+  os << "\n - weak cell = " << Brief(weak_cell());
   if (IsInterpreted()) {
     os << "\n - interpreted";
     if (shared()->HasBytecodeArray()) {
