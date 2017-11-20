@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bec156b0_5c3b83ad",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-20T08:21:41Z",
+      "side": 1,
+      "message": "How about adding a separate flag?",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "70f6da31412c11277e9e2d8dd549d68b1f9a1e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
