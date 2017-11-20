@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25947b09_89c6d376",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-20T14:48:23Z",
+      "side": 1,
+      "message": "Let\u0027s factor out these magic numbers to some symbolic so that we don\u0027t lose track.",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f90366cf_25211a2a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-20T14:48:23Z",
+      "side": 1,
+      "message": "should be easy to just switch on the size here and do one of movb, movw, movl, movq, etc. Also, we\u0027ll probably need signedness extension as an argument here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd315842_057ab677",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-20T14:48:23Z",
+      "side": 1,
+      "message": "Symbolic constants here too.",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddae194_488a5f53",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-20T14:48:23Z",
+      "side": 1,
+      "message": "Better to use kPointerSize here?",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b73c5a9_571c1fee",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-20T14:48:23Z",
+      "side": 1,
+      "message": "Let\u0027s go ahead and do all integer sizes.",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
