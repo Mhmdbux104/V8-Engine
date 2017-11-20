@@ -385,7 +385,7 @@ StreamingDecoder::DecodeNumberOfFunctions::NextWithValue(
         section_buffer(), section_buffer()->payload_offset() + bytes_needed(),
         value());
   } else {
-    if (section_buffer()->payload_offset() + size() !=
+    if (section_buffer()->payload_offset() + bytes_needed() !=
         section_buffer()->length()) {
       return streaming->Error("not all code section bytes were used");
     }
