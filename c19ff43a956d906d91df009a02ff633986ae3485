@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5fe9f721_ba4ae958",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T14:56:17Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t really know the overall architecture for all of this, but trust that you and Michael know what you are doing :-).",
+      "parentUuid": "961b59f3_e30e4ab6",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5b2d3fc_c35ecffe",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -131,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "2eee2c14_29f034d8",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T14:56:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03f78c74_ef5887a1",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b01d2307_9cffc07c",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -166,6 +208,24 @@
     },
     {
       "key": {
+        "uuid": "a95c7c15_8abc30af",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T14:56:17Z",
+      "side": 1,
+      "message": "Understood. Thanks for explaining. Indeed, it\u0027s probably going to be hard to separate this into a separate CL, so landing with this refactoring seems reasonable. Especially since Michael has done extensive testing.",
+      "parentUuid": "e419e5d2_0b7e6608",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f3918cc_7f2e4c0b",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -195,6 +255,24 @@
       "side": 1,
       "message": "It doesn\u0027t affect any other tests, only test262 have rules that starts with \"--\" in statusfile.\nI was thinking about supporting similar format to \"Flags: \" case, so being able to pass multiple flags like \"--a --b\", but now I see that we use only one flag as a rule.\n\nI can remove split or add a comment that we allow multiple flags, what do you think?",
       "parentUuid": "7f3918cc_7f2e4c0b",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b82f6c_439fe597",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T14:56:17Z",
+      "side": 1,
+      "message": "I think supporting multiple flags is a good idea, so please add a comment.",
+      "parentUuid": "bcef1038_0056e5d5",
       "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -254,6 +332,24 @@
     },
     {
       "key": {
+        "uuid": "1df1cdc2_adc8ab11",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T14:56:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b95855e6_c6523f50",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "289f9281_4a440f73",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -298,6 +394,30 @@
       "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc805105_cf3a083a",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T14:56:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c35c3dd_284341b5",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 44
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
