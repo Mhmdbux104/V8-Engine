@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "961b59f3_e30e4ab6",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "After we remove outcomes from the testcase we can\u0027t check if the test is slow because of the missing outcomes. We would have to read status file before calling GetOutcomesForTestCase in each process to get that information.\n\nAt some point I will split outcomes to skip/slow/expected outcomes and store them in the testcase again. That will enable us to check if the test is slow without accessing status files.",
+      "parentUuid": "69a892ab_7999e491",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5b2d3fc_c35ecffe",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "584385bd_a2e8fac5",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "Updated:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/779185",
+      "parentUuid": "b5b2d3fc_c35ecffe",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5598aa5b_534575ed",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -53,6 +95,30 @@
       "writtenOn": "2017-11-17T19:55:21Z",
       "side": 1,
       "message": "How is that different from self.rules above? Also see below my suggestion on renaming the field to \"prefix_rules\".",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f78c74_ef5887a1",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "It should be \"test path prefixes\", I\u0027ve changed it in a separate CL:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/779185",
+      "parentUuid": "5598aa5b_534575ed",
       "range": {
         "startLine": 92,
         "startChar": 29,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "e419e5d2_0b7e6608",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "In the latest version I firstly filter tests based on the statusfile and then add flags, so I don\u0027t add any flags to skipped tests. It\u0027s still a little different than what we did before.\nWe were adding flags only from rules and outcomes already added to the testcase, but not from wildcards. test262 was the exception, were we were getting flags after calling FilterTestCasesByStatus twice, so testcase would already have flags from rules and wildcards in it\u0027s outcomes.\n\nMy goal was to split filtering and modifying test cases and I believe that what we have now works exactly the same way as before for the tests that we have. It would be difficult to refactor FilterTestCasesByStatus without changing the way we handle flags.",
+      "parentUuid": "b01d2307_9cffc07c",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f3918cc_7f2e4c0b",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -93,6 +177,24 @@
       "writtenOn": "2017-11-17T19:55:21Z",
       "side": 1,
       "message": "Is this replacing the logic removed from test/test262/testcfg.py on line 173. Are you sure it won\u0027t affect any other tests? Also I don\u0027t see split() being called there. What format do you expect outcome object to be in?",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcef1038_0056e5d5",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "It doesn\u0027t affect any other tests, only test262 have rules that starts with \"--\" in statusfile.\nI was thinking about supporting similar format to \"Flags: \" case, so being able to pass multiple flags like \"--a --b\", but now I see that we use only one flag as a rule.\n\nI can remove split or add a comment that we allow multiple flags, what do you think?",
+      "parentUuid": "7f3918cc_7f2e4c0b",
       "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -134,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "b95855e6_c6523f50",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/779185",
+      "parentUuid": "f9b31ff2_ae0832ac",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "289f9281_4a440f73",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
@@ -145,6 +265,30 @@
       "writtenOn": "2017-11-17T19:55:21Z",
       "side": 1,
       "message": "What if rule in wildcards has \u0027*\u0027 in the middle? If that\u0027s not allowed, I\u0027d recommend to rename \"wildcards\" to \"prefix_rules\" everywhere and to update all places where wildcard rules are defined to not include the asterisk. It will make this code a lot more straightforward and easier to read:\n\n  for prefix, rule_outcomes in self.prefix_rules.iteritems():\n    if test_name.startswith(prefix):\n      outcomes |\u003d rule_outcomes",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 44
+      },
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c35c3dd_284341b5",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T14:25:16Z",
+      "side": 1,
+      "message": "It\u0027s not allowed and we only have \u0027*\u0027 at the end of the rule in all status files.\n\nThat\u0027s a good idea, thanks!\nI\u0027ve changed it in a separate CL (as we do not allow \u0027*\u0027 in the middle anymore):\nhttps://chromium-review.googlesource.com/c/v8/v8/+/779185",
+      "parentUuid": "289f9281_4a440f73",
       "range": {
         "startLine": 257,
         "startChar": 10,
