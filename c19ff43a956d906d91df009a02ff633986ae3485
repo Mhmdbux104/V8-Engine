@@ -279,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "21d6d191_516d0e4d",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-20T14:57:37Z",
+      "side": 1,
+      "message": "Maybe we won\u0027t need split, as we could pass multiple flags split into separate outcomes in the status file already. If we have any place (maybe mozilla?) where we have more than one flag, separated by space, we should change the respective status file.",
+      "parentUuid": "bcef1038_0056e5d5",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "768e3dab_8554494a",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
