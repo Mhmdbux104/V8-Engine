@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70b96553_8bd6ed50",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3461,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-20T16:43:39Z",
+      "side": 1,
+      "message": "Thanks for noticing this: Actually I think that the original code was wrong. The intention of the flag is to skip the compilation of the first n functions. The original code, however, just changes the index where functions are stored, and does not affect which functions are stored.\n\nI fixed the code now. PTAL",
+      "parentUuid": "79bc8708_690103a0",
+      "range": {
+        "startLine": 3461,
+        "startChar": 6,
+        "endLine": 3461,
+        "endChar": 54
+      },
+      "revId": "50f570a9b804492cd1faf39e5f05e75fb9118c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94a7bd44_99c35e9a",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "50f570a9b804492cd1faf39e5f05e75fb9118c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c68793_7829e939",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-20T16:43:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a7bd44_99c35e9a",
+      "range": {
+        "startLine": 3464,
+        "startChar": 25,
+        "endLine": 3465,
+        "endChar": 66
+      },
+      "revId": "50f570a9b804492cd1faf39e5f05e75fb9118c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
