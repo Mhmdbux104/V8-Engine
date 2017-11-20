@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77a31325_b82d17c9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25947b09_89c6d376",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f90366cf_25211a2a",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0a0ac8a3_27775c24",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:07:54Z",
+      "side": 1,
+      "message": "Yes, this will get more involved once we have globals. Let\u0027s extend this method then.",
+      "parentUuid": "f90366cf_25211a2a",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd315842_057ab677",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b043e26_e3ba4707",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd315842_057ab677",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "7b05c23c_66023b53",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cddae194_488a5f53",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b73c5a9_571c1fee",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -90,6 +168,24 @@
       "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb0a802_8608d46f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:07:54Z",
+      "side": 1,
+      "message": "I changed this to support integer sizes up to the pointer size. Loading 8 bytes on ia32 is more involved, I will add that later.",
+      "parentUuid": "8b73c5a9_571c1fee",
+      "revId": "334172f666df7e7869d1f0d67c1d726dac73c2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
