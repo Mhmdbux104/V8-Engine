@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d272f82_62916ff7",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T13:32:36Z",
+      "side": 1,
+      "message": "nit: remove outer parenthesis, they are not needed here",
+      "range": {
+        "startLine": 233,
+        "startChar": 10,
+        "endLine": 233,
+        "endChar": 11
+      },
+      "revId": "fa18ee0564e11ccc544414502f08e3cea9508080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a47523b_cdf9cb33",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-20T13:32:36Z",
+      "side": 1,
+      "message": "This is not a rule itself, but prefix key, so I\u0027d rename it to just \"prefix\" here.",
+      "range": {
+        "startLine": 194,
+        "startChar": 10,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "fa18ee0564e11ccc544414502f08e3cea9508080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
