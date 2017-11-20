@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afd13129_e140b70c",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-20T18:51:55Z",
+      "side": 1,
+      "message": "parentStackTraceId",
+      "range": {
+        "startLine": 613,
+        "startChar": 31,
+        "endLine": 613,
+        "endChar": 50
+      },
+      "revId": "b5947075c4c24fe32727cc9e844beffa6d20cd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb512b7_2fe337d7",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-20T18:51:55Z",
+      "side": 1,
+      "message": "asyncStackTraceId",
+      "range": {
+        "startLine": 834,
+        "startChar": 31,
+        "endLine": 834,
+        "endChar": 54
+      },
+      "revId": "b5947075c4c24fe32727cc9e844beffa6d20cd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22c7beb_572042dc",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-20T18:51:55Z",
+      "side": 1,
+      "message": "asyncCallStackTraceId",
+      "range": {
+        "startLine": 835,
+        "startChar": 31,
+        "endLine": 835,
+        "endChar": 50
+      },
+      "revId": "b5947075c4c24fe32727cc9e844beffa6d20cd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe47840a_94d1d337",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-11-20T18:51:55Z",
+      "side": 1,
+      "message": "if (!m_breakRequested) ...;",
+      "revId": "b5947075c4c24fe32727cc9e844beffa6d20cd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
