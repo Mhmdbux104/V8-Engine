@@ -310,7 +310,7 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x02811): "EmptySlowElementDictionary",
   ("OLD_SPACE", 0x02859): "EmptyPropertyCell",
   ("OLD_SPACE", 0x02881): "EmptyWeakCell",
-  ("OLD_SPACE", 0x02891): "ArrayProtector",
+  ("OLD_SPACE", 0x02891): "NoElementsProtector",
   ("OLD_SPACE", 0x028b9): "IsConcatSpreadableProtector",
   ("OLD_SPACE", 0x028c9): "SpeciesProtector",
   ("OLD_SPACE", 0x028f1): "StringLengthProtector",
