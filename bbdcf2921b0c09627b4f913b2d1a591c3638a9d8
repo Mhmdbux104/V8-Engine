@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d7a1bb_9c8ff166",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3470,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:53:59Z",
+      "side": 1,
+      "message": "This is the only implementation of this method, and it always returns true, right? If yes, can we just omit it?",
+      "range": {
+        "startLine": 3470,
+        "startChar": 0,
+        "endLine": 3470,
+        "endChar": 13
+      },
+      "revId": "bbdcf2921b0c09627b4f913b2d1a591c3638a9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40174a02_30645b31",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T16:53:59Z",
+      "side": 1,
+      "message": "This is ArrayVector(\"Test\").",
+      "range": {
+        "startLine": 882,
+        "startChar": 20,
+        "endLine": 882,
+        "endChar": 47
+      },
+      "revId": "bbdcf2921b0c09627b4f913b2d1a591c3638a9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
