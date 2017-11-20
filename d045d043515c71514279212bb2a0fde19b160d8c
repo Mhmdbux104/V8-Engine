@@ -34,6 +34,24 @@
       "revId": "d045d043515c71514279212bb2a0fde19b160d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb3452a_3a4cb403",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8031,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-20T15:30:23Z",
+      "side": 1,
+      "message": "Toon\u0027s comment:\n\nOffline discussion -\u003e It\u0027s not necessarily a JSFunction, it can also be a bound function, so the suggested assert doesn\u0027t hold.\n\n(For now, not adding a weak cell to bound functions.)\n\nIgor\u0027s comment:\n\nDone (orthogonal to this CL but why not :)",
+      "parentUuid": "8a83c6b6_2de950f4",
+      "revId": "d045d043515c71514279212bb2a0fde19b160d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
