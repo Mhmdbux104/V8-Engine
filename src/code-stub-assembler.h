@@ -1930,6 +1930,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                   Label* if_bigint = nullptr,
                                   Variable* var_bigint = nullptr,
                                   Variable* var_feedback = nullptr);
+
+  Node* CreateWeakCell(Node* value);
 };
 
 class CodeStubArguments {
