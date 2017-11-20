@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5f1f05_89e4e368",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-20T19:15:24Z",
+      "side": 1,
+      "message": "This nullptr convention does not look very pretty, would not it be better to ass a dummy variable here (and leave the UnaryOp function unpolluted)?",
+      "range": {
+        "startLine": 759,
+        "startChar": 58,
+        "endLine": 759,
+        "endChar": 65
+      },
+      "revId": "648739e3c51f240e58202df37bb6ab585649d17b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
