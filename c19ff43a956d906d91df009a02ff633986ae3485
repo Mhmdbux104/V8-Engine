@@ -116,6 +116,24 @@
     },
     {
       "key": {
+        "uuid": "f9b31ff2_ae0832ac",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-20T08:34:41Z",
+      "side": 1,
+      "message": "If this change lands separately, I recommend to land it _before_ this CL, since it ensures the contract of reading status file before executing tests.",
+      "parentUuid": "768e3dab_8554494a",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "289f9281_4a440f73",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
