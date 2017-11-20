@@ -131,7 +131,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Collect CALL_IC feedback for |target| function in the
   // |feedback_vector| at |slot_id|, and the call counts in
   // the |feedback_vector| at |slot_id+1|.
-  void CollectCallFeedback(compiler::Node* target, compiler::Node* context,
+  void CollectCallFeedback(compiler::Node* original_target,
+                           compiler::Node* context,
                            compiler::Node* feedback_vector,
                            compiler::Node* slot_id);
 
