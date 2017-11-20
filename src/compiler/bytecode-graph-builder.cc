@@ -2083,6 +2083,29 @@ CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
                        invocation_frequency_.value());
 }
 
+void BytecodeGraphBuilder::VisitBitwiseNot() {
+  PrepareEagerCheckpoint();
+
+  FeedbackSlot slot = feedback_vector()->ToSlot(
+      bytecode_iterator().GetIndexOperand(kUnaryOperationHintIndex));
+  Node* operand = environment()->LookupAccumulator();
+
+  // Lower to a speculative xor with -1 if we have some kind of
+  // Number feedback.
+  JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedBinaryOp(
+      javascript()->BitwiseXor(), operand, jsgraph()->SmiConstant(-1), slot);
+  if (lowering.IsExit()) return;
+  Node* node = nullptr;
+  if (lowering.IsSideEffectFree()) {
+    node = lowering.value();
+  } else {
+    DCHECK(!lowering.Changed());
+    node = NewNode(javascript()->BitwiseNot(), operand);
+  }
+
+  environment()->BindAccumulator(node, Environment::kAttachFrameState);
+}
+
 void BytecodeGraphBuilder::VisitNegate() {
   PrepareEagerCheckpoint();
 
@@ -2101,32 +2124,6 @@ void BytecodeGraphBuilder::VisitNegate() {
   } else {
     DCHECK(!lowering.Changed());
     node = NewNode(javascript()->Negate(), operand);
-  }
-
-  environment()->BindAccumulator(node, Environment::kAttachFrameState);
-}
-
-void BytecodeGraphBuilder::VisitBitwiseNot() {
-  PrepareEagerCheckpoint();
-
-  // TODO(adamk): Create a JSBitwiseNot operator, as this desugaring is
-  // invalid for BigInts.
-  const Operator* op = javascript()->BitwiseXor();
-  Node* operand = environment()->LookupAccumulator();
-  Node* xor_value = jsgraph()->SmiConstant(-1);
-
-  FeedbackSlot slot = feedback_vector()->ToSlot(
-      bytecode_iterator().GetIndexOperand(kUnaryOperationHintIndex));
-  JSTypeHintLowering::LoweringResult lowering =
-      TryBuildSimplifiedBinaryOp(op, operand, xor_value, slot);
-  if (lowering.IsExit()) return;
-
-  Node* node = nullptr;
-  if (lowering.IsSideEffectFree()) {
-    node = lowering.value();
-  } else {
-    DCHECK(!lowering.Changed());
-    node = NewNode(op, operand, xor_value);
   }
 
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
