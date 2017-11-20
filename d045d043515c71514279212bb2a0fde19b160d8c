@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fbde2f9_b2553292",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8031,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-20T08:57:25Z",
+      "side": 1,
+      "message": "Unless I\u0027ve overlooked something, we\u0027re guaranteed that value is a JSFunction by the time we\u0027re here. If that\u0027s true, you probably also want to change the name of this function to indicate that it only deals with installing weak cells for JSFunctions into the feedback vector.\n\nTurn this into:\n\nCSA_ASSERT(this, IsJSFunction(value));",
+      "revId": "d045d043515c71514279212bb2a0fde19b160d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
