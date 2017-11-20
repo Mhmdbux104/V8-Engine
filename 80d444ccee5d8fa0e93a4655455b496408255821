@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70c52127_a4f63e84",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-20T16:08:53Z",
+      "side": 1,
+      "message": "We don\u0027t expect more, but if that changes, we\u0027ll create arch-specific files.",
+      "parentUuid": "52025720_d9de3fde",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "80d444ccee5d8fa0e93a4655455b496408255821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15545680_c0a6c1ac",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-20T12:41:53Z",
       "side": 1,
       "message": "We should never have embedded objects in off-heap code, otherwise these pointers won\u0027t be marked or relocated. Can we mark this as unreachable here (or alternatively check that the object is immortal and immovable)?",
+      "range": {
+        "startLine": 388,
+        "startChar": 8,
+        "endLine": 388,
+        "endChar": 42
+      },
+      "revId": "80d444ccee5d8fa0e93a4655455b496408255821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cb52c5_d917eb8d",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-20T16:08:53Z",
+      "side": 1,
+      "message": "That\u0027s checked to be immovable already, immediately after compilation - this was done as part of prep work. See here: https://cs.chromium.org/chromium/src/v8/src/compiler/pipeline.cc?sq\u003dpackage:chromium\u0026dr\u0026l\u003d979",
+      "parentUuid": "15545680_c0a6c1ac",
       "range": {
         "startLine": 388,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "93220d35_a04fdfb6",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-20T16:08:53Z",
+      "side": 1,
+      "message": "See above.\n\nFWIW, completely removing these dependencies (immovable OBJECTs and CODE) are part of the work necessary for enabling code sharing.",
+      "parentUuid": "48b02f38_521831ed",
+      "range": {
+        "startLine": 392,
+        "startChar": 15,
+        "endLine": 392,
+        "endChar": 44
+      },
+      "revId": "80d444ccee5d8fa0e93a4655455b496408255821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ac52924_663ac890",
         "filename": "src/wasm/wasm-heap.cc",
         "patchSetId": 16
@@ -91,6 +163,30 @@
       "revId": "80d444ccee5d8fa0e93a4655455b496408255821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3760e927_f74a97a7",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-20T16:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac52924_663ac890",
+      "range": {
+        "startLine": 666,
+        "startChar": 30,
+        "endLine": 666,
+        "endChar": 75
+      },
+      "revId": "80d444ccee5d8fa0e93a4655455b496408255821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
