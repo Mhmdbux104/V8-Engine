@@ -407,6 +407,7 @@ class V8_EXPORT_PRIVATE Factory final {
 
   Handle<PropertyCell> NewPropertyCell(Handle<Name> name);
 
+  // Create a new WeakCell or return one cached in the object.
   Handle<WeakCell> NewWeakCell(Handle<HeapObject> value);
 
   Handle<Cell> NewNoClosuresCell(Handle<Object> value);
@@ -860,6 +861,10 @@ class V8_EXPORT_PRIVATE Factory final {
   // Create a JSArray with no elements and no length.
   Handle<JSArray> NewJSArray(ElementsKind elements_kind,
                              PretenureFlag pretenure = NOT_TENURED);
+
+  // Create a WeakCell for the given heap object. This function doesn't check if
+  // the cell is already cached inside the object.
+  Handle<WeakCell> NewWeakCellRaw(Handle<HeapObject> value);
 };
 
 // Utility class to simplify argument handling around JSFunction creation.

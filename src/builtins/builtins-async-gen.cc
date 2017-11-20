@@ -161,6 +161,7 @@ void AsyncBuiltinsAssembler::InitializeNativeClosure(Node* context,
   CSA_ASSERT(this, WordEqual(LoadMapInstanceSizeInWords(function_map),
                              IntPtrConstant(JSFunction::kSizeWithoutPrototype /
                                             kPointerSize)));
+  STATIC_ASSERT(JSFunction::kSizeWithoutPrototype == 8 * kPointerSize);
   StoreMapNoWriteBarrier(function, function_map);
   StoreObjectFieldRoot(function, JSObject::kPropertiesOrHashOffset,
                        Heap::kEmptyFixedArrayRootIndex);
@@ -175,6 +176,8 @@ void AsyncBuiltinsAssembler::InitializeNativeClosure(Node* context,
       function, JSFunction::kSharedFunctionInfoOffset, shared_info);
   StoreObjectFieldNoWriteBarrier(function, JSFunction::kContextOffset, context);
 
+  StoreObjectFieldNoWriteBarrier(function, JSFunction::kWeakCellOffset,
+                                 SmiConstant(0));
   Node* const code =
       LoadObjectField(shared_info, SharedFunctionInfo::kCodeOffset);
   StoreObjectFieldNoWriteBarrier(function, JSFunction::kCodeOffset, code);
