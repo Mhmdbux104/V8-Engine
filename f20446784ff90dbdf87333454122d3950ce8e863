@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53e4606b_e98c62a1",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-20T16:48:08Z",
+      "side": 1,
+      "message": "I guess this should be kPointerWriteBarrier instead. Let\u0027s ask compiler folks.",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec01a674_f3cd6522",
+        "filename": "test/mjsunit/jsfunction-weak-cell-turbofan.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-20T16:48:08Z",
+      "side": 1,
+      "message": "I would be nice if we could use %OptimizeOsr() here to reduce the number of iterations.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
