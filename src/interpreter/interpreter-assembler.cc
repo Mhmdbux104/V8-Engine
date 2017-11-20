@@ -592,19 +592,20 @@ void InterpreterAssembler::IncrementCallCount(Node* feedback_vector,
                           SKIP_WRITE_BARRIER, kPointerSize);
 }
 
-void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
+void InterpreterAssembler::CollectCallableFeedback(Node* original_target,
+                                                   Node* context,
                                                    Node* feedback_vector,
                                                    Node* slot_id) {
   Label extra_checks(this, Label::kDeferred), done(this);
 
-  // Check if we have monomorphic {target} feedback already.
+  // Check if we have monomorphic {original_target} feedback already.
   Node* feedback_element = LoadFeedbackVectorSlot(feedback_vector, slot_id);
   Node* feedback_value = LoadWeakCellValueUnchecked(feedback_element);
   Comment("check if monomorphic");
-  Node* is_monomorphic = WordEqual(target, feedback_value);
+  Node* is_monomorphic = WordEqual(original_target, feedback_value);
   GotoIf(is_monomorphic, &done);
 
-  // Check if it is a megamorphic {target}.
+  // Check if it is a megamorphic {original_target}.
   Comment("check if megamorphic");
   Node* is_megamorphic =
       WordEqual(feedback_element,
@@ -629,20 +630,20 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
 
     BIND(&initialize);
     {
-      // Check if {target} is a JSFunction in the current native context.
+      // Check if {original_target} is a JSFunction in the current native
+      // context.
       Comment("check if function in same native context");
-      GotoIf(TaggedIsSmi(target), &mark_megamorphic);
-      // Check if the {target} is a JSFunction or JSBoundFunction
+      GotoIf(TaggedIsSmi(original_target), &mark_megamorphic);
+      // Check if the {original_target} is a JSFunction or JSBoundFunction
       // in the current native context.
-      VARIABLE(var_target, MachineRepresentation::kTagged, target);
+      VARIABLE(var_target, MachineRepresentation::kTagged, original_target);
       Label loop(this, &var_target), done_loop(this);
       Goto(&loop);
       BIND(&loop);
       {
         Label if_boundfunction(this), if_function(this);
-        Node* target = var_target.value();
-        CSA_ASSERT(this, TaggedIsNotSmi(target));
-        Node* target_instance_type = LoadInstanceType(target);
+        CSA_ASSERT(this, TaggedIsNotSmi(var_target.value()));
+        Node* target_instance_type = LoadInstanceType(var_target.value());
         GotoIf(InstanceTypeEqual(target_instance_type, JS_BOUND_FUNCTION_TYPE),
                &if_boundfunction);
         Branch(InstanceTypeEqual(target_instance_type, JS_FUNCTION_TYPE),
@@ -650,10 +651,10 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
 
         BIND(&if_function);
         {
-          // Check that the JSFunction {target} is in the current native
+          // Check that the JSFunction {var_target} is in the current native
           // context.
           Node* target_context =
-              LoadObjectField(target, JSFunction::kContextOffset);
+              LoadObjectField(var_target.value(), JSFunction::kContextOffset);
           Node* target_native_context = LoadNativeContext(target_context);
           Branch(WordEqual(LoadNativeContext(context), target_native_context),
                  &done_loop, &mark_megamorphic);
@@ -661,14 +662,15 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
 
         BIND(&if_boundfunction);
         {
-          // Continue with the [[BoundTargetFunction]] of {target}.
+          // Continue with the [[BoundTargetFunction]] of {var_target}.
           var_target.Bind(LoadObjectField(
-              target, JSBoundFunction::kBoundTargetFunctionOffset));
+              var_target.value(), JSBoundFunction::kBoundTargetFunctionOffset));
           Goto(&loop);
         }
       }
       BIND(&done_loop);
-      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id), target);
+      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id),
+                                     original_target);
       ReportFeedbackUpdate(feedback_vector, slot_id, "Call:Initialize");
       Goto(&done);
     }
