@@ -16,6 +16,24 @@
       "revId": "d045d043515c71514279212bb2a0fde19b160d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a83c6b6_2de950f4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8031,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-20T09:07:16Z",
+      "side": 1,
+      "message": "We can go even further and notice that we always tag slot when we call this function.\nWe can avoid unnecessary tagging if we change CodeStubAssembler::SMI_PARAMETERS to CodeStubAssembler::INTPTR_PARAMETERS in StoreFeedbackVectorSlot() call below.",
+      "parentUuid": "5fbde2f9_b2553292",
+      "revId": "d045d043515c71514279212bb2a0fde19b160d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
