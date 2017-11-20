@@ -1436,7 +1436,9 @@ class ScheduleLateNodeVisitor {
     // Schedule the node or a floating control structure.
     if (IrOpcode::IsMergeOpcode(node->opcode())) {
       ScheduleFloatingControl(block, node);
-    } else if (node->opcode() == IrOpcode::kFinishRegion) {
+    } else if (node->opcode() == IrOpcode::kFinishRegion &&
+               NodeProperties::GetEffectInput(node)->opcode() !=
+                   IrOpcode::kFinishRegion) {
       ScheduleRegion(block, node);
     } else {
       ScheduleNode(block, node);
@@ -1641,8 +1643,8 @@ class ScheduleLateNodeVisitor {
       DCHECK_EQ(0, node->op()->ControlOutputCount());
       // The value output (if there is any) must be consumed
       // by the EndRegion node.
-      DCHECK(node->op()->ValueOutputCount() == 0 ||
-             node == region_end->InputAt(0));
+      //      DCHECK(node->op()->ValueOutputCount() == 0 ||
+      //             node == region_end->InputAt(0));
       ScheduleNode(block, node);
       node = NodeProperties::GetEffectInput(node);
     }

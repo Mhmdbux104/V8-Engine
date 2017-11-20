@@ -127,6 +127,8 @@ void Verifier::Visitor::Check(Node* node) {
         effect_edges++;
       }
     }
+    if (effect_edges == 0)
+      PrintF("node: %s#%i\n", node->op()->mnemonic(), node->id());
     DCHECK_GT(effect_edges, 0);
   }
 

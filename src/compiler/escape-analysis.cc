@@ -11,57 +11,37 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/zone/zone-list-inl.h"  // TODO(mstarzinger): Fix zone-handle-set.h instead!
 
+namespace v8 {
+namespace internal {
+namespace compiler {
+
 #ifdef DEBUG
 #define TRACE(...)                                    \
   do {                                                \
     if (FLAG_trace_turbo_escape) PrintF(__VA_ARGS__); \
   } while (false)
+
+namespace {
+
+template <class T>
+std::string AsString(const T& x) {
+  std::stringstream stream;
+  stream << x;
+  return stream.str();
+}
+
+template <>
+std::string AsString<Node*>(Node* const& node) {
+  std::stringstream stream;
+  stream << node->op()->mnemonic() << "#" << node->id();
+  return stream.str();
+}
+
+}  // namespace
+
 #else
 #define TRACE(...)
 #endif
-
-namespace v8 {
-namespace internal {
-namespace compiler {
-
-template <class T>
-class Sidetable {
- public:
-  explicit Sidetable(Zone* zone) : map_(zone) {}
-  T& operator[](const Node* node) {
-    NodeId id = node->id();
-    if (id >= map_.size()) {
-      map_.resize(id + 1);
-    }
-    return map_[id];
-  }
-
- private:
-  ZoneVector<T> map_;
-};
-
-template <class T>
-class SparseSidetable {
- public:
-  explicit SparseSidetable(Zone* zone, T def_value = T())
-      : def_value_(std::move(def_value)), map_(zone) {}
-  void Set(const Node* node, T value) {
-    auto iter = map_.find(node->id());
-    if (iter != map_.end()) {
-      iter->second = std::move(value);
-    } else if (value != def_value_) {
-      map_.insert(iter, std::make_pair(node->id(), std::move(value)));
-    }
-  }
-  const T& Get(const Node* node) const {
-    auto iter = map_.find(node->id());
-    return iter != map_.end() ? iter->second : def_value_;
-  }
-
- private:
-  T def_value_;
-  ZoneUnorderedMap<NodeId, T> map_;
-};
 
 // Keeps track of the changes to the current node during reduction.
 // Encapsulates the current state of the IR graph and the reducer state like
@@ -95,17 +75,17 @@ class VariableTracker {
  private:
   // The state of all variables at one point in the effect chain.
   class State {
-    typedef PersistentMap<Variable, Node*> Map;
+    typedef PersistentMap<Variable, FieldState> Map;
 
    public:
     explicit State(Zone* zone) : map_(zone) {}
-    Node* Get(Variable var) const {
+    FieldState Get(Variable var) const {
       CHECK(var != Variable::Invalid());
       return map_.Get(var);
     }
-    void Set(Variable var, Node* node) {
+    void Set(Variable var, Node* node, MachineType machine_type) {
       CHECK(var != Variable::Invalid());
-      return map_.Set(var, node);
+      return map_.Set(var, FieldState(node, machine_type));
     }
     Map::iterator begin() const { return map_.begin(); }
     Map::iterator end() const { return map_.end(); }
@@ -118,26 +98,30 @@ class VariableTracker {
  public:
   VariableTracker(JSGraph* graph, EffectGraphReducer* reducer, Zone* zone);
   Variable NewVariable() { return Variable(next_variable_++); }
-  Node* Get(Variable var, Node* effect) { return table_.Get(effect).Get(var); }
+  FieldState Get(Variable var, Node* effect) const {
+    return table_.Get(effect).Get(var);
+  }
   Zone* zone() { return zone_; }
 
   class Scope : public ReduceScope {
    public:
     Scope(VariableTracker* tracker, Node* node, Reduction* reduction);
     ~Scope();
-    Maybe<Node*> Get(Variable var) {
-      Node* node = current_state_.Get(var);
-      if (node && node->opcode() == IrOpcode::kDead) {
+    Maybe<FieldState> Get(Variable var) {
+      FieldState value = current_state_.Get(var);
+      if (value.node && value.node->opcode() == IrOpcode::kDead) {
         // TODO(tebbi): We use {Dead} as a sentinel for uninitialized memory.
         // Reading uninitialized memory can only happen in unreachable code. In
         // this case, we have to mark the object as escaping to avoid dead nodes
         // in the graph. This is a workaround that should be removed once we can
         // handle dead nodes everywhere.
-        return Nothing<Node*>();
+        return Nothing<FieldState>();
       }
-      return Just(node);
+      return Just(value);
     }
-    void Set(Variable var, Node* node) { current_state_.Set(var, node); }
+    void Set(Variable var, Node* node, MachineType machine_type) {
+      current_state_.Set(var, node, machine_type);
+    }
 
    private:
     VariableTracker* states_;
@@ -159,12 +143,18 @@ class VariableTracker {
 // Encapsulates the current state of the escape analysis reducer to preserve
 // invariants regarding changes and re-visitation.
 class EscapeAnalysisTracker : public ZoneObject {
+ private:
+  using MaterializationState = PersistentMap<VirtualObject*, Materialization>;
+
  public:
   EscapeAnalysisTracker(JSGraph* jsgraph, EffectGraphReducer* reducer,
                         Zone* zone)
       : virtual_objects_(zone),
         replacements_(zone),
         variable_states_(jsgraph, reducer, zone),
+        materialized_(zone, MaterializationState(zone)),
+        untrackable_allocations_(zone),
+        original_effect_input_(zone),
         jsgraph_(jsgraph),
         zone_(zone) {}
 
@@ -174,40 +164,155 @@ class EscapeAnalysisTracker : public ZoneObject {
           Node* node, Reduction* reduction)
         : VariableTracker::Scope(&tracker->variable_states_, node, reduction),
           tracker_(tracker),
-          reducer_(reducer) {}
-    const VirtualObject* GetVirtualObject(Node* node) {
-      VirtualObject* vobject = tracker_->virtual_objects_.Get(node);
-      if (vobject) vobject->AddDependency(current_node());
-      return vobject;
+          reducer_(reducer),
+          currently_materialzied_(tracker->zone_) {
+      int effect_inputs = current_node()->op()->EffectInputCount();
+      if (effect_inputs > 0) {
+        for (int i = 0; i < effect_inputs; ++i) {
+          tracker->original_effect_input_[std::make_pair(node, i)] =
+              NodeProperties::GetEffectInput(node, i);
+        }
+
+        currently_materialzied_ = tracker_->materialized_.Get(
+            NodeProperties::GetEffectInput(current_node(), 0));
+      }
+      if (effect_inputs > 1) {
+        DCHECK_EQ(IrOpcode::kEffectPhi, node->opcode());
+        MaterializationState first_input_state = tracker_->materialized_.Get(
+            NodeProperties::GetEffectInput(current_node(), 0));
+        currently_materialzied_ = first_input_state;
+        bool is_loop_phi =
+            effect_inputs == 2 &&
+            NodeProperties::GetControlInput(current_node(), 0)->opcode() ==
+                IrOpcode::kLoop;
+        DCHECK_IMPLIES(
+            NodeProperties::GetControlInput(current_node(), 0)->opcode() ==
+                IrOpcode::kLoop,
+            effect_inputs == 2);
+        for (auto pair : first_input_state) {
+          VirtualObject* vobject = pair.first;
+          Materialization materialized = pair.second;
+
+          DCHECK_NE(Materialization::Inaccessible(), materialized);
+
+          TRACE("VirtualObject %i:\n", vobject->id());
+          TRACE("  input 0: %s\n", AsString(materialized).c_str());
+
+          if (is_loop_phi) {
+            Materialization backedge_materialization =
+                tracker_->materialized_
+                    .Get(NodeProperties::GetEffectInput(current_node(), 1))
+                    .Get(vobject);
+            TRACE("  input 1 (backedge): %s\n",
+                  AsString(backedge_materialization).c_str());
+            materialized = materialized.Merge(
+                backedge_materialization.FromLoopBackedge(), current_node());
+          } else {
+            for (int i = 1; i < effect_inputs; ++i) {
+              Materialization input_materialization =
+                  tracker_->materialized_
+                      .Get(NodeProperties::GetEffectInput(current_node(), i))
+                      .Get(vobject);
+              TRACE("  input %i: %s\n", i,
+                    AsString(input_materialization).c_str());
+              materialized =
+                  materialized.Merge(input_materialization, current_node());
+            }
+          }
+
+          // Check for inconsistent representations.
+          for (Variable var : *vobject) {
+            FieldState field;
+            if (Get(var).To(&field) && field.node &&
+                field.machine_type == MachineType::None()) {
+              materialized = Materialization::Materialized(current_node());
+              TRACE("  fields have inconsistent representation\n");
+              break;
+            }
+          }
+
+          TRACE("  result:  %s\n", AsString(materialized).c_str());
+          currently_materialzied_.Set(vobject, materialized);
+        }
+
+        for (auto pair : currently_materialzied_) {
+          VirtualObject* vobject = pair.first;
+          Materialization materialized = pair.second;
+          if (materialized == Materialization::Materialized(current_node())) {
+            for (Variable var : *vobject) {
+              FieldState value;
+              if (Get(var).To(&value) && value.node) {
+                RequestMaterialization(value.node);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    VirtualObject* GetVirtualObject(Node* node) {
+      if (VirtualObject* vobject = tracker_->virtual_objects_.Get(node)) {
+        if (vobject && (current_node()->op()->EffectInputCount() == 0 ||
+                        currently_materialzied_.Get(vobject) ==
+                            Materialization::Dematerialized()))
+          return vobject;
+      }
+      return nullptr;
     }
     // Create or retrieve a virtual object for the current node.
-    const VirtualObject* InitVirtualObject(int size) {
+    VirtualObject* InitVirtualObject(int size) {
       DCHECK_EQ(IrOpcode::kAllocate, current_node()->opcode());
       VirtualObject* vobject = tracker_->virtual_objects_.Get(current_node());
+      if (tracker_->untrackable_allocations_[current_node()] ||
+          PretenureFlagOf(current_node()->op()) != PretenureFlag::NOT_TENURED) {
+        // Partial escape analysis does not support pre-tenured objects because
+        // object materialization relies on allocation folding to materialize
+        // cycles in one atomic step.
+        return nullptr;
+      }
       if (vobject) {
         CHECK(vobject->size() == size);
       } else {
-        vobject = tracker_->NewVirtualObject(size);
+        vobject = tracker_->NewVirtualObject(current_node(), size);
       }
-      if (vobject) vobject->AddDependency(current_node());
+      if (vobject) {
+        currently_materialzied_.Set(vobject, Materialization::Dematerialized());
+      }
       vobject_ = vobject;
       return vobject;
     }
 
-    void SetVirtualObject(Node* object) {
-      vobject_ = tracker_->virtual_objects_.Get(object);
-    }
+    void SetVirtualObject(Node* object) { vobject_ = GetVirtualObject(object); }
 
-    void SetEscaped(Node* node) {
-      if (VirtualObject* object = tracker_->virtual_objects_.Get(node)) {
-        if (object->HasEscaped()) return;
-        TRACE("Setting %s#%d to escaped because of use by %s#%d\n",
-              node->op()->mnemonic(), node->id(),
-              current_node()->op()->mnemonic(), current_node()->id());
-        object->SetEscaped();
-        object->RevisitDependants(reducer_);
+    void RequestMaterialization(Node* node) {
+      if (VirtualObject* vobject = GetVirtualObject(node)) {
+        RequestMaterialization(vobject);
       }
     }
+
+    void RequestMaterialization(VirtualObject* vobject) {
+      if (current_node()->op()->EffectInputCount() > 0) {
+        if (!currently_materialzied_.Get(vobject).IsMaterialized()) {
+          TRACE("Requesting materialization of VirtualObject %i\n",
+                vobject->id());
+          currently_materialzied_.Set(
+              vobject, Materialization::Materialized(current_node()));
+          for (Variable var : *vobject) {
+            FieldState value;
+            if (Get(var).To(&value)) RequestMaterialization(value.node);
+          }
+        }
+      } else {
+        TRACE(
+            "Enforcing global materialization of virtual object %i due to use "
+            "by %s\n",
+            vobject->id(), AsString(current_node()).c_str());
+        Node* allocation = vobject->allocation();
+        tracker_->untrackable_allocations_[allocation] = true;
+        reducer_->Revisit(allocation);
+      }
+    }
+
     // The inputs of the current node have to be accessed through the scope to
     // ensure that they respect the node replacements.
     Node* ValueInput(int i) {
@@ -221,10 +326,8 @@ class EscapeAnalysisTracker : public ZoneObject {
 
     void SetReplacement(Node* replacement) {
       replacement_ = replacement;
-      vobject_ =
-          replacement ? tracker_->virtual_objects_.Get(replacement) : nullptr;
-      TRACE("Set %s#%d as replacement.\n", replacement->op()->mnemonic(),
-            replacement->id());
+      vobject_ = replacement ? GetVirtualObject(replacement) : nullptr;
+      TRACE("Set %s as replacement.\n", AsString(replacement).c_str());
     }
 
     void MarkForDeletion() { SetReplacement(tracker_->jsgraph_->Dead()); }
@@ -234,8 +337,13 @@ class EscapeAnalysisTracker : public ZoneObject {
           vobject_ != tracker_->virtual_objects_.Get(current_node())) {
         reduction()->set_value_changed();
       }
+      if (currently_materialzied_ !=
+          tracker_->materialized_.Get(current_node())) {
+        reduction()->set_effect_changed();
+      }
       tracker_->replacements_[current_node()] = replacement_;
       tracker_->virtual_objects_.Set(current_node(), vobject_);
+      tracker_->materialized_.Set(current_node(), currently_materialzied_);
     }
 
    private:
@@ -243,9 +351,10 @@ class EscapeAnalysisTracker : public ZoneObject {
     EffectGraphReducer* reducer_;
     VirtualObject* vobject_ = nullptr;
     Node* replacement_ = nullptr;
+    MaterializationState currently_materialzied_;
   };
 
-  Node* GetReplacementOf(Node* node) { return replacements_[node]; }
+  Node* GetReplacementOf(Node* node) const { return replacements_[node]; }
   Node* ResolveReplacement(Node* node) {
     if (Node* replacement = GetReplacementOf(node)) {
       // Replacements cannot have replacements. This is important to ensure
@@ -261,15 +370,18 @@ class EscapeAnalysisTracker : public ZoneObject {
   friend class EscapeAnalysisResult;
   static const size_t kMaxTrackedObjects = 100;
 
-  VirtualObject* NewVirtualObject(int size) {
+  VirtualObject* NewVirtualObject(Node* allocation, int size) {
     if (next_object_id_ >= kMaxTrackedObjects) return nullptr;
     return new (zone_)
-        VirtualObject(&variable_states_, next_object_id_++, size);
+        VirtualObject(&variable_states_, allocation, next_object_id_++, size);
   }
 
   SparseSidetable<VirtualObject*> virtual_objects_;
   Sidetable<Node*> replacements_;
   VariableTracker variable_states_;
+  SparseSidetable<MaterializationState> materialized_;
+  Sidetable<bool> untrackable_allocations_;
+  ZoneUnorderedMap<std::pair<Node*, int>, Node*> original_effect_input_;
   VirtualObject::Id next_object_id_ = 0;
   JSGraph* const jsgraph_;
   Zone* const zone_;
@@ -343,8 +455,7 @@ void EffectGraphReducer::ReduceFrom(Node* node) {
 
 void EffectGraphReducer::Revisit(Node* node) {
   if (state_.Get(node) == State::kVisited) {
-    TRACE("  Queueing for revisit: %s#%d\n", node->op()->mnemonic(),
-          node->id());
+    TRACE("  Queueing for revisit: %s\n", AsString(node).c_str());
     state_.Set(node, State::kRevisit);
     revisit_.push(node);
   }
@@ -358,11 +469,11 @@ VariableTracker::VariableTracker(JSGraph* graph, EffectGraphReducer* reducer,
       buffer_(zone),
       reducer_(reducer) {}
 
-VariableTracker::Scope::Scope(VariableTracker* states, Node* node,
+VariableTracker::Scope::Scope(VariableTracker* tracker, Node* node,
                               Reduction* reduction)
     : ReduceScope(node, reduction),
-      states_(states),
-      current_state_(states->zone_) {
+      states_(tracker),
+      current_state_(tracker->zone_) {
   switch (node->opcode()) {
     case IrOpcode::kEffectPhi:
       current_state_ = states_->MergeInputs(node);
@@ -398,38 +509,40 @@ VariableTracker::State VariableTracker::MergeInputs(Node* effect_phi) {
   DCHECK_EQ(IrOpcode::kEffectPhi, effect_phi->opcode());
   int arity = effect_phi->op()->EffectInputCount();
   Node* control = NodeProperties::GetControlInput(effect_phi, 0);
-  TRACE("control: %s#%d\n", control->op()->mnemonic(), control->id());
+  TRACE("control: %s\n", AsString(control).c_str());
   bool is_loop = control->opcode() == IrOpcode::kLoop;
   buffer_.reserve(arity + 1);
 
   State first_input = table_.Get(NodeProperties::GetEffectInput(effect_phi, 0));
   State result = first_input;
-  for (std::pair<Variable, Node*> var_value : first_input) {
-    if (Node* value = var_value.second) {
+  for (std::pair<Variable, FieldState> var_value : first_input) {
+    if (FieldState value = var_value.second) {
       Variable var = var_value.first;
       TRACE("var %i:\n", var.id_);
       buffer_.clear();
-      buffer_.push_back(value);
+      buffer_.push_back(value.node);
+      MachineType machine_type = value.machine_type;
       bool identical_inputs = true;
       int num_defined_inputs = 1;
-      TRACE("  input 0: %s#%d\n", value->op()->mnemonic(), value->id());
+      TRACE("  input 0: %s\n", AsString(value.node).c_str());
       for (int i = 1; i < arity; ++i) {
-        Node* next_value =
+        FieldState next_value =
             table_.Get(NodeProperties::GetEffectInput(effect_phi, i)).Get(var);
         if (next_value != value) identical_inputs = false;
-        if (next_value != nullptr) {
+        if (next_value.node != nullptr) {
           num_defined_inputs++;
-          TRACE("  input %i: %s#%d\n", i, next_value->op()->mnemonic(),
-                next_value->id());
+          TRACE("  input %i: %s\n", i, AsString(next_value.node).c_str());
         } else {
           TRACE("  input %i: nullptr\n", i);
         }
-        buffer_.push_back(next_value);
+        buffer_.push_back(next_value.node);
+        if (next_value && next_value.machine_type != machine_type)
+          machine_type = MachineType::None();
       }
 
-      Node* old_value = table_.Get(effect_phi).Get(var);
+      Node* old_value = table_.Get(effect_phi).Get(var).node;
       if (old_value) {
-        TRACE("  old: %s#%d\n", old_value->op()->mnemonic(), old_value->id());
+        TRACE("  old: %s\n", AsString(old_value).c_str());
       } else {
         TRACE("  old: nullptr\n");
       }
@@ -445,23 +558,23 @@ VariableTracker::State VariableTracker::MergeInputs(Node* effect_phi) {
           // This change cannot affect the rest of the reducer, so there is no
           // need to trigger additional revisitations.
         }
-        result.Set(var, old_value);
+        result.Set(var, old_value, machine_type);
       } else {
         if (num_defined_inputs == 1 && is_loop) {
           // For loop effect phis, the variable initialization dominates iff it
           // dominates the first input.
           DCHECK_EQ(2, arity);
-          DCHECK_EQ(value, buffer_[0]);
-          result.Set(var, value);
+          DCHECK_EQ(value.node, buffer_[0]);
+          result.Set(var, value.node, machine_type);
         } else if (num_defined_inputs < arity) {
           // If the variable is undefined on some input of this non-loop effect
           // phi, then its initialization does not dominate this point.
-          result.Set(var, nullptr);
+          result.Set(var, nullptr, MachineType::None());
         } else {
           DCHECK_EQ(num_defined_inputs, arity);
           // We only create a phi if the values are different.
           if (identical_inputs) {
-            result.Set(var, value);
+            result.Set(var, value.node, machine_type);
           } else {
             TRACE("Creating new phi\n");
             buffer_.push_back(control);
@@ -473,14 +586,13 @@ VariableTracker::State VariableTracker::MergeInputs(Node* effect_phi) {
             // probably do it afterwards.
             NodeProperties::SetType(phi, Type::Any());
             reducer_->AddRoot(phi);
-            result.Set(var, phi);
+            result.Set(var, phi, machine_type);
           }
         }
       }
 #ifdef DEBUG
-      if (Node* result_node = result.Get(var)) {
-        TRACE("  result: %s#%d\n", result_node->op()->mnemonic(),
-              result_node->id());
+      if (Node* result_node = result.Get(var).node) {
+        TRACE("  result: %s\n", AsString(result_node).c_str());
       } else {
         TRACE("  result: nullptr\n");
       }
@@ -548,10 +660,10 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
       if (!size.HasValue()) break;
       int size_int = static_cast<int>(size.Value());
       if (size_int != size.Value()) break;
-      if (const VirtualObject* vobject = current->InitVirtualObject(size_int)) {
+      if (VirtualObject* vobject = current->InitVirtualObject(size_int)) {
         // Initialize with dead nodes as a sentinel for uninitialized memory.
         for (Variable field : *vobject) {
-          current->Set(field, jsgraph->Dead());
+          current->Set(field, jsgraph->Dead(), MachineType::None());
         }
       }
       break;
@@ -562,15 +674,14 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
     case IrOpcode::kStoreField: {
       Node* object = current->ValueInput(0);
       Node* value = current->ValueInput(1);
-      const VirtualObject* vobject = current->GetVirtualObject(object);
+      VirtualObject* vobject = current->GetVirtualObject(object);
       Variable var;
-      if (vobject && !vobject->HasEscaped() &&
-          vobject->FieldAt(OffsetOfFieldAccess(op)).To(&var)) {
-        current->Set(var, value);
+      if (vobject && vobject->FieldAt(OffsetOfFieldAccess(op)).To(&var)) {
+        current->Set(var, value, FieldAccessOf(op).machine_type);
         current->MarkForDeletion();
       } else {
-        current->SetEscaped(object);
-        current->SetEscaped(value);
+        current->RequestMaterialization(object);
+        current->RequestMaterialization(value);
       }
       break;
     }
@@ -578,47 +689,44 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
       Node* object = current->ValueInput(0);
       Node* index = current->ValueInput(1);
       Node* value = current->ValueInput(2);
-      const VirtualObject* vobject = current->GetVirtualObject(object);
+      VirtualObject* vobject = current->GetVirtualObject(object);
       int offset;
       Variable var;
-      if (vobject && !vobject->HasEscaped() &&
-          OffsetOfElementsAccess(op, index).To(&offset) &&
+      if (vobject && OffsetOfElementsAccess(op, index).To(&offset) &&
           vobject->FieldAt(offset).To(&var)) {
-        current->Set(var, value);
+        current->Set(var, value, ElementAccessOf(op).machine_type);
         current->MarkForDeletion();
       } else {
-        current->SetEscaped(value);
-        current->SetEscaped(object);
+        current->RequestMaterialization(value);
+        current->RequestMaterialization(object);
       }
       break;
     }
     case IrOpcode::kLoadField: {
       Node* object = current->ValueInput(0);
-      const VirtualObject* vobject = current->GetVirtualObject(object);
+      VirtualObject* vobject = current->GetVirtualObject(object);
       Variable var;
-      Node* value;
-      if (vobject && !vobject->HasEscaped() &&
-          vobject->FieldAt(OffsetOfFieldAccess(op)).To(&var) &&
+      FieldState value;
+      if (vobject && vobject->FieldAt(OffsetOfFieldAccess(op)).To(&var) &&
           current->Get(var).To(&value)) {
-        current->SetReplacement(value);
+        current->SetReplacement(value.node);
       } else {
-        current->SetEscaped(object);
+        current->RequestMaterialization(object);
       }
       break;
     }
     case IrOpcode::kLoadElement: {
       Node* object = current->ValueInput(0);
       Node* index = current->ValueInput(1);
-      const VirtualObject* vobject = current->GetVirtualObject(object);
+      VirtualObject* vobject = current->GetVirtualObject(object);
       int offset;
       Variable var;
-      Node* value;
-      if (vobject && !vobject->HasEscaped() &&
-          OffsetOfElementsAccess(op, index).To(&offset) &&
+      FieldState value;
+      if (vobject && OffsetOfElementsAccess(op, index).To(&offset) &&
           vobject->FieldAt(offset).To(&var) && current->Get(var).To(&value)) {
-        current->SetReplacement(value);
+        current->SetReplacement(value.node);
       } else {
-        current->SetEscaped(object);
+        current->RequestMaterialization(object);
       }
       break;
     }
@@ -631,17 +739,16 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
     case IrOpcode::kReferenceEqual: {
       Node* left = current->ValueInput(0);
       Node* right = current->ValueInput(1);
-      const VirtualObject* left_object = current->GetVirtualObject(left);
-      const VirtualObject* right_object = current->GetVirtualObject(right);
+      VirtualObject* left_object = current->GetVirtualObject(left);
+      VirtualObject* right_object = current->GetVirtualObject(right);
       Node* replacement = nullptr;
-      if (left_object && !left_object->HasEscaped()) {
-        if (right_object && !right_object->HasEscaped() &&
-            left_object->id() == right_object->id()) {
+      if (left_object) {
+        if (right_object && left_object->id() == right_object->id()) {
           replacement = jsgraph->TrueConstant();
         } else {
           replacement = jsgraph->FalseConstant();
         }
-      } else if (right_object && !right_object->HasEscaped()) {
+      } else if (right_object) {
         replacement = jsgraph->FalseConstant();
       }
       if (replacement) {
@@ -655,8 +762,8 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
             !NodeProperties::GetType(right)->IsNone()) {
           current->SetReplacement(replacement);
         } else {
-          current->SetEscaped(left);
-          current->SetEscaped(right);
+          current->RequestMaterialization(left);
+          current->RequestMaterialization(right);
         }
       }
       break;
@@ -664,14 +771,13 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
     case IrOpcode::kCheckMaps: {
       CheckMapsParameters params = CheckMapsParametersOf(op);
       Node* checked = current->ValueInput(0);
-      const VirtualObject* vobject = current->GetVirtualObject(checked);
+      VirtualObject* vobject = current->GetVirtualObject(checked);
       Variable map_field;
-      Node* map;
-      if (vobject && !vobject->HasEscaped() &&
-          vobject->FieldAt(HeapObject::kMapOffset).To(&map_field) &&
-          current->Get(map_field).To(&map)) {
-        if (map) {
-          Type* const map_type = NodeProperties::GetType(map);
+      FieldState map_value;
+      if (vobject && vobject->FieldAt(HeapObject::kMapOffset).To(&map_field) &&
+          current->Get(map_field).To(&map_value)) {
+        if (map_value.node) {
+          Type* const map_type = NodeProperties::GetType(map_value.node);
           if (map_type->IsHeapConstant() &&
               params.maps().contains(
                   bit_cast<Handle<Map>>(map_type->AsHeapConstant()->Value()))) {
@@ -684,20 +790,19 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
           break;
         }
       }
-      current->SetEscaped(checked);
+      current->RequestMaterialization(checked);
       break;
     }
     case IrOpcode::kCompareMaps: {
       Node* object = current->ValueInput(0);
-      const VirtualObject* vobject = current->GetVirtualObject(object);
+      VirtualObject* vobject = current->GetVirtualObject(object);
       Variable map_field;
-      Node* object_map;
-      if (vobject && !vobject->HasEscaped() &&
-          vobject->FieldAt(HeapObject::kMapOffset).To(&map_field) &&
-          current->Get(map_field).To(&object_map)) {
-        if (object_map) {
+      FieldState map_value;
+      if (vobject && vobject->FieldAt(HeapObject::kMapOffset).To(&map_field) &&
+          current->Get(map_field).To(&map_value)) {
+        if (map_value.node) {
           current->SetReplacement(LowerCompareMapsWithoutLoad(
-              object_map, CompareMapsParametersOf(op).maps(), jsgraph));
+              map_value.node, CompareMapsParametersOf(op).maps(), jsgraph));
           break;
         } else {
           // If the variable has no value, we have not reached the fixed-point
@@ -705,7 +810,7 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
           break;
         }
       }
-      current->SetEscaped(object);
+      current->RequestMaterialization(object);
       break;
     }
     case IrOpcode::kCheckHeapObject: {
@@ -717,15 +822,14 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
           current->SetReplacement(checked);
           break;
         default:
-          current->SetEscaped(checked);
+          current->RequestMaterialization(checked);
           break;
       }
       break;
     }
     case IrOpcode::kMapGuard: {
       Node* object = current->ValueInput(0);
-      const VirtualObject* vobject = current->GetVirtualObject(object);
-      if (vobject && !vobject->HasEscaped()) {
+      if (current->GetVirtualObject(object)) {
         current->MarkForDeletion();
       }
       break;
@@ -739,10 +843,10 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
       int value_input_count = op->ValueInputCount();
       for (int i = 0; i < value_input_count; ++i) {
         Node* input = current->ValueInput(i);
-        current->SetEscaped(input);
+        current->RequestMaterialization(input);
       }
       if (OperatorProperties::HasContextInput(op)) {
-        current->SetEscaped(current->ContextInput());
+        current->RequestMaterialization(current->ContextInput());
       }
       break;
     }
@@ -771,26 +875,72 @@ Node* EscapeAnalysisResult::GetReplacementOf(Node* node) {
   return tracker_->GetReplacementOf(node);
 }
 
-Node* EscapeAnalysisResult::GetVirtualObjectField(const VirtualObject* vobject,
-                                                  int field, Node* effect) {
-  return tracker_->variable_states_.Get(vobject->FieldAt(field).FromJust(),
+Materialization EscapeAnalysisResult::MaterializationOf(VirtualObject* vobject,
+                                                        Node* location) {
+  return tracker_->materialized_.Get(location).Get(vobject);
+}
+
+std::vector<VirtualObject*> EscapeAnalysisResult::MaterializedOnEffectEdge(
+    Node* node, int effect_input) {
+  Node* predecessor = OriginalEffectInput(node, effect_input);
+  std::vector<VirtualObject*> result;
+  for (const std::tuple<VirtualObject*, Materialization, Materialization>& t :
+       tracker_->materialized_.Get(predecessor)
+           .Zip(tracker_->materialized_.Get(node))) {
+    VirtualObject* vobject = std::get<0>(t);
+    Materialization before = std::get<1>(t);
+    Materialization after = std::get<2>(t);
+    Node* location;
+    if (before == Materialization::Dematerialized() &&
+        after.IsMaterialized(&location)) {
+      DCHECK_EQ(location, node);
+      result.push_back(vobject);
+    }
+  }
+  return result;
+}
+
+Node* EscapeAnalysisResult::OriginalEffectInput(Node* node, int effect_input) {
+  auto it =
+      tracker_->original_effect_input_.find(std::make_pair(node, effect_input));
+  if (it != tracker_->original_effect_input_.end()) {
+    return it->second;
+  }
+  return nullptr;
+}
+
+FieldState EscapeAnalysisResult::GetVirtualObjectField(VirtualObject* vobject,
+                                                       int offset,
+                                                       Node* effect) {
+  return tracker_->variable_states_.Get(vobject->FieldAt(offset).FromJust(),
                                         effect);
 }
 
-const VirtualObject* EscapeAnalysisResult::GetVirtualObject(Node* node) {
+VirtualObject* EscapeAnalysisResult::GetVirtualObject(Node* node) {
   return tracker_->virtual_objects_.Get(node);
 }
 
-VirtualObject::VirtualObject(VariableTracker* var_states, VirtualObject::Id id,
-                             int size)
-    : Dependable(var_states->zone()), id_(id), fields_(var_states->zone()) {
-  DCHECK_EQ(0, size % kPointerSize);
-  TRACE("Creating VirtualObject id:%d size:%d\n", id, size);
-  int num_fields = size / kPointerSize;
-  fields_.reserve(num_fields);
-  for (int i = 0; i < num_fields; ++i) {
-    fields_.push_back(var_states->NewVariable());
+template <class F>
+static ZoneVector<decltype(std::declval<F>()())> tabulate(Zone* zone, int size,
+                                                          F f) {
+  using T = decltype(std::declval<F>()());
+  ZoneVector<T> result(zone);
+  result.reserve(size);
+  for (int i = 0; i < size; ++i) {
+    result.push_back(f());
   }
+  return result;
+}
+
+VirtualObject::VirtualObject(VariableTracker* var_states, Node* allocation,
+                             VirtualObject::Id id, int size)
+    : allocation_(allocation),
+      id_(id),
+      fields_(tabulate(var_states->zone(), size / kPointerSize,
+                       [&]() { return var_states->NewVariable(); })) {
+  DCHECK_EQ(0, size % kPointerSize);
+  DCHECK_EQ(IrOpcode::kAllocate, allocation->opcode());
+  TRACE("Creating VirtualObject id:%d size:%d\n", id, size);
 }
 
 #undef TRACE
