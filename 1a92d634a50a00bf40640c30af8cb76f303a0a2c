@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f17087f_9b6e4dee",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T10:58:01Z",
+      "side": 1,
+      "message": "Would it be easier to test {bytes_needed() !\u003d section_buffer-\u003epayload_length()} here?",
+      "range": {
+        "startLine": 388,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 34
+      },
+      "revId": "1a92d634a50a00bf40640c30af8cb76f303a0a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
