@@ -297,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "8165aa31_322ce0de",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-20T16:50:42Z",
+      "side": 1,
+      "message": "You\u0027re right, we can just use separate outcomes and we don\u0027t have to update anything since we don\u0027t have multiple flags anywhere right now. I\u0027m removing split.",
+      "parentUuid": "21d6d191_516d0e4d",
+      "revId": "c19ff43a956d906d91df009a02ff633986ae3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "768e3dab_8554494a",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 9
