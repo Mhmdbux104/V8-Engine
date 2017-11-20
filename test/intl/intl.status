@@ -30,9 +30,4 @@
   # TODO(jochen): The following test is flaky.
   'overrides/caching': [PASS, FAIL],
 }],  # ALWAYS
-
-['variant == wasm_traps', {
-  '*': [SKIP],
-}],  # variant == wasm_traps
-
 ]

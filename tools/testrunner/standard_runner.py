@@ -37,7 +37,7 @@ MORE_VARIANTS = [
   "stress_incremental_marking",
   "nooptimization",
   "stress_background_compile",
-  "wasm_traps",
+  "wasm_staging",
 ]
 
 EXHAUSTIVE_VARIANTS = MORE_VARIANTS + VARIANTS

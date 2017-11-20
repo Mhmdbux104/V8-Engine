@@ -15,7 +15,7 @@ ALL_VARIANT_FLAGS = {
   # https://chromium-review.googlesource.com/c/452620/ for more discussion.
   "nooptimization": [["--noopt"]],
   "stress_background_compile": [["--background-compile", "--stress-background-compile"]],
-  "wasm_traps": [["--wasm_trap_handler", "--invoke-weak-callbacks"]],
+  "wasm_staging": [["--wasm-trap-handler", "--invoke-weak-callbacks", "--liftoff"]],
 }
 
 # FAST_VARIANTS implies no --always-opt.
@@ -31,8 +31,9 @@ FAST_VARIANT_FLAGS = {
   # https://chromium-review.googlesource.com/c/452620/ for more discussion.
   "nooptimization": [["--noopt"]],
   "stress_background_compile": [["--background-compile", "--stress-background-compile"]],
-  "wasm_traps": [["--wasm_trap_handler", "--invoke-weak-callbacks"]],
+  "wasm_staging": [["--wasm-trap-handler", "--invoke-weak-callbacks", "--liftoff"]],
 }
 
 ALL_VARIANTS = set(["default", "future", "stress", "stress_incremental_marking",
-                    "nooptimization", "stress_background_compile", "wasm_traps"])
+                    "nooptimization", "stress_background_compile",
+                    "wasm_staging"])
