@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1edf2e80_b38ac94c",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-20T15:40:34Z",
+      "side": 1,
+      "message": "Nit: we usually don\u0027t have dots at the end of these messages.",
+      "range": {
+        "startLine": 322,
+        "startChar": 43,
+        "endLine": 322,
+        "endChar": 44
+      },
+      "revId": "18da46d0995be84dc3bfd7d021eb0c4e2790ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
