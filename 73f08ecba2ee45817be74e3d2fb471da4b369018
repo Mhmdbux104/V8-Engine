@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644d3f7_fb6eefa1",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-20T19:35:44Z",
+      "side": 1,
+      "message": "Please add a cctest that exercises that the entire graph gets reset (or point me at an existing one if I\u0027m missing it).",
+      "revId": "73f08ecba2ee45817be74e3d2fb471da4b369018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c7cca8_7edead8a",
+        "filename": "src/objects/module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-20T19:35:44Z",
+      "side": 1,
+      "message": "Please add comments for these two methods, \"reset\" could have a lot of meanings.",
+      "revId": "73f08ecba2ee45817be74e3d2fb471da4b369018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
