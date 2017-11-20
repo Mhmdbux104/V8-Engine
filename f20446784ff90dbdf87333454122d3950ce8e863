@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f1e173c_01357f60",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7987,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-20T18:49:22Z",
+      "side": 1,
+      "message": "We know statically for every call site of this helper whether we store a JSFunction or something else. How about having separate helpers with proper CSA_ASSERTs inside instead of dynamically dispatching and inlining dead code into uses? I.e.\n\n- CreateWeakCellInFeedbackVector\n- CreateWeakCellInFeedbackVectorForJSFunction",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53e4606b_e98c62a1",
         "filename": "src/compiler/access-builder.cc",
         "patchSetId": 13
@@ -19,6 +36,58 @@
     },
     {
       "key": {
+        "uuid": "c58f6afe_8dda0b81",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-20T18:49:22Z",
+      "side": 1,
+      "message": "Yes, this should be kPointerWriteBarrier.",
+      "parentUuid": "53e4606b_e98c62a1",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d799949_6009f25d",
+        "filename": "src/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-20T18:49:22Z",
+      "side": 1,
+      "message": "Again, how about putting this onto JSFunction class, like we do for the same functionality in Map?",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60e6213_3a344352",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-20T18:49:22Z",
+      "side": 1,
+      "message": "Nit: Change the type to WeakCell.",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec01a674_f3cd6522",
         "filename": "test/mjsunit/jsfunction-weak-cell-turbofan.js",
         "patchSetId": 13
@@ -30,6 +99,30 @@
       "writtenOn": "2017-11-20T16:48:08Z",
       "side": 1,
       "message": "I would be nice if we could use %OptimizeOsr() here to reduce the number of iterations.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401b3080_c8ec8a55",
+        "filename": "test/mjsunit/jsfunction-weak-cell-turbofan.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-11-20T18:49:22Z",
+      "side": 1,
+      "message": "This depends on pretenuring the literal, so it needs warmup for the GC anyways. Let\u0027s try this one first and see if that causes problems on the bots.",
+      "parentUuid": "ec01a674_f3cd6522",
       "range": {
         "startLine": 10,
         "startChar": 20,
