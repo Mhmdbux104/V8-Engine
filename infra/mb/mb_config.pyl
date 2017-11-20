@@ -221,7 +221,7 @@
       'v8_win_rel_ng': 'gn_release_x86_trybot',
       'v8_win_nosnap_shared_rel_ng':
         'gn_release_x86_no_snap_shared_minimal_symbols',
-      # TODO(machenbach): Rename bot to msvc.
+      'v8_win64_asan_rel_ng': 'gn_release_x64_asan_no_lsan',
       'v8_win64_msvc_compile_rel': 'gn_release_x64_msvc',
       'v8_win64_dbg': 'gn_debug_x64_minimal_symbols',
       'v8_win64_rel_ng': 'gn_release_x64_trybot',
@@ -399,7 +399,7 @@
       'gn', 'release_bot', 'x64', 'asan', 'bb', 'coverage', 'lsan',
       'minimal_symbols', 'swarming'],
     'gn_release_x64_asan_no_lsan': [
-      'gn', 'release_bot', 'x64', 'asan', 'swarming'],
+      'gn', 'release_bot', 'x64', 'asan', 'clang', 'swarming'],
     'gn_release_x64_asan_no_lsan_edge_verify_heap': [
       'gn', 'release_bot', 'x64', 'asan', 'edge', 'swarming',
       'v8_verify_heap'],
