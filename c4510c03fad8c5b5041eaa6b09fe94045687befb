@@ -22,6 +22,30 @@
       "revId": "c4510c03fad8c5b5041eaa6b09fe94045687befb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878e3178_056f5f53",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-20T15:53:30Z",
+      "side": 1,
+      "message": "-\u003e offline discussion, rewrote this CL as discussed...",
+      "parentUuid": "cbc2daf1_040fc574",
+      "range": {
+        "startLine": 643,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 32
+      },
+      "revId": "c4510c03fad8c5b5041eaa6b09fe94045687befb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
