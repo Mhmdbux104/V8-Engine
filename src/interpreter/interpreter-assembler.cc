@@ -640,9 +640,9 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
       BIND(&loop);
       {
         Label if_boundfunction(this), if_function(this);
-        Node* target = var_target.value();
-        CSA_ASSERT(this, TaggedIsNotSmi(target));
-        Node* target_instance_type = LoadInstanceType(target);
+        Node* target_inside_loop = var_target.value();
+        CSA_ASSERT(this, TaggedIsNotSmi(target_inside_loop));
+        Node* target_instance_type = LoadInstanceType(target_inside_loop);
         GotoIf(InstanceTypeEqual(target_instance_type, JS_BOUND_FUNCTION_TYPE),
                &if_boundfunction);
         Branch(InstanceTypeEqual(target_instance_type, JS_FUNCTION_TYPE),
@@ -653,7 +653,7 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
           // Check that the JSFunction {target} is in the current native
           // context.
           Node* target_context =
-              LoadObjectField(target, JSFunction::kContextOffset);
+              LoadObjectField(target_inside_loop, JSFunction::kContextOffset);
           Node* target_native_context = LoadNativeContext(target_context);
           Branch(WordEqual(LoadNativeContext(context), target_native_context),
                  &done_loop, &mark_megamorphic);
@@ -663,7 +663,7 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
         {
           // Continue with the [[BoundTargetFunction]] of {target}.
           var_target.Bind(LoadObjectField(
-              target, JSBoundFunction::kBoundTargetFunctionOffset));
+              target_inside_loop, JSBoundFunction::kBoundTargetFunctionOffset));
           Goto(&loop);
         }
       }
