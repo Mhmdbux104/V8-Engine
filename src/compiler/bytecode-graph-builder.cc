@@ -2240,47 +2240,48 @@ void BytecodeGraphBuilder::VisitShiftRightLogicalSmi() {
 
 void BytecodeGraphBuilder::VisitInc() {
   PrepareEagerCheckpoint();
-  // Note: Use subtract -1 here instead of add 1 to ensure we always convert to
-  // a number, not a string.
-  Node* left = environment()->LookupAccumulator();
-  Node* right = jsgraph()->Constant(-1);
-  const Operator* op = javascript()->Subtract();
 
   FeedbackSlot slot = feedback_vector()->ToSlot(
       bytecode_iterator().GetIndexOperand(kCountOperationHintIndex));
-  JSTypeHintLowering::LoweringResult lowering =
-      TryBuildSimplifiedBinaryOp(op, left, right, slot);
-  if (lowering.IsExit()) return;
+  Node* operand = environment()->LookupAccumulator();
 
+  // Lower to a speculative addition of 1 if we have some kind of Number
+  // feedback.
+  BinaryOperationHint hint = BinaryOperationHint::kAny;  // Dummy.
+  JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedBinaryOp(
+      javascript()->Add(hint), operand, jsgraph()->OneConstant(), slot);
+  if (lowering.IsExit()) return;
   Node* node = nullptr;
   if (lowering.IsSideEffectFree()) {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = NewNode(op, left, right);
+    node = NewNode(javascript()->Increment(), operand);
   }
+
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitDec() {
   PrepareEagerCheckpoint();
-  Node* left = environment()->LookupAccumulator();
-  Node* right = jsgraph()->OneConstant();
-  const Operator* op = javascript()->Subtract();
 
   FeedbackSlot slot = feedback_vector()->ToSlot(
       bytecode_iterator().GetIndexOperand(kCountOperationHintIndex));
-  JSTypeHintLowering::LoweringResult lowering =
-      TryBuildSimplifiedBinaryOp(op, left, right, slot);
-  if (lowering.IsExit()) return;
+  Node* operand = environment()->LookupAccumulator();
 
+  // Lower to a speculative subtraction of 1 if we have some kind of Number
+  // feedback.
+  JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedBinaryOp(
+      javascript()->Subtract(), operand, jsgraph()->OneConstant(), slot);
+  if (lowering.IsExit()) return;
   Node* node = nullptr;
   if (lowering.IsSideEffectFree()) {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = NewNode(op, left, right);
+    node = NewNode(javascript()->Decrement(), operand);
   }
+
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
