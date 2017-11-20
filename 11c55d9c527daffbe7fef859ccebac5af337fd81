@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5e6eb66_e51a99a0",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-20T19:07:33Z",
+      "side": 0,
+      "message": "Does it mean that V8 internally will return scopes for bound function? Or it would be empty for foo.bind(..) ?",
+      "revId": "11c55d9c527daffbe7fef859ccebac5af337fd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
