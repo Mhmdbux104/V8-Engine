@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78992a7b_651665de",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-20T16:24:27Z",
+      "side": 1,
+      "message": "The negation needs to be added to single_threaded_gc below. I would still be fine with keeping it under concurrent sweeping.",
+      "range": {
+        "startLine": 638,
+        "startChar": 12,
+        "endLine": 638,
+        "endChar": 43
+      },
+      "revId": "a86856e002d637286f7e86731b3bb8b2a83ad83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821ce8c5_9bc8847e",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-20T16:24:27Z",
+      "side": 1,
+      "message": "I assume that this is the only other change.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "a86856e002d637286f7e86731b3bb8b2a83ad83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
