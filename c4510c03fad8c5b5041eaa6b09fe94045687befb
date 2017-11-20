@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbc2daf1_040fc574",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-20T14:31:00Z",
+      "side": 1,
+      "message": "nit - how about just inlining var_target.value() where it\u0027s needed instead of having this variable at all?",
+      "range": {
+        "startLine": 643,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 32
+      },
+      "revId": "c4510c03fad8c5b5041eaa6b09fe94045687befb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
