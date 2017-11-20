@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe33abd2_6584dc1c",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-11-20T12:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cebf5b34_2ad34c33",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 41
+      },
+      "revId": "5a6be869b67fd627fd31f0ad4055b0c9a1b40c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a0d999_1f61a68d",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 1
@@ -41,6 +65,53 @@
         "startChar": 7,
         "endLine": 248,
         "endChar": 30
+      },
+      "revId": "5a6be869b67fd627fd31f0ad4055b0c9a1b40c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d79a569_e0102d59",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-11-20T12:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0a0d999_1f61a68d",
+      "range": {
+        "startLine": 248,
+        "startChar": 7,
+        "endLine": 248,
+        "endChar": 30
+      },
+      "revId": "5a6be869b67fd627fd31f0ad4055b0c9a1b40c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50fdb477_e2b8834e",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-11-20T12:16:51Z",
+      "side": 1,
+      "message": "Changed to CHECK that the use is live.",
+      "range": {
+        "startLine": 290,
+        "startChar": 16,
+        "endLine": 290,
+        "endChar": 22
       },
       "revId": "5a6be869b67fd627fd31f0ad4055b0c9a1b40c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
