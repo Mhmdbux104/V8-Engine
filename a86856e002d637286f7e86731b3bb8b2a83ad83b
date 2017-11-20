@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "611f3763_b5296976",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-20T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78992a7b_651665de",
+      "range": {
+        "startLine": 638,
+        "startChar": 12,
+        "endLine": 638,
+        "endChar": 43
+      },
+      "revId": "a86856e002d637286f7e86731b3bb8b2a83ad83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "821ce8c5_9bc8847e",
         "filename": "src/heap/array-buffer-collector.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a86856e002d637286f7e86731b3bb8b2a83ad83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b205e93_bbb42cea",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-20T16:51:39Z",
+      "side": 1,
+      "message": "Yep. See diff between patchset 4 \u0026 3",
+      "parentUuid": "821ce8c5_9bc8847e",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "a86856e002d637286f7e86731b3bb8b2a83ad83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
