@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4263e9b0_bd04206e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-20T13:02:19Z",
+      "side": 1,
+      "message": "Unless I am missing something, this assumes that TryBuildSimplifiedBinaryOp does not do anything smart for strings? That would be quite fragile...",
+      "range": {
+        "startLine": 2252,
+        "startChar": 6,
+        "endLine": 2252,
+        "endChar": 64
+      },
+      "revId": "06b026f6385d41adf907b99c8fd82eed8ef7edb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5a6e0c_ab47846b",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-20T13:02:19Z",
+      "side": 1,
+      "message": "Could we be more explicit about the NumberAdd? I am worried that the string add could creep in somewhere here.",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 465,
+        "endChar": 59
+      },
+      "revId": "06b026f6385d41adf907b99c8fd82eed8ef7edb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
