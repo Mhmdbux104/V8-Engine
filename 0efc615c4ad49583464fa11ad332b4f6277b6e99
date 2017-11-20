@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c910850_9b044aae",
+        "filename": "test/cctest/test-global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-20T14:10:00Z",
+      "side": 0,
+      "message": "This test doesn\u0027t work anymore in the absence of MarkIndependent() (which was previously there).\n\nAny object with a property (that is needed for this test; line 377 ) will always be active and thus kept alive on Scavenge.",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 41
+      },
+      "revId": "0efc615c4ad49583464fa11ad332b4f6277b6e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

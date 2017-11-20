@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec07c4d_ba5a13d9",
+        "filename": "test/cctest/test-global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-20T14:10:00Z",
+      "side": 1,
+      "message": "This is the scenario required by wasm.",
+      "range": {
+        "startLine": 407,
+        "startChar": 5,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "e557774e20dd2a55c904ee610925416044cbe0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
