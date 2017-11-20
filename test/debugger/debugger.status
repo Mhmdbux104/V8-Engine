@@ -72,11 +72,6 @@
 }],  # 'gc_stress == True'
 
 ##############################################################################
-['variant == wasm_traps', {
-  '*': [SKIP],
-}],  # variant == wasm_traps
-
-##############################################################################
 ['arch == arm and not simulator_run', {
   # Too slow on chromebooks.
   'debug/ignition/debug-step-prefix-bytecodes': [SKIP],

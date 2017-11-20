@@ -19,9 +19,4 @@
   'debugger/set-blackbox-patterns': [SKIP],
 }],  # variant != default
 
-##############################################################################
-['variant == wasm_traps', {
-  '*': [SKIP],
-}],  # variant == wasm_traps
-
 ]
