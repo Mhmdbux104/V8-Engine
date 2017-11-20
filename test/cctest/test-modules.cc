@@ -82,10 +82,7 @@ TEST(ModuleInstantiationFailures) {
               .IsNothing());
     CHECK(inner_try_catch.HasCaught());
     CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-    CHECK_EQ(Module::kErrored, module->GetStatus());
-    Local<Value> exception = module->GetException();
-    CHECK(exception->StrictEquals(v8_str("boom")));
-    // TODO(neis): Check object identity.
+    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
   }
 
   // Start over again...
@@ -100,9 +97,7 @@ TEST(ModuleInstantiationFailures) {
             .IsNothing());
     CHECK(inner_try_catch.HasCaught());
     CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("booom")));
-    CHECK_EQ(Module::kErrored, module->GetStatus());
-    Local<Value> exception = module->GetException();
-    CHECK(exception->StrictEquals(v8_str("booom")));
+    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
   }
 
   CHECK(!try_catch.HasCaught());
