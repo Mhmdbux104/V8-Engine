@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef19e1b_c0db25d0",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-20T19:31:08Z",
+      "side": 1,
+      "message": "This might work but is strange - Register is a general purpose register, not an XMMRegister, and you\u0027re changing one into the other. It would be better to do this:\n\nif (instr-\u003eOutputAt(0).Equals(instr-\u003eInputAt(0))) { ...\n\nAlternately, you could define is_reg for XMM registers. Is the implementation the same?\n\nWhatever you do, you should probably do the same thing for I32x4Neg and I8x16Neg.",
+      "range": {
+        "startLine": 2227,
+        "startChar": 0,
+        "endLine": 2227,
+        "endChar": 54
+      },
+      "revId": "f0898b33e05876a1fed251a2fa0baa92a4398414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef293c04_119ae0f0",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-20T19:31:08Z",
+      "side": 1,
+      "message": "When dst and src0 must be the same (i.e. all SSE binops using DefineSameAsFirst) it might be a good idea to DCHECK here:\n\nDCHECK_EQ(i.OutputSimdRegister(), i.InputSimdRegister(0));",
+      "range": {
+        "startLine": 2353,
+        "startChar": 0,
+        "endLine": 2353,
+        "endChar": 63
+      },
+      "revId": "f0898b33e05876a1fed251a2fa0baa92a4398414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
