@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aaae0e0d_bec1b222",
+        "filename": "src/assembler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-21T16:04:48Z",
+      "side": 1,
+      "message": "on it.",
+      "parentUuid": "92629406_5c588e7a",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc976f7d_5abcb7cb",
         "filename": "src/compiler.h",
         "patchSetId": 104
@@ -30,6 +48,24 @@
       "writtenOn": "2017-11-21T13:05:14Z",
       "side": 1,
       "message": "Somehow I didn\u0027t notice this before. This punches a hole in an abstraction barrier between the compiler and the rest of the system. The CodeGenerator should not be needed outside the compiler directory.",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e45885_b4d16aa4",
+        "filename": "src/compiler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-21T16:04:48Z",
+      "side": 1,
+      "message": "This is consumed from src/compiler/wasm-compiler.cc. I\u0027m probably missing something, but the rest of the system can\u0027t include compiler/* because of DEPS.\n\nThe way this scenario works for Code objects is through CompilationJob, in pipeline.cc, which is currently employed for both non-wasm cases and wasm cases. If we didn\u0027t want to expose the code generator in compiler.h, we could:\n\n- make CompilationJob modal, in that it exposes members that work are valid when WasmCode is compiled, and members that are valid only when Code is compiled. That\u0027s difficult to read, understand, and maintain.\n- the above but through inheritance; that\u0027s still odd because now the non-wasm members are dangling there uselessly for the wasm case\n- a richer inheritance model (now both wasm and non-wasm have to cast to get their payload)\n- introduce some intermediate abstraction\n(probably some other options)\n\nI think these are all non-trivial solutions. Factor in that we also want to avoid using the testing pipeline when compiling wasm-to-{js|wasm} wrappers, and the interpreter stubs; and I\u0027m not sure how Liftoff fits in either; so all together, I\u0027d propose we analyze this problem and figure out a solution separately.\n\nOr maybe I\u0027m missing it and there is a simple, clean solution? \nWDYT?",
+      "parentUuid": "cc976f7d_5abcb7cb",
       "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
