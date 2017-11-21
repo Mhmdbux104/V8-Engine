@@ -359,6 +359,12 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
   int CurrentBytecodeSize() const;
 
+  Node* CreateWeakCell(Node* value);
+
+  // This canonicalizes the WeakCell in JSFunction.
+  Node* CreateWeakCellInFeedbackVector(Node* feedback_vector, Node* slot,
+                                       Node* value);
+
   OperandScale operand_scale() const { return operand_scale_; }
 
   Bytecode bytecode_;

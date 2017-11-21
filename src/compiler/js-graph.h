@@ -51,6 +51,7 @@ class V8_EXPORT_PRIVATE JSGraph : public NON_EXPORTED_BASE(ZoneObject) {
                            bool builtin_exit_frame = false);
   Node* EmptyFixedArrayConstant();
   Node* EmptyStringConstant();
+  Node* EmptyWeakCellConstant();
   Node* FixedArrayMapConstant();
   Node* PropertyArrayMapConstant();
   Node* FixedDoubleArrayMapConstant();
@@ -200,6 +201,7 @@ class V8_EXPORT_PRIVATE JSGraph : public NON_EXPORTED_BASE(ZoneObject) {
     kSingleDeadTypedStateValues,
     kDead,
     kDeadValue,
+    kEmptyWeakCellConstant,
     kNumCachedNodes  // Must remain last.
   };
 

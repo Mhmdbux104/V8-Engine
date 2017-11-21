@@ -1260,8 +1260,7 @@ Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name) {
                      PropertyCell);
 }
 
-
-Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+Handle<WeakCell> Factory::NewWeakCellRaw(Handle<HeapObject> value) {
   // It is safe to dereference the value because we are embedding it
   // in cell and not inspecting its fields.
   AllowDeferredHandleDereference convert_to_cell;
@@ -1269,6 +1268,13 @@ Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
                      WeakCell);
 }
 
+Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+  if (value->IsJSFunction()) {
+    Handle<JSFunction> function = Handle<JSFunction>::cast(value);
+    return JSFunction::WeakCellForJSFunction(function);
+  }
+  return NewWeakCellRaw(value);
+}
 
 Handle<TransitionArray> Factory::NewTransitionArray(int capacity) {
   CALL_HEAP_FUNCTION(isolate(),
@@ -1508,6 +1514,7 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
   function->initialize_elements();
   function->set_shared(*info);
   function->set_code(info->code());
+  function->set_weak_cell_cache(*empty_weak_cell());
   function->set_context(*context_or_undefined);
   function->set_feedback_vector_cell(*undefined_cell());
   int header_size;

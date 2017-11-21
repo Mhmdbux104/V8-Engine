@@ -714,6 +714,7 @@ void JSBoundFunction::JSBoundFunctionVerify() {
 void JSFunction::JSFunctionVerify() {
   CHECK(IsJSFunction());
   CHECK(code()->IsCode());
+  CHECK(weak_cell_cache()->IsWeakCell());
   CHECK(map()->is_callable());
   if (has_prototype_slot()) {
     VerifyObjectField(kPrototypeOrInitialMapOffset);
@@ -834,6 +835,10 @@ void PropertyCell::PropertyCellVerify() {
 void WeakCell::WeakCellVerify() {
   CHECK(IsWeakCell());
   VerifyObjectField(kValueOffset);
+
+  if (value()->IsJSFunction()) {
+    CHECK_EQ(JSFunction::cast(value())->weak_cell_cache(), this);
+  }
 }
 
 void CodeDataContainer::CodeDataContainerVerify() {

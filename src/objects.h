@@ -4100,14 +4100,20 @@ class JSFunction: public JSObject {
   // ES6 section 19.2.3.5 Function.prototype.toString ( ).
   static Handle<String> ToString(Handle<JSFunction> function);
 
+  // A cached WeakCell containing this JSFunction.
+  DECL_ACCESSORS(weak_cell_cache, WeakCell)
+
+  static inline Handle<WeakCell> WeakCellForJSFunction(
+      Handle<JSFunction> function);
+
 // Layout description.
 #define JS_FUNCTION_FIELDS(V)                              \
   /* Pointer fields. */                                    \
   V(kSharedFunctionInfoOffset, kPointerSize)               \
   V(kContextOffset, kPointerSize)                          \
   V(kFeedbackVectorOffset, kPointerSize)                   \
-  V(kEndOfStrongFieldsOffset, 0)                           \
   V(kCodeOffset, kPointerSize)                             \
+  V(kWeakCellOffset, kPointerSize)                         \
   /* Size of JSFunction object without prototype field. */ \
   V(kSizeWithoutPrototype, 0)                              \
   V(kPrototypeOrInitialMapOffset, kPointerSize)            \

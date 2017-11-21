@@ -668,7 +668,7 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
         }
       }
       BIND(&done_loop);
-      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id), target);
+      CreateWeakCellInFeedbackVector(feedback_vector, slot_id, target);
       ReportFeedbackUpdate(feedback_vector, slot_id, "Call:Initialize");
       Goto(&done);
     }
@@ -875,8 +875,7 @@ Node* InterpreterAssembler::Construct(Node* target, Node* context,
 
       BIND(&create_weak_cell);
       {
-        CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id),
-                                       new_target);
+        CreateWeakCellInFeedbackVector(feedback_vector, slot_id, new_target);
         ReportFeedbackUpdate(feedback_vector, slot_id,
                              "Construct:CreateWeakCell");
         Goto(&construct);
@@ -994,8 +993,7 @@ Node* InterpreterAssembler::ConstructWithSpread(Node* target, Node* context,
       GotoIfNot(WordEqual(LoadNativeContext(context), target_native_context),
                 &mark_megamorphic);
 
-      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id),
-                                     new_target);
+      CreateWeakCellInFeedbackVector(feedback_vector, slot_id, new_target);
       ReportFeedbackUpdate(feedback_vector, slot_id,
                            "ConstructWithSpread:Initialize");
       Goto(&construct);
@@ -1537,6 +1535,60 @@ void InterpreterAssembler::DeserializeLazyAndDispatch() {
                   SmiTag(bytecode), SmiConstant(operand_scale()));
 
   DispatchToBytecodeHandler(target_handler, bytecode_offset);
+}
+
+Node* InterpreterAssembler::CreateWeakCell(Node* value) {
+  Node* size = IntPtrConstant(WeakCell::kSize);
+  Node* cell = Allocate(size, CodeStubAssembler::kPretenured);
+
+  // Initialize the WeakCell.
+  DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
+  StoreMapNoWriteBarrier(cell, Heap::kWeakCellMapRootIndex);
+  StoreObjectField(cell, WeakCell::kValueOffset, value);
+  return cell;
+}
+
+Node* InterpreterAssembler::CreateWeakCellInFeedbackVector(
+    Node* feedback_vector, Node* slot, Node* value) {
+  CSA_SLOW_ASSERT(this, TaggedIsNotSmi(value));
+  CSA_SLOW_ASSERT(this, IsJSReceiver(value));
+
+  Label just_store(this), end(this), is_jsfunction(this);
+
+  VARIABLE(var_cell, MachineRepresentation::kTagged);
+
+  GotoIf(HasInstanceType(value, JS_FUNCTION_TYPE), &is_jsfunction);
+
+  {
+    Node* cell = CreateWeakCell(value);
+    var_cell.Bind(cell);
+    Goto(&just_store);
+  }
+
+  BIND(&is_jsfunction);
+  {
+    // Check if there's already a weak cell in the JSFunction.
+    Node* maybe_cell = LoadObjectField(value, JSFunction::kWeakCellOffset);
+    var_cell.Bind(maybe_cell);
+    GotoIfNot(WordEqual(maybe_cell, EmptyWeakCellConstant()), &just_store);
+
+    {
+      Node* new_cell = CreateWeakCell(value);
+      StoreObjectField(value, JSFunction::kWeakCellOffset, new_cell);
+      var_cell.Bind(new_cell);
+      Goto(&just_store);
+    }
+  }
+
+  BIND(&just_store);
+  // Store the WeakCell in the feedback vector.
+  CSA_ASSERT(this, IsWeakCell(var_cell.value()));
+  StoreFeedbackVectorSlot(feedback_vector, slot, var_cell.value(),
+                          UPDATE_WRITE_BARRIER, 0,
+                          CodeStubAssembler::INTPTR_PARAMETERS);
+  Goto(&end);
+  BIND(&end);
+  return var_cell.value();
 }
 
 }  // namespace interpreter

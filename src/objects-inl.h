@@ -3790,6 +3790,7 @@ ACCESSORS(JSBoundFunction, bound_arguments, FixedArray, kBoundArgumentsOffset)
 
 ACCESSORS(JSFunction, shared, SharedFunctionInfo, kSharedFunctionInfoOffset)
 ACCESSORS(JSFunction, feedback_vector_cell, Cell, kFeedbackVectorOffset)
+ACCESSORS(JSFunction, weak_cell_cache, WeakCell, kWeakCellOffset)
 
 ACCESSORS(JSGlobalObject, native_context, Context, kNativeContextOffset)
 ACCESSORS(JSGlobalObject, global_proxy, JSObject, kGlobalProxyOffset)
@@ -4119,6 +4120,17 @@ void JSFunction::CompleteInobjectSlackTrackingIfActive() {
   if (has_initial_map() && initial_map()->IsInobjectSlackTrackingInProgress()) {
     initial_map()->CompleteInobjectSlackTracking();
   }
+}
+
+Handle<WeakCell> JSFunction::WeakCellForJSFunction(
+    Handle<JSFunction> function) {
+  Isolate* isolate = function->GetIsolate();
+  if (function->weak_cell_cache() != isolate->heap()->empty_weak_cell()) {
+    return Handle<WeakCell>(WeakCell::cast(function->weak_cell_cache()));
+  }
+  Handle<WeakCell> weak_cell = isolate->factory()->NewWeakCell(function);
+  function->set_weak_cell_cache(*weak_cell);
+  return weak_cell;
 }
 
 bool Map::IsInobjectSlackTrackingInProgress() const {

@@ -77,6 +77,11 @@ Node* JSGraph::EmptyStringConstant() {
   return CACHED(kEmptyStringConstant, HeapConstant(factory()->empty_string()));
 }
 
+Node* JSGraph::EmptyWeakCellConstant() {
+  return CACHED(kEmptyWeakCellConstant,
+                HeapConstant(factory()->empty_weak_cell()));
+}
+
 Node* JSGraph::FixedArrayMapConstant() {
   return CACHED(kFixedArrayMapConstant,
                 HeapConstant(factory()->fixed_array_map()));
