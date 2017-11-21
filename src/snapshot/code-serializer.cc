@@ -111,10 +111,22 @@ void CodeSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
 
   if (obj->IsSharedFunctionInfo()) {
     SharedFunctionInfo* sfi = SharedFunctionInfo::cast(obj);
+    // TODO(7110): Enable serializing of Asm modules once the AsmWasmData
+    // is context independent.
+    DCHECK(!sfi->IsApiFunction() && !sfi->HasAsmWasmData());
+
     // Mark SFI to indicate whether the code is cached.
     bool was_deserialized = sfi->deserialized();
     sfi->set_deserialized(sfi->is_compiled());
+    // Clear debug_info field of sfi. This should be populated only when
+    // attached to a debugger.
+    Object* debug_info = sfi->debug_info();
+    // If debug info is Smi, it contains debugger hints which we can serialize.
+    if (!debug_info->IsSmi()) {
+      sfi->set_debug_info(Smi::FromInt(0));
+    }
     SerializeGeneric(obj, how_to_code, where_to_point);
+    sfi->set_debug_info(debug_info);
     sfi->set_deserialized(was_deserialized);
     return;
   }
