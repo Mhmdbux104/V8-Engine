@@ -46,6 +46,30 @@
       "revId": "978b460907608236a50b0a183f198875d3b685fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb03ff5_c67f315a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-21T10:18:52Z",
+      "side": 1,
+      "message": "Done. As per offline discussion, switched back to MUST_USE_RESULT for consistency.",
+      "parentUuid": "444e0a31_b52d98f5",
+      "range": {
+        "startLine": 2246,
+        "startChar": 55,
+        "endLine": 2246,
+        "endChar": 73
+      },
+      "revId": "978b460907608236a50b0a183f198875d3b685fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
