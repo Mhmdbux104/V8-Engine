@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c8e5e7_8776c9b0",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-21T17:05:45Z",
+      "side": 1,
+      "message": "I think it\u0027s better to have the codegen changes in with the larger change to come.",
+      "revId": "0de3ac213df494420b287ee9379aeedf89c4b555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
