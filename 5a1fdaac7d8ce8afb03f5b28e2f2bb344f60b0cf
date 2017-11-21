@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75a4ca6a_3efbd97c",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-21T14:34:37Z",
+      "side": 1,
+      "message": "nit: Also update the wording of this comment",
+      "range": {
+        "startLine": 634,
+        "startChar": 66,
+        "endLine": 635,
+        "endChar": 26
+      },
+      "revId": "5a1fdaac7d8ce8afb03f5b28e2f2bb344f60b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8910f923_3e5a3e4f",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-21T14:34:37Z",
+      "side": 1,
+      "message": "nit: Also rename other no_patch variables like this.",
+      "range": {
+        "startLine": 681,
+        "startChar": 44,
+        "endLine": 681,
+        "endChar": 52
+      },
+      "revId": "5a1fdaac7d8ce8afb03f5b28e2f2bb344f60b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b33bff_8333595d",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-21T14:34:37Z",
+      "side": 1,
+      "message": "Please keep both options and make them aliases. Then you can change the infra side without disruption.",
+      "range": {
+        "startLine": 987,
+        "startChar": 20,
+        "endLine": 987,
+        "endChar": 50
+      },
+      "revId": "5a1fdaac7d8ce8afb03f5b28e2f2bb344f60b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
