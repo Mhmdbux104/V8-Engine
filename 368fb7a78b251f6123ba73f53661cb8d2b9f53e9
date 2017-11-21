@@ -109,6 +109,30 @@
       "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d17e3e_a8df9905",
+        "filename": "src/objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T15:29:52Z",
+      "side": 1,
+      "message": "I tried to replicate the GMail memory hackathon results, but... the reality didn\u0027t agree. We (w/ ulan@) found a bug in the GMail memory hackathon calculations :( so this CL doesn\u0027t make sense.\n\nThe error was that the number of JSFunctions which don\u0027t have a WeakCell pointing to them (at that moment) was not accounted for properly, and that\u0027s significantly higher that the number of WeakCells at that moment.",
+      "parentUuid": "1e8b361a_623d901a",
+      "range": {
+        "startLine": 4113,
+        "startChar": 2,
+        "endLine": 4113,
+        "endChar": 39
+      },
+      "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
