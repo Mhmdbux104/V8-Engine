@@ -22,6 +22,30 @@
       "revId": "fcf8ce6c6088e50769b2b77e855cfc584e8f6812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a01be5f_68c50fcf",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T09:07:09Z",
+      "side": 1,
+      "message": "I like that idea, esp that it enables renaming target_context etc to current_context below, and that makes it clearer that they\u0027re actually loaded from current, not target.",
+      "parentUuid": "e423fd53_05c9f8da",
+      "range": {
+        "startLine": 595,
+        "startChar": 57,
+        "endLine": 595,
+        "endChar": 72
+      },
+      "revId": "fcf8ce6c6088e50769b2b77e855cfc584e8f6812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
