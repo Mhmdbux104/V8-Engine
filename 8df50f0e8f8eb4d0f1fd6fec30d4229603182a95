@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbb9334_9781e4ce",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Do we really need the language mode argument?",
+      "range": {
+        "startLine": 873,
+        "startChar": 45,
+        "endLine": 873,
+        "endChar": 71
+      },
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef34322e_cd84e1c1",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Please name this ...ClassFieldsInitializerProperty or even just ...ClassFieldsInitializer. Also the comment seems bogus since the accumulator should hold the function, not fields.",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e5936d_a46371dc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Please add a comment here about derived constructors.",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c171293f_c443ac07",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3514,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Nit: negate the condition and move the below code inside the then-branch.",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d409e90_9d992909",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 13789,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Please call this ...instance_fields... everywhere (remove the \"class_\").",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f429ff0c_969780e3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Can\u0027t we move this out of the branches now?",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788aa85a_14aa51f6",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Nit: no need for log here, just return the value from t.",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddf6d5d_9389223b",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Nit: choose a different value for b.",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df06294_27bf5aba",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T15:32:43Z",
+      "side": 1,
+      "message": "Nit: remove blank",
+      "range": {
+        "startLine": 346,
+        "startChar": 14,
+        "endLine": 346,
+        "endChar": 15
+      },
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
