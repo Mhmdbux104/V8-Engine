@@ -1679,7 +1679,7 @@ void MacroAssembler::AssertGeneratorObject(Register object) {
   Ldr(temp, FieldMemOperand(object, HeapObject::kMapOffset));
 
   // Load instance type
-  Ldrb(temp, FieldMemOperand(temp, Map::kInstanceTypeOffset));
+  Ldrh(temp, FieldMemOperand(temp, Map::kInstanceTypeOffset));
 
   Label do_check;
   // Check if JSGeneratorObject
@@ -2689,7 +2689,7 @@ void MacroAssembler::CompareObjectType(Register object,
 void MacroAssembler::CompareInstanceType(Register map,
                                          Register type_reg,
                                          InstanceType type) {
-  Ldrb(type_reg, FieldMemOperand(map, Map::kInstanceTypeOffset));
+  Ldrh(type_reg, FieldMemOperand(map, Map::kInstanceTypeOffset));
   Cmp(type_reg, type);
 }
 
