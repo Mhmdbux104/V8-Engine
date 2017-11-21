@@ -729,9 +729,7 @@ class Map : public HeapObject {
   V(kInObjectPropertiesStartOrConstructorFunctionIndexOffset, kUInt8Size)   \
   V(kUsedOrUnusedInstanceSizeInWordsOffset, kUInt8Size)                     \
   V(kVisitorIdOffset, kUInt8Size)                                           \
-  V(kInstanceTypeOffset, kUInt8Size)                                        \
-  /* TODO(ishell): Extend kInstanceTypeOffset field to two bytes. */        \
-  V(kSoonToBeInstanceTypeTooOffset, kUInt8Size)                             \
+  V(kInstanceTypeOffset, kUInt16Size)                                       \
   V(kBitFieldOffset, kUInt8Size)                                            \
   V(kBitField2Offset, kUInt8Size)                                           \
   V(kBitField3Offset, kUInt32Size)                                          \
