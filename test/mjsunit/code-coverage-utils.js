@@ -2,13 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax
+// Flags: --allow-natives-syntax --expose-gc
 
 let TestCoverage;
 let TestCoverageNoGC;
 
 let nop;
 let gen;
+
+const kDoAFullGC = true;
 
 !function() {
   function GetCoverage(source) {
@@ -21,7 +23,7 @@ let gen;
   function TestCoverageInternal(name, source, expectation, collect_garbage) {
     source = source.trim();
     eval(source);
-    if (collect_garbage) %CollectGarbage("collect dead objects");
+    if (collect_garbage) gc(kDoAFullGC);
     var covfefe = GetCoverage(source);
     var stringified_result = JSON.stringify(covfefe);
     var stringified_expectation = JSON.stringify(expectation);
