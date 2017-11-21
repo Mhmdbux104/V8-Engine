@@ -256,6 +256,13 @@ class TestSuite(object):
           break
     self.tests = filtered
 
+  def GetExpectedOutcomes(self, testcase):
+    outcomes = self.GetOutcomesForTestCase(testcase)
+    if (statusfile.FAIL in outcomes or
+        statusfile.FAIL_OK in outcomes):
+      return frozenset([statusfile.PASS, statusfile.FAIL])
+    return frozenset([statusfile.PASS])
+
   def GetOutcomesForTestCase(self, testcase):
     """Gets outcomes from status file.
 
@@ -324,8 +331,7 @@ class TestSuite(object):
 
   def HasUnexpectedOutput(self, testcase):
     outcome = self.GetOutcome(testcase)
-    return not outcome in (self.GetOutcomesForTestCase(testcase)
-                           or [statusfile.PASS])
+    return outcome not in self.GetExpectedOutcomes(testcase)
 
   def StripOutputForTransmit(self, testcase):
     if not self.HasUnexpectedOutput(testcase):
