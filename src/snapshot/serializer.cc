@@ -660,6 +660,27 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeContent(Map* map,
     object_->IterateBody(map->instance_type(), size, this);
     // Finally skip to the end.
     serializer_->FlushSkip(SkipTo(object_->address() + size));
+  } else if (object_->IsBytecodeArray()) {
+    // For BytecodeArray, iterate references first.
+    object_->IterateBody(map->instance_type(), size, this);
+
+    // We need to clear some fields to ensure the deserialized object
+    // starts with a clean state.
+    BytecodeArray* bytecode_array = BytecodeArray::cast(object_);
+    int interrupt_budget = bytecode_array->interrupt_budget();
+    int osr_loop_nesting_level = bytecode_array->osr_loop_nesting_level();
+    BytecodeArray::Age bytecode_age = bytecode_array->bytecode_age();
+    bytecode_array->set_interrupt_budget(
+        interpreter::Interpreter::kInterruptBudget);
+    bytecode_array->set_osr_loop_nesting_level(0);
+    bytecode_array->set_bytecode_age(BytecodeArray::kNoAgeBytecodeAge);
+
+    OutputRawData(object_->address() + size);
+
+    // Restore the fields to the right value.
+    bytecode_array->set_interrupt_budget(interrupt_budget);
+    bytecode_array->set_osr_loop_nesting_level(osr_loop_nesting_level);
+    bytecode_array->set_bytecode_age(bytecode_age);
   } else {
     // For other objects, iterate references first.
     object_->IterateBody(map->instance_type(), size, this);
