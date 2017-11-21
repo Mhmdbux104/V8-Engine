@@ -22,6 +22,30 @@
       "revId": "76356238587ad290f96bcc909bef3b3eb04670e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e52e25d_75a56460",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-21T17:16:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817f9e28_9e29cd93",
+      "range": {
+        "startLine": 820,
+        "startChar": 12,
+        "endLine": 820,
+        "endChar": 22
+      },
+      "revId": "76356238587ad290f96bcc909bef3b3eb04670e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
