@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a2e11a_68401135",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-21T14:13:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be defined in code-stub-assembler.cc",
+      "range": {
+        "startLine": 1934,
+        "startChar": 2,
+        "endLine": 1934,
+        "endChar": 36
+      },
+      "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bf4dab_be2bf17e",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-21T14:13:39Z",
+      "side": 1,
+      "message": "Can this live in code-stub-assembler? It seems like it could be useful elsewhere.",
+      "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804668e6_568af28e",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-21T14:13:39Z",
+      "side": 1,
+      "message": "I think this should really have a new name now that it has some specific support for caching cells in JSFunctions and doesn\u0027t always create a weakcell. How about removing the code to StoreFeedbackVectorSlot from here (and inline in the call sites) and just call this something like GetOrCreateWeakCellForCallableTarget?",
+      "range": {
+        "startLine": 1551,
+        "startChar": 28,
+        "endLine": 1551,
+        "endChar": 58
+      },
+      "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3051c93_605b31c7",
+        "filename": "src/objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-21T14:13:39Z",
+      "side": 1,
+      "message": "This increases the size of each JSFunction by a pointer in order to cache two-pointer cell objects. Are we sure that the number of cells we avoid creating due to the cache out-weigh the fixed 1 pointer cost on all JSFunctions?",
+      "range": {
+        "startLine": 4113,
+        "startChar": 2,
+        "endLine": 4113,
+        "endChar": 39
+      },
+      "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
