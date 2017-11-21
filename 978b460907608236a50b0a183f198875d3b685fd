@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5856c360_f6d5e601",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-21T07:04:12Z",
+      "side": 1,
+      "message": "Why do you use WARN_UNUSED_RESULT here and below instead of MUST_USE_RESULT?",
+      "range": {
+        "startLine": 2246,
+        "startChar": 55,
+        "endLine": 2246,
+        "endChar": 73
+      },
+      "revId": "978b460907608236a50b0a183f198875d3b685fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
