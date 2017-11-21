@@ -16,6 +16,24 @@
       "revId": "b44b78257dc1efde354a44b4bc9ae2a5ac7043d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf22a743_524fa340",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T17:40:42Z",
+      "side": 1,
+      "message": "I was under impression that std::random is banned in chromium, but it is not: https://chromium-cpp.appspot.com/\nThanks!",
+      "parentUuid": "8e648d3c_1fcce0fe",
+      "revId": "b44b78257dc1efde354a44b4bc9ae2a5ac7043d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
