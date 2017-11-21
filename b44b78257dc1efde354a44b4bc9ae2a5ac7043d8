@@ -34,6 +34,24 @@
       "revId": "b44b78257dc1efde354a44b4bc9ae2a5ac7043d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48b372be_c9d72afa",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T19:23:01Z",
+      "side": 1,
+      "message": "We need entropy source for std::mt19937_64. We can not use std::random_device as proposed in all examples since in Chromium sandbox this random_device throw an exception:\n\"terminating with uncaught exception of type std::__1::system_error: random_device failed to open /dev/urandom: Operation not permitted\"\nThis behavior is mentioned in Chromium base random generator: https://cs.chromium.org/chromium/src/base/rand_util_posix.cc?rcl\u003d51fcb052cd9ade4ec423bcce9c0ab8e356647801\u0026l\u003d21\n\nI prefer to use random generator from isolate. This random generator is well seeded, can use seed flag for testing and use chromium as source of entropy when embedded to Chrome. So please take a look on this patch set.",
+      "parentUuid": "bf22a743_524fa340",
+      "revId": "b44b78257dc1efde354a44b4bc9ae2a5ac7043d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
