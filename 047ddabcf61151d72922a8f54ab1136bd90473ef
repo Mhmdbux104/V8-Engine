@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "826d9172_d2a434b7",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-21T12:36:35Z",
+      "side": 1,
+      "message": "nit: you could also check \"executable \u003d\u003d NOT_EXECUTABLE\" here.",
+      "range": {
+        "startLine": 1062,
+        "startChar": 38,
+        "endLine": 1062,
+        "endChar": 46
+      },
+      "revId": "047ddabcf61151d72922a8f54ab1136bd90473ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
