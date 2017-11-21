@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce139e2e_a60b1038",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-21T17:45:47Z",
+      "side": 1,
+      "message": "That should go into a function similar to NumberOfScavengeTasks, also checking FLAG_parallel_scavenge and NumberOfAvailableBackgroundThreads.\n\nYou can add the pages before that and then query them using buffers_job.NumberOfItems().",
+      "range": {
+        "startLine": 2102,
+        "startChar": 25,
+        "endLine": 2102,
+        "endChar": 28
+      },
+      "revId": "4e41188954ba12cf97675ea8532882060df2e436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f701bf2_55f6b21c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2434,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-21T17:45:47Z",
+      "side": 1,
+      "message": "You can rename the parallel_scavenge_semaphore_ to parallel_scavenger_semaphore_ and reuse that one.",
+      "range": {
+        "startLine": 2434,
+        "startChar": 18,
+        "endLine": 2434,
+        "endChar": 32
+      },
+      "revId": "4e41188954ba12cf97675ea8532882060df2e436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
