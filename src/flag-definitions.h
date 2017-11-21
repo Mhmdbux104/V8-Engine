@@ -816,6 +816,10 @@ DEFINE_BOOL(trace_array_abuse, false,
 DEFINE_IMPLICATION(trace_array_abuse, trace_js_array_abuse)
 DEFINE_IMPLICATION(trace_array_abuse, trace_external_array_abuse)
 
+// d8.cc
+DEFINE_BOOL(quiet_load, false,
+            "suppress exception output produced by exceptions exiting load()")
+
 // debugger
 DEFINE_BOOL(enable_liveedit, true, "enable liveedit experimental feature")
 DEFINE_BOOL(
