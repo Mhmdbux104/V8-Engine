@@ -167,6 +167,16 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
                                                 int feedback_slot,
                                                 LanguageMode language_mode);
 
+  // Store the class fields property. The fields to be stored should
+  // be in the accumulator.
+  BytecodeArrayBuilder& StoreClassFieldsProperty(Register constructor,
+                                                 int feedback_slot,
+                                                 LanguageMode language_mode);
+
+  // Load class fields property.
+  BytecodeArrayBuilder& LoadClassFieldsProperty(Register constructor,
+                                                int feedback_slot);
+
   // Lookup the variable with |name|.
   BytecodeArrayBuilder& LoadLookupSlot(const AstRawString* name,
                                        TypeofMode typeof_mode);
