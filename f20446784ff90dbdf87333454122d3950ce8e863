@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80e43fec_d8da8d84",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7987,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T10:51:32Z",
+      "side": 1,
+      "message": "Offline discussion -\u003e all callers basically would need the dispatch. Instead, kept this as is, and moved to InterpreterAssembler.",
+      "parentUuid": "1f1e173c_01357f60",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53e4606b_e98c62a1",
         "filename": "src/compiler/access-builder.cc",
         "patchSetId": 13
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a003303c_3fc3c71d",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T10:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58f6afe_8dda0b81",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d799949_6009f25d",
         "filename": "src/factory.cc",
         "patchSetId": 13
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "375ae4c5_7ea0051e",
+        "filename": "src/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T10:51:32Z",
+      "side": 1,
+      "message": "Offline discussion -\u003e not dispatching in Factory would require some callers of NewWeakCell to dispatch (between Factory::NewWeakCell and JSFunction::WeakCellForJSFunction) -\u003e decided to not do that.\n\nHowever, renamed the field to weak_cell_cache to match Map.",
+      "parentUuid": "5d799949_6009f25d",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c60e6213_3a344352",
         "filename": "src/objects-inl.h",
         "patchSetId": 13
@@ -85,6 +139,24 @@
       "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3824258_877311f0",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T10:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60e6213_3a344352",
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -132,6 +204,30 @@
       "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da08bffe_2611320e",
+        "filename": "test/mjsunit/jsfunction-weak-cell-turbofan.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-21T10:51:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "401b3080_c8ec8a55",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "f20446784ff90dbdf87333454122d3950ce8e863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
