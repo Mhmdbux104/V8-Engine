@@ -1019,9 +1019,9 @@ void BytecodeGenerator::GenerateBytecodeBody() {
   builder()->StackCheck(info()->literal()->start_position());
 
   if (IsBaseConstructor(function_kind()) &&
-      info()->literal()->instance_class_fields_initializer() != nullptr) {
-    BuildInstanceFieldInitialization(
-        info()->literal()->instance_class_fields_initializer());
+      info()->literal()->requires_instance_class_fields_initializer()) {
+    BuildInstanceFieldInitialization(Register::function_closure(),
+                                     builder()->Receiver());
   }
 
   // Visit statements in the function body.
@@ -1854,12 +1854,21 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
     Register initializer =
         VisitForRegisterValue(expr->instance_fields_initializer_function());
 
-    // TODO(gsathya): Support super property access in instance field
-    // initializers.
+    if (FunctionLiteral::NeedsHomeObject(
+            expr->instance_fields_initializer_function())) {
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+      builder()
+          ->LoadAccumulatorWithRegister(class_constructor)
+          .StoreHomeObjectProperty(initializer, feedback_index(slot),
+                                   language_mode());
+    }
 
-    builder()->LoadAccumulatorWithRegister(initializer);
-    BuildVariableAssignment(expr->instance_fields_initializer_proxy()->var(),
-                            Token::INIT, HoleCheckMode::kElided);
+    FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+    builder()
+        ->LoadAccumulatorWithRegister(initializer)
+        .StoreClassFieldsProperty(class_constructor, feedback_index(slot),
+                                  language_mode())
+        .LoadAccumulatorWithRegister(class_constructor);
   }
 
   if (expr->static_fields_initializer() != nullptr) {
@@ -1922,15 +1931,16 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
   }
 }
 
-void BytecodeGenerator::BuildInstanceFieldInitialization(
-    VariableProxy* initializer_proxy) {
+void BytecodeGenerator::BuildInstanceFieldInitialization(Register constructor,
+                                                         Register instance) {
   RegisterList args = register_allocator()->NewRegisterList(1);
   Register initializer = register_allocator()->NewRegister();
-  BuildVariableLoad(initializer_proxy->var(), HoleCheckMode::kElided);
 
+  FeedbackSlot slot = feedback_spec()->AddLoadICSlot();
   builder()
-      ->StoreAccumulatorInRegister(initializer)
-      .MoveRegister(builder()->Receiver(), args[0])
+      ->LoadClassFieldsProperty(constructor, feedback_index(slot))
+      .StoreAccumulatorInRegister(initializer)
+      .MoveRegister(instance, args[0])
       .CallProperty(initializer, args,
                     feedback_index(feedback_spec()->AddCallICSlot()));
 }
@@ -3467,9 +3477,11 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
   SuperCallReference* super = expr->expression()->AsSuperCallReference();
 
   // Prepare the constructor to the super call.
-  VisitForAccumulatorValue(super->this_function_var());
+  Register this_function = VisitForRegisterValue(super->this_function_var());
   Register constructor = register_allocator()->NewRegister();
-  builder()->GetSuperConstructor(constructor);
+  builder()
+      ->LoadAccumulatorWithRegister(this_function)
+      .GetSuperConstructor(constructor);
 
   ZoneList<Expression*>* args = expr->arguments();
   RegisterList args_regs = register_allocator()->NewGrowableRegisterList();
@@ -3495,6 +3507,16 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
     // and come up with a better way.
     builder()->Construct(constructor, args_regs, feedback_slot_index);
   }
+
+  if (IsDerivedConstructor(info()->literal()->kind()) &&
+      !info()->literal()->requires_instance_class_fields_initializer()) {
+    return;
+  }
+
+  Register instance = register_allocator()->NewRegister();
+  builder()->StoreAccumulatorInRegister(instance);
+  BuildInstanceFieldInitialization(this_function, instance);
+  builder()->LoadAccumulatorWithRegister(instance);
 }
 
 void BytecodeGenerator::VisitCallNew(CallNew* expr) {

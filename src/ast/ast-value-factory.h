@@ -178,7 +178,7 @@ class AstConsString final : public ZoneObject {
   Segment segment_;
 };
 
-enum class AstSymbol : uint8_t { kHomeObjectSymbol };
+enum class AstSymbol : uint8_t { kHomeObjectSymbol, kClassFieldsSymbol };
 
 class AstBigInt {
  public:
