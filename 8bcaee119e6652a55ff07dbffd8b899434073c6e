@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d543310d_a77bab33",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-21T11:04:52Z",
+      "side": 1,
+      "message": "kWeakCellCacheOffset to be in sync with the accessor name.",
+      "revId": "8bcaee119e6652a55ff07dbffd8b899434073c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
