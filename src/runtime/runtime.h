@@ -172,7 +172,6 @@ namespace internal {
   F(FunctionGetInferredName, 1, 1)              \
   F(FunctionGetDebugName, 1, 1)                 \
   F(GetDebugContext, 0, 1)                      \
-  F(CollectGarbage, 1, 1)                       \
   F(GetHeapUsage, 0, 1)                         \
   F(GetScript, 1, 1)                            \
   F(ScriptLineCount, 1, 1)                      \
