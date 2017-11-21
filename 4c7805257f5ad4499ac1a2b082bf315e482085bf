@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92629406_5c588e7a",
+        "filename": "src/assembler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-21T13:05:14Z",
+      "side": 1,
+      "message": "I think all assembler-related changes can be factored out into a separate CL.",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc976f7d_5abcb7cb",
+        "filename": "src/compiler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-21T13:05:14Z",
+      "side": 1,
+      "message": "Somehow I didn\u0027t notice this before. This punches a hole in an abstraction barrier between the compiler and the rest of the system. The CodeGenerator should not be needed outside the compiler directory.",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
