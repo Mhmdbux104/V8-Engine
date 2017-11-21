@@ -152,6 +152,13 @@ class AccessorAssembler : public CodeStubAssembler {
                                     ExitPoint* exit_point,
                                     bool throw_reference_error_if_nonexistent);
 
+  void HandleLoadICNativeDataProperty(const LoadICParameters* p, Node* holder,
+                                      Node* handler_word,
+                                      ExitPoint* exit_point);
+
+  void HandleLoadAccessor(const LoadICParameters* p, Node* holder,
+                          Node* handler_kind, ExitPoint* exit_point);
+
   void HandleLoadField(Node* holder, Node* handler_word,
                        Variable* var_double_value, Label* rebox_double,
                        ExitPoint* exit_point);
