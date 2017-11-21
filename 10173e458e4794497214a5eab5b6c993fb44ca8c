@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d7158d_a0a82cb4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "Can you add a comment who will read this context?",
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed33088_e66c9f3d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "This code duplication seems not necessary. All but the first few lines are exactly the same.",
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a893149_8b3bb7d0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "Just use {code_wrapper} here.",
+      "range": {
+        "startLine": 926,
+        "startChar": 40,
+        "endLine": 926,
+        "endChar": 61
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3326e6b_6fee35d1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "Just use {code_wrapper} here.",
+      "range": {
+        "startLine": 956,
+        "startChar": 40,
+        "endLine": 956,
+        "endChar": 61
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95b1aac_21702598",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "I have never seen a \"From\" before \"JsToWasm\". How about \"CompileJsToWasmWrapper\"?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 51,
+        "endLine": 1085,
+        "endChar": 70
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9184b5e5_dc474d4f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "I am not sure if the overhead (memory and execution) of {Maybe} is worth it. E.g. there is no way to get out the value without an explicit check being executed, even if that check was done before.\nWhy not just encode it as a special value in the WasmDirectCallData (e.g. func_index \u003d\u003d 0xffffffff)? You could even add an {is_valid()} method to make it more convenient.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 14,
+        "endLine": 1130,
+        "endChar": 39
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9ce5a30_e3a188be",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "Missing period at the end of this sentence.",
+      "range": {
+        "startLine": 1193,
+        "startChar": 63,
+        "endLine": 1193,
+        "endChar": 64
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44fe1bbf_ec77f590",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "duplicate loop.",
+      "range": {
+        "startLine": 1928,
+        "startChar": 2,
+        "endLine": 1930,
+        "endChar": 3
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

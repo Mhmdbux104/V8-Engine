@@ -105,6 +105,144 @@
       "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daeeb2e9_a69cb079",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "nit: parentheses not needed here (I find them rather confusing).",
+      "range": {
+        "startLine": 440,
+        "startChar": 18,
+        "endLine": 440,
+        "endChar": 37
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e174dc27_de9c4858",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "The style guide sais: \"Don\u0027t use else after return\".\nhttps://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#code-formatting",
+      "range": {
+        "startLine": 1281,
+        "startChar": 4,
+        "endLine": 1282,
+        "endChar": 10
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40c9a25_dcaf212e",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "Another else after return.",
+      "range": {
+        "startLine": 1310,
+        "startChar": 4,
+        "endLine": 1311,
+        "endChar": 10
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f072bed_559b9058",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "else after return",
+      "range": {
+        "startLine": 1827,
+        "startChar": 4,
+        "endLine": 1828,
+        "endChar": 10
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50884ca6_600d86c2",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "nit: this should be {base::Optional}",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14aeff3b_bee1ea3b",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-21T17:27:18Z",
+      "side": 1,
+      "message": "same here: use {base::Optional} to make this stack-allocated.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 17
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
