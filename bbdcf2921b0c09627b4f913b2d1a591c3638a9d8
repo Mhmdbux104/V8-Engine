@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f846d42e_3436bc0e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3470,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-21T10:31:23Z",
+      "side": 1,
+      "message": "Hmm, I introduced the return value so that this method has a similar signature as the other ProcessXXX methods. Thereby the calls in streaming-decoder.h also look similar. Let\u0027s discuss it offline. This should anyways not be fixed within this CL.",
+      "parentUuid": "f2d7a1bb_9c8ff166",
+      "range": {
+        "startLine": 3470,
+        "startChar": 0,
+        "endLine": 3470,
+        "endChar": 13
+      },
+      "revId": "bbdcf2921b0c09627b4f913b2d1a591c3638a9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40174a02_30645b31",
         "filename": "test/cctest/wasm/test-streaming-compilation.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "bbdcf2921b0c09627b4f913b2d1a591c3638a9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aec10c0_2c8c762e",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-21T10:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40174a02_30645b31",
+      "range": {
+        "startLine": 882,
+        "startChar": 20,
+        "endLine": 882,
+        "endChar": 47
+      },
+      "revId": "bbdcf2921b0c09627b4f913b2d1a591c3638a9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
