@@ -85,6 +85,30 @@
       "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8b361a_623d901a",
+        "filename": "src/objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-21T14:30:40Z",
+      "side": 1,
+      "message": "The experiment will show if we are right or wrong in our expectations but we noticed this pattern during Gmail memory hackaton where we saw tons of weak cells wrapping same functions. We already have a memory gain if we call function twice somewhere.\nReducing the number of weak cells also helps to reduce GCs atomic pause.",
+      "parentUuid": "b3051c93_605b31c7",
+      "range": {
+        "startLine": 4113,
+        "startChar": 2,
+        "endLine": 4113,
+        "endChar": 39
+      },
+      "revId": "368fb7a78b251f6123ba73f53661cb8d2b9f53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
