@@ -1475,17 +1475,6 @@ RUNTIME_FUNCTION(Runtime_GetDebugContext) {
 }
 
 
-// Performs a GC.
-// Presently, it only does a full GC.
-RUNTIME_FUNCTION(Runtime_CollectGarbage) {
-  SealHandleScope shs(isolate);
-  DCHECK_EQ(1, args.length());
-  isolate->heap()->CollectAllGarbage(Heap::kNoGCFlags,
-                                     GarbageCollectionReason::kRuntime);
-  return isolate->heap()->undefined_value();
-}
-
-
 // Gets the current heap usage.
 RUNTIME_FUNCTION(Runtime_GetHeapUsage) {
   SealHandleScope shs(isolate);
