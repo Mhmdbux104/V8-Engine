@@ -602,6 +602,9 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLiteral(AstSymbol symbol) {
     case AstSymbol::kHomeObjectSymbol:
       entry = HomeObjectSymbolConstantPoolEntry();
       break;
+    case AstSymbol::kClassFieldsSymbol:
+      entry = ClassFieldsSymbolConstantPoolEntry();
+      break;
       // No default case so that we get a warning if AstSymbol changes
   }
   OutputLdaConstant(entry);
@@ -867,6 +870,20 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreHomeObjectProperty(
     Register object, int feedback_slot, LanguageMode language_mode) {
   size_t name_index = HomeObjectSymbolConstantPoolEntry();
   return StoreNamedProperty(object, name_index, feedback_slot, language_mode);
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::StoreClassFieldsProperty(
+    Register constructor, int feedback_slot, LanguageMode language_mode) {
+  size_t name_index = ClassFieldsSymbolConstantPoolEntry();
+  return StoreNamedProperty(constructor, name_index, feedback_slot,
+                            language_mode);
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadClassFieldsProperty(
+    Register constructor, int feedback_slot) {
+  size_t name_index = ClassFieldsSymbolConstantPoolEntry();
+  OutputLdaNamedProperty(constructor, name_index, feedback_slot);
+  return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CreateClosure(

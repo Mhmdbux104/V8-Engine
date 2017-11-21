@@ -851,8 +851,16 @@ Handle<Object> Literal::BuildValue(Isolate* isolate) const {
       return isolate->factory()->NewNumber(number_, TENURED);
     case kString:
       return string_->string();
-    case kSymbol:
-      return isolate->factory()->home_object_symbol();
+    case kSymbol: {
+      switch (symbol_) {
+        case AstSymbol::kHomeObjectSymbol:
+          return isolate->factory()->home_object_symbol();
+        case AstSymbol::kClassFieldsSymbol:
+          return isolate->factory()->class_fields_symbol();
+        default:
+          UNREACHABLE();
+      }
+    }
     case kBoolean:
       return isolate->factory()->ToBoolean(boolean_);
     case kNull:
