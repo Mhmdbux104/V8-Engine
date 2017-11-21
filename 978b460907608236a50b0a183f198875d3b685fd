@@ -22,6 +22,30 @@
       "revId": "978b460907608236a50b0a183f198875d3b685fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444e0a31_b52d98f5",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-21T09:14:13Z",
+      "side": 1,
+      "message": "According to the definition of MUST_USE_RESULT in the macros.h file:\n\n// Newly written code should use WARN_UNUSED_RESULT.\n#define MUST_USE_RESULT WARN_UNUSED_RESULT\n\nWant me to switch back? Happy to keep the code consistent instead of following this comment. I don\u0027t have a strong opinion either way.",
+      "parentUuid": "5856c360_f6d5e601",
+      "range": {
+        "startLine": 2246,
+        "startChar": 55,
+        "endLine": 2246,
+        "endChar": 73
+      },
+      "revId": "978b460907608236a50b0a183f198875d3b685fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
