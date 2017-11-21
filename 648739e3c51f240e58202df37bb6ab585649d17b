@@ -22,6 +22,30 @@
       "revId": "648739e3c51f240e58202df37bb6ab585649d17b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892ac98d_5d29a7dd",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-21T13:45:24Z",
+      "side": 1,
+      "message": "Leaving as is, to avoid loading the double value twice.",
+      "parentUuid": "ee5f1f05_89e4e368",
+      "range": {
+        "startLine": 759,
+        "startChar": 58,
+        "endLine": 759,
+        "endChar": 65
+      },
+      "revId": "648739e3c51f240e58202df37bb6ab585649d17b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
