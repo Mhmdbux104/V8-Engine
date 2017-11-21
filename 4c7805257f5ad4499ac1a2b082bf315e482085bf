@@ -69,6 +69,24 @@
       "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5714ef8_32157c38",
+        "filename": "src/compiler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-21T16:13:22Z",
+      "side": 1,
+      "message": "I\u0027m looking at the uses in wasm-compiler.cc and it seems like the CodeGenerator is being used as a grab-bag of the compilation results (specifically the total slot count, safepoint table offset, source position table, and handler table). That is more the role of either CodeDesc or CompilationInfo, or some other data structure that should be the result of compilation. Reaching directly into the code generator is breaking this abstraction.",
+      "parentUuid": "35e45885_b4d16aa4",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
