@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03a5a49a_1083fa2f",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-21T16:51:50Z",
+      "side": 1,
+      "message": "So for class field initializers Sathya and I discussed an idea. How about the source positions for the initializer function would be the start and end of the class, with a bit on the SFI indicating a class initializer. When the debugger needs to parse the scopes of the initializer function, we figure out that it is an initializer, parse the whole class, and extract the sub-AST for the initializer.\n\nWould that work?",
+      "parentUuid": "60a1277d_fc80e5a3",
+      "revId": "7e8c2b0c959c5fc739eaae5e85795560ec9d7a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7808e1f8_4ea22023",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForOfLoop.golden",
         "patchSetId": 1
