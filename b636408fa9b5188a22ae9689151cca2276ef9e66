@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bf7003f_b4a8cab8",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-21T20:32:33Z",
+      "side": 0,
+      "message": "Any reason not to print the bool you replaced this with?",
+      "revId": "b636408fa9b5188a22ae9689151cca2276ef9e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
