@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14ec65a5_e46babd9",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 1,
+      "message": "We do not use Schema domain in our frontend and it is not addressing some of backward compatibility issues (e.g. adding new argument for existing protocol method).",
+      "revId": "b9cf2bac15e74ad80359121629f54e074d0f58b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda71592_e4d9cab1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 1,
+      "message": "Useful flag to call JavaScript API that requires user gesture.",
+      "revId": "b9cf2bac15e74ad80359121629f54e074d0f58b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

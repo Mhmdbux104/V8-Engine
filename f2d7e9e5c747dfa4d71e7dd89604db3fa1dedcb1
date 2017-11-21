@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e97f0ca5_ddfc82bf",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "Looks stable enough and actively used by frontend.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4d112f_84432b8e",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "I am pretty sure that we won\u0027t change this method in next years. Possible alternative here is moving auto completion to backend however this move is controversial enough to not be implemented in near future.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d45e60d9_319a27de",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "This location can be useful if protocol client would like to avoid listening for Debugger.scriptParsed event.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8283f7d8_78647e12",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "Search related methods was not changed for long time and there are no good ideas how we can change existing logic.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd147eb_bb26e75a",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "Useful field for provisional breakpoints in anonymous scripts. Used by frontend.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956648ba_48d19ea9",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "Actively used by frontend for inline breakpoints.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207769b5_95cd2162",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "Used by cloud.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31eadd54_e139311f",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "useful flag, useful on frontend.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3766aee0_3ba99a0c",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "es6 modules are shipped.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3852cee_2c480677",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "This object is redundant and we can merge ranges on backend side and report them as ScriptCoverage but the most popular coverage tool for JS - istanbul.js can generate report in lcov format that requires per function coverage.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd5095e_94cce431",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-21T21:34:31Z",
+      "side": 0,
+      "message": "Heap profiler returns data as array of untyped chunks. We probably would like to have something better or more generic here before releasing.",
+      "revId": "f2d7e9e5c747dfa4d71e7dd89604db3fa1dedcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
