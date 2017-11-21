@@ -16,6 +16,24 @@
       "revId": "11c55d9c527daffbe7fef859ccebac5af337fd81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c14385a_60dcdb13",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-21T06:51:55Z",
+      "side": 0,
+      "message": "It\u0027d be empty, just as for callable ObjectTemplates.",
+      "parentUuid": "c5e6eb66_e51a99a0",
+      "revId": "11c55d9c527daffbe7fef859ccebac5af337fd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
