@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dcb6823_d575e973",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-21T16:00:48Z",
+      "side": 1,
+      "message": "I think this compile need not produce any cache. This is just there to check any data races with background compile. I will add it if it is needed. Prior to this change, this compile used to produce and consume the cache.",
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
