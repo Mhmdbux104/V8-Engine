@@ -87,6 +87,24 @@
       "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae91202_d0aff9d7",
+        "filename": "src/compiler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-21T16:28:50Z",
+      "side": 1,
+      "message": "How about this:\n- we add the necessary extra members to CodeDesc\n- we add a CodeDesc member to CompilationJob\n- *for now* just the wasm pipeline populates that member (I just want to keep the scope of the CL, and there would be no other consumer).\n- We can then further break the separation between compiler and consumer (by consumer I mean \u0027final landing place for code\u0027) by removing (later) the dependency on Code from there, too, and just using CodeDesc.",
+      "parentUuid": "e5714ef8_32157c38",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
