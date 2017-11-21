@@ -269,8 +269,7 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
                                  ConvertReceiverMode::kNotNullOrUndefined));
 
     // Rewire the value uses of {node} to ToBoolean conversion of the result.
-    Node* value =
-        graph()->NewNode(simplified()->ToBoolean(ToBooleanHint::kAny), node);
+    Node* value = graph()->NewNode(simplified()->ToBoolean(), node);
     for (Edge edge : node->use_edges()) {
       if (NodeProperties::IsValueEdge(edge) && edge.from() != value) {
         edge.UpdateTo(value);
@@ -890,8 +889,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     // Generate the final merge point for all (polymorphic) branches.
     int const control_count = static_cast<int>(controls.size());
     if (control_count == 0) {
-      value = effect = control =
-          jsgraph()->Dead(JSGraph::DeadCustomer::ContextSpecialization);
+      value = effect = control = jsgraph()->Dead();
     } else if (control_count == 1) {
       value = values.front();
       effect = effects.front();
@@ -977,8 +975,7 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadNamed(Node* node) {
   DCHECK_EQ(IrOpcode::kJSLoadNamed, node->opcode());
   NamedAccess const& p = NamedAccessOf(node->op());
   Node* const receiver = NodeProperties::GetValueInput(node, 0);
-  Node* const value =
-      jsgraph()->Dead(JSGraph::DeadCustomer::ContextSpecialization);
+  Node* const value = jsgraph()->Dead();
 
   // Check if we have a constant receiver.
   HeapObjectMatcher m(receiver);
@@ -1245,8 +1242,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
       // Generate the final merge point for all (polymorphic) branches.
       int const control_count = static_cast<int>(controls.size());
       if (control_count == 0) {
-        value = effect = control =
-            jsgraph()->Dead(JSGraph::DeadCustomer::ContextSpecialization);
+        value = effect = control = jsgraph()->Dead();
       } else if (control_count == 1) {
         value = values.front();
         effect = effects.front();
@@ -1445,7 +1441,7 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadProperty(Node* node) {
   PropertyAccess const& p = PropertyAccessOf(node->op());
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* name = NodeProperties::GetValueInput(node, 1);
-  Node* value = jsgraph()->Dead(JSGraph::DeadCustomer::ContextSpecialization);
+  Node* value = jsgraph()->Dead();
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
@@ -2492,9 +2488,9 @@ Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
     Node* receiver, Node* index, Node* length, Node** effect, Node** control,
     KeyedAccessLoadMode load_mode) {
   if (load_mode == LOAD_IGNORE_OUT_OF_BOUNDS &&
-      isolate()->IsFastArrayConstructorPrototypeChainIntact()) {
+      isolate()->IsNoElementsProtectorIntact()) {
     // Add a code dependency on the "no elements" protector.
-    dependencies()->AssumePropertyCell(factory()->array_protector());
+    dependencies()->AssumePropertyCell(factory()->no_elements_protector());
 
     // Ensure that the {index} is a valid String length.
     index = *effect = graph()->NewNode(simplified()->CheckBounds(), index,
@@ -2622,10 +2618,10 @@ bool JSNativeContextSpecialization::CanTreatHoleAsUndefined(
   }
 
   // Check if the array prototype chain is intact.
-  if (!isolate()->IsFastArrayConstructorPrototypeChainIntact()) return false;
+  if (!isolate()->IsNoElementsProtectorIntact()) return false;
 
   // Install code dependency on the array protector cell.
-  dependencies()->AssumePropertyCell(factory()->array_protector());
+  dependencies()->AssumePropertyCell(factory()->no_elements_protector());
   return true;
 }
 
