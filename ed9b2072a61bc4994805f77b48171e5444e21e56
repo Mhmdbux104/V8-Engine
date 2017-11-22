@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "325216ab_5d7b9deb",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T15:20:21Z",
+      "side": 0,
+      "message": "Can we remove MemoryChunk::SetReadWriteAndExecutable as well?",
+      "range": {
+        "startLine": 639,
+        "startChar": 14,
+        "endLine": 639,
+        "endChar": 39
+      },
+      "revId": "ed9b2072a61bc4994805f77b48171e5444e21e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

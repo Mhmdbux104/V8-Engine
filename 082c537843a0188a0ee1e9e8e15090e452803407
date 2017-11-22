@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "daf52d02_bd05f7c7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4549,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T15:20:21Z",
+      "side": 1,
+      "message": "Ack. Yeah, sorry, I was jumping the gun a bit with my review, was too excited about the change. :)",
+      "parentUuid": "b8ff1360_21a2fd66",
+      "range": {
+        "startLine": 4549,
+        "startChar": 36,
+        "endLine": 4549,
+        "endChar": 67
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed8502d6_9d7ee1f7",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 3
