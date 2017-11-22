@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "a8d54e11_a8b74f53",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T14:55:24Z",
+      "side": 1,
+      "message": "let\u0027s DCHECK that this is a toplevel function.",
+      "range": {
+        "startLine": 2676,
+        "startChar": 6,
+        "endLine": 2676,
+        "endChar": 12
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3442519_fc7bf42b",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -41,6 +64,29 @@
         "startChar": 2,
         "endLine": 574,
         "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1ae2b7_e049fe20",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T14:55:24Z",
+      "side": 1,
+      "message": "We leak buf if we have a cache hit.",
+      "range": {
+        "startLine": 579,
+        "startChar": 11,
+        "endLine": 579,
+        "endChar": 14
       },
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -198,6 +244,29 @@
     },
     {
       "key": {
+        "uuid": "e76bb1da_2194b9da",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T14:55:24Z",
+      "side": 1,
+      "message": "so yeah I wonder whether we can arrange to run this in an entirely different isolate.",
+      "range": {
+        "startLine": 3396,
+        "startChar": 23,
+        "endLine": 3396,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49b024b0_f72db095",
         "filename": "src/d8.h",
         "patchSetId": 4
@@ -221,6 +290,29 @@
     },
     {
       "key": {
+        "uuid": "2890f7d8_884fb397",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T14:55:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is necessary. We should not be caching code when the debugger is on. See https://cs.chromium.org/chromium/src/v8/src/compiler.cc?l\u003d1464\u0026rcl\u003ddb97ff6eb54a6b24a7961c72fb7dc2579980f431\n\nThere used to be an issue that when the debugger is enabled, the object graph would reach into the debug context and the serializer would break. I\u0027m not sure whether that\u0027s still the case though, and whether this change here would fix that.\n\nWe should either DCHECK that there is no debug info here, and also make sure that we do not produce code cache with the new API. Or we should make sure code caching works with the debugger enabled.",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54de5550_27fe0580",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 4
@@ -232,6 +324,30 @@
       "writtenOn": "2017-11-22T10:21:16Z",
       "side": 1,
       "message": "I think it would be ok to serialize these as-is, and instead special case deserializing bytecode to clear them out there (in PostProcessNewObject). Ideally, we would special case the serializer to not serialize these values at all, instead skipping them and allowing the deserializer to re-populate them.",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 676,
+        "endChar": 71
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e608503e_c434c151",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T14:55:24Z",
+      "side": 1,
+      "message": "Ulan recently ran into the issue that the concurrent marker also sets this field. We would get into a race here. I don\u0027t know what his fix is, but what we discussed is to run OutputRawData up to the bytecode age field, then do an relaxed atomic read, and then run OutputRawData on the rest.\n\nWe could just as well not do the relaxed atomic read, and just output 0 for this field (and these other values) instead.",
+      "parentUuid": "54de5550_27fe0580",
       "range": {
         "startLine": 670,
         "startChar": 0,

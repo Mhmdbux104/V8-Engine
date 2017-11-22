@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f119b3f_6b2f7e49",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T14:55:24Z",
+      "side": 0,
+      "message": "Note that we create the code cache in a separate isolate here. This is to make sure that whatever the serializer produces can indeed be transferred into another isolate, even with a different string hash seed.\n\nThe new implementation no longer tests this.",
+      "range": {
+        "startLine": 586,
+        "startChar": 35,
+        "endLine": 586,
+        "endChar": 38
+      },
+      "revId": "0efc615c4ad49583464fa11ad332b4f6277b6e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
