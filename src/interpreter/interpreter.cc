@@ -203,6 +203,9 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl(
   RuntimeCallTimerScope runtimeTimerScope(
       parse_info()->runtime_call_stats(),
       &RuntimeCallStats::CompileIgnitionFinalization);
+  // TODO(lpy): add support for background compilation RCS trace.
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.CompileIgnitionFinalization");
 
   Handle<BytecodeArray> bytecodes =
       generator()->FinalizeBytecode(isolate, parse_info()->script());
