@@ -5,6 +5,7 @@
 
 #include "src/snapshot/snapshot-source-sink.h"
 
+#include "src/base/atomic-utils.h"
 #include "src/base/logging.h"
 #include "src/handles-inl.h"
 #include "src/objects-inl.h"
@@ -31,7 +32,6 @@ void SnapshotByteSink::PutRaw(const byte* data, int number_of_bytes,
                               const char* description) {
   data_.insert(data_.end(), data, data + number_of_bytes);
 }
-
 
 int SnapshotByteSource::GetBlob(const byte** data) {
   int size = GetInt();
