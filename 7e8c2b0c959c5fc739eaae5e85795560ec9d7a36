@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1526a857_48d9ee8a",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-22T07:13:34Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027m on top of things here. What scopes are there in an initializer function, and in which scope should the eval be?",
+      "parentUuid": "bef98730_33068e54",
+      "revId": "7e8c2b0c959c5fc739eaae5e85795560ec9d7a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7808e1f8_4ea22023",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForOfLoop.golden",
         "patchSetId": 1
