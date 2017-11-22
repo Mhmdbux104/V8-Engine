@@ -313,6 +313,30 @@
     },
     {
       "key": {
+        "uuid": "16c4b3fb_0169dc36",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-22T16:10:47Z",
+      "side": 1,
+      "message": "DCHECK sounds sensible here -- even if we do enable serialization while the debugger is attached, we still probably want to drop the DebugInfo at serialization, not deserialization.",
+      "parentUuid": "2890f7d8_884fb397",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54de5550_27fe0580",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 4
