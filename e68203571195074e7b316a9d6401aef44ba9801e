@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b1bcc315_f6df233f",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-22T09:13:06Z",
+      "side": 1,
+      "message": "This is exactly what we return, what outcome we expect from the test execution. It depends on the outcomes from status file, not test execution outcomes.",
+      "parentUuid": "e0779d3e_e58fcd2a",
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b08c941_3098da65",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2017-11-22T08:51:41Z",
       "side": 1,
       "message": "What if outcomes only contains FAIL or FAIL_OK? Shouldn\u0027t we return just frozenset([statusfile.FAIL]) here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 58
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a837ff1e_7c16151a",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-22T09:13:06Z",
+      "side": 1,
+      "message": "From what I understand from the code (many places where we check if outcome is in (GetOutcomesForTestCase() or [PASS]) we don\u0027t want to fail the test if it passed but is marked as FAIL.",
+      "parentUuid": "3b08c941_3098da65",
       "range": {
         "startLine": 269,
         "startChar": 6,
