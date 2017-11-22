@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b71ef1f_36d36f9b",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-22T14:35:53Z",
+      "side": 1,
+      "message": "Can probably remove this default now. Or maybe hardcode /usr/bin/objdump here",
+      "range": {
+        "startLine": 3866,
+        "startChar": 57,
+        "endLine": 3866,
+        "endChar": 64
+      },
+      "revId": "600a760ec3307d7d40caafa6d6af535730a73196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
