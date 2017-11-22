@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a76676f7_8bd64ad3",
+        "filename": "src/inspector/string-util.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-22T17:38:27Z",
+      "side": 1,
+      "message": "msvc does not like this reinterpret_cast: https://build.chromium.org/p/client.v8/builders/V8%20Win64%20-%20msvc/builds/250\n\nShouldn\u0027t it just be a static_cast? It\u0027s just converting numbers...",
+      "revId": "3a41b697cd9ba043b670a063f595a85c904d3878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
