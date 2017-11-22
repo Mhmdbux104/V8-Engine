@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "52c40b8d_bdc45cf7",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:36:50Z",
+      "side": 1,
+      "message": "nit: Please add a comment explaining the purpose of this operator, specifically mentioning that it is here to catch programming errors. Otherwise this is running the chance to be cleaned up and removed as \"dead code\".",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 74
+      },
+      "revId": "18da46d0995be84dc3bfd7d021eb0c4e2790ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d030543_f40d0b2b",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:36:50Z",
+      "side": 1,
+      "message": "nit: I think global operators are namespace-independent. There shouldn\u0027t be a need for this to hide awkwardly at the end of the file. Can we move it to right after the declaration of the {Zone} class (i.e. inside the v8::internal namespace)?",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 319,
+        "endChar": 18
+      },
+      "revId": "18da46d0995be84dc3bfd7d021eb0c4e2790ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "771f235f_92dffb16",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:36:50Z",
+      "side": 1,
+      "message": "nit: We use \"size_t\" instead of \"std::size_t\" almost everywhere.",
+      "range": {
+        "startLine": 319,
+        "startChar": 19,
+        "endLine": 319,
+        "endChar": 30
+      },
+      "revId": "18da46d0995be84dc3bfd7d021eb0c4e2790ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1edf2e80_b38ac94c",
         "filename": "src/zone/zone.h",
         "patchSetId": 1
