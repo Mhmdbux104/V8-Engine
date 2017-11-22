@@ -32,7 +32,6 @@ void SnapshotByteSink::PutRaw(const byte* data, int number_of_bytes,
   data_.insert(data_.end(), data, data + number_of_bytes);
 }
 
-
 int SnapshotByteSource::GetBlob(const byte** data) {
   int size = GetInt();
   CHECK(position_ + size <= length_);
