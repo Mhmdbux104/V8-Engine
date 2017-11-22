@@ -173,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "5cad8bef_f7698716",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-22T11:49:38Z",
+      "side": 1,
+      "message": "I just find it confusing because it\u0027s not the standard syntax. It looks like something special now, even though it is not.\nSimilarly to how you wouldn\u0027t write \"return (value);\"",
+      "parentUuid": "d41a0fd1_78750177",
+      "range": {
+        "startLine": 440,
+        "startChar": 18,
+        "endLine": 440,
+        "endChar": 37
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e174dc27_de9c4858",
         "filename": "src/frames.cc",
         "patchSetId": 104

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c9b62651_0a811e06",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-22T11:49:38Z",
+      "side": 1,
+      "message": "Great!",
+      "parentUuid": "3dde0225_0b4e699c",
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ed33088_e66c9f3d",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -213,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "1a7d030b_3997e85c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-22T11:49:38Z",
+      "side": 1,
+      "message": "Oh, of course. Retracting the comment then :)",
+      "parentUuid": "49065aba_4f199544",
+      "range": {
+        "startLine": 1085,
+        "startChar": 51,
+        "endLine": 1085,
+        "endChar": 70
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9184b5e5_dc474d4f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -248,6 +290,30 @@
       "side": 1,
       "message": "That\u0027s a Maybe-like design. I didn\u0027t see any measurable differences in compile metrics when I ran perf bots, and unless we can quantify this overhead, I\u0027d prefer not introducing concepts with existing representation to the reader.",
       "parentUuid": "9184b5e5_dc474d4f",
+      "range": {
+        "startLine": 1130,
+        "startChar": 14,
+        "endLine": 1130,
+        "endChar": 39
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68642929_d3f95b67",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-22T11:49:38Z",
+      "side": 1,
+      "message": "This probably boils down to how we approach performance optimizations. I generally don\u0027t agree with the \"only optimize what you can measure\" mantra, because all these tiny non-measurable regressions will also sum up.\nI agree that Maybe\u003c\u003e provides the right semantics. I still think we should avoid it\u0027s overhead where there are simple alternatives.",
+      "parentUuid": "c485cea3_bc64f531",
       "range": {
         "startLine": 1130,
         "startChar": 14,
