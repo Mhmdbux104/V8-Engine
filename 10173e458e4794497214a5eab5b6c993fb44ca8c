@@ -326,6 +326,30 @@
     },
     {
       "key": {
+        "uuid": "b5b6231d_6a7d4816",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T20:57:04Z",
+      "side": 1,
+      "message": "I\u0027d happily consider this proposal if we standardized that 0xffffffff is an invalid function index (it\u0027d be like having a pointer there and using nullptr - no reason for Maybe or anything like that) \n\nRight now it\u0027s just an unlikely value. Strictly speaking, overloading it to mean \u0027invalid\u0027 would make the solution incorrect. I\u0027m not comfortable with that.",
+      "parentUuid": "68642929_d3f95b67",
+      "range": {
+        "startLine": 1130,
+        "startChar": 14,
+        "endLine": 1130,
+        "endChar": 39
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9ce5a30_e3a188be",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108

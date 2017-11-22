@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "dce8a87d_851378c3",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T20:57:04Z",
+      "side": 1,
+      "message": "Done, and added a TODO for future work.",
+      "parentUuid": "3f104189_8b7c827c",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 21
+      },
+      "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dafd18b6_3f546e45",
         "filename": "src/compiler.h",
         "patchSetId": 110
@@ -165,6 +189,30 @@
       "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db49f34_fa2db8fd",
+        "filename": "src/compiler.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T20:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a98b8f_b42d291d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
