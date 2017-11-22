@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fedbb955_c84580c7",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "nit: Maybe we don\u0027t need to copy the list() anymore now?",
+      "range": {
+        "startLine": 373,
+        "startChar": 18,
+        "endLine": 373,
+        "endChar": 23
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0779d3e_e58fcd2a",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -91,6 +114,47 @@
     },
     {
       "key": {
+        "uuid": "c9a52ff7_d9784f29",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "GetOutcomesForTestCase contains both, expected outcomes and modifiers. It\u0027s simply a ball of mud.",
+      "parentUuid": "425ea46e_80cda90c",
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831a6b8d_bc01e58d",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "What happens to an expected CRASH?",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 12
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b08c941_3098da65",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -159,6 +223,98 @@
       "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06e5cc28_3dbb7c00",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "What about if the status file expects a test to always FAIL? Now this turns it into PASS/FAIL.",
+      "range": {
+        "startLine": 269,
+        "startChar": 24,
+        "endLine": 269,
+        "endChar": 56
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d651f7_c2e28294",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "Could we not return a tuple? Would that also easily convert to json?",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6faa54_201ef11e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "nit: Maybe inlining fits into one line? :)",
+      "range": {
+        "startLine": 340,
+        "startChar": 11,
+        "endLine": 340,
+        "endChar": 18
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1c0db2_c734b330",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-22T09:40:50Z",
+      "side": 1,
+      "message": "I believe it\u0027s wrong that baz/bar is PASS/FAIL now. It should just be FAIL. E.g. see https://cs.chromium.org/chromium/src/v8/test/mjsunit/mjsunit.status?q\u003dmjsunit.status\u0026sq\u003dpackage:chromium\u0026l\u003d36",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
