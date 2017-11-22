@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8350b99c_6b27796a",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-22T17:41:02Z",
+      "side": 1,
+      "message": "Since the code is identical, can you move it to a private helper fn?",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 71
+      },
+      "revId": "92b0d3144e7abf8585499d75a4f36f9f63eadced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
