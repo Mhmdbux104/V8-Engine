@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37ba283b_8e93d349",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-22T15:26:34Z",
+      "side": 1,
+      "message": "How do you feel about renaming NumberPow to NumberExp?",
+      "revId": "c969b28d85e857d0ba3465ec3653c1e15e6f31b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
