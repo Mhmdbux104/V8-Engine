@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "95e2ccd4_9027dfa9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-22T13:02:46Z",
+      "side": 1,
+      "message": "Please explain what\u0027s going on here, either in a comment or using some variable names.",
+      "revId": "a952ad38869a92f91759fdba031165b3daff83a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e471ed6_0b7c276a",
         "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
         "patchSetId": 10
@@ -13,6 +30,23 @@
       "writtenOn": "2017-11-22T10:33:44Z",
       "side": 1,
       "message": "It\u0027s kinda funny that this is the behavior according to spec. I totally didn\u0027t expect this but it\u0027s made my life easier so I\u0027m not complaining",
+      "revId": "a952ad38869a92f91759fdba031165b3daff83a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f403e957_ef1c6308",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-22T13:02:46Z",
+      "side": 1,
+      "message": "Try that again :)",
       "revId": "a952ad38869a92f91759fdba031165b3daff83a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
