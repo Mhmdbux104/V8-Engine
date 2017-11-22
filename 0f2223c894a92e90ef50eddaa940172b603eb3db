@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f7b3c84_f3211ab7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 0,
+      "message": "It needs to be outside an anonymous namespace.",
+      "parentUuid": "906a251a_40720201",
+      "revId": "0f2223c894a92e90ef50eddaa940172b603eb3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e259cf3_d08647f0",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -30,6 +48,24 @@
       "writtenOn": "2017-11-21T17:27:18Z",
       "side": 0,
       "message": "This code was also moved around for no obvious reason, which makes it hard to compare the new version to the old one. Is there a reason? If not, can you move it back?",
+      "revId": "0f2223c894a92e90ef50eddaa940172b603eb3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996ba0d5_9c607bad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 0,
+      "message": "We need to construct a WasmCompiledModule, which would own a NativeModule, before starting compilation, so that functions can be JIT-ed somewhere (the memory owned by the NativeModule). So moved up the instantiation of the WasmCompiledModule. Same reason for the similar moves in async/streaming.",
+      "parentUuid": "7e259cf3_d08647f0",
       "revId": "0f2223c894a92e90ef50eddaa940172b603eb3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3dde0225_0b4e699c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "This came from removing the plumbing that routed the call through wasm_objects.cc, just to then land it back here. It appears we don\u0027t need it, so removing it.",
+      "parentUuid": "05d7158d_a0a82cb4",
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ed33088_e66c9f3d",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -33,6 +51,24 @@
       "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c388f3_45375167",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed33088_e66c9f3d",
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "abdf324e_dd04047e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a893149_8b3bb7d0",
+      "range": {
+        "startLine": 926,
+        "startChar": 40,
+        "endLine": 926,
+        "endChar": 61
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3326e6b_6fee35d1",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "9680f434_25bbd278",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3326e6b_6fee35d1",
+      "range": {
+        "startLine": 956,
+        "startChar": 40,
+        "endLine": 956,
+        "endChar": 61
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a95b1aac_21702598",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -93,6 +177,30 @@
       "writtenOn": "2017-11-21T17:27:18Z",
       "side": 1,
       "message": "I have never seen a \"From\" before \"JsToWasm\". How about \"CompileJsToWasmWrapper\"?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 51,
+        "endLine": 1085,
+        "endChar": 70
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49065aba_4f199544",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "This compiles a Wasm function when called from a JS to Wasm wrapper, patching that caller.",
+      "parentUuid": "a95b1aac_21702598",
       "range": {
         "startLine": 1085,
         "startChar": 51,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "c485cea3_bc64f531",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "That\u0027s a Maybe-like design. I didn\u0027t see any measurable differences in compile metrics when I ran perf bots, and unless we can quantify this overhead, I\u0027d prefer not introducing concepts with existing representation to the reader.",
+      "parentUuid": "9184b5e5_dc474d4f",
+      "range": {
+        "startLine": 1130,
+        "startChar": 14,
+        "endLine": 1130,
+        "endChar": 39
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9ce5a30_e3a188be",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "e469eb41_cede3f81",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ce5a30_e3a188be",
+      "range": {
+        "startLine": 1193,
+        "startChar": 63,
+        "endLine": 1193,
+        "endChar": 64
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44fe1bbf_ec77f590",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 108
@@ -171,6 +327,30 @@
       "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e38b92_836b4180",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 108
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44fe1bbf_ec77f590",
+      "range": {
+        "startLine": 1928,
+        "startChar": 2,
+        "endLine": 1930,
+        "endChar": 3
+      },
+      "revId": "10173e458e4794497214a5eab5b6c993fb44ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

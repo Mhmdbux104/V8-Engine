@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "d41a0fd1_78750177",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "I\u0027ll leave them because, to me, it clarifies the value is taken from the result of the dereference state-\u003epc_address; as opposed to dereferencing state and applying -\u003e to the result. I realize there may be operator precedence, but brackets disambiguate, to me.\n\nWhat would the confusion stem from?",
+      "parentUuid": "daeeb2e9_a69cb079",
+      "range": {
+        "startLine": 440,
+        "startChar": 18,
+        "endLine": 440,
+        "endChar": 37
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e174dc27_de9c4858",
         "filename": "src/frames.cc",
         "patchSetId": 104
@@ -151,6 +175,30 @@
       "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2200132_54f86057",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e174dc27_de9c4858",
+      "range": {
+        "startLine": 1281,
+        "startChar": 4,
+        "endLine": 1282,
+        "endChar": 10
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "054de407_e63d7d62",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c40c9a25_dcaf212e",
+      "range": {
+        "startLine": 1310,
+        "startChar": 4,
+        "endLine": 1311,
+        "endChar": 10
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f072bed_559b9058",
         "filename": "src/frames.cc",
         "patchSetId": 104
@@ -197,6 +269,30 @@
       "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4136f2b7_5b502793",
+        "filename": "src/frames.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f072bed_559b9058",
+      "range": {
+        "startLine": 1827,
+        "startChar": 4,
+        "endLine": 1828,
+        "endChar": 10
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +319,30 @@
     },
     {
       "key": {
+        "uuid": "2b6b6265_5ac8bba4",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50884ca6_600d86c2",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14aeff3b_bee1ea3b",
         "filename": "src/wasm/wasm-code-specialization.cc",
         "patchSetId": 104
@@ -234,6 +354,30 @@
       "writtenOn": "2017-11-21T17:27:18Z",
       "side": 1,
       "message": "same here: use {base::Optional} to make this stack-allocated.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 17
+      },
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c474df_de61daab",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 104
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T00:19:42Z",
+      "side": 1,
+      "message": "Turns out we can just rely on move semantics here.",
+      "parentUuid": "14aeff3b_bee1ea3b",
       "range": {
         "startLine": 244,
         "startChar": 2,
