@@ -16,6 +16,24 @@
       "revId": "183d99cd21e895ebfacc490e86e625420dde6add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d8bee9_51ccdccf",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T15:34:09Z",
+      "side": 1,
+      "message": "wasm-to{js|wasm} functions are wrappers for imports, meaning something that is brought in when you instantiate a module, so we don\u0027t serialize those.",
+      "parentUuid": "1e837d61_11564dc7",
+      "revId": "183d99cd21e895ebfacc490e86e625420dde6add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
