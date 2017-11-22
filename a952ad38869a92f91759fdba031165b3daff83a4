@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e471ed6_0b7c276a",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-22T10:33:44Z",
+      "side": 1,
+      "message": "It\u0027s kinda funny that this is the behavior according to spec. I totally didn\u0027t expect this but it\u0027s made my life easier so I\u0027m not complaining",
+      "revId": "a952ad38869a92f91759fdba031165b3daff83a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
