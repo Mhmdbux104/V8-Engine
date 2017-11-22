@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "939fb69d_9fe569d2",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-22T19:31:03Z",
+      "side": 0,
+      "message": "Code cleanup: remove TODO",
+      "range": {
+        "startLine": 3232,
+        "startChar": 0,
+        "endLine": 3232,
+        "endChar": 62
+      },
+      "revId": "ed9b2072a61bc4994805f77b48171e5444e21e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
