@@ -384,6 +384,30 @@
     },
     {
       "key": {
+        "uuid": "c44b5471_c37aa73a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-22T15:49:58Z",
+      "side": 1,
+      "message": "If we post-process the object during deserialization, is there any harm in performing a non-atomic read here? I\u0027m concerned about spreading the special cases over a wide area.",
+      "parentUuid": "d5dec2dc_d1d73f78",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 676,
+        "endChar": 71
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19e161f1_87c73532",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 4
