@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e837d61_11564dc7",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-22T15:27:19Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with how \u0027instantiation of a deserialized module\u0027 works. Is there some sort of lazy code generation? I suppose this still works after this change?",
+      "revId": "183d99cd21e895ebfacc490e86e625420dde6add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
