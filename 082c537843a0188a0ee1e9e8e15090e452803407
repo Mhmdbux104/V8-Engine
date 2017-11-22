@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3fe94fc_06880644",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-22T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f6fd53_872699f3",
+      "range": {
+        "startLine": 718,
+        "startChar": 8,
+        "endLine": 718,
+        "endChar": 24
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f404f51f_8fd768be",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "06d6be2f_85bfb3b3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4481,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-22T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f404f51f_8fd768be",
+      "range": {
+        "startLine": 4478,
+        "startChar": 0,
+        "endLine": 4481,
+        "endChar": 3
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be60ffb5_773f0546",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-22T10:25:40Z",
       "side": 1,
       "message": "question: As discussed offline, it seems that this scheduling method is never called from outside the task itself. It looks to me like we never \"prime the pump\". WDYT?",
+      "range": {
+        "startLine": 4549,
+        "startChar": 36,
+        "endLine": 4549,
+        "endChar": 67
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ff1360_21a2fd66",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4549,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-22T15:14:42Z",
+      "side": 1,
+      "message": "As discussed offline, the CL wasn\u0027t ready for review. It is called from Sweeper::StartSweeperTasks and piggybacks on the concurrent sweeping condition.",
+      "parentUuid": "be60ffb5_773f0546",
       "range": {
         "startLine": 4549,
         "startChar": 36,
@@ -91,6 +163,30 @@
       "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e16f0d_a1380108",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-11-22T15:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8502d6_9d7ee1f7",
+      "range": {
+        "startLine": 736,
+        "startChar": 72,
+        "endLine": 736,
+        "endChar": 74
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
