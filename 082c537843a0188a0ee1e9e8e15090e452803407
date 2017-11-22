@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08f6fd53_872699f3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:25:40Z",
+      "side": 1,
+      "message": "nit: Seems to check the same condition twice.",
+      "range": {
+        "startLine": 718,
+        "startChar": 8,
+        "endLine": 718,
+        "endChar": 24
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f404f51f_8fd768be",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4481,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:25:40Z",
+      "side": 1,
+      "message": "suggestion: The following would limit the scope of the \"page\" variable.\n\n  if (Page* page \u003d GetSweepingPageSafe(identity)) {\n    ParallelSweepPage(page, identity);\n  }",
+      "range": {
+        "startLine": 4478,
+        "startChar": 0,
+        "endLine": 4481,
+        "endChar": 3
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be60ffb5_773f0546",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4549,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:25:40Z",
+      "side": 1,
+      "message": "question: As discussed offline, it seems that this scheduling method is never called from outside the task itself. It looks to me like we never \"prime the pump\". WDYT?",
+      "range": {
+        "startLine": 4549,
+        "startChar": 36,
+        "endLine": 4549,
+        "endChar": 67
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8502d6_9d7ee1f7",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:25:40Z",
+      "side": 1,
+      "message": "nit: s/of/if/",
+      "range": {
+        "startLine": 736,
+        "startChar": 72,
+        "endLine": 736,
+        "endChar": 74
+      },
+      "revId": "082c537843a0188a0ee1e9e8e15090e452803407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
