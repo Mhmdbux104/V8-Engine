@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80c957d4_3dfabe61",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ThisFunction.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:25:02Z",
+      "side": 1,
+      "message": "I guess this is intended that we StackCheck after initializing the function_var now (the only impact should be better initialized variables when a debugbreak on function entry I guess).",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "40a77f24766ab1e2a6f2765de5517d3bdc224a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
