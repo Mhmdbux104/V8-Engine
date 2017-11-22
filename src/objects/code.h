@@ -118,6 +118,7 @@ class Code : public HeapObject {
   V(REGEXP)                 \
   V(WASM_FUNCTION)          \
   V(WASM_TO_JS_FUNCTION)    \
+  V(WASM_TO_WASM_FUNCTION)  \
   V(JS_TO_WASM_FUNCTION)    \
   V(WASM_INTERPRETER_ENTRY) \
   V(C_WASM_ENTRY)
@@ -159,6 +160,7 @@ class Code : public HeapObject {
   DECL_ACCESSORS(source_position_table, Object)
   inline ByteArray* SourcePositionTable() const;
 
+  // TODO(mtrofin): remove when we don't need FLAG_wasm_jit_to_native
   // [protected instructions]: Array containing list of protected
   // instructions and corresponding landing pad offset.
   DECL_ACCESSORS(protected_instructions, FixedArray)

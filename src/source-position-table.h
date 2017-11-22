@@ -41,7 +41,7 @@ class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
   void AddPosition(size_t code_offset, SourcePosition source_position,
                    bool is_statement);
 
-  Handle<ByteArray> ToSourcePositionTable(Isolate* isolate);
+  Handle<ByteArray> ToSourcePositionTable(Isolate* isolate) const;
 
  private:
   void AddEntry(const PositionTableEntry& entry);
