@@ -126,7 +126,7 @@ bool CompilationCacheScript::HasOrigin(Handle<SharedFunctionInfo> function_info,
 InfoVectorPair CompilationCacheScript::Lookup(
     Handle<String> source, MaybeHandle<Object> name, int line_offset,
     int column_offset, ScriptOriginOptions resource_options,
-    Handle<Context> context, LanguageMode language_mode) {
+    Handle<Context> native_context, LanguageMode language_mode) {
   InfoVectorPair result;
 
   // Probe the script generation tables. Make sure not to leak handles
@@ -135,7 +135,8 @@ InfoVectorPair CompilationCacheScript::Lookup(
     const int generation = 0;
     DCHECK_EQ(generations(), 1);
     Handle<CompilationCacheTable> table = GetTable(generation);
-    InfoVectorPair probe = table->LookupScript(source, context, language_mode);
+    InfoVectorPair probe =
+        table->LookupScript(source, native_context, language_mode);
     if (probe.has_shared()) {
       Handle<SharedFunctionInfo> function_info(probe.shared(), isolate());
       Handle<Cell> vector_handle;
@@ -176,14 +177,15 @@ InfoVectorPair CompilationCacheScript::Lookup(
   return result;
 }
 
-void CompilationCacheScript::Put(Handle<String> source, Handle<Context> context,
+void CompilationCacheScript::Put(Handle<String> source,
+                                 Handle<Context> native_context,
                                  LanguageMode language_mode,
                                  Handle<SharedFunctionInfo> function_info,
                                  Handle<Cell> literals) {
   HandleScope scope(isolate());
   Handle<CompilationCacheTable> table = GetFirstTable();
   SetFirstTable(CompilationCacheTable::PutScript(
-      table, source, context, language_mode, function_info, literals));
+      table, source, native_context, language_mode, function_info, literals));
 }
 
 InfoVectorPair CompilationCacheEval::Lookup(
@@ -266,12 +268,12 @@ void CompilationCache::Remove(Handle<SharedFunctionInfo> function_info) {
 InfoVectorPair CompilationCache::LookupScript(
     Handle<String> source, MaybeHandle<Object> name, int line_offset,
     int column_offset, ScriptOriginOptions resource_options,
-    Handle<Context> context, LanguageMode language_mode) {
+    Handle<Context> native_context, LanguageMode language_mode) {
   InfoVectorPair empty_result;
   if (!IsEnabled()) return empty_result;
 
   return script_.Lookup(source, name, line_offset, column_offset,
-                        resource_options, context, language_mode);
+                        resource_options, native_context, language_mode);
 }
 
 InfoVectorPair CompilationCache::LookupEval(
@@ -300,13 +302,14 @@ MaybeHandle<FixedArray> CompilationCache::LookupRegExp(Handle<String> source,
   return reg_exp_.Lookup(source, flags);
 }
 
-void CompilationCache::PutScript(Handle<String> source, Handle<Context> context,
+void CompilationCache::PutScript(Handle<String> source,
+                                 Handle<Context> native_context,
                                  LanguageMode language_mode,
                                  Handle<SharedFunctionInfo> function_info,
                                  Handle<Cell> literals) {
   if (!IsEnabled()) return;
 
-  script_.Put(source, context, language_mode, function_info, literals);
+  script_.Put(source, native_context, language_mode, function_info, literals);
 }
 
 void CompilationCache::PutEval(Handle<String> source,
