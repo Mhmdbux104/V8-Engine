@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d57fe6cf_585ff2fd",
+        "filename": "src/label.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:54:04Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this say \"destructor\" here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "8160f0157133cee208c65cbf00588e58ba64732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a342b51_cc016515",
+        "filename": "src/label.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:54:04Z",
+      "side": 1,
+      "message": "nit: s/assign/assignment/",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "8160f0157133cee208c65cbf00588e58ba64732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb579df_e60f6b34",
+        "filename": "src/label.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-22T10:54:04Z",
+      "side": 1,
+      "message": "nit: This comment is phrased weirdly, it almost sounds like a contradiction. How about explicitly saying \"[...] allow move construction and move assignment [...]\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "8160f0157133cee208c65cbf00588e58ba64732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
