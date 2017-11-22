@@ -154,6 +154,23 @@
     },
     {
       "key": {
+        "uuid": "d96ecd78_f0988bfb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-22T10:42:03Z",
+      "side": 1,
+      "message": "This can be done for base constructors and super class constructors not in arrow functions right? May be add it to comment if it is just this, if it is involved or could change in future ignore my comment.",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c171293f_c443ac07",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 9
@@ -256,6 +273,23 @@
       "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f49982_88b3fad5",
+        "filename": "test/cctest/interpreter/bytecode_expectations/SuperCallAndSpread.golden",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-22T10:42:03Z",
+      "side": 1,
+      "message": "May be also a example that requires the initializer function?",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
