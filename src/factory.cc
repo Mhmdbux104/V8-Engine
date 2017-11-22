@@ -990,18 +990,18 @@ Handle<Context> Factory::NewNativeContext() {
   return context;
 }
 
-
-Handle<Context> Factory::NewScriptContext(Handle<JSFunction> function,
+Handle<Context> Factory::NewScriptContext(Handle<Context> outer,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), SCRIPT_SCOPE);
+  DCHECK(outer->IsNativeContext());
   Handle<FixedArray> array =
       NewFixedArray(scope_info->ContextLength(), TENURED);
   array->set_map_no_write_barrier(*script_context_map());
   Handle<Context> context = Handle<Context>::cast(array);
-  context->set_closure(*function);
-  context->set_previous(function->context());
-  context->set_extension(*scope_info);
-  context->set_native_context(function->native_context());
+  context->set_scope_info(*scope_info);
+  context->set_previous(*outer);
+  context->set_extension(*the_hole_value());
+  context->set_native_context(*outer);
   DCHECK(context->IsScriptContext());
   return context;
 }
@@ -1017,29 +1017,29 @@ Handle<ScriptContextTable> Factory::NewScriptContextTable() {
 }
 
 Handle<Context> Factory::NewModuleContext(Handle<Module> module,
-                                          Handle<JSFunction> function,
+                                          Handle<Context> outer,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), MODULE_SCOPE);
+  DCHECK(outer->IsNativeContext());
   Handle<FixedArray> array =
       NewFixedArray(scope_info->ContextLength(), TENURED);
   array->set_map_no_write_barrier(*module_context_map());
   Handle<Context> context = Handle<Context>::cast(array);
-  context->set_closure(*function);
-  context->set_previous(function->context());
+  context->set_scope_info(*scope_info);
+  context->set_previous(*outer);
   context->set_extension(*module);
-  context->set_native_context(function->native_context());
+  context->set_native_context(*outer);
   DCHECK(context->IsModuleContext());
   return context;
 }
 
-Handle<Context> Factory::NewFunctionContext(int length,
-                                            Handle<JSFunction> function,
-                                            ScopeType scope_type) {
-  DCHECK(function->shared()->scope_info()->scope_type() == scope_type);
-  DCHECK(length >= Context::MIN_CONTEXT_SLOTS);
+Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
+                                            Handle<ScopeInfo> scope_info) {
+  int length = scope_info->ContextLength();
+  DCHECK_LE(Context::MIN_CONTEXT_SLOTS, length);
   Handle<FixedArray> array = NewFixedArray(length);
   Handle<Map> map;
-  switch (scope_type) {
+  switch (scope_info->scope_type()) {
     case EVAL_SCOPE:
       map = eval_context_map();
       break;
@@ -1051,15 +1051,14 @@ Handle<Context> Factory::NewFunctionContext(int length,
   }
   array->set_map_no_write_barrier(*map);
   Handle<Context> context = Handle<Context>::cast(array);
-  context->set_closure(*function);
-  context->set_previous(function->context());
+  context->set_scope_info(*scope_info);
+  context->set_previous(*outer);
   context->set_extension(*the_hole_value());
-  context->set_native_context(function->native_context());
+  context->set_native_context(outer->native_context());
   return context;
 }
 
-Handle<Context> Factory::NewCatchContext(Handle<JSFunction> function,
-                                         Handle<Context> previous,
+Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
                                          Handle<ScopeInfo> scope_info,
                                          Handle<String> name,
                                          Handle<Object> thrown_object) {
@@ -1068,7 +1067,7 @@ Handle<Context> Factory::NewCatchContext(Handle<JSFunction> function,
   Handle<FixedArray> array = NewFixedArray(Context::MIN_CONTEXT_SLOTS + 1);
   array->set_map_no_write_barrier(*catch_context_map());
   Handle<Context> context = Handle<Context>::cast(array);
-  context->set_closure(*function);
+  context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*extension);
   context->set_native_context(previous->native_context());
@@ -1089,7 +1088,7 @@ Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
   Handle<FixedArray> array = NewFixedArray(Context::MIN_CONTEXT_SLOTS + 2);
   array->set_map_no_write_barrier(*debug_evaluate_context_map());
   Handle<Context> c = Handle<Context>::cast(array);
-  c->set_closure(wrapped.is_null() ? previous->closure() : wrapped->closure());
+  c->set_scope_info(*scope_info);
   c->set_previous(*previous);
   c->set_native_context(previous->native_context());
   c->set_extension(*context_extension);
@@ -1098,8 +1097,7 @@ Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
   return c;
 }
 
-Handle<Context> Factory::NewWithContext(Handle<JSFunction> function,
-                                        Handle<Context> previous,
+Handle<Context> Factory::NewWithContext(Handle<Context> previous,
                                         Handle<ScopeInfo> scope_info,
                                         Handle<JSReceiver> extension) {
   Handle<ContextExtension> context_extension =
@@ -1107,24 +1105,22 @@ Handle<Context> Factory::NewWithContext(Handle<JSFunction> function,
   Handle<FixedArray> array = NewFixedArray(Context::MIN_CONTEXT_SLOTS);
   array->set_map_no_write_barrier(*with_context_map());
   Handle<Context> context = Handle<Context>::cast(array);
-  context->set_closure(*function);
+  context->set_scope_info(*scope_info);
   context->set_previous(*previous);
   context->set_extension(*context_extension);
   context->set_native_context(previous->native_context());
   return context;
 }
 
-
-Handle<Context> Factory::NewBlockContext(Handle<JSFunction> function,
-                                         Handle<Context> previous,
+Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
                                          Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), BLOCK_SCOPE);
   Handle<FixedArray> array = NewFixedArray(scope_info->ContextLength());
   array->set_map_no_write_barrier(*block_context_map());
   Handle<Context> context = Handle<Context>::cast(array);
-  context->set_closure(*function);
+  context->set_scope_info(*scope_info);
   context->set_previous(*previous);
-  context->set_extension(*scope_info);
+  context->set_extension(*the_hole_value());
   context->set_native_context(previous->native_context());
   return context;
 }
