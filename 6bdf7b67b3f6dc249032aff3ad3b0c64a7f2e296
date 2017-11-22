@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3f104189_8b7c827c",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T17:13:58Z",
+      "side": 1,
+      "message": "SGTM, thanks.",
+      "parentUuid": "c99d1828_a71e40ca",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 21
+      },
+      "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dafd18b6_3f546e45",
         "filename": "src/compiler.h",
         "patchSetId": 110
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "DEPS only checks includes, and this is just a forward declaration.",
       "parentUuid": "9359d123_248f4008",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a98b8f_b42d291d",
+        "filename": "src/compiler.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T17:13:58Z",
+      "side": 1,
+      "message": "Actually since it\u0027s a forward reference it wasn\u0027t breaking DEPS (although it would have if you included the header in the compiler.cc).",
+      "parentUuid": "f346cc3a_6c8b9550",
       "range": {
         "startLine": 20,
         "startChar": 0,
