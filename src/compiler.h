@@ -17,6 +17,9 @@
 
 namespace v8 {
 namespace internal {
+namespace compiler {
+class CodeGenerator;
+}
 
 // Forward declarations.
 class CompilationInfo;

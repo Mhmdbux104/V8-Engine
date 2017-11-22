@@ -971,8 +971,21 @@ size_t PipelineWasmCompilationJob::AllocatedMemory() const {
 
 PipelineWasmCompilationJob::Status PipelineWasmCompilationJob::FinalizeJobImpl(
     Isolate* isolate) {
-  pipeline_.FinalizeCode();
-  ValidateImmovableEmbeddedObjects();
+  if (!FLAG_wasm_jit_to_native) {
+    pipeline_.FinalizeCode();
+    ValidateImmovableEmbeddedObjects();
+  } else {
+    CodeGenerator* code_generator = pipeline_.data_->code_generator();
+    code_generator->tasm()->GetCode(isolate,
+                                    compilation_info()->GetCodeDescPtr());
+    compilation_info()->set_safepoint_table_offset(
+        code_generator->GetSafepointTableOffset());
+    compilation_info()->set_frame_slot_count(
+        code_generator->frame()->GetTotalFrameSlotCount());
+    compilation_info()->set_handler_table(code_generator->GetHandlerTable());
+    compilation_info()->set_source_positions_table(
+        code_generator->GetSourcePositionTable());
+  }
   return SUCCEEDED;
 }
 
@@ -1009,7 +1022,8 @@ void PipelineWasmCompilationJob::ValidateImmovableEmbeddedObjects() const {
         target->IsSmi() || Heap::IsImmovable(HeapObject::cast(target));
     bool is_wasm = target->IsCode() &&
                    (Code::cast(target)->kind() == Code::WASM_FUNCTION ||
-                    Code::cast(target)->kind() == Code::WASM_TO_JS_FUNCTION);
+                    Code::cast(target)->kind() == Code::WASM_TO_JS_FUNCTION ||
+                    Code::cast(target)->kind() == Code::WASM_TO_WASM_FUNCTION);
     bool is_allowed_stub = false;
     if (target->IsCode()) {
       Code* code = Code::cast(target);
@@ -1746,6 +1760,7 @@ struct VerifyGraphPhase {
     switch (data->info()->code_kind()) {
       case Code::WASM_FUNCTION:
       case Code::WASM_TO_JS_FUNCTION:
+      case Code::WASM_TO_WASM_FUNCTION:
       case Code::JS_TO_WASM_FUNCTION:
       case Code::WASM_INTERPRETER_ENTRY:
       case Code::C_WASM_ENTRY:

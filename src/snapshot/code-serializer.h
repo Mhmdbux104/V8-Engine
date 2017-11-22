@@ -53,6 +53,8 @@ class CodeSerializer : public Serializer<> {
   DISALLOW_COPY_AND_ASSIGN(CodeSerializer);
 };
 
+// TODO(mtrofin): remove this type once we don't need the
+// FLAG_wasm_jit_to_native flag.
 class WasmCompiledModuleSerializer : public CodeSerializer {
  public:
   static std::unique_ptr<ScriptData> SerializeWasmModule(
