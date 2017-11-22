@@ -776,6 +776,7 @@ class BytecodeArray : public FixedArrayBase {
   // Accessors for bytecode's code age.
   inline Age bytecode_age() const;
   inline void set_bytecode_age(Age age);
+  inline int bytecode_age_offset() const;
 
   // Accessors for the constant pool.
   DECL_ACCESSORS(constant_pool, FixedArray)
