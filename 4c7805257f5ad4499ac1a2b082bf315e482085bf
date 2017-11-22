@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "03eb29bd_4b8e0e20",
+        "filename": "src/compiler.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T03:48:13Z",
+      "side": 1,
+      "message": "I managed to separate things using some extra members on CompilationInfo, and I think we can clean up further the design here in a subsequent CL, especially once we disentangle handler tables from needing to be allocated on the GC heap (same with source positions).",
+      "parentUuid": "7ae91202_d0aff9d7",
+      "revId": "4c7805257f5ad4499ac1a2b082bf315e482085bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "daeeb2e9_a69cb079",
         "filename": "src/frames.cc",
         "patchSetId": 104
