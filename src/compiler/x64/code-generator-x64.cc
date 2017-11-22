@@ -3222,6 +3222,7 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     ConstantOperand* constant_source = ConstantOperand::cast(source);
     Constant src = g.ToConstant(constant_source);
     if (destination->IsRegister() || destination->IsStackSlot()) {
+      // Moves into slots may need to go through the scratch register.
       Register dst = destination->IsRegister() ? g.ToRegister(destination)
                                                : kScratchRegister;
       switch (src.type()) {
@@ -3229,14 +3230,25 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
           if (RelocInfo::IsWasmPtrReference(src.rmode())) {
             __ movq(dst, src.ToInt64(), src.rmode());
           } else {
-            // TODO(dcarney): don't need scratch in this case.
+            // We don't need the scratch register for 32 bit immediates.
             int32_t value = src.ToInt32();
-            if (RelocInfo::IsWasmSizeReference(src.rmode())) {
-              __ movl(dst, Immediate(value, src.rmode()));
-            } else if (value == 0) {
-              __ xorl(dst, dst);
+            if (destination->IsStackSlot()) {
+              Operand operand = g.ToOperand(destination);
+              if (RelocInfo::IsWasmSizeReference(src.rmode())) {
+                __ movl(operand, Immediate(value, src.rmode()));
+              } else {
+                __ movl(operand, Immediate(value));
+              }
+              dst = Register::no_reg();  // Make dst != kScratchRegister.
             } else {
-              __ movl(dst, Immediate(value));
+              DCHECK(destination->IsRegister());
+              if (RelocInfo::IsWasmSizeReference(src.rmode())) {
+                __ movl(dst, Immediate(value, src.rmode()));
+              } else if (value == 0) {
+                __ xorl(dst, dst);
+              } else {
+                __ movl(dst, Immediate(value));
+              }
             }
           }
           break;
@@ -3272,7 +3284,8 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
           UNREACHABLE();  // TODO(dcarney): load of labels on x64.
           break;
       }
-      if (destination->IsStackSlot()) {
+      // If constant is in scratch register, move to its final destination.
+      if (destination->IsStackSlot() && dst == kScratchRegister) {
         __ movq(g.ToOperand(destination), kScratchRegister);
       }
     } else if (src.type() == Constant::kFloat32) {
