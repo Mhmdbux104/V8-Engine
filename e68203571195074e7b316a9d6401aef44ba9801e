@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0779d3e_e58fcd2a",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-22T08:51:41Z",
+      "side": 1,
+      "message": "Usually we use \"expected\" to describe whether we expect a test to pass/fail etc. IMHO in this case, we should best use some other term, e.g. \"GetNormalizedOutcomes\" or something like this. If this indeed returns outcomes that we expect a test to have, then I find it strange that they depend on actual test outcomes...",
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b08c941_3098da65",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-22T08:51:41Z",
+      "side": 1,
+      "message": "What if outcomes only contains FAIL or FAIL_OK? Shouldn\u0027t we return just frozenset([statusfile.FAIL]) here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 58
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
