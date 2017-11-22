@@ -1260,8 +1260,7 @@ Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name) {
                      PropertyCell);
 }
 
-
-Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+Handle<WeakCell> Factory::NewWeakCellRaw(Handle<HeapObject> value) {
   // It is safe to dereference the value because we are embedding it
   // in cell and not inspecting its fields.
   AllowDeferredHandleDereference convert_to_cell;
@@ -1269,6 +1268,20 @@ Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
                      WeakCell);
 }
 
+Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+  if (value->IsPropertyCell()) {
+    Handle<PropertyCell> property_cell = Handle<PropertyCell>::cast(value);
+    if (property_cell->weak_cell_cache() !=
+        isolate()->heap()->empty_weak_cell()) {
+      return handle(WeakCell::cast(property_cell->weak_cell_cache()));
+    }
+
+    Handle<WeakCell> new_weak_cell = NewWeakCellRaw(value);
+    property_cell->set_weak_cell_cache(*new_weak_cell);
+    return new_weak_cell;
+  }
+  return NewWeakCellRaw(value);
+}
 
 Handle<TransitionArray> Factory::NewTransitionArray(int capacity) {
   CALL_HEAP_FUNCTION(isolate(),

@@ -2544,11 +2544,13 @@ AllocationResult Heap::AllocatePropertyCell(Name* name) {
   result->set_map_after_allocation(global_property_cell_map(),
                                    SKIP_WRITE_BARRIER);
   PropertyCell* cell = PropertyCell::cast(result);
+  STATIC_ASSERT(PropertyCell::kSize == 6 * kPointerSize);
   cell->set_dependent_code(DependentCode::cast(empty_fixed_array()),
                            SKIP_WRITE_BARRIER);
   cell->set_property_details(PropertyDetails(Smi::kZero));
   cell->set_name(name);
   cell->set_value(the_hole_value());
+  cell->set_weak_cell_cache(empty_weak_cell());
   return result;
 }
 

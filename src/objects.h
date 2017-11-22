@@ -4801,6 +4801,8 @@ class PropertyCell : public HeapObject {
   // [dependent_code]: dependent code that depends on the type of the global
   // property.
   DECL_ACCESSORS(dependent_code, DependentCode)
+  // A cached WeakCell containing this JSFunction.
+  DECL_ACCESSORS(weak_cell_cache, WeakCell)
 
   inline PropertyDetails property_details();
   inline void set_property_details(PropertyDetails details);
@@ -4836,7 +4838,8 @@ class PropertyCell : public HeapObject {
   static const int kNameOffset = kDetailsOffset + kPointerSize;
   static const int kValueOffset = kNameOffset + kPointerSize;
   static const int kDependentCodeOffset = kValueOffset + kPointerSize;
-  static const int kSize = kDependentCodeOffset + kPointerSize;
+  static const int kWeakCellCacheOffset = kDependentCodeOffset + kPointerSize;
+  static const int kSize = kWeakCellCacheOffset + kPointerSize;
 
   typedef FixedBodyDescriptor<kNameOffset, kSize, kSize> BodyDescriptor;
   // No weak fields.
