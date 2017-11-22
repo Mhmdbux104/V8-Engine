@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2208308_cc8d2196",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "Rather than duplicating this here and in compiler.cc, let\u0027s move it somewhere it can be shared (e.g., in i::Script maybe ?)",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 22
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3442519_fc7bf42b",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "How about just using v8::String::Utf8Value for this conversion ?",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 574,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef9a4a5_dd83c8d2",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ada51ff_0d21a81f",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "Can we instead CHECK on the LookupCachedData returning cached data? If so we could simplify this logic:\n\nif (compile_options \u003d\u003d ScriptCompiler::kConsumeCodeCache) {\n   ScriptCompiler::CachedData* cached_code \u003d LookupCachedData(name);\n   ScriptCompiler::Source script_source(source, origin, cached_code);\n   maybe_script \u003d\n          ScriptCompiler::Compile(context, \u0026script_source, compile_options);\n} else if (options.stress_background_compile) {\n   ...\n} else {\n   ...\n}",
+      "range": {
+        "startLine": 615,
+        "startChar": 6,
+        "endLine": 615,
+        "endChar": 43
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dcb6823_d575e973",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -13,6 +105,116 @@
       "writtenOn": "2017-11-21T16:00:48Z",
       "side": 1,
       "message": "I think this compile need not produce any cache. This is just there to check any data races with background compile. I will add it if it is needed. Prior to this change, this compile used to produce and consume the cache.",
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2544d03_eca4124b",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "Yup, that\u0027s right.",
+      "parentUuid": "5dcb6823_d575e973",
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c2e8cb9_6c2661a8",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "There is the same code in both pathways - could you instead just do:\n} else {\n  ScriptCompiler::Source script_source(source, origin);\n      maybe_script \u003d\n      maybe_script \u003d\n          Shell::CompileString(isolate, source, name, options.compile_options);\n          ScriptCompiler::Compile(context, \u0026script_source, compile_options);\n   if (!options.execute_before_caching \u0026\u0026 \n       (compile_options \u003d\u003d ScriptCompiler::kProduceCodeCache || \n        compile_options \u003d\u003d ScriptCompiler::kProduceParserCache)) {\n     StoreInCodeCache(name, cached_code);\n   }\n}",
+      "range": {
+        "startLine": 641,
+        "startChar": 6,
+        "endLine": 651,
+        "endChar": 5
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4099b6f8_c387cfbb",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "nit - call this cached_data or similar (it\u0027s not the result of the function and clashes with Local\u003cValue\u003e result below).",
+      "range": {
+        "startLine": 665,
+        "startChar": 34,
+        "endLine": 665,
+        "endChar": 40
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368d0a64_8b31c096",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "nit - again I would probably prefer after-execute or similar.",
+      "range": {
+        "startLine": 2836,
+        "startChar": 34,
+        "endLine": 2836,
+        "endChar": 42
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b024b0_f72db095",
+        "filename": "src/d8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "nit - cache_code_after_execute",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 30
+      },
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -35,6 +237,29 @@
         "startChar": 0,
         "endLine": 676,
         "endChar": 71
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e161f1_87c73532",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-22T11:00:30Z",
+      "side": 1,
+      "message": "nit - how about kAfterExecute ?",
+      "range": {
+        "startLine": 60,
+        "startChar": 36,
+        "endLine": 60,
+        "endChar": 45
       },
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
