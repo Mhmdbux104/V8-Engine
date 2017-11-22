@@ -393,6 +393,7 @@ class Operand BASE_EMBEDDED {
 
   // Returns true if this Operand is a wrapper for the specified register.
   bool is_reg(Register reg) const;
+  bool is_reg(XMMRegister reg) const;
 
   // Returns true if this Operand is a wrapper for one register.
   bool is_reg_only() const;
