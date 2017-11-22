@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05f8e845_069680ff",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-22T15:37:12Z",
+      "side": 1,
+      "message": "Hack acknowledged as I don\u0027t see a better way.",
+      "range": {
+        "startLine": 683,
+        "startChar": 10,
+        "endLine": 683,
+        "endChar": 21
+      },
+      "revId": "92e1a66182fa192e7f6f8fb30bfe9e7f5dd4dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5780c3d5_f9523a46",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-22T15:37:12Z",
+      "side": 1,
+      "message": "nit: We usually use \"Done\" and not \"more work\" as termination conditions. E.g. reversing the return value of SweepSpaceIncrementallyFromTask.",
+      "range": {
+        "startLine": 716,
+        "startChar": 11,
+        "endLine": 716,
+        "endChar": 20
+      },
+      "revId": "92e1a66182fa192e7f6f8fb30bfe9e7f5dd4dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284c5f21_bfa6da63",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-22T15:37:12Z",
+      "side": 1,
+      "message": "nit: Isolate* const isolate_; (since you made sweeper ptr const).",
+      "range": {
+        "startLine": 723,
+        "startChar": 11,
+        "endLine": 723,
+        "endChar": 19
+      },
+      "revId": "92e1a66182fa192e7f6f8fb30bfe9e7f5dd4dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504edd1d_be508d90",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4553,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-22T15:37:12Z",
+      "side": 1,
+      "message": "You should probably use the new TaskRunner API (see v8-platform.h) for posting foreground tasks.",
+      "range": {
+        "startLine": 4553,
+        "startChar": 30,
+        "endLine": 4553,
+        "endChar": 52
+      },
+      "revId": "92e1a66182fa192e7f6f8fb30bfe9e7f5dd4dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
