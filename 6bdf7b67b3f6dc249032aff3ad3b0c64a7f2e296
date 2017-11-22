@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c99d1828_a71e40ca",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T15:11:38Z",
+      "side": 1,
+      "message": "Sure, but I wonder - would we want to eventually decouple the compiler from where code is placed, and then reuse this mechanism?\n\nIn any case, we can refactor code later, too, so I\u0027ll make an internal structure here and call it WasmCodeDesc maybe - WDYT?",
+      "parentUuid": "e4b617fd_747e24e4",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 21
+      },
+      "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dafd18b6_3f546e45",
         "filename": "src/compiler.h",
         "patchSetId": 110
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-22T11:32:58Z",
       "side": 1,
       "message": "Unneeded (and breaking compiler DEPS rules of only exporting pipeline.h)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "6bdf7b67b3f6dc249032aff3ad3b0c64a7f2e296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9359d123_248f4008",
+        "filename": "src/compiler.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-22T15:11:38Z",
+      "side": 1,
+      "message": "Oh - thanks.\n\nAny idea why DEPS didn\u0027t report an issue?",
+      "parentUuid": "dafd18b6_3f546e45",
       "range": {
         "startLine": 20,
         "startChar": 0,
