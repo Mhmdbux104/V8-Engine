@@ -275,7 +275,7 @@ class AsAtomic8 {
   }
 
   template <typename T>
-  static T Relaxed_Load(T* addr) {
+  static T Relaxed_Load(const T* addr) {
     STATIC_ASSERT(sizeof(T) <= sizeof(base::Atomic8));
     return to_return_type<T>(base::Relaxed_Load(to_storage_addr(addr)));
   }
