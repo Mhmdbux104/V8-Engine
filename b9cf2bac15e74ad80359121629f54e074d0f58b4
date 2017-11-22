@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd78112c_b69f7194",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-11-22T00:07:58Z",
+      "side": 1,
+      "message": "Let\u0027s bump it to 1.3",
+      "revId": "b9cf2bac15e74ad80359121629f54e074d0f58b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14ec65a5_e46babd9",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 2
