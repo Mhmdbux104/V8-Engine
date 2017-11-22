@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46dbf323_4561a82f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-22T15:28:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this part. It seems like we need to store the original prototype of the %ArrayBuffer% when we set it up in bootstrapper.cc:Genesis::CreateArrayBuffer().",
+      "revId": "b484e18b6b4d3f379f44f0508c4c080195e42b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5d762d_0e9f4b42",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-22T15:28:35Z",
+      "side": 1,
+      "message": "We could add more tests, but test 262 has good coverage here.",
+      "revId": "b484e18b6b4d3f379f44f0508c4c080195e42b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
