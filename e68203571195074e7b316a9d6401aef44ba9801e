@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "600e76c8_8a376b4e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-22T09:28:43Z",
+      "side": 1,
+      "message": "But then GetExpectedOutcomesForTestCase would return SKIP, SLOW, etc. which I don\u0027t think is good. What I want to achieve is to have the function that returns all outcomes from status file and on top of that function different functions for expected outcomes and modifiers (skip/slow/fast_variants)\n\nWhat about:\nGetStatusFileOutcomes - for all status file outcomes\nGetExpectedOutcomes - for outcomes that we expect as a execution result",
+      "parentUuid": "425ea46e_80cda90c",
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b08c941_3098da65",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
