@@ -202,7 +202,7 @@ Heap::Heap()
       live_object_stats_(nullptr),
       dead_object_stats_(nullptr),
       scavenge_job_(nullptr),
-      parallel_scavenge_semaphore_(0),
+      parallel_scavenger_semaphore_(0),
       idle_scavenge_observer_(nullptr),
       new_space_allocation_counter_(0),
       old_generation_allocation_counter_at_last_gc_(0),
@@ -1917,6 +1917,43 @@ int Heap::NumberOfScavengeTasks() {
               V8::GetCurrentPlatform()->NumberOfAvailableBackgroundThreads())));
 }
 
+int Heap::NumberOfBufferTasks(int num_pages) {
+  if (!FLAG_parallel_scavenge) return 1;
+  return Min(
+      Min(num_pages, kMaxBufferTasks),
+      static_cast<int>(
+          V8::GetCurrentPlatform()->NumberOfAvailableBackgroundThreads()));
+}
+
+class BufferProcessingItem final : public ItemParallelJob::Item {
+ public:
+  explicit BufferProcessingItem(Page* page) : page_(page) {}
+  virtual ~BufferProcessingItem() {}
+
+  void Process() {
+    bool empty = ArrayBufferTracker::ProcessBuffers(
+        page_, ArrayBufferTracker::kUpdateForwardedRemoveOthers);
+    CHECK(empty);
+  }
+
+ private:
+  Page* const page_;
+};
+
+class BufferProcessingTask final : public ItemParallelJob::Task {
+ public:
+  explicit BufferProcessingTask(Isolate* isolate)
+      : ItemParallelJob::Task(isolate) {}
+
+  void RunInParallel() final {
+    BufferProcessingItem* item = nullptr;
+    while ((item = GetItem<BufferProcessingItem>()) != nullptr) {
+      item->Process();
+      item->MarkFinished();
+    }
+  }
+};
+
 void Heap::Scavenge() {
   TRACE_GC(tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE);
   base::LockGuard<base::Mutex> guard(relocation_mutex());
@@ -1953,7 +1990,7 @@ void Heap::Scavenge() {
   new_space_->ResetAllocationInfo();
 
   ItemParallelJob job(isolate()->cancelable_task_manager(),
-                      &parallel_scavenge_semaphore_);
+                      &parallel_scavenger_semaphore_);
   const int kMainThreadId = 0;
   Scavenger* scavengers[kMaxScavengerTasks];
   const bool is_logging = IsLogging(isolate());
@@ -2059,9 +2096,22 @@ void Heap::Scavenge() {
   // Set age mark.
   new_space_->set_age_mark(new_space_->top());
 
+  // Process array buffers in parallel.
+  ItemParallelJob buffers_job(isolate()->cancelable_task_manager(),
+                              &parallel_scavenger_semaphore_);
+  // One item for the processing of each page.
+  for (Page* page :
+       PageRange(new_space()->FromSpaceStart(), new_space()->FromSpaceEnd())) {
+    buffers_job.AddItem(new BufferProcessingItem(page));
+  }
+  int num_buffer_tasks = NumberOfBufferTasks(buffers_job.NumberOfItems());
+  for (int i = 0; i < num_buffer_tasks; i++) {
+    buffers_job.AddTask(new BufferProcessingTask(isolate()));
+  }
+
   {
     TRACE_GC(tracer(), GCTracer::Scope::SCAVENGER_PROCESS_ARRAY_BUFFERS);
-    ArrayBufferTracker::PrepareToFreeDeadInNewSpace(this);
+    buffers_job.Run();
   }
   array_buffer_collector()->FreeAllocationsOnBackgroundThread();
 
