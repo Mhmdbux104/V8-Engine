@@ -37,6 +37,9 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   void AttachBuffer(Node* holder, Node* buffer, Node* map, Node* length,
                     Node* byte_offset);
 
+  void ConstructByArrayLike(Node* context, Node* holder, Node* array_like,
+                            Node* initial_length, Node* element_size);
+
   Node* LoadMapForType(Node* array);
   Node* CalculateExternalPointer(Node* backing_store, Node* byte_offset);
   Node* LoadDataPtr(Node* typed_array);
@@ -519,6 +522,78 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
   }
 }
 
+// ES#sec-typedarray-typedarray TypedArray ( typedArray )
+TF_BUILTIN(TypedArrayConstructByTypedArray, TypedArrayBuiltinsAssembler) {
+  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
+  TNode<JSTypedArray> typed_array = CAST(Parameter(Descriptor::kTypedArray));
+  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
+
+  Label construct(this), if_buffernotshared(this), check_prototype(this),
+      done(this);
+  VARIABLE(source_length, MachineRepresentation::kTagged, SmiConstant(0));
+  Node* source_buffer =
+      LoadObjectField(typed_array, JSArrayBufferView::kBufferOffset);
+  // TODO(petermarshall): Throw on detached typedArray.
+  GotoIf(IsDetachedBuffer(source_buffer), &construct);
+
+  source_length.Bind(LoadObjectField(typed_array, JSTypedArray::kLengthOffset));
+  Goto(&construct);
+
+  BIND(&construct);
+  ConstructByArrayLike(context, holder, typed_array, source_length.value(),
+                       element_size);
+
+  VARIABLE(buffer_constructor, MachineRepresentation::kTagged);
+  Node* bitfield = LoadObjectField(
+      source_buffer, JSArrayBuffer::kBitFieldOffset, MachineType::Uint32());
+  Node* default_constructor = LoadContextElement(
+      LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX);
+
+  // The spec requires that constructing a typed array using a SAB-backed typed
+  // array use the ArrayBuffer constructor, not the species constructor. See
+  // https://tc39.github.io/ecma262/#sec-typedarray-typedarray.
+  GotoIfNot(IsSetWord32<JSArrayBuffer::IsShared>(bitfield),
+            &if_buffernotshared);
+
+  buffer_constructor.Bind(default_constructor);
+  Goto(&check_prototype);
+
+  BIND(&if_buffernotshared);
+  {
+    // do species constructor
+    buffer_constructor.Bind(
+        SpeciesConstructor(context, source_buffer, default_constructor));
+    Goto(&check_prototype);
+  }
+
+  BIND(&check_prototype);
+  {
+    Node* prototype =
+        GetProperty(context, buffer_constructor.value(),
+                    this->isolate()->factory()->prototype_string());
+
+    // TODO(petermarshall): Use the right prototype based on bufferConstructor's
+    // realm
+
+    // The .js script caches the ArrayBuffer.prototype value - I guess it can
+    // change in the JS-execution parts of this function. We should do that too.
+    GotoIfNot(IsJSReceiver(prototype), &done);
+    Node* global_array_buffer_prototype =
+        LoadMapPrototype(LoadMap(default_constructor));
+    GotoIf(WordEqual(prototype, global_array_buffer_prototype), &done);
+
+    Node* buffer = LoadObjectField(holder, JSArrayBufferView::kBufferOffset);
+    CallRuntime(Runtime::kInternalSetPrototype, context, buffer, prototype);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  Return(UndefinedConstant());
+}
+
 compiler::Node* TypedArrayBuiltinsAssembler::LoadDataPtr(Node* typed_array) {
   CSA_ASSERT(this, IsJSTypedArray(typed_array));
   Node* elements = LoadElements(typed_array);
@@ -552,17 +627,14 @@ compiler::Node* TypedArrayBuiltinsAssembler::ByteLengthIsValid(
   return is_valid.value();
 }
 
-TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
-  Node* holder = Parameter(Descriptor::kHolder);
-  Node* array_like = Parameter(Descriptor::kArrayLike);
-  Node* initial_length = Parameter(Descriptor::kLength);
-  Node* element_size = Parameter(Descriptor::kElementSize);
-  CSA_ASSERT(this, TaggedIsSmi(element_size));
-  Node* context = Parameter(Descriptor::kContext);
-
+void TypedArrayBuiltinsAssembler::ConstructByArrayLike(Node* context,
+                                                       Node* holder,
+                                                       Node* array_like,
+                                                       Node* initial_length,
+                                                       Node* element_size) {
   Node* initialize = FalseConstant();
 
-  Label invalid_length(this), fill(this), fast_copy(this);
+  Label invalid_length(this), fill(this), fast_copy(this), done(this);
 
   // The caller has looked up length on array_like, which is observable.
   Node* length = ToSmiLength(initial_length, context, &invalid_length);
@@ -570,7 +642,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
               element_size, initialize);
   GotoIf(SmiNotEqual(length, SmiConstant(0)), &fill);
-  Return(UndefinedConstant());
+  Goto(&done);
 
   BIND(&fill);
   Node* holder_kind = LoadMapElementsKind(LoadMap(holder));
@@ -580,7 +652,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   // Copy using the elements accessor.
   CallRuntime(Runtime::kTypedArrayCopyElements, context, holder, array_like,
               length);
-  Return(UndefinedConstant());
+  Goto(&done);
 
   BIND(&fast_copy);
   {
@@ -606,7 +678,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
     CallCFunction3(MachineType::AnyTagged(), MachineType::Pointer(),
                    MachineType::Pointer(), MachineType::UintPtr(), memcpy,
                    holder_data_ptr, source_data_ptr, byte_length_intptr);
-    Return(UndefinedConstant());
+    Goto(&done);
   }
 
   BIND(&invalid_length);
@@ -616,6 +688,21 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
                 initial_length);
     Unreachable();
   }
+
+  BIND(&done);
+}
+
+TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
+  Node* holder = Parameter(Descriptor::kHolder);
+  Node* array_like = Parameter(Descriptor::kArrayLike);
+  Node* initial_length = Parameter(Descriptor::kLength);
+  Node* element_size = Parameter(Descriptor::kElementSize);
+  CSA_ASSERT(this, TaggedIsSmi(element_size));
+  Node* context = Parameter(Descriptor::kContext);
+
+  ConstructByArrayLike(context, holder, array_like, initial_length,
+                       element_size);
+  Return(UndefinedConstant());
 }
 
 void TypedArrayBuiltinsAssembler::GenerateTypedArrayPrototypeGetter(
