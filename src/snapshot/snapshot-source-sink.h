@@ -96,6 +96,11 @@ class SnapshotByteSink {
 
   void PutInt(uintptr_t integer, const char* description);
   void PutRaw(const byte* data, int number_of_bytes, const char* description);
+  // The same as PutRaw except it uses relaxed atomic byte loads for the
+  // subregion specified by [atomic_start_offset, atomic_end_offset).
+  void PutRawAtomicRelaxed(const byte* data, int number_of_bytes,
+                           int atomic_start_offset, int atomic_end_offset,
+                           const char* description);
   int Position() const { return static_cast<int>(data_.size()); }
 
   const std::vector<byte>* data() const { return &data_; }

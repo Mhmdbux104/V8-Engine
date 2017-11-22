@@ -5,6 +5,7 @@
 
 #include "src/snapshot/snapshot-source-sink.h"
 
+#include "src/base/atomic-utils.h"
 #include "src/base/logging.h"
 #include "src/handles-inl.h"
 #include "src/objects-inl.h"
@@ -32,6 +33,20 @@ void SnapshotByteSink::PutRaw(const byte* data, int number_of_bytes,
   data_.insert(data_.end(), data, data + number_of_bytes);
 }
 
+void SnapshotByteSink::PutRawAtomicRelaxed(const byte* data,
+                                           int number_of_bytes,
+                                           int atomic_start_offset,
+                                           int atomic_end_offset,
+                                           const char* description) {
+  DCHECK_LE(0, atomic_start_offset);
+  DCHECK_LT(atomic_start_offset, atomic_end_offset);
+  DCHECK_LE(atomic_end_offset, number_of_bytes);
+  data_.insert(data_.end(), data, data + atomic_start_offset);
+  for (int i = atomic_start_offset; i < atomic_end_offset; i++) {
+    data_.push_back(base::AsAtomic8::Relaxed_Load<byte>(data + i));
+  }
+  data_.insert(data_.end(), data + atomic_end_offset, data + number_of_bytes);
+}
 
 int SnapshotByteSource::GetBlob(const byte** data) {
   int size = GetInt();
