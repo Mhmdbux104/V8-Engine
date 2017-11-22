@@ -293,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "47df7f7d_acca1b45",
+        "filename": "test/cctest/interpreter/bytecode_expectations/SuperCallAndSpread.golden",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-22T14:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f49982_88b3fad5",
+      "revId": "8df50f0e8f8eb4d0f1fd6fec30d4229603182a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "788aa85a_14aa51f6",
         "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
         "patchSetId": 9
