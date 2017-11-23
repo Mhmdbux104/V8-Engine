@@ -240,7 +240,7 @@ Handle<Smi> StoreHandler::StoreTransition(Isolate* isolate,
   bool extend_storage =
       Map::cast(transition_map->GetBackPointer())->UnusedPropertyFields() == 0;
 
-  FieldIndex index = FieldIndex::ForDescriptor(*transition_map, descriptor);
+  FieldIndex index = FieldIndex::ForPropertyDetails(*transition_map, details);
   return TransitionToField(isolate, descriptor, index, representation,
                            extend_storage);
 }

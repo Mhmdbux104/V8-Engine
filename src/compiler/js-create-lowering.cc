@@ -106,7 +106,8 @@ bool IsFastLiteral(Handle<JSObject> boilerplate, int max_depth,
     if (details.location() != kField) continue;
     DCHECK_EQ(kData, details.kind());
     if ((*max_properties)-- == 0) return false;
-    FieldIndex field_index = FieldIndex::ForDescriptor(boilerplate->map(), i);
+    FieldIndex field_index =
+        FieldIndex::ForPropertyDetails(boilerplate->map(), details);
     if (boilerplate->IsUnboxedDoubleField(field_index)) continue;
     Handle<Object> value(boilerplate->RawFastPropertyAt(field_index), isolate);
     if (value->IsJSObject()) {
@@ -1466,7 +1467,8 @@ Node* JSCreateLowering::AllocateFastLiteral(
     DCHECK_EQ(kData, property_details.kind());
     Handle<Name> property_name(
         boilerplate_map->instance_descriptors()->GetKey(i), isolate());
-    FieldIndex index = FieldIndex::ForDescriptor(*boilerplate_map, i);
+    FieldIndex index =
+        FieldIndex::ForPropertyDetails(*boilerplate_map, property_details);
     FieldAccess access = {kTaggedBase,      index.offset(),
                           property_name,    MaybeHandle<Map>(),
                           Type::Any(),      MachineType::AnyTagged(),

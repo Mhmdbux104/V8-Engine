@@ -5209,7 +5209,8 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
         if (details.kind() == kData) {
           HandleScope inner(isolate());
           Handle<Name> key = Handle<Name>(descs->GetKey(i));
-          FieldIndex index = FieldIndex::ForDescriptor(from->map(), i);
+          FieldIndex index =
+              FieldIndex::ForPropertyDetails(from->map(), details);
           Handle<Object> value =
               JSObject::FastPropertyAt(from, details.representation(), index);
           JSObject::AddProperty(to, key, value, details.attributes());

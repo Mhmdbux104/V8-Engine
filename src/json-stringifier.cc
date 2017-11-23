@@ -542,7 +542,7 @@ JsonStringifier::Result JsonStringifier::SerializeJSObject(
       Handle<Object> property;
       if (details.location() == kField && *map == js_obj->map()) {
         DCHECK_EQ(kData, details.kind());
-        FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+        FieldIndex field_index = FieldIndex::ForPropertyDetails(*map, details);
         property = JSObject::FastPropertyAt(js_obj, details.representation(),
                                             field_index);
       } else {

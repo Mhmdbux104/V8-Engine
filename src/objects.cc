@@ -2273,7 +2273,7 @@ MUST_USE_RESULT Maybe<bool> FastAssign(
           prop_value = handle(descriptors->GetValue(i), isolate);
         } else {
           Representation representation = details.representation();
-          FieldIndex index = FieldIndex::ForDescriptor(*map, i);
+          FieldIndex index = FieldIndex::ForPropertyDetails(*map, details);
           prop_value = JSObject::FastPropertyAt(from, representation, index);
         }
       } else {
@@ -4011,8 +4011,7 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
     // If there is still space in the object, we need to allocate a mutable
     // double box.
     if (have_space) {
-      FieldIndex index =
-          FieldIndex::ForDescriptor(*new_map, new_map->LastAdded());
+      FieldIndex index = FieldIndex::ForPropertyDetails(*new_map, details);
       DCHECK(details.representation().IsDouble());
       DCHECK(!new_map->IsUnboxedDoubleField(index));
       Handle<Object> value = isolate->factory()->NewMutableHeapNumber();
@@ -4104,7 +4103,7 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
       }
     } else {
       DCHECK_EQ(kField, old_details.location());
-      FieldIndex index = FieldIndex::ForDescriptor(*old_map, i);
+      FieldIndex index = FieldIndex::ForPropertyDetails(*old_map, old_details);
       if (object->IsUnboxedDoubleField(index)) {
         uint64_t old_bits = object->RawFastDoublePropertyAsBitsAt(index);
         value = isolate->factory()->NewHeapNumberFromBits(
@@ -4231,7 +4230,7 @@ void MigrateFastToSlow(Handle<JSObject> object, Handle<Map> new_map,
     Handle<Name> key(descs->GetKey(i));
     Handle<Object> value;
     if (details.location() == kField) {
-      FieldIndex index = FieldIndex::ForDescriptor(*map, i);
+      FieldIndex index = FieldIndex::ForPropertyDetails(*map, details);
       if (details.kind() == kData) {
         if (object->IsUnboxedDoubleField(index)) {
           double old_value = object->RawFastDoublePropertyAt(index);
@@ -5937,7 +5936,7 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
       PropertyDetails details = descriptors->GetDetails(i);
       Representation representation = details.representation();
       if (!representation.IsDouble()) continue;
-      FieldIndex index = FieldIndex::ForDescriptor(*map, i);
+      FieldIndex index = FieldIndex::ForPropertyDetails(*map, details);
       if (map->IsUnboxedDoubleField(index)) continue;
       Handle<HeapNumber> box = isolate->factory()->NewMutableHeapNumber();
       if (index.is_inobject()) {
@@ -8779,7 +8778,8 @@ MUST_USE_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
           prop_value = handle(descriptors->GetValue(index), isolate);
         } else {
           Representation representation = details.representation();
-          FieldIndex field_index = FieldIndex::ForDescriptor(*map, index);
+          FieldIndex field_index =
+              FieldIndex::ForPropertyDetails(*map, details);
           prop_value =
               JSObject::FastPropertyAt(object, representation, field_index);
         }
@@ -9006,7 +9006,7 @@ Object* JSObject::SlowReverseLookup(Object* value) {
       PropertyDetails details = descs->GetDetails(i);
       if (details.location() == kField) {
         DCHECK_EQ(kData, details.kind());
-        FieldIndex field_index = FieldIndex::ForDescriptor(map(), i);
+        FieldIndex field_index = FieldIndex::ForPropertyDetails(map(), details);
         if (IsUnboxedDoubleField(field_index)) {
           if (value_is_number) {
             double property = RawFastDoublePropertyAt(field_index);

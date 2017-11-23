@@ -1582,7 +1582,7 @@ void JSObject::WriteToField(int descriptor, PropertyDetails details,
   DCHECK_EQ(kField, details.location());
   DCHECK_EQ(kData, details.kind());
   DisallowHeapAllocation no_gc;
-  FieldIndex index = FieldIndex::ForDescriptor(map(), descriptor);
+  FieldIndex index = FieldIndex::ForPropertyDetails(map(), details);
   if (details.representation().IsDouble()) {
     // Nothing more to be done.
     if (value->IsUninitialized(this->GetIsolate())) {

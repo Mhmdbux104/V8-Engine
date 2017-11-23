@@ -92,8 +92,12 @@ inline FieldIndex FieldIndex::ForDescriptor(const Map* map,
                                             int descriptor_index) {
   PropertyDetails details =
       map->instance_descriptors()->GetDetails(descriptor_index);
-  int field_index = details.field_index();
-  return ForPropertyIndex(map, field_index, details.representation());
+  return ForPropertyDetails(map, details);
+}
+
+inline FieldIndex FieldIndex::ForPropertyDetails(const Map* map,
+                                                 PropertyDetails details) {
+  return ForPropertyIndex(map, details.field_index(), details.representation());
 }
 
 }  // namespace internal

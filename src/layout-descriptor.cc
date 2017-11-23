@@ -263,7 +263,7 @@ bool LayoutDescriptor::IsConsistentWithMap(Map* map, bool check_tail) {
     for (int i = 0; i < nof_descriptors; i++) {
       PropertyDetails details = descriptors->GetDetails(i);
       if (details.location() != kField) continue;
-      FieldIndex field_index = FieldIndex::ForDescriptor(map, i);
+      FieldIndex field_index = FieldIndex::ForPropertyDetails(map, details);
       bool tagged_expected =
           !field_index.is_inobject() || !details.representation().IsDouble();
       for (int bit = 0; bit < details.field_width_in_words(); bit++) {
