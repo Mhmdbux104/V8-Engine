@@ -22,6 +22,30 @@
       "revId": "3ca3eddb4aecf4f697e015cafdc4eaa320664763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f87db866_a540f959",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10372,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-11-23T10:20:09Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ll address this in a follow-up CL, because these comment is applicable to other use cases too.",
+      "parentUuid": "3cc4c482_895565b1",
+      "range": {
+        "startLine": 10372,
+        "startChar": 10,
+        "endLine": 10372,
+        "endChar": 34
+      },
+      "revId": "3ca3eddb4aecf4f697e015cafdc4eaa320664763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
