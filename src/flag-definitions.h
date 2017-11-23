@@ -757,7 +757,7 @@ DEFINE_BOOL(enable_experimental_builtins, true,
 // builtins.cc
 DEFINE_BOOL(allow_unsafe_function_constructor, false,
             "allow invoking the function constructor without security checks")
-DEFINE_BOOL(stress_always_slow_path, false,
+DEFINE_BOOL(stress_always_slow_path, true,
             "always choose slow path over the fast one")
 
 // builtins-ia32.cc
