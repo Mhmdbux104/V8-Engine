@@ -22,6 +22,30 @@
       "revId": "63236a966610834bd93ec56c68dfe90976d812b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90d5381_bc18442b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-23T10:43:22Z",
+      "side": 1,
+      "message": "Yes, although most of the time in traces I ran was being spent in pre-parsing, which was accounted for. Fingers crossed this doesn\u0027t bump the numbers too much.",
+      "parentUuid": "64e30a58_d02b1daa",
+      "range": {
+        "startLine": 3489,
+        "startChar": 2,
+        "endLine": 3489,
+        "endChar": 23
+      },
+      "revId": "63236a966610834bd93ec56c68dfe90976d812b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
