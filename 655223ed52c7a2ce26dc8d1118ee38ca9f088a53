@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc644eb6_c3fe16de",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-23T15:58:39Z",
+      "side": 1,
+      "message": "I like that you pulled the logic into these helpers for collapsing the source-range, this seems a lot cleaner.",
+      "revId": "655223ed52c7a2ce26dc8d1118ee38ca9f088a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19aae648_06631f46",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-23T15:58:39Z",
+      "side": 1,
+      "message": "this seems like a smart sanity check 👍",
+      "revId": "655223ed52c7a2ce26dc8d1118ee38ca9f088a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
