@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc4c482_895565b1",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10372,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-23T10:12:59Z",
+      "side": 1,
+      "message": "This should work but is fragile and might trigger layout verification asserts in future (if layout of descriptor array diverges from layout of fixed array).\n\nIt is better to have Heap::AllocateDescriptorArray that sets the new map with the new instance type immediately after allocation (see AllocateTransitionArray).\n\nAll these initializers can move to Heap::AllocateDescriptorArray.",
+      "range": {
+        "startLine": 10372,
+        "startChar": 10,
+        "endLine": 10372,
+        "endChar": 34
+      },
+      "revId": "3ca3eddb4aecf4f697e015cafdc4eaa320664763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
