@@ -3051,21 +3051,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     TYPED_ARRAYS(INSTALL_TYPED_ARRAY)
 #undef INSTALL_TYPED_ARRAY
 
-    // %typed_array_construct_by_length
-    Handle<JSFunction> construct_by_length = SimpleCreateFunction(
-        isolate,
-        factory->NewStringFromAsciiChecked("typedArrayConstructByLength"),
-        Builtins::kTypedArrayConstructByLength, 3, false);
-    native_context()->set_typed_array_construct_by_length(*construct_by_length);
-
-    // %typed_array_construct_by_array_buffer
-    Handle<JSFunction> construct_by_buffer = SimpleCreateFunction(
-        isolate,
-        factory->NewStringFromAsciiChecked("typedArrayConstructByArrayBuffer"),
-        Builtins::kTypedArrayConstructByArrayBuffer, 5, false);
-    native_context()->set_typed_array_construct_by_array_buffer(
-        *construct_by_buffer);
-
     // %typed_array_construct_by_array_like
     Handle<JSFunction> construct_by_array_like = SimpleCreateFunction(
         isolate,
@@ -3074,13 +3059,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_typed_array_construct_by_array_like(
         *construct_by_array_like);
 
-    // %typed_array_construct_by_typed_array
-    Handle<JSFunction> construct_by_typed_array = SimpleCreateFunction(
+    // %typed_array_constructor_dispatcher
+    Handle<JSFunction> constructor_dispatcher = SimpleCreateFunction(
         isolate,
-        factory->NewStringFromAsciiChecked("typedArrayConstructByTypedArray"),
-        Builtins::kTypedArrayConstructByTypedArray, 3, false);
-    native_context()->set_typed_array_construct_by_typed_array(
-        *construct_by_typed_array);
+        factory->NewStringFromAsciiChecked("typedArrayConstructorDispatcher"),
+        Builtins::kTypedArrayConstructorDispatcher, 7, false);
+    native_context()->set_typed_array_constructor_dispatcher(
+        *constructor_dispatcher);
   }
 
   {  // -- D a t a V i e w
