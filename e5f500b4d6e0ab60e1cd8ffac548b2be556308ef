@@ -22,6 +22,30 @@
       "revId": "e5f500b4d6e0ab60e1cd8ffac548b2be556308ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3a73d7_21bdef86",
+        "filename": "test/mjsunit/es6/completion.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-23T11:41:25Z",
+      "side": 1,
+      "message": "Yes, the checks are about the fixed bug.\nThe DCHECK failed only with --module because it only applies to module scopes.",
+      "parentUuid": "2aed1c1c_21d04009",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 77
+      },
+      "revId": "e5f500b4d6e0ab60e1cd8ffac548b2be556308ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
