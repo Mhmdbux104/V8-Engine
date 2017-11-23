@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64e30a58_d02b1daa",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-23T07:49:25Z",
+      "side": 1,
+      "message": "This is concerning; was top-level background parsing time previously completely unaccounted for?",
+      "range": {
+        "startLine": 3489,
+        "startChar": 2,
+        "endLine": 3489,
+        "endChar": 23
+      },
+      "revId": "63236a966610834bd93ec56c68dfe90976d812b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
