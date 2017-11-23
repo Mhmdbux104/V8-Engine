@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27cdf178_f760b423",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-23T10:38:00Z",
+      "side": 1,
+      "message": "Nit: Maybe something like \u0027force_slow_path\u0027 instead?",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7dc9e3_79021c22",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-23T10:38:00Z",
+      "side": 1,
+      "message": "Simpler: GotoIfNot(always_slow, if_ismodified).",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603206f1_fb44daca",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-23T10:38:00Z",
+      "side": 1,
+      "message": "Question: Why not make the underlying field a bool and this a bool*?",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
