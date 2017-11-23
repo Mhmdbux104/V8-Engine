@@ -104,6 +104,24 @@
       "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0b6adb_4a89782d",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-23T12:32:19Z",
+      "side": 1,
+      "message": "You wouldn\u0027t use Bool for Load. You\u0027d use Int8 instead, see https://chromium-review.googlesource.com/c/v8/v8/+/775601/3/src/builtins/builtins-regexp-gen.cc#b1637 for an example.",
+      "parentUuid": "7a8872d8_23bc0be7",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
