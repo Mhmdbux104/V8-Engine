@@ -512,12 +512,12 @@ namespace internal {
   F(NewArgumentsElements, 3, 1)           \
   F(NewClosure, 3, 1)                     \
   F(NewClosure_Tenured, 3, 1)             \
-  F(NewScriptContext, 2, 1)               \
-  F(NewFunctionContext, 2, 1)             \
-  F(PushModuleContext, 3, 1)              \
-  F(PushWithContext, 3, 1)                \
-  F(PushCatchContext, 4, 1)               \
-  F(PushBlockContext, 2, 1)               \
+  F(NewScriptContext, 1, 1)               \
+  F(NewFunctionContext, 1, 1)             \
+  F(PushModuleContext, 2, 1)              \
+  F(PushWithContext, 2, 1)                \
+  F(PushCatchContext, 3, 1)               \
+  F(PushBlockContext, 1, 1)               \
   F(DeleteLookupSlot, 1, 1)               \
   F(LoadLookupSlot, 1, 1)                 \
   F(LoadLookupSlotInsideTypeof, 1, 1)     \

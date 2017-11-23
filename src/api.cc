@@ -2501,15 +2501,15 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
   RETURN_ON_FAILED_EXECUTION(Function);
 
   i::Handle<i::Context> context = Utils::OpenHandle(*v8_context);
-  i::Handle<i::SharedFunctionInfo> outer_info(context->closure()->shared(),
-                                              isolate);
+  DCHECK(context->IsNativeContext());
+  i::Handle<i::JSFunction> closure(context->empty_function(), isolate);
+  i::Handle<i::SharedFunctionInfo> outer_info(closure->shared(), isolate);
   for (size_t i = 0; i < context_extension_count; ++i) {
     i::Handle<i::JSReceiver> extension =
         Utils::OpenHandle(*context_extensions[i]);
     if (!extension->IsJSObject()) return Local<Function>();
-    i::Handle<i::JSFunction> closure(context->closure(), isolate);
     context = factory->NewWithContext(
-        closure, context,
+        context,
         i::ScopeInfo::CreateForWithScope(
             isolate, context->IsNativeContext()
                          ? i::Handle<i::ScopeInfo>::null()
