@@ -695,7 +695,8 @@ Handle<Object> LookupIterator::FetchValue() const {
   } else if (property_details_.location() == kField) {
     DCHECK_EQ(kData, property_details_.kind());
     Handle<JSObject> holder = GetHolder<JSObject>();
-    FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), number_);
+    FieldIndex field_index =
+        FieldIndex::ForPropertyDetails(holder->map(), property_details_);
     return JSObject::FastPropertyAt(holder, property_details_.representation(),
                                     field_index);
   } else {
@@ -710,7 +711,8 @@ bool LookupIterator::IsConstFieldValueEqualTo(Object* value) const {
   DCHECK_EQ(kField, property_details_.location());
   DCHECK_EQ(kConst, property_details_.constness());
   Handle<JSObject> holder = GetHolder<JSObject>();
-  FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), number_);
+  FieldIndex field_index =
+      FieldIndex::ForPropertyDetails(holder->map(), property_details_);
   if (property_details_.representation().IsDouble()) {
     if (!value->IsNumber()) return false;
     uint64_t bits;
@@ -778,7 +780,7 @@ FieldIndex LookupIterator::GetFieldIndex() const {
   DCHECK(holder_->HasFastProperties());
   DCHECK_EQ(kField, property_details_.location());
   DCHECK(!IsElement());
-  return FieldIndex::ForDescriptor(holder_->map(), descriptor_number());
+  return FieldIndex::ForPropertyDetails(holder_->map(), property_details_);
 }
 
 Handle<FieldType> LookupIterator::GetFieldType() const {

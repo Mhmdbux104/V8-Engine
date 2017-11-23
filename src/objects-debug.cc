@@ -353,7 +353,7 @@ void JSObject::JSObjectVerify() {
       if (details.location() == kField) {
         DCHECK_EQ(kData, details.kind());
         Representation r = details.representation();
-        FieldIndex index = FieldIndex::ForDescriptor(map(), i);
+        FieldIndex index = FieldIndex::ForPropertyDetails(map(), details);
         if (IsUnboxedDoubleField(index)) {
           DCHECK(r.IsDouble());
           continue;

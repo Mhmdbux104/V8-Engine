@@ -280,7 +280,8 @@ bool JSObject::PrintProperties(std::ostream& os) {  // NOLINT
       PropertyDetails details = descs->GetDetails(i);
       switch (details.location()) {
         case kField: {
-          FieldIndex field_index = FieldIndex::ForDescriptor(map(), i);
+          FieldIndex field_index =
+              FieldIndex::ForPropertyDetails(map(), details);
           if (IsUnboxedDoubleField(field_index)) {
             os << "<unboxed double> " << RawFastDoublePropertyAt(field_index);
           } else {

@@ -331,7 +331,7 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
       if (key->IsSymbol()) continue;
       DCHECK_EQ(kData, details.kind());
       DCHECK_EQ(kField, details.location());
-      FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
+      FieldIndex field_index = FieldIndex::ForPropertyDetails(*map, details);
       indices->set(index, Smi::FromInt(field_index.GetLoadByFieldIndex()));
       index++;
     }
