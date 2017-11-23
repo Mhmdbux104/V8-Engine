@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa10fcae_077dcc4d",
+        "filename": "src/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-23T12:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27cdf178_f760b423",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d7dc9e3_79021c22",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "88146b46_deeb8e6d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-23T12:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7dc9e3_79021c22",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "603206f1_fb44daca",
         "filename": "src/isolate.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8872d8_23bc0be7",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-23T12:26:05Z",
+      "side": 1,
+      "message": "Bool doesn\u0027t work with Load().\n\nIt\u0027s not on the valid types list:\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/machine-operator.cc?q\u003dmachine-operator\u0026dr\u003dC\u0026l\u003d372\nwhich is used in Load():\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/machine-operator.cc?dr\u003dC\u0026l\u003d744\n\nI can use int8_t instead.\n\nError:\n\n#\n# Fatal error in ../../src/compiler/machine-operator.cc, line 746\n# unreachable code\n#\n\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    /usr/local/google/home/majeski/repos/v8/v8/out.gn/x64.optdebug/./libv8_libbase.so(v8::base::debug::StackTrace::StackTrace()+0x13) [0x7f6c52dc8193]\n    /usr/local/google/home/majeski/repos/v8/v8/out.gn/x64.optdebug/./libv8_libplatform.so(+0xfc0b) [0x7f6c52da1c0b]\n    /usr/local/google/home/majeski/repos/v8/v8/out.gn/x64.optdebug/./libv8_libbase.so(V8_Fatal(char const*, int, char const*, ...)+0xdc) [0x7f6c52dc1bdc]\n    ./mksnapshot(+0x9d566e) [0x55638d3e666e]\n    ./mksnapshot(v8::internal::compiler::CodeAssembler::Load(v8::internal::MachineType, v8::internal::compiler::Node*)+0x44) [0x55638d2d5474]\n    ./mksnapshot(v8::internal::PromiseBuiltinsAssembler::BranchIfFastPath(v8::internal::compiler::Node*, v8::internal::compiler::Node*, v8::internal::compiler::Node*, v8::internal::compiler::CodeAssemblerLabel*, v8::internal::compiler::CodeAssemblerLabel*)+0x157) [0x55638dd429a7]\n    ./mksnapshot(v8::internal::PromiseBuiltinsAssembler::InternalResolvePromise(v8::internal::compiler::Node*, v8::internal::compiler::Node*, v8::internal::compiler::Node*)+0x31d) [0x55638dd42e8d]\n    ./mksnapshot(v8::internal::ResolveNativePromiseAssembler::GenerateResolveNativePromiseImpl()+0xd8) [0x55638dd48c68]\n    ./mksnapshot(v8::internal::Builtins::Generate_ResolveNativePromise(v8::internal::compiler::CodeAssemblerState*)+0x40) [0x55638dd48b70]\n    ./mksnapshot(+0x1378900) [0x55638dd89900]\n    ./mksnapshot(v8::internal::SetupIsolateDelegate::SetupBuiltinsInternal(v8::internal::Isolate*)+0x2348) [0x55638dd81628]\n    ./mksnapshot(v8::internal::Isolate::Init(v8::internal::StartupDeserializer*)+0x2c2f) [0x55638d7520bf]\n    ./mksnapshot(v8::SnapshotCreator::SnapshotCreator(long const*, v8::StartupData*)+0xef) [0x55638d070ddf]\n    ./mksnapshot(v8::V8::CreateSnapshotDataBlob(char const*)+0x43) [0x55638d072c13]\n    ./mksnapshot(main+0x129) [0x55638d055379]\n    /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xf5) [0x7f6c51a34f45]\n    ./mksnapshot(+0x644029) [0x55638d055029]\nReceived signal 4 ILL_ILLOPN 7f6c52dc66b2",
+      "parentUuid": "603206f1_fb44daca",
+      "revId": "fe193a63f68b9fed28640295b52bc9203aad8e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
