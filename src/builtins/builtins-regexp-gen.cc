@@ -871,6 +871,8 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExp(Node* const context,
                                                  Label* const if_ismodified) {
   CSA_ASSERT(this, WordEqual(LoadMap(object), map));
 
+  BranchIfForceSlowPath(if_ismodified);
+
   // TODO(ishell): Update this check once map changes for constant field
   // tracking are landing.
 
