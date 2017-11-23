@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aed1c1c_21d04009",
+        "filename": "test/mjsunit/es6/completion.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-23T11:36:13Z",
+      "side": 1,
+      "message": "Do any of these actually repro the DCHECK failure in the bug, i.e., doesn\u0027t this test pass in master without the fix? (If that\u0027s the case, could you add a test which reproes the failure?)\n\n\nAlso, why did this only fail the DCHECK when ran with --module?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 77
+      },
+      "revId": "e5f500b4d6e0ab60e1cd8ffac548b2be556308ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
