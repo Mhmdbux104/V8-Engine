@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "069e3cc2_269c4fed",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2208308_cc8d2196",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 22
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d54e11_a8b74f53",
         "filename": "src/api.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00b9710_0d4f67cc",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d54e11_a8b74f53",
+      "range": {
+        "startLine": 2676,
+        "startChar": 6,
+        "endLine": 2676,
+        "endChar": 12
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9c9a92cb_9977cfb1",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3442519_fc7bf42b",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 574,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf1ae2b7_e049fe20",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6109e2f_a2ad3d69",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "I use Utf8Value now, so this is not required now. Done",
+      "parentUuid": "bf1ae2b7_e049fe20",
+      "range": {
+        "startLine": 579,
+        "startChar": 11,
+        "endLine": 579,
+        "endChar": 14
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "03ad639e_a86d7959",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef9a4a5_dd83c8d2",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ada51ff_0d21a81f",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-11-22T11:00:30Z",
       "side": 1,
       "message": "Can we instead CHECK on the LookupCachedData returning cached data? If so we could simplify this logic:\n\nif (compile_options \u003d\u003d ScriptCompiler::kConsumeCodeCache) {\n   ScriptCompiler::CachedData* cached_code \u003d LookupCachedData(name);\n   ScriptCompiler::Source script_source(source, origin, cached_code);\n   maybe_script \u003d\n          ScriptCompiler::Compile(context, \u0026script_source, compile_options);\n} else if (options.stress_background_compile) {\n   ...\n} else {\n   ...\n}",
+      "range": {
+        "startLine": 615,
+        "startChar": 6,
+        "endLine": 615,
+        "endChar": 43
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a80473_fd8609e4",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "We don\u0027t produce code for scripts containing asm modules, so I did not add a check in the LookupCachedData, but moved this check inside ConsumeCodeCache, so that it is structured better.",
+      "parentUuid": "7ada51ff_0d21a81f",
       "range": {
         "startLine": 615,
         "startChar": 6,
@@ -175,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "00f00056_704366e7",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2544d03_eca4124b",
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2e8cb9_6c2661a8",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -195,6 +357,30 @@
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358eacdb_007ec258",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2e8cb9_6c2661a8",
+      "range": {
+        "startLine": 641,
+        "startChar": 6,
+        "endLine": 651,
+        "endChar": 5
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -221,6 +407,30 @@
     },
     {
       "key": {
+        "uuid": "4573bd39_97d0b482",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4099b6f8_c387cfbb",
+      "range": {
+        "startLine": 665,
+        "startChar": 34,
+        "endLine": 665,
+        "endChar": 40
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "368d0a64_8b31c096",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -244,6 +454,30 @@
     },
     {
       "key": {
+        "uuid": "be540a35_d0f8ef7e",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368d0a64_8b31c096",
+      "range": {
+        "startLine": 2836,
+        "startChar": 34,
+        "endLine": 2836,
+        "endChar": 42
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e76bb1da_2194b9da",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -255,6 +489,30 @@
       "writtenOn": "2017-11-22T14:55:24Z",
       "side": 1,
       "message": "so yeah I wonder whether we can arrange to run this in an entirely different isolate.",
+      "range": {
+        "startLine": 3396,
+        "startChar": 23,
+        "endLine": 3396,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfe8640_2a0e1465",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "I created a new isolate and pass the new isolate here. I think I have setup everything that is required. RunMain sets up the RealmScope, HandleScope and ContextScope. Let me know if anything is missing.",
+      "parentUuid": "e76bb1da_2194b9da",
       "range": {
         "startLine": 3396,
         "startChar": 23,
@@ -287,6 +545,30 @@
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61757493_f866a615",
+        "filename": "src/d8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b024b0_f72db095",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 30
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -334,6 +616,30 @@
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f88aa8_8e98ff54",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Changed it to a DCHECK. Added a check in the CreateCodeCache function that returns nullptr if debugger is active. Done.",
+      "parentUuid": "16c4b3fb_0169dc36",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -504,6 +810,30 @@
     },
     {
       "key": {
+        "uuid": "28af6232_105342e3",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Now removed the stores to the bytecode_age field. Done.",
+      "parentUuid": "aadb815c_69e5d511",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 676,
+        "endChar": 71
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19e161f1_87c73532",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 4
@@ -527,6 +857,30 @@
     },
     {
       "key": {
+        "uuid": "28a7fd16_adf34114",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e161f1_87c73532",
+      "range": {
+        "startLine": 60,
+        "startChar": 36,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb1de83f_571ea244",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 4
@@ -547,6 +901,30 @@
       "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c135b7d_f581eeef",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-23T12:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1de83f_571ea244",
+      "range": {
+        "startLine": 1859,
+        "startChar": 4,
+        "endLine": 1859,
+        "endChar": 6
+      },
+      "revId": "7175385b8d32af07466d86b0a3624fc65356d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
