@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4445bc0_1b4f35cb",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-23T12:58:50Z",
+      "side": 1,
+      "message": "TNode\u003cArrayBuffer\u003e source_buffer \u003d LoadObjectField\u003cArrayBuffer\u003e(typed_array, ...);",
+      "revId": "f4f0ef75bc0114e8cb0d1f133259b6d5c4c83129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d3f38f_159a5e26",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-23T12:58:50Z",
+      "side": 1,
+      "message": "LoadObjectField\u003cSmi\u003e(...);\n\nShould we just add a LoadTypedArrayLength to code-stub-assembler.h?",
+      "revId": "f4f0ef75bc0114e8cb0d1f133259b6d5c4c83129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b49213f_936156cb",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-23T12:58:50Z",
+      "side": 1,
+      "message": "TNode\u003cUint32T\u003e bitfield \u003d LoadObjectField\u003cUint32T\u003e(...)",
+      "revId": "f4f0ef75bc0114e8cb0d1f133259b6d5c4c83129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "755a2857_332c944a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-23T12:58:50Z",
+      "side": 1,
+      "message": "We can drop all of this if ConstructByArrayLike takes the buffer_constructor as input. You can use regular NewObject(default_constructor, buffer_constructor) in there and it will deal with intrinsicDefaultProto correctly and fast automatically without InternalSetPrototype.",
+      "revId": "f4f0ef75bc0114e8cb0d1f133259b6d5c4c83129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
