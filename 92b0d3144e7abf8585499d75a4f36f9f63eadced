@@ -22,6 +22,30 @@
       "revId": "92b0d3144e7abf8585499d75a4f36f9f63eadced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ca1710_9c2ee589",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2017-11-23T05:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8350b99c_6b27796a",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 71
+      },
+      "revId": "92b0d3144e7abf8585499d75a4f36f9f63eadced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
