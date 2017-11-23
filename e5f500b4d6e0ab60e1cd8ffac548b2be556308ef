@@ -46,6 +46,30 @@
       "revId": "e5f500b4d6e0ab60e1cd8ffac548b2be556308ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178bfc15_065f5836",
+        "filename": "test/mjsunit/es6/completion.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-11-23T11:49:06Z",
+      "side": 1,
+      "message": "Ahh, right, I was confused because I ran these in master and it didn\u0027t crash; but it actually fails the assertEquals. Fair enough. Thanks.",
+      "parentUuid": "9a3a73d7_21bdef86",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 77
+      },
+      "revId": "e5f500b4d6e0ab60e1cd8ffac548b2be556308ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
