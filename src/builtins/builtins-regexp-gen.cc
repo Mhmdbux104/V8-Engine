@@ -871,6 +871,17 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExp(Node* const context,
                                                  Label* const if_ismodified) {
   CSA_ASSERT(this, WordEqual(LoadMap(object), map));
 
+#if defined(DEBUG) || defined(ENABLE_FASTSLOW_SWITCH)
+  Node* const int_zero = IntPtrConstant(0);
+
+  Node* const stress_always_slow_path_address =
+      ExternalConstant(ExternalReference::stress_always_slow_path(isolate()));
+  Node* const always_slow =
+      Load(MachineType::IntPtr(), stress_always_slow_path_address);
+
+  GotoIfNot(IntPtrEqual(always_slow, int_zero), if_ismodified);
+#endif
+
   // TODO(ishell): Update this check once map changes for constant field
   // tracking are landing.
 

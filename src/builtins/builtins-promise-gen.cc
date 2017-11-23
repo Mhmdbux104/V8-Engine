@@ -615,6 +615,17 @@ void PromiseBuiltinsAssembler::BranchIfFastPath(Node* native_context,
                        LoadContextElement(native_context,
                                           Context::PROMISE_FUNCTION_INDEX)));
 
+#if defined(DEBUG) || defined(ENABLE_FASTSLOW_SWITCH)
+  Node* const int_zero = IntPtrConstant(0);
+
+  Node* const stress_always_slow_path_address =
+      ExternalConstant(ExternalReference::stress_always_slow_path(isolate()));
+  Node* const always_slow =
+      Load(MachineType::IntPtr(), stress_always_slow_path_address);
+
+  GotoIfNot(IntPtrEqual(always_slow, int_zero), if_ismodified);
+#endif
+
   Node* const map = LoadMap(promise);
   Node* const initial_map =
       LoadObjectField(promise_fun, JSFunction::kPrototypeOrInitialMapOffset);

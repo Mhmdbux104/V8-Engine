@@ -872,6 +872,17 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArray(SloppyTNode<Object> object,
 
 void CodeStubAssembler::BranchIfFastJSArray(Node* object, Node* context,
                                             Label* if_true, Label* if_false) {
+#if defined(DEBUG) || defined(ENABLE_FASTSLOW_SWITCH)
+  Node* const int_zero = IntPtrConstant(0);
+
+  Node* const stress_always_slow_path_address =
+      ExternalConstant(ExternalReference::stress_always_slow_path(isolate()));
+  Node* const always_slow =
+      Load(MachineType::IntPtr(), stress_always_slow_path_address);
+
+  GotoIfNot(IntPtrEqual(always_slow, int_zero), if_false);
+#endif
+
   // Bailout if receiver is a Smi.
   GotoIf(TaggedIsSmi(object), if_false);
 
