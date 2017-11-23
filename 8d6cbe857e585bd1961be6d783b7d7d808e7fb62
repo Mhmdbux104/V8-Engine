@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ec40a2_886bdcb9",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-23T10:43:11Z",
+      "side": 1,
+      "message": "nit: Looks like a left-over. Can we re-enable this?",
+      "range": {
+        "startLine": 1742,
+        "startChar": 2,
+        "endLine": 1742,
+        "endChar": 29
+      },
+      "revId": "8d6cbe857e585bd1961be6d783b7d7d808e7fb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
