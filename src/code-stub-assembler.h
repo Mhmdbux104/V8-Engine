@@ -413,6 +413,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void BranchIfFastJSArrayForCopy(Node* object, Node* context, Label* if_true,
                                   Label* if_false);
 
+  inline void BranchIfForceSlowPath(Label* if_true) {
+#if defined(DEBUG) || defined(ENABLE_FASTSLOW_SWITCH)
+    Node* const force_slow_path_addr =
+        ExternalConstant(ExternalReference::force_slow_path(isolate()));
+    Node* const force_slow = Load(MachineType::Int8(), force_slow_path_addr);
+
+    GotoIf(force_slow, if_true);
+#endif
+  }
+
   // Load value from current frame by given offset in bytes.
   Node* LoadFromFrame(int offset, MachineType rep = MachineType::AnyTagged());
   // Load value from current parent frame by given offset in bytes.
