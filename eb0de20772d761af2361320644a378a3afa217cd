@@ -22,6 +22,30 @@
       "revId": "eb0de20772d761af2361320644a378a3afa217cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4559a3e9_b4887060",
+        "filename": "src/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-24T12:53:17Z",
+      "side": 1,
+      "message": "That is true, I haven\u0027t thought about that. I added a CHECK now that when cached_code is nullptr we actually don\u0027t produce cache.",
+      "parentUuid": "2e0382b6_8ad9abef",
+      "range": {
+        "startLine": 623,
+        "startChar": 10,
+        "endLine": 623,
+        "endChar": 32
+      },
+      "revId": "eb0de20772d761af2361320644a378a3afa217cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

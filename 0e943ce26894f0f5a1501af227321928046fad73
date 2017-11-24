@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ead549d_8b38b106",
+        "filename": "src/d8.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-11-24T12:53:17Z",
+      "side": 1,
+      "message": "This is the same code as in ScriptCompiler::CreateCodeCache. What is the right place to keep this function so, we can share it both here and in CreateCodeCache. How about putting this in v8::Script?",
+      "revId": "0e943ce26894f0f5a1501af227321928046fad73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
