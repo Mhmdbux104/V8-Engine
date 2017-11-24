@@ -1123,6 +1123,8 @@ class V8_EXPORT UnboundScript {
    */
   int GetLineNumber(int code_pos);
 
+  bool CanProduceCodeCache();
+
   static const int kNoScriptId = 0;
 };
 
@@ -1589,6 +1591,9 @@ class V8_EXPORT ScriptCompiler {
       Local<Context> context, Source* source, size_t arguments_count,
       Local<String> arguments[], size_t context_extension_count,
       Local<Object> context_extensions[]);
+
+  static CachedData* CreateCodeCache(Local<UnboundScript> unbound_script,
+                                     Local<String> source);
 
  private:
   static V8_WARN_UNUSED_RESULT MaybeLocal<UnboundScript> CompileUnboundInternal(
