@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc69690_ef5a61e8",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-24T09:34:08Z",
+      "side": 1,
+      "message": "Note, this will also be linked in chromium and v8 standalone in all builds that compile with ninja and unspecified target (which match this condition). There are only very few build types that match here, e.g. nosnap or the internal snapshot release bot.\n\nWhy do we condition this on !v8_use_external_startup_data? Could we not also make a monolith lib + external snapshot data? Then we could reuse it on the official builders.",
+      "range": {
+        "startLine": 2687,
+        "startChar": 0,
+        "endLine": 2687,
+        "endChar": 59
+      },
+      "revId": "be37c4a7cfd6357b38dbd3ab172ec10630377176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
