@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e0382b6_8ad9abef",
+        "filename": "src/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-24T11:35:29Z",
+      "side": 1,
+      "message": "I wonder whether we can have some guarantees that the code cache has been produced and is used. Like this, we could subtly break code caching by always return nullptr and nobody would notice that something is broken, because we fall back gracefully here.",
+      "range": {
+        "startLine": 623,
+        "startChar": 10,
+        "endLine": 623,
+        "endChar": 32
+      },
+      "revId": "eb0de20772d761af2361320644a378a3afa217cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
