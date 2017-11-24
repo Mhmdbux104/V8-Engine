@@ -46,6 +46,30 @@
       "revId": "be37c4a7cfd6357b38dbd3ab172ec10630377176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7924946_bf3cc018",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-24T12:10:24Z",
+      "side": 1,
+      "message": "The only way I know of is hide it behind a separate gn arg, which you set to false by default.",
+      "parentUuid": "66368687_2ce9b698",
+      "range": {
+        "startLine": 2687,
+        "startChar": 0,
+        "endLine": 2687,
+        "endChar": 59
+      },
+      "revId": "be37c4a7cfd6357b38dbd3ab172ec10630377176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
