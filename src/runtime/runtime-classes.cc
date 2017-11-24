@@ -447,7 +447,9 @@ bool InitClassPrototype(Isolate* isolate,
   Handle<Map> map(prototype->map(), isolate);
   map = Map::CopyDropDescriptors(map);
   map->set_is_prototype_map(true);
-  Map::SetPrototype(map, prototype_parent);
+  // Set map's prototype without triggering JSObject::OptimizeAsPrototype()
+  // for parent class.
+  map->set_prototype(*prototype_parent);
   constructor->set_prototype_or_initial_map(*prototype);
   map->SetConstructor(*constructor);
   Map::SetShouldBeFastPrototypeMap(map, true, isolate);
@@ -501,8 +503,7 @@ bool InitClassConstructor(Isolate* isolate,
   if (!constructor_parent.is_null()) {
     // Set map's prototype without triggering JSObject::OptimizeAsPrototype()
     // for parent class.
-    // map->set_prototype(*constructor_parent);
-    Map::SetPrototype(map, constructor_parent);
+    map->set_prototype(*constructor_parent);
   }
 
   Handle<NumberDictionary> elements_dictionary_template(
