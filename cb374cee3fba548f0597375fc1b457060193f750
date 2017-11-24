@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b915133f_0360ce35",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-24T06:22:07Z",
+      "side": 1,
+      "message": "But this may leave part of the object uninitialized, no? From my understanding, we have to do:\n\n#if V8_TARGET_LITTLE_ENDIAN || !V8_HOST_ARCH_64_BIT\n  Store IntPtrConstant at kHashFieldSlot to initialize both\n  parts of kHashFieldSlot at once. (This was previous behavior)\n#else\n  2 stores, both at int32 size. The kEmptyHashField at kHashFieldOffset, and zero at kHashFieldSlot. (Or one IntPtrConstant store with the correct byte order).\n#endif",
+      "revId": "cb374cee3fba548f0597375fc1b457060193f750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
