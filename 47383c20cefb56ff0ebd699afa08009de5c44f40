@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec9ff144_ca74e0a8",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-24T08:32:06Z",
+      "side": 0,
+      "message": "Runtime folks: I suppose the is_hidden check (from SetPrototype) may still be relevant here.. Should we add a variant to Map::SetPrototype that does not call OptimizeAsPrototype?",
+      "revId": "47383c20cefb56ff0ebd699afa08009de5c44f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
