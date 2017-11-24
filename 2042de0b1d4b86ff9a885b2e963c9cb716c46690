@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aba24d92_b9b783f5",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-24T09:20:12Z",
+      "side": 1,
+      "message": "Do arrays and promises have such invariants?",
+      "range": {
+        "startLine": 133,
+        "startChar": 18,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "2042de0b1d4b86ff9a885b2e963c9cb716c46690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
