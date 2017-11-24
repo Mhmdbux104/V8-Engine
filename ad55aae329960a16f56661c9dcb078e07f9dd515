@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae4c659_feacd638",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3461,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-24T12:20:35Z",
+      "side": 1,
+      "message": "FixedArray::SizeFor(array_length)",
+      "range": {
+        "startLine": 3461,
+        "startChar": 10,
+        "endLine": 3461,
+        "endChar": 64
+      },
+      "revId": "ad55aae329960a16f56661c9dcb078e07f9dd515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd129a8c_1ff04afc",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-24T12:20:35Z",
+      "side": 1,
+      "message": "PropertyArray::SizeFor(array_length)",
+      "range": {
+        "startLine": 3474,
+        "startChar": 10,
+        "endLine": 3474,
+        "endChar": 65
+      },
+      "revId": "ad55aae329960a16f56661c9dcb078e07f9dd515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

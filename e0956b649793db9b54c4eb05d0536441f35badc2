@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faf9363c_f95064cb",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-24T12:20:35Z",
+      "side": 1,
+      "message": "The ByteArray::LengthFor might be useful here.",
+      "range": {
+        "startLine": 3521,
+        "startChar": 6,
+        "endLine": 3521,
+        "endChar": 71
+      },
+      "revId": "e0956b649793db9b54c4eb05d0536441f35badc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f490ed_32576e80",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-24T12:20:35Z",
+      "side": 1,
+      "message": "Please use synchronized_set_map(*map) to do release store.",
+      "range": {
+        "startLine": 3621,
+        "startChar": 18,
+        "endLine": 3621,
+        "endChar": 25
+      },
+      "revId": "e0956b649793db9b54c4eb05d0536441f35badc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4b674a_3137a150",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-24T12:20:35Z",
+      "side": 1,
+      "message": "Please use synchronized_set_map(*map) to do release store.",
+      "range": {
+        "startLine": 3641,
+        "startChar": 18,
+        "endLine": 3641,
+        "endChar": 25
+      },
+      "revId": "e0956b649793db9b54c4eb05d0536441f35badc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
