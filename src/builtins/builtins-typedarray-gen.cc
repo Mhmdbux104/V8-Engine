@@ -41,6 +41,14 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   void AttachBuffer(Node* holder, Node* buffer, Node* map, Node* length,
                     Node* byte_offset);
 
+  void ConstructByLength(Node* context, Node* holder, Node* length,
+                         Node* element_size);
+  void ConstructByArrayBuffer(Node* context, Node* holder, Node* buffer,
+                              Node* byte_offset, Node* length,
+                              Node* element_size);
+  void ConstructByTypedArray(TNode<Context> context, TNode<JSTypedArray> holder,
+                             TNode<JSTypedArray> typed_array,
+                             TNode<Smi> element_size);
   void ConstructByArrayLike(TNode<Context> context, TNode<JSTypedArray> holder,
                             TNode<HeapObject> array_like,
                             TNode<Object> initial_length,
@@ -371,12 +379,9 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
 }
 
 // ES6 #sec-typedarray-length
-TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
-  Node* holder = Parameter(Descriptor::kHolder);
-  Node* length = Parameter(Descriptor::kLength);
-  Node* element_size = Parameter(Descriptor::kElementSize);
-  Node* context = Parameter(Descriptor::kContext);
-
+void TypedArrayBuiltinsAssembler::ConstructByLength(Node* context, Node* holder,
+                                                    Node* length,
+                                                    Node* element_size) {
   CSA_ASSERT(this, IsJSTypedArray(holder));
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
 
@@ -393,7 +398,7 @@ TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
 
   CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
               element_size, initialize);
-  Return(UndefinedConstant());
+  Return(TrueConstant());
 
   BIND(&invalid_length);
   {
@@ -404,14 +409,9 @@ TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
 }
 
 // ES6 #sec-typedarray-buffer-byteoffset-length
-TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
-  Node* holder = Parameter(Descriptor::kHolder);
-  Node* buffer = Parameter(Descriptor::kBuffer);
-  Node* byte_offset = Parameter(Descriptor::kByteOffset);
-  Node* length = Parameter(Descriptor::kLength);
-  Node* element_size = Parameter(Descriptor::kElementSize);
-  Node* context = Parameter(Descriptor::kContext);
-
+void TypedArrayBuiltinsAssembler::ConstructByArrayBuffer(
+    Node* context, Node* holder, Node* buffer, Node* byte_offset, Node* length,
+    Node* element_size) {
   CSA_ASSERT(this, IsJSTypedArray(holder));
   CSA_ASSERT(this, IsJSArrayBuffer(buffer));
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
@@ -504,7 +504,7 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
 
     CallBuiltin(Builtins::kTypedArrayInitializeWithBuffer, context, holder,
                 new_length, buffer, element_size, offset.value());
-    Return(UndefinedConstant());
+    Return(TrueConstant());
   }
 
   BIND(&invalid_offset_error);
@@ -542,13 +542,9 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
   }
 }
 
-// ES#sec-typedarray-typedarray TypedArray ( typedArray )
-TF_BUILTIN(TypedArrayConstructByTypedArray, TypedArrayBuiltinsAssembler) {
-  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
-  TNode<JSTypedArray> typed_array = CAST(Parameter(Descriptor::kTypedArray));
-  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-
+void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
+    TNode<Context> context, TNode<JSTypedArray> holder,
+    TNode<JSTypedArray> typed_array, TNode<Smi> element_size) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
 
   TNode<JSFunction> const default_constructor = CAST(LoadContextElement(
@@ -592,7 +588,7 @@ TF_BUILTIN(TypedArrayConstructByTypedArray, TypedArrayBuiltinsAssembler) {
   { ThrowTypeError(context, MessageTemplate::kDetachedOperation, "Construct"); }
 
   BIND(&done);
-  Return(UndefinedConstant());
+  Return(TrueConstant());
 }
 
 Node* TypedArrayBuiltinsAssembler::LoadDataPtr(Node* typed_array) {
@@ -699,12 +695,81 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   CSA_ASSERT(this, TaggedIsSmi(element_size));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+  TNode<JSFunction> const default_constructor = CAST(LoadContextElement(
       LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
 
   ConstructByArrayLike(context, holder, array_like, initial_length,
                        element_size, default_constructor);
   Return(UndefinedConstant());
+}
+
+TF_BUILTIN(TypedArrayConstructorDispatcher, TypedArrayBuiltinsAssembler) {
+  Label throw_constructor_not_function(this), if_arg1isbuffer(this),
+      if_arg1istypedarray(this), if_arg1isreceiver(this),
+      if_iteratorundefined(this), if_arg1isnumber(this);
+
+  TNode<Object> new_target = CAST(Parameter(Descriptor::kNewDotTarget));
+  GotoIf(IsUndefined(new_target), &throw_constructor_not_function);
+  // It is possible for holder to be undefined or some other non typed array,
+  // but only when new_target is undefined, so check that first.
+  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
+  TNode<Object> arg1 = CAST(Parameter(Descriptor::kArg1));
+  TNode<Object> arg2 = CAST(Parameter(Descriptor::kArg2));
+  TNode<Object> arg3 = CAST(Parameter(Descriptor::kArg3));
+  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
+  TNode<String> name = CAST(Parameter(Descriptor::kName));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  GotoIf(TaggedIsSmi(arg1), &if_arg1isnumber);
+  GotoIf(IsJSArrayBuffer(arg1), &if_arg1isbuffer);
+  GotoIf(IsJSTypedArray(arg1), &if_arg1istypedarray);
+  GotoIf(IsJSReceiver(arg1), &if_arg1isreceiver);
+  Goto(&if_arg1isnumber);
+
+  BIND(&if_arg1isbuffer);
+  {
+    // returns true
+    ConstructByArrayBuffer(context, holder, arg1, arg2, arg3, element_size);
+  }
+
+  BIND(&if_arg1istypedarray);
+  {
+    // returns true
+    TNode<JSTypedArray> typed_array = CAST(arg1);
+    ConstructByTypedArray(context, holder, typed_array, element_size);
+  }
+
+  BIND(&if_arg1isreceiver);
+  {
+    // Get iterator symbol
+    Node* iteratorFn =
+        GetProperty(context, arg1, isolate()->factory()->iterator_symbol());
+    GotoIf(IsUndefined(iteratorFn), &if_iteratorundefined);
+    Return(iteratorFn);
+    //  defined --> ConstructByIterable(context, this, arg1, iteratorFn)
+    BIND(&if_iteratorundefined);
+    {
+      TNode<HeapObject> array_like = CAST(arg1);
+      TNode<Object> initial_length =
+          CAST(GetProperty(context, arg1, LengthStringConstant()));
+
+      TNode<JSFunction> const default_constructor = CAST(LoadContextElement(
+          LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
+      ConstructByArrayLike(context, holder, array_like, initial_length,
+                           element_size, default_constructor);
+      Return(TrueConstant());
+    }
+  }
+
+  // First arg was a number or fell through and will be treated as a number.
+  BIND(&if_arg1isnumber);
+  {
+    // returns true
+    ConstructByLength(context, holder, arg1, element_size);
+  }
+
+  BIND(&throw_constructor_not_function);
+  { ThrowTypeError(context, MessageTemplate::kConstructorNotFunction, name); }
 }
 
 void TypedArrayBuiltinsAssembler::GenerateTypedArrayPrototypeGetter(

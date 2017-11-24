@@ -164,25 +164,11 @@ function NAMEConstructByIterable(obj, iterable, iteratorFn) {
 }
 
 function NAMEConstructor(arg1, arg2, arg3) {
-  if (!IS_UNDEFINED(new.target)) {
-    if (IS_ARRAYBUFFER(arg1) || IS_SHAREDARRAYBUFFER(arg1)) {
-      %typed_array_construct_by_array_buffer(
-          this, arg1, arg2, arg3, ELEMENT_SIZE);
-    } else if (IS_TYPEDARRAY(arg1)) {
-      %typed_array_construct_by_typed_array(this, arg1, ELEMENT_SIZE);
-    } else if (IS_RECEIVER(arg1)) {
-      var iteratorFn = arg1[iteratorSymbol];
-      if (IS_UNDEFINED(iteratorFn)) {
-        %typed_array_construct_by_array_like(
-            this, arg1, arg1.length, ELEMENT_SIZE);
-      } else {
-        NAMEConstructByIterable(this, arg1, iteratorFn);
-      }
-    } else {
-      %typed_array_construct_by_length(this, arg1, ELEMENT_SIZE);
-    }
-  } else {
-    throw %make_type_error(kConstructorNotFunction, "NAME")
+  var result = %typed_array_constructor_dispatcher(
+    new.target, this, arg1, arg2, arg3, ELEMENT_SIZE, "NAME");
+
+  if (result !== true) {
+    NAMEConstructByIterable(this, arg1, result);
   }
 }
 
