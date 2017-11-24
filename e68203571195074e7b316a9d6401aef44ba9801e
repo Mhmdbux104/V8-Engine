@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23276363_86b14acd",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fedbb955_c84580c7",
+      "range": {
+        "startLine": 373,
+        "startChar": 18,
+        "endLine": 373,
+        "endChar": 23
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0779d3e_e58fcd2a",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -132,6 +156,24 @@
     },
     {
       "key": {
+        "uuid": "09405e72_910a0471",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "GetOutcomesForTestCase changed to GetStatusFileOutcomes.",
+      "parentUuid": "c9a52ff7_d9784f29",
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "831a6b8d_bc01e58d",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -143,6 +185,30 @@
       "writtenOn": "2017-11-22T09:40:50Z",
       "side": 1,
       "message": "What happens to an expected CRASH?",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 12
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "154e1055_b97e3d0c",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "Currently we don\u0027t have any tests that are expected to CRASH, but I will add it.",
+      "parentUuid": "831a6b8d_bc01e58d",
       "range": {
         "startLine": 266,
         "startChar": 4,
@@ -272,6 +338,78 @@
     },
     {
       "key": {
+        "uuid": "4f76dd39_cb9df016",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "Actually I misunderstood the code :) look at the comments below.",
+      "parentUuid": "8bd73054_84660c9e",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 58
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c8b482_47fc59d9",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "You\u0027re right, it\u0027s my mistake. PASS should be a default when we don\u0027t have any expected outcomes in the status file.",
+      "parentUuid": "06e5cc28_3dbb7c00",
+      "range": {
+        "startLine": 269,
+        "startChar": 24,
+        "endLine": 269,
+        "endChar": 56
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d27921_026240e0",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "I will return a list if it\u0027s ok. It looks better in the output with a single element and also list is more convenient when I combine multiple outcomes (e.g. flaky tests with PASS or FAIL outcomes)",
+      "parentUuid": "a5d651f7_c2e28294",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e6faa54_201ef11e",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -295,6 +433,30 @@
     },
     {
       "key": {
+        "uuid": "b6ba9d90_54fc139a",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6faa54_201ef11e",
+      "range": {
+        "startLine": 340,
+        "startChar": 11,
+        "endLine": 340,
+        "endChar": 18
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a1c0db2_c734b330",
         "filename": "tools/testrunner/local/testsuite_unittest.py",
         "patchSetId": 3
@@ -315,6 +477,30 @@
       "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c4317f_7bfafe8b",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-24T02:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a1c0db2_c734b330",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "e68203571195074e7b316a9d6401aef44ba9801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
