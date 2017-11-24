@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae83fff3_e32d8a61",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-24T10:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a7818d_ccdbe092",
+      "range": {
+        "startLine": 1601,
+        "startChar": 2,
+        "endLine": 1602,
+        "endChar": 47
+      },
+      "revId": "b45a8d8a64adddbd49fca49ab433295b949484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a5bc05_d9aec840",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b45a8d8a64adddbd49fca49ab433295b949484c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6723e30a_8c84d059",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-24T10:05:27Z",
+      "side": 1,
+      "message": "I extended the scope now. There was no problem though because a new scope is still opened within EnsureExportLazyDeoptData.",
+      "parentUuid": "61a5bc05_d9aec840",
+      "range": {
+        "startLine": 1956,
+        "startChar": 32,
+        "endLine": 1956,
+        "endChar": 59
+      },
+      "revId": "b45a8d8a64adddbd49fca49ab433295b949484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
