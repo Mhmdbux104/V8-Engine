@@ -2681,6 +2681,25 @@ v8_source_set("fuzzer_support") {
 }
 
 ###############################################################################
+# Produce a single static library for embedders
+#
+
+if (!is_component_build && !v8_use_external_startup_data) {
+  v8_static_library("v8_monolith") {
+    deps = [
+      ":v8",
+      ":v8_libbase",
+      ":v8_libplatform",
+      ":v8_libsampler",
+      "//build/config:exe_and_shlib_deps",
+      "//build/win:default_exe_manifest",
+    ]
+
+    configs = [ ":internal_config" ]
+  }
+}
+
+###############################################################################
 # Executables
 #
 
