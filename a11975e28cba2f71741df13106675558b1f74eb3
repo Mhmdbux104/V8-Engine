@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16fb2b82_2868a1f3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-24T09:49:56Z",
+      "side": 1,
+      "message": "What about just IsArrowFunction(info()-\u003eliteral()-\u003ekind())?...",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130b6709_3762df0a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-24T09:49:56Z",
+      "side": 1,
+      "message": "Add a TODO(sathya) to avoid this in the future by also tagging nested arrow functions with call-super with requires_instance_fields_initializer().",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d248ac2_882d62df",
+        "filename": "src/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 13787,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-24T09:49:56Z",
+      "side": 1,
+      "message": "IsDerivedConstructor(lit-\u003ekind()) I suppose; since we\u0027d inline into base",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad647a97_eb731a2c",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-11-24T09:49:56Z",
+      "side": 1,
+      "message": "Please add a test case where the nested class doesn\u0027t have class-fields, since this is the case that might have been broken by using the context-allocated initializer function and simply walking the scope-chain to find it.",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
