@@ -22,6 +22,30 @@
       "revId": "be37c4a7cfd6357b38dbd3ab172ec10630377176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66368687_2ce9b698",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-24T12:02:11Z",
+      "side": 1,
+      "message": "Well if you use external snapshot data then you get two .bin files in addition. It\u0027s no longer \"monolithic\" :)\n\nHow do I make this a target that you have to explicitly opt into?",
+      "parentUuid": "7fc69690_ef5a61e8",
+      "range": {
+        "startLine": 2687,
+        "startChar": 0,
+        "endLine": 2687,
+        "endChar": 59
+      },
+      "revId": "be37c4a7cfd6357b38dbd3ab172ec10630377176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
