@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6967ceb_2ef7f6b3",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-24T17:52:48Z",
+      "side": 1,
+      "message": "please drop this too",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "78f058509cee2838abce38f1c4011500d6f3590e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4e873d_c4ac3b6f",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-24T17:52:48Z",
+      "side": 1,
+      "message": "and this",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "78f058509cee2838abce38f1c4011500d6f3590e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
