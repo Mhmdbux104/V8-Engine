@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5a7818d_ccdbe092",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-24T08:59:05Z",
+      "side": 1,
+      "message": "Just use the constructor here, instead of emplacing explicitly.",
+      "range": {
+        "startLine": 1601,
+        "startChar": 2,
+        "endLine": 1602,
+        "endChar": 47
+      },
+      "revId": "b45a8d8a64adddbd49fca49ab433295b949484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a5bc05_d9aec840",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-24T08:59:05Z",
+      "side": 1,
+      "message": "This needs to be inside a CodeSpaceMemoryModificationScope.",
+      "range": {
+        "startLine": 1956,
+        "startChar": 32,
+        "endLine": 1956,
+        "endChar": 59
+      },
+      "revId": "b45a8d8a64adddbd49fca49ab433295b949484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
