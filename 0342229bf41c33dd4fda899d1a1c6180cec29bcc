@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37d8af16_2613800f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T09:44:29Z",
+      "side": 1,
+      "message": "You need to check for a detached source buffer here as per step 12.",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdaa924d_7f02f081",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T09:44:29Z",
+      "side": 1,
+      "message": "LoadObjectField\u003cSmi\u003e is a bit nicer to read, then you don\u0027t need the cast. Same below",
+      "range": {
+        "startLine": 775,
+        "startChar": 13,
+        "endLine": 775,
+        "endChar": 28
+      },
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1f3ef8_5408d4a8",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T09:44:29Z",
+      "side": 1,
+      "message": "What about using CodeStubAssembler::ToSmiLength here? Fine for a follow-up, too.",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 937,
+        "endChar": 74
+      },
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0762bf1_9d4e5053",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T09:44:29Z",
+      "side": 1,
+      "message": "What about:\nTNode\u003cJSTypedArray\u003e typed_array_source \u003d CAST(source);\nSetTypedArraySource(context, typed_array_source, CAST(receiver),\n                        SmiUntag(offset_smi), \u0026call_runtime,\n                        \u0026if_source_too_large);\n\nThen it is clearer what the CAST is doing. and you still get the assert behavior.",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
