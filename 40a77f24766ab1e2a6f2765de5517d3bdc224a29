@@ -22,6 +22,30 @@
       "revId": "40a77f24766ab1e2a6f2765de5517d3bdc224a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d1665b_1e8ccf81",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ThisFunction.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-11-27T18:07:05Z",
+      "side": 1,
+      "message": "Yeah; given that we do the same thing for many other variables, I don\u0027t see why this would cause a problem.",
+      "parentUuid": "80c957d4_3dfabe61",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "40a77f24766ab1e2a6f2765de5517d3bdc224a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
