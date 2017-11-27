@@ -104,20 +104,23 @@ int GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
   UNREACHABLE();
 }
 
-void* Allocate(void* address, size_t size, OS::MemoryPermission access) {
-  const size_t actual_size = RoundUp(size, OS::AllocatePageSize());
-  int prot = GetProtectionFromMemoryPermission(access);
+int GetFlagsForMemoryPermission(OS::MemoryPermission access) {
   int flags = MAP_PRIVATE | MAP_ANONYMOUS;
   if (access == OS::MemoryPermission::kNoAccess) {
-// TODO(bbudge) Improve readability by moving platform specific code into
-// helper functions.
 #if !V8_OS_AIX && !V8_OS_FREEBSD && !V8_OS_QNX
     flags |= MAP_NORESERVE;
-#endif
+#endif  // !V8_OS_AIX && !V8_OS_FREEBSD && !V8_OS_QNX
 #if V8_OS_QNX
     flags |= MAP_LAZY;
 #endif  // V8_OS_QNX
   }
+  return flags;
+}
+
+void* Allocate(void* address, size_t size, OS::MemoryPermission access) {
+  const size_t actual_size = RoundUp(size, OS::AllocatePageSize());
+  int prot = GetProtectionFromMemoryPermission(access);
+  int flags = GetFlagsForMemoryPermission(access);
   void* result =
       mmap(address, actual_size, prot, flags, kMmapFd, kMmapFdOffset);
   if (result == MAP_FAILED) return nullptr;
@@ -287,7 +290,15 @@ bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
   int prot = GetProtectionFromMemoryPermission(access);
+#if !V8_OS_AIX
+  int flags = GetFlagsForMemoryPermission(access);
+  flags |= MAP_FIXED;  // Must re-mmap address.
+  printf("address=%lx,size=%lx,access=%x\n", (long)address, (long)size,
+         (int)access);
+  return mmap(address, size, prot, flags, kMmapFd, kMmapFdOffset) != MAP_FAILED;
+#else   // V8_OS_AIX
   return mprotect(address, size, prot) == 0;
+#endif  // V8_OS_AIX
 }
 
 // static
