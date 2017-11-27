@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f697955_b53da4d8",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T10:51:58Z",
+      "side": 1,
+      "message": "Drive by behavior change. Switched the order as the longer running should always come first.",
+      "range": {
+        "startLine": 275,
+        "startChar": 28,
+        "endLine": 275,
+        "endChar": 42
+      },
+      "revId": "6e11296cc606aee0b987adb3ca13f6bc3dd0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4cc209_b659f36e",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T10:51:58Z",
+      "side": 1,
+      "message": "Like before, predictable and msan will just use the default variant only and ignore any --variants specification.\n\nThe other three flags above are exclusive. Also quickcheck is now explicitly exclusive (it should have been all the time).",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 36
+      },
+      "revId": "6e11296cc606aee0b987adb3ca13f6bc3dd0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad96382_fbdee82d",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T10:51:58Z",
+      "side": 1,
+      "message": "See line 45. The alias dev is set to the initial value of VARIANTS.\n\nIn the old code we\u0027d start out with VARIANTS and then overwrite it in the code above. Now we only use the default if no overwrites where specified, which should be equivalent.",
+      "range": {
+        "startLine": 297,
+        "startChar": 45,
+        "endLine": 297,
+        "endChar": 50
+      },
+      "revId": "6e11296cc606aee0b987adb3ca13f6bc3dd0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
