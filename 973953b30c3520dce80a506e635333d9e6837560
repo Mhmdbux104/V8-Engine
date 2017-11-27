@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6102184_d9932940",
+        "filename": "test/mjsunit/regress/regress-353004.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T14:19:23Z",
+      "side": 1,
+      "message": "I only accept arrow functions from this time on forward.",
+      "revId": "973953b30c3520dce80a506e635333d9e6837560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4101888_dc2904fd",
+        "filename": "test/mjsunit/regress/regress-353004.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T14:19:23Z",
+      "side": 1,
+      "message": "Can you add an additional check asserting the evaluation order for complex byteOffset and length values? (May I direct the reader\u0027s attention to the exquisite use of arrow function in the following code...)\n\n\nlet convertedOffset \u003d false;\nlet convertedLength \u003d false;\nassertThrows(() \u003d\u003e \n  new Uint8Array(buffer1, {valueOf : function() {\n    convertedOffset \u003d true;\n    return 0;\n  }, {valueOf : function() {\n    convertedLength \u003d true;\n    %ArrayBufferNeuter(buffer1);\n    return 0;\n  });\nassert(convertedOffset);\nassert(convertedLength);",
+      "revId": "973953b30c3520dce80a506e635333d9e6837560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
