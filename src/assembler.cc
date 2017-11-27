@@ -837,8 +837,7 @@ ExternalReference ExternalReference::
 ExternalReference ExternalReference::store_buffer_overflow_function(
     Isolate* isolate) {
   return ExternalReference(Redirect(
-      isolate,
-      FUNCTION_ADDR(StoreBuffer::StoreBufferOverflow)));
+      isolate, isolate->heap()->store_buffer_overflow_function_address()));
 }
 
 ExternalReference ExternalReference::delete_handle_scope_extensions(

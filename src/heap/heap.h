@@ -1208,8 +1208,11 @@ class Heap {
 
   void SetIsMarkingFlag(uint8_t flag) { is_marking_flag_ = flag; }
 
-  inline Address* store_buffer_top_address();
+  int store_buffer_mask() const;
+  Address* store_buffer_top_address();
+  Address store_buffer_overflow_function_address();
 
+  V8_EXPORT_PRIVATE void InsertRecordedSlot(Object** slot);
   void ClearRecordedSlot(HeapObject* object, Object** slot);
   void ClearRecordedSlotRange(Address start, Address end);
 

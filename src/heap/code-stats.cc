@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/heap/code-stats.h"
+
+#include "src/assembler.h"
 #include "src/objects-inl.h"
 
 namespace v8 {
