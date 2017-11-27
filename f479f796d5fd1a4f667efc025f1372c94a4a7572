@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a727e8ee_831f200d",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:44:53Z",
+      "side": 1,
+      "message": "I think this can be a DCHECK. We don\u0027t collect coverage infos for WASM scripts.",
+      "revId": "f479f796d5fd1a4f667efc025f1372c94a4a7572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d610ea5_8a84f37c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:44:53Z",
+      "side": 1,
+      "message": "We already have this logic in Script::GetPositionInfo. The return value of Script::GetPositionInfo(script, 0, \u0026info, WITH_OFFSET) contains line_start and column, which should be exactly what we need.",
+      "revId": "f479f796d5fd1a4f667efc025f1372c94a4a7572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
