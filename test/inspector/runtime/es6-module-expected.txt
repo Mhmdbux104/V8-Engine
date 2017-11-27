@@ -83,6 +83,7 @@ console.log(239)
                     columnNumber : 0
                     lineNumber : 7
                     scriptId : <scriptId>
+                    type : debuggerStatement
                 }
                 scopeChain : [
                     [0] : {

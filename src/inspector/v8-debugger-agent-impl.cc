@@ -59,7 +59,7 @@ static const intptr_t kBreakpointHintMaxSearchOffset = 80 * 10;
 
 namespace {
 
-void TranslateLocation(protocol::Debugger::Location* location,
+void TranslateLocation(protocol::Debugger::BreakLocation* location,
                        WasmTranslation* wasmTranslation) {
   String16 scriptId = location->getScriptId();
   int lineNumber = location->getLineNumber();
@@ -1239,7 +1239,7 @@ Response V8DebuggerAgentImpl::currentCallFrames(
     String16 callFrameId =
         RemoteCallFrameId::serialize(contextId, frameOrdinal);
 
-    v8::debug::Location loc = iterator->GetSourceLocation();
+    v8::debug::BreakLocation loc = iterator->GetSourceBreakLocation();
 
     std::unique_ptr<Array<Scope>> scopes;
     auto scopeIterator = iterator->GetScopeIterator();
@@ -1263,11 +1263,12 @@ Response V8DebuggerAgentImpl::currentCallFrames(
 
     v8::Local<v8::debug::Script> script = iterator->GetScript();
     DCHECK(!script.IsEmpty());
-    std::unique_ptr<protocol::Debugger::Location> location =
-        protocol::Debugger::Location::create()
+    std::unique_ptr<protocol::Debugger::BreakLocation> location =
+        protocol::Debugger::BreakLocation::create()
             .setScriptId(String16::fromInteger(script->Id()))
             .setLineNumber(loc.GetLineNumber())
             .setColumnNumber(loc.GetColumnNumber())
+            .setType(breakLocationType(loc.type()))
             .build();
     TranslateLocation(location.get(), m_debugger->wasmTranslation());
     String16 scriptId = String16::fromInteger(script->Id());
