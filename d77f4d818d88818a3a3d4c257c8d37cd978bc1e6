@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20ca106b_5d2b7fcf",
+        "filename": "gypfiles/standalone.gypi",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T12:10:18Z",
+      "side": 1,
+      "message": "This must stay in sync with https://cs.chromium.org/chromium/src/build/config/sysroot.gni?type\u003dcs\u0026q\u003dstretch+file:%5Esrc/build/+package:%5Echromium$\u0026l\u003d46 as long as we support gyp.",
+      "revId": "d77f4d818d88818a3a3d4c257c8d37cd978bc1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
