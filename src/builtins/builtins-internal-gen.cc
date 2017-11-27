@@ -361,10 +361,11 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
   Label generational_wb(this);
   Label incremental_wb(this);
+  Label check_incremental_wb(this);
   Label exit(this);
 
   Branch(ShouldEmitRememberSet(remembered_set), &generational_wb,
-         &incremental_wb);
+         &check_incremental_wb);
 
   BIND(&generational_wb);
   {
@@ -399,6 +400,8 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
     BIND(&store_buffer_incremental_wb);
     { InsertToStoreBufferAndGoto(isolate, slot, fp_mode, &incremental_wb); }
   }
+  BIND(&check_incremental_wb);
+  Branch(IsMarking(), &incremental_wb, &exit);
 
   BIND(&incremental_wb);
   {
