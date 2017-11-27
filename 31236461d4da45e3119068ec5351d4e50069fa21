@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6099bec7_bfd23d03",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T17:34:11Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this branch up source and target element kind are not used further down.",
+      "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1bf9e75_0380a8ca",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T17:34:11Z",
+      "side": 1,
+      "message": "nit: this check could potentially overflow.",
+      "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72bf1ad_65274a5e",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T17:34:11Z",
+      "side": 1,
+      "message": "nit: same here + maybe use two separate checks if possible.",
+      "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
