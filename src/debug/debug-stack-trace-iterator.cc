@@ -137,11 +137,34 @@ v8::Local<v8::debug::Script> DebugStackTraceIterator::GetScript() const {
   return ToApiHandle<debug::Script>(Handle<Script>::cast(value));
 }
 
-debug::Location DebugStackTraceIterator::GetSourceLocation() const {
+v8::debug::BreakLocation DebugStackTraceIterator::GetSourceBreakLocation()
+    const {
   DCHECK(!Done());
-  v8::Local<v8::debug::Script> script = GetScript();
-  if (script.IsEmpty()) return v8::debug::Location();
-  return script->GetSourceLocation(frame_inspector_->GetSourcePosition());
+  v8::Local<debug::Script> v8_script = GetScript();
+  if (v8_script.IsEmpty()) return debug::BreakLocation();
+  int position = frame_inspector_->GetSourcePosition();
+  debug::Location location = v8_script->GetSourceLocation(position);
+  if (location.IsEmpty()) return debug::BreakLocation();
+  if (!is_top_frame_) {
+    return debug::BreakLocation(location.GetLineNumber(),
+                                location.GetColumnNumber(),
+                                debug::BreakLocationType::kCallBreakLocation);
+  }
+  debug::BreakLocationType type =
+      debug::BreakLocationType::kCommonBreakLocation;
+  if (frame_inspector_->IsJavaScript()) {
+    Handle<SharedFunctionInfo> shared =
+        handle(frame_inspector_->GetFunction()->shared());
+    std::vector<BreakLocation> v8_locations;
+    isolate_->debug()->GetPossibleBreakpoints(shared, position, position + 1,
+                                              &v8_locations);
+    for (size_t i = 0; i < v8_locations.size(); ++i) {
+      type = v8_locations[i].type();
+      if (type != debug::BreakLocationType::kCommonBreakLocation) break;
+    }
+  }
+  return debug::BreakLocation(location.GetLineNumber(),
+                              location.GetColumnNumber(), type);
 }
 
 v8::Local<v8::Function> DebugStackTraceIterator::GetFunction() const {

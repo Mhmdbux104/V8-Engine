@@ -1,11 +1,11 @@
 Tests that asm-js scripts produce correct stack
 Paused on 'debugger;'
 Number of frames: 5
-  - [0] {"functionName":"call_debugger","function_lineNumber":13,"function_columnNumber":24,"lineNumber":14,"columnNumber":4}
-  - [1] {"functionName":"callDebugger","lineNumber":5,"columnNumber":6}
-  - [2] {"functionName":"redirectFun","lineNumber":8,"columnNumber":6}
-  - [3] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":18,"columnNumber":2}
-  - [4] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0}
+  - [0] {"functionName":"call_debugger","function_lineNumber":13,"function_columnNumber":24,"lineNumber":14,"columnNumber":4,"type":"debuggerStatement"}
+  - [1] {"functionName":"callDebugger","lineNumber":5,"columnNumber":6,"type":"call"}
+  - [2] {"functionName":"redirectFun","lineNumber":8,"columnNumber":6,"type":"call"}
+  - [3] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":18,"columnNumber":2,"type":"call"}
+  - [4] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0,"type":"call"}
 Getting v8-generated stack trace...
 Result of evaluate (string):
 Error: getting stack trace

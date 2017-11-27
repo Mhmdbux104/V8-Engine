@@ -255,6 +255,9 @@ class Debug {
   bool GetPossibleBreakpoints(Handle<Script> script, int start_position,
                               int end_position, bool restrict_to_function,
                               std::vector<BreakLocation>* locations);
+  bool GetPossibleBreakpoints(Handle<SharedFunctionInfo> shared,
+                              int start_position, int end_position,
+                              std::vector<BreakLocation>* locations);
 
   void RecordGenerator(Handle<JSGeneratorObject> generator_object);
 

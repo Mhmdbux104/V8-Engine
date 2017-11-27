@@ -89,6 +89,8 @@ class V8_EXPORT_PRIVATE BreakLocation : public Location {
  public:
   BreakLocation(int line_number, int column_number, BreakLocationType type)
       : Location(line_number, column_number), type_(type) {}
+  BreakLocation()
+      : Location(), type_(BreakLocationType::kCommonBreakLocation) {}
 
   BreakLocationType type() const { return type_; }
 

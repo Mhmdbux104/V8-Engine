@@ -1184,6 +1184,16 @@ bool Debug::GetPossibleBreakpoints(Handle<Script> script, int start_position,
   UNREACHABLE();
 }
 
+bool Debug::GetPossibleBreakpoints(Handle<SharedFunctionInfo> shared,
+                                   int start_position, int end_position,
+                                   std::vector<BreakLocation>* locations) {
+  // Make sure the function has set up the debug info.
+  if (!EnsureBreakInfo(shared)) return false;
+  Handle<DebugInfo> debug_info(shared->GetDebugInfo());
+  FindBreakablePositions(debug_info, start_position, end_position, locations);
+  return true;
+}
+
 void Debug::RecordGenerator(Handle<JSGeneratorObject> generator_object) {
   if (last_step_action() <= StepOut) return;
 

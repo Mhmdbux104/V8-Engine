@@ -460,7 +460,7 @@ class StackTraceIterator {
   virtual v8::Local<v8::Value> GetReturnValue() const = 0;
   virtual v8::Local<v8::String> GetFunctionName() const = 0;
   virtual v8::Local<v8::debug::Script> GetScript() const = 0;
-  virtual debug::Location GetSourceLocation() const = 0;
+  virtual debug::BreakLocation GetSourceBreakLocation() const = 0;
   virtual v8::Local<v8::Function> GetFunction() const = 0;
   virtual std::unique_ptr<ScopeIterator> GetScopeIterator() const = 0;
 

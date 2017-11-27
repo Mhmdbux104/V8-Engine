@@ -50,7 +50,7 @@ InspectorTest.runTestSuite([
 
   function addScript(next) {
     afterScriptParsedCallback = next;
-    contextGroup.addScript(testFunction.toString());
+    contextGroup.addScript(testFunction.toString(), 11, 0);
   },
 
   function runTestFunction(next) {

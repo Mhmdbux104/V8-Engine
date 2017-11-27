@@ -5,29 +5,7 @@ Running test: enableDebugger
 Running test: addScript
 Script nr 1 parsed!
 First script; assuming testFunction.
-Flooding script with breakpoints for the lines 3 to 20...
-Setting breakpoint on line 3
-error: undefined
-Setting breakpoint on line 4
-error: undefined
-Setting breakpoint on line 5
-error: undefined
-Setting breakpoint on line 6
-error: undefined
-Setting breakpoint on line 7
-error: undefined
-Setting breakpoint on line 8
-error: undefined
-Setting breakpoint on line 9
-error: undefined
-Setting breakpoint on line 10
-error: undefined
-Setting breakpoint on line 11
-error: undefined
-Setting breakpoint on line 12
-error: undefined
-Setting breakpoint on line 13
-error: undefined
+Flooding script with breakpoints for the lines 14 to 31...
 Setting breakpoint on line 14
 error: undefined
 Setting breakpoint on line 15
@@ -40,30 +18,52 @@ Setting breakpoint on line 18
 error: undefined
 Setting breakpoint on line 19
 error: undefined
+Setting breakpoint on line 20
+error: undefined
+Setting breakpoint on line 21
+error: undefined
+Setting breakpoint on line 22
+error: undefined
+Setting breakpoint on line 23
+error: undefined
+Setting breakpoint on line 24
+error: undefined
+Setting breakpoint on line 25
+error: undefined
+Setting breakpoint on line 26
+error: undefined
+Setting breakpoint on line 27
+error: undefined
+Setting breakpoint on line 28
+error: undefined
+Setting breakpoint on line 29
+error: undefined
+Setting breakpoint on line 30
+error: undefined
 
 Running test: runTestFunction
 Script nr 2 parsed!
 Paused #1
-  - [0] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":17,"columnNumber":2}
-  - [1] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0}
+  - [0] {"functionName":"testFunction","function_lineNumber":11,"function_columnNumber":21,"lineNumber":28,"columnNumber":2,"type":""}
+  - [1] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0,"type":"call"}
 Paused #2
-  - [0] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":18,"columnNumber":12}
-  - [1] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0}
+  - [0] {"functionName":"testFunction","function_lineNumber":11,"function_columnNumber":21,"lineNumber":29,"columnNumber":12,"type":"call"}
+  - [1] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0,"type":"call"}
 Paused #3
-  - [0] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":19,"columnNumber":2}
-  - [1] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0}
+  - [0] {"functionName":"testFunction","function_lineNumber":11,"function_columnNumber":21,"lineNumber":30,"columnNumber":2,"type":"call"}
+  - [1] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0,"type":"call"}
 Paused #4
-  - [0] {"functionName":"call_debugger","function_lineNumber":13,"function_columnNumber":24,"lineNumber":14,"columnNumber":4}
-  - [1] {"functionName":"callDebugger","lineNumber":5,"columnNumber":6}
-  - [2] {"functionName":"redirectFun","lineNumber":8,"columnNumber":6}
-  - [3] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":19,"columnNumber":2}
-  - [4] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0}
+  - [0] {"functionName":"call_debugger","function_lineNumber":24,"function_columnNumber":24,"lineNumber":25,"columnNumber":4,"type":"debuggerStatement"}
+  - [1] {"functionName":"callDebugger","lineNumber":16,"columnNumber":6,"type":"call"}
+  - [2] {"functionName":"redirectFun","lineNumber":19,"columnNumber":6,"type":"call"}
+  - [3] {"functionName":"testFunction","function_lineNumber":11,"function_columnNumber":21,"lineNumber":30,"columnNumber":2,"type":"call"}
+  - [4] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0,"type":"call"}
 Paused #5
-  - [0] {"functionName":"call_debugger","function_lineNumber":13,"function_columnNumber":24,"lineNumber":15,"columnNumber":2}
-  - [1] {"functionName":"callDebugger","lineNumber":5,"columnNumber":6}
-  - [2] {"functionName":"redirectFun","lineNumber":8,"columnNumber":6}
-  - [3] {"functionName":"testFunction","function_lineNumber":0,"function_columnNumber":21,"lineNumber":19,"columnNumber":2}
-  - [4] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0}
+  - [0] {"functionName":"call_debugger","function_lineNumber":24,"function_columnNumber":24,"lineNumber":26,"columnNumber":2,"type":"return"}
+  - [1] {"functionName":"callDebugger","lineNumber":16,"columnNumber":6,"type":"call"}
+  - [2] {"functionName":"redirectFun","lineNumber":19,"columnNumber":6,"type":"call"}
+  - [3] {"functionName":"testFunction","function_lineNumber":11,"function_columnNumber":21,"lineNumber":30,"columnNumber":2,"type":"call"}
+  - [4] {"functionName":"","function_lineNumber":0,"function_columnNumber":0,"lineNumber":0,"columnNumber":0,"type":"call"}
 
 Running test: finished
 Finished TestSuite.
