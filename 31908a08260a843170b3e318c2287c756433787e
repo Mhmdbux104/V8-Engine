@@ -22,6 +22,63 @@
       "revId": "31908a08260a843170b3e318c2287c756433787e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47bfd34d_857c4da5",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:49:24Z",
+      "side": 1,
+      "message": "Fast path check",
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8fca75_ac5be1e4",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:49:24Z",
+      "side": 1,
+      "message": "Fast path check",
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbee4405_3f828acc",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:49:24Z",
+      "side": 1,
+      "message": "Should this be Uint8?",
+      "range": {
+        "startLine": 420,
+        "startChar": 47,
+        "endLine": 420,
+        "endChar": 51
+      },
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
