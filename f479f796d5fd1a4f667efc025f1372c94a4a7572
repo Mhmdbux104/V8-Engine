@@ -33,6 +33,24 @@
       "revId": "f479f796d5fd1a4f667efc025f1372c94a4a7572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045ade4c_ebad971f",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-11-27T17:18:50Z",
+      "side": 1,
+      "message": "column appears to be populated as expected (with an offset of 3); but I noticed that, at this point in execution, the line_ends array is not populated. This results in line_start being populated with 0 (rather than 99, in the case of my test).\n\nThe vector helper I made runs the logic to populate a vector with the line_ends positions, without modifying the Script object (which I believe has a DCHECK in place at this point to ensure that no modifications are made to its object).",
+      "parentUuid": "3d610ea5_8a84f37c",
+      "revId": "f479f796d5fd1a4f667efc025f1372c94a4a7572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
