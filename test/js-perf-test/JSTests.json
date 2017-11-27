@@ -628,6 +628,19 @@
         {"name": "OneLineComments"},
         {"name": "MultiLineComment"}
       ]
+    },
+    {
+      "name": "DecodeURI",
+      "path": ["DecodeURI"],
+      "main": "run.js",
+      "resources": ["decode-uri.js"],
+      "results_regexp": "^%s\\-DecodeURI\\(Score\\): (.+)$",
+      "run_count": 1,
+      "timeout": 240,
+      "timeout_arm": 420,
+      "tests": [
+        {"name": "DecodeURI"}
+      ]
     }
   ]
 }
