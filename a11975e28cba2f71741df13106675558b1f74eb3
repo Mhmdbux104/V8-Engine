@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58babf9a_3b65149c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:02:31Z",
+      "side": 1,
+      "message": "Nope. eval() isn\u0027t an arrow function. I ended up just inlining this bool and updating the comment.",
+      "parentUuid": "16fb2b82_2868a1f3",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "130b6709_3762df0a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3f15ed_48a7d3dd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130b6709_3762df0a",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3fa1da03_db9c5dda",
+        "filename": "src/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 13787,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:02:31Z",
+      "side": 1,
+      "message": "We don\u0027t inline into base, yet though.",
+      "parentUuid": "8d248ac2_882d62df",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad647a97_eb731a2c",
         "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e6495d_8dc2d7cd",
+        "filename": "test/mjsunit/harmony/public-instance-class-fields.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-11-27T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad647a97_eb731a2c",
+      "revId": "a11975e28cba2f71741df13106675558b1f74eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
