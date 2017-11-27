@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "88eb2897_60264818",
+        "filename": "test/mjsunit/regress/regress-353004.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T15:09:32Z",
+      "side": 1,
+      "message": "I claim consistency with the code below...",
+      "parentUuid": "e6102184_d9932940",
+      "revId": "973953b30c3520dce80a506e635333d9e6837560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4101888_dc2904fd",
         "filename": "test/mjsunit/regress/regress-353004.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "973953b30c3520dce80a506e635333d9e6837560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868dd24f_42454d54",
+        "filename": "test/mjsunit/regress/regress-353004.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T15:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4101888_dc2904fd",
+      "revId": "973953b30c3520dce80a506e635333d9e6837560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
