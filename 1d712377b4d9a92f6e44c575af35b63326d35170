@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc8fc92_57e4f8ea",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "We don\u0027t have to truncate if x is -2^(n-1), so the comment isn\u0027t quite right.",
+      "range": {
+        "startLine": 1874,
+        "startChar": 5,
+        "endLine": 1874,
+        "endChar": 34
+      },
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2daf4a_bf6514cd",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "This assumes n is inside int-range or something like that, but it may be larger.",
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed49323d_e0be0ad2",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "I don\u0027t understand this name.",
+      "range": {
+        "startLine": 1913,
+        "startChar": 6,
+        "endLine": 1913,
+        "endChar": 24
+      },
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a03001_aa1ed6d7",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "Since needed_length is an int, this is trivially true.",
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dffeed5f_13d6bf52",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "Then it doesn\u0027t make sense to take n as uint64_t.",
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c48c19_ed21212c",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "Just take n as int instead.",
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67bf524_6a7fd1d2",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-27T12:46:12Z",
+      "side": 1,
+      "message": "Maybe move this out of the loop.",
+      "range": {
+        "startLine": 1971,
+        "startChar": 13,
+        "endLine": 1971,
+        "endChar": 32
+      },
+      "revId": "1d712377b4d9a92f6e44c575af35b63326d35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
