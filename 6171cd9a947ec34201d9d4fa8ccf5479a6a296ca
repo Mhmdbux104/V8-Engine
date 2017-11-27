@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af4c0c0a_b34e7d65",
+        "filename": "src/uri.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-11-27T13:55:29Z",
+      "side": 1,
+      "message": "Typo: its",
+      "range": {
+        "startLine": 39,
+        "startChar": 36,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "6171cd9a947ec34201d9d4fa8ccf5479a6a296ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e694e8e_0b743986",
+        "filename": "src/uri.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-11-27T13:55:29Z",
+      "side": 1,
+      "message": "Nit: code_point (as it’s “code point”, not “codepoint”)",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 16
+      },
+      "revId": "6171cd9a947ec34201d9d4fa8ccf5479a6a296ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f91661c_5bd136e7",
+        "filename": "src/uri.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-11-27T13:55:29Z",
+      "side": 1,
+      "message": "Same nit here and for other comments: s/codepoint/code point/g",
+      "range": {
+        "startLine": 178,
+        "startChar": 18,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "6171cd9a947ec34201d9d4fa8ccf5479a6a296ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
