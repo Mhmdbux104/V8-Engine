@@ -2005,6 +2005,58 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
+    case kIA32F32x4Splat: {
+      XMMRegister dst = i.OutputSimd128Register();
+      if (CpuFeatures::IsSupported(AVX)) {
+        CpuFeatureScope avx_scope(tasm(), AVX);
+        if (instr->InputAt(0)->IsFPRegister()) {
+          XMMRegister src = i.InputFloatRegister(0);
+          __ vshufps(dst, src, src, 0x0);
+        } else {
+          __ vmovss(dst, i.InputOperand(0));
+          __ vshufps(dst, dst, dst, 0x0);
+        }
+      } else {
+        if (instr->InputAt(0)->IsFPRegister()) {
+          __ movaps(dst, i.InputFloatRegister(0));
+        } else {
+          __ movss(dst, i.InputOperand(0));
+        }
+        __ shufps(dst, dst, 0x0);
+      }
+      break;
+    }
+    case kIA32F32x4ExtractLane: {
+      XMMRegister dst = i.OutputFloatRegister();
+      XMMRegister src = i.InputSimd128Register(0);
+      int8_t lane = i.InputInt8(1);
+      if (lane == 0) {
+        if (dst != src) __ Movaps(dst, src);
+      } else {
+        DCHECK_LT(lane, 4);
+        if (CpuFeatures::IsSupported(AVX)) {
+          CpuFeatureScope avx_scope(tasm(), AVX);
+          __ vshufps(dst, src, src, lane);
+        } else {
+          if (dst != src) __ movaps(dst, src);
+          __ shufps(dst, dst, lane);
+        }
+      }
+      break;
+    }
+    case kSSEF32x4ReplaceLane: {
+      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      __ insertps(i.OutputSimd128Register(), i.InputOperand(2),
+                  i.InputInt8(1) << 4);
+      break;
+    }
+    case kAVXF32x4ReplaceLane: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
+      __ vinsertps(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                   i.InputOperand(2), i.InputInt8(1) << 4);
+      break;
+    }
     case kIA32I32x4Splat: {
       XMMRegister dst = i.OutputSimd128Register();
       __ Movd(dst, i.InputOperand(0));
