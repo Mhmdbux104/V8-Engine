@@ -25,7 +25,7 @@ class DebugStackTraceIterator final : public debug::StackTraceIterator {
   v8::Local<v8::Value> GetReturnValue() const override;
   v8::Local<v8::String> GetFunctionName() const override;
   v8::Local<v8::debug::Script> GetScript() const override;
-  debug::Location GetSourceLocation() const override;
+  debug::BreakLocation GetSourceBreakLocation() const override;
   v8::Local<v8::Function> GetFunction() const override;
   std::unique_ptr<v8::debug::ScopeIterator> GetScopeIterator() const override;
 
