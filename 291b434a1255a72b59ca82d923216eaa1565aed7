@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62da83dd_2404e1f2",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-11-27T15:52:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be kNoScriptOptions? Otherwise we\u0027re forcing an eager compile of everything, which overestimates what is actually compiled after execute.",
+      "range": {
+        "startLine": 1867,
+        "startChar": 38,
+        "endLine": 1867,
+        "endChar": 59
+      },
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
