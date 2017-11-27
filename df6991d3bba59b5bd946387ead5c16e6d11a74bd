@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2076b23_05413843",
+        "filename": "src/frames.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "I think it\u0027s OK to just return WASM_COMPILED regardless of the flag (otherwise we are just enforcing a flag for no real reason). Here and below.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e13ffe1_6dc6da05",
+        "filename": "src/isolate.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "There is a problem here in that FrameArray no longer has a reference to the actual code for the frame: it used to be a Code object, but now is null in the case of WASM. Because we now look up the code again from the native module, this could give rise to subtle bugs later (e.g. when we have tiering and the code for a given function changes.)\n\nThere should probably be a TODO here to document this. E.g.\n\nTODO(titzer): store a reference to the code object in FrameArray; a second lookup here could lead to inconsistency",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638776ec_61539b86",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "If we add the native module here as well, then we don\u0027t need to pass it to several methods below.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3dae887_c26fb6d6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "Don\u0027t check flags.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc42252_ef13e378",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "There is too much duplication here. I think this can be addressed with top-level comments about WasmCodeWrapper.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660e3b60_2f55b9f8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "Same here, and perhaps elsewhere.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bdbe6e8_cc74474c",
+        "filename": "src/wasm/wasm-code-wrapper.h",
+        "patchSetId": 113
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "What about adding a type to this class?\n\nThat should make it possible to pass around WasmCodeWrapper to many places and avoid using flags every time we need to do dispatched behavior.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc4f0ca_9d9257b5",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T15:51:48Z",
+      "side": 1,
+      "message": "This would be better to combine with the above function and have a boolean flag for on-heap vs not.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
