@@ -166,7 +166,7 @@ class LiftoffCompiler {
       ValueType type = decoder->GetLocalType(param_idx);
       switch (type) {
         case kWasmI32:
-          __ cache_state()->stack_state.emplace_back(0);
+          __ cache_state()->stack_state.emplace_back(WasmValue(int32_t{0}));
           break;
         default:
           UNIMPLEMENTED();
@@ -267,7 +267,7 @@ class LiftoffCompiler {
   }
 
   void I32Const(Decoder* decoder, Value* result, int32_t value) {
-    __ cache_state()->stack_state.emplace_back(value);
+    __ cache_state()->stack_state.emplace_back(WasmValue(value));
     CheckStackSizeLimit(decoder);
   }
 
@@ -313,7 +313,7 @@ class LiftoffCompiler {
         __ PushRegister(slot.reg());
         break;
       case kConstant:
-        __ cache_state()->stack_state.emplace_back(slot.i32_const());
+        __ cache_state()->stack_state.emplace_back(slot.constant());
         break;
       case kStack: {
         Register reg = __ GetUnusedRegister(__ local_type(operand.index));

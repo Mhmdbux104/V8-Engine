@@ -130,7 +130,7 @@ class StackTransferRecipe {
             break;
           case VarState::kConstant:
             // TODO(clemensh): Handle other types than i32.
-            asm_->Spill(dst_index, WasmValue(src.i32_const()));
+            asm_->Spill(dst_index, src.constant());
             break;
         }
         break;
@@ -143,7 +143,7 @@ class StackTransferRecipe {
             if (dst.reg() != src.reg()) MoveRegister(dst.reg(), src.reg());
             break;
           case VarState::kConstant:
-            LoadConstant(dst.reg(), WasmValue(src.i32_const()));
+            LoadConstant(dst.reg(), src.constant());
             break;
         }
         break;
@@ -318,7 +318,7 @@ void LiftoffAssembler::Spill(uint32_t index) {
       cache_state_.dec_used(slot.reg());
       break;
     case VarState::kConstant:
-      Spill(index, WasmValue(slot.i32_const()));
+      Spill(index, slot.constant());
       break;
   }
   slot.MakeStack();
@@ -346,7 +346,7 @@ Register LiftoffAssembler::PopToRegister(ValueType type,
       return slot.reg();
     case VarState::kConstant: {
       Register reg = GetUnusedRegister(type, pinned_regs);
-      LoadConstant(reg, WasmValue(slot.i32_const()));
+      LoadConstant(reg, slot.constant());
       return reg;
     }
   }

@@ -82,8 +82,8 @@ class LiftoffAssembler : public TurboAssembler {
 
     VarState() : loc_(kStack) {}
     explicit VarState(Register r) : loc_(kRegister), reg_(r) {}
-    explicit VarState(uint32_t i32_const)
-        : loc_(kConstant), i32_const_(i32_const) {}
+    explicit VarState(WasmValue constant)
+        : loc_(kConstant), constant_(constant) {}
 
     bool operator==(const VarState& other) const {
       if (loc_ != other.loc_) return false;
@@ -93,7 +93,7 @@ class LiftoffAssembler : public TurboAssembler {
         case kRegister:
           return reg_ == other.reg_;
         case kConstant:
-          return i32_const_ == other.i32_const_;
+          return constant_ == other.constant_;
       }
       UNREACHABLE();
     }
@@ -104,9 +104,9 @@ class LiftoffAssembler : public TurboAssembler {
 
     Location loc() const { return loc_; }
 
-    uint32_t i32_const() const {
+    WasmValue constant() const {
       DCHECK_EQ(loc_, kConstant);
-      return i32_const_;
+      return constant_;
     }
 
     Register reg() const {
@@ -121,11 +121,15 @@ class LiftoffAssembler : public TurboAssembler {
 
     union {
       Register reg_;        // used if loc_ == kRegister
-      uint32_t i32_const_;  // used if loc_ == kConstant
+      WasmValue constant_;  // used if loc_ == kConstant
     };
   };
   static_assert(IS_TRIVIALLY_COPYABLE(VarState),
                 "VarState should be trivially copyable");
+  // TODO(clemensh): Use WasmRawValue in Release mode to make the size <= 2 *
+  // sizeof(uint64_t).
+  static_assert(sizeof(VarState) <= 4 * sizeof(uint64_t),
+                "VarState should be compact");
 
   // TODO(clemensh): Make this a proper class.
   struct CacheState {
