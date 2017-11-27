@@ -6025,6 +6025,20 @@ void Heap::CheckHandleCount() {
   isolate_->handle_scope_implementer()->Iterate(&v);
 }
 
+int Heap::store_buffer_mask() const { return StoreBuffer::kStoreBufferMask; }
+
+Address* Heap::store_buffer_top_address() {
+  return store_buffer()->top_address();
+}
+
+Address Heap::store_buffer_overflow_function_address() {
+  return FUNCTION_ADDR(StoreBuffer::StoreBufferOverflow);
+}
+
+void Heap::InsertRecordedSlot(Object** slot) {
+  store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
+}
+
 void Heap::ClearRecordedSlot(HeapObject* object, Object** slot) {
   Address slot_addr = reinterpret_cast<Address>(slot);
   Page* page = Page::FromAddress(slot_addr);
