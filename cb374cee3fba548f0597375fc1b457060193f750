@@ -16,6 +16,24 @@
       "revId": "cb374cee3fba548f0597375fc1b457060193f750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e3544b_605d2e5a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2017-11-27T18:43:57Z",
+      "side": 1,
+      "message": "Done. Store PTR size to initialize both slots, like the original one.",
+      "parentUuid": "b915133f_0360ce35",
+      "revId": "cb374cee3fba548f0597375fc1b457060193f750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
