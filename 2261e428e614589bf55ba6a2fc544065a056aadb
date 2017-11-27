@@ -22,6 +22,30 @@
       "revId": "2261e428e614589bf55ba6a2fc544065a056aadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0a2255_fb00f907",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T16:59:17Z",
+      "side": 1,
+      "message": "We do. It\u0027s a TNode\u003cObject\u003e and LoadObjectField needs TNode\u003cHeapObject\u003e.",
+      "parentUuid": "1402d13d_f7441a65",
+      "range": {
+        "startLine": 978,
+        "startChar": 24,
+        "endLine": 978,
+        "endChar": 28
+      },
+      "revId": "2261e428e614589bf55ba6a2fc544065a056aadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
