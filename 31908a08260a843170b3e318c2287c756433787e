@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1bf893bd_0525b764",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-27T11:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cb6086e_13126813",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47bfd34d_857c4da5",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "31908a08260a843170b3e318c2287c756433787e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2a8113_5215c1f8",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-27T11:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47bfd34d_857c4da5",
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "e7afefa7_3edbbdd1",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-27T11:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8fca75_ac5be1e4",
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbee4405_3f828acc",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 7
@@ -70,6 +130,30 @@
       "writtenOn": "2017-11-27T10:49:24Z",
       "side": 1,
       "message": "Should this be Uint8?",
+      "range": {
+        "startLine": 420,
+        "startChar": 47,
+        "endLine": 420,
+        "endChar": 51
+      },
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f92aed3_d95a61bb",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-11-27T11:24:11Z",
+      "side": 1,
+      "message": "I only use it for 0/1 values, but to be consistent with:\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/builtins-internal-gen.cc?type\u003dcs\u0026q\u003dis_marking_flag_\u0026sq\u003dpackage:chromium\u0026l\u003d180\nI will change it to UInt8.",
+      "parentUuid": "dbee4405_3f828acc",
       "range": {
         "startLine": 420,
         "startChar": 47,
