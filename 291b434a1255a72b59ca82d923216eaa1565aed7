@@ -2,6 +2,206 @@
   "comments": [
     {
       "key": {
+        "uuid": "4dc3489e_281babf6",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "Please add comments to the API functions.\n\n\nAlso, why is this on UnboundScript but CreateCodeCache is on Script - I\u0027d prefer that they were both kept close together to make it clear they are related.",
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09295f2d_dbcdbb65",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "229b0e62_738d910a",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "nit - newline after namespace (and before \"} // namespace\"",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 9
+      },
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7457e442_31edb2d8",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "ShouldProduceCache",
+      "range": {
+        "startLine": 603,
+        "startChar": 5,
+        "endLine": 603,
+        "endChar": 23
+      },
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e9b0f5_253ea1bb",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "Could you make the comment relate to what the CHECK is checking (i.e., that either the script shouldn\u0027t have produced a cache originally, or that the script failed during compilation and so couldn\u0027t produce cache data)",
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c00217_7ecae3d8",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f14ad8d_7f032a76",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "Could you add a mjsunit tests which runs with this mode to check it works",
+      "range": {
+        "startLine": 2860,
+        "startChar": 33,
+        "endLine": 2860,
+        "endChar": 47
+      },
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218b5dc5_d76a746a",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3409,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "Can you printf a header so it\u0027s clear to the user what\u0027s happening here (like stress-opt)?",
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fe8169_5f28be05",
+        "filename": "src/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3421,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "UNREACHABLE",
+      "range": {
+        "startLine": 3421,
+        "startChar": 8,
+        "endLine": 3421,
+        "endChar": 22
+      },
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2a8d39_46b9616b",
+        "filename": "src/d8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T16:54:03Z",
+      "side": 1,
+      "message": "nit - LookupCodeCache",
+      "range": {
+        "startLine": 505,
+        "startChar": 37,
+        "endLine": 505,
+        "endChar": 53
+      },
+      "revId": "291b434a1255a72b59ca82d923216eaa1565aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62da83dd_2404e1f2",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 12
