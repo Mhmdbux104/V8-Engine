@@ -102,6 +102,40 @@
       "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eeb0fab_e24f8734",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T12:45:33Z",
+      "side": 1,
+      "message": "The second part of this dcheck is not really useful.",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13f8097_5a6b7e79",
+        "filename": "test/mjsunit/es6/typedarray.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-27T12:45:33Z",
+      "side": 1,
+      "message": "I\u0027d like to see this extended for all typed arrays.",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
