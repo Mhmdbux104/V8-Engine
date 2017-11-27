@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4412da4_336dc8b5",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-27T13:00:35Z",
+      "side": 1,
+      "message": "I am not sure we should generalize this just yet. It looks like this class is now 2 words, whereas generalizing it to WasmValue will make it 4 words (since a WasmValue has a type and a uint64_t, it is at least 3 words on 32-bit).\n\nWe can also increase generality later if specific optimizations require it.",
+      "revId": "175be7c132ec2cc439e9a7364e1d07d49cf32a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
