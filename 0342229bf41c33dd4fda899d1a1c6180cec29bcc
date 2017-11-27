@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00f94b5a_913a5ba5",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Awesome catch, thanks! Also added a test for this.",
+      "parentUuid": "37d8af16_2613800f",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdaa924d_7f02f081",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce578a59_58688e69",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Oh nice. Done.",
+      "parentUuid": "cdaa924d_7f02f081",
+      "range": {
+        "startLine": 775,
+        "startChar": 13,
+        "endLine": 775,
+        "endChar": 28
+      },
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "578e9bde_bfe0d2f3",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Again nice catch. Changed this to recalculate the byte length from element size \u0026 the array length instead.",
+      "parentUuid": "2c74d2d7_8680ab3f",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 785,
+        "endChar": 71
+      },
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc1f3ef8_5408d4a8",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 4
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9e06064d_ddab0f76",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Doesn\u0027t have the same semantics - ToSmiLength will truncate negative numbers to zero, and here we need to throw if offset is negative.",
+      "parentUuid": "fc1f3ef8_5408d4a8",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 937,
+        "endChar": 74
+      },
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0762bf1_9d4e5053",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 4
@@ -102,6 +192,24 @@
       "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbfd93d_7e379ebc",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Right, I\u0027ll remove the assert. I don\u0027t think it\u0027s necessary to pull the cast out into a separate variable.",
+      "parentUuid": "c0762bf1_9d4e5053",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "89cec6f6_698406ce",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eeb0fab_e24f8734",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e13f8097_5a6b7e79",
         "filename": "test/mjsunit/es6/typedarray.js",
         "patchSetId": 4
@@ -136,6 +262,24 @@
       "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "269ab4a2_f221a139",
+        "filename": "test/mjsunit/es6/typedarray.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-27T15:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e13f8097_5a6b7e79",
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
