@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cb6086e_13126813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T10:38:40Z",
+      "side": 1,
+      "message": "...or as a testing variant.\n\nMaybe add a line describing the overall purpose. E.g. to ensure that slow path implementations behave equivalent to corresponding fast paths (where applicable).",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "31908a08260a843170b3e318c2287c756433787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
