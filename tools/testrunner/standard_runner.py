@@ -40,13 +40,13 @@ MORE_VARIANTS = [
   "wasm_traps",
 ]
 
-EXHAUSTIVE_VARIANTS = MORE_VARIANTS + VARIANTS
-
 VARIANT_ALIASES = {
   # The default for developer workstations.
   "dev": VARIANTS,
   # Additional variants, run on all bots.
   "more": MORE_VARIANTS,
+  # Shortcut for the two above ("more" first - it has the longer running tests).
+  "exhaustive": MORE_VARIANTS + VARIANTS
   # Additional variants, run on a subset of bots.
   "extra": ["future", "liftoff"],
 }
@@ -176,8 +176,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
                         " default: \"%s\"" % ",".join(VARIANTS))
       parser.add_option("--exhaustive-variants",
                         default=False, action="store_true",
-                        help="Use exhaustive set of default variants:"
-                        " \"%s\"" % ",".join(EXHAUSTIVE_VARIANTS))
+                        help="Deprecated. "
+                             "Equivalent to passing --variants=exhaustive")
       parser.add_option("-p", "--progress",
                         help=("The style of progress indicator"
                               " (verbose, dots, color, mono)"),
@@ -253,10 +253,15 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         options.extra_flags.append("--noenable-vfp3")
 
       if options.exhaustive_variants:
+        # TODO(machenbach): Switch infra to --variants=exhaustive after two
+        # release cycles.
+        print ("Option --exhaustive-variants is deprecated. "
+               "Pass --variants=exhaustive instead.")
         # This is used on many bots. It includes a larger set of default
         # variants.
         # Other options for manipulating variants still apply afterwards.
-        VARIANTS = EXHAUSTIVE_VARIANTS
+        assert not options.variants
+        options.variants = "exhaustive"
 
       # TODO(machenbach): Figure out how to test a bigger subset of variants on
       # msan.
