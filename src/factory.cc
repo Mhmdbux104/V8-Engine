@@ -2588,11 +2588,11 @@ void Factory::SetNumberStringCache(Handle<Object> number,
 
 Handle<String> Factory::NumberToString(Handle<Object> number,
                                        bool check_number_string_cache) {
-  isolate()->counters()->number_to_string_runtime()->Increment();
-  if (check_number_string_cache) {
-    Handle<Object> cached = GetNumberStringCache(number);
-    if (!cached->IsUndefined(isolate())) return Handle<String>::cast(cached);
-  }
+  // isolate()->counters()->number_to_string_runtime()->Increment();
+  // if (check_number_string_cache) {
+  //   Handle<Object> cached = GetNumberStringCache(number);
+  //   if (!cached->IsUndefined(isolate())) return Handle<String>::cast(cached);
+  // }
 
   char arr[100];
   Vector<char> buffer(arr, arraysize(arr));
@@ -2607,8 +2607,8 @@ Handle<String> Factory::NumberToString(Handle<Object> number,
 
   // We tenure the allocated string since it is referenced from the
   // number-string cache which lives in the old space.
-  Handle<String> js_string = NewStringFromAsciiChecked(str, TENURED);
-  SetNumberStringCache(number, js_string);
+  Handle<String> js_string = NewStringFromAsciiChecked(str);
+  // SetNumberStringCache(number, js_string);
   return js_string;
 }
 
