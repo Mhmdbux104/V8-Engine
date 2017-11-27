@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "2c74d2d7_8680ab3f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-11-27T10:47:41Z",
+      "side": 1,
+      "message": "ByteLength can be a HeapNumber - Length is limited to Smi range, so ByteLength can be up to 8 * maxSmi. You should add some tests for this too, although you probably want to use the mock arraybuffer allocator in the test so that it doesn\u0027t require huge amounts of memory.\n\nCheck out an example for construct with an offset \u003e smi range:\nmjsunit/es6/typedarray-construct-offset-not-smi.js",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 785,
+        "endChar": 71
+      },
+      "revId": "0342229bf41c33dd4fda899d1a1c6180cec29bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc1f3ef8_5408d4a8",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 4
