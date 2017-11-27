@@ -14,11 +14,10 @@
 #include "src/base/platform/platform.h"
 #include "src/counters-inl.h"
 #include "src/feedback-vector.h"
-// TODO(mstarzinger): There are 3 more includes to remove in order to no longer
+// TODO(mstarzinger): There are 2 more includes to remove in order to no longer
 // leak heap internals to users of this interface!
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/spaces-inl.h"
-#include "src/heap/store-buffer.h"
 #include "src/isolate.h"
 #include "src/log.h"
 #include "src/msan.h"
@@ -443,7 +442,7 @@ void Heap::RecordWrite(Object* object, Object** slot, Object* value) {
   if (!InNewSpace(value) || !object->IsHeapObject() || InNewSpace(object)) {
     return;
   }
-  store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
+  InsertRecordedSlot(slot);
 }
 
 void Heap::RecordWriteIntoCode(Code* host, RelocInfo* rinfo, Object* value) {
@@ -456,13 +455,8 @@ void Heap::RecordFixedArrayElements(FixedArray* array, int offset, int length) {
   if (InNewSpace(array)) return;
   for (int i = 0; i < length; i++) {
     if (!InNewSpace(array->get(offset + i))) continue;
-    store_buffer()->InsertEntry(
-        reinterpret_cast<Address>(array->RawFieldOfElementAt(offset + i)));
+    InsertRecordedSlot(array->RawFieldOfElementAt(offset + i));
   }
-}
-
-Address* Heap::store_buffer_top_address() {
-  return store_buffer()->top_address();
 }
 
 void Heap::CopyBlock(Address dst, Address src, int byte_size) {
