@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8ad2dd3_bcdbec88",
+        "filename": "src/d8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-11-27T15:59:07Z",
+      "side": 1,
+      "message": "OSExit and OnExit seem like the might be confused to me. Could you call this something different?",
+      "range": {
+        "startLine": 361,
+        "startChar": 14,
+        "endLine": 361,
+        "endChar": 20
+      },
+      "revId": "730cc2db079427d94efd3ef2d05b63fef55d50fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
