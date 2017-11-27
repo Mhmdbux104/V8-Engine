@@ -806,9 +806,9 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
   CSA_ASSERT(this,
              IntPtrGreaterThanOrEqual(source_byte_length, IntPtrConstant(0)));
 
-  Label call_memmove(this), fast_c_call(this), out(this);
+  Label call_memmove(this), if_different_kind(this), out(this);
   Branch(Word32Equal(source_el_kind, target_el_kind), &call_memmove,
-         &fast_c_call);
+         &if_different_kind);
 
   BIND(&call_memmove);
   {
@@ -818,12 +818,12 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
     Goto(&out);
   }
 
-  BIND(&fast_c_call);
+  BIND(&if_different_kind);
   {
-    // Overlapping backing stores of different element kinds are handled in
-    // runtime. We're a bit conservative here and bail to runtime if ranges
-    // overlap and element kinds differ.
+    // Fallback to runtime if there is an overlap and it's possible a source
+    // element will be overwritten before it has been written to the target.
 
+    Label fast_c_call(this);
     TNode<IntPtrT> target_byte_length =
         IntPtrMul(target_length, target_el_size);
     CSA_ASSERT(this,
@@ -834,16 +834,30 @@ void TypedArrayBuiltinsAssembler::SetTypedArraySource(
     TNode<IntPtrT> source_data_end_ptr =
         IntPtrAdd(source_data_ptr, source_byte_length);
 
-    GotoIfNot(
+    GotoIf(
         Word32Or(IntPtrLessThanOrEqual(target_data_end_ptr, source_data_ptr),
                  IntPtrLessThanOrEqual(source_data_end_ptr, target_data_ptr)),
-        call_runtime);
+        &fast_c_call);
 
-    TNode<IntPtrT> source_length =
-        LoadAndUntagObjectField(source, JSTypedArray::kLengthOffset);
-    CallCCopyTypedArrayElementsToTypedArray(source, target, source_length,
-                                            offset);
-    Goto(&out);
+    // Assuming elements are copied consecutively, overlapping source elements
+    // can be guaranteed to be written before being overwritten if these
+    // conditions are met:
+    //   1) Overlapping source elements come after the target elements
+    //   2) Target element byte size is smaller than source element byte size.
+    //
+    // This avoids the need to go to runtime that will allocate a temporary
+    // array to preserve the source elements while writing them.
+    Branch(Word32And(IntPtrLessThanOrEqual(target_data_ptr, source_data_ptr),
+                     IntPtrLessThanOrEqual(target_el_size, source_el_size)),
+           &fast_c_call, call_runtime);
+    BIND(&fast_c_call);
+    {
+      TNode<IntPtrT> source_length =
+          LoadAndUntagObjectField(source, JSTypedArray::kLengthOffset);
+      CallCCopyTypedArrayElementsToTypedArray(source, target, source_length,
+                                              offset);
+      Goto(&out);
+    }
   }
 
   BIND(&out);
