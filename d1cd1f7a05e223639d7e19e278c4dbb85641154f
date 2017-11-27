@@ -39,6 +39,30 @@
       "revId": "d1cd1f7a05e223639d7e19e278c4dbb85641154f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9634ba_f6f15eeb",
+        "filename": "test/mjsunit/wasm/ffi.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-11-27T13:16:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a4ecea8_0cb54008",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 3
+      },
+      "revId": "d1cd1f7a05e223639d7e19e278c4dbb85641154f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
