@@ -14,6 +14,7 @@
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/remembered-set.h"
 #include "src/heap/slot-set.h"
 #include "src/msan.h"
 #include "src/objects-inl.h"
