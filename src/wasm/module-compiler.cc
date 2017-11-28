@@ -626,11 +626,10 @@ Handle<Code> CompileLazy(Isolate* isolate) {
   // instance and function index. Otherwise this must be a wasm->wasm call
   // within one instance, so extract the information from the caller.
   if (lazy_compile_code->deoptimization_data()->length() > 0) {
-    DCHECK_LE(2, lazy_compile_code->deoptimization_data()->length());
     exp_deopt_data = handle(lazy_compile_code->deoptimization_data(), isolate);
-    auto* weak_cell = WeakCell::cast(exp_deopt_data->get(0));
-    instance = handle(WasmInstanceObject::cast(weak_cell->value()), isolate);
-    func_index = Smi::ToInt(exp_deopt_data->get(1));
+    auto func_info = compiler::GetWasmFunctionInfo(isolate, lazy_compile_code);
+    instance = func_info.instance.ToHandleChecked();
+    func_index = func_info.func_index;
   }
   it.Advance();
   // Third frame: The calling wasm code or js-to-wasm wrapper.
@@ -813,18 +812,15 @@ Handle<Code> LazyCompilationOrchestrator::CompileLazy(
     DisallowHeapAllocation no_gc;
     SourcePositionTableIterator source_pos_iterator(
         caller->SourcePositionTable());
-    DCHECK_EQ(2, caller->deoptimization_data()->length());
-    Handle<WeakCell> weak_caller_instance(
-        WeakCell::cast(caller->deoptimization_data()->get(0)), isolate);
-    Handle<WasmInstanceObject> caller_instance(
-        WasmInstanceObject::cast(weak_caller_instance->value()), isolate);
-    Handle<WasmCompiledModule> caller_module(caller_instance->compiled_module(),
-                                             isolate);
+    auto caller_func_info = compiler::GetWasmFunctionInfo(isolate, caller);
+    Handle<WasmCompiledModule> caller_module(
+        caller_func_info.instance.ToHandleChecked()->compiled_module(),
+        isolate);
     SeqOneByteString* module_bytes = caller_module->module_bytes();
-    int caller_func_index = Smi::ToInt(caller->deoptimization_data()->get(1));
     const byte* func_bytes =
-        module_bytes->GetChars() +
-        caller_module->module()->functions[caller_func_index].code.offset();
+        module_bytes->GetChars() + caller_module->module()
+                                       ->functions[caller_func_info.func_index]
+                                       .code.offset();
     for (RelocIterator it(*caller, RelocInfo::kCodeTargetMask); !it.done();
          it.next()) {
       Code* callee =
@@ -1269,10 +1265,12 @@ Handle<Code> EnsureExportedLazyDeoptData(Isolate* isolate,
     code_table->set(func_index, *code);
     compiler::AttachWasmFunctionInfo(isolate, code, instance, func_index);
   }
+#ifdef DEBUG
+  auto func_info = compiler::GetWasmFunctionInfo(isolate, code);
   DCHECK_IMPLIES(!instance.is_null(),
-                 WeakCell::cast(code->deoptimization_data()->get(0))->value() ==
-                     *instance);
-  DCHECK_EQ(func_index, Smi::ToInt(code->deoptimization_data()->get(1)));
+                 *func_info.instance.ToHandleChecked() == *instance);
+  DCHECK_EQ(func_index, func_info.func_index);
+#endif
   return code;
 }
 

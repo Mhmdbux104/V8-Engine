@@ -198,6 +198,12 @@ void AttachWasmFunctionInfo(Isolate*, Handle<Code>,
 void AttachWasmFunctionInfo(Isolate*, Handle<Code>,
                             MaybeHandle<WasmInstanceObject>, int func_index);
 
+struct WasmFunctionInfo {
+  MaybeHandle<WasmInstanceObject> instance;
+  int func_index;
+};
+WasmFunctionInfo GetWasmFunctionInfo(Isolate*, Handle<Code>);
+
 enum CWasmEntryParameters {
   kCodeObject,
   kArgumentsBuffer,
