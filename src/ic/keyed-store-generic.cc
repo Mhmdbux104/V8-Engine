@@ -894,6 +894,8 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       Label add_dictionary_property_slow(this);
       Add<NameDictionary>(properties, p->name, p->value,
                           &add_dictionary_property_slow);
+      // FIXME: Check if this is a prototype; if yes, invalidate the validity
+      // cell.
       Return(p->value);
 
       BIND(&add_dictionary_property_slow);
