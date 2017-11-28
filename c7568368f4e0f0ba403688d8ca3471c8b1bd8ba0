@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a10615db_a2c9b364",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32230273_888400f0",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84e46279_84cdf413",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ca1157_079d9d24",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:05:30Z",
+      "side": 1,
+      "message": "Buckets are \"\u003c\".\n\nsize \u003c 32: 0\nsize \u003c 64: 1\nsize \u003c 28: 2\n...",
+      "parentUuid": "84e46279_84cdf413",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f37954ad_eab6de77",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:05:30Z",
+      "side": 1,
+      "message": "Done (was just a copy from the header file).",
+      "parentUuid": "4ce3d551_49e7bdbd",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c1e3117_4e0fc320",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcc6491_9f2468b7",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:05:30Z",
+      "side": 1,
+      "message": "Done (was just a copy from the header file).",
+      "parentUuid": "7c1e3117_4e0fc320",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d30a1a40_6953e041",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:05:30Z",
+      "side": 1,
+      "message": "Nope, because all those sub types are \u003e LAST_TYPE, which makes the DCHECK fail.",
+      "parentUuid": "b6ac3b91_a4521555",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "674a0002_f8e75c7f",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c8ac7b_8b6f2707",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:05:30Z",
+      "side": 1,
+      "message": "Done (was just a copy from the header file).",
+      "parentUuid": "674a0002_f8e75c7f",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
