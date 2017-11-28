@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeda5560_ff20c41a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T12:46:22Z",
+      "side": 1,
+      "message": "I was very confused for a moment there where FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND came from. There\u0027s really no point in subtracting it from the real elements kind in LoadElementsKind, is there?\n\nCan we remove that? It\u0027s really surprising behavior; and it complicates this xor calculation.",
+      "revId": "2a330b96cf6243258904b82047dcb6dab1b6dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b016002e_70482534",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T12:46:22Z",
+      "side": 1,
+      "message": "Checking lhs^rhs is not enough to establish that both lhs and rhs are either UINT8 or UINT8_CLAMPED. You just need to flip the same bit on both sides the obtain an identical xor result.\n\nIn this specific case I think it\u0027s safe because UINT8 \u003d\u003d FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND and UINT8_CLAMPED \u003d\u003d LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND; but relying on that seems a bit brittle.\n\nI\u0027d suggest either doing the instance type checks naively; or adding a test inline here (as a helper method) that exhaustively checks all combinations of typed fixed array elements kinds and assert that the xor result above is only possible if one side is UINT8 and the other is UINT8_CLAMPED.",
+      "revId": "2a330b96cf6243258904b82047dcb6dab1b6dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
