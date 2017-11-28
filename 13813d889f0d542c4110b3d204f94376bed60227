@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3171e77_3325d967",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T14:35:10Z",
+      "side": 1,
+      "message": "Last nit: I\u0027d structure this as a series of branches to avoid having to perform all operations at all times.\n\nGotoIf(equal, memmove);\nGotoIfNot(source has uint8elementskind, fast_c_call);\nBranch(target has uint8elementskind, memmove, fast_c_call);",
+      "revId": "13813d889f0d542c4110b3d204f94376bed60227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
