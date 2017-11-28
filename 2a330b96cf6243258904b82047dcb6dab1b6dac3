@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4440b13a_39f086ad",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-28T14:27:32Z",
+      "side": 1,
+      "message": "Apologies for the confusion, I removed the subtraction. I cargo-culted the subtraction from TypedArrayPrototypeToStringTag in my original port:  https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-typedarray-gen.cc?l\u003d1041",
+      "parentUuid": "eeda5560_ff20c41a",
+      "revId": "2a330b96cf6243258904b82047dcb6dab1b6dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b016002e_70482534",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "2a330b96cf6243258904b82047dcb6dab1b6dac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1deb8464_85691b1c",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-11-28T14:27:32Z",
+      "side": 1,
+      "message": "Done. Reverted the bitwise magic, doing naive instance type checks.",
+      "parentUuid": "b016002e_70482534",
+      "revId": "2a330b96cf6243258904b82047dcb6dab1b6dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
