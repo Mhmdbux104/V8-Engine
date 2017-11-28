@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5da73a01_cc3db262",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:25:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e01171bf_cacfb351",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 59
+      },
+      "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a1cb2f_d5319a58",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-28T00:39:50Z",
       "side": 1,
       "message": "I should also change the comments in platform.h to mention that memory contents may be lost in some cases.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 78
+      },
+      "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686b89e7_1de00dbd",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:25:56Z",
+      "side": 1,
+      "message": "Yes, please update the platform.h comments.",
+      "parentUuid": "d0a1cb2f_d5319a58",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266fafbd_cb1fb646",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T15:25:56Z",
+      "side": 1,
+      "message": "I think that assumption is fine as we never try to recover information after setting a region to kNoAccess.",
+      "parentUuid": "579627d3_674dd089",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 62
+      },
+      "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
