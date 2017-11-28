@@ -16,6 +16,24 @@
       "revId": "c969b28d85e857d0ba3465ec3653c1e15e6f31b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326a33e0_c107636b",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-28T09:09:32Z",
+      "side": 1,
+      "message": "I am indifferent, both NumberPow and NumberExp are fine with me.",
+      "parentUuid": "37ba283b_8e93d349",
+      "revId": "c969b28d85e857d0ba3465ec3653c1e15e6f31b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
