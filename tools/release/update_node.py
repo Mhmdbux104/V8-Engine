@@ -29,6 +29,7 @@ import shutil
 import subprocess
 import sys
 import stat
+import node_common
 
 TARGET_SUBDIR = os.path.join("deps", "v8")
 
@@ -58,16 +59,6 @@ def RunGclient(path):
   print ">> Running gclient sync"
   subprocess.check_call(["gclient", "sync", "--nohooks"], cwd=path)
 
-def UninitGit(path):
-  target = os.path.join(path, ".git")
-  if os.path.isdir(target):
-    print ">> Cleaning up %s" % path
-    def OnRmError(func, path, exec_info):
-      # This might happen on Windows
-      os.chmod(path, stat.S_IWRITE)
-      os.unlink(path)
-    shutil.rmtree(target, onerror=OnRmError)
-
 def CommitPatch(options):
   """Makes a dummy commit for the changes in the index.
 
@@ -90,7 +81,7 @@ def UpdateTarget(repository, options):
   if not os.path.exists(target):
     os.makedirs(target)
   # Remove possible remnants of previous incomplete runs.
-  UninitGit(target)
+  node_common.UninitGit(target)
 
   git_commands = [
     ["git", "init"],                             # initialize target repo
@@ -105,7 +96,7 @@ def UpdateTarget(repository, options):
   except:
     raise
   finally:
-    UninitGit(target)
+    node_common.UninitGit(target)
 
 def UpdateGitIgnore(options):
   file_name = os.path.join(options.node_path, TARGET_SUBDIR, ".gitignore")
