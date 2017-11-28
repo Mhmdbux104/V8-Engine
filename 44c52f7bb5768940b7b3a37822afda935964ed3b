@@ -16,6 +16,24 @@
       "revId": "44c52f7bb5768940b7b3a37822afda935964ed3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c94c0b_2738db60",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-11-28T19:56:12Z",
+      "side": 1,
+      "message": "I assumed so. In the instruction selector I specified it as UseUniqueRegister which means it will be live throughout the instruction. But if the node is used again after the instruction, does the register allocator assume that it can reuse the register later without reloading? Perhaps there is a way to annotate the node to tell the register allocator that the value is clobbered at the end of the instruction.\n\nmtrofin@ do you know?",
+      "parentUuid": "a1c9fc7d_8b0cf6d0",
+      "revId": "44c52f7bb5768940b7b3a37822afda935964ed3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
