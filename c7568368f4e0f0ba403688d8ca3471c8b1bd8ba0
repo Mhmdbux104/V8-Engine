@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32230273_888400f0",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-28T14:55:00Z",
+      "side": 1,
+      "message": "kSizetSize (yes, really important)",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e46279_84cdf413",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-28T14:55:00Z",
+      "side": 1,
+      "message": "log2(32) \u003d 5\n5 + 1 - 5 \u003d 1\nSo the first bucket is \u003c\u003d 16 then?",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce3d551_49e7bdbd",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-28T14:55:00Z",
+      "side": 1,
+      "message": "nit: DCHECK_LE",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1e3117_4e0fc320",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-28T14:55:00Z",
+      "side": 1,
+      "message": "nit: separate DCHECK_GE and DCHECK_LT",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ac3b91_a4521555",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-28T14:55:00Z",
+      "side": 1,
+      "message": "you could shared the code for updating all the counters, no?",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674a0002_f8e75c7f",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-28T14:55:00Z",
+      "side": 1,
+      "message": "nit: DCHECK_LE",
+      "revId": "c7568368f4e0f0ba403688d8ca3471c8b1bd8ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
