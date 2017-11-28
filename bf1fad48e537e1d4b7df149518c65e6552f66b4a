@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d823f1_c9b4c12b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-28T09:28:29Z",
+      "side": 1,
+      "message": "missing \"CL\" after \"recent\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "bf1fad48e537e1d4b7df149518c65e6552f66b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b519bc_c31f981a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-28T09:28:29Z",
+      "side": 1,
+      "message": "Please store this in a plain Handle.",
+      "range": {
+        "startLine": 1571,
+        "startChar": 2,
+        "endLine": 1571,
+        "endChar": 13
+      },
+      "revId": "bf1fad48e537e1d4b7df149518c65e6552f66b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc148a3_cc79b75c",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-28T09:28:29Z",
+      "side": 1,
+      "message": "I think you can move this down right before {CompileWasmToJSWrapper}.",
+      "revId": "bf1fad48e537e1d4b7df149518c65e6552f66b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
