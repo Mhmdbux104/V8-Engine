@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e28159a_fae89051",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T16:00:11Z",
+      "side": 1,
+      "message": "Note for possible follow-up work: This could be relaxed to use memmove if both element size and binary element representation are identical (see HasSimpleRepresentation).\n\nThat\u0027d also catch the Uint8/Uint8Clamped case.",
+      "revId": "3e99e852009a5af02ba1a924ba50b46282f02f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0168ffd2_749478eb",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T16:00:11Z",
+      "side": 1,
+      "message": "Please add tests to cover these cases. E.g. same size \u0026 same ptr, same size \u0026 target_ptr \u003c source_ptr, target_size \u003c source_size \u0026 same ptr, target_size \u003c source_size \u0026 target_ptr \u003c source_ptr.",
+      "revId": "3e99e852009a5af02ba1a924ba50b46282f02f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1bf2d74_839ce736",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T16:00:11Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "revId": "3e99e852009a5af02ba1a924ba50b46282f02f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d8a33e1_46010f11",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T16:00:11Z",
+      "side": 1,
+      "message": "The DCHECK is getting hard to read - could you refactor into an #ifdef DEBUG block with named conditions?\n\nAlso, please update the related DCHECK in TypedArraySetFromOverlapping.",
+      "revId": "3e99e852009a5af02ba1a924ba50b46282f02f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2141ff26_25e77663",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T16:00:11Z",
+      "side": 1,
+      "message": "This needs to be memmove with the new precondition.",
+      "revId": "3e99e852009a5af02ba1a924ba50b46282f02f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
