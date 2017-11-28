@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abc039cf_fae90964",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-28T12:50:47Z",
+      "side": 1,
+      "message": "This seems to use the same random number generator as the main thread is using (just sharing a pointer to it). IIRC the RNG is not thread-safe. I think we should instantiate a new RNG here (seeding it from the main RNG), to avoid races with the main thread.",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "d193fe96c533d2196efe7a673a01c01b52b7f9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b3cdc3_97981c94",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-28T12:50:47Z",
+      "side": 1,
+      "message": "nit: Can we hoist all of this out into a {AssembleRandomNop} helper so that it doesn\u0027t clutter the main loop?",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 5
+      },
+      "revId": "d193fe96c533d2196efe7a673a01c01b52b7f9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
