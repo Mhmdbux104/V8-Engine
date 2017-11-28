@@ -3073,5 +3073,12 @@ TEST_F(ValueSerializerTestWithWasm, DecodeWasmModuleWithInvalidDataLength) {
   InvalidDecodeTest({0xff, 0x09, 0x3f, 0x00, 0x57, 0x79, 0x00, 0x7f});
 }
 
+TEST_F(ValueSerializerTest, BundleVersion) {
+  EXPECT_TRUE(
+      ValueSerializer::BundleVersion(ValueSerializer::kWasmBundleType).data());
+  EXPECT_TRUE(
+      ValueSerializer::BundleVersion(ValueSerializer::kWasmBundleType).size());
+}
+
 }  // namespace
 }  // namespace v8
