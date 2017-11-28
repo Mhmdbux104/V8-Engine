@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d0a1cb2f_d5319a58",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-28T00:39:50Z",
+      "side": 1,
+      "message": "I should also change the comments in platform.h to mention that memory contents may be lost in some cases.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 78
+      },
+      "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "579627d3_674dd089",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 9
