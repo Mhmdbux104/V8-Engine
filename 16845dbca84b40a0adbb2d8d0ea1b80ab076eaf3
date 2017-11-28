@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86599e94_4f09b3f3",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-11-28T10:14:51Z",
+      "side": 1,
+      "message": "Can we make this a parameter?",
+      "range": {
+        "startLine": 300,
+        "startChar": 52,
+        "endLine": 300,
+        "endChar": 69
+      },
+      "revId": "16845dbca84b40a0adbb2d8d0ea1b80ab076eaf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
