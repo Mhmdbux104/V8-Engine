@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a4d640e_a9fb99b2",
+        "filename": "src/builtins/builtins-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T12:03:08Z",
+      "side": 1,
+      "message": "Cherry-pick artifact, ignore this.",
+      "revId": "7b6ca6579f105f31a45355d3aa89b42a3df53758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
