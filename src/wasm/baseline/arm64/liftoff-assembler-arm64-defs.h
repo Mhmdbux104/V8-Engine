@@ -16,6 +16,8 @@ static constexpr bool kLiftoffAssemblerImplementedOnThisPlatform = false;
 
 static constexpr RegList kLiftoffAssemblerGpCacheRegs = 0xff;
 
+static constexpr RegList kLiftoffAssemblerFpCacheRegs = 0xff;
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
