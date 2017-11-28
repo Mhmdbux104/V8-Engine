@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a602a9a_8ea9d5d5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T13:51:36Z",
+      "side": 1,
+      "message": "I ended up convincing myself that this solution (IntPtr-sized write at kHashFieldSlot) is correct:\n\n64-bit, little-endian, kEmptyHashField stored as a single IntPtr-sized store:\n                          kHashFieldOffset \u003d\u003d kHashFieldSlot\n                                    v\nName::kEmptyHashField \u003d\u003d 0x03 \u003d\u003d 0b 03 00 00 00  00 00 00 00\n\n64-bit, big-endian:\n                          kHashFieldOffset  kHashFieldSlot\n                                    v            v\nName::kEmptyHashField \u003d\u003d 0x03 \u003d\u003d 0b 00 00 00 00  00 00 00 03\n\nIn both cases, a Int32-sized read at kHashFieldSlot will return 0x03 and the unused portion will be zeroed.",
+      "revId": "dcb133f651be82194848211aa08a19d3e6232c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
