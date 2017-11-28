@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11bc9189_7aedc4eb",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-28T14:22:21Z",
+      "side": 1,
+      "message": "This should probably live in wasm-objects.h",
+      "revId": "e7e32acefd947582948977e38e62dcf7fc57f395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
