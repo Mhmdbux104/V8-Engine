@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8db1cf4_b5710d79",
+        "filename": "src/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-28T11:53:34Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 303,
+        "startChar": 25,
+        "endLine": 303,
+        "endChar": 26
+      },
+      "revId": "2201d69307e84d887d506825badd29a313dc905f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2b942c_39b18644",
+        "filename": "src/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-28T11:53:34Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 305,
+        "startChar": 25,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "2201d69307e84d887d506825badd29a313dc905f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4596c6be_c6c2d571",
+        "filename": "src/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-28T11:53:34Z",
+      "side": 1,
+      "message": "I\u0027m not a native speaker but I\u0027d write \"must not\" here. Also please put the names in quotes.",
+      "revId": "2201d69307e84d887d506825badd29a313dc905f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850227c3_ecf6ddf2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-28T11:53:34Z",
+      "side": 1,
+      "message": "I\u0027d remove this branch and the kStaticConstructorClassField message, reusing the check below.",
+      "revId": "2201d69307e84d887d506825badd29a313dc905f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
