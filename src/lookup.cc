@@ -310,8 +310,10 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
                                   property_details_);
     return;
   }
-  if (!holder->HasFastProperties()) return;
-
+  if (!holder->HasFastProperties()) {
+    // Is this code path relevant for the feature?
+    return;
+  }
   PropertyConstness new_constness = kConst;
   if (FLAG_track_constant_fields) {
     if (constness() == kConst) {

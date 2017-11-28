@@ -923,6 +923,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
             StoreHandler::kValidityCellOffset);
 
   // Both FixedArray and Tuple3 handlers have validity cell at the same offset.
+  // FIXME: do we now have fixedarray handlers any more? (Here and everywhere.)
   Label validity_cell_check_done(this);
   Node* validity_cell =
       LoadObjectField(handler, StoreHandler::kValidityCellOffset);
@@ -945,6 +946,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
   Branch(TaggedIsSmi(maybe_transition_cell), &array_handler, &do_store);
 
+  // FIXME: are array handlers now gone?
   BIND(&array_handler);
   {
     VARIABLE(var_start_index, MachineType::PointerRepresentation(),
@@ -963,6 +965,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       var_start_index.Bind(
           IntPtrConstant(StoreHandler::kFirstPrototypeIndex + 1));
 
+      // Q: do we keep this check for native context? Is there a corresponding
+      // WeakCell?  StoreHandler::kFirstPrototypeIndex probably needs to go
       int offset =
           FixedArray::OffsetOfElementAt(StoreHandler::kFirstPrototypeIndex);
       Node* expected_native_context =
