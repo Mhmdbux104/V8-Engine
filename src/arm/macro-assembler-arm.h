@@ -96,6 +96,8 @@ class TurboAssembler : public Assembler {
     return code_object_;
   }
 
+  void NextRandomNop(base::RandomNumberGenerator*);
+
   // Activation support.
   void EnterFrame(StackFrame::Type type,
                   bool load_constant_pool_pointer_reg = false);

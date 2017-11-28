@@ -7,6 +7,7 @@
 #include "src/address-map.h"
 #include "src/assembler-inl.h"
 #include "src/base/adapters.h"
+#include "src/base/utils/random-number-generator.h"
 #include "src/compilation-info.h"
 #include "src/compiler/code-generator-impl.h"
 #include "src/compiler/linkage.h"
@@ -72,7 +73,8 @@ CodeGenerator::CodeGenerator(
       optimized_out_literal_id_(-1),
       source_position_table_builder_(info->SourcePositionRecordingMode()),
       protected_instructions_(protected_instructions),
-      result_(kSuccess) {
+      result_(kSuccess),
+      random_number_generator_(isolate_->random_number_generator()) {
   for (int i = 0; i < code->InstructionBlockCount(); ++i) {
     new (&labels_[i]) Label;
   }
@@ -381,8 +383,21 @@ bool CodeGenerator::IsMaterializableFromRoot(
 
 CodeGenerator::CodeGenResult CodeGenerator::AssembleBlock(
     const InstructionBlock* block) {
+  static const uint8_t kNopOccurrenceRate = 1;  // 1%
+  static const uint32_t kNopOccurrenceLimit =
+      (std::numeric_limits<uint32_t>::max() / 100) * kNopOccurrenceRate;
+
+  bool loop_head = block->IsLoopHeader();
+  bool may_insert_nops = !loop_head && info()->IsWasm();
   for (int i = block->code_start(); i < block->code_end(); ++i) {
     Instruction* instr = code()->InstructionAt(i);
+    if (may_insert_nops) {
+      uint32_t rand =
+          static_cast<uint32_t>(random_number_generator()->NextInt());
+      if (rand < kNopOccurrenceLimit) {
+        tasm()->NextRandomNop(random_number_generator());
+      }
+    }
     CodeGenResult result = AssembleInstruction(instr, block);
     if (result != kSuccess) return result;
   }

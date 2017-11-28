@@ -188,6 +188,8 @@ class TurboAssembler : public Assembler {
   void Popcnt(Register dst, Register src) { Popcnt(dst, Operand(src)); }
   void Popcnt(Register dst, const Operand& src);
 
+  void NextRandomNop(base::RandomNumberGenerator*);
+
   void Ret();
 
   // Return and drop arguments from stack, where the number of arguments

@@ -222,6 +222,8 @@ class TurboAssembler : public Assembler {
   // on the stack.
   void PrepareCallCFunction(int num_arguments);
 
+  void NextRandomNop(base::RandomNumberGenerator*);
+
   // Calls a C function and cleans up the space for arguments allocated
   // by PrepareCallCFunction. The called function is not allowed to trigger a
   // garbage collection, since that might move the code and invalidate the

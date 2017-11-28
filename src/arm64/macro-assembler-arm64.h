@@ -232,6 +232,8 @@ class TurboAssembler : public Assembler {
 
   inline void InitializeRootRegister();
 
+  inline void NextRandomNop(base::RandomNumberGenerator*) { Nop(); }
+
   void Mov(const Register& rd, const Operand& operand,
            DiscardMoveMode discard_mode = kDontDiscardForSameWReg);
   void Mov(const Register& rd, uint64_t imm);

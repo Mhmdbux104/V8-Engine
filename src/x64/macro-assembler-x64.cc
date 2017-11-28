@@ -181,6 +181,13 @@ int TurboAssembler::LoadAddressSize(ExternalReference source) {
   return Assembler::kMoveAddressIntoScratchRegisterInstructionLength;
 }
 
+void TurboAssembler::NextRandomNop(base::RandomNumberGenerator* rand) {
+  uint32_t next_rand = static_cast<uint32_t>(rand->NextInt());
+  // Produce a natural number between 1 and 11. Cast to int to make
+  // the Nop API happy.
+  int nop_len = static_cast<int>(1 + (next_rand % 11));
+  Nop(nop_len);
+}
 
 void MacroAssembler::PushAddress(ExternalReference source) {
   int64_t address = reinterpret_cast<int64_t>(source.address());

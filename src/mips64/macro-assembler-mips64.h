@@ -393,6 +393,8 @@ class TurboAssembler : public Assembler {
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode);
 
+  void NextRandomNop(base::RandomNumberGenerator*) { nop(); }
+
   // Push multiple registers on the stack.
   // Registers are saved in numerical order, with higher numbered registers
   // saved in higher memory addresses.

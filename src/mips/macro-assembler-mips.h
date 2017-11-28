@@ -380,6 +380,7 @@ class TurboAssembler : public Assembler {
     Addu(sp, sp, Operand(kPointerSize));
   }
 
+  void NextRandomNop(base::RandomNumberGenerator*) { nop(); }
   void Pop(Register dst) { pop(dst); }
 
   // Pop two registers. Pops rightmost register first (from lower address).
