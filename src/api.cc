@@ -3253,6 +3253,26 @@ void ValueSerializer::Delegate::FreeBufferMemory(void* buffer) {
   return free(buffer);
 }
 
+bool ValueSerializer::Delegate::StartBundle(uint32_t bundle_type,
+                                            MemorySpan<const uint8_t> version) {
+  return false;
+}
+
+bool ValueSerializer::Delegate::StartItem(uint64_t item_id, size_t item_size,
+                                          VersionPredicate predicate) {
+  return false;
+}
+
+MemorySpan<uint8_t> ValueSerializer::Delegate::NextItemBuffer(size_t min_size) {
+  return MemorySpan<uint8_t>();
+}
+
+void ValueSerializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueSerializer::Delegate::EndItem() {}
+
+bool ValueSerializer::Delegate::EndBundle() { return false; }
+
 struct ValueSerializer::PrivateData {
   explicit PrivateData(i::Isolate* i, ValueSerializer::Delegate* delegate)
       : isolate(i), serializer(i, delegate) {}
@@ -3323,6 +3343,15 @@ void ValueSerializer::WriteRawBytes(const void* source, size_t length) {
   private_->serializer.WriteRawBytes(source, length);
 }
 
+// static
+MemorySpan<const uint8_t> ValueSerializer::BundleVersion(uint32_t bundle_type) {
+  // TODO(crbug.com/775243): Make sure this value is appropriate after WASM
+  //                         module serialization is implemented.
+  const char* version_string = internal::Version::GetVersion();
+  return MemorySpan<const uint8_t>(
+      reinterpret_cast<const uint8_t*>(version_string), strlen(version_string));
+}
+
 MaybeLocal<Object> ValueDeserializer::Delegate::ReadHostObject(
     Isolate* v8_isolate) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
@@ -3340,6 +3369,25 @@ MaybeLocal<WasmCompiledModule> ValueDeserializer::Delegate::GetWasmModuleFromId(
       i::MessageTemplate::kDataCloneDeserializationError));
   return MaybeLocal<WasmCompiledModule>();
 }
+
+MemorySpan<const uint8_t> ValueDeserializer::Delegate::OpenBundle(
+    uint32_t bundle_type) {
+  return MemorySpan<const uint8_t>();
+}
+
+Maybe<size_t> ValueDeserializer::Delegate::OpenItem(uint64_t item_id) {
+  return Nothing<size_t>();
+}
+
+MemorySpan<const uint8_t> ValueDeserializer::Delegate::NextItemBuffer() {
+  return MemorySpan<const uint8_t>();
+}
+
+void ValueDeserializer::Delegate::ReleaseItemBuffer() {}
+
+void ValueDeserializer::Delegate::CloseItem() {}
+
+void ValueDeserializer::Delegate::CloseBundle() {}
 
 struct ValueDeserializer::PrivateData {
   PrivateData(i::Isolate* i, i::Vector<const uint8_t> data, Delegate* delegate)
