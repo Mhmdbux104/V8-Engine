@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "91d4b6c0_9f66e8ed",
+        "filename": "src/frames.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2076b23_05413843",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e13ffe1_6dc6da05",
         "filename": "src/isolate.cc",
         "patchSetId": 113
@@ -33,6 +51,24 @@
       "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8586c808_88d9a737",
+        "filename": "src/isolate.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "Actually, it\u0027s null when for wasm and we fetch it out based on the func_index, so we\u0027ll re-fetch it every time. Not sure how that would lead to an inconsistency, and we could have used the same mechanism for the Code - based case, too.\n\nPlaced the TODO, but if we agree with the above reasoning, I can yank the TODO out.",
+      "parentUuid": "7e13ffe1_6dc6da05",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b73a7651_08f57674",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638776ec_61539b86",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3dae887_c26fb6d6",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 113
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "20c6b597_9338a078",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "Done, but what\u0027s the motivation - I\u0027ve seen a lot of that through the codebase (cursory grep for DCHECK(FLAG_  shows quite a bit of those.",
+      "parentUuid": "e3dae887_c26fb6d6",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bc42252_ef13e378",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 113
@@ -81,6 +153,24 @@
       "writtenOn": "2017-11-27T15:51:48Z",
       "side": 1,
       "message": "There is too much duplication here. I think this can be addressed with top-level comments about WasmCodeWrapper.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c45948_408f84f6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "The main source of having a GC and non-GC CompileLazy is that in the non-gc case, we can enter wasm from Code objects (js_to_wasm case) as well as wasm functions. While the wrapper might handle the passing down of the code representation, the part about fetching it would still be mingled, and then we end up with code that looks simpler but is harder to understand because the values you\u0027re observing mean different things depending on how they got computed.\n\nNote that this duplication goes away completely after we don\u0027t need the flag anymore.",
+      "parentUuid": "9bc42252_ef13e378",
       "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "91d43a73_614fc6ec",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "Done here, same question though.",
+      "parentUuid": "660e3b60_2f55b9f8",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bdbe6e8_cc74474c",
         "filename": "src/wasm/wasm-code-wrapper.h",
         "patchSetId": 113
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "dba387fa_554d3388",
+        "filename": "src/wasm/wasm-code-wrapper.h",
+        "patchSetId": 113
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "Done. As discussed, it\u0027s called IsCodeObject().\n\nI grep-ed for all uses of FLAG_wasm_jit_to_native, and replaced with check on the wrapper object where available.",
+      "parentUuid": "5bdbe6e8_cc74474c",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fc4f0ca_9d9257b5",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 113
@@ -132,6 +258,24 @@
       "writtenOn": "2017-11-27T15:51:48Z",
       "side": 1,
       "message": "This would be better to combine with the above function and have a boolean flag for on-heap vs not.",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452fee9a_1b43b83d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-11-28T00:21:23Z",
+      "side": 1,
+      "message": "We chatted offline - abstracting out how we obtain the RelocIterator could work out without adding artificial complexity to the code. However, I forgot about CodeRelocationMaps. They are different datatypes.\n\nWe may be able to use generically std::map\u003cWasmCodeWrapper, WasmCodeWrapper\u003e (it\u0027d had been nice if IdentityMap was structurally like std::map, then we\u0027d be able to use templates, but not so lucky). I\u0027m worried about replacing the IdentityMap for the GC case. I\u0027d hate there being some latent bug for our \"plan \u0027B\u0027\" when wasm off the GC heap is enabled by default.\n\nOther than that, the code duplication is, I\u0027d argue, mostly syntactical: there\u0027s little logic there, it\u0027s mostly loops being setup. It will also all go away when we don\u0027t need the flag.",
+      "parentUuid": "4fc4f0ca_9d9257b5",
       "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
