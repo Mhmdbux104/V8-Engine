@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e01171bf_cacfb351",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-28T00:17:30Z",
+      "side": 1,
+      "message": "This method is copied from page_allocator\u0027s DiscardSystemPages method.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 59
+      },
+      "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579627d3_674dd089",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-28T00:17:30Z",
+      "side": 1,
+      "message": "This makes an assumption that setting no access means we don\u0027t care about the contents, which may be lost on some platforms.",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 62
+      },
+      "revId": "6a6cd5609f9c80d270e12e492ed01f8bd1b5e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
