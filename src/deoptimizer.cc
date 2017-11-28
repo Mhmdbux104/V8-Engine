@@ -3552,13 +3552,18 @@ Handle<Object> TranslatedState::MaterializeCapturedObjectAt(
     }
     case PROPERTY_ARRAY_TYPE: {
       DCHECK_EQ(*map, isolate_->heap()->property_array_map());
-      Handle<Object> lengthObject = materializer.FieldAt(value_index);
-      int32_t array_length = 0;
-      CHECK(lengthObject->ToInt32(&array_length));
+      Handle<Object> lengthAndHashObject = materializer.FieldAt(value_index);
+      int length_and_hash = Smi::ToInt(*lengthAndHashObject);
+      int array_length = PropertyArray::LengthField::decode(length_and_hash);
+      DCHECK_LT(array_length, PropertyArray::LengthField::kMax);
       Handle<PropertyArray> object =
           isolate_->factory()->NewPropertyArray(array_length);
+      int hash = PropertyArray::HashField::decode(length_and_hash);
+      if (hash != PropertyArray::kNoHashSentinel) {
+        object->SetHash(hash);
+      }
       slot->value_ = object;
-      for (int i = 0; i < array_length; ++i) {
+      for (int i = 0; i < length; ++i) {
         Handle<Object> value = materializer.FieldAt(value_index);
         object->set(i, *value);
       }
