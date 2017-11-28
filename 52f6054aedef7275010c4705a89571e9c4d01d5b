@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95c68812_dda7414b",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-28T03:34:45Z",
+      "side": 1,
+      "message": "Isn\u0027t this redundant with the call in line 414? If not, I would appreciate a comment explaining the need :-)",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 60
+      },
+      "revId": "52f6054aedef7275010c4705a89571e9c4d01d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
