@@ -134,7 +134,7 @@ class JsonParser BASE_EMBEDDED {
   }
 
   inline Isolate* isolate() { return isolate_; }
-  inline Factory* factory() { return factory_; }
+  inline Factory* factory() { return isolate_->factory(); }
   inline Handle<JSFunction> object_constructor() { return object_constructor_; }
 
   static const int kInitialSpecialStringLength = 32;
@@ -152,7 +152,6 @@ class JsonParser BASE_EMBEDDED {
 
   PretenureFlag pretenure_;
   Isolate* isolate_;
-  Factory* factory_;
   Zone zone_;
   Handle<JSFunction> object_constructor_;
   uc32 c0_;
