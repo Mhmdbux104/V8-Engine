@@ -8,6 +8,9 @@
     ],
     'files': [
       '<(PRODUCT_DIR)/v8_build_config.json',
+      '../run-deopt-fuzzer.py',
+      '../run-gc-fuzzer.py',
+      '../run-multi-gc-fuzzer.py',
       '../run-tests.py',
       './'
     ],
