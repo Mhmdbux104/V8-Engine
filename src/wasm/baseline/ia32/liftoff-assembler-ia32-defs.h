@@ -16,6 +16,8 @@ static constexpr bool kLiftoffAssemblerImplementedOnThisPlatform = true;
 static constexpr RegList kLiftoffAssemblerGpCacheRegs =
     Register::ListOf<eax, ecx, edx, ebx, esi, edi>();
 
+static constexpr RegList kLiftoffAssemblerFpCacheRegs = 0;
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
