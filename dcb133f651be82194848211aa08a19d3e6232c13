@@ -16,6 +16,24 @@
       "revId": "dcb133f651be82194848211aa08a19d3e6232c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552b09af_acf19470",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-28T14:08:17Z",
+      "side": 1,
+      "message": "There\u0027s a typo in my example: kHashFieldOffset and kHashFieldSlot should be swapped in the 64-bit, big-endian description above.",
+      "parentUuid": "7a602a9a_8ea9d5d5",
+      "revId": "dcb133f651be82194848211aa08a19d3e6232c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
