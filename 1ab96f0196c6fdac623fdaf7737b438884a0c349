@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6926a68d_44b61cbf",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-28T13:46:14Z",
+      "side": 1,
+      "message": "Do we really need/want to expose this to the embedder?\n\nI see why you introduced this, to address the question I brought up before. This way, we would know whether to expect a code cache to be produced and later to exist when we consume it.\n\nHowever, this sort of only shifts the issue around. If CanProduceCodeCache, due to a bug, always returns false, we would have the same issue all over again.\n\nI think we should hide this, and simply return nullptr in CreateCodeCache.\n\nWe should have a separate cctest that tests that CreateCodeCache indeed produces a code cache under normal conditions. And I think we already have one in test-serialize.cc.\n\nSorry about the churn!",
+      "range": {
+        "startLine": 2678,
+        "startChar": 21,
+        "endLine": 2678,
+        "endChar": 40
+      },
+      "revId": "1ab96f0196c6fdac623fdaf7737b438884a0c349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7281a0_f1bf2bf8",
+        "filename": "src/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-28T13:46:14Z",
+      "side": 1,
+      "message": "As per comment above, let\u0027s remove this check.",
+      "range": {
+        "startLine": 647,
+        "startChar": 15,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "1ab96f0196c6fdac623fdaf7737b438884a0c349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5ada5c_49302cc2",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-28T13:46:14Z",
+      "side": 1,
+      "message": "Can we hide this logic in BytecodeArray or SourcePositionTableWithFrameCache? This seems rather specific to live in the serializer.",
+      "range": {
+        "startLine": 152,
+        "startChar": 22,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "1ab96f0196c6fdac623fdaf7737b438884a0c349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f6ac81_1a8edb82",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-28T13:46:14Z",
+      "side": 1,
+      "message": "Can we also execute the script and check the result? Make sure it is in the DisallowCompilation scope too.",
+      "range": {
+        "startLine": 2020,
+        "startChar": 36,
+        "endLine": 2020,
+        "endChar": 37
+      },
+      "revId": "1ab96f0196c6fdac623fdaf7737b438884a0c349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
