@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "861d97bb_0ec2ff5e",
+        "filename": "src/isolate.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-28T11:51:21Z",
+      "side": 1,
+      "message": "Please leave the TODO. The inconsistency could easily occur, e.g. if we have background compilation and a function currently has baseline-compiled code but gets updated to have TF-compiled code concurrently.",
+      "parentUuid": "8586c808_88d9a737",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "638776ec_61539b86",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 113
@@ -142,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "70f7b616_b459ed3a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-28T11:51:21Z",
+      "side": 1,
+      "message": "Because it just makes the code less robust and more confusing since it requires more of its environment. If behavior depends on flags, there should be a branch. Otherwise code should just do its (local) tasks.",
+      "parentUuid": "20c6b597_9338a078",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bc42252_ef13e378",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 113
@@ -174,6 +210,24 @@
       "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a24aa8c_4cfc022e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 113
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-28T11:51:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9c45948_408f84f6",
+      "revId": "df6991d3bba59b5bd946387ead5c16e6d11a74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
