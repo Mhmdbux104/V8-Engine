@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cdfa556_21d99091",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-11-28T20:09:38Z",
+      "side": 1,
+      "message": "Does arm64 also disallow PC for these?",
+      "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d807ec8f_e8c32d83",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-11-28T20:09:38Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize you could do this, cool!",
+      "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf8e02f_54127e70",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-11-28T20:09:38Z",
+      "side": 1,
+      "message": "Surprised this works... I assumed UseRegister means that it is killed at start so register allocator can reuse inside the instruction. Ah I see, you only use temp registers internally.",
+      "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
