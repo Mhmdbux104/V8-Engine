@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4488444_a79c9b97",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-28T18:05:34Z",
+      "side": 1,
+      "message": "It might be better to implement it the same way as everything else. One less thing to think about. It doesn\u0027t seem like much code would be duplicated.",
+      "parentUuid": "a537d1c2_f6a1166f",
+      "revId": "fb018d02ae6fb594af607df936661c41730c7d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34808ac8_6550b861",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-11-28T08:20:57Z",
       "side": 1,
       "message": "I only defined the output and ignored all inputs because I thought that S128Zero has zero inputs.\nPlease correct me if I misunderstood here.",
+      "revId": "fb018d02ae6fb594af607df936661c41730c7d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54579c8_41f82906",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-28T18:05:34Z",
+      "side": 1,
+      "message": "This is correct. Someone should fix the other implementations.",
+      "parentUuid": "34808ac8_6550b861",
       "revId": "fb018d02ae6fb594af607df936661c41730c7d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "fb018d02ae6fb594af607df936661c41730c7d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9dc276b_eff9747a",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-11-28T18:05:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aebda151_b301b9d1",
+      "revId": "fb018d02ae6fb594af607df936661c41730c7d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
