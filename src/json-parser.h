@@ -117,7 +117,7 @@ class JsonParser BASE_EMBEDDED {
 
   // Helper for ParseJsonObject. Parses the form "123": obj, which is recorded
   // as an element, not a property.
-  ParseElementResult ParseElement(Handle<JSObject> json_object);
+  ParseElementResult ParseElement();
 
   // Parses a JSON array literal (grammar production JSONArray). An array
   // literal is a square-bracketed and comma separated sequence (possibly empty)
@@ -143,8 +143,8 @@ class JsonParser BASE_EMBEDDED {
  private:
   Zone* zone() { return &zone_; }
 
-  void CommitStateToJsonObject(Handle<JSObject> json_object, Handle<Map> map,
-                               Vector<const Handle<Object>> properties);
+  Handle<JSObject> CommitStateToJsonObject(
+      Handle<Map> map, Vector<const Handle<Object>> properties);
 
   Handle<String> source_;
   int source_length_;
@@ -160,6 +160,7 @@ class JsonParser BASE_EMBEDDED {
 
   // Property handles are stored here inside ParseJsonObject.
   ZoneVector<Handle<Object>> properties_;
+  ZoneVector<std::pair<uint32_t, Handle<Object>>> object_elements_;
 };
 
 }  // namespace internal

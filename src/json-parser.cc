@@ -17,6 +17,9 @@
 #include "src/unicode-cache.h"
 #include "src/zone/zone-containers.h"
 
+// TODO(jbroman): This is a code smell.
+#include "src/objects/object-macros.h"
+
 namespace v8 {
 namespace internal {
 
@@ -144,7 +147,8 @@ JsonParser<seq_one_byte>::JsonParser(Isolate* isolate, Handle<String> source)
       object_constructor_(isolate_->native_context()->object_function(),
                           isolate_),
       position_(-1),
-      properties_(&zone_) {
+      properties_(&zone_),
+      object_elements_(&zone_) {
   source_ = String::Flatten(source_);
   pretenure_ = (source_length_ >= kPretenureTreshold) ? TENURED : NOT_TENURED;
 
@@ -323,8 +327,7 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonValue() {
 }
 
 template <bool seq_one_byte>
-ParseElementResult JsonParser<seq_one_byte>::ParseElement(
-    Handle<JSObject> json_object) {
+ParseElementResult JsonParser<seq_one_byte>::ParseElement() {
   uint32_t index = 0;
   // Maybe an array index, try to parse it.
   if (c0_ == '0') {
@@ -347,8 +350,7 @@ ParseElementResult JsonParser<seq_one_byte>::ParseElement(
       AdvanceSkipWhitespace();
       Handle<Object> value = ParseJsonValue();
       if (!value.is_null()) {
-        JSObject::SetOwnElementIgnoreAttributes(json_object, index, value, NONE)
-            .Assert();
+        object_elements_.emplace_back(index, value);
         return kElementFound;
       } else {
         return kNullHandle;
@@ -362,11 +364,12 @@ ParseElementResult JsonParser<seq_one_byte>::ParseElement(
 template <bool seq_one_byte>
 Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
   HandleScope scope(isolate());
-  Handle<JSObject> json_object =
-      factory()->NewJSObject(object_constructor(), pretenure_);
-  Handle<Map> map(json_object->map());
+  Handle<Map> map(object_constructor()->initial_map());
+  Handle<JSObject> json_object;
   int descriptor = 0;
   VectorSegment<ZoneVector<Handle<Object>>> properties(&properties_);
+  VectorSegment<ZoneVector<std::pair<uint32_t, Handle<Object>>>>
+      object_elements(&object_elements_);
   DCHECK_EQ(c0_, '{');
 
   bool transitioning = true;
@@ -380,7 +383,7 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
       Advance();
 
       if (IsDecimalDigit(c0_)) {
-        ParseElementResult element_result = ParseElement(json_object);
+        ParseElementResult element_result = ParseElement();
         if (element_result == kNullHandle) return Handle<Object>::null();
         if (element_result == kElementFound) continue;
       }
@@ -457,7 +460,7 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
       DCHECK(!transitioning);
 
       // Commit the intermediate state to the object and stop transitioning.
-      CommitStateToJsonObject(json_object, map, properties.GetVector());
+      json_object = CommitStateToJsonObject(map, properties.GetVector());
 
       JSObject::DefinePropertyOrElementIgnoreAttributes(json_object, key, value)
           .Check();
@@ -465,7 +468,7 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
 
     // If we transitioned until the very end, transition the map now.
     if (transitioning) {
-      CommitStateToJsonObject(json_object, map, properties.GetVector());
+      json_object = CommitStateToJsonObject(map, properties.GetVector());
     } else {
       while (MatchSkipWhiteSpace(',')) {
         HandleScope local_scope(isolate());
@@ -475,7 +478,7 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
         Advance();
 
         if (IsDecimalDigit(c0_)) {
-          ParseElementResult element_result = ParseElement(json_object);
+          ParseElementResult element_result = ParseElement();
           if (element_result == kNullHandle) return Handle<Object>::null();
           if (element_result == kElementFound) continue;
         }
@@ -506,24 +509,105 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
       return ReportUnexpectedCharacter();
     }
   }
+
+  // The object may not yet be allocated if there are no properties.
+  if (json_object.is_null()) {
+    json_object = factory()->NewJSObjectFromMap(map, pretenure_);
+  }
+
+  for (const auto& pair : object_elements.GetVector()) {
+    JSObject::SetOwnElementIgnoreAttributes(json_object, pair.first,
+                                            pair.second, NONE)
+        .Assert();
+  }
+
   AdvanceSkipWhitespace();
   return scope.CloseAndEscape(json_object);
 }
 
 template <bool seq_one_byte>
-void JsonParser<seq_one_byte>::CommitStateToJsonObject(
-    Handle<JSObject> json_object, Handle<Map> map,
-    Vector<const Handle<Object>> properties) {
-  JSObject::AllocateStorageForMap(json_object, map);
-  DCHECK(!json_object->map()->is_dictionary_map());
+Handle<JSObject> JsonParser<seq_one_byte>::CommitStateToJsonObject(
+    Handle<Map> map, Vector<const Handle<Object>> properties) {
+  int number_of_fields = map->NumberOfOwnDescriptors();
+  int inobject = map->GetInObjectProperties();
+  int first_inobject_offset = map->GetInObjectPropertyOffset(0);
+  int unused = map->UnusedPropertyFields();
+  int total_size = number_of_fields + unused;
+  int external = total_size - inobject;
 
-  DisallowHeapAllocation no_gc;
-  DescriptorArray* descriptors = json_object->map()->instance_descriptors();
-  for (int i = 0; i < properties.length(); i++) {
-    Handle<Object> value = properties[i];
-    // Initializing store.
-    json_object->WriteToField(i, descriptors->GetDetails(i), *value);
+  // Create the property array, if needed, before the object, so that we don't
+  // have a JSObject in a weird state if GC happens during NewPropertyArray.
+  Handle<PropertyArray> property_array;
+  if (external > 0) {
+    property_array = factory()->NewPropertyArray(external, pretenure_);
   }
+
+  Handle<JSObject> json_object = factory()->NewJSObjectFromMap(map, pretenure_);
+  DCHECK(!json_object->map()->is_dictionary_map());
+  if (!property_array.is_null()) {
+    json_object->SetProperties(*property_array);
+  }
+
+  ZoneVector<std::pair<FieldIndex, uint64_t>> boxed_doubles(zone());
+  {
+    DisallowHeapAllocation no_gc;
+    JSObject* obj = *json_object;
+    Map* map_raw = *map;
+    DescriptorArray* descriptors = map_raw->instance_descriptors();
+    for (int i = 0; i < properties.length(); i++) {
+      Object* value = *properties[i];
+      PropertyDetails details = descriptors->GetDetails(i);
+      DCHECK_EQ(details.location(), kField);
+      if (details.representation().IsDouble()) {
+        uint64_t bits;
+        if (value->IsSmi()) {
+          bits = bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
+        } else {
+          DCHECK(value->IsHeapNumber());
+          bits = HeapNumber::cast(value)->value_as_bits();
+        }
+
+        int property_index = details.field_index();
+        FieldIndex index =
+            property_index < inobject
+                ? FieldIndex(
+                      true,
+                      first_inobject_offset + property_index * kPointerSize,
+                      FieldIndex::kDouble, inobject, first_inobject_offset)
+                : FieldIndex(false,
+                             FixedArray::kHeaderSize +
+                                 (property_index - inobject) * kPointerSize,
+                             FieldIndex::kDouble, inobject,
+                             FixedArray::kHeaderSize);
+
+        if (map_raw->IsUnboxedDoubleField(index)) {
+          obj->RawFastDoublePropertyAsBitsAtPut(index, bits);
+        } else {
+          boxed_doubles.emplace_back(index, bits);
+        }
+      } else {
+        // This is RawFastPropertyAt, inlined.
+        int property_index = details.field_index();
+        if (property_index < inobject) {
+          int offset = first_inobject_offset + property_index * kPointerSize;
+          WRITE_FIELD(obj, offset, value);
+          WRITE_BARRIER(isolate()->heap(), obj, offset, value);
+        } else {
+          property_array->set(property_index - inobject, value);
+        }
+      }
+    }
+  }
+
+  // These require allocation, so they cannot be done in the no-GC loop above.
+  for (const auto& boxed_double : boxed_doubles) {
+    const FieldIndex& index = boxed_double.first;
+    uint64_t bits = boxed_double.second;
+    json_object->FastPropertyAtPut(
+        index, *factory()->NewHeapNumberFromBits(bits, MUTABLE, pretenure_));
+  }
+
+  return json_object;
 }
 
 class ElementKindLattice {

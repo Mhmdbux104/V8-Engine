@@ -75,7 +75,7 @@ class FieldIndex final {
   }
   bool operator!=(FieldIndex const& other) const { return !(*this == other); }
 
- private:
+  // TODO(jbroman): Restore privacy.
   FieldIndex(bool is_inobject, int offset, Encoding encoding,
              int inobject_properties, int first_inobject_property_offset,
              bool is_hidden = false) {
@@ -88,6 +88,7 @@ class FieldIndex final {
                  InObjectPropertyBits::encode(inobject_properties);
   }
 
+ private:
   static Encoding FieldEncoding(Representation representation) {
     switch (representation.kind()) {
       case Representation::kNone:
