@@ -298,6 +298,11 @@ class ErrorUtils : public AllStatic {
   T(CircularStructure, "Converting circular structure to JSON")                \
   T(ConstructAbstractClass, "Abstract class % not directly constructable")     \
   T(ConstAssign, "Assignment to constant variable.")                           \
+  T(ConstructorClassField, "Classes may not have a field named constructor")   \
+  T(StaticConstructorClassField,                                               \
+    "Classes may not have static field named constructor")                     \
+  T(StaticPrototypeClassField,                                                 \
+    "Classes may not have static field named prototype")                       \
   T(ConstructorNonCallable,                                                    \
     "Class constructor % cannot be invoked without 'new'")                     \
   T(ConstructorNotFunction, "Constructor % requires 'new'")                    \
