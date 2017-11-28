@@ -107,11 +107,14 @@ TEST(PreParserScopeAnalysis) {
     Inner(const char* p, const char* s, SkipTests skip, Bailout bailout)
         : params(p), source(s), skip(skip), bailout(bailout) {}
 
+    Inner(const char* s, std::function<void()> p) : source(s), preface(p) {}
+
     const char* params = "";
     const char* source;
     SkipTests skip = DONT_SKIP;
     PreciseMaybeAssigned precise_maybe_assigned = PreciseMaybeAssigned::YES;
     Bailout bailout = Bailout::NO;
+    std::function<void()> preface = nullptr;
   } inners[] = {
       // Simple cases
       {"var1;"},
@@ -650,6 +653,13 @@ TEST(PreParserScopeAnalysis) {
       {"class MyClass extends MyBase { static m() { var var1 = 11; } }"},
       {"class MyClass extends MyBase { static m() { var var1; function foo() { "
        "var1 = 11; } } }"},
+
+      {"class X { ['bar'] = 1; }; new X;",
+       [] { i::FLAG_harmony_public_fields = true; }},
+      {"class X { static ['foo'] = 2; }; new X;",
+       [] { i::FLAG_harmony_public_fields = true; }},
+      {"class X { ['bar'] = 1; static ['foo'] = 2; }; new X;",
+       [] { i::FLAG_harmony_public_fields = true; }},
   };
 
   for (unsigned outer_ix = 0; outer_ix < arraysize(outers); ++outer_ix) {
@@ -672,6 +682,10 @@ TEST(PreParserScopeAnalysis) {
       int params_len = Utf8LengthHelper(inners[inner_ix].params);
       int source_len = Utf8LengthHelper(inners[inner_ix].source);
       int len = code_len + params_len + source_len;
+
+      if (inners[inner_ix].preface != nullptr) {
+        inners[inner_ix].preface();
+      }
 
       i::ScopedVector<char> program(len + 1);
       i::SNPrintF(program, code, inners[inner_ix].params,
