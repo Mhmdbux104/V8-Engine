@@ -1521,11 +1521,14 @@ class ThreadImpl {
 
   template <typename type>
   bool ExtractAtomicBinOpParams(Decoder* decoder, InterpreterCode* code,
-                                Address& address, pc_t pc, type& val,
-                                int& len) {
+                                WasmOpcode opcode, Address& address, pc_t pc,
+                                std::vector<type>& vals, int& len) {
     MemoryAccessOperand<Decoder::kNoValidate> operand(decoder, code->at(pc + 1),
                                                       sizeof(type));
-    val = Pop().to<uint32_t>();
+    FunctionSig* sig = WasmOpcodes::Signature(opcode);
+    int param_count = static_cast<int>(sig->parameter_count());
+    // vals.reserve(param_count);
+    for (int i = param_count; i < 0; --i) vals[i] = Pop().to<uint32_t>();
     uint32_t index = Pop().to<uint32_t>();
     if (!BoundsCheck<type>(wasm_context_->mem_size, operand.offset, index)) {
       DoTrap(kTrapMemOutOfBounds, pc);
@@ -1544,34 +1547,38 @@ class ThreadImpl {
 // recent gcc version. The gcc bots (Android ARM, linux) currently use
 // gcc 4.8, in which atomics are insufficiently supported, also Bug#58016
 // (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=58016)
+/*
 #if __GNUG__ && __GNUC__ < 5
-#define ATOMIC_BINOP_CASE(name, type, operation)                              \
-  case kExpr##name: {                                                         \
-    type val;                                                                 \
-    Address addr;                                                             \
-    if (!ExtractAtomicBinOpParams<type>(decoder, code, addr, pc, val, len)) { \
-      return false;                                                           \
-    }                                                                         \
-    result = WasmValue(                                                       \
-        __##operation(reinterpret_cast<type*>(addr), val, __ATOMIC_SEQ_CST)); \
-    break;                                                                    \
-  }
-#else
 #define ATOMIC_BINOP_CASE(name, type, operation)                               \
   case kExpr##name: {                                                          \
-    type val;                                                                  \
+    std::vector<type> vals;                                                    \
     Address addr;                                                              \
-    if (!ExtractAtomicBinOpParams<type>(decoder, code, addr, pc, val, len)) {  \
+    if (!ExtractAtomicBinOpParams<type>(decoder, code, opcode, addr, pc, vals, \
+                                        len)) {                                \
+      return false;                                                            \
+    }                                                                          \
+    result = WasmValue(__##operation(reinterpret_cast<type*>(addr), vals[0],   \
+                                     __ATOMIC_SEQ_CST));                       \
+    break;                                                                     \
+  }
+#else
+*/
+#define ATOMIC_BINOP_CASE(name, type, operation)                               \
+  case kExpr##name: {                                                          \
+    std::vector<type> vals;                                                    \
+    Address addr;                                                              \
+    if (!ExtractAtomicBinOpParams<type>(decoder, code, opcode, addr, pc, vals, \
+                                        len)) {                                \
       return false;                                                            \
     }                                                                          \
     static_assert(sizeof(std::atomic<std::type>) == sizeof(type),              \
                   "Size mismatch for types std::atomic<std::" #type            \
                   ">, and " #type);                                            \
-    result = WasmValue(                                                        \
-        std::operation(reinterpret_cast<std::atomic<std::type>*>(addr), val)); \
+    result = WasmValue(std::operation(                                         \
+        reinterpret_cast<std::atomic<std::type>*>(addr), vals[0]));            \
     break;                                                                     \
   }
-#endif
+      // #endif
       ATOMIC_BINOP_CASE(I32AtomicAdd, uint32_t, atomic_fetch_add);
       ATOMIC_BINOP_CASE(I32AtomicAdd8U, uint8_t, atomic_fetch_add);
       ATOMIC_BINOP_CASE(I32AtomicAdd16U, uint16_t, atomic_fetch_add);
@@ -1587,15 +1594,16 @@ class ThreadImpl {
       ATOMIC_BINOP_CASE(I32AtomicXor, uint32_t, atomic_fetch_xor);
       ATOMIC_BINOP_CASE(I32AtomicXor8U, uint8_t, atomic_fetch_xor);
       ATOMIC_BINOP_CASE(I32AtomicXor16U, uint16_t, atomic_fetch_xor);
-#if __GNUG__ && __GNUC__ < 5
-      ATOMIC_BINOP_CASE(I32AtomicExchange, uint32_t, atomic_exchange_n);
-      ATOMIC_BINOP_CASE(I32AtomicExchange8U, uint8_t, atomic_exchange_n);
-      ATOMIC_BINOP_CASE(I32AtomicExchange16U, uint16_t, atomic_exchange_n);
-#else
+      // #if __GNUG__ && __GNUC__ < 5
+      //      ATOMIC_BINOP_CASE(I32AtomicExchange, uint32_t, atomic_exchange_n);
+      //      ATOMIC_BINOP_CASE(I32AtomicExchange8U, uint8_t,
+      //      atomic_exchange_n); ATOMIC_BINOP_CASE(I32AtomicExchange16U,
+      //      uint16_t, atomic_exchange_n);
+      // #else
       ATOMIC_BINOP_CASE(I32AtomicExchange, uint32_t, atomic_exchange);
       ATOMIC_BINOP_CASE(I32AtomicExchange8U, uint8_t, atomic_exchange);
       ATOMIC_BINOP_CASE(I32AtomicExchange16U, uint16_t, atomic_exchange);
-#endif
+// #endif
 #undef ATOMIC_BINOP_CASE
       default:
         return false;
