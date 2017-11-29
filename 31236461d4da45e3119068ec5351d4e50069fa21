@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13e805ff_af65c125",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-29T14:11:16Z",
+      "side": 1,
+      "message": "Then we\u0027d have to emit code to calculate source_byte_length in both branches below. Not sure what an earlier branch would improve, except maybe reduce register pressure during the intermediate calculations?",
+      "parentUuid": "6099bec7_bfd23d03",
+      "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1bf9e75_0380a8ca",
         "filename": "src/runtime/runtime-typedarray.cc",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "56a1d443_a877a8d4",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-29T14:11:16Z",
+      "side": 1,
+      "message": "FYI this and the CHECK below were adapted from ElementsAccessor::CopyElementsFromTypedArray. There\u0027s actually another bug here in that JSTypedArray::length returns a Smi :) Fixed in https://crrev.com/c/796611.",
+      "parentUuid": "e1bf9e75_0380a8ca",
+      "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f72bf1ad_65274a5e",
         "filename": "src/runtime/runtime-typedarray.cc",
         "patchSetId": 9
@@ -50,6 +86,24 @@
       "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e4cc54_a1bde42d",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-29T14:11:16Z",
+      "side": 1,
+      "message": "Kept this one as-is to stay consistent with ElementsAccessor. We *could* rewrite the DCHECKs to be overflow-safe, but I think we\u0027d lose too much on readability there: \n\n  // What does it mean to compare target\u0027s byte length against source\u0027s ptr?\n  CHECK_LE(target_byte_length, source_data); \n  CHECK_GT(target_data, source_data - target_byte_length);\n\nIn practice, this won\u0027t overflow since both target and source must have a valid backing store.",
+      "parentUuid": "f72bf1ad_65274a5e",
+      "revId": "31236461d4da45e3119068ec5351d4e50069fa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
