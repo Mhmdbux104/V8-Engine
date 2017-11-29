@@ -323,7 +323,8 @@ class JsonTestProgressIndicator(ProgressIndicator):
         "command": test.cmd.to_string(relative=True),
         "duration": test.duration,
         "marked_slow": statusfile.IsSlow(
-          test.suite.GetStatusFileOutcomes(test)),
+          test.suite.GetStatusFileOutcomes(test.suite.CommonTestName(test),
+                                           test.variant)),
       } for test in timed_tests[:20]
     ]
 

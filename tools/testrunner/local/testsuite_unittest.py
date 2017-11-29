@@ -39,7 +39,8 @@ class TestSuiteTest(unittest.TestCase):
         [TestCase(suite, 'baz/bar')],
         suite.tests,
     )
-    outcomes = suite.GetStatusFileOutcomes(suite.tests[0])
+    outcomes = suite.GetStatusFileOutcomes(suite.CommonTestName(suite.tests[0]),
+                                           suite.tests[0].variant)
     self.assertEquals(set(['PASS', 'FAIL', 'SLOW']), outcomes)
 
   def test_filter_testcases_by_status_second_pass(self):
@@ -89,11 +90,13 @@ class TestSuiteTest(unittest.TestCase):
 
     self.assertEquals(
         set(['PREV', 'PASS', 'SLOW']),
-        suite.GetStatusFileOutcomes(suite.tests[0]),
+        suite.GetStatusFileOutcomes(suite.CommonTestName(suite.tests[0]),
+                                    suite.tests[0].variant),
     )
     self.assertEquals(
         set(['PREV', 'PASS', 'FAIL', 'SLOW']),
-        suite.GetStatusFileOutcomes(suite.tests[1]),
+        suite.GetStatusFileOutcomes(suite.CommonTestName(suite.tests[1]),
+                                    suite.tests[1].variant),
     )
 
   def test_fail_ok_outcome(self):
