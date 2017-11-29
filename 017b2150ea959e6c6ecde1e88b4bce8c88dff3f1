@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67ebb87d_59819115",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-29T10:48:19Z",
+      "side": 1,
+      "message": "This isn\u0027t true for subclasses, as your tests demonstrate. Please clarify the description.",
+      "revId": "017b2150ea959e6c6ecde1e88b4bce8c88dff3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
