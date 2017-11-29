@@ -290,6 +290,30 @@
     },
     {
       "key": {
+        "uuid": "239aeb77_619b4e3e",
+        "filename": "src/code-stubs.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-11-29T16:08:28Z",
+      "side": 1,
+      "message": "Are they different concerns? Does \"construct\" vs \"call\" make any sense in a \"run microtasks\" scenario? It seems to me that this will lead to more verbose code (asserting that the stack frame type is never \"CONSTRUCT_ENTRY\" when the microtask mode is something else), which makes it a bit harder to read, without necessarily adding much.\n\nI\u0027ll do it if that\u0027s preferred, though.",
+      "parentUuid": "9ecec33c_67b62799",
+      "range": {
+        "startLine": 792,
+        "startChar": 2,
+        "endLine": 792,
+        "endChar": 52
+      },
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54063ccb_f20137bf",
         "filename": "src/isolate.cc",
         "patchSetId": 22
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "Ping. Can we use a separate flag instead of using the target here as described above?",
       "parentUuid": "54063ccb_f20137bf",
+      "range": {
+        "startLine": 3543,
+        "startChar": 12,
+        "endLine": 3543,
+        "endChar": 26
+      },
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7d6419_f3d051b4",
+        "filename": "src/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-11-29T16:08:28Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "a3c4e7f1_848d10b3",
       "range": {
         "startLine": 3543,
         "startChar": 12,
