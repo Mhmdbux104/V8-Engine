@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2a7f3ed3_752ba1e6",
+        "filename": "src/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-11-29T11:47:27Z",
+      "side": 1,
+      "message": "Arm64 doesn\u0027t treat the PC as a general purpose register, so there\u0027s no way to express it here.",
+      "parentUuid": "9cdfa556_21d99091",
+      "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d807ec8f_e8c32d83",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "85027ee7_f7b50ffd",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-11-29T11:47:27Z",
+      "side": 1,
+      "message": "This is an Arm64 feature. It\u0027s a bit more awkward for 32-bit Arm, as there are no extend modifiers for arithmetic instructions, only shifts.",
+      "parentUuid": "d807ec8f_e8c32d83",
+      "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bf8e02f_54127e70",
         "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9651393d_c2a1d842",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-11-29T11:47:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8bf8e02f_54127e70",
+      "revId": "a1b926b3d0ec1519e1631cea8df4b67288c48c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
