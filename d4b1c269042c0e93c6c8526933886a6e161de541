@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d884ade_7e4302b7",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-29T23:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78671a2e_2ae21a41",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edf18b31_024ddb53",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62526257_67fbe7d8",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-29T23:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edf18b31_024ddb53",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ce607395_7e4c0644",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-29T23:32:19Z",
+      "side": 1,
+      "message": "Sure.  After reviewing this CL, let\u0027s not submit to CQ until we have a similar CL for Blink to ignore repeated console.time events on that side.",
+      "parentUuid": "2fbe5b25_97940e89",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e554af9_6ebcc849",
         "filename": "test/inspector/runtime/console-time-repeat.js",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8119459_4557ddc1",
+        "filename": "test/inspector/runtime/console-time-repeat.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-29T23:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e554af9_6ebcc849",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
