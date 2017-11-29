@@ -764,6 +764,7 @@ class Map : public HeapObject {
   // Bit positions for bit field 2
   static const int kIsExtensible = 0;
   // Bit 1 is free.
+  static const int kIsPrototype = 2;
   class IsPrototypeMapBits : public BitField<bool, 2, 1> {};
   class ElementsKindBits : public BitField<ElementsKind, 3, 5> {};
 

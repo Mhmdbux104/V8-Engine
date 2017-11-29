@@ -84,6 +84,7 @@ LookupIterator LookupIterator::ForTransitionHandler(
   PropertyDetails details = PropertyDetails::Empty();
   bool has_property;
   if (transition_map->is_dictionary_map()) {
+    // This is dead code.
     details = PropertyDetails(kData, NONE, PropertyCellType::kNoCell);
     has_property = false;
   } else {
