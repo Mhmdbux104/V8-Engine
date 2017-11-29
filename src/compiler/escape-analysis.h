@@ -20,6 +20,68 @@ class CommonOperatorBuilder;
 class VariableTracker;
 class EscapeAnalysisTracker;
 
+template <class T>
+std::string AsString(const T& x) {
+  std::stringstream stream;
+  stream << x;
+  return stream.str();
+}
+
+template <>
+inline std::string AsString<Node*>(Node* const& node) {
+  std::stringstream stream;
+  stream << node->op()->mnemonic() << "#" << node->id();
+  return stream.str();
+}
+
+template <class T>
+class Sidetable {
+ public:
+  explicit Sidetable(Zone* zone) : map_(zone), default_value_() {}
+  typename ZoneVector<T>::reference operator[](const Node* node) {
+    NodeId id = node->id();
+    if (id >= map_.size()) {
+      map_.resize(id + 1);
+    }
+    return map_[id];
+  }
+  const T& operator[](const Node* node) const {
+    NodeId id = node->id();
+    if (id >= map_.size()) {
+      return default_value_;
+    }
+    return map_[id];
+  }
+
+ private:
+  ZoneVector<T> map_;
+  T default_value_;
+};
+
+template <class T>
+class SparseSidetable {
+ public:
+  explicit SparseSidetable(Zone* zone, T def_value = T())
+      : def_value_(std::move(def_value)), map_(zone) {}
+  void Set(const Node* node, T value) {
+    auto iter = map_.find(node->id());
+    if (iter != map_.end()) {
+      iter->second = std::move(value);
+    } else if (value != def_value_) {
+      map_.insert(iter, std::make_pair(node->id(), std::move(value)));
+    }
+  }
+  const T& Get(const Node* node) const {
+    auto iter = map_.find(node->id());
+    return iter != map_.end() ? iter->second : def_value_;
+  }
+  const T& Default() const { return def_value_; }
+
+ private:
+  T def_value_;
+  ZoneUnorderedMap<NodeId, T> map_;
+};
+
 // {EffectGraphReducer} reduces up to a fixed point. It distinguishes changes to
 // the effect output of a node from changes to the value output to reduce the
 // number of revisitations.
@@ -48,27 +110,39 @@ class EffectGraphReducer {
   // Add a new root node to start reduction from. This is useful if the reducer
   // adds nodes that are not yet reachable, but should already be considered
   // part of the graph.
+  template <typename... Args>
+  Node* NewNode(Args&&... args) {
+    Node* node = graph_->NewNode(std::forward<Args>(args)...);
+    AddRoot(node);
+    return node;
+  }
+
+  bool Complete() {
+    return stack_.empty() && revisit_.empty() && revisit_phis_.empty();
+  }
+
+ private:
   void AddRoot(Node* node) {
     DCHECK_EQ(State::kUnvisited, state_.Get(node));
     state_.Set(node, State::kRevisit);
     revisit_.push(node);
   }
 
-  bool Complete() { return stack_.empty() && revisit_.empty(); }
-
- private:
   struct NodeState {
     Node* node;
     int input_index;
   };
   void ReduceFrom(Node* node);
+  bool HasReducedInputs(Node* node);
   enum class State : uint8_t { kUnvisited = 0, kRevisit, kOnStack, kVisited };
   const uint8_t kNumStates = static_cast<uint8_t>(State::kVisited) + 1;
   Graph* graph_;
   NodeMarker<State> state_;
   ZoneStack<Node*> revisit_;
+  ZoneStack<Node*> revisit_phis_;
   ZoneStack<NodeState> stack_;
   std::function<void(Node*, Reduction*)> reduce_;
+  Sidetable<bool> reduced_once_;
 };
 
 // A variable is an abstract storage location, which is lowered to SSA values
@@ -96,30 +170,13 @@ class Variable {
   friend class VariableTracker;
 };
 
-// An object that can track the nodes in the graph whose current reduction
-// depends on the value of the object.
-class Dependable : public ZoneObject {
- public:
-  explicit Dependable(Zone* zone) : dependants_(zone) {}
-  void AddDependency(Node* node) { dependants_.push_back(node); }
-  void RevisitDependants(EffectGraphReducer* reducer) {
-    for (Node* node : dependants_) {
-      reducer->Revisit(node);
-    }
-    dependants_.clear();
-  }
-
- private:
-  ZoneVector<Node*> dependants_;
-};
-
 // A virtual object represents an allocation site and tracks the Variables
 // associated with its fields as well as its global escape status.
-class VirtualObject : public Dependable {
+class VirtualObject : public ZoneObject {
  public:
   typedef uint32_t Id;
   typedef ZoneVector<Variable>::const_iterator const_iterator;
-  VirtualObject(VariableTracker* var_states, Id id, int size);
+  VirtualObject(VariableTracker* var_states, Node* allocation, Id id, int size);
   Maybe<Variable> FieldAt(int offset) const {
     if (offset % kPointerSize != 0) {
       // We do not support fields that are not word-aligned. Bail out by
@@ -128,7 +185,6 @@ class VirtualObject : public Dependable {
       DCHECK_EQ(Name::kHashFieldOffset, offset);
       return Nothing<Variable>();
     }
-    CHECK(!HasEscaped());
     if (offset >= size()) {
       // TODO(tebbi): Reading out-of-bounds can only happen in unreachable
       // code. In this case, we have to mark the object as escaping to avoid
@@ -140,17 +196,125 @@ class VirtualObject : public Dependable {
   }
   Id id() const { return id_; }
   int size() const { return static_cast<int>(kPointerSize * fields_.size()); }
-  // Escaped might mean that the object escaped to untracked memory or that it
-  // is used in an operation that requires materialization.
-  void SetEscaped() { escaped_ = true; }
-  bool HasEscaped() const { return escaped_; }
   const_iterator begin() const { return fields_.begin(); }
   const_iterator end() const { return fields_.end(); }
+  Node* allocation() const { return allocation_; }
+
+  enum class MaterializationRequirement {
+    kNone,
+    kAlwaysDematerialized,
+    kPartiallyMaterialized
+  };
+
+  bool RequireAlwaysDematerialized() {
+    if (requirement_ == MaterializationRequirement::kNone ||
+        requirement_ == MaterializationRequirement::kAlwaysDematerialized) {
+      requirement_ = MaterializationRequirement::kAlwaysDematerialized;
+      return true;
+    }
+    return false;
+  }
+
+  bool RequirePartiallyMaterialized() {
+    if (requirement_ == MaterializationRequirement::kNone ||
+        requirement_ == MaterializationRequirement::kPartiallyMaterialized) {
+      requirement_ = MaterializationRequirement::kPartiallyMaterialized;
+      return true;
+    }
+    return false;
+  }
 
  private:
-  bool escaped_ = false;
-  Id id_;
-  ZoneVector<Variable> fields_;
+  Node* const allocation_;
+  Id const id_;
+  ZoneVector<Variable> const fields_;
+  MaterializationRequirement requirement_ = MaterializationRequirement::kNone;
+};
+
+struct FieldState {
+  static FieldState Undetermined() { return FieldState(); }
+  FieldState() : node(nullptr), machine_type(MachineType::None()) {}
+  FieldState(Node* n, MachineType m) : node(n), machine_type(m) {}
+  explicit operator bool() { return node != nullptr; }
+  bool operator!=(const FieldState& other) const {
+    return node != other.node || machine_type != other.machine_type;
+  }
+  Node* node;
+  MachineType machine_type;
+};
+
+// Lattice of materialization state.
+class Materialization {
+ public:
+  Materialization() : Materialization(State::kInaccessible, nullptr) {}
+  static Materialization Inaccessible() {
+    return Materialization(State::kInaccessible, nullptr);
+  }
+  static Materialization Undetermined() {
+    return Materialization(State::kUndetermined, nullptr);
+  }
+  static Materialization Dematerialized() {
+    return Materialization(State::kDematerialized, nullptr);
+  }
+  static Materialization Materialized(Node* location) {
+    return Materialization(State::kMaterialized, location);
+  }
+  bool operator==(const Materialization& other) const {
+    return state_ == other.state_ && location_ == other.location_;
+  }
+  bool operator!=(const Materialization& other) const {
+    return !(*this == other);
+  }
+  bool IsMaterialized(Node** location = nullptr) const {
+    if (state_ == State::kMaterialized) {
+      if (location) *location = location_;
+      return true;
+    }
+    return false;
+  }
+  friend size_t hash_value(const Materialization& m) {
+    return base::hash_combine(m.state_, m.location_);
+  }
+  Materialization Merge(const Materialization& other, Node* at) const {
+    if (state_ == kMaterialized && other.state_ == kMaterialized)
+      return Materialized(at);
+    if (*this == other) return *this;
+    if (kDematerialized <= std::min(state_, other.state_) &&
+        std::max(state_, other.state_) <= kMaterialized) {
+      return Materialized(at);
+    }
+    if (state_ < other.state_) return other;
+    if (state_ > other.state_) return *this;
+    UNREACHABLE();
+  }
+  Materialization MergeBackedge(Materialization other, Node* at) const {
+    if (state_ == State::kMaterialized || state_ == State::kInaccessible)
+      return *this;
+    if (other.state_ == State::kInaccessible)
+      other = Materialization::Undetermined();
+    return Merge(other, at);
+  }
+  friend std::ostream& operator<<(std::ostream& out, Materialization m) {
+    switch (m.state_) {
+      case State::kUndetermined:
+        return out << "Undetermined";
+      case State::kDematerialized:
+        return out << "Dematerialized";
+      case State::kInaccessible:
+        return out << "Inaccessible";
+      case State::kMaterialized:
+        return out << "Materialized(" << m.location_->op()->mnemonic() << "#"
+                   << m.location_->id() << ")";
+    }
+  }
+
+ private:
+  enum State { kUndetermined, kDematerialized, kMaterialized, kInaccessible };
+  Materialization(State state, Node* location)
+      : state_(state), location_(location) {}
+
+  State state_;
+  Node* location_;
 };
 
 class EscapeAnalysisResult {
@@ -158,13 +322,17 @@ class EscapeAnalysisResult {
   explicit EscapeAnalysisResult(EscapeAnalysisTracker* tracker)
       : tracker_(tracker) {}
 
-  const VirtualObject* GetVirtualObject(Node* node);
-  Node* GetVirtualObjectField(const VirtualObject* vobject, int field,
-                              Node* effect);
+  VirtualObject* GetVirtualObject(Node* node);
+  FieldState GetVirtualObjectField(VirtualObject* vobject, int offset,
+                                   Node* effect);
   Node* GetReplacementOf(Node* node);
+  Materialization MaterializationOf(VirtualObject* vobject, Node* location);
+  std::vector<VirtualObject*> MaterializedOnEffectEdge(Node* effect_node,
+                                                       int effect_input);
+  Node* OriginalEffectInput(Node* node, int effect_input);
 
  private:
-  EscapeAnalysisTracker* tracker_;
+  const EscapeAnalysisTracker* tracker_;
 };
 
 class V8_EXPORT_PRIVATE EscapeAnalysis final

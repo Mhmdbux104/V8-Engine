@@ -357,7 +357,8 @@ ZoneVector<MachineType> const* MachineTypesOf(Operator const* op) {
   V(LoopExitEffect, Operator::kNoThrow, 0, 1, 1, 0, 1, 0)                     \
   V(Checkpoint, Operator::kKontrol, 0, 1, 1, 0, 1, 0)                         \
   V(FinishRegion, Operator::kKontrol, 1, 1, 0, 1, 1, 0)                       \
-  V(Retain, Operator::kKontrol, 1, 1, 0, 0, 1, 0)
+  V(Retain, Operator::kKontrol, 1, 1, 0, 0, 1, 0)                             \
+  V(ForceMaterialization, Operator::kKontrol, 1, 1, 1, 1, 1, 0)
 
 #define CACHED_RETURN_LIST(V) \
   V(1)                        \

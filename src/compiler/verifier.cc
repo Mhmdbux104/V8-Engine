@@ -127,6 +127,8 @@ void Verifier::Visitor::Check(Node* node) {
         effect_edges++;
       }
     }
+    if (effect_edges == 0)
+      PrintF("node: %s#%i\n", node->op()->mnemonic(), node->id());
     DCHECK_GT(effect_edges, 0);
   }
 
@@ -535,6 +537,9 @@ void Verifier::Visitor::Check(Node* node) {
     case IrOpcode::kTypedObjectState:
       // TODO(jarin): what are the constraints on these?
       break;
+    case IrOpcode::kForceMaterialization:
+      // ForceMaterialization is only used internally for escape analysis.
+      UNREACHABLE();
     case IrOpcode::kCall:
     case IrOpcode::kCallWithCallerSavedRegisters:
       // TODO(rossberg): what are the constraints on these?

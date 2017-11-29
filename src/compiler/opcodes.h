@@ -74,7 +74,8 @@
   V(Projection)                   \
   V(Retain)                       \
   V(MapGuard)                     \
-  V(TypeGuard)
+  V(TypeGuard)                    \
+  V(ForceMaterialization)
 
 #define COMMON_OP_LIST(V) \
   CONSTANT_OP_LIST(V)     \

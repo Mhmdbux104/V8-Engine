@@ -137,6 +137,10 @@ V8_INLINE size_t hash_value(std::pair<T1, T2> const& v) {
   return hash_combine(v.first, v.second);
 }
 
+template <typename T1, typename T2, typename T3>
+V8_INLINE size_t hash_value(std::tuple<T1, T2, T3> const& v) {
+  return hash_combine(std::get<0>(v), std::get<1>(v), std::get<2>(v));
+}
 
 template <typename T>
 struct hash : public std::unary_function<T, size_t> {

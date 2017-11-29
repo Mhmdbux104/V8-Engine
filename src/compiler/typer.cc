@@ -847,9 +847,9 @@ Type* Typer::Visitor::TypeBeginRegion(Node* node) {
   UNREACHABLE();
 }
 
-
 Type* Typer::Visitor::TypeFinishRegion(Node* node) { return Operand(node, 0); }
 
+Type* Typer::Visitor::TypeForceMaterialization(Node* node) { UNREACHABLE(); }
 
 Type* Typer::Visitor::TypeFrameState(Node* node) {
   // TODO(rossberg): Ideally FrameState wouldn't have a value output.

@@ -94,10 +94,20 @@ class V8_EXPORT_PRIVATE EscapeAnalysisReducer final
   void VerifyReplacement() const;
 
  private:
-  void ReduceFrameStateInputs(Node* node);
-  Node* ReduceDeoptState(Node* node, Node* effect, Deduplicator* deduplicator);
-  Node* ObjectIdNode(const VirtualObject* vobject);
+  struct EffectEdge {
+    Node* before;
+    int effect_input;
+    Node* after;
+  };
+
+  void ReplaceInputs(Node* node, EffectEdge effect_edge);
+  Node* ReduceDeoptState(Node* node, EffectEdge effect_edge,
+                         Deduplicator* deduplicator);
+  Node* ObjectIdNode(VirtualObject* vobject);
   Node* MaybeGuard(Node* original, Node* replacement);
+  Node* MaterializedObjectForEffectEdge(VirtualObject* object,
+                                        EffectEdge effect_edge);
+  Node* MaterializedObjectAfterNode(VirtualObject* object, Node* node);
 
   JSGraph* jsgraph() const { return jsgraph_; }
   EscapeAnalysisResult analysis_result() const { return analysis_result_; }
@@ -108,6 +118,9 @@ class V8_EXPORT_PRIVATE EscapeAnalysisReducer final
   ZoneVector<Node*> object_id_cache_;
   NodeHashCache node_cache_;
   ZoneSet<Node*> arguments_elements_;
+  ZoneUnorderedMap<std::tuple<VirtualObject*, Node*, int>, Node*>
+      object_allocations_;
+  ZoneUnorderedMap<std::pair<VirtualObject*, Node*>, Node*> object_phis_;
   Zone* const zone_;
 
   DISALLOW_COPY_AND_ASSIGN(EscapeAnalysisReducer);
