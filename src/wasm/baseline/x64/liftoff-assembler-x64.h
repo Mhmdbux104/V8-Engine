@@ -43,6 +43,9 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value) {
         movl(reg.gp(), Immediate(value.to_i32()));
       }
       break;
+    case kWasmF32:
+      TurboAssembler::Move(reg.fp(), value.to_f32_boxed().get_bits());
+      break;
     default:
       UNREACHABLE();
   }
@@ -106,7 +109,13 @@ void LiftoffAssembler::Store(Register dst_addr, uint32_t offset_imm,
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx) {
   constexpr int32_t kStackSlotSize = 8;
-  movl(dst.gp(), Operand(rbp, kStackSlotSize * (caller_slot_idx + 1)));
+  Operand src(rbp, kStackSlotSize * (caller_slot_idx + 1));
+  // TODO(clemensh): Handle different sizes here.
+  if (dst.is_gp()) {
+    movl(dst.gp(), src);
+  } else {
+    Movss(dst.fp(), src);
+  }
 }
 
 void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index) {
@@ -121,25 +130,62 @@ void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index) {
   }
 }
 
-void LiftoffAssembler::MoveToReturnRegister(LiftoffRegister reg) {
-  if (reg.gp() != rax) movl(rax, reg.gp());
+void LiftoffAssembler::MoveToReturnRegister(ValueType type,
+                                            LiftoffRegister reg) {
+  switch (type) {
+    case kWasmI32:
+      if (reg.gp() != rax) movl(rax, reg.gp());
+      break;
+    case kWasmI64:
+      if (reg.gp() != rax) movq(rax, reg.gp());
+      break;
+    case kWasmF32:
+      if (reg.fp() != xmm1) Movss(xmm1, reg.fp());
+      break;
+    case kWasmF64:
+      if (reg.fp() != xmm1) Movsd(xmm1, reg.fp());
+      break;
+    default:
+      UNREACHABLE();
+  }
 }
 
 void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src) {
-  TurboAssembler::Movsd(dst, src);
+  Movsd(dst, src);
 }
 
 void LiftoffAssembler::Spill(uint32_t index, LiftoffRegister reg) {
-  movl(liftoff::GetStackSlot(index), reg.gp());
+  Operand dst = liftoff::GetStackSlot(index);
+  // TODO(clemensh): Handle different sizes here.
+  if (reg.is_gp()) {
+    movl(dst, reg.gp());
+  } else {
+    Movss(dst, reg.fp());
+  }
 }
 
 void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
-  // TODO(clemensh): Handle different types here.
-  movl(liftoff::GetStackSlot(index), Immediate(value.to_i32()));
+  Operand dst = liftoff::GetStackSlot(index);
+  switch (value.type()) {
+    case kWasmI32:
+      movl(dst, Immediate(value.to_i32()));
+      break;
+    case kWasmF32:
+      movl(dst, Immediate(value.to_f32_boxed().get_bits()));
+      break;
+    default:
+      UNREACHABLE();
+  }
 }
 
 void LiftoffAssembler::Fill(LiftoffRegister reg, uint32_t index) {
-  movl(reg.gp(), liftoff::GetStackSlot(index));
+  Operand src = liftoff::GetStackSlot(index);
+  // TODO(clemensh): Handle different sizes here.
+  if (reg.is_gp()) {
+    movl(reg.gp(), src);
+  } else {
+    Movss(reg.fp(), src);
+  }
 }
 
 void LiftoffAssembler::emit_i32_add(Register dst, Register lhs, Register rhs) {
@@ -178,7 +224,54 @@ COMMUTATIVE_I32_BINOP(or, or)
 COMMUTATIVE_I32_BINOP(xor, xor)
 // clang-format on
 
-#undef DEFAULT_I32_BINOP
+#undef COMMUTATIVE_I32_BINOP
+
+void LiftoffAssembler::emit_f32_add(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  if (CpuFeatures::IsSupported(AVX)) {
+    CpuFeatureScope scope(this, AVX);
+    vaddss(dst, lhs, rhs);
+    return;
+  }
+  if (dst == rhs) {
+    addss(dst, lhs);
+  } else {
+    if (dst != lhs) movss(dst, lhs);
+    addss(dst, rhs);
+  }
+}
+
+void LiftoffAssembler::emit_f32_sub(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  if (CpuFeatures::IsSupported(AVX)) {
+    CpuFeatureScope scope(this, AVX);
+    vsubss(dst, lhs, rhs);
+    return;
+  }
+  if (dst == rhs) {
+    movss(kScratchDoubleReg, rhs);
+    movss(dst, lhs);
+    subss(dst, kScratchDoubleReg);
+  } else {
+    if (dst != lhs) movss(dst, lhs);
+    subss(dst, rhs);
+  }
+}
+
+void LiftoffAssembler::emit_f32_mul(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {
+  if (CpuFeatures::IsSupported(AVX)) {
+    CpuFeatureScope scope(this, AVX);
+    vmulss(dst, lhs, rhs);
+    return;
+  }
+  if (dst == rhs) {
+    mulss(dst, lhs);
+  } else {
+    if (dst != lhs) movss(dst, lhs);
+    mulss(dst, rhs);
+  }
+}
 
 void LiftoffAssembler::JumpIfZero(Register reg, Label* label) {
   testl(reg, reg);

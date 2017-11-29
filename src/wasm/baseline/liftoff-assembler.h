@@ -264,7 +264,7 @@ class LiftoffAssembler : public TurboAssembler {
   inline void LoadCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx);
   inline void MoveStackValue(uint32_t dst_index, uint32_t src_index);
 
-  inline void MoveToReturnRegister(LiftoffRegister);
+  inline void MoveToReturnRegister(ValueType, LiftoffRegister);
   inline void Move(DoubleRegister dst, DoubleRegister src);
 
   inline void Spill(uint32_t index, LiftoffRegister);
@@ -277,6 +277,13 @@ class LiftoffAssembler : public TurboAssembler {
   inline void emit_i32_and(Register dst, Register lhs, Register rhs);
   inline void emit_i32_or(Register dst, Register lhs, Register rhs);
   inline void emit_i32_xor(Register dst, Register lhs, Register rhs);
+
+  inline void emit_f32_add(DoubleRegister dst, DoubleRegister lhs,
+                           DoubleRegister rhs);
+  inline void emit_f32_sub(DoubleRegister dst, DoubleRegister lhs,
+                           DoubleRegister rhs);
+  inline void emit_f32_mul(DoubleRegister dst, DoubleRegister lhs,
+                           DoubleRegister rhs);
 
   inline void JumpIfZero(Register, Label*);
 

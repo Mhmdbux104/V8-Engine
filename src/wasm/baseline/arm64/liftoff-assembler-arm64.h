@@ -33,7 +33,8 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 
 void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index) {}
 
-void LiftoffAssembler::MoveToReturnRegister(LiftoffRegister reg) {}
+void LiftoffAssembler::MoveToReturnRegister(ValueType type,
+                                            LiftoffRegister reg) {}
 
 void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src) {}
 
@@ -58,6 +59,12 @@ DEFAULT_I32_BINOP(xor, xor)
 
 #undef DEFAULT_I32_BINOP
 
+void LiftoffAssembler::emit_f32_add(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {}
+void LiftoffAssembler::emit_f32_sub(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {}
+void LiftoffAssembler::emit_f32_mul(DoubleRegister dst, DoubleRegister lhs,
+                                    DoubleRegister rhs) {}
 void LiftoffAssembler::JumpIfZero(Register reg, Label* label) {}
 
 }  // namespace wasm

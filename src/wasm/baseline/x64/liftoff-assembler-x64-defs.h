@@ -17,8 +17,8 @@ static constexpr bool kLiftoffAssemblerImplementedOnThisPlatform = true;
 static constexpr RegList kLiftoffAssemblerGpCacheRegs =
     Register::ListOf<rax, rcx, rdx, rbx, rsi, rdi>();
 
-// TODO(clemensh): Fix this once we support float operations.
-static constexpr RegList kLiftoffAssemblerFpCacheRegs = 0xff;
+static constexpr RegList kLiftoffAssemblerFpCacheRegs =
+    XMMRegister::ListOf<xmm1, xmm2, xmm3, xmm4, xmm5, xmm6>();
 
 }  // namespace wasm
 }  // namespace internal
