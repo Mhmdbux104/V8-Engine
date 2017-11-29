@@ -6,6 +6,7 @@
 #define V8_WASM_BASELINE_LIFTOFF_ASSEMBLER_X64_DEFS_H_
 
 #include "src/reglist.h"
+#include "src/x64/assembler-x64.h"
 
 namespace v8 {
 namespace internal {
@@ -15,6 +16,9 @@ static constexpr bool kLiftoffAssemblerImplementedOnThisPlatform = true;
 
 static constexpr RegList kLiftoffAssemblerGpCacheRegs =
     Register::ListOf<rax, rcx, rdx, rbx, rsi, rdi>();
+
+// TODO(clemensh): Fix this once we support float operations.
+static constexpr RegList kLiftoffAssemblerFpCacheRegs = 0xff;
 
 }  // namespace wasm
 }  // namespace internal
