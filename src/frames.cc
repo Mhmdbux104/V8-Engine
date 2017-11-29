@@ -605,7 +605,6 @@ StackFrame::Type ExitFrame::GetStateForFramePointer(Address fp, State* state) {
   Address sp = ComputeStackPointer(fp);
   FillState(fp, sp, state);
   DCHECK_NOT_NULL(*state->pc_address);
-
   return ComputeFrameType(fp);
 }
 
