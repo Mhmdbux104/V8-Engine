@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c0211a23_7ed149b7",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2017-11-29T06:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4488444_a79c9b97",
+      "revId": "fb018d02ae6fb594af607df936661c41730c7d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34808ac8_6550b861",
         "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
         "patchSetId": 1
