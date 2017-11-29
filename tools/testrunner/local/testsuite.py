@@ -50,7 +50,8 @@ class VariantGenerator(object):
 
   def FilterVariantsByTest(self, testcase):
     result = self.all_variants
-    outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
+    outcomes = testcase.suite.GetStatusFileOutcomes(
+        testcase.suite.CommonTestName(testcase), testcase.variant)
     if outcomes:
       if statusfile.OnlyStandardVariant(outcomes):
         return self.standard_variant
@@ -59,7 +60,8 @@ class VariantGenerator(object):
     return result
 
   def GetFlagSets(self, testcase, variant):
-    outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
+    outcomes = testcase.suite.GetStatusFileOutcomes(
+        testcase.suite.CommonTestName(testcase), testcase.variant)
     if outcomes and statusfile.OnlyFastVariants(outcomes):
       return FAST_VARIANT_FLAGS[variant]
     else:
@@ -140,14 +142,14 @@ class TestSuite(object):
   def ReadTestCases(self, context):
     self.tests = self.ListTests(context)
 
-  def GetStatusfileFlags(self, test):
+  def GetStatusFileFlags(self, testname, variant=None):
     """Gets runtime flags from a status file.
 
     Every outcome that starts with "--" is a flag. Status file has to be loaded
     before using this function.
     """
     flags = []
-    for outcome in self.GetStatusFileOutcomes(test):
+    for outcome in self.GetStatusFileOutcomes(testname, variant):
       if outcome.startswith('--'):
         flags.append(outcome)
     return flags
@@ -179,7 +181,8 @@ class TestSuite(object):
         (mode == 'skip' and pass_fail))
 
     def _compliant(test):
-      outcomes = self.GetStatusFileOutcomes(test)
+      outcomes = self.GetStatusFileOutcomes(self.CommonTestName(test),
+                                            test.variant)
       if statusfile.DoSkip(outcomes):
         return False
       if _skip_slow(statusfile.IsSlow(outcomes), slow_tests_mode):
@@ -256,14 +259,15 @@ class TestSuite(object):
           break
     self.tests = filtered
 
-  def GetExpectedOutcomes(self, testcase):
+  def GetExpectedOutcomes(self, test):
     """Gets expected outcomes from status file.
 
     It differs from GetStatusFileOutcomes by selecting only outcomes that can
     be result of test execution.
     Status file has to be loaded before using this function.
     """
-    outcomes = self.GetStatusFileOutcomes(testcase)
+    outcomes = self.GetStatusFileOutcomes(self.CommonTestName(test),
+                                          test.variant)
 
     expected = []
     if (statusfile.FAIL in outcomes or
@@ -278,14 +282,14 @@ class TestSuite(object):
 
     return expected or [statusfile.PASS]
 
-  def GetStatusFileOutcomes(self, testcase):
+  def GetStatusFileOutcomes(self, testname, variant=None):
     """Gets outcomes from status file.
 
     Merges variant dependent and independent rules. Status file has to be loaded
     before using this function.
     """
-    variant = testcase.variant or ''
-    testname = self.CommonTestName(testcase)
+
+    variant = variant or ''
     cache_key = '%s$%s' % (testname, variant)
 
     if cache_key not in self._outcomes_cache:

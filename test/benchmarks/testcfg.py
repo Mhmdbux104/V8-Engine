@@ -38,8 +38,9 @@ class BenchmarksVariantGenerator(testsuite.VariantGenerator):
   # Both --noopt and --stressopt are very slow. Add TF but without
   # always opt to match the way the benchmarks are run for performance
   # testing.
-  def FilterVariantsByTest(self, testcase):
-    outcomes = self.suite.GetStatusFileOutcomes(testcase)
+  def FilterVariantsByTest(self, test):
+    outcomes = self.suite.GetStatusFileOutcomes(test.suite.CommonTestName(test),
+                                                test.variant)
     if statusfile.OnlyStandardVariant(outcomes):
       return self.standard_variant
     return self.fast_variants

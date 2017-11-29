@@ -293,7 +293,7 @@ class GCFuzzer(base_runner.BaseTestRunner):
         s.FilterTestCasesByArgs(args)
       s.FilterTestCasesByStatus(False)
       for t in s.tests:
-        t.flags += s.GetStatusfileFlags(t)
+        t.flags += s.GetStatusFileFlags(t.suite.CommonTestName(t), t.variant)
 
       num_tests += len(s.tests)
       for t in s.tests:

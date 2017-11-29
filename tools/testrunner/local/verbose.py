@@ -45,7 +45,8 @@ def PrintReport(tests):
   total = len(tests)
   skipped = nocrash = passes = fail_ok = fail = 0
   for t in tests:
-    outcomes = t.suite.GetStatusFileOutcomes(t)
+    outcomes = t.suite.GetStatusFileOutcomes(t.suite.CommonTestName(t),
+                                             t.variant)
     if not outcomes:
       passes += 1
       continue

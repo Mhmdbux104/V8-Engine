@@ -101,14 +101,15 @@ FAST_VARIANTS = {
 }
 
 class Test262VariantGenerator(testsuite.VariantGenerator):
-  def GetFlagSets(self, testcase, variant):
-    outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
+  def GetFlagSets(self, test, variant):
+    outcomes = test.suite.GetStatusFileOutcomes(
+        test.suite.CommonTestName(test), test.variant)
     if outcomes and statusfile.OnlyFastVariants(outcomes):
       variant_flags = FAST_VARIANTS
     else:
       variant_flags = ALL_VARIANTS
 
-    test_record = self.suite.GetTestRecord(testcase)
+    test_record = self.suite.GetTestRecord(test)
     if "noStrict" in test_record:
       return variant_flags["nostrict"][variant]
     if "onlyStrict" in test_record:
@@ -242,12 +243,13 @@ class Test262TestSuite(testsuite.TestSuite):
         return True
     return "FAILED!" in output.stdout
 
-  def GetExpectedOutcomes(self, testcase):
-    outcomes = self.GetStatusFileOutcomes(testcase)
+  def GetExpectedOutcomes(self, test):
+    outcomes = self.GetStatusFileOutcomes(test.suite.CommonTestName(test),
+                                          test.variant)
     if (statusfile.FAIL_SLOPPY in outcomes and
-        '--use-strict' not in testcase.flags):
+        '--use-strict' not in test.flags):
       return [statusfile.FAIL]
-    return super(Test262TestSuite, self).GetExpectedOutcomes(testcase)
+    return super(Test262TestSuite, self).GetExpectedOutcomes(test)
 
   def PrepareSources(self):
     # The archive is created only on swarming. Local checkouts have the
