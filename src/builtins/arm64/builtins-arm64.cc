@@ -702,10 +702,8 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     __ InitializeRootRegister();
 
-    // Claim enough space for the arguments, the receiver and the function,
-    // including an optional slot of padding.
-    __ Add(slots_to_claim, argc, 3);
-    __ Bic(slots_to_claim, slots_to_claim, 1);
+    // Push the function and the receiver onto the stack.
+    __ Push(function, receiver);
 
     // Check if we have enough stack space to push all arguments.
     Label enough_stack_space, stack_overflow;
