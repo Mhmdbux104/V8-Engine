@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78671a2e_2ae21a41",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-29T00:08:30Z",
+      "side": 1,
+      "message": "const std::map\u003cString16, double\u003e\u0026 ...",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf18b31_024ddb53",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-29T00:08:30Z",
+      "side": 1,
+      "message": "return time.find(id) !\u003d time.end();",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fbe5b25_97940e89",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-29T00:08:30Z",
+      "side": 1,
+      "message": "let\u0027s call consoleTime on client always, client can implement own logic of ignoring console.time/timeEnd events.",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e554af9_6ebcc849",
+        "filename": "test/inspector/runtime/console-time-repeat.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-11-29T00:08:30Z",
+      "side": 1,
+      "message": "let\u0027s make it 5.0 otherwise if implementation use last console.time and console.timeEnd calls then we will get 2 as well.",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
