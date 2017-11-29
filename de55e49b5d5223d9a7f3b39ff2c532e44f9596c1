@@ -16,6 +16,24 @@
       "revId": "de55e49b5d5223d9a7f3b39ff2c532e44f9596c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e8cfcc_9ed95202",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-29T19:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ecb24b1_7ceb702b",
+      "revId": "de55e49b5d5223d9a7f3b39ff2c532e44f9596c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
