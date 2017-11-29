@@ -129,7 +129,7 @@ VirtualMemory::VirtualMemory(size_t size, void* hint, size_t alignment)
 
 VirtualMemory::~VirtualMemory() {
   if (IsReserved()) {
-    Free();
+    Release();
   }
 }
 
@@ -138,19 +138,26 @@ void VirtualMemory::Reset() {
   size_ = 0;
 }
 
-bool VirtualMemory::SetPermissions(void* address, size_t size,
-                                   base::OS::MemoryPermission access) {
+bool VirtualMemory::Commit(void* address, size_t size) {
   CHECK(InVM(address, size));
-  bool result = base::OS::SetPermissions(address, size, access);
-  DCHECK(result);
-  USE(result);
+  return base::OS::CommitRegion(address, size);
+}
+
+bool VirtualMemory::Uncommit(void* address, size_t size) {
+  CHECK(InVM(address, size));
+  return base::OS::UncommitRegion(address, size);
+}
+
+bool VirtualMemory::Guard(void* address) {
+  size_t page_size = base::OS::CommitPageSize();
+  CHECK(InVM(address, page_size));
+  bool result = base::OS::SetPermissions(address, page_size,
+                                         base::OS::MemoryPermission::kNoAccess);
   return result;
 }
 
-size_t VirtualMemory::Release(void* free_start) {
+size_t VirtualMemory::ReleasePartial(void* free_start) {
   DCHECK(IsReserved());
-  DCHECK(IsAddressAligned(static_cast<Address>(free_start),
-                          base::OS::CommitPageSize()));
   // Notice: Order is important here. The VirtualMemory object might live
   // inside the allocated region.
   const size_t free_size = size_ - (reinterpret_cast<size_t>(free_start) -
@@ -163,12 +170,14 @@ size_t VirtualMemory::Release(void* free_start) {
   __lsan_unregister_root_region(address_, size_);
   __lsan_register_root_region(address_, size_ - free_size);
 #endif
-  CHECK(base::OS::Release(free_start, free_size));
+  const bool result = base::OS::ReleasePartialRegion(free_start, free_size);
+  USE(result);
+  DCHECK(result);
   size_ -= free_size;
   return free_size;
 }
 
-void VirtualMemory::Free() {
+void VirtualMemory::Release() {
   DCHECK(IsReserved());
   // Notice: Order is important here. The VirtualMemory object might live
   // inside the allocated region.
