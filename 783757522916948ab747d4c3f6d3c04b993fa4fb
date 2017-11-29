@@ -16,6 +16,24 @@
       "revId": "783757522916948ab747d4c3f6d3c04b993fa4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50dbc25_260ba3ac",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-29T12:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54221071_f95e4c31",
+      "revId": "783757522916948ab747d4c3f6d3c04b993fa4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
