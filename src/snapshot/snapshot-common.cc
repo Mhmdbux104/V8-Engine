@@ -358,10 +358,13 @@ SnapshotData::SnapshotData(const Serializer<AllocatorT>* serializer) {
 template SnapshotData::SnapshotData(
     const Serializer<DefaultSerializerAllocator>* serializer);
 
-Vector<const SerializedData::Reservation> SnapshotData::Reservations() const {
-  return Vector<const Reservation>(
-      reinterpret_cast<const Reservation*>(data_ + kHeaderSize),
-      GetHeaderValue(kNumReservationsOffset));
+std::vector<const SerializedData::Reservation> SnapshotData::Reservations()
+    const {
+  uint32_t size = GetHeaderValue(kNumReservationsOffset);
+  std::vector<const SerializedData::Reservation> reservations(size);
+  memcpy(const_cast<SerializedData::Reservation*>(reservations.data()),
+         data_ + kHeaderSize, size);
+  return reservations;
 }
 
 Vector<const byte> SnapshotData::Payload() const {

@@ -432,11 +432,13 @@ ScriptData* SerializedCodeData::GetScriptData() {
   return result;
 }
 
-Vector<const SerializedData::Reservation> SerializedCodeData::Reservations()
-    const {
-  return Vector<const Reservation>(
-      reinterpret_cast<const Reservation*>(data_ + kHeaderSize),
-      GetHeaderValue(kNumReservationsOffset));
+std::vector<const SerializedData::Reservation>
+SerializedCodeData::Reservations() const {
+  uint32_t size = GetHeaderValue(kNumReservationsOffset);
+  std::vector<const Reservation> reservations(size);
+  memcpy(const_cast<Reservation*>(reservations.data()), data_ + kHeaderSize,
+         size);
+  return reservations;
 }
 
 Vector<const byte> SerializedCodeData::Payload() const {
