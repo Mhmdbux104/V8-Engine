@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54221071_f95e4c31",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-29T12:40:39Z",
+      "side": 1,
+      "message": "Can you reverse this condition (i.e. patch_caller \u0026\u0026 !is_js_to_wasm), here and below, to for a small readability improvement?",
+      "revId": "783757522916948ab747d4c3f6d3c04b993fa4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
