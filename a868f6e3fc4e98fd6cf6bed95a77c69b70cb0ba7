@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "960468cf_f674dcf8",
+        "filename": "src/js/typedarray.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-11-29T10:56:26Z",
+      "side": 0,
+      "message": "Very nice. If we also do Array.p.find I think we can remove InnerArrayFind.",
+      "revId": "a868f6e3fc4e98fd6cf6bed95a77c69b70cb0ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
