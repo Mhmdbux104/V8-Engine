@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa829dff_e442fdae",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-29T13:45:30Z",
+      "side": 1,
+      "message": "While you are here, can you please clean this up to be std::atomic\u003ctype\u003e?\nWe never use the \"std::\" prefix on the standard types any else.",
+      "range": {
+        "startLine": 1550,
+        "startChar": 37,
+        "endLine": 1550,
+        "endChar": 46
+      },
+      "revId": "23ac0feea2ebe1ffd2705e2c84b9bad5e1d2859b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e05caf5_99efe523",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-29T13:45:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 55,
+        "endLine": 1551,
+        "endChar": 60
+      },
+      "revId": "23ac0feea2ebe1ffd2705e2c84b9bad5e1d2859b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d411018_38ec4b4a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-29T13:45:30Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 1554,
+        "startChar": 52,
+        "endLine": 1554,
+        "endChar": 61
+      },
+      "revId": "23ac0feea2ebe1ffd2705e2c84b9bad5e1d2859b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
