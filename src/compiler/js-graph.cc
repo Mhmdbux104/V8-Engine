@@ -318,6 +318,8 @@ void JSGraph::GetCachedNodes(NodeVector* nodes) {
   }
 }
 
+#undef CACHED
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
