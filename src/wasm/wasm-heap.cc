@@ -664,8 +664,9 @@ bool WasmCodeManager::Commit(Address start, size_t size) {
     return false;
   }
   // TODO(v8:7105) Enable W^X instead of setting W|X permissions below.
-  bool ret = base::OS::SetPermissions(
-      start, size, base::OS::MemoryPermission::kReadWriteExecute);
+  bool ret = base::OS::CommitRegion(start, size) &&
+             base::OS::SetPermissions(
+                 start, size, base::OS::MemoryPermission::kReadWriteExecute);
   if (!ret) {
     // Highly unlikely.
     remaining_uncommitted_.Increment(size);
@@ -872,7 +873,7 @@ void WasmCodeManager::Free(VirtualMemory* mem) {
   void* start = mem->address();
   void* end = mem->end();
   size_t size = mem->size();
-  mem->Free();
+  mem->Release();
   TRACE_HEAP("VMem Release: %p:%p (%zu)\n", start, end, size);
 }
 
