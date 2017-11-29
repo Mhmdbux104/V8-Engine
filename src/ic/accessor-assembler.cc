@@ -1085,12 +1085,17 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       BIND(&not_found);
       {
         Label slow(this);
+        // FIXME: how do we get here (in the interesting case)? Occam's razor ->
+        // claiming that this branch *DOESN'T* need to be modified (until proven
+        // otherwise).
         Add<NameDictionary>(properties, p->name, p->value, &slow);
+        // FIXME: modify this
         Return(p->value);
 
         BIND(&slow);
         TailCallRuntime(Runtime::kAddDictionaryProperty, p->context,
                         p->receiver, p->name, p->value);
+        // FIXME: this must support it too
       }
     }
   }
