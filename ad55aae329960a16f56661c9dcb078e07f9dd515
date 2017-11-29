@@ -45,6 +45,29 @@
       "revId": "ad55aae329960a16f56661c9dcb078e07f9dd515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add3978d_e7fc173c",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3861,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-29T09:58:35Z",
+      "side": 1,
+      "message": "As discussed offline: Due to Jumbo builds we need to make sure the macros defined by the above object-macros.h file get undefined again. Please include the appropriate header at the end (i.e. outside the namespace) ...\n\n#include \"src/objects/object-macros-undef.h\"",
+      "range": {
+        "startLine": 3861,
+        "startChar": 0,
+        "endLine": 3861,
+        "endChar": 18
+      },
+      "revId": "ad55aae329960a16f56661c9dcb078e07f9dd515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
