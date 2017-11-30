@@ -3337,46 +3337,32 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
 Node* EffectControlLinearizer::LowerLoadTypedElement(Node* node) {
   ExternalArrayType array_type = ExternalArrayTypeOf(node->op());
   Node* buffer = node->InputAt(0);
-  Node* base = node->InputAt(1);
-  Node* external = node->InputAt(2);
-  Node* index = node->InputAt(3);
+  Node* external = node->InputAt(1);
+  Node* index = node->InputAt(2);
 
   // We need to keep the {buffer} alive so that the GC will not release the
   // ArrayBuffer (if there's any) as long as we are still operating on it.
   __ Retain(buffer);
 
-  // Compute the effective storage pointer, handling the case where the
-  // {external} pointer is the effective storage pointer (i.e. the {base}
-  // is Smi zero).
-  Node* storage = NumberMatcher(base).Is(0) ? external : __ UnsafePointerAdd(
-                                                             base, external);
-
   // Perform the actual typed element access.
-  return __ LoadElement(AccessBuilder::ForTypedArrayElement(array_type, true),
-                        storage, index);
+  return __ LoadElement(AccessBuilder::ForTypedArrayElement(array_type),
+                        external, index);
 }
 
 void EffectControlLinearizer::LowerStoreTypedElement(Node* node) {
   ExternalArrayType array_type = ExternalArrayTypeOf(node->op());
   Node* buffer = node->InputAt(0);
-  Node* base = node->InputAt(1);
-  Node* external = node->InputAt(2);
-  Node* index = node->InputAt(3);
-  Node* value = node->InputAt(4);
+  Node* external = node->InputAt(1);
+  Node* index = node->InputAt(2);
+  Node* value = node->InputAt(3);
 
   // We need to keep the {buffer} alive so that the GC will not release the
   // ArrayBuffer (if there's any) as long as we are still operating on it.
   __ Retain(buffer);
 
-  // Compute the effective storage pointer, handling the case where the
-  // {external} pointer is the effective storage pointer (i.e. the {base}
-  // is Smi zero).
-  Node* storage = NumberMatcher(base).Is(0) ? external : __ UnsafePointerAdd(
-                                                             base, external);
-
   // Perform the actual typed element access.
-  __ StoreElement(AccessBuilder::ForTypedArrayElement(array_type, true),
-                  storage, index, value);
+  __ StoreElement(AccessBuilder::ForTypedArrayElement(array_type), external,
+                  index, value);
 }
 
 void EffectControlLinearizer::TransitionElementsTo(Node* node, Node* array,

@@ -200,40 +200,25 @@ HeapObject* Deserializer<AllocatorT>::PostProcessNewObject(HeapObject* obj,
         NativesExternalStringResource::DecodeForDeserialization(
             string->resource()));
     isolate_->heap()->RegisterExternalString(string);
-  } else if (obj->IsJSTypedArray()) {
-    JSTypedArray* typed_array = JSTypedArray::cast(obj);
-    CHECK(typed_array->byte_offset()->IsSmi());
-    int32_t byte_offset = NumberToInt32(typed_array->byte_offset());
-    if (byte_offset > 0) {
-      FixedTypedArrayBase* elements =
-          FixedTypedArrayBase::cast(typed_array->elements());
-      // Must be off-heap layout.
-      DCHECK_NULL(elements->base_pointer());
+  } else if (obj->IsJSArrayBufferView()) {
+    JSArrayBufferView* view = JSArrayBufferView::cast(obj);
+    Smi* store_index = reinterpret_cast<Smi*>(view->data_pointer());
+    void* backing_store = off_heap_backing_stores_[store_index->value()];
 
-      void* pointer_with_offset = reinterpret_cast<void*>(
-          reinterpret_cast<intptr_t>(elements->external_pointer()) +
-          byte_offset);
-      elements->set_external_pointer(pointer_with_offset);
-    }
+    CHECK(view->byte_offset()->IsSmi());
+    int32_t byte_offset = NumberToInt32(view->byte_offset());
+
+    void* pointer_with_offset = reinterpret_cast<void*>(
+        reinterpret_cast<intptr_t>(backing_store) + byte_offset);
+    view->set_data_pointer(pointer_with_offset);
   } else if (obj->IsJSArrayBuffer()) {
     JSArrayBuffer* buffer = JSArrayBuffer::cast(obj);
-    // Only fixup for the off-heap case.
-    if (buffer->backing_store() != nullptr) {
-      Smi* store_index = reinterpret_cast<Smi*>(buffer->backing_store());
-      void* backing_store = off_heap_backing_stores_[store_index->value()];
+    Smi* store_index = reinterpret_cast<Smi*>(buffer->backing_store());
+    void* backing_store = off_heap_backing_stores_[store_index->value()];
 
-      buffer->set_backing_store(backing_store);
-      buffer->set_allocation_base(backing_store);
-      isolate_->heap()->RegisterNewArrayBuffer(buffer);
-    }
-  } else if (obj->IsFixedTypedArrayBase()) {
-    FixedTypedArrayBase* fta = FixedTypedArrayBase::cast(obj);
-    // Only fixup for the off-heap case.
-    if (fta->base_pointer() == nullptr) {
-      Smi* store_index = reinterpret_cast<Smi*>(fta->external_pointer());
-      void* backing_store = off_heap_backing_stores_[store_index->value()];
-      fta->set_external_pointer(backing_store);
-    }
+    buffer->set_backing_store(backing_store);
+    buffer->set_allocation_base(backing_store);
+    isolate_->heap()->RegisterNewArrayBuffer(buffer);
   }
   // Check alignment.
   DCHECK_EQ(0, Heap::GetFillToAlign(obj->address(), obj->RequiredAlignment()));

@@ -1225,25 +1225,12 @@ Handle<BytecodeArray> Factory::NewBytecodeArray(
                      BytecodeArray);
 }
 
-
-Handle<FixedTypedArrayBase> Factory::NewFixedTypedArrayWithExternalPointer(
-    int length, ExternalArrayType array_type, void* external_pointer,
-    PretenureFlag pretenure) {
-  DCHECK(0 <= length && length <= Smi::kMaxValue);
-  CALL_HEAP_FUNCTION(
-      isolate(), isolate()->heap()->AllocateFixedTypedArrayWithExternalPointer(
-                     length, array_type, external_pointer, pretenure),
-      FixedTypedArrayBase);
-}
-
-
 Handle<FixedTypedArrayBase> Factory::NewFixedTypedArray(
-    int length, ExternalArrayType array_type, bool initialize,
-    PretenureFlag pretenure) {
-  DCHECK(0 <= length && length <= Smi::kMaxValue);
-  CALL_HEAP_FUNCTION(isolate(), isolate()->heap()->AllocateFixedTypedArray(
-                                    length, array_type, initialize, pretenure),
-                     FixedTypedArrayBase);
+    ExternalArrayType array_type, PretenureFlag pretenure) {
+  CALL_HEAP_FUNCTION(
+      isolate(),
+      isolate()->heap()->AllocateEmptyFixedTypedArray(array_type, pretenure),
+      FixedTypedArrayBase);
 }
 
 Handle<Cell> Factory::NewCell(Handle<Object> value) {
@@ -2222,6 +2209,10 @@ void SetupArrayBufferView(i::Isolate* isolate,
   i::Handle<i::Object> byte_length_object =
       isolate->factory()->NewNumberFromSize(byte_length, pretenure);
   obj->set_byte_length(*byte_length_object);
+
+  intptr_t backing_store = reinterpret_cast<intptr_t>(buffer->backing_store());
+
+  obj->set_data_pointer(reinterpret_cast<void*>(backing_store + byte_offset));
 }
 
 
@@ -2269,9 +2260,7 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
   Handle<Object> length_object = NewNumberFromSize(length, pretenure);
   obj->set_length(*length_object);
 
-  Handle<FixedTypedArrayBase> elements = NewFixedTypedArrayWithExternalPointer(
-      static_cast<int>(length), type,
-      static_cast<uint8_t*>(buffer->backing_store()) + byte_offset, pretenure);
+  Handle<FixedTypedArrayBase> elements = NewFixedTypedArray(type, pretenure);
   Handle<Map> map = JSObject::GetElementsTransitionMap(obj, elements_kind);
   JSObject::SetMapAndElements(obj, map, elements);
   return obj;
@@ -2306,15 +2295,15 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ElementsKind elements_kind,
 
   Handle<JSArrayBuffer> buffer =
       NewJSArrayBuffer(SharedFlag::kNotShared, pretenure);
-  JSArrayBuffer::Setup(buffer, isolate(), true, nullptr, byte_length,
-                       SharedFlag::kNotShared);
+  CHECK(JSArrayBuffer::SetupAllocatingData(buffer, isolate(), byte_length, true,
+                                           SharedFlag::kNotShared));
   obj->set_buffer(*buffer);
-  Handle<FixedTypedArrayBase> elements = NewFixedTypedArray(
-      static_cast<int>(number_of_elements), array_type, true, pretenure);
+  Handle<FixedTypedArrayBase> elements =
+      NewFixedTypedArray(array_type, pretenure);
   obj->set_elements(*elements);
+  obj->set_data_pointer(buffer->backing_store());
   return obj;
 }
-
 
 Handle<JSDataView> Factory::NewJSDataView(Handle<JSArrayBuffer> buffer,
                                           size_t byte_offset,

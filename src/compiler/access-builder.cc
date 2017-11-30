@@ -364,6 +364,18 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteOffset() {
 }
 
 // static
+FieldAccess AccessBuilder::ForJSArrayBufferViewDataPointer() {
+  FieldAccess access = {kTaggedBase,
+                        JSArrayBufferView::kDataPointerOffset,
+                        MaybeHandle<Name>(),
+                        MaybeHandle<Map>(),
+                        Type::ExternalPointer(),
+                        MachineType::Pointer(),
+                        kNoWriteBarrier};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForJSTypedArrayLength() {
   FieldAccess access = {kTaggedBase,
                         JSTypedArray::kLengthOffset,
@@ -473,28 +485,6 @@ FieldAccess AccessBuilder::ForPropertyArrayLengthAndHash() {
       MaybeHandle<Name>(), MaybeHandle<Map>(),
       Type::SignedSmall(), MachineType::TaggedSigned(),
       kNoWriteBarrier};
-  return access;
-}
-
-// static
-FieldAccess AccessBuilder::ForFixedTypedArrayBaseBasePointer() {
-  FieldAccess access = {
-      kTaggedBase,           FixedTypedArrayBase::kBasePointerOffset,
-      MaybeHandle<Name>(),   MaybeHandle<Map>(),
-      Type::OtherInternal(), MachineType::AnyTagged(),
-      kPointerWriteBarrier};
-  return access;
-}
-
-// static
-FieldAccess AccessBuilder::ForFixedTypedArrayBaseExternalPointer() {
-  FieldAccess access = {kTaggedBase,
-                        FixedTypedArrayBase::kExternalPointerOffset,
-                        MaybeHandle<Name>(),
-                        MaybeHandle<Map>(),
-                        Type::ExternalPointer(),
-                        MachineType::Pointer(),
-                        kNoWriteBarrier};
   return access;
 }
 
@@ -947,49 +937,47 @@ FieldAccess AccessBuilder::ForEnumCacheIndices() {
 }
 
 // static
-ElementAccess AccessBuilder::ForTypedArrayElement(ExternalArrayType type,
-                                                  bool is_external) {
-  BaseTaggedness taggedness = is_external ? kUntaggedBase : kTaggedBase;
-  int header_size = is_external ? 0 : FixedTypedArrayBase::kDataOffset;
+ElementAccess AccessBuilder::ForTypedArrayElement(ExternalArrayType type) {
+  int header_size = 0;
   switch (type) {
     case kExternalInt8Array: {
-      ElementAccess access = {taggedness, header_size, Type::Signed32(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Signed32(),
                               MachineType::Int8(), kNoWriteBarrier};
       return access;
     }
     case kExternalUint8Array:
     case kExternalUint8ClampedArray: {
-      ElementAccess access = {taggedness, header_size, Type::Unsigned32(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Unsigned32(),
                               MachineType::Uint8(), kNoWriteBarrier};
       return access;
     }
     case kExternalInt16Array: {
-      ElementAccess access = {taggedness, header_size, Type::Signed32(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Signed32(),
                               MachineType::Int16(), kNoWriteBarrier};
       return access;
     }
     case kExternalUint16Array: {
-      ElementAccess access = {taggedness, header_size, Type::Unsigned32(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Unsigned32(),
                               MachineType::Uint16(), kNoWriteBarrier};
       return access;
     }
     case kExternalInt32Array: {
-      ElementAccess access = {taggedness, header_size, Type::Signed32(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Signed32(),
                               MachineType::Int32(), kNoWriteBarrier};
       return access;
     }
     case kExternalUint32Array: {
-      ElementAccess access = {taggedness, header_size, Type::Unsigned32(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Unsigned32(),
                               MachineType::Uint32(), kNoWriteBarrier};
       return access;
     }
     case kExternalFloat32Array: {
-      ElementAccess access = {taggedness, header_size, Type::Number(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Number(),
                               MachineType::Float32(), kNoWriteBarrier};
       return access;
     }
     case kExternalFloat64Array: {
-      ElementAccess access = {taggedness, header_size, Type::Number(),
+      ElementAccess access = {kUntaggedBase, header_size, Type::Number(),
                               MachineType::Float64(), kNoWriteBarrier};
       return access;
     }

@@ -15,7 +15,7 @@
 namespace v8 {
 namespace internal {
 
-void TestArrayBufferViewContents(LocalContext& env, bool should_use_buffer) {
+void TestArrayBufferViewContents(LocalContext& env) {
   v8::Local<v8::Object> obj_a = v8::Local<v8::Object>::Cast(
       env->Global()
           ->Get(v8::Isolate::GetCurrent()->GetCurrentContext(), v8_str("a"))
@@ -23,11 +23,11 @@ void TestArrayBufferViewContents(LocalContext& env, bool should_use_buffer) {
   CHECK(obj_a->IsArrayBufferView());
   v8::Local<v8::ArrayBufferView> array_buffer_view =
       v8::Local<v8::ArrayBufferView>::Cast(obj_a);
-  CHECK_EQ(array_buffer_view->HasBuffer(), should_use_buffer);
+  CHECK(array_buffer_view->HasBuffer());
   unsigned char contents[4] = {23, 23, 23, 23};
   CHECK_EQ(sizeof(contents),
            array_buffer_view->CopyContents(contents, sizeof(contents)));
-  CHECK_EQ(array_buffer_view->HasBuffer(), should_use_buffer);
+  CHECK(array_buffer_view->HasBuffer());
   for (size_t i = 0; i < sizeof(contents); ++i) {
     CHECK_EQ(i, contents[i]);
   }
@@ -43,7 +43,7 @@ TEST(CopyContentsTypedArray) {
       "a[1] = 1;"
       "a[2] = 2;"
       "a[3] = 3;");
-  TestArrayBufferViewContents(env, false);
+  TestArrayBufferViewContents(env);
 }
 
 
@@ -51,7 +51,7 @@ TEST(CopyContentsArray) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
   CompileRun("var a = new Uint8Array([0, 1, 2, 3]);");
-  TestArrayBufferViewContents(env, false);
+  TestArrayBufferViewContents(env);
 }
 
 
@@ -68,7 +68,7 @@ TEST(CopyContentsView) {
       "c[4] = 2;"
       "c[5] = 3;"
       "var a = new DataView(b, 2);");
-  TestArrayBufferViewContents(env, true);
+  TestArrayBufferViewContents(env);
 }
 
 

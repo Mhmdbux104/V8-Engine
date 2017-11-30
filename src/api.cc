@@ -8070,13 +8070,7 @@ size_t v8::ArrayBufferView::CopyContents(void* dest, size_t byte_length) {
     i::DisallowHeapAllocation no_gc;
     i::Handle<i::JSArrayBuffer> buffer(i::JSArrayBuffer::cast(self->buffer()));
     const char* source = reinterpret_cast<char*>(buffer->backing_store());
-    if (source == nullptr) {
-      DCHECK(self->IsJSTypedArray());
-      i::Handle<i::JSTypedArray> typed_array(i::JSTypedArray::cast(*self));
-      i::Handle<i::FixedTypedArrayBase> fixed_array(
-          i::FixedTypedArrayBase::cast(typed_array->elements()));
-      source = reinterpret_cast<char*>(fixed_array->DataPtr());
-    }
+    DCHECK_NOT_NULL(source);
     memcpy(dest, source + byte_offset, bytes_to_copy);
   }
   return bytes_to_copy;

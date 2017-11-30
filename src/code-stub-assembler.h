@@ -1666,6 +1666,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                          Label* bailout);
 
   // Store value to an elements array with given elements kind.
+  // For a JSTypedArray, elements is the raw data pointer at kDataPointerOffset.
   void StoreElement(Node* elements, ElementsKind kind, Node* index, Node* value,
                     ParameterMode mode);
 

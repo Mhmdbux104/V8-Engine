@@ -7736,14 +7736,8 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     }
     GotoIfNot(UintPtrLessThan(key, length), bailout);
 
-    // Backing store = external_pointer + base_pointer.
-    Node* external_pointer =
-        LoadObjectField(elements, FixedTypedArrayBase::kExternalPointerOffset,
-                        MachineType::Pointer());
-    Node* base_pointer =
-        LoadObjectField(elements, FixedTypedArrayBase::kBasePointerOffset);
-    Node* backing_store =
-        IntPtrAdd(external_pointer, BitcastTaggedToWord(base_pointer));
+    Node* backing_store = LoadObjectField(
+        object, JSArrayBufferView::kDataPointerOffset, MachineType::Pointer());
     StoreElement(backing_store, elements_kind, key, value, parameter_mode);
     Goto(&done);
 
