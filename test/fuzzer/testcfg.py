@@ -10,10 +10,10 @@ from testrunner.objects import testcase
 
 class FuzzerVariantGenerator(testsuite.VariantGenerator):
   # Only run the fuzzer with standard variant.
-  def FilterVariantsByTest(self, testcase):
+  def FilterVariantsByTest(self, test):
     return self.standard_variant
 
-  def GetFlagSets(self, testcase, variant):
+  def GetFlagSets(self, test, variant):
     return testsuite.FAST_VARIANT_FLAGS[variant]
 
 
@@ -33,7 +33,7 @@ class FuzzerTestSuite(testsuite.TestSuite):
       for fname in os.listdir(os.path.join(self.root, subtest)):
         if not os.path.isfile(os.path.join(self.root, subtest, fname)):
           continue
-        test = testcase.TestCase(self, '%s/%s' % (subtest, fname))
+        test = self._create_test('%s/%s' % (subtest, fname))
         tests.append(test)
     tests.sort()
     return tests

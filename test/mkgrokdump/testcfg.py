@@ -16,7 +16,7 @@ class MkGrokdump(testsuite.TestSuite):
     super(MkGrokdump, self).__init__(name, root)
 
   def ListTests(self, context):
-    test = testcase.TestCase(self, self.SHELL)
+    test = self._create_test(self.SHELL)
     return [test]
 
   def GetShellForTestCase(self, testcase):
