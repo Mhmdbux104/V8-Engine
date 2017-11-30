@@ -22,6 +22,30 @@
       "revId": "c08ab6dacc0b947cf6afac7fb9b4a73e46daa338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46dcf2d_a443a685",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-11-30T17:26:27Z",
+      "side": 0,
+      "message": "Not sure how to test that. In our test suite we seem to never even hit this switch-case: https://chromium-review.googlesource.com/c/v8/v8/+/800934",
+      "parentUuid": "6b8659f9_aa40096a",
+      "range": {
+        "startLine": 1024,
+        "startChar": 15,
+        "endLine": 1024,
+        "endChar": 70
+      },
+      "revId": "c08ab6dacc0b947cf6afac7fb9b4a73e46daa338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
