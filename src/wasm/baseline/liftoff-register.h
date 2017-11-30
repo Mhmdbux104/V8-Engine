@@ -28,6 +28,13 @@ static inline constexpr RegClass reg_class_for(ValueType type) {
                    : kNoReg;  // other (unsupported) types
 }
 
+// RegForClass<rc>: Register for rc==kGpReg, DoubleRegister for rc==kFpReg, void
+// for all other values of rc.
+template <RegClass rc>
+using RegForClass = typename std::conditional<
+    rc == kGpReg, Register,
+    typename std::conditional<rc == kFpReg, DoubleRegister, void>::type>::type;
+
 // Maximum code of a gp cache register.
 static constexpr int kMaxGpRegCode =
     8 * sizeof(kLiftoffAssemblerGpCacheRegs) -
@@ -97,6 +104,10 @@ class LiftoffRegister {
     return code_ != other.code_;
   }
 
+  // Specializations below.
+  template <typename Reg>
+  inline Reg as() const;
+
  private:
   uint8_t code_;
 
@@ -108,6 +119,15 @@ static_assert(!LiftoffRegister::no_reg().is_valid() &&
                   !LiftoffRegister::no_reg().is_gp() &&
                   !LiftoffRegister::no_reg().is_fp(),
               "no_reg is no valid reg");
+
+template <>
+inline Register LiftoffRegister::as<Register>() const {
+  return gp();
+}
+template <>
+inline DoubleRegister LiftoffRegister::as<DoubleRegister>() const {
+  return fp();
+}
 
 class LiftoffRegList {
  public:
