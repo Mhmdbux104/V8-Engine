@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3e7d3959_4fbd1bfa",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-30T15:27:15Z",
+      "side": 0,
+      "message": "Just for posterity: If this causes problems on old ARM cross-compilers, then we should just pre-initialize the value above before the switch. Here and for similar occurrences in other files.",
+      "range": {
+        "startLine": 477,
+        "startChar": 6,
+        "endLine": 477,
+        "endChar": 17
+      },
+      "revId": "789c039076828f0c82b018824aef16d61b1e13d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97560819_96724ea3",
         "filename": "test/cctest/test-assembler-arm64.cc",
         "patchSetId": 10
@@ -16,6 +39,24 @@
       "revId": "789c039076828f0c82b018824aef16d61b1e13d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511ffd97_401939bf",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 11663,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-30T15:27:15Z",
+      "side": 0,
+      "message": "Ack. This changes semantics. But if if passes the tests then +1. :)",
+      "parentUuid": "97560819_96724ea3",
+      "revId": "789c039076828f0c82b018824aef16d61b1e13d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
