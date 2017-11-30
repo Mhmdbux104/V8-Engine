@@ -84,6 +84,7 @@ LookupIterator LookupIterator::ForTransitionHandler(
   PropertyDetails details = PropertyDetails::Empty();
   bool has_property;
   if (transition_map->is_dictionary_map()) {
+    // This is dead code.
     details = PropertyDetails(kData, NONE, PropertyCellType::kNoCell);
     has_property = false;
   } else {
@@ -495,6 +496,9 @@ void LookupIterator::ApplyTransitionToDataProperty(Handle<JSObject> receiver) {
     Handle<NameDictionary> dictionary(receiver->property_dictionary(),
                                       isolate_);
     int entry;
+    if (receiver->map()->is_prototype_map()) {
+      JSObject::InvalidatePrototypeChains(receiver->map());
+    }
     dictionary = NameDictionary::Add(dictionary, name(),
                                      isolate_->factory()->uninitialized_value(),
                                      property_details_, &entry);
