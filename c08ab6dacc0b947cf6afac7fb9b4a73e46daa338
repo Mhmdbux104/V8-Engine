@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b8659f9_aa40096a",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-11-30T15:49:12Z",
+      "side": 0,
+      "message": "I am wondering whether the kWord64 case can ever happen...",
+      "range": {
+        "startLine": 1024,
+        "startChar": 15,
+        "endLine": 1024,
+        "endChar": 70
+      },
+      "revId": "c08ab6dacc0b947cf6afac7fb9b4a73e46daa338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
