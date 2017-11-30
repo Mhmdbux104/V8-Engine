@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a366fc_216fdc73",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T13:35:28Z",
+      "side": 1,
+      "message": "I like that you pulled this out to its own file. I think now it makes sense to inline those platform-specific files, since they are mostly overhead (20+  lines each, plus build rules, for just 2 constexprs).",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6827222b_79ec71b3",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T13:35:28Z",
+      "side": 1,
+      "message": "It seems weird that this is implemented only in LiftoffAssembler. Should we move this up to TurboAssembler?",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44159bec_b3f29fc1",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T13:35:28Z",
+      "side": 1,
+      "message": "Nit: \"Use a switch\" might read better.",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f90b4d36_c8b4db91",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T13:35:28Z",
+      "side": 1,
+      "message": "Is it possible to eliminate no_reg? It looks like it is only used once above (other than asserts).",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a4da3c_32c5cebf",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T13:35:28Z",
+      "side": 1,
+      "message": "Without seeing the uses, why are gp() and fp() not sufficient?",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
