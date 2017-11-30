@@ -45,7 +45,7 @@ class PreparserTestSuite(testsuite.TestSuite):
       if expectation:
         flags += ["--throws"]
       flags += extra_flags
-      test = testcase.TestCase(self, testname, flags=flags)
+      test = self._create_test(testname, flags=flags)
       result.append(test)
     def Template(name, source):
       def MkTest(replacement, expectation):

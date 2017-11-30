@@ -27,9 +27,11 @@
 
 
 class TestCase(object):
-  def __init__(self, suite, path, variant=None, flags=None):
+  def __init__(self, suite, path, name, variant=None, flags=None):
     self.suite = suite        # TestSuite object
     self.path = path          # string, e.g. 'div-mod', 'test-api/foo'
+    self.name = name          # string that identifies test in the status file
+
     self.flags = flags or []  # list of strings, flags specific to this test
     self.variant = variant    # name of the used testing variant
     self.output = None
@@ -39,13 +41,14 @@ class TestCase(object):
     self.cmd = None
 
   def CopyAddingFlags(self, variant, flags):
-    return TestCase(self.suite, self.path, variant, self.flags + flags)
+    return TestCase(
+        self.suite, self.path, self.name, variant, self.flags + flags)
 
   def suitename(self):
     return self.suite.name
 
   def GetLabel(self):
-    return self.suitename() + "/" + self.suite.CommonTestName(self)
+    return self.suitename() + "/" + self.name
 
   def __getstate__(self):
     """Representation to pickle test cases.
