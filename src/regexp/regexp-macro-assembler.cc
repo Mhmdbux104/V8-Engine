@@ -271,6 +271,7 @@ NativeRegExpMacroAssembler::Result NativeRegExpMacroAssembler::Match(
 }
 
 
+DISABLE_CFI_ICALL
 NativeRegExpMacroAssembler::Result NativeRegExpMacroAssembler::Execute(
     Code* code,
     String* input,  // This needs to be the unpacked (sliced, cons) string.
