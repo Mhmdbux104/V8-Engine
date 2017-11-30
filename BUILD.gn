@@ -114,7 +114,7 @@ declare_args() {
   v8_use_mips_abi_hardfloat = true
 
   # Controls the threshold for on-heap/off-heap Typed Arrays.
-  v8_typed_array_max_size_in_heap = 64
+  v8_typed_array_max_size_in_heap = 0
 
   # List of extra files to snapshot. They will be snapshotted in order so
   # if files export symbols used by later files, they should go first.

@@ -399,13 +399,8 @@ class V8_EXPORT_PRIVATE Factory final {
                                          int frame_size, int parameter_count,
                                          Handle<FixedArray> constant_pool);
 
-  Handle<FixedTypedArrayBase> NewFixedTypedArrayWithExternalPointer(
-      int length, ExternalArrayType array_type, void* external_pointer,
-      PretenureFlag pretenure = NOT_TENURED);
-
   Handle<FixedTypedArrayBase> NewFixedTypedArray(
-      int length, ExternalArrayType array_type, bool initialize,
-      PretenureFlag pretenure = NOT_TENURED);
+      ExternalArrayType array_type, PretenureFlag pretenure = NOT_TENURED);
 
   Handle<Cell> NewCell(Handle<Object> value);
 
@@ -577,7 +572,7 @@ class V8_EXPORT_PRIVATE Factory final {
                                        size_t byte_offset, size_t length,
                                        PretenureFlag pretenure = NOT_TENURED);
 
-  // Creates a new on-heap JSTypedArray.
+  // Creates a new OFF-heap JSTypedArray.
   Handle<JSTypedArray> NewJSTypedArray(ElementsKind elements_kind,
                                        size_t number_of_elements,
                                        PretenureFlag pretenure = NOT_TENURED);

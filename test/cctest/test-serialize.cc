@@ -854,8 +854,7 @@ TEST(CustomSnapshotDataBlobNeuteredArrayBuffer) {
     i::Handle<i::JSTypedArray> array =
         i::Handle<i::JSTypedArray>::cast(v8::Utils::OpenHandle(*x));
     CHECK(array->WasNeutered());
-    CHECK_NULL(
-        FixedTypedArrayBase::cast(array->elements())->external_pointer());
+    CHECK_NULL(array->data_pointer());
   }
   isolate->Dispose();
   delete[] blob.data;  // We can dispose of the snapshot blob now.
@@ -871,7 +870,7 @@ i::Handle<i::JSArrayBuffer> GetBufferFromTypedArray(
   return i::handle(i::JSArrayBuffer::cast(view->buffer()));
 }
 
-TEST(CustomSnapshotDataBlobOnOrOffHeapTypedArray) {
+TEST(CustomSnapshotDataBlobOffHeapTypedArray) {
   const char* code =
       "var x = new Uint8Array(8);"
       "x[0] = 12;"
@@ -921,11 +920,10 @@ TEST(CustomSnapshotDataBlobOnOrOffHeapTypedArray) {
 
     i::Handle<i::JSArrayBuffer> buffer =
         GetBufferFromTypedArray(CompileRun("x"));
-    // The resulting buffer should be on-heap.
-    CHECK_NULL(buffer->backing_store());
+    CHECK_NOT_NULL(buffer->backing_store());
 
     buffer = GetBufferFromTypedArray(CompileRun("y"));
-    CHECK_NULL(buffer->backing_store());
+    CHECK_NOT_NULL(buffer->backing_store());
 
     buffer = GetBufferFromTypedArray(CompileRun("z"));
     // The resulting buffer should be off-heap.

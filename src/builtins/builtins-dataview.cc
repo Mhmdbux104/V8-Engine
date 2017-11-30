@@ -100,6 +100,14 @@ BUILTIN(DataViewConstructor_ConstructStub) {
   // 13. Set O's [[ByteLength]] internal slot to viewByteLength.
   Handle<JSDataView>::cast(result)->set_byte_length(*view_byte_length);
 
+  uint32_t offset_uint;
+  CHECK(offset->ToUint32(&offset_uint));  // TODO(me): nope
+  intptr_t backing_store =
+      reinterpret_cast<intptr_t>(array_buffer->backing_store());
+
+  Handle<JSDataView>::cast(result)->set_data_pointer(
+      reinterpret_cast<void*>(backing_store + offset_uint));
+
   // 14. Set O's [[ByteOffset]] internal slot to offset.
   Handle<JSDataView>::cast(result)->set_byte_offset(*offset);
 

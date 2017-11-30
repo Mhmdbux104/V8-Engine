@@ -520,9 +520,10 @@ JsonStringifier::Result JsonStringifier::SerializeJSObject(
   Result stack_push = StackPush(object);
   if (stack_push != SUCCESS) return stack_push;
 
+  // TODO(petermarshall): Handle empty TypedArrays here.
   if (property_list_.is_null() &&
       object->map()->instance_type() > LAST_CUSTOM_ELEMENTS_RECEIVER &&
-      object->HasFastProperties() &&
+      object->HasFastProperties() && !object->IsJSTypedArray() &&
       Handle<JSObject>::cast(object)->elements()->length() == 0) {
     DCHECK(object->IsJSObject());
     DCHECK(!object->IsJSGlobalProxy());

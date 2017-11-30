@@ -331,18 +331,18 @@ double GetScalarElement(T* array, int index) {
 }
 
 template <class T>
-void DoPrintElements(std::ostream& os, Object* object) {  // NOLINT
+void DoPrintElements(std::ostream& os, Object* object, int length) {  // NOLINT
   const bool print_the_hole = std::is_same<T, FixedDoubleArray>::value;
   T* array = T::cast(object);
-  if (array->length() == 0) return;
+  if (length == 0) return;
   int previous_index = 0;
   double previous_value = GetScalarElement(array, 0);
   double value = 0.0;
   int i;
-  for (i = 1; i <= array->length(); i++) {
-    if (i < array->length()) value = GetScalarElement(array, i);
+  for (i = 1; i <= length; i++) {
+    if (i < length) value = GetScalarElement(array, i);
     bool values_are_nan = std::isnan(previous_value) && std::isnan(value);
-    if (i != array->length() && (previous_value == value || values_are_nan) &&
+    if (i != length && (previous_value == value || values_are_nan) &&
         IsTheHoleAt(array, i - 1) == IsTheHoleAt(array, i)) {
       continue;
     }
@@ -430,11 +430,11 @@ void PrintSloppyArgumentElements(std::ostream& os, ElementsKind kind,
 
 }  // namespace
 
-void JSObject::PrintElements(std::ostream& os) {  // NOLINT
+void JSObject::PrintElements(std::ostream& os, int length) {  // NOLINT
   // Don't call GetElementsKind, its validation code can cause the printer to
   // fail when debugging.
   os << " - elements = " << Brief(elements()) << " {";
-  if (elements()->length() == 0) {
+  if (length == 0) {
     os << " }\n";
     return;
   }
@@ -449,14 +449,15 @@ void JSObject::PrintElements(std::ostream& os) {  // NOLINT
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {
-      DoPrintElements<FixedDoubleArray>(os, elements());
+      DoPrintElements<FixedDoubleArray>(os, elements(), length);
       break;
     }
 
-#define PRINT_ELEMENTS(Type, type, TYPE, elementType, size) \
-  case TYPE##_ELEMENTS: {                                   \
-    DoPrintElements<Fixed##Type##Array>(os, elements());    \
-    break;                                                  \
+#define PRINT_ELEMENTS(Type, type, TYPE, elementType, size)  \
+  case TYPE##_ELEMENTS: {                                    \
+    DoPrintElements<Typed##Type##Array>(                     \
+        os, this, JSTypedArray::cast(this)->length_value()); \
+    break;                                                   \
   }
       TYPED_ARRAYS(PRINT_ELEMENTS)
 #undef PRINT_ELEMENTS
@@ -514,8 +515,14 @@ static void JSObjectPrintBody(std::ostream& os, JSObject* obj,  // NOLINT
   os << " {";
   if (obj->PrintProperties(os)) os << "\n ";
   os << "}\n";
-  if (print_elements && obj->elements()->length() > 0) {
-    obj->PrintElements(os);
+  if (print_elements) {
+    int length;
+    if (obj->IsJSTypedArray()) {
+      length = static_cast<int32_t>(JSTypedArray::cast(obj)->length_value());
+    } else {
+      length = obj->elements()->length() > 0;
+    }
+    if (length > 0) obj->PrintElements(os, length);
   }
   int embedder_fields = obj->GetEmbedderFieldCount();
   if (embedder_fields > 0) {
@@ -663,7 +670,7 @@ void FixedDoubleArray::FixedDoubleArrayPrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "FixedDoubleArray");
   os << "\n - map = " << Brief(map());
   os << "\n - length: " << length();
-  DoPrintElements<FixedDoubleArray>(os, this);
+  DoPrintElements<FixedDoubleArray>(os, this, this->length());
   os << "\n";
 }
 

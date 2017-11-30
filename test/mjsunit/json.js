@@ -493,6 +493,10 @@ assertTrue(Object.prototype.isPrototypeOf(o2));
 var json = '{"stuff before slash\\\\stuff after slash":"whatever"}';
 TestStringify(json, JSON.parse(json));
 
+// Test TypedArrays.
+TestStringify('{}', new Uint8Array());
+TestStringify('{"0":1,"1":2,"2":3}', new Uint8Array([1,2,3]));
+
 
 // https://bugs.chromium.org/p/v8/issues/detail?id=3139
 

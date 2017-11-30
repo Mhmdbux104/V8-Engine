@@ -177,6 +177,16 @@ void JSArrayBufferView::set_byte_length(Object* value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteLengthOffset, value, mode);
 }
 
+void* JSArrayBufferView::data_pointer() const {
+  intptr_t ptr = READ_INTPTR_FIELD(this, kDataPointerOffset);
+  return reinterpret_cast<void*>(ptr);
+}
+
+void JSArrayBufferView::set_data_pointer(void* value, WriteBarrierMode mode) {
+  intptr_t ptr = reinterpret_cast<intptr_t>(value);
+  WRITE_INTPTR_FIELD(this, kDataPointerOffset, ptr);
+}
+
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
 #ifdef VERIFY_HEAP
 ACCESSORS(JSArrayBufferView, raw_byte_offset, Object, kByteOffsetOffset)
