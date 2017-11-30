@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "060b8eb3_5334ecb5",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T17:43:49Z",
+      "side": 1,
+      "message": "This will still add an entry to the result set, even if the decoder detects an error before.",
+      "parentUuid": "9542c0e6_46964e2d",
+      "revId": "5d673d6d74de8b8011484e1dae03d1b26fb57893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "371b1134_6cb8e155",
         "filename": "test/mjsunit/regress/wasm/regress-789952.js",
         "patchSetId": 1
