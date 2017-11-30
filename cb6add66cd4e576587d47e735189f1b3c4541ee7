@@ -39,6 +39,24 @@
       "revId": "cb6add66cd4e576587d47e735189f1b3c4541ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af6e1538_684cb5cf",
+        "filename": "src/isolate.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-11-30T15:34:12Z",
+      "side": 1,
+      "message": "I think _this_ is a sort of special case, the logic doesn\u0027t apply well to the ordinary ReportMessage case, so it would be hard to share it. Also, as far as I\u0027m aware, g++ and clang++ will inline this case very easily, so it simply produces more readable/concise code for an algorithm specific to this function, without really hurting debugging or performance.\n\n---\n\nThat said, I\u0027m quite sure the exception handling needs of the JS RunMicrotasks pump will change in the future, and it\u0027s possible this entire function (ReportPendingMessageFromJavaScript) could disappear. I don\u0027t have that much knowledge of this area.\n\nWhat do you think, can we keep the lambda as-is for now, since this code doesn\u0027t really make sense in the other case?",
+      "parentUuid": "9eddb1c7_1ab3f000",
+      "revId": "cb6add66cd4e576587d47e735189f1b3c4541ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
