@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965b3d9a_85cf6253",
+        "filename": "src/execution.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-30T13:36:30Z",
+      "side": 1,
+      "message": "nit: s/auto/Handle\u003cObject\u003e/",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 6
+      },
+      "revId": "cb6add66cd4e576587d47e735189f1b3c4541ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -314,6 +314,30 @@
     },
     {
       "key": {
+        "uuid": "58cbeffe_da63a276",
+        "filename": "src/code-stubs.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-11-30T13:36:30Z",
+      "side": 1,
+      "message": "Ack. Fine to land as is, we can always split apart those two things later.",
+      "parentUuid": "239aeb77_619b4e3e",
+      "range": {
+        "startLine": 792,
+        "startChar": 2,
+        "endLine": 792,
+        "endChar": 52
+      },
+      "revId": "1926c33f3803efec64ce5b921ae6e2223320f047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54063ccb_f20137bf",
         "filename": "src/isolate.cc",
         "patchSetId": 22
