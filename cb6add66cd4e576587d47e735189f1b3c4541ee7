@@ -22,6 +22,23 @@
       "revId": "cb6add66cd4e576587d47e735189f1b3c4541ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eddb1c7_1ab3f000",
+        "filename": "src/isolate.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-11-30T13:44:24Z",
+      "side": 1,
+      "message": "random drive-by nit: I\u0027d prefer static helpers, we make limited use of lambdas otherwise.",
+      "revId": "cb6add66cd4e576587d47e735189f1b3c4541ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
