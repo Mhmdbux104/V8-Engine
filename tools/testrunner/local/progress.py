@@ -62,7 +62,7 @@ class ProgressIndicator(object):
     else:
       negative_marker = ''
     print "=== %(label)s %(negative)s===" % {
-      'label': test.GetLabel(),
+      'label': test.get_label(),
       'negative': negative_marker
     }
 
@@ -136,7 +136,7 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
         outcome = 'FAIL'
     else:
       outcome = 'pass'
-    print 'Done running %s: %s' % (test.GetLabel(), outcome)
+    print 'Done running %s: %s' % (test.get_label(), outcome)
     sys.stdout.flush()
 
   def Heartbeat(self):
@@ -179,7 +179,7 @@ class CompactProgressIndicator(ProgressIndicator):
     print ""  # Line break.
 
   def HasRun(self, test, has_unexpected_output):
-    self.PrintProgress(test.GetLabel())
+    self.PrintProgress(test.get_label())
     if has_unexpected_output:
       self.ClearLine(self.last_status_length)
       self.PrintFailureHeader(test)
@@ -284,7 +284,7 @@ class JUnitTestProgressIndicator(ProgressIndicator):
       if test.output.HasTimedOut():
         fail_text += "--- TIMEOUT ---"
     self.outputter.HasRunTest(
-        [test.GetLabel()] + self.runner.context.mode_flags + test.flags,
+        [test.get_label()] + self.runner.context.mode_flags + test.flags,
         test.duration,
         fail_text)
 
@@ -318,12 +318,12 @@ class JsonTestProgressIndicator(ProgressIndicator):
     timed_tests.sort(lambda a, b: cmp(b.duration, a.duration))
     slowest_tests = [
       {
-        "name": test.GetLabel(),
+        "name": test.get_label(),
         "flags": test.flags,
         "command": test.cmd.to_string(relative=True),
         "duration": test.duration,
         "marked_slow": statusfile.IsSlow(
-          test.suite.GetStatusFileOutcomes(test)),
+            test.suite.GetStatusFileOutcomes(test.name, test.variant)),
       } for test in timed_tests[:20]
     ]
 
@@ -348,7 +348,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
       return
 
     self.results.append({
-      "name": test.GetLabel(),
+      "name": test.get_label(),
       "flags": test.flags,
       "command": test.cmd.to_string(relative=True),
       "run": test.run,
@@ -396,7 +396,7 @@ class FlakinessTestProgressIndicator(ProgressIndicator):
     key = "/".join(
         sorted(flag.lstrip("-")
                for flag in self.runner.context.extra_flags + test.flags) +
-        ["test", test.GetLabel()],
+        ["test", test.get_label()],
     )
     outcome = test.suite.GetOutcome(test)
     assert outcome in ["PASS", "FAIL", "CRASH", "TIMEOUT"]

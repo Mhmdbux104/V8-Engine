@@ -63,11 +63,8 @@ class PromiseAplusTestSuite(testsuite.TestSuite):
       ['run-tests.js']
     ]
 
-  def CommonTestName(self, testcase):
-    return testcase.path.split(os.path.sep)[-1]
-
   def ListTests(self, context):
-    return [testcase.TestCase(self, fname[:-len('.js')]) for fname in
+    return [self._create_test(fname[:-len('.js')]) for fname in
             os.listdir(os.path.join(self.root, TEST_NAME, 'lib', 'tests'))
             if fname.endswith('.js')]
 
@@ -94,6 +91,10 @@ class PromiseAplusTestSuite(testsuite.TestSuite):
       return True
     return not 'All tests have run.' in testcase.output.stdout or \
            'FAIL:' in testcase.output.stdout
+
+  def _path_to_name(self, path):
+    return path.split(os.path.sep)[-1]
+
 
 def GetSuite(name, root):
   return PromiseAplusTestSuite(name, root)
