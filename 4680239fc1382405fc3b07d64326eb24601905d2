@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84c91466_0d6f6596",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-30T06:27:21Z",
+      "side": 1,
+      "message": "You are right. This is actually a bug :)",
+      "parentUuid": "48dc49d4_2fa4b334",
+      "range": {
+        "startLine": 437,
+        "startChar": 11,
+        "endLine": 437,
+        "endChar": 15
+      },
+      "revId": "4680239fc1382405fc3b07d64326eb24601905d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "baa2456a_a579e2a5",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 1
