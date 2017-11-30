@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ca2bcc3f_d8532fcb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T17:46:33Z",
+      "side": 1,
+      "message": "Oh, I see. If we put the check just before adding a result, then it catches all the cases (e.g. the name length being invalid).",
+      "parentUuid": "060b8eb3_5334ecb5",
+      "revId": "5d673d6d74de8b8011484e1dae03d1b26fb57893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "371b1134_6cb8e155",
         "filename": "test/mjsunit/regress/wasm/regress-789952.js",
         "patchSetId": 1
