@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ad6d491_6fdc4acb",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7085,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-11-30T12:47:04Z",
+      "side": 1,
+      "message": "fit",
+      "range": {
+        "startLine": 7085,
+        "startChar": 30,
+        "endLine": 7085,
+        "endChar": 33
+      },
+      "revId": "091246b3d394e658968e7185513eacaaa55eea0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
