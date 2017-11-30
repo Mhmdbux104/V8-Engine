@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50b3f779_dd232d13",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-11-30T23:56:28Z",
+      "side": 1,
+      "message": "This bug has been fixed in the meantime, and exponentiation is in the CQ as I type this. So this entire section should no longer be needed.",
+      "range": {
+        "startLine": 462,
+        "startChar": 2,
+        "endLine": 462,
+        "endChar": 56
+      },
+      "revId": "c8773a40415fa3d6d3f127ec6ed5a522a2e79816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
