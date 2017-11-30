@@ -839,6 +839,7 @@ int GlobalHandles::DispatchPendingPhantomCallbacks(
 }
 
 
+DISABLE_CFI_ICALL
 void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate) {
   Data::Callback* callback_addr = nullptr;
   if (node_ != nullptr) {
