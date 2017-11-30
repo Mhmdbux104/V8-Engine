@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "52c40521_726f4daf",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T14:32:14Z",
+      "side": 1,
+      "message": "That totally makes sense! Done.",
+      "parentUuid": "a8a366fc_216fdc73",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6827222b_79ec71b3",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a12d25b_5fdb0548",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T14:32:14Z",
+      "side": 1,
+      "message": "I think the general problem is that we don\u0027t know which portion of the register to move.\nGiven my recent experiment about the performance difference between movl and movq, we should probably move this whole method to the platform specific file, and eventually pass down the type of the value stored in the register.\nI moved it now, and added a TODO to add the type.",
+      "parentUuid": "6827222b_79ec71b3",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4b9b5128_18649ff0",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T14:32:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44159bec_b3f29fc1",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f90b4d36_c8b4db91",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-11-30T13:35:28Z",
       "side": 1,
       "message": "Is it possible to eliminate no_reg? It looks like it is only used once above (other than asserts).",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66af80c_590a1340",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T14:32:14Z",
+      "side": 1,
+      "message": "Yes, it\u0027s possible, but it would require to initialize \"yet unused\" LiftoffRegisters with a valid register. Would you prefer that?\nNote that we also have Register::no_reg() and DoubleRegister::no_reg().",
+      "parentUuid": "f90b4d36_c8b4db91",
       "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1519d7ec_7d23119d",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T14:32:14Z",
+      "side": 1,
+      "message": "Oh, yes, they are not needed yet. I will push this to the next CL, in which they will be used because the BinOp method is implemented generically. We can still discuss this there then.",
+      "parentUuid": "51a4da3c_32c5cebf",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
