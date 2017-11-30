@@ -2187,6 +2187,21 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object,
 
     int entry = dictionary->FindEntry(name);
     if (entry == NameDictionary::kNotFound) {
+
+#ifdef DEBUG
+    if (object->map()->is_prototype_map()) {
+      Object* maybe_proto_info = object->map()->prototype_info();
+      if (maybe_proto_info->IsPrototypeInfo()) {
+        PrototypeInfo* proto_info = PrototypeInfo::cast(maybe_proto_info);
+        Object* maybe_cell = proto_info->validity_cell();
+        if (maybe_cell->IsCell()) {
+          Cell* cell = Cell::cast(maybe_cell);
+          DCHECK_EQ(cell->value(), Smi::FromInt(Map::kPrototypeChainInvalid));
+        }
+      }
+    }
+#endif  // DEBUG
+
       dictionary = NameDictionary::Add(dictionary, name, value, details);
       object->SetProperties(*dictionary);
     } else {
@@ -12551,9 +12566,10 @@ static void InvalidatePrototypeChainsInternal(Map* map) {
 
 
 // static
-void JSObject::InvalidatePrototypeChains(Map* map) {
+Map* JSObject::InvalidatePrototypeChains(Map* map) {
   DisallowHeapAllocation no_gc;
   InvalidatePrototypeChainsInternal(map);
+  return map;
 }
 
 
