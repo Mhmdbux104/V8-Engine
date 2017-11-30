@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "3b7e6043_59e4841d",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T19:33:34Z",
+      "side": 1,
+      "message": "As discussed, I now removed the no_reg, and changed the implementation in the follow-up CL.",
+      "parentUuid": "f7b00d86_fc4965c2",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51a4da3c_32c5cebf",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 3
