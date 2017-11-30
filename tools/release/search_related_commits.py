@@ -89,6 +89,7 @@ def _search_related_commits(
   # Replace brackets or else they are wrongly interpreted by --grep
   title = title.replace("[", "\\[")
   title = title.replace("]", "\\]")
+  title = title.replace("*", "\\*")
 
   found_by_title = git_execute(
       git_working_dir, git_args(title), verbose).strip()
