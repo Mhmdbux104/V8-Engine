@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70e5f157_9b8efdbb",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-11-30T09:33:23Z",
+      "side": 1,
+      "message": "Is is possible to assert that the length of data_ is less or equal to kHeaderSize + size * sizeof(..) ?",
+      "range": {
+        "startLine": 439,
+        "startChar": 2,
+        "endLine": 439,
+        "endChar": 8
+      },
+      "revId": "556abddcc60e98c2f71b7d56af06d9768beb4755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
