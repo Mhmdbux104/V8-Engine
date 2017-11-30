@@ -500,6 +500,7 @@ config("toolchain") {
   if (is_clang) {
     cflags += [
       "-Wsign-compare",
+      "-Wunreachable-code",
 
       # TODO(hans): Remove once http://crbug.com/428099 is resolved.
       "-Winconsistent-missing-override",
