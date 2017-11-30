@@ -32,6 +32,7 @@ namespace wasm {
 namespace {
 
 constexpr char kNameString[] = "name";
+constexpr char kSourceMappingURLString[] = "sourceMappingURL";
 constexpr char kExceptionString[] = "exception";
 constexpr char kUnknownString[] = "<unknown>";
 
@@ -70,6 +71,8 @@ const char* SectionName(SectionCode code) {
       return "Data";
     case kNameSectionCode:
       return kNameString;
+    case kSourceMappingURLSectionCode:
+      return kSourceMappingURLString;
     case kExceptionSectionCode:
       if (FLAG_experimental_wasm_eh) return kExceptionString;
       return kUnknownString;
@@ -219,6 +222,11 @@ class WasmSectionIterator {
           strncmp(reinterpret_cast<const char*>(section_name_start),
                   kNameString, num_chars(kNameString)) == 0) {
         section_code = kNameSectionCode;
+      } else if (string.length() == num_chars(kSourceMappingURLString) &&
+                 strncmp(reinterpret_cast<const char*>(section_name_start),
+                         kSourceMappingURLString,
+                         num_chars(kSourceMappingURLString)) == 0) {
+        section_code = kSourceMappingURLSectionCode;
       }
     } else if (!IsValidSectionCode(section_code)) {
       decoder_.errorf(decoder_.pc(), "unknown section code #0x%02x",
@@ -329,7 +337,7 @@ class ModuleDecoderImpl : public Decoder {
           static_cast<const void*>(bytes.end()));
 
     // Check if the section is out-of-order.
-    if (section_code < next_section_) {
+    if (section_code < next_section_ && section_code < kFirstUnorderedSection) {
       errorf(pc(), "unexpected section: %s", SectionName(section_code));
       return;
     }
@@ -400,6 +408,9 @@ class ModuleDecoderImpl : public Decoder {
           errorf(pc(), "unexpected section: %s", SectionName(section_code));
         }
         break;
+      case kSourceMappingURLSectionCode:
+        DecodeSourceMappingURLSection();
+        break;
       default:
         errorf(pc(), "unexpected section: %s", SectionName(section_code));
         return;
@@ -408,9 +419,10 @@ class ModuleDecoderImpl : public Decoder {
     if (pc() != bytes.end()) {
       const char* msg = pc() < bytes.end() ? "shorter" : "longer";
       errorf(pc(),
-             "section was %s than expected size "
+             "section %s was %s than expected size "
              "(%zu bytes expected, %zu decoded)",
-             msg, bytes.size(), static_cast<size_t>(pc() - bytes.begin()));
+             msg, SectionName(section_code), bytes.size(),
+             static_cast<size_t>(pc() - bytes.begin()));
     }
   }
 
@@ -766,6 +778,15 @@ class ModuleDecoderImpl : public Decoder {
       WasmDataSegment* segment = &module_->data_segments.back();
       DecodeDataSegmentInModule(module_.get(), segment);
     }
+  }
+
+  void DecodeSourceMappingURLSection() {
+    Decoder inner(start_, pc_, end_, buffer_offset_);
+    ModuleWireBytes wire_bytes(pc_, end_);
+    WireBytesRef name = wasm::consume_string(inner, false, "module name");
+    module_->SetSourceMap(name);
+    // Skip the whole mapping section in the outer decoder.
+    consume_bytes(static_cast<uint32_t>(end_ - start_), nullptr);
   }
 
   void DecodeNameSection() {

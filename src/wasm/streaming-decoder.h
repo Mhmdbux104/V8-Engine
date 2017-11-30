@@ -184,8 +184,9 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   SectionBuffer* CreateNewBuffer(uint32_t module_offset, uint8_t id,
                                  size_t length,
                                  Vector<const uint8_t> length_bytes) {
-    // Check the order of sections. Unknown sections can appear at any position.
-    if (id != kUnknownSectionCode) {
+    // Check the order of sections. Unknown sections + named sections
+    // can appear at any position.
+    if (id != kUnknownSectionCode && id < kFirstUnorderedSection) {
       if (id < next_section_id_) {
         Error("Unexpected section");
         return nullptr;

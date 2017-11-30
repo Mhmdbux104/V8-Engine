@@ -1908,7 +1908,7 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   // be stored in the shared module data.
   Handle<Script> script;
   Handle<ByteArray> asm_js_offset_table;
-  if (asm_js_script.is_null()) {
+  if (asm_js_script.is_null() && !module->HasSourceMap()) {
     script = CreateWasmScript(isolate_, wire_bytes);
   } else {
     script = asm_js_script;

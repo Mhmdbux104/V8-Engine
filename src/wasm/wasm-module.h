@@ -176,9 +176,13 @@ struct V8_EXPORT_PRIVATE WasmModule {
   bool is_wasm() const { return origin_ == kWasmOrigin; }
   bool is_asm_js() const { return origin_ == kAsmJsOrigin; }
 
+  void SetSourceMap(WireBytesRef name) { source_map_ = name; }
+  bool HasSourceMap() { return source_map_.is_empty(); }
+
  private:
   // TODO(kschimpf) - Encapsulate more fields.
   ModuleOrigin origin_ = kWasmOrigin;  // origin of the module
+  WireBytesRef source_map_;
 };
 
 typedef Managed<WasmModule> WasmModuleWrapper;

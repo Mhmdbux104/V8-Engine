@@ -227,7 +227,8 @@ WasmModuleBuilder::WasmModuleBuilder(Zone* zone)
       min_memory_size_(16),
       max_memory_size_(0),
       has_max_memory_size_(false),
-      has_shared_memory_(false) {}
+      has_shared_memory_(false),
+      has_source_map_(false) {}
 
 WasmFunctionBuilder* WasmModuleBuilder::AddFunction(FunctionSig* sig) {
   functions_.push_back(new (zone_) WasmFunctionBuilder(this));

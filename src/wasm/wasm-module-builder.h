@@ -252,6 +252,8 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
 
   FunctionSig* GetSignature(uint32_t index) { return signatures_[index]; }
 
+  bool HasSourceMap() { return has_source_map_; }
+
  private:
   struct WasmFunctionImport {
     Vector<const char> name;
@@ -296,6 +298,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
   uint32_t max_memory_size_;
   bool has_max_memory_size_;
   bool has_shared_memory_;
+  bool has_source_map_;
 };
 
 inline FunctionSig* WasmFunctionBuilder::signature() {
