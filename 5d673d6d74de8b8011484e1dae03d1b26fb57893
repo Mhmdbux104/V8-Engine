@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "891bd74d_8caaa0ce",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T17:37:37Z",
+      "side": 1,
+      "message": "What about putting \"if (!decoder.ok()) break;\" here? Probably additionally to the check you added.",
+      "revId": "5d673d6d74de8b8011484e1dae03d1b26fb57893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "371b1134_6cb8e155",
+        "filename": "test/mjsunit/regress/wasm/regress-789952.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T17:37:37Z",
+      "side": 1,
+      "message": "To make this more robust, could you check the variable c? I guess it should be an empty array?",
+      "revId": "5d673d6d74de8b8011484e1dae03d1b26fb57893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
