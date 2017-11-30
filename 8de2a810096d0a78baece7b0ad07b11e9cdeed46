@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "7a56bd10_0749c3ab",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-11-30T15:22:42Z",
+      "side": 1,
+      "message": "Yeah, I know about those, and it always struck me as strange that a Register could encapsulate something which means no register at all (cue discussion about nullable types).\n\nAFAICT there is only one usage above that could be simplified to not use no_reg. Are there more uses in upcoming CLs?",
+      "parentUuid": "a66af80c_590a1340",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a4da3c_32c5cebf",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 3
