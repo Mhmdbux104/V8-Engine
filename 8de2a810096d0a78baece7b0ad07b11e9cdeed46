@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "f7b00d86_fc4965c2",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-11-30T17:12:41Z",
+      "side": 1,
+      "message": "There is one more here: https://chromium-review.googlesource.com/c/v8/v8/+/796854/2/src/wasm/baseline/liftoff-compiler.cc\nWe could replace this by {Maybe\u003cLiftoffRegister\u003e} or {base::Optional\u003cLiftoffRegister\u003e}. I am not sure if that is nicer though.\nWhatever you prefer!",
+      "parentUuid": "7a56bd10_0749c3ab",
+      "revId": "8de2a810096d0a78baece7b0ad07b11e9cdeed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a4da3c_32c5cebf",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 3
