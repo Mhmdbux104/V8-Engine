@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc4e275_5d0a8519",
+        "filename": "src/isolate.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-11-30T15:58:26Z",
+      "side": 1,
+      "message": "Is ThreadLocalTop actually a sensible place for these?",
+      "revId": "878795eae6a980c66d1993435b3c6289944a09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfc2694_22bb4ed2",
+        "filename": "src/isolate.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 3784,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-11-30T15:58:26Z",
+      "side": 1,
+      "message": "I think this is understood by everyone, but I wanted to comment on this to refresh my own memory:\n\nThe structure of this is,\n\n---\nC++ -\u003e Isolate::RunMicrotasksInternal()\n  while (true):\n    queue \u003d JS -\u003e RunMicrotasks()\n    if (queue \u003d\u003d Undefined) return;\n\n    for (int i \u003d microtask_queue_bailout_index(); i \u003c microtask_queue_bailout_count(); ++i):\n      HandleMicrotaskFromC++();\n---\n\nWhere the JS microtask queue bails out if it encounters a CallHandlerInfo microtask.\n\n---\n\nSo, is that what we want?\n\nAre CallHandlerInfo tasks that common? Would it be sensible to just use the CallAPICallback stub to invoke those instead (or some other mechanism), and eliminate the \"bailout\" machinery? This would make it simpler to perform RunMicrotasks at the end of the top-level JSEntryStub without crossing the language barrier unnecessarily.\n\nI know this can all change later, but it\u0027s worth asking.",
+      "revId": "878795eae6a980c66d1993435b3c6289944a09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
