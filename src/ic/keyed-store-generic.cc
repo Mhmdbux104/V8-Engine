@@ -844,6 +844,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       }
     }
   }
+  // FIXME: what if fast turns dictionary - should we also invalidate at that point?
 
   BIND(&dictionary_properties);
   {
@@ -882,23 +883,34 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     {
       CheckForAssociatedProtector(p->name, slow);
       Label extensible(this);
-      GotoIf(IsPrivateSymbol(p->name), &extensible);
       Node* bitfield2 = LoadMapBitField2(receiver_map);
+      GotoIf(IsPrivateSymbol(p->name), &extensible);
       Branch(IsSetWord32(bitfield2, 1 << Map::kIsExtensible), &extensible,
              slow);
 
       BIND(&extensible);
       LookupPropertyOnPrototypeChain(receiver_map, p->name, &accessor,
                                      &var_accessor_pair, &var_accessor_holder,
-                                     &readonly, slow);
+                                     &readonly, slow); // FIXME: does slow need to be modified
       Label add_dictionary_property_slow(this);
       Add<NameDictionary>(properties, p->name, p->value,
                           &add_dictionary_property_slow);
+
+      Label is_prototype(this);
+      GotoIf(IsSetWord32(bitfield2, Map::IsPrototypeMapBits::kMask), &is_prototype);
+      Return(p->value);
+
+      BIND(&is_prototype);
+      Node* function = ExternalConstant(
+          ExternalReference::invalidate_prototype_chains_function(isolate()));
+      CallCFunction1(MachineType::AnyTagged(),
+                     MachineType::AnyTagged(), function, receiver_map);
       Return(p->value);
 
       BIND(&add_dictionary_property_slow);
       TailCallRuntime(Runtime::kAddDictionaryProperty, p->context, p->receiver,
                       p->name, p->value);
+      // And adddictionaryproperty too??
     }
   }
 
@@ -1032,6 +1044,7 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
     var_language_mode.Bind(SmiConstant(LanguageMode::kSloppy));
     Goto(&call_runtime);
     BIND(&call_runtime);
+    // The slow branch is here... does that need to be modified too?
     TailCallRuntime(Runtime::kSetProperty, context, receiver, name, value,
                     var_language_mode.value());
   }
