@@ -11,3 +11,12 @@ function foo(x) {
 foo(42n);
 %OptimizeFunctionOnNextCall(foo);
 assertEquals(42, foo(42n));
+
+
+function bar(x) {
+  return !x;
+}
+bar(0n);
+%OptimizeFunctionOnNextCall(bar);
+assertSame(true, bar(0n));
+assertSame(false, bar(42n));
