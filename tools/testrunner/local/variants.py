@@ -4,24 +4,43 @@
 
 # Use this to run several variants of the tests.
 ALL_VARIANT_FLAGS = {
-  "default": [[]],
-  "future": [["--future"]],
-  "liftoff": [["--liftoff"]],
-  "stress": [["--stress-opt", "--always-opt"]],
-  # TODO(6792): Write protected code has been temporary added to the below
-  # variant until the feature has been enabled (or staged) by default.
-  "stress_incremental_marking":  [["--stress-incremental-marking", "--write-protect-code-memory"]],
+  'default': [],
+  'future': [
+    '--future',
+  ],
+  'liftoff': [
+    '--liftoff',
+  ],
   # No optimization means disable all optimizations. OptimizeFunctionOnNextCall
   # would not force optimization too. It turns into a Nop. Please see
   # https://chromium-review.googlesource.com/c/452620/ for more discussion.
-  "nooptimization": [["--noopt"]],
-  "stress_background_compile": [["--background-compile", "--stress-background-compile"]],
-  "wasm_traps": [["--wasm_trap_handler", "--invoke-weak-callbacks", "--wasm-jit-to-native"]],
+  'nooptimization': [
+    '--noopt',
+  ],
+  'stress': [
+    '--stress-opt',
+    '--always-opt',
+  ],
+  # TODO(6792): Write protected code has been temporary added to the below
+  # variant until the feature has been enabled (or staged) by default.
+  'stress_incremental_marking':  [
+    '--stress-incremental-marking',
+    '--write-protect-code-memory',
+  ],
+  'stress_background_compile': [
+    '--background-compile',
+    '--stress-background-compile',
+  ],
+  'wasm_traps': [
+    '--wasm_trap_handler',
+    '--invoke-weak-callbacks',
+    '--wasm-jit-to-native',
+  ],
 }
 
 # FAST_VARIANTS implies no --always-opt.
 FAST_VARIANT_FLAGS = dict(
-    (k, [[f for f in v[0] if f != "--always-opt"]])
+    (k, [f for f in v if f != '--always-opt'])
     for k, v in ALL_VARIANT_FLAGS.iteritems()
 )
 

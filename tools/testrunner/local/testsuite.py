@@ -58,7 +58,7 @@ class VariantGenerator(object):
         result = self.fast_variants
     return result
 
-  def GetFlagSets(self, testcase, variant):
+  def GetVariantFlags(self, testcase, variant):
     outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
     if outcomes and statusfile.OnlyFastVariants(outcomes):
       return FAST_VARIANT_FLAGS[variant]
