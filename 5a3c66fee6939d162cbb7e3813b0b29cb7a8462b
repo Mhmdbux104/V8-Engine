@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af76eba_3299ced9",
+        "filename": "infra/testing/client.v8.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-30T12:28:32Z",
+      "side": 1,
+      "message": "nit: please add trailing commas (pyl allows this)\nmakes adding more lines easier",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "5a3c66fee6939d162cbb7e3813b0b29cb7a8462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
