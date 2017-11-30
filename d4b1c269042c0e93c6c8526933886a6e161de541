@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "1951b7ab_bdd4ce7c",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-11-30T21:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d17a7177_19cb6938",
+      "revId": "d4b1c269042c0e93c6c8526933886a6e161de541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e554af9_6ebcc849",
         "filename": "test/inspector/runtime/console-time-repeat.js",
         "patchSetId": 3
