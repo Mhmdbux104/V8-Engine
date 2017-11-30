@@ -7080,7 +7080,10 @@ bool v8::String::CanMakeExternal() {
 
   // Old space strings should be externalized.
   i::Isolate* isolate = obj->GetIsolate();
-  return !isolate->heap()->new_space()->Contains(*obj);
+  if (isolate->heap()->new_space()->Contains(*obj)) return false;
+
+  // Check that the {obj} can fit an ExternalString.
+  return obj->Size() >= i::ExternalString::kSize;
 }
 
 
