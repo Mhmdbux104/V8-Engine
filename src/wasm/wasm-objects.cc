@@ -381,8 +381,9 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   if (old_pages > maximum_pages || pages > maximum_pages - old_pages) {
     return Handle<JSArrayBuffer>::null();
   }
+  // TODO(kschimpf): Do we need to fix this.
   const bool enable_guard_regions = old_buffer.is_null()
-                                        ? trap_handler::UseTrapHandler()
+                                        ? trap_handler::IsTrapHandlerEnabled()
                                         : old_buffer->has_guard_region();
   size_t new_size =
       static_cast<size_t>(old_pages + pages) * WasmModule::kPageSize;
@@ -440,8 +441,9 @@ Handle<WasmMemoryObject> WasmMemoryObject::New(
   Handle<JSArrayBuffer> buffer;
   if (maybe_buffer.is_null()) {
     // If no buffer was provided, create a 0-length one.
+    // TODO(kschimpf): Do we need  to fix this.
     buffer = wasm::SetupArrayBuffer(isolate, nullptr, 0, nullptr, 0, false,
-                                    trap_handler::UseTrapHandler());
+                                    trap_handler::IsTrapHandlerEnabled());
   } else {
     buffer = maybe_buffer.ToHandleChecked();
     // Paranoid check that the buffer size makes sense.
@@ -1027,6 +1029,7 @@ Handle<WasmCompiledModule> WasmCompiledModule::New(
   Handle<WasmCompiledModule> compiled_module(
       reinterpret_cast<WasmCompiledModule*>(*ret), isolate);
   compiled_module->set_native_context(isolate->native_context());
+  compiled_module->set_use_trap_handler(trap_handler::IsTrapHandlerEnabled());
   if (!FLAG_wasm_jit_to_native) {
     compiled_module->InitId();
     compiled_module->set_native_context(isolate->native_context());
@@ -1251,7 +1254,7 @@ void WasmCompiledModule::Reset(Isolate* isolate,
   wasm::NativeModule* native_module = compiled_module->GetNativeModule();
   if (native_module == nullptr) return;
   TRACE("Resetting %zu\n", native_module->instance_id);
-  if (trap_handler::UseTrapHandler()) {
+  if (compiled_module->use_trap_handler()) {
     for (uint32_t i = native_module->num_imported_functions(),
                   e = native_module->FunctionCount();
          i < e; ++i) {
