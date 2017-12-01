@@ -28,11 +28,30 @@ _protocol_generated = [
   "../../include/inspector/Schema.h",
 ]
 
+action("protocol_convert_to_json") {
+  script = "ConvertProtocolToJSON.py"
+  inputs = [
+    "ConvertProtocolToJSON.py",
+    "js_protocol.pdl",
+  ]
+  output_file = "$target_gen_dir/js_protocol.json"
+  outputs = [
+    output_file,
+  ]
+  args = [
+    rebase_path("js_protocol.pdl", root_build_dir),
+    rebase_path(output_file, root_build_dir),
+  ]
+}
+
 action("protocol_compatibility") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
   script = "$_inspector_protocol/CheckProtocolCompatibility.py"
+  deps = [
+    ":protocol_convert_to_json",
+  ]
   inputs = [
-    "js_protocol.json",
+    "$target_gen_dir/js_protocol.json",
   ]
   _stamp = "$target_gen_dir/js_protocol.stamp"
   outputs = [
@@ -41,6 +60,7 @@ action("protocol_compatibility") {
   args = [
     "--stamp",
     rebase_path(_stamp, root_build_dir),
+    rebase_path("$target_gen_dir/js_protocol.json", root_build_dir),
     rebase_path("js_protocol.json", root_build_dir),
   ]
 }
@@ -49,13 +69,14 @@ inspector_protocol_generate("protocol_generated_sources") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
   deps = [
     ":protocol_compatibility",
+    ":protocol_convert_to_json",
   ]
 
   inspector_protocol_dir = _inspector_protocol
   out_dir = target_gen_dir
   config_file = "inspector_protocol_config.json"
   inputs = [
-    "js_protocol.json",
+    "$target_gen_dir/js_protocol.json",
     "inspector_protocol_config.json",
   ]
   outputs = _protocol_generated
