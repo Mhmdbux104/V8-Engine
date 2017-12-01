@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d10cee4_53707f04",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-01T22:58:41Z",
+      "side": 1,
+      "message": "nit: Chromium style guide says to use C++ style cast, so reinterpret_cast\u003ccaddr_t\u003e(address)",
+      "range": {
+        "startLine": 141,
+        "startChar": 21,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "0521cd3d6883f3019a7acb7abd6f8f8bade934b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ae0d29_60d6af5d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-01T22:58:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "0521cd3d6883f3019a7acb7abd6f8f8bade934b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
