@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "b36b3501_98cd8df0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4328,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-01T10:44:47Z",
+      "side": 1,
+      "message": "Can you use #ifdef instead?",
+      "revId": "a29cf4932a0c935964716186c8c67a86f2f1d618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81865f4c_c880f70d",
         "filename": "test/cctest/compiler/codegen-tester.cc",
         "patchSetId": 10
