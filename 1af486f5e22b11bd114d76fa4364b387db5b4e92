@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b30b3932_1cd234b5",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-01T10:13:54Z",
+      "side": 1,
+      "message": "We also have a type Unique. Should maybe that be used here instead?",
+      "revId": "1af486f5e22b11bd114d76fa4364b387db5b4e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8d5d746_6af45b2b",
         "filename": "src/compiler/types.h",
         "patchSetId": 1
