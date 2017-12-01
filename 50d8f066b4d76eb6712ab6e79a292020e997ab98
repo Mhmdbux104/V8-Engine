@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59ff6e79_dd25785a",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2017-12-01T06:33:23Z",
+      "side": 1,
+      "message": "I used OutputDoubleRegister to be lax about the representation check for Simd128Register or FloatRegister. \nIt\u0027s strange that trying to get i.InputFloatRegister(0) will fail here, and Input(0) seems to have Simd128 representation. \nIs it wrong to use DefineSameAsFirst in the instruction selector, when output is Simd128 and input is Float?",
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d933501_d3e44115",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2017-12-01T06:33:23Z",
+      "side": 1,
+      "message": "I assumed that for XMMRegister dst with float representation, the upper 96 bits of the register can be any value, because float operations such as addss don\u0027t care about the upper bits. So I used shufps to extract.\nPlease correct me if it doesn\u0027t align with wasm simd spec and V8 implementation.",
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
