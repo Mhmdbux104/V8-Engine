@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50fcafd8_3fdb6dbd",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-12-01T21:01:00Z",
+      "side": 1,
+      "message": "This is the change from the original land: previously this was \u0026container_[begin_], but in debug builds the MSVC STL implementation asserts that the index is less than the size of the container inside operator[]. This wasn\u0027t actually unsafe in practice (in such a case the pointer isn\u0027t dereferenced), but using std::vector::data is specified to behave properly and is otherwise equivalent.",
+      "revId": "07159184c560dd94705635cb964b2ed6e13185ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
