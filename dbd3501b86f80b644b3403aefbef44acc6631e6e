@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1bdd1d27_7e86282c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-01T14:16:36Z",
+      "side": 1,
+      "message": "We have one for x64, but I did not find one for ia32. That\u0027s why I define one for ia32, and use the existing one for x64.",
+      "parentUuid": "7fa4b3d5_49e0ae42",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23735825_697354c2",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a2b044_47f139ce",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-01T14:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23735825_697354c2",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "eaead842_35e21b26",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-01T14:16:36Z",
+      "side": 1,
+      "message": "That\u0027s what I had before, and then I did not like the code duplication (because both functions actually do exactly the same thing). So I refactored into this template.\nI don\u0027t really see any magic here. The two additional template arguments define a constant and a type to be used in the code, and the code itself is just the same as in the individual functions.\n\nUndoing this now, PTAL to check if you really like this more.",
+      "parentUuid": "29422b26_157f0c84",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1be9640_f95dbf6b",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -73,6 +133,24 @@
       "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b622ed82_2615afc7",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-01T14:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1be9640_f95dbf6b",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
