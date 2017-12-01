@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8d5d746_6af45b2b",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-01T09:55:56Z",
+      "side": 1,
+      "message": "I\u0027ll go through all uses of PlainPrimitive and check if any are left that need to be updated as well.",
+      "revId": "1af486f5e22b11bd114d76fa4364b387db5b4e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad06fcd_9a2167a7",
+        "filename": "test/mjsunit/harmony/bigint/regressions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-01T09:55:56Z",
+      "side": 1,
+      "message": "We already have that in basics.js, but there the two zeros are created by the BigInt function, so we don\u0027t (currently) know that they are of type BigInt. Let\u0027s discuss later.",
+      "revId": "1af486f5e22b11bd114d76fa4364b387db5b4e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
