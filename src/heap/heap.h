@@ -43,6 +43,7 @@ class CodeDataContainer;
 class DeoptimizationData;
 class HandlerTable;
 class JSArrayBuffer;
+class IncrementalMarking;
 
 using v8::MemoryPressureLevel;
 
