@@ -343,6 +343,8 @@ class InstanceBuilder {
   }
   Counters* counters() const { return async_counters().get(); }
 
+  bool UseTrapHandler() const { return compiled_module_->use_trap_handler(); }
+
 // Helper routines to print out errors with imports.
 #define ERROR_THROWER_WITH_MESSAGE(TYPE)                                      \
   void Report##TYPE(const char* error, uint32_t index,                        \
@@ -435,7 +437,7 @@ void InstanceFinalizer(const v8::WeakCallbackInfo<void>& data) {
   } else {
     TRACE("Finalizing %d {\n", compiled_module->instance_id());
 
-    if (trap_handler::UseTrapHandler()) {
+    if (trap_handler::IsTrapHandlerEnabled()) {
       // TODO(6792): No longer needed once WebAssembly code is off heap.
       CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
       Handle<FixedArray> code_table = compiled_module->code_table();
@@ -847,7 +849,8 @@ compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
                                   function_tables,   // --
                                   signature_tables,  // --
                                   empty_code,
-                                  BUILTIN_CODE(isolate, WasmCompileLazy)};
+                                  BUILTIN_CODE(isolate, WasmCompileLazy),
+                                  compiled_module->use_trap_handler()};
     return result;
   } else {
     std::vector<GlobalHandleAddress> function_tables;
@@ -867,7 +870,8 @@ compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
                                   function_tables,   // --
                                   signature_tables,  // --
                                   empty_code,        // --
-                                  BUILTIN_CODE(isolate, WasmCompileLazy)};
+                                  BUILTIN_CODE(isolate, WasmCompileLazy),
+                                  compiled_module->use_trap_handler()};
     return result;
   }
 }
@@ -1927,13 +1931,14 @@ std::unique_ptr<compiler::ModuleEnv> CreateDefaultModuleEnv(
 
   std::vector<Handle<Code>> empty_code;
 
-  compiler::ModuleEnv result = {
-      module,            // --
-      function_tables,   // --
-      signature_tables,  // --
-      empty_code,        // --
-      illegal_builtin    // --
-  };
+  // TODO(kschimpf): Add module-specific policy handling here (see v8:7143)?
+  bool use_trap_handler = trap_handler::IsTrapHandlerEnabled();
+  compiler::ModuleEnv result = {module,            // --
+                                function_tables,   // --
+                                signature_tables,  // --
+                                empty_code,        // --
+                                illegal_builtin,   // --
+                                use_trap_handler};
   return std::unique_ptr<compiler::ModuleEnv>(new compiler::ModuleEnv(result));
 }
 
@@ -2346,7 +2351,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     // Set externally passed ArrayBuffer non neuterable.
     memory->set_is_neuterable(false);
 
-    DCHECK_IMPLIES(trap_handler::UseTrapHandler(),
+    DCHECK_IMPLIES(UseTrapHandler(),
                    module_->is_asm_js() || memory->has_guard_region());
   } else if (initial_pages > 0) {
     memory_ = AllocateMemory(initial_pages);
@@ -2474,7 +2479,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   // Unpack and notify signal handler of protected instructions.
   //--------------------------------------------------------------------------
-  if (trap_handler::UseTrapHandler()) {
+  if (UseTrapHandler()) {
     if (FLAG_wasm_jit_to_native) {
       UnpackAndRegisterProtectedInstructions(isolate_, native_module);
     } else {
@@ -3057,7 +3062,7 @@ Handle<JSArrayBuffer> InstanceBuilder::AllocateMemory(uint32_t num_pages) {
     thrower_->RangeError("Out of memory: wasm memory too large");
     return Handle<JSArrayBuffer>::null();
   }
-  const bool enable_guard_regions = trap_handler::UseTrapHandler();
+  const bool enable_guard_regions = UseTrapHandler();
   Handle<JSArrayBuffer> mem_buffer = NewArrayBuffer(
       isolate_, num_pages * WasmModule::kPageSize, enable_guard_regions);
 

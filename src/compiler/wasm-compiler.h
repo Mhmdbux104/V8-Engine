@@ -69,6 +69,9 @@ struct ModuleEnv {
   const std::vector<Handle<Code>> function_code;
   // If the default code is not a null handle, always use it for direct calls.
   const Handle<Code> default_function_code;
+  // True if trap handling should be used in compiled code, rather than
+  // compiling in bounds checks for each memory access.
+  bool use_trap_handler;
 };
 
 enum RuntimeExceptionSupport : bool {
@@ -389,6 +392,8 @@ class WasmGraphBuilder {
   bool has_simd() const { return has_simd_; }
 
   const wasm::WasmModule* module() { return env_ ? env_->module : nullptr; }
+
+  bool UseTrapHandler() const { return env_ && env_->use_trap_handler; }
 
  private:
   static const int kDefaultBufferSize = 16;
