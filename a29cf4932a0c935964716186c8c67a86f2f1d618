@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c083a975_9947cf01",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4328,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-01T11:04:30Z",
+      "side": 1,
+      "message": "Done. Anything to make you happy :)\nBut note that there are over a hundred \u0027#if DEBUG\u0027 in v8, a dozen of them in wasm/.",
+      "parentUuid": "b36b3501_98cd8df0",
+      "revId": "a29cf4932a0c935964716186c8c67a86f2f1d618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81865f4c_c880f70d",
         "filename": "test/cctest/compiler/codegen-tester.cc",
         "patchSetId": 10
@@ -86,6 +104,30 @@
       "revId": "a29cf4932a0c935964716186c8c67a86f2f1d618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb5b3e2_332985d2",
+        "filename": "test/cctest/compiler/codegen-tester.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-01T11:04:30Z",
+      "side": 1,
+      "message": "Done (removed).",
+      "parentUuid": "81865f4c_c880f70d",
+      "range": {
+        "startLine": 322,
+        "startChar": 19,
+        "endLine": 322,
+        "endChar": 75
+      },
+      "revId": "a29cf4932a0c935964716186c8c67a86f2f1d618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
