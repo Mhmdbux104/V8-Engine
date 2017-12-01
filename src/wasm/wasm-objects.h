@@ -136,6 +136,9 @@ class WasmMemoryObject : public JSObject {
   DECL_OPTIONAL_ACCESSORS(instances, WeakFixedArray)
   DECL_ACCESSORS(wasm_context, Managed<WasmContext>)
 
+  // TODO(kschimpf): Add a field defining whether memory traps (and hence
+  // guard pages) should be used. See issue v8:7143
+
   enum {  // --
     kArrayBufferIndex,
     kMaximumPagesIndex,
@@ -393,7 +396,8 @@ class WasmCompiledModule : public FixedArray {
   MACRO(OBJECT, FixedArray, handler_table)              \
   MACRO(OBJECT, FixedArray, source_positions)           \
   MACRO(OBJECT, Foreign, native_module)                 \
-  MACRO(OBJECT, FixedArray, lazy_compile_data)
+  MACRO(OBJECT, FixedArray, lazy_compile_data)          \
+  MACRO(SMALL_CONST_NUMBER, bool, use_trap_handler)
 
 #define GC_WCM_PROPERTY_TABLE(MACRO)                          \
   MACRO(SMALL_CONST_NUMBER, uint32_t, num_imported_functions) \

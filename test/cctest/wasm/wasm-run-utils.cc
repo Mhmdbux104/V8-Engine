@@ -41,7 +41,7 @@ byte* TestingModuleBuilder::AddMemory(uint32_t size) {
   DCHECK(!instance_object_->has_memory_object());
   test_module_.has_memory = true;
   const bool enable_guard_regions =
-      trap_handler::UseTrapHandler() && test_module_.is_wasm();
+      trap_handler::IsTrapHandlerEnabled() && test_module_.is_wasm();
   uint32_t alloc_size =
       enable_guard_regions ? RoundUp(size, base::OS::CommitPageSize()) : size;
   Handle<JSArrayBuffer> new_buffer =
@@ -212,8 +212,9 @@ uint32_t TestingModuleBuilder::AddBytes(Vector<const byte> bytes) {
 }
 
 compiler::ModuleEnv TestingModuleBuilder::CreateModuleEnv() {
-  return {&test_module_, function_tables_, signature_tables_, function_code_,
-          Handle<Code>::null()};
+  constexpr bool use_trap_handler = false;
+  return {&test_module_,  function_tables_,     signature_tables_,
+          function_code_, Handle<Code>::null(), use_trap_handler};
 }
 
 const WasmGlobal* TestingModuleBuilder::AddGlobal(ValueType type) {
@@ -488,11 +489,11 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
     DCHECK(code_table->get(static_cast<int>(function_index()))
                ->IsUndefined(isolate()));
     code_table->set(static_cast<int>(function_index()), *code);
-    if (trap_handler::UseTrapHandler()) {
+    if (trap_handler::IsTrapHandlerEnabled()) {
       UnpackAndRegisterProtectedInstructionsGC(isolate(), code_table);
     }
   } else {
-    if (trap_handler::UseTrapHandler()) {
+    if (trap_handler::IsTrapHandlerEnabled()) {
       UnpackAndRegisterProtectedInstructions(isolate(), native_module);
     }
   }
@@ -517,7 +518,7 @@ WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
 
 WasmFunctionCompiler::~WasmFunctionCompiler() {
   if (!FLAG_wasm_jit_to_native) {
-    if (trap_handler::UseTrapHandler() &&
+    if (trap_handler::IsTrapHandlerEnabled() &&
         !builder_->GetFunctionCode(function_index()).is_null()) {
       const int handler_index = builder_->GetFunctionCode(function_index())
                                     .GetCode()

@@ -936,7 +936,7 @@ RUNTIME_FUNCTION(Runtime_IsWasmCode) {
 RUNTIME_FUNCTION(Runtime_IsWasmTrapHandlerEnabled) {
   DisallowHeapAllocation no_gc;
   DCHECK_EQ(0, args.length());
-  bool is_enabled = trap_handler::UseTrapHandler();
+  bool is_enabled = trap_handler::IsTrapHandlerEnabled();
   return isolate->heap()->ToBoolean(is_enabled);
 }
 
