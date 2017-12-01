@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f163331f_bb82b334",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-01T17:58:48Z",
+      "side": 1,
+      "message": "Do you know whether \"multiple compilations\" means multiple compilations of the whole module, or is it shared across compiling multiple functions in the same module? If it\u0027s the former, then use_trap_handler probably can\u0027t be shared across compilations.",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61557c4_3df3274d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-01T17:58:48Z",
+      "side": 1,
+      "message": "Since everything else in this class is const, use_trap_handler probably should be too, unless there\u0027s some reason it needs to change after being created. If there is a reason it needs to change, could you note that in a comment?",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7689d2fd_ab70a2ec",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-01T17:58:48Z",
+      "side": 1,
+      "message": "Since we have access to compiled_module here, it would be better to use compiled_module-\u003eUseTrapHandler().",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db0b785_b5fd5612",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-01T17:58:48Z",
+      "side": 1,
+      "message": "You should be able to use array_buffer-\u003ehas_guard_region() instead of adding an additional field.",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1992f5d4_96d86fec",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-01T17:58:48Z",
+      "side": 1,
+      "message": "What about doing trap_handler::IsTrapHandlerEnabled() here?",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
