@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e37f9d50_d2246d5c",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-01T20:46:33Z",
+      "side": 1,
+      "message": "Please monitor this change and also let a whitespace CL go through CQ and land.\n\nThis is the first bot that will be LUCI but still triggers a non-LUCI triggered build. Lets see if this goes well.",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "3471c15adb05998a1103eefd1570c5802a6575c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
