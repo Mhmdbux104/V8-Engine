@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa4b3d5_49e0ae42",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-01T11:59:56Z",
+      "side": 1,
+      "message": "Looks like we have a scratch register defined in macro-assembler.h. We don\u0027t necessarily need to use that one, but a comment here (and using xmm15 as there) would make this easier to understand for someone stumbling over this later.",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23735825_697354c2",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-01T11:59:56Z",
+      "side": 1,
+      "message": "Can you add a TODO here that we should probably use a CallDescriptor to determine which register is the return register? That will make it easier to stay in sync with TF-compiled code. Also, we\u0027ll need to add multi-return support sometime in the future.",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29422b26_157f0c84",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-01T11:59:56Z",
+      "side": 1,
+      "message": "I think there is too much template magic going on here.\nThis is going to be a whole lot simpler if you just write an I32 and an F32 version of this function. It\u0027s easy because there is already a macro wrapping calls to this.",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1be9640_f95dbf6b",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-01T11:59:56Z",
+      "side": 1,
+      "message": "You can save 2 lines with an else if here and below.",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
