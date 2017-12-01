@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e904ba3_dd4c9d58",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-12-01T14:06:20Z",
+      "side": 1,
+      "message": "don\u0027t forget to remove this CAST :)",
+      "range": {
+        "startLine": 193,
+        "startChar": 30,
+        "endLine": 193,
+        "endChar": 34
+      },
+      "revId": "2a6cc4d8cfc6397bf4f5cfd4e5dc8993fa9a4862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f887ae6a_219f50f9",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-12-01T14:06:20Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 222,
+        "startChar": 30,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "2a6cc4d8cfc6397bf4f5cfd4e5dc8993fa9a4862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7392bf9f_4d92b4cd",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-12-01T14:06:20Z",
+      "side": 1,
+      "message": "Prefixing or postfixing types to names?\nYou did word_byte_length, I did things like x_smi before.\nWe should agree on one I guess.",
+      "range": {
+        "startLine": 231,
+        "startChar": 17,
+        "endLine": 231,
+        "endChar": 33
+      },
+      "revId": "2a6cc4d8cfc6397bf4f5cfd4e5dc8993fa9a4862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
