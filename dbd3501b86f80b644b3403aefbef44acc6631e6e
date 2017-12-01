@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "b42d015d_e601a852",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-01T17:49:37Z",
+      "side": 1,
+      "message": "Yes, thanks, IMO this little bit of duplication is much better than several levels of templates.",
+      "parentUuid": "eaead842_35e21b26",
+      "revId": "dbd3501b86f80b644b3403aefbef44acc6631e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1be9640_f95dbf6b",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
