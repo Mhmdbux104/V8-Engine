@@ -434,6 +434,12 @@
   'language/statements/class/async-gen-method-yield-star-async-next': [FAIL],
   'language/statements/class/async-gen-method-static-yield-star-async-next': [FAIL],
 
+  # https://bugs.chromium.org/p/v8/issues/detail?id=7150
+  'built-ins/BigInt/asIntN/arithmetic': [FAIL],
+  # https://bugs.chromium.org/p/v8/issues/detail?id=7151
+  'built-ins/BigInt/asIntN/bigint-tobigint': [FAIL],
+  'built-ins/BigInt/asUintN/bigint-tobigint': [FAIL],
+
 ######################## NEEDS INVESTIGATION ###########################
 
   # These test failures are specific to the intl402 suite and need investigation
@@ -513,6 +519,9 @@
   # Test against internals of harness; we plug in differently
   'harness/detachArrayBuffer': [SKIP],
   'harness/detachArrayBuffer-host-detachArrayBuffer': [SKIP],
+
+  # Bogus test. Already fixed upstream.
+  'built-ins/BigInt/prototype/toString/length': [FAIL],
 
   ############################ SKIPPED TESTS #############################
 
