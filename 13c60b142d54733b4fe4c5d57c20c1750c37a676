@@ -22,6 +22,30 @@
       "revId": "13c60b142d54733b4fe4c5d57c20c1750c37a676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4538ca_6d6d8f0c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7925,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-01T15:05:24Z",
+      "side": 1,
+      "message": "I hear ya! Both formats are being used across the code base. I planned to do a follow-up CL making the casing of hex integer literals and escape sequences consistent (except for within JS tests that explicitly test for one particular casing style, of course).\n\nMy personal preference would be to use uppercase, as uppercase letters more clearly stand out from the lowercase `x` (or `u`) characters at the start, as well as the lowercase letters elsewhere in the string (that are not part of escape sequences or integer literals).\n\nChecking the context, as you suggested, would be harder to automate and wouldn’t really fix the consistency problem.\n\nI’ll land this patch as-is and we can continue the discussion in the other CL.",
+      "parentUuid": "2ec75c61_a05a2661",
+      "range": {
+        "startLine": 7925,
+        "startChar": 37,
+        "endLine": 7925,
+        "endChar": 75
+      },
+      "revId": "13c60b142d54733b4fe4c5d57c20c1750c37a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

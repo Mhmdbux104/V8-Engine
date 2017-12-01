@@ -22,6 +22,30 @@
       "revId": "6f52d980b43fa765e3440c159ade9aa2652c4158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51a1ee31_cb7b7101",
+        "filename": "src/base/debug/stack_trace_posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-01T15:05:24Z",
+      "side": 0,
+      "message": "We’re using `\\0` all over the place.\n\nFun fact: in JavaScript, `\\0` is not an octal escape! It’s its own separate escape sequence. For example, it’s allowed in contexts where octal escapes are forbidden. Although there is no such clear distinction in C++, I tend to think of it the same way:\n\n- don’t use octal escapes\n- using \\0 is fine",
+      "parentUuid": "d3aa8712_815faeaa",
+      "range": {
+        "startLine": 403,
+        "startChar": 15,
+        "endLine": 403,
+        "endChar": 18
+      },
+      "revId": "6f52d980b43fa765e3440c159ade9aa2652c4158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
