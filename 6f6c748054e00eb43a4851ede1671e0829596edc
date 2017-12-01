@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52edc9cd_3c746f74",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-01T15:25:08Z",
+      "side": 1,
+      "message": "nit: Comments are whole sentences, so they should be terminated by \".\".",
+      "range": {
+        "startLine": 168,
+        "startChar": 63,
+        "endLine": 168,
+        "endChar": 64
+      },
+      "revId": "6f6c748054e00eb43a4851ede1671e0829596edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88c5727_9e9ec299",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-01T15:25:08Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 62,
+        "endLine": 182,
+        "endChar": 63
+      },
+      "revId": "6f6c748054e00eb43a4851ede1671e0829596edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
