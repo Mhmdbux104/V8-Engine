@@ -24,7 +24,6 @@ class V8_EXPORT_PRIVATE ScannerStream {
                                    int end_pos);
   static Utf16CharacterStream* For(
       ScriptCompiler::ExternalSourceStream* source_stream,
-      ScriptCompiler::StreamedSource::Encoding encoding,
       RuntimeCallStats* stats);
 
   // For testing:

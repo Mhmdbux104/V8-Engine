@@ -1979,11 +1979,8 @@ bool ScriptCompiler::ExternalSourceStream::SetBookmark() { return false; }
 
 void ScriptCompiler::ExternalSourceStream::ResetToBookmark() { UNREACHABLE(); }
 
-
-ScriptCompiler::StreamedSource::StreamedSource(ExternalSourceStream* stream,
-                                               Encoding encoding)
-    : impl_(new i::StreamedSource(stream, encoding)) {}
-
+ScriptCompiler::StreamedSource::StreamedSource(ExternalSourceStream* stream)
+    : impl_(new i::StreamedSource(stream)) {}
 
 ScriptCompiler::StreamedSource::~StreamedSource() { delete impl_; }
 
