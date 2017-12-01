@@ -92,7 +92,9 @@ class StreamingDecoder::DecodeVarInt32 : public DecodingState {
  public:
   explicit DecodeVarInt32(size_t max_value, const char* field_name)
       : max_value_(max_value), field_name_(field_name) {}
+
   uint8_t* buffer() override { return byte_buffer_; }
+
   size_t size() const override { return kMaxVarInt32Size; }
 
   size_t ReadBytes(StreamingDecoder* streaming,
@@ -103,7 +105,10 @@ class StreamingDecoder::DecodeVarInt32 : public DecodingState {
   virtual std::unique_ptr<DecodingState> NextWithValue(
       StreamingDecoder* streaming) = 0;
 
+  size_t max_value() const { return max_value_; }
+
   size_t value() const { return value_; }
+
   size_t bytes_consumed() const { return bytes_consumed_; }
 
  private:
@@ -297,10 +302,10 @@ StreamingDecoder::DecodeVarInt32::Next(StreamingDecoder* streaming) {
   if (!streaming->ok()) {
     return nullptr;
   }
-  if (value() > max_value_) {
+  if (value() > max_value()) {
     std::ostringstream oss;
     oss << "function size > maximum function size: " << value() << " < "
-        << max_value_;
+        << max_value();
     return streaming->Error(oss.str());
   }
 
@@ -397,8 +402,8 @@ StreamingDecoder::DecodeFunctionLength::NextWithValue(
     StreamingDecoder* streaming) {
   TRACE_STREAMING("DecodeFunctionLength(%zu)\n", value());
   // Copy the bytes we consumed into the section buffer.
-  if (section_buffer_->length() >= buffer_offset_ + bytes_consumed()) {
-    memcpy(section_buffer_->bytes() + buffer_offset_, buffer(),
+  if (section_buffer()->length() >= buffer_offset() + bytes_consumed()) {
+    memcpy(section_buffer()->bytes() + buffer_offset(), buffer(),
            bytes_consumed());
   } else {
     return streaming->Error("Invalid code section length");
