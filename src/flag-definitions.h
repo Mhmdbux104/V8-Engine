@@ -730,6 +730,8 @@ DEFINE_BOOL(script_streaming, true, "enable parsing on background")
 DEFINE_BOOL(disable_old_api_accessors, false,
             "Disable old-style API accessors whose setters trigger through the "
             "prototype chain")
+DEFINE_BOOL(cache_code_after_execute, false,
+            "enable serialization after execute")
 
 // bootstrapper.cc
 DEFINE_STRING(expose_natives_as, nullptr, "expose natives in global object")

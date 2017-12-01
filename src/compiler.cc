@@ -1174,8 +1174,11 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
 namespace {
 
 bool ShouldProduceCodeCache(ScriptCompiler::CompileOptions options) {
-  return options == ScriptCompiler::kProduceCodeCache ||
-         options == ScriptCompiler::kProduceFullCodeCache;
+  // When FLAG_cache_code_after_execute is set, the cache should be requested
+  // explicitly later.
+  return !FLAG_cache_code_after_execute &&
+         (options == ScriptCompiler::kProduceCodeCache ||
+          options == ScriptCompiler::kProduceFullCodeCache);
 }
 
 }  // namespace
@@ -1426,18 +1429,19 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
   Isolate* isolate = source->GetIsolate();
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
-  if (compile_options == ScriptCompiler::kNoCompileOptions) {
-    cached_data = nullptr;
+  if (compile_options == ScriptCompiler::kConsumeParserCache ||
+      compile_options == ScriptCompiler::kConsumeCodeCache) {
+    DCHECK(cached_data && *cached_data);
+    DCHECK_NULL(extension);
   } else if (compile_options == ScriptCompiler::kProduceParserCache ||
              ShouldProduceCodeCache(compile_options)) {
     DCHECK(cached_data && !*cached_data);
     DCHECK_NULL(extension);
     DCHECK(!isolate->debug()->is_loaded());
   } else {
-    DCHECK(compile_options == ScriptCompiler::kConsumeParserCache ||
-           compile_options == ScriptCompiler::kConsumeCodeCache);
-    DCHECK(cached_data && *cached_data);
-    DCHECK_NULL(extension);
+    DCHECK(FLAG_cache_code_after_execute ||
+           compile_options == ScriptCompiler::kNoCompileOptions);
+    cached_data = nullptr;
   }
   int source_length = source->length();
   isolate->counters()->total_load_size()->Increment(source_length);

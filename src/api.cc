@@ -2661,6 +2661,8 @@ uint32_t ScriptCompiler::CachedDataVersionTag() {
 
 ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCache(
     Local<UnboundScript> unbound_script, Local<String> source) {
+  if (!i::FLAG_cache_code_after_execute) return nullptr;
+
   i::Handle<i::SharedFunctionInfo> shared =
       i::Handle<i::SharedFunctionInfo>::cast(
           Utils::OpenHandle(*unbound_script));
@@ -2671,6 +2673,13 @@ ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCache(
   // context independent.
   if (script->ContainsAsmModule()) return nullptr;
   if (isolate->debug()->is_loaded()) return nullptr;
+
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.CompileSerialize");
+  i::HistogramTimerScope histogram_timer(
+      isolate->counters()->compile_serialize());
+  i::RuntimeCallTimerScope runtimeTimer(isolate,
+                                        &i::RuntimeCallStats::CompileSerialize);
+
   i::ScriptData* script_data =
       i::CodeSerializer::Serialize(isolate, shared, Utils::OpenHandle(*source));
   CachedData* result = new CachedData(

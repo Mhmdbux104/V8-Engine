@@ -1998,8 +1998,12 @@ TEST(CodeSerializerAfterExecute) {
   // to always optimize breaks this test.
   bool prev_opt_value = FLAG_opt;
   bool prev_always_opt_value = FLAG_always_opt;
+  bool cache_code_value = FLAG_cache_code_after_execute;
   FLAG_always_opt = false;
   FLAG_opt = false;
+  // TODO(chromium:783124): clean this up after we decouple compiling and
+  // producing code cache.
+  FLAG_cache_code_after_execute = true;
   const char* source = "function f() { return 'abc'; }; f() + 'def'";
   v8::ScriptCompiler::CachedData* cache =
       ProduceCache(source, CodeCacheType::kAfterExecute);
@@ -2053,6 +2057,7 @@ TEST(CodeSerializerAfterExecute) {
   // Restore the flags.
   FLAG_always_opt = prev_always_opt_value;
   FLAG_opt = prev_opt_value;
+  FLAG_cache_code_after_execute = cache_code_value;
 }
 
 TEST(CodeSerializerFlagChange) {

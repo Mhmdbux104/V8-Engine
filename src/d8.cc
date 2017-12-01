@@ -2838,12 +2838,18 @@ bool Shell::SetOptions(int argc, char* argv[]) {
                strncmp(argv[i], "--cache=", 8) == 0) {
       const char* value = argv[i] + 7;
       if (!*value || strncmp(value, "=code", 6) == 0) {
+        // TODO(chromium:783124): clean this up after we decouple compiling and
+        // producing code cache.
+        i::FLAG_cache_code_after_execute = false;
         options.compile_options = v8::ScriptCompiler::kProduceCodeCache;
       } else if (strncmp(value, "=parse", 7) == 0) {
         options.compile_options = v8::ScriptCompiler::kProduceParserCache;
       } else if (strncmp(value, "=none", 6) == 0) {
         options.compile_options = v8::ScriptCompiler::kNoCompileOptions;
       } else if (strncmp(value, "=after-execute", 10) == 0) {
+        // TODO(chromium:783124): clean this up after we decouple compiling and
+        // producing code cache.
+        i::FLAG_cache_code_after_execute = true;
         options.compile_options = v8::ScriptCompiler::kProduceCodeCache;
         options.cache_code_after_execute = true;
       } else {
