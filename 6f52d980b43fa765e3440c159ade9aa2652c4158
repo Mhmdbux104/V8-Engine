@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3aa8712_815faeaa",
+        "filename": "src/base/debug/stack_trace_posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-01T07:44:06Z",
+      "side": 0,
+      "message": "TBH I\u0027m surprised that this even works!",
+      "range": {
+        "startLine": 403,
+        "startChar": 15,
+        "endLine": 403,
+        "endChar": 18
+      },
+      "revId": "6f52d980b43fa765e3440c159ade9aa2652c4158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

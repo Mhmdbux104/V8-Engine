@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ec75c61_a05a2661",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7925,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-01T07:44:06Z",
+      "side": 1,
+      "message": "Now this is inconsistent: 0xd800 vs 0x7A. I think we should decide whether to use upper case or lower case... A reasonable strategy (so that you don\u0027t need to fix the whole code base at once) would be to check the context and use whichever occurs there. E.g., in this case, 0x7a.\n\nPersonally I prefer lower case and I would assume it\u0027s also more common in the code base.\n\nIf you want to unify this, you should pick the fornat which is more common in the code base atm.",
+      "range": {
+        "startLine": 7925,
+        "startChar": 37,
+        "endLine": 7925,
+        "endChar": 75
+      },
+      "revId": "13c60b142d54733b4fe4c5d57c20c1750c37a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
