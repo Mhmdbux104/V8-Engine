@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8eb5b8_ea1aa7d0",
+        "filename": "test/mjsunit/harmony/bigint/basics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-01T08:54:09Z",
+      "side": 0,
+      "message": "This is subsumed by one of the tests in turbo.js.",
+      "revId": "faffab96a2976a2306fd2aa4c8bc7661127a54f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
