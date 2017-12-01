@@ -45,9 +45,8 @@ BackgroundParsingTask::BackgroundParsingTask(
     info->set_runtime_call_stats(nullptr);
   }
   info->set_toplevel();
-  std::unique_ptr<Utf16CharacterStream> stream(
-      ScannerStream::For(source->source_stream.get(), source->encoding,
-                         info->runtime_call_stats()));
+  std::unique_ptr<Utf16CharacterStream> stream(ScannerStream::For(
+      source->source_stream.get(), info->runtime_call_stats()));
   info->set_character_stream(std::move(stream));
   info->set_unicode_cache(&source_->unicode_cache);
   info->set_compile_options(options);

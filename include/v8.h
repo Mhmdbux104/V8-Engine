@@ -1358,7 +1358,7 @@ class V8_EXPORT ScriptCompiler {
      * probably, parsing will fail). The streaming task will return as soon as
      * V8 has parsed the data it received so far.
      */
-    virtual size_t GetMoreData(const uint8_t** src) = 0;
+    virtual size_t GetMoreData(const uint16_t** src) = 0;
 
     /**
      * V8 calls this method to set a 'bookmark' at the current position in
@@ -1387,9 +1387,7 @@ class V8_EXPORT ScriptCompiler {
    */
   class V8_EXPORT StreamedSource {
    public:
-    enum Encoding { ONE_BYTE, TWO_BYTE, UTF8 };
-
-    StreamedSource(ExternalSourceStream* source_stream, Encoding encoding);
+    StreamedSource(ExternalSourceStream* source_stream);
     ~StreamedSource();
 
     // Ownership of the CachedData or its buffers is *not* transferred to the
