@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "804236ee_e4c01c55",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-01T09:32:17Z",
+      "side": 1,
+      "message": "I think it would cleaner to inline this method, since it only needs the Isolate from the WasmCodeManager (and also, they are both in this file together). Otherwise we end up with a proliferation of utility methods. We can always add it to the WasmCodeManager interface later, if it needs to be used elsewhere.",
+      "revId": "2bd509e34f9a28db7f262e5a8008df71c9b18cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
