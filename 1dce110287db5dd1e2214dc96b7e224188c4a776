@@ -22,6 +22,30 @@
       "revId": "1dce110287db5dd1e2214dc96b7e224188c4a776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d860d80_7e131eb8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T16:31:05Z",
+      "side": 1,
+      "message": "Usually we don\u0027t want these macros to be available in .cc files. So each -inl.h file that need them includes object-macros.h in the beginning of a file and object-macros-undef.h in the end.",
+      "parentUuid": "233d1da9_fa4023d4",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "1dce110287db5dd1e2214dc96b7e224188c4a776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
