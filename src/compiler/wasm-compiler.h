@@ -69,6 +69,9 @@ struct ModuleEnv {
   const std::vector<Handle<Code>> function_code;
   // If the default code is not a null handle, always use it for direct calls.
   const Handle<Code> default_function_code;
+  // True if trap handling should be used in compiled code, rather than
+  // compiling in bounds checks for each memory access.
+  const bool use_trap_handler;
 };
 
 enum RuntimeExceptionSupport : bool {
@@ -108,6 +111,17 @@ class WasmCompilationUnit final {
       CompilationMode = GetDefaultCompilationMode());
 
   size_t memory_cost() const { return memory_cost_; }
+
+  bool UseTrapHandler() const { return use_trap_handler_; }
+
+  void setUseTrapHandler(bool value) {
+#if 1
+    DCHECK_EQ(value, trap_handler::IsTrapHandlerEnabled());
+#endif
+    DCHECK_IMPLIES(value, trap_handler::IsTrapHandlerEnabled());
+    DCHECK_NULL(env_);
+    use_trap_handler_ = value;
+  }
 
  private:
   void PackProtectedInstructions(Handle<Code> code) const;
@@ -151,6 +165,7 @@ class WasmCompilationUnit final {
   size_t memory_cost_ = 0;
   wasm::NativeModule* native_module_;
   bool lower_simd_;
+  bool use_trap_handler_;
   std::shared_ptr<std::vector<trap_handler::ProtectedInstructionData>>
       protected_instructions_;
   CompilationMode mode_;
@@ -172,18 +187,20 @@ class WasmCompilationUnit final {
 Handle<Code> CompileWasmToJSWrapper(Isolate* isolate, Handle<JSReceiver> target,
                                     wasm::FunctionSig* sig, uint32_t index,
                                     wasm::ModuleOrigin origin,
+                                    bool use_trap_handler,
                                     Handle<FixedArray> global_js_imports_table);
 
 // Wraps a given wasm code object, producing a code object.
 V8_EXPORT_PRIVATE Handle<Code> CompileJSToWasmWrapper(
     Isolate* isolate, wasm::WasmModule* module, WasmCodeWrapper wasm_code,
-    uint32_t index, Address wasm_context_address);
+    uint32_t index, Address wasm_context_address, bool use_trap_handler);
 
 // Wraps a wasm function, producing a code object that can be called from other
 // wasm instances (the WasmContext address must be changed).
 Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate, WasmCodeWrapper target,
                                       wasm::FunctionSig* sig,
-                                      Address new_wasm_context_address);
+                                      Address new_wasm_context_address,
+                                      bool use_trap_handler);
 
 // Compiles a stub that redirects a call to a wasm function to the wasm
 // interpreter. It's ABI compatible with the compiled wasm function.
@@ -390,6 +407,22 @@ class WasmGraphBuilder {
 
   const wasm::WasmModule* module() { return env_ ? env_->module : nullptr; }
 
+  bool UseTrapHandler() const {
+// TODO(kschimpf): Remove this once
+#if 1
+    DCHECK_EQ(use_trap_handler_, trap_handler::IsTrapHandlerEnabled());
+#endif
+    return use_trap_handler_;
+  }
+  void setUseTrapHandler(bool value) {
+#if 1
+    DCHECK_EQ(value, trap_handler::IsTrapHandlerEnabled());
+#endif
+    DCHECK_IMPLIES(value, trap_handler::IsTrapHandlerEnabled());
+    DCHECK_NULL(env_);
+    use_trap_handler_ = value;
+  }
+
  private:
   static const int kDefaultBufferSize = 16;
 
@@ -411,6 +444,7 @@ class WasmGraphBuilder {
   Node* def_buffer_[kDefaultBufferSize];
   bool has_simd_ = false;
   bool needs_stack_check_ = false;
+  bool use_trap_handler_;
   // If the runtime doesn't support exception propagation,
   // we won't generate stack checks, and trap handling will also
   // be generated differently.
