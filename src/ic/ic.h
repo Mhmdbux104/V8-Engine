@@ -361,12 +361,21 @@ class KeyedStoreIC : public StoreIC {
     return casted_nexus<KeyedStoreICNexus>()->GetKeyedAccessStoreMode();
   }
 
-  KeyedStoreIC(Isolate* isolate, KeyedStoreICNexus* nexus)
-      : StoreIC(isolate, nexus) {}
+  enum class Configuration { PROTOTYPE_CHAIN, OWN };
+  KeyedStoreIC(Isolate* isolate, KeyedStoreICNexus* nexus,
+               Configuration config = Configuration::PROTOTYPE_CHAIN)
+      : StoreIC(isolate, nexus), config_(config) {}
 
   MUST_USE_RESULT MaybeHandle<Object> Store(Handle<Object> object,
                                             Handle<Object> name,
                                             Handle<Object> value);
+  MUST_USE_RESULT MaybeHandle<Object> StoreOwn(Handle<Object> object,
+                                               Handle<Object> name,
+                                               Handle<Object> value);
+
+  inline bool TryPrototypeChain() const {
+    return config_ != Configuration::OWN;
+  }
 
  protected:
   void UpdateStoreElement(Handle<Map> receiver_map,
@@ -383,6 +392,7 @@ class KeyedStoreIC : public StoreIC {
                                        ObjectHandles* handlers,
                                        KeyedAccessStoreMode store_mode);
 
+  Configuration config_;
   friend class IC;
 };
 
