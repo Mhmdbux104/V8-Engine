@@ -20,12 +20,15 @@ using compiler::Node;
 
 class KeyedStoreGenericAssembler : public AccessorAssembler {
  public:
-  explicit KeyedStoreGenericAssembler(compiler::CodeAssemblerState* state)
-      : AccessorAssembler(state) {}
+  explicit KeyedStoreGenericAssembler(compiler::CodeAssemblerState* state,
+                                      bool store_own)
+      : AccessorAssembler(state), store_own_(store_own) {}
 
   void KeyedStoreGeneric();
 
   void StoreIC_Uninitialized();
+
+  inline bool TryPrototypeChain() const { return !store_own_; }
 
  private:
   enum UpdateLength {
@@ -84,16 +87,19 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
                                      Node* properties, Node* descriptors,
                                      Node* descriptor_name_index, Node* details,
                                      Node* value, Label* slow);
+
+  bool store_own_;
 };
 
-void KeyedStoreGenericGenerator::Generate(compiler::CodeAssemblerState* state) {
-  KeyedStoreGenericAssembler assembler(state);
+void KeyedStoreGenericGenerator::Generate(compiler::CodeAssemblerState* state,
+                                          bool store_own) {
+  KeyedStoreGenericAssembler assembler(state, store_own);
   assembler.KeyedStoreGeneric();
 }
 
 void StoreICUninitializedGenerator::Generate(
     compiler::CodeAssemblerState* state) {
-  KeyedStoreGenericAssembler assembler(state);
+  KeyedStoreGenericAssembler assembler(state, false);
   assembler.StoreIC_Uninitialized();
 }
 
@@ -260,19 +266,21 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
   {
     Node* offset = ElementOffsetFromIndex(intptr_index, PACKED_ELEMENTS,
                                           INTPTR_PARAMETERS, kHeaderSize);
-    // Check if we're about to overwrite the hole. We can safely do that
-    // only if there can be no setters on the prototype chain.
-    // If we know that we're storing beyond the previous array length, we
-    // can skip the hole check (and always assume the hole).
-    {
-      Label hole_check_passed(this);
-      if (update_length == kDontChangeLength) {
-        Node* element = Load(MachineType::AnyTagged(), elements, offset);
-        GotoIf(WordNotEqual(element, TheHoleConstant()), &hole_check_passed);
+    if (TryPrototypeChain()) {
+      // Check if we're about to overwrite the hole. We can safely do that
+      // only if there can be no setters on the prototype chain.
+      // If we know that we're storing beyond the previous array length, we
+      // can skip the hole check (and always assume the hole).
+      {
+        Label hole_check_passed(this);
+        if (update_length == kDontChangeLength) {
+          Node* element = Load(MachineType::AnyTagged(), elements, offset);
+          GotoIf(WordNotEqual(element, TheHoleConstant()), &hole_check_passed);
+        }
+        BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
+                                              &hole_check_passed);
+        BIND(&hole_check_passed);
       }
-      BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
-                                            &hole_check_passed);
-      BIND(&hole_check_passed);
     }
 
     // Check if the value we're storing matches the elements_kind. Smis
@@ -366,7 +374,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
                                           INTPTR_PARAMETERS, kHeaderSize);
     // Check if we're about to overwrite the hole. We can safely do that
     // only if there can be no setters on the prototype chain.
-    {
+    if (TryPrototypeChain()) {
       Label hole_check_passed(this);
       // If we know that we're storing beyond the previous array length, we
       // can skip the hole check (and always assume the hole).
@@ -888,9 +896,12 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
              slow);
 
       BIND(&extensible);
-      LookupPropertyOnPrototypeChain(receiver_map, p->name, &accessor,
-                                     &var_accessor_pair, &var_accessor_holder,
-                                     &readonly, slow);
+      if (p->TryPrototypeChain()) {
+        LookupPropertyOnPrototypeChain(receiver_map, p->name, &accessor,
+                                       &var_accessor_pair, &var_accessor_holder,
+                                       &readonly, slow);
+      }
+
       Label add_dictionary_property_slow(this);
       Add<NameDictionary>(properties, p->name, p->value,
                           &add_dictionary_property_slow);
@@ -978,6 +989,9 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
   Node* context = Parameter(Descriptor::kContext);
+  StoreICParameters::Configuration configuration =
+      TryPrototypeChain() ? StoreICParameters::Configuration::PROTOTYPE_CHAIN
+                          : StoreICParameters::Configuration::OWN;
 
   VARIABLE(var_index, MachineType::PointerRepresentation());
   VARIABLE(var_unique, MachineRepresentation::kTagged);
@@ -1008,7 +1022,7 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
   {
     Comment("key is unique name");
     StoreICParameters p(context, receiver, var_unique.value(), value, slot,
-                        vector);
+                        vector, configuration);
     EmitGenericPropertyStore(receiver, receiver_map, &p, &slow);
   }
 
@@ -1032,7 +1046,9 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
     var_language_mode.Bind(SmiConstant(LanguageMode::kSloppy));
     Goto(&call_runtime);
     BIND(&call_runtime);
-    TailCallRuntime(Runtime::kSetProperty, context, receiver, name, value,
+    Runtime::FunctionId set_property =
+        TryPrototypeChain() ? Runtime::kSetProperty : Runtime::kSetOwnProperty;
+    TailCallRuntime(set_property, context, receiver, name, value,
                     var_language_mode.value());
   }
 }
