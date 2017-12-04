@@ -55,7 +55,7 @@ class MessageTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
@@ -63,18 +63,23 @@ class MessageTestSuite(testsuite.TestSuite):
     return super(MessageTestSuite, self).CreateVariantGenerator(
         variants + ["preparser"])
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
+  def _get_cmd_params(self, test, ctx):
+    source = self.GetSourceForTest(test)
     files = []
     if MODULE_PATTERN.search(source):
       files.append("--module")
-    files.append(os.path.join(self.root, testcase.path + ".js"))
-    flags = testcase.flags + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
-    flags = [x for x in flags if x not in INVALID_FLAGS]
-    return files, flags, {}
+    files.append(os.path.join(self.root, test.path + ".js"))
+
+    params = (
+        files +
+        ctx.extra_flags +
+        test.user_flags +
+        self._get_statusfile_flags(test.name, test.variant) +
+        ctx.mode_flags +
+        self._get_source_flags(test, FLAGS_PATTERN, source)
+    )
+    env = {}
+    return [p for p in params if p not in INVALID_FLAGS], env
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())

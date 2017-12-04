@@ -77,13 +77,13 @@ class MozillaTestSuite(testsuite.TestSuite):
             fullpath = os.path.join(dirname, filename)
             relpath = fullpath[len(self.testroot) + 1 : -3]
             testname = relpath.replace(os.path.sep, "/")
-            case = testcase.TestCase(self, testname)
+            case = self._create_test(testname)
             tests.append(case)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
+  def _get_cmd_params(self, test, ctx):
     files = [os.path.join(self.root, "mozilla-shell-emulation.js")]
-    testfilename = testcase.path + ".js"
+    testfilename = test.path + ".js"
     testfilepath = testfilename.split("/")
     for i in xrange(len(testfilepath)):
       script = os.path.join(self.testroot,
@@ -91,9 +91,18 @@ class MozillaTestSuite(testsuite.TestSuite):
                             "shell.js")
       if os.path.exists(script):
         files.append(script)
+
     files.append(os.path.join(self.testroot, testfilename))
-    flags = testcase.flags + context.mode_flags + ["--expose-gc"]
-    return files, flags, {}
+    params = (
+        files +
+        ctx.extra_flags +
+        test.user_flags +
+        self._get_statusfile_flags(test.name, test.variant) +
+        ctx.mode_flags +
+        ['--expose-gc']
+    )
+    env = {}
+    return params, env
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.testroot, testcase.path + ".js")

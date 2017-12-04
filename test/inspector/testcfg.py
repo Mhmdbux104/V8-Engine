@@ -34,24 +34,29 @@ class InspectorProtocolTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
   def GetShellForTestCase(self, testcase):
     return 'inspector-test'
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
-    flags = testcase.flags + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += shlex.split(match.strip())
+  def _get_cmd_params(self, test, ctx):
+    source_flags = self._get_source_flags(test, FLAGS_PATTERN)
     files = [
       os.path.join(self.root, PROTOCOL_TEST_JS),
-      os.path.join(self.root, testcase.path + self.suffix()),
+      os.path.join(self.root, test.path + self.suffix()),
     ]
-    return files, flags, {}
+
+    params = (
+        files +
+        ctx.extra_flags +
+        test.user_flags +
+        self._get_statusfile_flags(test.name, test.variant) +
+        ctx.mode_flags +
+        source_flags)
+    env = {}
+    return params, env
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())

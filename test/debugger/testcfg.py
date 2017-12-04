@@ -29,20 +29,12 @@ class DebuggerTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    flags = (
-        testcase.flags +
-        ["--enable-inspector", "--allow-natives-syntax"] +
-        context.mode_flags
-    )
-    source = self.GetSourceForTest(testcase)
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
+  def _get_cmd_params(self, test, ctx):
+    source = self.GetSourceForTest(test)
 
     files_list = []  # List of file names to append to command arguments.
     files_match = FILES_PATTERN.search(source);
@@ -55,19 +47,28 @@ class DebuggerTestSuite(testsuite.TestSuite):
         break
 
     files = []
-    files.append(os.path.normpath(os.path.join(self.root, "..", "mjsunit", "mjsunit.js")))
+    files.append(os.path.normpath(os.path.join(
+        self.root, "..", "mjsunit", "mjsunit.js")))
     files.append(os.path.join(self.root, "test-api.js"))
     files.extend([ os.path.normpath(os.path.join(self.root, '..', '..', f))
                   for f in files_list ])
     if MODULE_PATTERN.search(source):
       files.append("--module")
-    files.append(os.path.join(self.root, testcase.path + self.suffix()))
+    files.append(os.path.join(self.root, test.path + self.suffix()))
 
-    all_files = list(files)
-    if context.isolates:
-      all_files += ["--isolate"] + files
+    if ctx.isolates:
+      files += ["--isolate"] + files
 
-    return all_files, flags, {}
+    params = (
+        files +
+        ctx.extra_flags +
+        test.user_flags +
+        self._get_statusfile_flags(test.name, test.variant) +
+        ['--enable-inspector', '--allow-natives-syntax'] +
+        ctx.mode_flags +
+        self._get_source_flags(test, FLAGS_PATTERN, source))
+    env = {}
+    return params, {}
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())
