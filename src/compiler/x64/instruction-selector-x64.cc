@@ -1550,7 +1550,10 @@ void InstructionSelector::EmitPrepareArguments(
     // Push any stack arguments.
     int effect_level = GetEffectLevel(node);
     for (PushParameter input : base::Reversed(*arguments)) {
+      // Skip any alignment holes in pushed nodes. We may have one in case of a
+      // Simd128 stack argument.
       Node* input_node = input.node();
+      if (input.node() == nullptr) continue;
       if (g.CanBeImmediate(input_node)) {
         Emit(kX64Push, g.NoOutput(), g.UseImmediate(input_node));
       } else if (IsSupported(ATOM) ||
