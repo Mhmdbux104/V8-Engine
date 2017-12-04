@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "febb3278_f180fa1d",
+        "filename": "src/base/lazy-instance.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1238767
+      },
+      "writtenOn": "2017-12-04T22:52:39Z",
+      "side": 0,
+      "message": "I asked the original author about this comment but they didn\u0027t recall it. I\u0027m not sure what strict aliasing has to do with this given that once_ and storage_ do not overlap, so I simply eliminated the unnecessary cast.",
+      "revId": "adcd4a69f979a5f9f8ba8b9a2bf820d47b4c31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
