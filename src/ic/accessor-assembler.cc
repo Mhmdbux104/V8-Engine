@@ -1084,7 +1084,19 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
       BIND(&not_found);
       {
-        Label slow(this);
+        Label slow(this), is_prototype(this), just_add(this);
+        Node* receiver_map = LoadMap(p->receiver);
+        Node* bitfield2 = LoadMapBitField2(receiver_map);
+        Branch(IsSetWord32(bitfield2, Map::IsPrototypeMapBits::kMask), &is_prototype, &just_add);
+
+        BIND(&is_prototype);
+        Node* function = ExternalConstant(
+            ExternalReference::invalidate_prototype_chains_function(isolate()));
+        CallCFunction1(MachineType::AnyTagged(),
+                       MachineType::AnyTagged(), function, receiver_map);
+        Goto(&just_add);
+
+        BIND(&just_add);
         Add<NameDictionary>(properties, p->name, p->value, &slow);
         Return(p->value);
 
