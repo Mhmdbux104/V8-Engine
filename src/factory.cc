@@ -2766,6 +2766,27 @@ Handle<Map> Factory::ObjectLiteralMapFromCache(Handle<Context> native_context,
   return map;
 }
 
+Handle<LoadHandlerStruct> Factory::NewLoadHandler(int data_count) {
+  Handle<Map> map;
+  if (data_count == 1) {
+    map = load_handler1_map();
+  } else {
+    DCHECK_EQ(2, data_count);
+    map = load_handler2_map();
+  }
+  return New<LoadHandlerStruct>(map, OLD_SPACE);
+}
+
+Handle<StoreHandlerStruct> Factory::NewStoreHandler(int data_count) {
+  Handle<Map> map;
+  if (data_count == 1) {
+    map = store_handler1_map();
+  } else {
+    DCHECK_EQ(2, data_count);
+    map = store_handler2_map();
+  }
+  return New<StoreHandlerStruct>(map, OLD_SPACE);
+}
 
 void Factory::SetRegExpAtomData(Handle<JSRegExp> regexp,
                                 JSRegExp::Type type,
