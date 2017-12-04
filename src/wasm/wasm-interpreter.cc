@@ -2383,7 +2383,13 @@ class ThreadImpl {
     args[compiler::CWasmEntryParameters::kArgumentsBuffer] = arg_buffer_obj;
 
     Handle<Object> receiver = isolate->factory()->undefined_value();
+#if 1
+    fprintf(stderr, "-> CallExternalWasmFunction\n");
+#endif
     trap_handler::SetThreadInWasm();
+#if 1
+    fprintf(stderr, "<- CallExternalWasmFunction\n");
+#endif
     MaybeHandle<Object> maybe_retval =
         Execution::Call(isolate, wasm_entry, receiver, arraysize(args), args);
     TRACE("  => External wasm function returned%s\n",

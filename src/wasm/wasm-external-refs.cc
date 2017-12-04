@@ -224,9 +224,23 @@ void float64_pow_wrapper(double* param0, double* param1) {
   WriteDoubleValue(param0, Pow(x, y));
 }
 
+#if 0
 void set_thread_in_wasm_flag() { trap_handler::SetThreadInWasm(); }
+#else
+void set_thread_in_wasm_flag() {
+  fprintf(stderr, "-- set_thread_in_wasm_flag()\n");
+  trap_handler::SetThreadInWasm();
+}
+#endif
 
+#if 0
 void clear_thread_in_wasm_flag() { trap_handler::ClearThreadInWasm(); }
+#else
+void clear_thread_in_wasm_flag() {
+  fprintf(stderr, "-- clear_thread_in_wasm_flag()\n");
+  trap_handler::ClearThreadInWasm();
+}
+#endif
 
 static WasmTrapCallbackForTesting wasm_trap_callback_for_testing = nullptr;
 
