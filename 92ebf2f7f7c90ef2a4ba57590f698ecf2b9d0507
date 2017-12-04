@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45951b93_c66c21fd",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-04T16:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fafc2ed_97f148f9",
+      "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cacf61af_058b6d7d",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "65df8f3d_b6f19c2e",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-04T16:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacf61af_058b6d7d",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 52
+      },
+      "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb0b1d12_1961a271",
         "filename": "test/unittests/heap/gc-tracer-unittest.cc",
         "patchSetId": 8
@@ -62,6 +104,30 @@
       "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec34fd66_8e3990c5",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-04T16:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0b1d12_1961a271",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 15
+      },
+      "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
