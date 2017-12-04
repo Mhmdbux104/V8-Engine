@@ -29,7 +29,7 @@ function SpreadArguments() {
 
 
 function SpreadIterable(collection) {
-  if (IS_NULL_OR_UNDEFINED(collection)) {
+  if (IS_NULL_OR_UNDEFINED(collection) || !IS_ITERABLE(collection)) {
     throw %make_type_error(kNotIterable, collection);
   }
 
