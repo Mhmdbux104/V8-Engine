@@ -172,14 +172,7 @@ struct LazyInstanceImpl {
     AllocationTrait::template InitStorageUsingTrait<CreateTrait>(storage);
   }
 
-  void Init() const {
-    InitOnceTrait::Init(
-        &once_,
-        // Casts to void* are needed here to avoid breaking strict aliasing
-        // rules.
-        reinterpret_cast<void(*)(void*)>(&InitInstance),  // NOLINT
-        reinterpret_cast<void*>(&storage_));
-  }
+  void Init() const { InitOnceTrait::Init(&once_, &InitInstance, &storage_); }
 
  public:
   T* Pointer() {
