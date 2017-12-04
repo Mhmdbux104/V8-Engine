@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab4ec3f7_635c3140",
+        "filename": "src/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-04T12:19:38Z",
+      "side": 1,
+      "message": "Nit: inline not necessary here, same reason.",
+      "revId": "94b6b2d8a70c0ab7c056ce23c67f24c82387087e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c2d06c_0a4c923d",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-04T12:19:38Z",
+      "side": 1,
+      "message": "nit: I\u0027d document this as:\n\n// The central data structure that represents an engine instance capable of loading, instantiating, and executing WASM code.",
+      "revId": "94b6b2d8a70c0ab7c056ce23c67f24c82387087e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0c3462_7e84b61f",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-04T12:19:38Z",
+      "side": 1,
+      "message": "Nit: inline is unnecessary for methods defined directly in the class.",
+      "revId": "94b6b2d8a70c0ab7c056ce23c67f24c82387087e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
