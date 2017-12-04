@@ -46,6 +46,7 @@ define kMaxUint32 = 4294967295;
 #       values of 'bar'.
 macro IS_ARRAY(arg)             = (%_IsArray(arg));
 macro IS_FUNCTION(arg)          = (%IsFunction(arg));
+macro IS_ITERABLE(arg)          = (Symbol.iterator in Object(arg));
 macro IS_NULL(arg)              = (arg === null);
 macro IS_NULL_OR_UNDEFINED(arg) = (arg == null);
 macro IS_NUMBER(arg)            = (typeof(arg) === 'number');
