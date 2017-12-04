@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fafc2ed_97f148f9",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-04T15:09:21Z",
+      "side": 1,
+      "message": "nit you can use the RuntimeCallCounter::Reset() method.",
+      "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
