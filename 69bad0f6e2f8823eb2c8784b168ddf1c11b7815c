@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912d4f64_4cb19962",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2682,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-04T17:17:59Z",
+      "side": 1,
+      "message": "Could you just move this to the top of the function (just below the flag-check) to ensure we capture everything done during serialization.",
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c407b3_9b200e56",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-04T17:17:59Z",
+      "side": 1,
+      "message": "The v8::SetFlagsFromCommandLine happens after this, which might end up unsetting what you do here. Instead could you just DCHECK the correct flags are set and add appropriate flags to any of the tests?",
+      "range": {
+        "startLine": 2841,
+        "startChar": 8,
+        "endLine": 2843,
+        "endChar": 49
+      },
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc55acf_8da1d442",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2852,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-04T17:17:59Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 2850,
+        "startChar": 8,
+        "endLine": 2852,
+        "endChar": 48
+      },
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8431f36_531947c0",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-04T17:17:59Z",
+      "side": 1,
+      "message": "Unintended change?",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
