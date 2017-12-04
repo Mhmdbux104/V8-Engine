@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00e19b52_e5f3c1f5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Please wrap the code below to \n  InvalidateValidityCellIfPrototype(Node* receiver_map, Node* bitfield2 \u003d nullptr);",
+      "revId": "cde2b1a70a80b327180ad512c2f55e889afd4a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11926305_1dce21e5",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2190,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Please wrap this to a function\n  bool Map::IsPrototypeChainInvalidated(Map* map) {\n    DCHECK(map-\u003eis_prototype());\n    ...\n\nand then just\n  DCHECK_IMPLIES(object-\u003emap()-\u003eis_prototype_map(),\n                 Map::IsPrototypeChainInvalidated(object-\u003emap()));",
+      "revId": "cde2b1a70a80b327180ad512c2f55e889afd4a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eb8cf2a_8ed9c19e",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4236,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to \n  DCHECK_IMPLIES(new_map-\u003eis_prototype_map(),\n                 Map::IsPrototypeChainInvalidated(*new_map));",
+      "revId": "cde2b1a70a80b327180ad512c2f55e889afd4a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb245822_3f6de739",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "assertTrue(%HasFastProperties(obj));",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73751da1_5e4066a6",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "// The UNINITIALIZED -\u003e PREMONOMORPHIC transition of StoreIC should properly invalidate prototype chains.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93cf698d_1d7c0222",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "// The UNINITIALIZED -\u003e PREMONOMORPHIC transition of KeyedStoreIC should properly invalidate prototype chains.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca1ff52_6f0a3a82",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "// The runtime should properly invalidate prototype chains.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f167bd5_31dec405",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Please move this function inside the respecting test function to ensure that noone will ever call it from other test. Otherwise the store will not be monomorphic anymore.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9deb7d_bfda31ea",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Same here, please move inside test function.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda82030_851dc3f6",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "DoMonomorphichKeyedStoreToPrototype",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 39
+      },
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a99f40_49c4db6c",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Please add \"writable: true, configurable: true\" to the property descriptor. That\u0027s what blocked modification of prop in obj1 (it took some time to figure out what was wrong :)",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8475705_6ce44f72",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "This will be 42 once i\u003d\u003d10",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86bb5666_2fef0138",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "This will be 42 once i\u003d\u003d10.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcc8394_f0ba55b8",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Please use this descriptor:\n  { get: () \u003d\u003e 42, set: function(val) { ++setter_called; }}",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28638fd6_b8c65c8e",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "I think we can drop creation of this second object.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323c6148_97fd0ed6",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "Move this out of the loop.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b7e801_5a4464dd",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-04T15:16:55Z",
+      "side": 1,
+      "message": "And now you can enable it.",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
