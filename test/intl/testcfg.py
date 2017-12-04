@@ -52,29 +52,31 @@ class IntlTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
-    flags = testcase.flags + ["--allow-natives-syntax"] + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
+  def _get_cmd_params(self, test, ctx):
+    files = map(lambda f: os.path.join(self.root, f), [
+        'assert.js',
+        'utils.js',
+        'regexp-prepare.js',
+        test.path + self.suffix(),
+        'regexp-assert.js',
+    ])
+    if ctx.isolates:
+      files += ['--isolate'] + files
 
-    files = []
-    files.append(os.path.join(self.root, "assert.js"))
-    files.append(os.path.join(self.root, "utils.js"))
-    files.append(os.path.join(self.root, "regexp-prepare.js"))
-    files.append(os.path.join(self.root, testcase.path + self.suffix()))
-    files.append(os.path.join(self.root, "regexp-assert.js"))
-
-    all_files = list(files)
-    if context.isolates:
-      all_files += ["--isolate"] + files
-
-    return all_files, flags, {}
+    params = (
+        files +
+        ctx.extra_flags +
+        test.user_flags +
+        self._get_statusfile_flags(test.name, test.variant) +
+        ['--allow-natives-syntax'] +
+        ctx.mode_flags +
+        self._get_source_flags(test, FLAGS_PATTERN))
+    env = {}
+    return params, env
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())

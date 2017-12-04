@@ -21,14 +21,19 @@ class WasmSpecTestsTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    flags = testcase.flags + context.mode_flags
-    files = [os.path.join(self.root, testcase.path + self.suffix())]
-    return files, flags, {}
+  def _get_cmd_params(self, test, ctx):
+    params = (
+        [os.path.join(self.root, test.path + self.suffix())] +
+        ctx.extra_flags +
+        test.user_flags +
+        self._get_statusfile_flags(test.name, test.variant) +
+        ctx.mode_flags)
+    env = {}
+    return params, env
 
 
 def GetSuite(name, root):
