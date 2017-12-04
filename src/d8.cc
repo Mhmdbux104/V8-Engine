@@ -41,10 +41,6 @@
 #include "src/utils.h"
 #include "src/v8.h"
 
-#if defined(LEAK_SANITIZER)
-#include <sanitizer/lsan_interface.h>
-#endif
-
 #if !defined(_WIN32) && !defined(_WIN64)
 #include <unistd.h>  // NOLINT
 #else
@@ -138,20 +134,21 @@ class ShellArrayBufferAllocator : public ArrayBufferAllocatorBase {
     return malloc(length);
 #endif
   }
-  using ArrayBufferAllocatorBase::Free;
   void Free(void* data, size_t length) override {
 #if USE_VM
     if (RoundToPageSize(&length)) {
-      CHECK(base::OS::Free(data, length));
-      return;
+      if (IsVirtualMemory(data)) VirtualMemoryRelease(data, length);
     }
+    return;
 #endif
     free(data);
   }
+
+ private:
   // If {length} is at least {VM_THRESHOLD}, round up to next page size and
   // return {true}. Otherwise return {false}.
   bool RoundToPageSize(size_t* length) {
-    size_t page_size = base::OS::AllocatePageSize();
+    size_t page_size = i::AllocatePageSize();
     if (*length >= VM_THRESHOLD && *length < TWO_GB) {
       *length = RoundUp(*length, page_size);
       return true;
@@ -160,25 +157,34 @@ class ShellArrayBufferAllocator : public ArrayBufferAllocatorBase {
   }
 #if USE_VM
   void* VirtualMemoryAllocate(size_t length) {
-    size_t page_size = base::OS::AllocatePageSize();
+    size_t page_size = i::AllocatePageSize();
     size_t alloc_size = RoundUp(length, page_size);
-    void* address = base::OS::Allocate(nullptr, alloc_size, page_size,
-                                       base::OS::MemoryPermission::kReadWrite);
+    void* address = i::AllocatePages(nullptr, alloc_size, page_size,
+                                     i::MemoryPermission::kReadWrite);
     if (address != nullptr) {
-#if defined(LEAK_SANITIZER)
-      __lsan_register_root_region(address, alloc_size);
-#endif
       MSAN_MEMORY_IS_INITIALIZED(address, alloc_size);
+      allocations_.insert(std::make_pair(address, alloc_size));
     }
     return address;
   }
+  bool IsVirtualMemory(void* base) {
+    return allocations_.find(base) != allocations_.end();
+  }
+  void VirtualMemoryRelease(void* base, size_t length) {
+    DCHECK(IsVirtualMemory(base));
+    DCHECK_EQ(length, allocations_[base]);
+    allocations_.erase(base);
+    CHECK(i::FreePages(base, length));
+  }
+
+  std::map<void*, size_t> allocations_;
 #endif
 };
 
 class MockArrayBufferAllocator : public ArrayBufferAllocatorBase {
   const size_t kAllocationLimit = 10 * MB;
   size_t get_actual_length(size_t length) const {
-    return length > kAllocationLimit ? base::OS::AllocatePageSize() : length;
+    return length > kAllocationLimit ? i::AllocatePageSize() : length;
   }
 
  public:
@@ -2271,7 +2277,7 @@ Local<String> Shell::ReadFile(Isolate* isolate, const char* name) {
   char* chars = ReadChars(name, &size);
   if (chars == nullptr) return Local<String>();
   Local<String> result;
-  if (i::FLAG_use_external_strings && internal::String::IsAscii(chars, size)) {
+  if (i::FLAG_use_external_strings && i::String::IsAscii(chars, size)) {
     String::ExternalOneByteStringResource* resource =
         new ExternalOwningOneByteStringResource(
             std::unique_ptr<const char[]>(chars), size);
