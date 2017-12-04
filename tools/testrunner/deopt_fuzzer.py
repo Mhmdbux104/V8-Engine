@@ -306,7 +306,7 @@ class DeoptFuzzer(base_runner.BaseTestRunner):
         s.FilterTestCasesByArgs(args)
       s.FilterTestCasesByStatus(False)
       for t in s.tests:
-        t.flags += s.GetStatusfileFlags(t)
+        t.flags += s.GetStatusFileFlags(t.name, t.variant)
 
       test_backup[s] = s.tests
       analysis_flags = ["--deopt-every-n-times", "%d" % MAX_DEOPT,

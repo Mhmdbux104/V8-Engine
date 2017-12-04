@@ -36,16 +36,21 @@ class PreparserTestSuite(testsuite.TestSuite):
   def __init__(self, name, root):
     super(PreparserTestSuite, self).__init__(name, root)
 
+    self.extra_flags = {}
+    self.source = {}
+
   def _ParsePythonTestTemplates(self, result, filename):
     pathname = os.path.join(self.root, filename + ".pyt")
     def Test(name, source, expectation, extra_flags=[]):
       source = source.replace("\n", " ")
-      testname = os.path.join(filename, name)
-      flags = ["-e", source]
+      path = os.path.join(filename, name)
+
       if expectation:
-        flags += ["--throws"]
-      flags += extra_flags
-      test = testcase.TestCase(self, testname, flags=flags)
+        extra_flags = ["--throws"] + extra_flags
+      self.extra_flags[path] = extra_flags
+      self.source[path] = source
+
+      test = self._create_test(path)
       result.append(test)
     def Template(name, source):
       def MkTest(replacement, expectation):
@@ -69,11 +74,12 @@ class PreparserTestSuite(testsuite.TestSuite):
     return result
 
   def GetParametersForTestCase(self, testcase, context):
-    return [], testcase.flags, {}
+    source = self.source[testcase.path]
+    extra_flags = self.extra_flags[testcase.path]
+    return [], ['-e', source] + extra_flags + testcase.flags, {}
 
   def GetSourceForTest(self, testcase):
-    assert testcase.flags[0] == "-e"
-    return testcase.flags[1]
+    return self.source[testcase.path]
 
   def _VariantGeneratorFactory(self):
     return testsuite.StandardVariantGenerator

@@ -27,43 +27,43 @@
 
 
 class TestCase(object):
-  def __init__(self, suite, path, variant=None, flags=None):
+  def __init__(self, suite, path, name, variant=None, flags=None):
     self.suite = suite        # TestSuite object
+
+    self.suite_name = suite.name
     self.path = path          # string, e.g. 'div-mod', 'test-api/foo'
+    self.name = name          # string that identifies test in the status file
+
     self.flags = flags or []  # list of strings, flags specific to this test
     self.variant = variant    # name of the used testing variant
     self.output = None
     self.id = None  # int, used to map result back to TestCase instance
     self.duration = None  # assigned during execution
     self.run = 1  # The nth time this test is executed.
+    self.cmd = None
 
   def CopyAddingFlags(self, variant, flags):
-    return TestCase(self.suite, self.path, variant, self.flags + flags)
-
-  def SetSuiteObject(self, suites):
-    self.suite = suites[self.suite]
-
-  def suitename(self):
-    return self.suite.name
-
-  def GetLabel(self):
-    return self.suitename() + "/" + self.suite.CommonTestName(self)
+    return TestCase(
+        self.suite, self.path, self.name, variant, self.flags + flags)
 
   def __getstate__(self):
     """Representation to pickle test cases.
 
-    The original suite won't be sent beyond process boundaries. Instead
-    send the name only and retrieve a process-local suite later.
+    The original suite won't be sent beyond process boundaries. It can be
+    retrieved later based on suite_name.
     """
-    return dict(self.__dict__, suite=self.suite.name)
+    return dict(self.__dict__, suite=None)
 
   def __cmp__(self, other):
     # Make sure that test cases are sorted correctly if sorted without
     # key function. But using a key function is preferred for speed.
     return cmp(
-        (self.suite.name, self.path, self.flags),
-        (other.suite.name, other.path, other.flags),
+        (self.get_label(), self.path, self.flags),
+        (other.get_label(), other.path, other.flags)
     )
 
   def __str__(self):
-    return "[%s/%s  %s]" % (self.suite.name, self.path, self.flags)
+    return "[%s/%s  %s]" % (self.get_label(), self.path, self.flags)
+
+  def get_label(self):
+    return self.suite_name + '/' + self.name

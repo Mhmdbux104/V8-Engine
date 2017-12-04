@@ -45,7 +45,7 @@ def PrintReport(tests):
   total = len(tests)
   skipped = nocrash = passes = fail_ok = fail = 0
   for t in tests:
-    outcomes = t.suite.GetStatusFileOutcomes(t)
+    outcomes = t.suite.GetStatusFileOutcomes(t.name, t.variant)
     if not outcomes:
       passes += 1
       continue
@@ -97,5 +97,5 @@ def PrintTestDurations(suites, overall_time):
     index = 1
     for entry in timed_tests[:20]:
       t = FormatTime(entry.duration)
-      sys.stderr.write("%4i (%s) %s\n" % (index, t, entry.GetLabel()))
+      sys.stderr.write("%4i (%s) %s\n" % (index, t, entry.get_label()))
       index += 1

@@ -453,7 +453,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         s.FilterTestCasesByStatus(options.slow_tests, options.pass_fail_tests)
 
         for t in s.tests:
-          t.flags += s.GetStatusfileFlags(t)
+          t.flags += s.GetStatusFileFlags(t.name, t.variant)
+          t.cmd = s.GetCommand(t, ctx)
 
         s.tests = self._shard_tests(s.tests, options)
         num_tests += len(s.tests)

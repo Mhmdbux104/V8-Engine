@@ -65,7 +65,7 @@ class PerfDataStore(object):
   def GetKey(self, test):
     """Computes the key used to access data for the given testcase."""
     flags = "".join(test.flags)
-    return str("%s.%s.%s" % (test.suitename(), test.path, flags))
+    return str("%s.%s.%s" % (test.suite_name, test.path, flags))
 
   def FetchPerfData(self, test):
     """Returns the observed duration for |test| as read from the store."""
