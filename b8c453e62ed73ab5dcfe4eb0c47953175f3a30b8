@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5acdb7ff_062f759a",
+        "filename": "src/unicode.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1191225
+      },
+      "writtenOn": "2017-12-04T23:01:25Z",
+      "side": 1,
+      "message": "How performance critical is this code? I have this version written, which I think strikes a good balance between performance and simple to understand. Or, I have [another version](https://gist.github.com/jridgewell/e93a0d4623adcff310b8d16c579d7bd2) that avoids the mask array load in favor of two right-shifts. It\u0027s harder to understand, but just as sound.",
+      "revId": "b8c453e62ed73ab5dcfe4eb0c47953175f3a30b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
