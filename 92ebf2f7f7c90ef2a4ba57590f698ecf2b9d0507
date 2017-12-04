@@ -16,6 +16,52 @@
       "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacf61af_058b6d7d",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-04T15:32:33Z",
+      "side": 1,
+      "message": "nit: Can you make them sorted?",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 52
+      },
+      "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0b1d12_1961a271",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-04T15:32:33Z",
+      "side": 1,
+      "message": "nit: Can you add a multi-threaded example using base::Thread? That one would ensure that TSAN is happy.",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 15
+      },
+      "revId": "92ebf2f7f7c90ef2a4ba57590f698ecf2b9d0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
