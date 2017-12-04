@@ -36,14 +36,37 @@
       # Since this target generates header files, it needs to be a hard dependency.
       'hard_dependency': 1,
     },
+    { 'target_name': 'protocol_convert_to_json',
+      'type': 'none',
+      'toolsets': 'target',
+      'actions': [
+        {
+          'action_name': 'protocol_convert_to_json',
+          'inputs': [
+            'ConvertProtocolToJSON.py',
+            'js_protocol.pdl'
+          ],
+          'outputs': [
+            '<@(SHARED_INTERMEDIATE_DIR)/src/js_protocol.json'
+          ],
+          'action': [
+            'python',
+            'ConvertProtocolToJSON.py',
+            'js_protocol.pdl',
+            '<@(_outputs)'
+          ]
+        }
+      ]
+    },
     { 'target_name': 'protocol_compatibility',
       'type': 'none',
       'toolsets': ['target'],
+      'dependencies': ['protocol_convert_to_json'],
       'actions': [
         {
           'action_name': 'protocol_compatibility',
           'inputs': [
-            'js_protocol.json',
+            '<@(SHARED_INTERMEDIATE_DIR)/src/js_protocol.json',
           ],
           'outputs': [
             '<@(SHARED_INTERMEDIATE_DIR)/src/js_protocol.stamp',
@@ -52,7 +75,7 @@
             'python',
             '<(protocol_path)/CheckProtocolCompatibility.py',
             '--stamp', '<@(_outputs)',
-            'js_protocol.json',
+            '<@(SHARED_INTERMEDIATE_DIR)/src/js_protocol.json',
           ],
           'message': 'Generating inspector protocol sources from protocol json definition',
         },
@@ -60,7 +83,7 @@
     },
     { 'target_name': 'protocol_generated_sources',
       'type': 'none',
-      'dependencies': [ 'protocol_compatibility' ],
+      'dependencies': [ 'protocol_compatibility', 'protocol_convert_to_json' ],
       'toolsets': ['target'],
       'actions': [
         {
