@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f4079c5c_27dac27c",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-04T18:38:01Z",
+      "side": 1,
+      "message": "On ARM 32 bit the aliasing requires this distinction, but not on x64. Perhaps check that the register codes are the same in this case? Or if you prefer, the way it is now is OK too.",
+      "parentUuid": "59ff6e79_dd25785a",
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d933501_d3e44115",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -30,6 +48,47 @@
       "writtenOn": "2017-12-01T06:33:23Z",
       "side": 1,
       "message": "I assumed that for XMMRegister dst with float representation, the upper 96 bits of the register can be any value, because float operations such as addss don\u0027t care about the upper bits. So I used shufps to extract.\nPlease correct me if it doesn\u0027t align with wasm simd spec and V8 implementation.",
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a89996_34219714",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-04T18:38:01Z",
+      "side": 1,
+      "message": "The upper 96 bits are \"don\u0027t cares\" so this looks correct to me.",
+      "parentUuid": "9d933501_d3e44115",
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03357dc4_79ad384c",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-04T18:38:01Z",
+      "side": 1,
+      "message": "We should rename SIMD_TYPES to SIMD_INT_TYPES or equivalent. If having an exhaustive SIMD_TYPES macro is going to be useful in the future, we can re-define it as F32x4 union the integer types.",
+      "range": {
+        "startLine": 2032,
+        "startChar": 0,
+        "endLine": 2032,
+        "endChar": 35
+      },
       "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
