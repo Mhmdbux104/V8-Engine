@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8664e49_252da1b3",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2682,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T15:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912d4f64_4cb19962",
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c407b3_9b200e56",
         "filename": "src/d8.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de56923e_ab99ac54",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T15:02:12Z",
+      "side": 1,
+      "message": "Done. I added a DCHECK when storing code into cache. We wouldn\u0027t have parsed the flags yet here, so I added a check later.",
+      "parentUuid": "b2c407b3_9b200e56",
+      "range": {
+        "startLine": 2841,
+        "startChar": 8,
+        "endLine": 2843,
+        "endChar": 49
+      },
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d5235344_dc9e95b8",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2852,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T15:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc55acf_8da1d442",
+      "range": {
+        "startLine": 2850,
+        "startChar": 8,
+        "endLine": 2852,
+        "endChar": 48
+      },
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8431f36_531947c0",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d998fb_0da73959",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T15:02:12Z",
+      "side": 1,
+      "message": "Done. Yes, my earlier rebase had some problem. git cl format changed this.",
+      "parentUuid": "e8431f36_531947c0",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "69bad0f6e2f8823eb2c8784b168ddf1c11b7815c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
