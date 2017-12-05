@@ -1682,6 +1682,34 @@ WASM_EXEC_TEST(StoreMem_offset_oob) {
   }
 }
 
+WASM_EXEC_TEST(Store_i32_packed) {
+  constexpr std::pair<int, WasmOpcode> kSizes[]{
+      {1, kExprI32StoreMem8}, {2, kExprI32StoreMem16}, {4, kExprI32StoreMem}};
+  for (auto conf : kSizes) {
+    constexpr int kBytes = 24;
+    uint8_t expected_memory[kBytes] = {0};
+    WasmRunner<int32_t, int32_t, int32_t> r(execution_mode);
+    uint8_t* memory = r.builder().AddMemoryElems<uint8_t>(kBytes);
+    constexpr uint32_t kPattern = 0x11111111;
+
+    BUILD(r, WASM_GET_LOCAL(0),                      // index
+          WASM_GET_LOCAL(1),                         // value
+          conf.second, ZERO_ALIGNMENT, ZERO_OFFSET,  // store
+          WASM_ZERO);                                // return value
+
+    for (int i = 0; i <= kBytes - conf.first; ++i) {
+      uint32_t pattern = kPattern << (i % 4);
+      r.Call(i, pattern);
+      for (int b = 0; b < conf.first; ++b) {
+        expected_memory[i + b] = static_cast<uint8_t>(pattern >> (b * 8));
+      }
+      for (int w = 0; w < kBytes; ++w) {
+        CHECK_EQ(expected_memory[w], memory[w]);
+      }
+    }
+  }
+}
+
 WASM_EXEC_TEST(LoadMemI32_P) {
   const int kNumElems = 8;
   WasmRunner<int32_t, int32_t> r(execution_mode);
