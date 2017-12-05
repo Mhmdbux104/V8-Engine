@@ -22,6 +22,30 @@
       "revId": "bbab9b6932f807a80c7064d67d80686ab61fb261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1571327_894bf572",
+        "filename": "infra/testing/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-05T11:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22a22837_0c4efd06",
+      "range": {
+        "startLine": 6,
+        "startChar": 17,
+        "endLine": 6,
+        "endChar": 19
+      },
+      "revId": "bbab9b6932f807a80c7064d67d80686ab61fb261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
