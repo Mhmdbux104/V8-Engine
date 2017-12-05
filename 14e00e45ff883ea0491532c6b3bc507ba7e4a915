@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc814f30_35b2affb",
+        "filename": "src/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-05T10:12:22Z",
+      "side": 1,
+      "message": "Does it make sense to do a calloc() here, since we memset() the memory directly after?",
+      "revId": "14e00e45ff883ea0491532c6b3bc507ba7e4a915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
