@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --cache=code
+// Flags: --allow-natives-syntax --cache=code --no-cache-code-after-execute
 // Test that script ids are unique and we found the correct ones.
 
 var Debug = %GetDebugContext().Debug;
