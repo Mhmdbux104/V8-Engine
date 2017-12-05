@@ -660,6 +660,9 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
           ScriptCompiler::Compile(context, &script_source, compile_options);
       if (compile_options == ScriptCompiler::kProduceCodeCache ||
           compile_options == ScriptCompiler::kProduceParserCache) {
+        // TODO(chromium:783124): clean this up after we decouple compiling and
+        // producing code cache.
+        DCHECK(!i::FLAG_cache_code_after_execute);
         StoreInCodeCache(isolate, source, script_source.GetCachedData());
       }
     }
@@ -675,6 +678,9 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
     if (options.compile_options == ScriptCompiler::kProduceCodeCache &&
         options.cache_code_after_execute) {
       // Serialize and store it in memory for the next execution.
+      // TODO(chromium:783124): clean this up after we decouple compiling and
+      // producing code cache.
+      DCHECK(i::FLAG_cache_code_after_execute);
       ScriptCompiler::CachedData* cached_data =
           ScriptCompiler::CreateCodeCache(script->GetUnboundScript(), source);
       StoreInCodeCache(isolate, source, cached_data);

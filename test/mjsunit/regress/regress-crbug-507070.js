@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --cache=code --no-debug-code
+// Flags: --allow-natives-syntax --cache=code --no-debug-code --no-cache-code-after-execute
 
 try { } catch(e) { }
 try { try { } catch (e) { } } catch(e) { }

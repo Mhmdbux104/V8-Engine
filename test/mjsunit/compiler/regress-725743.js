@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --no-turbo --cache=code --no-lazy
+// Flags: --no-turbo --cache=code --no-lazy --no-cache-code-after-execute
 
 function f() {
   var n = a.length;

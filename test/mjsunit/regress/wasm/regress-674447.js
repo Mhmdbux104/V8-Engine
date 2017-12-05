@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --validate-asm --cache=code
+// Flags: --validate-asm --cache=code --no-cache-code-after-execute
 
 (function() {
   "use asm";

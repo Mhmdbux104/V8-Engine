@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// --serialize-toplevel --cache=code
+// --serialize-toplevel --cache=code --no-cache-code-after-execute
 
 var caught = false;
 try {
