@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ed7f0894_0d77fc8a",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T18:35:57Z",
+      "side": 1,
+      "message": "Made it a const field.",
+      "parentUuid": "e61557c4_3df3274d",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7689d2fd_ab70a2ec",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "662734b7_b85f92d9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T18:35:57Z",
+      "side": 1,
+      "message": "Good catch! Fixing.",
+      "parentUuid": "7689d2fd_ab70a2ec",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3db0b785_b5fd5612",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 3
@@ -64,6 +100,24 @@
       "writtenOn": "2017-12-01T17:58:48Z",
       "side": 1,
       "message": "You should be able to use array_buffer-\u003ehas_guard_region() instead of adding an additional field.",
+      "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3824386b_5bbe95b8",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T18:35:57Z",
+      "side": 1,
+      "message": "Your right. Did not know about member function has_guard_region(). It looks like we can do this, modulo a change to the New() method to pass in value if the backing store is null. Removing comment since this may not be necessary.",
+      "parentUuid": "3db0b785_b5fd5612",
       "revId": "3365f181f77e5f5342edeacea3f0d424ac4b4010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
