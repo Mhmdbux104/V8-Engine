@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "84ffd1f0_c7f74298",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2017-12-05T11:43:15Z",
+      "side": 1,
+      "message": "Maybe we can remain the way it is now. We may refine it in the future if we find better ways.",
+      "parentUuid": "f4079c5c_27dac27c",
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d933501_d3e44115",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -92,6 +110,30 @@
       "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8794b0d9_16aca36f",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2017-12-05T11:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03357dc4_79ad384c",
+      "range": {
+        "startLine": 2032,
+        "startChar": 0,
+        "endLine": 2032,
+        "endChar": 35
+      },
+      "revId": "50d8f066b4d76eb6712ab6e79a292020e997ab98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
