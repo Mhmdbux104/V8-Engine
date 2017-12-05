@@ -38,8 +38,8 @@ class BenchmarksVariantGenerator(testsuite.VariantGenerator):
   # Both --noopt and --stressopt are very slow. Add TF but without
   # always opt to match the way the benchmarks are run for performance
   # testing.
-  def FilterVariantsByTest(self, testcase):
-    outcomes = self.suite.GetStatusFileOutcomes(testcase)
+  def FilterVariantsByTest(self, test):
+    outcomes = self.suite.GetStatusFileOutcomes(test.name, test.variant)
     if statusfile.OnlyStandardVariant(outcomes):
       return self.standard_variant
     return self.fast_variants
@@ -55,8 +55,7 @@ class BenchmarksTestSuite(testsuite.TestSuite):
     self.testroot = os.path.join(root, "data")
 
   def ListTests(self, context):
-    tests = []
-    for test in [
+    tests = map(self._create_test, [
         "kraken/ai-astar",
         "kraken/audio-beat-detection",
         "kraken/audio-dft",
@@ -113,34 +112,34 @@ class BenchmarksTestSuite(testsuite.TestSuite):
         "sunspider/string-fasta",
         "sunspider/string-tagcloud",
         "sunspider/string-unpack-code",
-        "sunspider/string-validate-input"]:
-      tests.append(testcase.TestCase(self, test))
+        "sunspider/string-validate-input",
+    ])
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
+  def _get_files_params(self, test, ctx):
+    path = test.path
     files = []
-    if testcase.path.startswith("kraken"):
-      files.append(os.path.join(self.testroot, "%s-data.js" % testcase.path))
-      files.append(os.path.join(self.testroot, "%s.js" % testcase.path))
-    elif testcase.path.startswith("octane"):
+    if path.startswith("kraken"):
+      files.append(os.path.join(self.testroot, "%s-data.js" % path))
+      files.append(os.path.join(self.testroot, "%s.js" % path))
+    elif path.startswith("octane"):
       files.append(os.path.join(self.testroot, "octane/base.js"))
-      files.append(os.path.join(self.testroot, "%s.js" % testcase.path))
-      if testcase.path.startswith("octane/gbemu"):
+      files.append(os.path.join(self.testroot, "%s.js" % path))
+      if path.startswith("octane/gbemu"):
         files.append(os.path.join(self.testroot, "octane/gbemu-part2.js"))
-      elif testcase.path.startswith("octane/typescript"):
+      elif path.startswith("octane/typescript"):
         files.append(os.path.join(self.testroot,
                                   "octane/typescript-compiler.js"))
         files.append(os.path.join(self.testroot, "octane/typescript-input.js"))
-      elif testcase.path.startswith("octane/zlib"):
+      elif path.startswith("octane/zlib"):
         files.append(os.path.join(self.testroot, "octane/zlib-data.js"))
       files += ["-e", "BenchmarkSuite.RunSuites({});"]
-    elif testcase.path.startswith("sunspider"):
-      files.append(os.path.join(self.testroot, "%s.js" % testcase.path))
-
-    return files, testcase.flags + context.mode_flags, {}
+    elif path.startswith("sunspider"):
+      files.append(os.path.join(self.testroot, "%s.js" % path))
+    return files
 
   def GetSourceForTest(self, testcase):
-    filename = os.path.join(self.testroot, testcase.path + ".js")
+    filename = os.path.join(self.testroot, testcase.path + self.suffix())
     with open(filename) as f:
       return f.read()
 

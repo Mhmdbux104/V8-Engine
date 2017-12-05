@@ -11,7 +11,6 @@ from testrunner.local import testsuite
 from testrunner.local import utils
 from testrunner.objects import testcase
 
-FLAGS_PATTERN = re.compile(r"//\s+Flags:(.*)")
 PROTOCOL_TEST_JS = "protocol-test.js"
 EXPECTED_SUFFIX = "-expected.txt"
 RESOURCES_FOLDER = "resources"
@@ -19,6 +18,7 @@ RESOURCES_FOLDER = "resources"
 class InspectorProtocolTestSuite(testsuite.TestSuite):
   def __init__(self, name, root):
     super(InspectorProtocolTestSuite, self).__init__(name, root)
+    self._flags_cache = {}
 
   def ListTests(self, context):
     tests = []
@@ -34,24 +34,27 @@ class InspectorProtocolTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
   def GetShellForTestCase(self, testcase):
     return 'inspector-test'
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
-    flags = testcase.flags + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += shlex.split(match.strip())
-    files = [
+  def _get_files_params(self, test, ctx):
+    return [
       os.path.join(self.root, PROTOCOL_TEST_JS),
-      os.path.join(self.root, testcase.path + self.suffix()),
+      os.path.join(self.root, test.path + self.suffix()),
     ]
-    return files, flags, {}
+
+  def _get_source_flags(self, test):
+    key = str(test)
+    if key in self._flags_cache:
+      return self._flags_cache[key]
+
+    flags = self._parse_source_flags(test)
+    self._flags_cache[key] = flags
+    return flags
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())

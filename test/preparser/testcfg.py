@@ -36,16 +36,21 @@ class PreparserTestSuite(testsuite.TestSuite):
   def __init__(self, name, root):
     super(PreparserTestSuite, self).__init__(name, root)
 
+    self.extra_flags = {}
+    self.source = {}
+
   def _ParsePythonTestTemplates(self, result, filename):
     pathname = os.path.join(self.root, filename + ".pyt")
     def Test(name, source, expectation, extra_flags=[]):
       source = source.replace("\n", " ")
-      testname = os.path.join(filename, name)
-      flags = ["-e", source]
+      path = os.path.join(filename, name)
+
       if expectation:
-        flags += ["--throws"]
-      flags += extra_flags
-      test = testcase.TestCase(self, testname, flags=flags)
+        extra_flags = ["--throws"] + extra_flags
+      self.extra_flags[path] = extra_flags
+      self.source[path] = source
+
+      test = self._create_test(path)
       result.append(test)
     def Template(name, source):
       def MkTest(replacement, expectation):
@@ -68,12 +73,23 @@ class PreparserTestSuite(testsuite.TestSuite):
       self._ParsePythonTestTemplates(result, f)
     return result
 
-  def GetParametersForTestCase(self, testcase, context):
-    return [], testcase.flags, {}
+  def _get_cmd_params(self, test, ctx):
+    return (
+        self._get_files_params(test, ctx) +
+        self._get_extra_flags(test, ctx) +
+        ['-e', self.source[test.path]] +
+        self.extra_flags[test.path] +
+        self._get_user_flags(test) +
+        self._get_statusfile_flags(test) +
+        self._get_mode_flags(test, ctx) +
+        self._get_source_flags(test)
+    )
+
+  def _get_mode_flags(self, test, ctx):
+    return []
 
   def GetSourceForTest(self, testcase):
-    assert testcase.flags[0] == "-e"
-    return testcase.flags[1]
+    return self.source[testcase.path]
 
   def _VariantGeneratorFactory(self):
     return testsuite.StandardVariantGenerator

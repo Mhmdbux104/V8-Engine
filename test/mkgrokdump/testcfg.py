@@ -16,14 +16,20 @@ class MkGrokdump(testsuite.TestSuite):
     super(MkGrokdump, self).__init__(name, root)
 
   def ListTests(self, context):
-    test = testcase.TestCase(self, self.SHELL)
+    test = self._create_test(self.SHELL)
     return [test]
 
   def GetShellForTestCase(self, testcase):
     return self.SHELL
 
-  def GetParametersForTestCase(self, testcase, context):
-    return [], [], {}
+  def _get_user_flags(self, test):
+    return []
+
+  def _get_statusfile_flags(self, test):
+    return []
+
+  def _get_mode_flags(self, test, ctx):
+    return []
 
   def IsFailureOutput(self, testcase):
     output = testcase.output
