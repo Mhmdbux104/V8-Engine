@@ -42,6 +42,7 @@ MODULE_PATTERN = re.compile(r"^// MODULE$", flags=re.MULTILINE)
 class MessageTestSuite(testsuite.TestSuite):
   def __init__(self, name, root):
     super(MessageTestSuite, self).__init__(name, root)
+    self._source_cache = {}
 
   def ListTests(self, context):
     tests = []
@@ -55,7 +56,7 @@ class MessageTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
@@ -63,18 +64,36 @@ class MessageTestSuite(testsuite.TestSuite):
     return super(MessageTestSuite, self).CreateVariantGenerator(
         variants + ["preparser"])
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
+  def _get_cmd_params(self, test, ctx):
+    params = super(MessageTestSuite, self)._get_cmd_params(test, ctx)
+    return [p for p in params if p not in INVALID_FLAGS]
+
+  def _get_files_params(self, test, ctx):
+    files, _ = self._get_source_data(test)
+    return files
+
+  def _get_source_flags(self, test):
+    _, flags = self._get_source_data(test)
+    return flags
+
+  def _get_source_data(self, test):
+    key = str(test)
+    if key in self._source_cache:
+      return self._source_cache[key]
+
+    source = self.GetSourceForTest(test)
+    files = self._parse_source_files(test, source)
+    flags = self._parse_source_flags(test, FLAGS_PATTERN, source)
+
+    self._source_cache[key] = files, flags
+    return files, flags
+
+  def _parse_source_files(self, test, source):
     files = []
     if MODULE_PATTERN.search(source):
       files.append("--module")
-    files.append(os.path.join(self.root, testcase.path + ".js"))
-    flags = testcase.flags + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
-    flags = [x for x in flags if x not in INVALID_FLAGS]
-    return files, flags, {}
+    files.append(os.path.join(self.root, test.path + ".js"))
+    return files
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())

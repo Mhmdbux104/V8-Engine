@@ -37,6 +37,7 @@ class IntlTestSuite(testsuite.TestSuite):
 
   def __init__(self, name, root):
     super(IntlTestSuite, self).__init__(name, root)
+    self._flags_cache = {}
 
   def ListTests(self, context):
     tests = []
@@ -52,34 +53,45 @@ class IntlTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
-    flags = testcase.flags + ["--allow-natives-syntax"] + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
+  def _get_cmd_params(self, test, ctx):
+    return (
+        self._get_files_params(test, ctx) +
+        self._get_extra_flags(test, ctx) +
+        self._get_user_flags(test) +
+        self._get_statusfile_flags(test) +
+        ['--allow-natives-syntax'] +
+        self._get_mode_flags(test, ctx) +
+        self._get_source_flags(test)
+    )
 
-    files = []
-    files.append(os.path.join(self.root, "assert.js"))
-    files.append(os.path.join(self.root, "utils.js"))
-    files.append(os.path.join(self.root, "regexp-prepare.js"))
-    files.append(os.path.join(self.root, testcase.path + self.suffix()))
-    files.append(os.path.join(self.root, "regexp-assert.js"))
+  def _get_files_params(self, test, ctx):
+    files = map(lambda f: os.path.join(self.root, f), [
+        'assert.js',
+        'utils.js',
+        'regexp-prepare.js',
+        test.path + self.suffix(),
+        'regexp-assert.js',
+    ])
 
-    all_files = list(files)
-    if context.isolates:
-      all_files += ["--isolate"] + files
+    if ctx.isolates:
+      files += ['--isolate'] + files
+    return files
 
-    return all_files, flags, {}
+  def _get_source_flags(self, test):
+    key = str(test)
+    if key not in self._flags_cache:
+      self._flags_cache[key]  = self._parse_source_flags(test, FLAGS_PATTERN)
+    return self._flags_cache[key]
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())
     with open(filename) as f:
       return f.read()
+
 
 def GetSuite(name, root):
   return IntlTestSuite(name, root)

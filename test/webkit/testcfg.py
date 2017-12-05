@@ -42,6 +42,7 @@ class WebkitTestSuite(testsuite.TestSuite):
 
   def __init__(self, name, root):
     super(WebkitTestSuite, self).__init__(name, root)
+    self._source_cache = {}
 
   def ListTests(self, context):
     tests = []
@@ -58,17 +59,34 @@ class WebkitTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
-    flags = testcase.flags + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
+  def _get_files_params(self, test, ctx):
+    files, _ = self._get_source_data(test)
 
+    if ctx.isolates:
+      files = files + ['--isolate'] + files
+    return files
+
+  def _get_source_flags(self, test):
+    _, flags = self._get_source_data(test)
+    return flags
+
+  def _get_source_data(self, test):
+    key = str(test)
+    if key in self._source_cache:
+      return self._source_cache[key]
+
+    source = self.GetSourceForTest(test)
+    files = self._parse_source_files(test, source)
+    flags = self._parse_source_flags(test, FLAGS_PATTERN, source)
+
+    self._source_cache[key] = files, flags
+    return files, flags
+
+  def _parse_source_files(self, test, source):
     files_list = []  # List of file names to append to command arguments.
     files_match = FILES_PATTERN.search(source);
     # Accept several lines of 'Files:'.
@@ -80,19 +98,14 @@ class WebkitTestSuite(testsuite.TestSuite):
         break
     files = [ os.path.normpath(os.path.join(self.root, '..', '..', f))
               for f in files_list ]
-    testfilename = os.path.join(self.root, testcase.path + self.suffix())
+    testfilename = os.path.join(self.root, test.path + self.suffix())
     if SELF_SCRIPT_PATTERN.search(source):
       env = ["-e", "TEST_FILE_NAME=\"%s\"" % testfilename.replace("\\", "\\\\")]
       files = env + files
     files.append(os.path.join(self.root, "resources/standalone-pre.js"))
     files.append(testfilename)
     files.append(os.path.join(self.root, "resources/standalone-post.js"))
-
-    all_files = list(files)
-    if context.isolates:
-      all_files += ["--isolate"] + files
-
-    return all_files, flags, {}
+    return files
 
   def GetSourceForTest(self, testcase):
     filename = os.path.join(self.root, testcase.path + self.suffix())
