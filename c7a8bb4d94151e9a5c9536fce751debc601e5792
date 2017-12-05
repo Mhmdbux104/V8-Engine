@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c6ea4d4_e4796191",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "How about decoupling this from this cl? I am not sure how this would look after we make this a common class for control scopes, for ex: BuildAwait may not be required in some of them. Please wait for feedback from Ross though.",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcb3dd5_6e672e11",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "I like the idea of having an abstraction for iterators, but I am not sure about the interface. I might be missing overall picture, but for this cl I think we are exposing more functions than required. May be we can add them as required. As far as I understand, we have two use cases, one that just calls the iterator and the other that actually iterates calling next. So how about having CallIterator and InitializeIterator and IteratorNext exposed and keep other helpers private?",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436954cf_7795b21d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "How about having InitializeIterator(Expression* iterable) and just use one constructor? So we have to call InitializeIterator before calling IteratorNext. I am not strong on this though.",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37062026_916aa116",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "This could be private since we don\u0027t use it from outside?",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42dd15f2_6b106fc9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "Also GetIterator could be private?",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414e7b6b_325f8e52",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "This can move to private? This as I understand is a helper function for IteratorNext();",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbc0713_39fe315c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3214,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T12:07:46Z",
+      "side": 1,
+      "message": "How about some function like GetIterator(expr-\u003eexpression(), iterator_and_input[0]) that calls the iterator and stores the iterator in the object. If we do that, we don\u0027t need the set_object function exposed.",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
