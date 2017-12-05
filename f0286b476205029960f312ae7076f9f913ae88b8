@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a051ba9_5e94bfa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da29649a_901edd01",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72116ada_df4f37b3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3cadf238_b29181ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72116ada_df4f37b3",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1f420c4_d07311b7",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2017-12-05T19:12:58Z",
       "side": 1,
       "message": "Does use_trap_handler change during the course of compilation? If not, why not have this be an argument to the constructor and make it const?",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a2cdd2_0c02f324",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "Using a constructor now.",
+      "parentUuid": "d1f420c4_d07311b7",
       "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1830fbca_61b162e0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4482,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d76371_c23d393e",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd8f21c2_c8c51600",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 7
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2e8e2314_37dee6b2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8f21c2_c8c51600",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c89f50a6_5cdaa53a",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 7
@@ -98,6 +188,24 @@
       "writtenOn": "2017-12-05T19:12:58Z",
       "side": 1,
       "message": "Why is this here?",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485bd27d_8052d3a1",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "This was to handle the case when the module_env* passed to the constructor is null. However, I just discovered this (no longer) happens. Therefore,removing this method.",
+      "parentUuid": "c89f50a6_5cdaa53a",
       "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "686d5ba9_1c33a4eb",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "I agree. Manually fixing.",
+      "parentUuid": "a78ef482_9879e788",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3eff4352_db9bdc87",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 7
@@ -132,6 +258,24 @@
       "writtenOn": "2017-12-05T19:12:58Z",
       "side": 1,
       "message": "Why is this DCHECK here?",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "128c5da7_789e6b97",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T22:14:59Z",
+      "side": 1,
+      "message": "This was added to handle the case where the ModuleEnv* of the constructor was null. Rather than doing this hack, I changed to have two constructors:\n  1) One with a defined ModuleEnv* pointer.\n  2) One with the value for use_trap_handler (when no ModuleEnv* is passed).",
+      "parentUuid": "3eff4352_db9bdc87",
       "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
