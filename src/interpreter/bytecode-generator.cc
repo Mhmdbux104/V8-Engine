@@ -2489,8 +2489,8 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
   // newly cloned array.
   bool literal_in_accumulator = true;
   FeedbackSlot slot;
-  for (int array_index = 0; array_index < expr->values()->length();
-       array_index++) {
+  int array_index = 0;
+  for (; array_index < expr->values()->length(); array_index++) {
     Expression* subexpr = expr->values()->at(array_index);
     if (CompileTimeValue::IsCompileTimeValue(subexpr)) continue;
 
@@ -2501,11 +2501,11 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
       literal_in_accumulator = false;
     }
 
-    if (subexpr->IsSpread()) break;
-
     if (slot.IsInvalid()) {
       slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
     }
+
+    if (subexpr->IsSpread()) break;
 
     builder()
         ->LoadLiteral(Smi::FromInt(array_index))
@@ -2517,12 +2517,17 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
 
   if (expr->FirstSpread() != expr->EndValue()) {
     DCHECK(!literal_in_accumulator);
-    Register value = register_allocator()->NewRegister();
-    DCHECK_EQ(value.index(), literal.index() + 1);
-    RegisterList args(literal.index(), 2);
+    Register key = register_allocator()->NewRegister();
+    FeedbackSlot count_slot = feedback_spec()->AddBinaryOpICSlot();
 
+    // Store Smi index in `key`
+    builder()->LoadLiteral(Smi::FromInt(array_index));
+    builder()->StoreAccumulatorInRegister(key);
+
+    bool last_was_hole = false;
     for (auto it = expr->FirstSpread(); it != expr->EndValue(); ++it) {
       Expression* subexpr = *it;
+      last_was_hole = subexpr->IsTheHoleLiteral();
       if (subexpr->IsSpread()) {
         Spread* spread = subexpr->AsSpread();
         builder()->SetExpressionAsStatementPosition(spread->expression());
@@ -2541,29 +2546,35 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
         builder()->LoadNamedProperty(
             next_result, ast_string_constants()->value_string(),
             feedback_index(feedback_spec()->AddLoadICSlot()));
-        builder()->StoreAccumulatorInRegister(value);
 
-        builder()->CallRuntime(Runtime::kAppendElement, args);
-        loop_builder.BindContinueTarget();
+        builder()->StoreKeyedOwnProperty(literal, key, feedback_index(slot),
+                                         language_mode());
+
+        // Increment `key`
+        builder()->LoadAccumulatorWithRegister(key);
+        builder()->UnaryOperation(Token::INC, feedback_index(count_slot));
+        builder()->StoreAccumulatorInRegister(key);
+
         loop_builder.JumpToHeader(loop_depth_);
-      } else if (subexpr->IsTheHoleLiteral()) {
-        // Peform ++<array>.length;
-        // TODO(caitp): Why can't we just %AppendElement(array, <The Hole>?)
-        auto length = ast_string_constants()->length_string();
-        builder()->LoadNamedProperty(
-            literal, length, feedback_index(feedback_spec()->AddLoadICSlot()));
-        builder()->UnaryOperation(
-            Token::INC, feedback_index(feedback_spec()->AddBinaryOpICSlot()));
-        builder()->StoreNamedProperty(
-            literal, length,
-            feedback_index(
-                feedback_spec()->AddStoreICSlot(LanguageMode::kStrict)),
-            LanguageMode::kStrict);
       } else {
-        // Perform %AppendElement(array, <subexpr>)
-        VisitForRegisterValue(subexpr, value);
-        builder()->CallRuntime(Runtime::kAppendElement, args);
+        if (!subexpr->IsTheHoleLiteral()) {
+          VisitForAccumulatorValue(subexpr);
+          builder()->StoreKeyedOwnProperty(literal, key, feedback_index(slot),
+                                           language_mode());
+        }
+
+        builder()->LoadAccumulatorWithRegister(key);
+        builder()->UnaryOperation(Token::INC, feedback_index(count_slot));
+        builder()->StoreAccumulatorInRegister(key);
       }
+    }
+    if (last_was_hole) {
+      // Update array length to match
+      builder()->LoadAccumulatorWithRegister(key);
+      builder()->StoreNamedProperty(
+          literal, ast_string_constants()->length_string(),
+          feedback_index(feedback_spec()->AddStoreICSlot(language_mode())),
+          language_mode());
     }
   }
 
