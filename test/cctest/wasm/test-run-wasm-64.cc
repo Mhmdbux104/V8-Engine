@@ -1541,6 +1541,36 @@ WASM_EXEC_TEST(StoreMem_offset_oob_i64) {
   }
 }
 
+WASM_EXEC_TEST(Store_i64_packed) {
+  constexpr std::pair<int, WasmOpcode> kSizes[] = {{1, kExprI64StoreMem8},
+                                                   {2, kExprI64StoreMem16},
+                                                   {4, kExprI64StoreMem32},
+                                                   {8, kExprI64StoreMem}};
+  for (auto conf : kSizes) {
+    constexpr int kBytes = 24;
+    uint8_t expected_memory[kBytes] = {0};
+    WasmRunner<int32_t, int32_t, int64_t> r(execution_mode);
+    uint8_t* memory = r.builder().AddMemoryElems<uint8_t>(kBytes);
+    constexpr uint64_t kPattern = 0x1111111111111111;
+
+    BUILD(r, WASM_GET_LOCAL(0),                      // index
+          WASM_GET_LOCAL(1),                         // value
+          conf.second, ZERO_ALIGNMENT, ZERO_OFFSET,  // store
+          WASM_ZERO);                                // return value
+
+    for (int i = 0; i <= kBytes - conf.first; ++i) {
+      uint64_t pattern = kPattern << (i % 4);
+      r.Call(i, pattern);
+      for (int b = 0; b < conf.first; ++b) {
+        expected_memory[i + b] = static_cast<uint8_t>(pattern >> (b * 8));
+      }
+      for (int w = 0; w < kBytes; ++w) {
+        CHECK_EQ(expected_memory[w], memory[w]);
+      }
+    }
+  }
+}
+
 WASM_EXEC_TEST(UnalignedInt64Load) {
   WasmRunner<uint64_t> r(execution_mode);
   r.builder().AddMemoryElems<int64_t>(8);
