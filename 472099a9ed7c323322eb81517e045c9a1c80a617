@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3544709c_99747ea1",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T22:27:12Z",
+      "side": 1,
+      "message": "nit: I think all private stuff is supposed to go at the end.",
+      "revId": "472099a9ed7c323322eb81517e045c9a1c80a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
