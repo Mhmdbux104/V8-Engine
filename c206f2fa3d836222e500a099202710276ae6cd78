@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13bb7c3_b8ba96e8",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-05T11:50:58Z",
+      "side": 1,
+      "message": "I\u0027m not so happy about this hidden contract. It\u0027s easy to forget calling this. It is already bad with context. As a minimum I\u0027d do the same and call self._get_statusfile_flags(test.name, test.variant) outside of _get_cmd_params in the framework and pass the result as a parameter. Then it\u0027s still up to the testsuite to put the flags into the list in the right place.\n\nReally good would be if both ctx and status file variant could vanish completely from this method and be handled independently by the framework (possibly overwritable in their own method if they are not needed).",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "c206f2fa3d836222e500a099202710276ae6cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
