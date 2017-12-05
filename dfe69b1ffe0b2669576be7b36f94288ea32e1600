@@ -16,6 +16,24 @@
       "revId": "dfe69b1ffe0b2669576be7b36f94288ea32e1600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "848f5c36_8a79ddbc",
+        "filename": "test/js-perf-test/Array/find.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-12-05T12:31:09Z",
+      "side": 1,
+      "message": "Done, blarg.",
+      "parentUuid": "0b6ef5d3_46137fa6",
+      "revId": "dfe69b1ffe0b2669576be7b36f94288ea32e1600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
