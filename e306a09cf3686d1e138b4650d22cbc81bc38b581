@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14bc037f_6ed48140",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "I\u0027ve cut BytecodeGeneratorHelper down a lot.\n\nI tried removing it entirely, but writing `generator-\u003efeedback_index(generator-\u003efeedback_spec()-\u003eAdd...)` got really tedious.\n\nSo, I\u0027m satisfied with keeping it to the really simple accessors only, and going through `generator()-\u003eBuildAwait()` and similar as needed. How does that sound?",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640847bd_e826eeb2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "GetIterator() is now private, so you can just rely on the constructor instead (except for the temporary special-case constructor, which will be deleted when the other related patches land...)",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de90380_29e6453e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "Temporarily removed support for async iterators in IteratorNext(), to be re-added in a followup.",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2deec8b6_410de30b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "Got rid of the `literal_in_accumulator` tracking here.",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f360744e_4965f170",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "oops, I guess this isn\u0027t needed... removing.",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350f7e39_ecb6b7d5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "now re-uses the same feedback slots if there are multiple holes in the array...",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a0caaa_7db40902",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "Moved array literal spreading to a separate function",
+      "revId": "e306a09cf3686d1e138b4650d22cbc81bc38b581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

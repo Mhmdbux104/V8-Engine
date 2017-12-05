@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "c7f417f0_7329ac83",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9b0a48f_bc40127a",
+      "range": {
+        "startLine": 2520,
+        "startChar": 9,
+        "endLine": 2520,
+        "endChar": 68
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f2fd150_ef1a0e6a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -128,6 +152,30 @@
       "writtenOn": "2017-12-05T15:28:02Z",
       "side": 1,
       "message": "Why as a statement position? Also could we just have a BuildArrayLiteralSpread visitor and move this code there?",
+      "range": {
+        "startLine": 2524,
+        "startChar": 19,
+        "endLine": 2524,
+        "endChar": 51
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd7e376_babf7be8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T18:29:09Z",
+      "side": 1,
+      "message": "The statement position is for compat --- it keeps the breakpoints emitted roughly the same as they were when this was done with a for-of loop and do-expression.\n\nI\u0027ll move this to a separate function.",
+      "parentUuid": "6f2fd150_ef1a0e6a",
       "range": {
         "startLine": 2524,
         "startChar": 19,
