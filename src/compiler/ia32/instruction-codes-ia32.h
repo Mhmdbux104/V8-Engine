@@ -110,6 +110,9 @@ namespace compiler {
   V(IA32PushFloat32)               \
   V(IA32PushFloat64)               \
   V(IA32Poke)                      \
+  V(IA32Peek)                      \
+  V(IA32PeekFloat32)               \
+  V(IA32PeekFloat64)               \
   V(IA32StackCheck)                \
   V(IA32I32x4Splat)                \
   V(IA32I32x4ExtractLane)          \
