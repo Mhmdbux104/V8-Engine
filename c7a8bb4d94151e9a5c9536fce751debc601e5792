@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fec951ed_b58289c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T15:29:56Z",
+      "side": 1,
+      "message": "It’s true that not all of these functions are needed by IteratorRecord. I’m fine to keep it as small as possible and add more in a separate CL where they’re actually used.",
+      "parentUuid": "1c6ea4d4_e4796191",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fcb3dd5_6e672e11",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "a437ffc7_74dfd6d7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T15:29:56Z",
+      "side": 1,
+      "message": "CallIterator is explicitly called in a few places at the moment (side effect from copying code from another CL). Once there’s no GetIterator desugaring from the parser (e.g. the GetIterator AST node), this could be private.",
+      "parentUuid": "37062026_916aa116",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42dd15f2_6b106fc9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "d732ed0b_fc54fb30",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T15:29:56Z",
+      "side": 1,
+      "message": "Yes, this could be private—Alternatively, could be static to replace the single constructor. Fine either way for me.",
+      "parentUuid": "42dd15f2_6b106fc9",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "414e7b6b_325f8e52",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
@@ -98,6 +152,24 @@
       "writtenOn": "2017-12-05T12:07:46Z",
       "side": 1,
       "message": "This can move to private? This as I understand is a helper function for IteratorNext();",
+      "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b948955_9e5c6810",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-05T15:29:56Z",
+      "side": 1,
+      "message": "I suppose it can be.",
+      "parentUuid": "414e7b6b_325f8e52",
       "revId": "c7a8bb4d94151e9a5c9536fce751debc601e5792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
