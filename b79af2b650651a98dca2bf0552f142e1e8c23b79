@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "134bffbc_c04bc8b3",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-05T20:22:32Z",
+      "side": 1,
+      "message": "This CL was uploaded by mikhail.gusarov@gmail.com. That might not work...",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 40
+      },
+      "revId": "b79af2b650651a98dca2bf0552f142e1e8c23b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
