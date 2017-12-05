@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c34f4b03_db9dda5f",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "That would fail. The object is not in fast mode yet, because it\u0027ll only turn fast after property access. And there\u0027s an assertTrue at that point already.",
+      "parentUuid": "fb245822_3f6de739",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73751da1_5e4066a6",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -33,6 +51,24 @@
       "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e4c881_9f588e32",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73751da1_5e4066a6",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "4dbf71ce_53fe0cfa",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca1ff52_6f0a3a82",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f167bd5_31dec405",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "f902cd6a_41114aeb",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f167bd5_31dec405",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a9deb7d_bfda31ea",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -101,6 +173,24 @@
       "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7942a766_0fffc9c4",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9deb7d_bfda31ea",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "ded09fb8_a6261fa0",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda82030_851dc3f6",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 39
+      },
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3a99f40_49c4db6c",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -141,6 +255,24 @@
       "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f917986a_f1a8c964",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a99f40_49c4db6c",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "94a2d401_7b5ff5c4",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8475705_6ce44f72",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86bb5666_2fef0138",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -175,6 +325,24 @@
       "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ce6e18_646eea5e",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86bb5666_2fef0138",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +363,24 @@
     },
     {
       "key": {
+        "uuid": "9b5e33f6_d90aabee",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcc8394_f0ba55b8",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28638fd6_b8c65c8e",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -209,6 +395,24 @@
       "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d13ff9_c0feb275",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28638fd6_b8c65c8e",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +433,24 @@
     },
     {
       "key": {
+        "uuid": "dff85343_7044a310",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323c6148_97fd0ed6",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43b7e801_5a4464dd",
         "filename": "test/mjsunit/dictionary-prototypes.js",
         "patchSetId": 26
@@ -243,6 +465,24 @@
       "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a6334f6_2405f7b5",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-05T08:38:28Z",
+      "side": 1,
+      "message": "Rewrote the test a bit, hopefully roughly corresponding to what you had in mind, ptal.",
+      "parentUuid": "43b7e801_5a4464dd",
+      "revId": "747e0d64af61a647d4a2d0b80f130188ffa8c5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
