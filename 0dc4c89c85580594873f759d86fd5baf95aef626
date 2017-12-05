@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15c71627_d057788e",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-05T17:54:07Z",
+      "side": 1,
+      "message": "I am not sure what\u0027s the right top level event this should be under. Is there a better category? without this the serialization time won\u0027t be reported in RCS since it would be missing a top level scope.",
+      "revId": "0dc4c89c85580594873f759d86fd5baf95aef626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
