@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df46a428_9e989a40",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-05T15:28:02Z",
+      "side": 1,
+      "message": "I don\u0027t really see the value in this abstraction. I guess the point is to limit what other helper classes can do by only passing a limited subset of BytecodeGenerator to them, and this would be fine if it was just the getters here, but there is also BuildAwait and VisitForAccumulator and the BytecodeArrayBuilder getter which mean pretty much anything can end up getting called anyway. I feel that if we use this more it will just end up replecating BytecodeGenerator anyway.  I\u0027d rather you just pass BytecodeGenerator to IterationRecord.",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348f943f_894c2c47",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-05T15:28:02Z",
+      "side": 1,
+      "message": "Instead of having GetIteratorOnly and GetIterator, could we instead keep BuildGetIterator in bytecode generator and call it from IteratorRecord::GetIterator, that way the meat of the codegen still resides in BytecodeGenerator, and this class becomes more of a wrapper holding the registers and type and abstracting the IteratorNext operation.",
+      "range": {
+        "startLine": 887,
+        "startChar": 18,
+        "endLine": 887,
+        "endChar": 33
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bd6673_451439c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-05T15:28:02Z",
+      "side": 1,
+      "message": "suspend_id is always -1 in the code you have here. Could you remove suspend_id for now and just deal with the sync iterator case for now until we have code that exercises it. Also you only use the non-destination arg version - could we just have that version and inline the register allocation case",
+      "range": {
+        "startLine": 997,
+        "startChar": 48,
+        "endLine": 997,
+        "endChar": 62
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef1fe8e_99caec43",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-05T15:28:02Z",
+      "side": 1,
+      "message": "This \"literal_in_accumulator\" logic isn\u0027t really necessary now we have the register optimizer, and I\u0027d rather not have it here if we rely on doing it before breaking for the IsSpread call below.\n\nCould we just move this logic outside the loop and always allocate registers / store literal in the register and rely on the register optimizer to elide the Star/Ldar\u0027s.",
+      "range": {
+        "startLine": 2494,
+        "startChar": 6,
+        "endLine": 2497,
+        "endChar": 37
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b0a48f_bc40127a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-05T15:28:02Z",
+      "side": 1,
+      "message": "I\u0027m slightly confused by the fact that the subexpressions are accessable either through expr-\u003evalues()-\u003eat() or expr-\u003eFirstSpread() iterator. Could we have a single iterator for both and just continue iterating on that iterator in the second loop after expr-\u003eFirstSpread()?",
+      "range": {
+        "startLine": 2520,
+        "startChar": 9,
+        "endLine": 2520,
+        "endChar": 68
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2fd150_ef1a0e6a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-05T15:28:02Z",
+      "side": 1,
+      "message": "Why as a statement position? Also could we just have a BuildArrayLiteralSpread visitor and move this code there?",
+      "range": {
+        "startLine": 2524,
+        "startChar": 19,
+        "endLine": 2524,
+        "endChar": 51
+      },
+      "revId": "c65aa3e4701000c206e21ca0c9c1b9bcc694e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
