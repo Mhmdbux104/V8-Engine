@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da29649a_901edd01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "It\u0027d be good to prefix this with [wasm].",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72116ada_df4f37b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "spelling: specifiable",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f420c4_d07311b7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "Does use_trap_handler change during the course of compilation? If not, why not have this be an argument to the constructor and make it const?",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d76371_c23d393e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4482,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "Same question here.",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8f21c2_c8c51600",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89f50a6_5cdaa53a",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "Why is this here?",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78ef482_9879e788",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "git cl format? I\u0027m surprised this didn\u0027t fit on one line.",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eff4352_db9bdc87",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-05T19:12:58Z",
+      "side": 1,
+      "message": "Why is this DCHECK here?",
+      "revId": "f0286b476205029960f312ae7076f9f913ae88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
