@@ -157,6 +157,9 @@ class V8_BASE_EXPORT OS {
   static PRINTF_FORMAT(1, 2) void PrintError(const char* format, ...);
   static PRINTF_FORMAT(1, 0) void VPrintError(const char* format, va_list args);
 
+  // OS memory management API. Except for testing, use the equivalent API in
+  // v8::internal (src/allocation.h).
+
   enum class MemoryPermission {
     kNoAccess,
     kReadWrite,
