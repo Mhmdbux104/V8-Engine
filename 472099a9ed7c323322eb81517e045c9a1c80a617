@@ -16,6 +16,41 @@
       "revId": "472099a9ed7c323322eb81517e045c9a1c80a617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4973e315_991756f7",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T23:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3544709c_99747ea1",
+      "revId": "472099a9ed7c323322eb81517e045c9a1c80a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "505ed022_a4b334ab",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-05T23:13:13Z",
+      "side": 1,
+      "message": "Fixed this by conditionally constructing the builder, and then passing this to a new (extracted) function TestBuildingGraphWithBuilder().",
+      "revId": "472099a9ed7c323322eb81517e045c9a1c80a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
