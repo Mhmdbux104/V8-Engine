@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "036a7324_16761edf",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2e598ed_8ee52f25",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8eb0c6f_d81bec66",
         "filename": "src/v8.gyp",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "So this will be moved node-side I assume and has no real effect in V8 otherwise?",
+      "range": {
+        "startLine": 2566,
+        "startChar": 6,
+        "endLine": 2566,
+        "endChar": 35
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb5f569_ae49af65",
+        "filename": "src/v8.gyp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Yes. At some point all gyp configs will live in node.",
+      "parentUuid": "a8eb0c6f_d81bec66",
       "range": {
         "startLine": 2566,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3a332319_57d8babe",
+        "filename": "src/v8.gyp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "859c250b_1a9e6da7",
+      "range": {
+        "startLine": 2579,
+        "startChar": 10,
+        "endLine": 2579,
+        "endChar": 19
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7558a753_5c711f69",
         "filename": "src/v8.gyp",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "Does this resolve to out/Release or out/Release/gen?",
+      "range": {
+        "startLine": 2586,
+        "startChar": 13,
+        "endLine": 2586,
+        "endChar": 32
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4c0894_c53a81ff",
+        "filename": "src/v8.gyp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Actually out/Release/obj.target/v8_monolith/geni",
+      "parentUuid": "7558a753_5c711f69",
       "range": {
         "startLine": 2586,
         "startChar": 13,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "adde7a2a_c302f376",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a41746_4ba246b7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7046e8_6c584d0b",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5cf9d8_f3f71a0e",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7046e8_6c584d0b",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a457b3ee_534f91f3",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16579de0_8dea1e69",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3065a8f_37693ed4",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -183,6 +351,30 @@
       "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34f0ed6_5a0e979f",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3065a8f_37693ed4",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "9d65fbee_b595329b",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f3fe4d_4015e433",
+      "range": {
+        "startLine": 35,
+        "startChar": 49,
+        "endLine": 35,
+        "endChar": 57
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f409583e_0deb7c00",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "da234479_18f70cd5",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f409583e_0deb7c00",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7db6e0fb_e9a5fe48",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -243,6 +483,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "More robust would be the version pinned in V8, which we also run on the bots in MB see:\nhttps://cs.chromium.org/chromium/src/v8/tools/mb/mb.py?q\u003dtools/mb/m\u0026sq\u003dpackage:chromium\u0026l\u003d990\n\nIt is available as e.g.:\nv8/buildtools/linux64/gn\n\nNote, this will need also .exe to work on windows.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9aeb1e3_6ad0e1eb",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Made this work for Linux64 and added a TODO.",
+      "parentUuid": "7db6e0fb_e9a5fe48",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "562d2458_bfa25525",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Building Node is very chatty in the first place. If I don\u0027t do -v, then the GN output is going to weirdly interlace with the rest.",
+      "parentUuid": "ba0feabf_8626bcf2",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c83035d5_9beff09f",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -289,6 +577,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "Not so happy about this one. All the rest is hermetic building with no intentional network calls. This is the only violation. Could we not just assume installed depot tools and error out if it\u0027s not installed? On all our bots it will be installed and in the PATH.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f7fdb4_f07cca07",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Passing False actually does this. We do not fetch, only check. I changed the comment.",
+      "parentUuid": "c83035d5_9beff09f",
       "range": {
         "startLine": 53,
         "startChar": 2,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "c18be79c_a6cdd45a",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO to make this nicer, would that be alright?",
+      "parentUuid": "77d065e9_fa78ac63",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c01bea17_60ed8934",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -335,6 +671,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "How about introducing a \"--\" parameter that separates the pass-through flags from the flags to this script? Then look for the index of -- and take everything right from it?",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78872ce8_a6f3d874",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Also added TODO.",
+      "parentUuid": "c01bea17_60ed8934",
       "range": {
         "startLine": 65,
         "startChar": 16,
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "8bb5a7ad_807094a6",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be21066_bf57557e",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfce5c7a_2ff6e451",
         "filename": "tools/node/fetch_deps.py",
         "patchSetId": 5
@@ -381,6 +765,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "Won\u0027t we need these four?\nhttps://cs.chromium.org/chromium/src/v8/tools/release/update_node.py?q\u003dupdate_node.py\u0026dr\u003dC\u0026l\u003d37\n\nEdit: Never mind. I think I begin to understand. This is called in the V8 dir within node.js, after update_node.py has already run.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4164f0_73fe1687",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Precisely. We assume that we already have these. Added comment.",
+      "parentUuid": "dfce5c7a_2ff6e451",
       "range": {
         "startLine": 25,
         "startChar": 8,
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "3786098e_b1f91967",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8680b26e_72b6ce39",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6029afc3_1821c6f1",
         "filename": "tools/node/fetch_deps.py",
         "patchSetId": 5
@@ -439,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "876d2e7c_048764ba",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6029afc3_1821c6f1",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfa4cd56_4fb6f113",
         "filename": "tools/node/fetch_deps.py",
         "patchSetId": 5
@@ -450,6 +906,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "Maybe rather explicitly write this spec and then use --gclientfile\u003dCONFIG_FILENAME?\n\nNote also:\ngclient help sync\n\nIt says:\n--spec\u003dSPEC           create a gclient file containing the provided string.\n                        Due to Cygwin/Python brokenness, it can\u0027t contain any\n                        newlines.\n\nOn the bots (where we still use legacy spec passing) we pass a newline-free spec. Will it also be like that above?",
+      "range": {
+        "startLine": 70,
+        "startChar": 45,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bd373b_d59bf8fa",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "I don\u0027t think we have any newline in here. The nice thing with --spec is that we don\u0027t leave a .gclient file on the file system.",
+      "parentUuid": "cfa4cd56_4fb6f113",
       "range": {
         "startLine": 70,
         "startChar": 45,
@@ -485,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "e5c4f5b8_5fdc3009",
+        "filename": "tools/node/node_common.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Interesting. But I think I\u0027d rather assume that there is no depot tools and we just install a clean one.",
+      "parentUuid": "bb7c0d80_b7a1b1cf",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87574d21_2ca614f7",
         "filename": "tools/node/update_node.py",
         "patchSetId": 5
@@ -496,6 +1000,30 @@
       "writtenOn": "2017-12-04T11:35:20Z",
       "side": 1,
       "message": "Did you make any behavioral changes to this script or just copy?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbccafbf_1d956e25",
+        "filename": "tools/node/update_node.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-05T14:00:44Z",
+      "side": 1,
+      "message": "Just a copy. Refactored UninitGit into node_common though.",
+      "parentUuid": "87574d21_2ca614f7",
       "range": {
         "startLine": 32,
         "startChar": 0,
