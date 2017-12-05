@@ -884,8 +884,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       Label extensible(this);
       Node* bitfield2 = LoadMapBitField2(receiver_map);
       GotoIf(IsPrivateSymbol(p->name), &extensible);
-      Branch(IsSetWord32(bitfield2, 1 << Map::kIsExtensible), &extensible,
-             slow);
+      Branch(IsSetWord32<Map::IsExtensibleBit>(bitfield2), &extensible, slow);
 
       BIND(&extensible);
       LookupPropertyOnPrototypeChain(receiver_map, p->name, &accessor,
