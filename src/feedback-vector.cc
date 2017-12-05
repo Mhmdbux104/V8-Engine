@@ -679,7 +679,8 @@ int CallICNexus::ExtractCallCount() {
   Object* call_count = GetFeedbackExtra();
   CHECK(call_count->IsSmi());
   int value = Smi::ToInt(call_count);
-  return value;
+  DCHECK_EQ(value % 2, 0);
+  return value / 2;
 }
 
 float CallICNexus::ComputeCallFrequency() {
