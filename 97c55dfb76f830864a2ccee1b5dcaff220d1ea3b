@@ -16,6 +16,24 @@
       "revId": "97c55dfb76f830864a2ccee1b5dcaff220d1ea3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57392659_f2e13547",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-06T09:26:19Z",
+      "side": 1,
+      "message": "Good point. Done. I copied this expression from heap utils. I think that code does not want DCHECK that happens in limit() and top() accessor. In this case limit() and top() are definitely better.",
+      "parentUuid": "05149bb0_9b856e19",
+      "revId": "97c55dfb76f830864a2ccee1b5dcaff220d1ea3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
