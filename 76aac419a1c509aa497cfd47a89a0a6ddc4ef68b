@@ -46,6 +46,30 @@
       "revId": "76aac419a1c509aa497cfd47a89a0a6ddc4ef68b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836facd3_5f67200c",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-06T16:10:24Z",
+      "side": 1,
+      "message": "I just saw that this even prints the time for each function, and also includes other useful information like the body size. So I think there is still some value in this flag. I will keep it for now.",
+      "parentUuid": "f0ca39d0_7213807c",
+      "range": {
+        "startLine": 504,
+        "startChar": 18,
+        "endLine": 504,
+        "endChar": 40
+      },
+      "revId": "76aac419a1c509aa497cfd47a89a0a6ddc4ef68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
