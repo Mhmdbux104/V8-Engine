@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "042837ab_5aafb549",
+        "filename": "test/js-perf-test/Array/find-index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-12-06T04:58:38Z",
+      "side": 1,
+      "message": "I haven\u0027t seen this in other benchmarks, but would it be better wrap this whole file in IIFE to avoid the variable name prefixing \u0027find_index_\u0027?",
+      "revId": "a3193af322226fdd884d2275ebf2477e47928c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
