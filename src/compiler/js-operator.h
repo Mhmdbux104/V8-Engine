@@ -471,15 +471,20 @@ const StoreGlobalParameters& StoreGlobalParametersOf(const Operator* op);
 // as a parameter by the JSLoadProperty and JSStoreProperty operators.
 class PropertyAccess final {
  public:
-  PropertyAccess(LanguageMode language_mode, VectorSlotPair const& feedback)
-      : feedback_(feedback), language_mode_(language_mode) {}
+  enum class Configuration { PROTOTYPE_CHAIN, OWN };
+  PropertyAccess(LanguageMode language_mode, VectorSlotPair const& feedback,
+                 Configuration config = Configuration::PROTOTYPE_CHAIN)
+      : feedback_(feedback), language_mode_(language_mode), config_(config) {}
 
   LanguageMode language_mode() const { return language_mode_; }
   VectorSlotPair const& feedback() const { return feedback_; }
+  Configuration config() const { return config_; }
+  bool TryPrototypeChain() const { return config_ != Configuration::OWN; }
 
  private:
   VectorSlotPair const feedback_;
   LanguageMode const language_mode_;
+  Configuration const config_;
 };
 
 bool operator==(PropertyAccess const&, PropertyAccess const&);
@@ -716,6 +721,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* StoreProperty(LanguageMode language_mode,
                                 VectorSlotPair const& feedback);
+  const Operator* StoreOwnProperty(LanguageMode language_mode,
+                                   VectorSlotPair const& feedback);
   const Operator* StoreNamed(LanguageMode language_mode, Handle<Name> name,
                              VectorSlotPair const& feedback);
 

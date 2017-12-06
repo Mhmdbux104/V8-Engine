@@ -44,7 +44,12 @@ TF_BUILTIN(KeyedLoadIC_Slow, CodeStubAssembler) {
 
 void Builtins::Generate_KeyedStoreIC_Megamorphic(
     compiler::CodeAssemblerState* state) {
-  KeyedStoreGenericGenerator::Generate(state);
+  KeyedStoreGenericGenerator::Generate(state, false);
+}
+
+void Builtins::Generate_KeyedStoreOwnIC_Megamorphic(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericGenerator::Generate(state, true);
 }
 
 void Builtins::Generate_StoreIC_Uninitialized(
@@ -64,6 +69,18 @@ TF_BUILTIN(KeyedStoreIC_Miss, CodeStubAssembler) {
                   receiver, name);
 }
 
+TF_BUILTIN(KeyedStoreOwnIC_Miss, CodeStubAssembler) {
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  TailCallRuntime(Runtime::kKeyedStoreOwnIC_Miss, context, value, slot, vector,
+                  receiver, name);
+}
+
 TF_BUILTIN(KeyedStoreIC_Slow, CodeStubAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* name = Parameter(Descriptor::kName);
@@ -75,6 +92,20 @@ TF_BUILTIN(KeyedStoreIC_Slow, CodeStubAssembler) {
   // The slow case calls into the runtime to complete the store without causing
   // an IC miss that would otherwise cause a transition to the generic stub.
   TailCallRuntime(Runtime::kKeyedStoreIC_Slow, context, value, slot, vector,
+                  receiver, name);
+}
+
+TF_BUILTIN(KeyedStoreOwnIC_Slow, CodeStubAssembler) {
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  // The slow case calls into the runtime to complete the store without causing
+  // an IC miss that would otherwise cause a transition to the generic stub.
+  TailCallRuntime(Runtime::kKeyedStoreOwnIC_Slow, context, value, slot, vector,
                   receiver, name);
 }
 

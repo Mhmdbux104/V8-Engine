@@ -16,7 +16,7 @@ class CodeAssemblerState;
 
 class KeyedStoreGenericGenerator {
  public:
-  static void Generate(compiler::CodeAssemblerState* state);
+  static void Generate(compiler::CodeAssemblerState* state, bool store_own);
 };
 
 class StoreICUninitializedGenerator {
