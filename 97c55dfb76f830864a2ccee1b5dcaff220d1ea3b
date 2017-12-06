@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05149bb0_9b856e19",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-12-06T00:29:56Z",
+      "side": 1,
+      "message": "qq: any specific reason for not using new_space-\u003elimit() and new_space-\u003etop()?",
+      "revId": "97c55dfb76f830864a2ccee1b5dcaff220d1ea3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
