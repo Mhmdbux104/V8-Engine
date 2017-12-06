@@ -16,6 +16,24 @@
       "revId": "a3193af322226fdd884d2275ebf2477e47928c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5312c0a7_88d0296d",
+        "filename": "test/js-perf-test/Array/find-index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-06T07:27:24Z",
+      "side": 1,
+      "message": "Assuming it doesn\u0027t affect performance, that sounds like a good idea.",
+      "parentUuid": "042837ab_5aafb549",
+      "revId": "a3193af322226fdd884d2275ebf2477e47928c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
