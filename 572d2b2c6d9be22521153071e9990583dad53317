@@ -16,6 +16,24 @@
       "revId": "572d2b2c6d9be22521153071e9990583dad53317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12124543_787e0a19",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-06T17:13:05Z",
+      "side": 1,
+      "message": "I prefer it because we have a number of other classes which copy these methods, so it would be nice to do it all in one place instead. Keeps things a bit clearer and more concise/readable.\n\nIf people really feel strongly about it, then OK, but I think we will see slightly fewer LOC and more readable individual lines with the reduced indirection.",
+      "parentUuid": "9b890840_c8fa038a",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
