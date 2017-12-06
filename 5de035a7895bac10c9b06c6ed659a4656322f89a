@@ -42,6 +42,41 @@
     },
     {
       "key": {
+        "uuid": "5411aa3b_36671310",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-06T18:35:34Z",
+      "side": 1,
+      "message": "Its because code within this class (conditionally) does different things when when env is null. This is a private constructor that is called by public constructors that only provide one of the two.",
+      "parentUuid": "6d531d72_6ef57f04",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a556ede5_2297e523",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4271,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-06T18:35:34Z",
+      "side": 1,
+      "message": "Here is an example where @titzer would like to not have to create a ModuleEnv when building environments.",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2523fe42_99f2e6f3",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 11
@@ -93,6 +128,41 @@
     },
     {
       "key": {
+        "uuid": "0b0015e9_697a1f6f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-06T18:35:34Z",
+      "side": 1,
+      "message": "Its because things like wrappers pass in a nullptr. It is not possible to have both, and the constructors guarantee this. The problem with forcing env_ to always be defined is that there is code that is dependent on whether the pointer is null. I did not want to figure out why.",
+      "parentUuid": "f9bee6b9_4a1f29f9",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7e63ca2_289e385d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-06T18:35:34Z",
+      "side": 1,
+      "message": "Here is an example of using a conditional on the env of class WasmCompilationUnit.",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ebe48e2_879104f3",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 11
@@ -104,6 +174,24 @@
       "writtenOn": "2017-12-06T05:48:17Z",
       "side": 1,
       "message": "do we need to wrap this on the instance, or could users just call into compiled_module()-\u003euse_trap_handler()?",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af779265_5efa9c2a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-06T18:35:34Z",
+      "side": 1,
+      "message": "I mainly did this to encapsulate the concept so that if we change where the value is stored, we would only have one value.",
+      "parentUuid": "1ebe48e2_879104f3",
       "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
