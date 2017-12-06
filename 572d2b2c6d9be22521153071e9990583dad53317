@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b890840_c8fa038a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-06T16:52:02Z",
+      "side": 1,
+      "message": "I am not sure this would be very useful. It just saves us one indirection, we still need to call feedback_spec() instead of generator_-\u003efeedback_spec().",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
