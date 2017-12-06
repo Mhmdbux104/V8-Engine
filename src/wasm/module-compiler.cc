@@ -1211,6 +1211,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileFromJsToWasm(
   CompileFunction(isolate, instance, exported_func_index);
   {
     DisallowHeapAllocation no_gc;
+    CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
     int idx = 0;
     for (RelocIterator it(*js_to_wasm_caller,
                           RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
