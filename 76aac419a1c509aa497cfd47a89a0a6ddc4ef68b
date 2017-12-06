@@ -22,6 +22,30 @@
       "revId": "76aac419a1c509aa497cfd47a89a0a6ddc4ef68b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ca39d0_7213807c",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T08:18:21Z",
+      "side": 1,
+      "message": "The d8 counter is aggregated, whereas the trace flag outputs the decode time for each module, so one can see the exact time per module. That said, I haven\u0027t used this flag in a long time, so feel free to rip it out.",
+      "parentUuid": "5e19d8a0_a63766f9",
+      "range": {
+        "startLine": 504,
+        "startChar": 18,
+        "endLine": 504,
+        "endChar": 40
+      },
+      "revId": "76aac419a1c509aa497cfd47a89a0a6ddc4ef68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
