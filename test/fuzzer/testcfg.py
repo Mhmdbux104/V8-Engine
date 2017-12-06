@@ -10,10 +10,10 @@ from testrunner.objects import testcase
 
 class FuzzerVariantGenerator(testsuite.VariantGenerator):
   # Only run the fuzzer with standard variant.
-  def FilterVariantsByTest(self, testcase):
+  def FilterVariantsByTest(self, test):
     return self.standard_variant
 
-  def GetFlagSets(self, testcase, variant):
+  def GetFlagSets(self, test, variant):
     return testsuite.FAST_VARIANT_FLAGS[variant]
 
 
@@ -33,7 +33,7 @@ class FuzzerTestSuite(testsuite.TestSuite):
       for fname in os.listdir(os.path.join(self.root, subtest)):
         if not os.path.isfile(os.path.join(self.root, subtest, fname)):
           continue
-        test = testcase.TestCase(self, '%s/%s' % (subtest, fname))
+        test = self._create_test('%s/%s' % (subtest, fname))
         tests.append(test)
     tests.sort()
     return tests
@@ -42,9 +42,18 @@ class FuzzerTestSuite(testsuite.TestSuite):
     group, _ = testcase.path.split('/', 1)
     return 'v8_simple_%s_fuzzer' % group
 
-  def GetParametersForTestCase(self, testcase, context):
-    suite, name = testcase.path.split('/')
-    return [os.path.join(self.root, suite, name)], [], {}
+  def _get_files_params(self, test, ctx):
+    suite, name = test.path.split('/')
+    return [os.path.join(self.root, suite, name)]
+
+  def _get_user_flags(self, test):
+    return []
+
+  def _get_statusfile_flags(self, test):
+    return []
+
+  def _get_mode_flags(self, test, ctx):
+    return []
 
   def _VariantGeneratorFactory(self):
     return FuzzerVariantGenerator
