@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ae8c72c_5cb15aec",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-06T14:16:15Z",
+      "side": 1,
+      "message": "No, because an internalized string is unique but can be equal to a non-internalized string.",
+      "parentUuid": "b30b3932_1cd234b5",
+      "revId": "1af486f5e22b11bd114d76fa4364b387db5b4e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8d5d746_6af45b2b",
         "filename": "src/compiler/types.h",
         "patchSetId": 1
