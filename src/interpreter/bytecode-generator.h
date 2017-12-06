@@ -44,6 +44,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitStatements(ZoneList<Statement*>* statments);
 
  private:
+  class BytecodeGeneratorHelper;
   class ContextScope;
   class ControlScope;
   class ControlScopeForBreakable;
@@ -60,6 +61,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class RegisterAllocationScope;
   class TestResultScope;
   class ValueResultScope;
+  class IteratorRecord;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
@@ -149,7 +151,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void BuildAwait(int suspend_id);
 
-  void BuildGetIterator(Expression* iterable, IteratorType hint);
+  void BuildArrayLiteralSpread(Spread* spread, RegisterList append_args);
 
   void AllocateTopLevelRegisters();
   void VisitArgumentsObject(Variable* variable);
