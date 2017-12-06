@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4413400d_7c0ec6f5",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-06T14:26:23Z",
+      "side": 1,
+      "message": "nit _EVACUATE \u003c _MARKING",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 31
+      },
+      "revId": "f8eb7689d78d061a5fc3d54899710b629b1d14e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
