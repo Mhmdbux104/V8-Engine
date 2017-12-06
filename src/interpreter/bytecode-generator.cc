@@ -2470,60 +2470,63 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
   for (; iter != expr->FirstSpread(); ++iter, array_index++) {
     Expression* subexpr = *iter;
     if (CompileTimeValue::IsCompileTimeValue(subexpr)) continue;
-    if (subexpr->IsSpread()) break;
     if (slot.IsInvalid()) {
       slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
     }
+    if (subexpr->IsSpread()) {
+      builder()->LoadLiteral(Smi::FromInt(array_index));
+      builder()->StoreAccumulatorInRegister(index);
+      break;
+    }
+
     builder()
         ->LoadLiteral(Smi::FromInt(array_index))
         .StoreAccumulatorInRegister(index);
     VisitForAccumulatorValue(subexpr);
-    builder()->StoreKeyedProperty(literal, index, feedback_index(slot),
-                                  language_mode());
+    builder()->StoreKeyedOwnProperty(literal, index, feedback_index(slot),
+                                     language_mode());
   }
 
-  // Handle spread elements and elements folliowing
-  Register value = register_allocator()->NewRegister();
-  DCHECK_EQ(value.index(), literal.index() + 1);
-  RegisterList args(literal.index(), 2);
   FeedbackSlot count_slot;
-  FeedbackSlot load_slot;
-  FeedbackSlot store_slot;
+  bool last_was_hole = false;
   for (; iter != expr->EndValue(); ++iter) {
     Expression* subexpr = *iter;
-    if (subexpr->IsSpread()) {
-      BuildArrayLiteralSpread(subexpr->AsSpread(), args);
-    } else if (!subexpr->IsTheHoleLiteral()) {
-      // Perform %AppendElement(array, <subexpr>)
-      VisitForRegisterValue(subexpr, value);
-      builder()->CallRuntime(Runtime::kAppendElement, args);
-    } else {
-      // Peform ++<array>.length;
-      // TODO(caitp): Why can't we just %AppendElement(array, <The Hole>?)
-      if (load_slot.IsInvalid()) {
-        DCHECK(count_slot.IsInvalid());
-        DCHECK(store_slot.IsInvalid());
-        load_slot = feedback_spec()->AddLoadICSlot();
-        count_slot = feedback_spec()->AddBinaryOpICSlot();
-        store_slot = feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
-      }
-      auto length = ast_string_constants()->length_string();
-      builder()->LoadNamedProperty(literal, length, feedback_index(load_slot));
-      builder()->UnaryOperation(Token::INC, feedback_index(count_slot));
-      builder()->StoreNamedProperty(literal, length, feedback_index(store_slot),
-                                    LanguageMode::kStrict);
+    last_was_hole = subexpr->IsTheHoleLiteral();
+    if (count_slot.IsInvalid()) {
+      count_slot = feedback_spec()->AddBinaryOpICSlot();
     }
+    if (subexpr->IsSpread()) {
+      BuildArrayLiteralSpread(subexpr->AsSpread(), literal, index, slot,
+                              count_slot);
+    } else {
+      if (!subexpr->IsTheHoleLiteral()) {
+        // Perform %AppendElement(array, <subexpr>)
+        VisitForAccumulatorValue(subexpr);
+        builder()->StoreKeyedOwnProperty(literal, index, feedback_index(slot),
+                                         language_mode());
+      }
+      builder()->LoadAccumulatorWithRegister(index);
+      builder()->UnaryOperation(Token::INC, feedback_index(count_slot));
+      builder()->StoreAccumulatorInRegister(index);
+    }
+  }
+
+  if (last_was_hole) {
+    builder()->LoadAccumulatorWithRegister(index);
+    builder()->StoreNamedProperty(
+        literal, ast_string_constants()->length_string(),
+        feedback_index(feedback_spec()->AddStoreICSlot(language_mode())),
+        language_mode());
   }
 
   // Restore literal array into accumulator.
   builder()->LoadAccumulatorWithRegister(literal);
 }
 
-void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread,
-                                                RegisterList append_args) {
-  DCHECK_EQ(append_args.register_count(), 2);
-  Register value = append_args[1];
-
+void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread, Register array,
+                                                Register index,
+                                                FeedbackSlot slot,
+                                                FeedbackSlot count_slot) {
   builder()->SetExpressionAsStatementPosition(spread->expression());
   IteratorRecord iterator(this, spread->expression());
   LoopBuilder loop_builder(builder(), nullptr, nullptr);
@@ -2540,10 +2543,15 @@ void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread,
   builder()->LoadNamedProperty(
       next_result, ast_string_constants()->value_string(),
       feedback_index(feedback_spec()->AddLoadICSlot()));
-  builder()->StoreAccumulatorInRegister(value);
 
-  builder()->CallRuntime(Runtime::kAppendElement, append_args);
-  loop_builder.BindContinueTarget();
+  builder()->StoreKeyedOwnProperty(array, index, feedback_index(slot),
+                                   language_mode());
+
+  // Increment `index`
+  builder()->LoadAccumulatorWithRegister(index);
+  builder()->UnaryOperation(Token::INC, feedback_index(count_slot));
+  builder()->StoreAccumulatorInRegister(index);
+
   loop_builder.JumpToHeader(loop_depth_);
 }
 

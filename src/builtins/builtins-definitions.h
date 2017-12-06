@@ -208,6 +208,9 @@ namespace internal {
   TFH(KeyedStoreIC_Megamorphic, StoreWithVector)                               \
   TFH(KeyedStoreIC_Miss, StoreWithVector)                                      \
   TFH(KeyedStoreIC_Slow, StoreWithVector)                                      \
+  TFH(KeyedStoreOwnIC_Megamorphic, StoreWithVector)                            \
+  TFH(KeyedStoreOwnIC_Miss, StoreWithVector)                                   \
+  TFH(KeyedStoreOwnIC_Slow, StoreWithVector)                                   \
   TFH(LoadGlobalIC_Miss, LoadGlobalWithVector)                                 \
   TFH(LoadGlobalIC_Slow, LoadGlobalWithVector)                                 \
   TFH(LoadField, LoadField)                                                    \
@@ -570,6 +573,8 @@ namespace internal {
   TFH(StoreICTrampoline, Store)                                                \
   TFH(KeyedStoreIC, StoreWithVector)                                           \
   TFH(KeyedStoreICTrampoline, Store)                                           \
+  TFH(KeyedStoreOwnIC, StoreWithVector)                                        \
+  TFH(KeyedStoreOwnICTrampoline, Store)                                        \
   TFH(LoadGlobalIC, LoadGlobalWithVector)                                      \
   TFH(LoadGlobalICInsideTypeof, LoadGlobalWithVector)                          \
   TFH(LoadGlobalICTrampoline, LoadGlobal)                                      \
