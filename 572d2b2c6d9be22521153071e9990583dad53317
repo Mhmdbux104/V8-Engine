@@ -34,6 +34,24 @@
       "revId": "572d2b2c6d9be22521153071e9990583dad53317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf199fe_b816d92b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-06T17:36:20Z",
+      "side": 1,
+      "message": "+1 to Mythri\u0027s comments - I don\u0027t think saving \"generator_-\u003e\" on calls is worth adding this extra level of abstraction. Please remove this for now and if we see it is an issue in the future then we can consider adding it back, but as Mythri pointed out originally, this should be split into an independent CL and should be useful for other helper classes too.",
+      "parentUuid": "12124543_787e0a19",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
