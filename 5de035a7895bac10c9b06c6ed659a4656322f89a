@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac4359f2_436f956a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-06T05:48:17Z",
+      "side": 1,
+      "message": "is it module or is it instance level?",
+      "range": {
+        "startLine": 11,
+        "startChar": 48,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d531d72_6ef57f04",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-06T05:48:17Z",
+      "side": 1,
+      "message": "why pass it extra here if ModuleEnv has it?",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2523fe42_99f2e6f3",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 11
@@ -13,6 +53,57 @@
       "writtenOn": "2017-12-05T23:16:22Z",
       "side": 1,
       "message": "Fixed this (newly added by master) method",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2680b593_5eba8251",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-06T05:48:17Z",
+      "side": 1,
+      "message": "I think we just name these simple accessors as the field, i.e. use_trap_handler() const",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bee6b9_4a1f29f9",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-06T05:48:17Z",
+      "side": 1,
+      "message": "why do we need extra storage for this, when ModuleEnv has it? (i.e. the env_ member here)\n\nIs it because we use the graph builder to construct JSToWasm wrappers? We could just pass there, instead of a nullptr env_, an env with the use_trap_handler \u003d false and the rest set to default values. I think it simplifies things - for one, it\u0027s more clear it\u0027s not possible to have both a module env and a use_trap_handler, and have them contradict eachother. \n\nwdyt?",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ebe48e2_879104f3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-06T05:48:17Z",
+      "side": 1,
+      "message": "do we need to wrap this on the instance, or could users just call into compiled_module()-\u003euse_trap_handler()?",
       "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
