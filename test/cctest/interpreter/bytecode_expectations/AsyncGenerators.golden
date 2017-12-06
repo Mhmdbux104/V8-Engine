@@ -292,7 +292,7 @@ snippet: "
 "
 frame size: 22
 parameter count: 1
-bytecode array length: 571
+bytecode array length: 578
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -332,8 +332,11 @@ bytecodes: [
                 B(Mov), R(context), R(17),
                 B(Mov), R(context), R(18),
   /*   36 S> */ B(CreateArrayLiteral), U8(5), U8(0), U8(37),
+                B(Star), R(20),
+                B(LdaSmi), I8(1),
                 B(Star), R(19),
-                B(LdaNamedProperty), R(19), U8(6), U8(1),
+                B(LdaNamedProperty), R(20), U8(6), U8(1),
+                B(Mov), R(20), R(19),
                 B(Star), R(20),
                 B(CallProperty0), R(20), R(19), U8(3),
                 B(JumpIfJSReceiver), U8(7),
@@ -539,8 +542,8 @@ bytecodes: [
 ]
 constant pool: [
   Smi [37],
-  Smi [104],
-  Smi [427],
+  Smi [111],
+  Smi [434],
   Smi [15],
   Smi [7],
   TUPLE2_TYPE,
@@ -559,17 +562,17 @@ constant pool: [
   Smi [6],
   Smi [14],
   FIXED_ARRAY_TYPE,
-  Smi [448],
+  Smi [455],
   Smi [6],
   Smi [20],
   Smi [23],
 ]
 handlers: [
-  [40, 516, 524],
-  [43, 477, 479],
-  [90, 277, 285],
-  [93, 237, 239],
-  [346, 356, 358],
+  [40, 523, 531],
+  [43, 484, 486],
+  [90, 284, 292],
+  [93, 244, 246],
+  [353, 363, 365],
 ]
 
 ---

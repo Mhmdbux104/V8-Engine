@@ -11,7 +11,7 @@ snippet: "
 "
 frame size: 14
 parameter count: 1
-bytecode array length: 262
+bytecode array length: 269
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(LdaZero),
@@ -19,8 +19,11 @@ bytecodes: [
                 B(Mov), R(context), R(10),
                 B(Mov), R(context), R(11),
   /*   48 S> */ B(CreateArrayLiteral), U8(0), U8(0), U8(37),
+                B(Star), R(13),
+                B(LdaSmi), I8(3),
                 B(Star), R(12),
-                B(LdaNamedProperty), R(12), U8(1), U8(1),
+                B(LdaNamedProperty), R(13), U8(1), U8(1),
+                B(Mov), R(13), R(12),
                 B(Star), R(13),
                 B(CallProperty0), R(13), R(12), U8(3),
                 B(JumpIfJSReceiver), U8(7),
@@ -138,9 +141,9 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [7, 124, 132],
-  [10, 88, 90],
-  [192, 202, 204],
+  [7, 131, 139],
+  [10, 95, 97],
+  [199, 209, 211],
 ]
 
 ---
@@ -297,7 +300,7 @@ snippet: "
 "
 frame size: 14
 parameter count: 1
-bytecode array length: 280
+bytecode array length: 287
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(LdaZero),
@@ -305,8 +308,11 @@ bytecodes: [
                 B(Mov), R(context), R(10),
                 B(Mov), R(context), R(11),
   /*   48 S> */ B(CreateArrayLiteral), U8(0), U8(0), U8(37),
+                B(Star), R(13),
+                B(LdaSmi), I8(3),
                 B(Star), R(12),
-                B(LdaNamedProperty), R(12), U8(1), U8(1),
+                B(LdaNamedProperty), R(13), U8(1), U8(1),
+                B(Mov), R(13), R(12),
                 B(Star), R(13),
                 B(CallProperty0), R(13), R(12), U8(3),
                 B(JumpIfJSReceiver), U8(7),
@@ -432,9 +438,9 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [7, 142, 150],
-  [10, 106, 108],
-  [210, 220, 222],
+  [7, 149, 157],
+  [10, 113, 115],
+  [217, 227, 229],
 ]
 
 ---
@@ -444,7 +450,7 @@ snippet: "
 "
 frame size: 13
 parameter count: 1
-bytecode array length: 282
+bytecode array length: 289
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(0), U8(41), R(7),
@@ -454,8 +460,11 @@ bytecodes: [
                 B(Mov), R(context), R(9),
                 B(Mov), R(context), R(10),
   /*   77 S> */ B(CreateArrayLiteral), U8(1), U8(1), U8(37),
+                B(Star), R(12),
+                B(LdaSmi), I8(3),
                 B(Star), R(11),
-                B(LdaNamedProperty), R(11), U8(2), U8(2),
+                B(LdaNamedProperty), R(12), U8(2), U8(2),
+                B(Mov), R(12), R(11),
                 B(Star), R(12),
                 B(CallProperty0), R(12), R(11), U8(4),
                 B(JumpIfJSReceiver), U8(7),
@@ -581,8 +590,8 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [15, 137, 145],
-  [18, 101, 103],
-  [206, 216, 218],
+  [15, 144, 152],
+  [18, 108, 110],
+  [213, 223, 225],
 ]
 

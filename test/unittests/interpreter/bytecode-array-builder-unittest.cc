@@ -142,7 +142,11 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
                           LanguageMode::kStrict)
       .StoreKeyedProperty(reg, reg, strict_keyed_store_slot.ToInt(),
                           LanguageMode::kStrict)
-      .StoreNamedOwnProperty(reg, name, store_own_slot.ToInt());
+      .StoreNamedOwnProperty(reg, name, store_own_slot.ToInt())
+      .StoreKeyedOwnProperty(reg, reg, sloppy_keyed_store_slot.ToInt(),
+                             LanguageMode::kSloppy)
+      .StoreKeyedOwnProperty(reg, reg, strict_keyed_store_slot.ToInt(),
+                             LanguageMode::kStrict);
 
   // Emit load / store lookup slots.
   builder.LoadLookupSlot(name, TypeofMode::NOT_INSIDE_TYPEOF)

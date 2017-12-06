@@ -16,7 +16,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 589
+bytecode array length: 596
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -42,8 +42,11 @@ bytecodes: [
                 B(Mov), R(context), R(18),
                 B(Mov), R(context), R(19),
   /*   43 S> */ B(CreateArrayLiteral), U8(3), U8(0), U8(37),
+                B(Star), R(21),
+                B(LdaSmi), I8(3),
                 B(Star), R(20),
-                B(LdaNamedProperty), R(20), U8(4), U8(1),
+                B(LdaNamedProperty), R(21), U8(4), U8(1),
+                B(Mov), R(21), R(20),
                 B(JumpIfUndefined), U8(17),
                 B(JumpIfNull), U8(15),
                 B(Star), R(21),
@@ -268,9 +271,9 @@ bytecodes: [
   /*   57 S> */ B(Return),
 ]
 constant pool: [
-  Smi [89],
-  Smi [339],
-  Smi [419],
+  Smi [96],
+  Smi [346],
+  Smi [426],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
@@ -288,11 +291,11 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [46, 548, 556],
-  [49, 506, 508],
-  [55, 257, 265],
-  [58, 217, 219],
-  [325, 383, 385],
+  [46, 555, 563],
+  [49, 513, 515],
+  [55, 264, 272],
+  [58, 224, 226],
+  [332, 390, 392],
 ]
 
 ---
@@ -304,7 +307,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 618
+bytecode array length: 625
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -330,8 +333,11 @@ bytecodes: [
                 B(Mov), R(context), R(18),
                 B(Mov), R(context), R(19),
   /*   43 S> */ B(CreateArrayLiteral), U8(3), U8(0), U8(37),
+                B(Star), R(21),
+                B(LdaSmi), I8(3),
                 B(Star), R(20),
-                B(LdaNamedProperty), R(20), U8(4), U8(1),
+                B(LdaNamedProperty), R(21), U8(4), U8(1),
+                B(Mov), R(21), R(20),
                 B(JumpIfUndefined), U8(17),
                 B(JumpIfNull), U8(15),
                 B(Star), R(21),
@@ -566,9 +572,9 @@ bytecodes: [
   /*   68 S> */ B(Return),
 ]
 constant pool: [
-  Smi [89],
-  Smi [342],
-  Smi [422],
+  Smi [96],
+  Smi [349],
+  Smi [429],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
@@ -589,11 +595,11 @@ constant pool: [
   Smi [22],
 ]
 handlers: [
-  [46, 564, 572],
-  [49, 521, 523],
-  [55, 259, 267],
-  [58, 219, 221],
-  [328, 386, 388],
+  [46, 571, 579],
+  [49, 528, 530],
+  [55, 266, 274],
+  [58, 226, 228],
+  [335, 393, 395],
 ]
 
 ---
@@ -608,7 +614,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 607
+bytecode array length: 614
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -634,8 +640,11 @@ bytecodes: [
                 B(Mov), R(context), R(18),
                 B(Mov), R(context), R(19),
   /*   43 S> */ B(CreateArrayLiteral), U8(3), U8(0), U8(37),
+                B(Star), R(21),
+                B(LdaSmi), I8(3),
                 B(Star), R(20),
-                B(LdaNamedProperty), R(20), U8(4), U8(1),
+                B(LdaNamedProperty), R(21), U8(4), U8(1),
+                B(Mov), R(21), R(20),
                 B(JumpIfUndefined), U8(17),
                 B(JumpIfNull), U8(15),
                 B(Star), R(21),
@@ -868,9 +877,9 @@ bytecodes: [
   /*  114 S> */ B(Return),
 ]
 constant pool: [
-  Smi [89],
-  Smi [357],
-  Smi [437],
+  Smi [96],
+  Smi [364],
+  Smi [444],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
@@ -888,11 +897,11 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [46, 566, 574],
-  [49, 524, 526],
-  [55, 275, 283],
-  [58, 235, 237],
-  [343, 401, 403],
+  [46, 573, 581],
+  [49, 531, 533],
+  [55, 282, 290],
+  [58, 242, 244],
+  [350, 408, 410],
 ]
 
 ---
@@ -905,7 +914,7 @@ snippet: "
 "
 frame size: 19
 parameter count: 1
-bytecode array length: 417
+bytecode array length: 424
 bytecodes: [
   /*   16 E> */ B(StackCheck),
                 B(CallJSRuntime), U8(%async_function_promise_create), R(0), U8(0),
@@ -919,8 +928,11 @@ bytecodes: [
                 B(Mov), R(context), R(15),
                 B(Mov), R(context), R(16),
   /*   68 S> */ B(CreateArrayLiteral), U8(1), U8(1), U8(37),
+                B(Star), R(18),
+                B(LdaSmi), I8(3),
                 B(Star), R(17),
-                B(LdaNamedProperty), R(17), U8(2), U8(2),
+                B(LdaNamedProperty), R(18), U8(2), U8(2),
+                B(Mov), R(18), R(17),
                 B(Star), R(18),
                 B(CallProperty0), R(18), R(17), U8(4),
                 B(JumpIfJSReceiver), U8(7),
@@ -1108,10 +1120,10 @@ constant pool: [
   Smi [22],
 ]
 handlers: [
-  [10, 363, 371],
-  [13, 320, 322],
-  [27, 153, 161],
-  [30, 113, 115],
-  [222, 232, 234],
+  [10, 370, 378],
+  [13, 327, 329],
+  [27, 160, 168],
+  [30, 120, 122],
+  [229, 239, 241],
 ]
 

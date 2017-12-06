@@ -940,6 +940,17 @@ const Operator* JSOperatorBuilder::StoreProperty(
       access);                                              // parameter
 }
 
+const Operator* JSOperatorBuilder::StoreOwnProperty(
+    LanguageMode language_mode, VectorSlotPair const& feedback) {
+  PropertyAccess access(language_mode, feedback,
+                        PropertyAccess::Configuration::OWN);
+  return new (zone()) Operator1<PropertyAccess>(            // --
+      IrOpcode::kJSStoreProperty, Operator::kNoProperties,  // opcode
+      "JSStoreOwnProperty",                                 // name
+      3, 1, 1, 0, 1, 2,                                     // counts
+      access);                                              // parameter
+}
+
 const Operator* JSOperatorBuilder::StoreNamedOwn(
     Handle<Name> name, VectorSlotPair const& feedback) {
   StoreNamedOwnParameters parameters(name, feedback);
