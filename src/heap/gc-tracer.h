@@ -362,6 +362,7 @@ class V8_EXPORT_PRIVATE GCTracer {
                                int last_background_scope);
   void FetchBackgroundMinorGCCounters();
   void FetchBackgroundMarkCompactCounters();
+  void FetchBackgroundUnmapperCounter();
 
   // Pointer to the heap that owns this tracer.
   Heap* heap_;
