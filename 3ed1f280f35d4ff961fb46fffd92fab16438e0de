@@ -16,6 +16,24 @@
       "revId": "3ed1f280f35d4ff961fb46fffd92fab16438e0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d4431f_c87c4175",
+        "filename": "src/compiler/wasm-linkage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-12-06T17:32:18Z",
+      "side": 0,
+      "message": "I added them for the i64 lowering tests to succeed short of stack returns. However, it turns out that some of them can actually get clobbered in AssembleReturn. Since with on-stack returns they are no longer needed for the tests I reverted to earlier state to avoid potential problems. (Could revisit later, but will require some changes to existing hard-wired register use, e.g. in AssembleReturn and its callers.)",
+      "parentUuid": "e6599a12_77b8d905",
+      "revId": "3ed1f280f35d4ff961fb46fffd92fab16438e0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5c355ab_e5f1d870",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-12-06T17:32:18Z",
+      "side": 1,
+      "message": "Fixed (here and elsewhere).",
+      "parentUuid": "df2e8f4a_0e7ac494",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65cea9df_d9b32a67",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-06T09:50:12Z",
       "side": 1,
       "message": "I didn\u0027t quite understand why we need this in addition to the adjustment in the shrink_slots \u003e 0 case. E.g. is return slot count included in the GetTotalFrameSlotCount*()? (May be worth a comment).",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1659525_6bdbeded",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-12-06T17:32:18Z",
+      "side": 1,
+      "message": "Because the return slots are located *after* the callee-saved, so must be allocated after pushing those. I added a comment.",
+      "parentUuid": "65cea9df_d9b32a67",
       "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84feb62a_71a616ba",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-12-06T17:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e4b8de8_d3805eb6",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "2678fc6f_c05e474e",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-12-06T17:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc7d57f_8817d599",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10e4f21d_1e36c0ef",
         "filename": "test/cctest/compiler/test-multiple-return.cc",
         "patchSetId": 12
@@ -101,6 +173,24 @@
       "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc4f2637_0334b2d0",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-12-06T17:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e4f21d_1e36c0ef",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
