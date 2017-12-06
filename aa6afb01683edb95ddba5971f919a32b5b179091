@@ -101,6 +101,29 @@
       "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13370363_16b533c7",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-06T10:35:52Z",
+      "side": 1,
+      "message": "you could just make params a unique_ptr, so that you don\u0027t have to care about memory management later. Same for the other arrays.",
+      "range": {
+        "startLine": 401,
+        "startChar": 11,
+        "endLine": 401,
+        "endChar": 17
+      },
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
