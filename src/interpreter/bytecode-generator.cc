@@ -865,8 +865,15 @@ class BytecodeGenerator::IteratorRecord : public BytecodeGeneratorHelper {
     GetIterator(iterable);
   }
 
-  IteratorRecord(BytecodeGenerator* generator,
+  IteratorRecord(BytecodeGenerator* generator, Register object,
+                 Expression* iterable,
                  IteratorType type = IteratorType::kNormal)
+      : BytecodeGeneratorHelper(generator), type_(type), object_(object) {
+    GetIterator(iterable);
+  }
+
+  explicit IteratorRecord(BytecodeGenerator* generator,
+                          IteratorType type = IteratorType::kNormal)
       : BytecodeGeneratorHelper(generator), type_(type) {}
 
   // CallIterator() invokes @@iterator (or @@asyncIterator), and throws a
@@ -878,26 +885,55 @@ class BytecodeGenerator::IteratorRecord : public BytecodeGeneratorHelper {
     return CallIterator();
   }
 
-  Register IteratorNext();
+  void IteratorNext(Register value = Register::invalid_value());
+
+  // Load the `return` method --- If it's null or undefined, call and jump to
+  // `if_called`
+  void IteratorClose(RegisterList args, BytecodeLabel* if_called) {
+    CallIteratorMethod(args, ast_string_constants()->return_string(),
+                       if_called);
+  }
+
+  void IteratorClose(int suspend_id = -1) {
+    BytecodeLabel after_call;
+    BytecodeLabels done(generator()->zone());
+    IteratorClose(RegisterList(object()), &after_call);
+    builder()->Jump(done.New());
+
+    builder()->Bind(&after_call);
+    if (type() == IteratorType::kAsync) {
+      DCHECK_GE(suspend_id, 0);
+      generator()->BuildAwait(suspend_id);
+    }
+
+    builder()->JumpIfJSReceiver(done.New());
+    {
+      RegisterAllocationScope register_scope(generator());
+      Register result = register_allocator()->NewRegister();
+      builder()->StoreAccumulatorInRegister(result);
+      builder()->CallRuntime(Runtime::kThrowIteratorResultNotAnObject, result);
+    }
+
+    done.Bind(builder());
+  }
+
+  void IteratorThrow(RegisterList args, BytecodeLabel* if_called) {
+    CallIteratorMethod(args, ast_string_constants()->throw_string(), if_called);
+  }
 
   inline IteratorType type() const { return type_; }
   inline Register object() const { return object_; }
   inline Register next() const { return next_; }
 
-  // TODO(caitp): get rid of these setters when the GetIterator node is gone.
-  IteratorRecord& set_object(Register reg) {
-    object_ = reg;
-    return *this;
-  }
-  IteratorRecord& set_next(Register reg) {
-    next_ = reg;
-    return *this;
-  }
-
  private:
   // Performs CallIterator, storing the resulting object in the `object_`
   // register, and the `next` method in the `next_` register.
   IteratorRecord& GetIterator(Expression* iterable);
+
+  // Load iterator[{name}]. If it's not null or undefined, invoke it with args,
+  // and jump to the label {after}.
+  void CallIteratorMethod(RegisterList args, const AstRawString* name,
+                          BytecodeLabel* after);
 
   IteratorType type_;
   Register object_;
@@ -983,21 +1019,54 @@ BytecodeGenerator::IteratorRecord::GetIterator(Expression* iterable) {
   return *this;
 }
 
-Register BytecodeGenerator::IteratorRecord::IteratorNext() {
+void BytecodeGenerator::IteratorRecord::IteratorNext(Register value) {
   DCHECK(object().is_valid() && next().is_valid());
 
-  Register next_result = register_allocator()->NewRegister();
-  builder()->CallProperty(next(), RegisterList(object()),
-                          feedback_index(feedback_spec()->AddCallICSlot()));
+  RegisterList args;
+  if (!value.is_valid()) {
+    args = RegisterList(object());
+  } else {
+    // the value is only sent to the next() method during yield*, which ensures
+    // that the input register immediately follows the iterator object register.
+    DCHECK_EQ(value.index(), object().index() + 1);
+    args = RegisterList(object().index(), 2);
+  }
 
-  BytecodeLabel is_object;
+  BytecodeLabel done;
   builder()
-      ->StoreAccumulatorInRegister(next_result)
-      .JumpIfJSReceiver(&is_object)
-      .CallRuntime(Runtime::kThrowIteratorResultNotAnObject, next_result)
-      .Bind(&is_object);
+      ->CallProperty(next(), args,
+                     feedback_index(feedback_spec()->AddCallICSlot()))
+      .JumpIfJSReceiver(&done);
 
-  return next_result;
+  {
+    RegisterAllocationScope register_scope(generator());
+    Register next_result = register_allocator()->NewRegister();
+    builder()
+        ->StoreAccumulatorInRegister(next_result)
+        .CallRuntime(Runtime::kThrowIteratorResultNotAnObject, next_result);
+  }
+
+  builder()->Bind(&done);
+}
+
+void BytecodeGenerator::IteratorRecord::CallIteratorMethod(
+    RegisterList args, const AstRawString* name, BytecodeLabel* after) {
+  DCHECK(object().is_valid());
+  RegisterAllocationScope register_scope(generator());
+  BytecodeLabels not_called(generator()->zone());
+
+  Register method = register_allocator()->NewRegister();
+  builder()
+      ->LoadNamedProperty(object(), name,
+                          feedback_index(feedback_spec()->AddLoadICSlot()))
+      .JumpIfUndefined(not_called.New())
+      .JumpIfNull(not_called.New())
+      .StoreAccumulatorInRegister(method)
+      .CallProperty(method, args,
+                    feedback_index(feedback_spec()->AddCallICSlot()))
+      .Jump(after);
+
+  not_called.Bind(builder());
 }
 
 BytecodeGenerator::BytecodeGenerator(
@@ -1839,6 +1908,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
 
   builder()->SetExpressionAsStatementPosition(stmt->assign_iterator());
   VisitForEffect(stmt->assign_iterator());
+  VisitForEffect(stmt->assign_next());
 
   VisitIterationHeader(stmt, &loop_builder);
   builder()->SetExpressionAsStatementPosition(stmt->next_result());
@@ -2530,7 +2600,11 @@ void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread,
   loop_builder.LoopHeader();
 
   // Let nextResult be ? IteratorStep(iteratorRecord)
-  Register next_result = iterator.IteratorNext();
+  iterator.IteratorNext();
+
+  RegisterAllocationScope register_scope(this);
+  Register next_result = register_allocator()->NewRegister();
+  builder()->StoreAccumulatorInRegister(next_result);
   builder()->LoadNamedProperty(
       next_result, ast_string_constants()->done_string(),
       feedback_index(feedback_spec()->AddLoadICSlot()));
@@ -3121,7 +3195,9 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
 //
 //     let output; // uninitialized
 //
-//     let iterator = GetIterator(iterable);
+//     let iteratorRecord = GetIterator(iterable);
+//     let iterator = iteratorRecord.[[Iterator]];
+//     let next = iteratorRecord.[[NextMethod]];
 //     let input = undefined;
 //     let resumeMode = kNext;
 //
@@ -3130,25 +3206,25 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
 //       // Forward input according to resumeMode and obtain output.
 //       switch (resumeMode) {
 //         case kNext:
-//           output = iterator.next(input);
+//           output = next.[[Call]](iterator, « »);;
 //           break;
 //         case kReturn:
 //           let iteratorReturn = iterator.return;
 //           if (IS_NULL_OR_UNDEFINED(iteratorReturn)) return input;
-//           output = %_Call(iteratorReturn, iterator, input);
+//           output = iteratorReturn.[[Call]](iterator, «input»);
 //           break;
 //         case kThrow:
 //           let iteratorThrow = iterator.throw;
 //           if (IS_NULL_OR_UNDEFINED(iteratorThrow)) {
 //             let iteratorReturn = iterator.return;
 //             if (!IS_NULL_OR_UNDEFINED(iteratorReturn)) {
-//               output = %_Call(iteratorReturn, iterator);
+//               output = iteratorReturn.[[Call]](iterator, « »);
 //               if (IS_ASYNC_GENERATOR) output = await output;
 //               if (!IS_RECEIVER(output)) %ThrowIterResultNotAnObject(output);
 //             }
 //             throw MakeTypeError(kThrowMethodMissing);
 //           }
-//           output = %_Call(iteratorThrow, iterator, input);
+//           output = iteratorThrow.[[Call]](iterator, «input»);
 //           break;
 //       }
 //
@@ -3184,10 +3260,8 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
     RegisterList iterator_and_input = register_allocator()->NewRegisterList(2);
 
-    IteratorRecord iterator(this, iterator_type);
-    iterator.set_object(iterator_and_input[0]).CallIterator(expr->expression());
-    builder()->StoreAccumulatorInRegister(iterator.object());
-
+    IteratorRecord iterator(this, iterator_and_input[0], expr->expression(),
+                            iterator_type);
     Register input = iterator_and_input[1];
     builder()->LoadUndefined().StoreAccumulatorInRegister(input);
     builder()
@@ -3218,109 +3292,31 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
         // {JSGeneratorObject::kNext} in this case.
         STATIC_ASSERT(JSGeneratorObject::kNext == 0);
         {
-          RegisterAllocationScope register_scope(this);
-          // output = iterator.next(input);
-          Register iterator_next = register_allocator()->NewRegister();
-          FeedbackSlot load_slot = feedback_spec()->AddLoadICSlot();
-          FeedbackSlot call_slot = feedback_spec()->AddCallICSlot();
-          builder()
-              ->LoadNamedProperty(iterator.object(),
-                                  ast_string_constants()->next_string(),
-                                  feedback_index(load_slot))
-              .StoreAccumulatorInRegister(iterator_next)
-              .CallProperty(iterator_next, iterator_and_input,
-                            feedback_index(call_slot))
-              .Jump(after_switch.New());
+          iterator.IteratorNext(input);
+          builder()->Jump(after_switch.New());
         }
 
         STATIC_ASSERT(JSGeneratorObject::kReturn == 1);
         builder()->Bind(switch_jump_table, JSGeneratorObject::kReturn);
         {
-          RegisterAllocationScope register_scope(this);
-          BytecodeLabels return_input(zone());
-          // Trigger return from within the inner iterator.
-          Register iterator_return = register_allocator()->NewRegister();
-          FeedbackSlot load_slot = feedback_spec()->AddLoadICSlot();
-          FeedbackSlot call_slot = feedback_spec()->AddCallICSlot();
-          builder()
-              ->LoadNamedProperty(iterator.object(),
-                                  ast_string_constants()->return_string(),
-                                  feedback_index(load_slot))
-              .JumpIfUndefined(return_input.New())
-              .JumpIfNull(return_input.New())
-              .StoreAccumulatorInRegister(iterator_return)
-              .CallProperty(iterator_return, iterator_and_input,
-                            feedback_index(call_slot))
-              .Jump(after_switch.New());
-
-          return_input.Bind(builder());
-          {
-            builder()->LoadAccumulatorWithRegister(input);
-            if (iterator_type == IteratorType::kAsync) {
-              execution_control()->AsyncReturnAccumulator();
-            } else {
-              execution_control()->ReturnAccumulator();
-            }
+          iterator.IteratorClose(iterator_and_input, after_switch.New());
+          builder()->LoadAccumulatorWithRegister(input);
+          if (iterator_type == IteratorType::kAsync) {
+            execution_control()->AsyncReturnAccumulator();
+          } else {
+            execution_control()->ReturnAccumulator();
           }
         }
 
         STATIC_ASSERT(JSGeneratorObject::kThrow == 2);
         builder()->Bind(switch_jump_table, JSGeneratorObject::kThrow);
         {
-          BytecodeLabels iterator_throw_is_undefined(zone());
-          {
-            RegisterAllocationScope register_scope(this);
-            // If the inner iterator has a throw method, use it to trigger an
-            // exception inside.
-            Register iterator_throw = register_allocator()->NewRegister();
-            FeedbackSlot load_slot = feedback_spec()->AddLoadICSlot();
-            FeedbackSlot call_slot = feedback_spec()->AddCallICSlot();
-            builder()
-                ->LoadNamedProperty(iterator.object(),
-                                    ast_string_constants()->throw_string(),
-                                    feedback_index(load_slot))
-                .JumpIfUndefined(iterator_throw_is_undefined.New())
-                .JumpIfNull(iterator_throw_is_undefined.New())
-                .StoreAccumulatorInRegister(iterator_throw);
-            builder()
-                ->CallProperty(iterator_throw, iterator_and_input,
-                               feedback_index(call_slot))
-                .Jump(after_switch.New());
-          }
+          iterator.IteratorThrow(iterator_and_input, after_switch.New());
 
-          iterator_throw_is_undefined.Bind(builder());
-          {
-            RegisterAllocationScope register_scope(this);
-            BytecodeLabels throw_throw_method_missing(zone());
-            Register iterator_return = register_allocator()->NewRegister();
-            // If iterator.throw does not exist, try to use iterator.return to
-            // inform the iterator that it should stop.
-            FeedbackSlot load_slot = feedback_spec()->AddLoadICSlot();
-            FeedbackSlot call_slot = feedback_spec()->AddCallICSlot();
-            builder()
-                ->LoadNamedProperty(iterator.object(),
-                                    ast_string_constants()->return_string(),
-                                    feedback_index(load_slot))
-                .StoreAccumulatorInRegister(iterator_return);
-            builder()
-                ->JumpIfUndefined(throw_throw_method_missing.New())
-                .JumpIfNull(throw_throw_method_missing.New())
-                .CallProperty(iterator_return, RegisterList(iterator.object()),
-                              feedback_index(call_slot));
-
-            if (iterator_type == IteratorType::kAsync) {
-              // For async generators, await the result of the .return() call.
-              BuildAwait(expr->await_iterator_close_suspend_id());
-              builder()->StoreAccumulatorInRegister(output);
-            }
-
-            builder()
-                ->JumpIfJSReceiver(throw_throw_method_missing.New())
-                .CallRuntime(Runtime::kThrowIteratorResultNotAnObject, output);
-
-            throw_throw_method_missing.Bind(builder());
-            builder()->CallRuntime(Runtime::kThrowThrowMethodMissing);
-          }
+          // If there is no "throw" method, perform IteratorClose, and finally
+          // throw a TypeError.
+          iterator.IteratorClose(expr->await_iterator_close_suspend_id());
+          builder()->CallRuntime(Runtime::kThrowThrowMethodMissing);
         }
 
         after_switch.Bind(builder());
@@ -3573,6 +3569,11 @@ void BytecodeGenerator::VisitProperty(Property* expr) {
   }
 }
 
+void BytecodeGenerator::VisitResolvedProperty(ResolvedProperty* expr) {
+  // Handled by VisitCall().
+  UNREACHABLE();
+}
+
 void BytecodeGenerator::VisitArguments(ZoneList<Expression*>* args,
                                        RegisterList* arg_regs) {
   // Visit arguments.
@@ -3613,6 +3614,13 @@ void BytecodeGenerator::VisitCall(Call* expr) {
       Property* property = callee_expr->AsProperty();
       VisitAndPushIntoRegisterList(property->obj(), &args);
       VisitPropertyLoadForRegister(args.last_register(), property, callee);
+      break;
+    }
+    case Call::RESOLVED_PROPERTY_CALL: {
+      ResolvedProperty* resolved = callee_expr->AsResolvedProperty();
+      VisitAndPushIntoRegisterList(resolved->object(), &args);
+      VisitForAccumulatorValue(resolved->property());
+      builder()->StoreAccumulatorInRegister(callee);
       break;
     }
     case Call::GLOBAL_CALL: {
@@ -3724,7 +3732,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     DCHECK(!implicit_undefined_receiver);
     builder()->CallWithSpread(callee, args, feedback_slot_index);
   } else if (call_type == Call::NAMED_PROPERTY_CALL ||
-             call_type == Call::KEYED_PROPERTY_CALL) {
+             call_type == Call::KEYED_PROPERTY_CALL ||
+             call_type == Call::RESOLVED_PROPERTY_CALL) {
     DCHECK(!implicit_undefined_receiver);
     builder()->CallProperty(callee, args, feedback_slot_index);
   } else if (implicit_undefined_receiver) {
