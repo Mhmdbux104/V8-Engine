@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a7c0064_ea1a0394",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-06T15:21:19Z",
+      "side": 1,
+      "message": "nit: Please add a short one line comment explaining that {source} is used as the body of a function and also the semantics of {arguments}.",
+      "range": {
+        "startLine": 104,
+        "startChar": 49,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
