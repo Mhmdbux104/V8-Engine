@@ -583,8 +583,7 @@ void GCTracer::PrintNVP() const {
           "evacuate.update_pointers.to_new_roots=%.2f "
           "evacuate.update_pointers.slots=%.2f "
           "background.mark=%.2f "
-          "background.evacuate.copy=%.2f "
-          "background.evacuate.update_pointers=%.2f "
+          "background.evacuate=%.2f "
           "update_marking_deque=%.2f "
           "reset_liveness=%.2f\n",
           duration, spent_in_mutator, "mmc", current_.reduce_memory,
@@ -605,8 +604,7 @@ void GCTracer::PrintNVP() const {
               .scopes[Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS],
           current_.scopes[Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS_SLOTS],
           current_.scopes[Scope::MINOR_MC_BACKGROUND_MARKING],
-          current_.scopes[Scope::MINOR_MC_BACKGROUND_EVACUATE_COPY],
-          current_.scopes[Scope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS],
+          current_.scopes[Scope::MINOR_MC_BACKGROUND_EVACUATE],
           current_.scopes[Scope::MINOR_MC_MARKING_DEQUE],
           current_.scopes[Scope::MINOR_MC_RESET_LIVENESS]);
       break;
@@ -680,8 +678,7 @@ void GCTracer::PrintNVP() const {
           "incremental_walltime_duration=%.f "
           "background.mark=%.1f "
           "background.sweep=%.1f "
-          "background.evacuate.copy=%.1f "
-          "background.evacuate.update_pointers=%.1f "
+          "background.evacuate=%.1f "
           "total_size_before=%" PRIuS
           " "
           "total_size_after=%" PRIuS
@@ -776,8 +773,7 @@ void GCTracer::PrintNVP() const {
           incremental_walltime_duration,
           current_.scopes[Scope::MC_BACKGROUND_MARKING],
           current_.scopes[Scope::MC_BACKGROUND_SWEEPING],
-          current_.scopes[Scope::MC_BACKGROUND_EVACUATE_COPY],
-          current_.scopes[Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS],
+          current_.scopes[Scope::MC_BACKGROUND_EVACUATE],
           current_.start_object_size, current_.end_object_size,
           current_.start_holes_size, current_.end_holes_size,
           allocated_since_last_gc, heap_->promoted_objects_size(),

@@ -322,26 +322,16 @@ TEST_F(GCTracerTest, BackgroundMinorMCScope) {
   tracer->AddBackgroundScopeSample(
       GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_MARKING, 1, nullptr);
   tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE_COPY, 20,
-      nullptr);
+      GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE, 20, nullptr);
   tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE_COPY, 2, nullptr);
-  tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS,
-      30, nullptr);
-  tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS,
-      3, nullptr);
+      GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE, 2, nullptr);
   tracer->Stop(MINOR_MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       11,
       tracer->current_.scopes[GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING]);
   EXPECT_DOUBLE_EQ(
-      22, tracer->current_
-              .scopes[GCTracer::Scope::MINOR_MC_BACKGROUND_EVACUATE_COPY]);
-  EXPECT_DOUBLE_EQ(
-      33, tracer->current_.scopes
-              [GCTracer::Scope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS]);
+      22,
+      tracer->current_.scopes[GCTracer::Scope::MINOR_MC_BACKGROUND_EVACUATE]);
 }
 
 TEST_F(GCTracerTest, BackgroundMajorMCScope) {
@@ -366,26 +356,16 @@ TEST_F(GCTracerTest, BackgroundMajorMCScope) {
   tracer->Start(MARK_COMPACTOR, GarbageCollectionReason::kTesting,
                 "collector unittest");
   tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE_COPY, 30, nullptr);
+      GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE, 30, nullptr);
   tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE_COPY, 3, nullptr);
-  tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 40,
-      nullptr);
-  tracer->AddBackgroundScopeSample(
-      GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 4,
-      nullptr);
+      GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE, 3, nullptr);
   tracer->Stop(MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       111, tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_MARKING]);
   EXPECT_DOUBLE_EQ(
       222, tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_SWEEPING]);
   EXPECT_DOUBLE_EQ(
-      33,
-      tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_EVACUATE_COPY]);
-  EXPECT_DOUBLE_EQ(
-      44, tracer->current_
-              .scopes[GCTracer::Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS]);
+      33, tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_EVACUATE]);
 }
 
 class ThreadWithBackgroundScope final : public base::Thread {
