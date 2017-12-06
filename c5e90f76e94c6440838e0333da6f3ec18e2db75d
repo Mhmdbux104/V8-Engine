@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "522d1c97_9035b442",
+        "filename": "test/cctest/wasm/test-run-wasm-64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-06T10:30:53Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1547,
+        "startChar": 6,
+        "endLine": 1547,
+        "endChar": 10
+      },
+      "revId": "c5e90f76e94c6440838e0333da6f3ec18e2db75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f67a70_43732828",
+        "filename": "test/cctest/wasm/test-run-wasm-64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-06T10:30:53Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1554,
+        "startChar": 34,
+        "endLine": 1554,
+        "endChar": 52
+      },
+      "revId": "c5e90f76e94c6440838e0333da6f3ec18e2db75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfc50ae_ad528765",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-06T10:30:53Z",
+      "side": 1,
+      "message": "Call it size_in_bytes? Often I am wondering about the unit of \u0027size\u0027 variables. I think it would make the code more readable to call it size_in_bytes.",
+      "range": {
+        "startLine": 1688,
+        "startChar": 6,
+        "endLine": 1688,
+        "endChar": 10
+      },
+      "revId": "c5e90f76e94c6440838e0333da6f3ec18e2db75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9ad735_c97aa7fb",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-06T10:30:53Z",
+      "side": 1,
+      "message": "I think it would be good to make the pattern asymmetric, so that one can see little-endian big-endian errors.",
+      "range": {
+        "startLine": 1695,
+        "startChar": 34,
+        "endLine": 1695,
+        "endChar": 44
+      },
+      "revId": "c5e90f76e94c6440838e0333da6f3ec18e2db75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
