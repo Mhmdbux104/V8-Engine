@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e130aae_e305b2b3",
+        "filename": "src/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-06T15:04:51Z",
+      "side": 1,
+      "message": "I\u0027d drop Struct from the name.",
+      "revId": "3706a195d24ac32c826e5e7e3cd3b84225879c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
