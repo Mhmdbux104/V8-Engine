@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7c8ec7_9cf14cde",
+        "filename": "src/js/typedarray.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-06T15:45:04Z",
+      "side": 0,
+      "message": "Can we remove support for any of these % functions you\u0027re not using anymore?",
+      "revId": "301bc628d6bb18d2355a8e9af7eb6acb65eda4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
