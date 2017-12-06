@@ -43,6 +43,9 @@ class AccessorAssembler : public CodeStubAssembler {
   void GenerateKeyedStoreIC();
   void GenerateKeyedStoreICTrampoline();
 
+  void GenerateKeyedStoreOwnIC();
+  void GenerateKeyedStoreOwnICTrampoline();
+
   void TryProbeStubCache(StubCache* stub_cache, Node* receiver, Node* name,
                          Label* if_handler, Variable* var_handler,
                          Label* if_miss);
@@ -55,19 +58,27 @@ class AccessorAssembler : public CodeStubAssembler {
   }
 
   struct LoadICParameters {
+    enum class Configuration { PROTOTYPE_CHAIN, OWN };
     LoadICParameters(Node* context, Node* receiver, Node* name, Node* slot,
-                     Node* vector)
+                     Node* vector,
+                     Configuration config = Configuration::PROTOTYPE_CHAIN)
         : context(context),
           receiver(receiver),
           name(name),
           slot(slot),
-          vector(vector) {}
+          vector(vector),
+          config(config) {}
+
+    bool TryPrototypeChain() const {
+      return config == Configuration::PROTOTYPE_CHAIN;
+    }
 
     Node* context;
     Node* receiver;
     Node* name;
     Node* slot;
     Node* vector;
+    Configuration config;
   };
 
   void LoadGlobalIC_TryPropertyCellCase(
@@ -85,8 +96,9 @@ class AccessorAssembler : public CodeStubAssembler {
  protected:
   struct StoreICParameters : public LoadICParameters {
     StoreICParameters(Node* context, Node* receiver, Node* name, Node* value,
-                      Node* slot, Node* vector)
-        : LoadICParameters(context, receiver, name, slot, vector),
+                      Node* slot, Node* vector,
+                      Configuration config = Configuration::PROTOTYPE_CHAIN)
+        : LoadICParameters(context, receiver, name, slot, vector, config),
           value(value) {}
     Node* value;
   };

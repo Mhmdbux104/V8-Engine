@@ -2832,9 +2832,12 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
       GotoIfNot(
           WordEqual(feedback, LoadRoot(Heap::kmegamorphic_symbolRootIndex)),
           &try_polymorphic_name);
-      TailCallStub(
-          Builtins::CallableFor(isolate(), Builtins::kKeyedStoreIC_Megamorphic),
-          p->context, p->receiver, p->name, p->value, p->slot, p->vector);
+      Builtins::Name kKeyedStoreIC_Megamorphic =
+          p->TryPrototypeChain() ? Builtins::kKeyedStoreIC_Megamorphic
+                                 : Builtins::kKeyedStoreOwnIC_Megamorphic;
+      TailCallStub(Builtins::CallableFor(isolate(), kKeyedStoreIC_Megamorphic),
+                   p->context, p->receiver, p->name, p->value, p->slot,
+                   p->vector);
     }
 
     BIND(&try_polymorphic_name);
@@ -2853,7 +2856,10 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   BIND(&miss);
   {
     Comment("KeyedStoreIC_miss");
-    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context, p->value, p->slot,
+    Runtime::FunctionId kKeyedStoreIC_Miss =
+        p->TryPrototypeChain() ? Runtime::kKeyedStoreIC_Miss
+                               : Runtime::kKeyedStoreOwnIC_Miss;
+    TailCallRuntime(kKeyedStoreIC_Miss, p->context, p->value, p->slot,
                     p->vector, p->receiver, p->name);
   }
 }
@@ -3084,6 +3090,21 @@ void AccessorAssembler::GenerateKeyedStoreIC() {
   KeyedStoreIC(&p);
 }
 
+void AccessorAssembler::GenerateKeyedStoreOwnIC() {
+  typedef StoreWithVectorDescriptor Descriptor;
+
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICParameters::Configuration::OWN);
+  KeyedStoreIC(&p);
+}
+
 void AccessorAssembler::GenerateKeyedStoreICTrampoline() {
   typedef StoreDescriptor Descriptor;
 
@@ -3095,6 +3116,21 @@ void AccessorAssembler::GenerateKeyedStoreICTrampoline() {
   Node* vector = LoadFeedbackVectorForStub();
 
   Callable callable = Builtins::CallableFor(isolate(), Builtins::kKeyedStoreIC);
+  TailCallStub(callable, context, receiver, name, value, slot, vector);
+}
+
+void AccessorAssembler::GenerateKeyedStoreOwnICTrampoline() {
+  typedef StoreDescriptor Descriptor;
+
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* context = Parameter(Descriptor::kContext);
+  Node* vector = LoadFeedbackVectorForStub();
+
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtins::kKeyedStoreOwnIC);
   TailCallStub(callable, context, receiver, name, value, slot, vector);
 }
 
