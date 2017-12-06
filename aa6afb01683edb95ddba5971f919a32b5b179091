@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df2e8f4a_0e7ac494",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 1,
+      "message": "TODO seems truncated somehow.",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cea9df_d9b32a67",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 1,
+      "message": "I didn\u0027t quite understand why we need this in addition to the adjustment in the shrink_slots \u003e 0 case. E.g. is return slot count included in the GetTotalFrameSlotCount*()? (May be worth a comment).",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e4b8de8_d3805eb6",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 1,
+      "message": "Can remove commented out code.",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9a4c18_e21ff86e",
+        "filename": "src/compiler/instruction-selector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 1,
+      "message": "I see what you did there :)",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc7d57f_8817d599",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 1,
+      "message": "In machine-type.h there is a utility for the log size:\n\nint ElementSizeLog2Of(MachineRepresentation rep);",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e4f21d_1e36c0ef",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 1,
+      "message": "Can you add a TODO here? We can land this, but I think we should not use randomness in cc/unittests.  If we want fuzzing in the future, we will either write a new fuzzer or make it possible for Clusterfuzz to tickle this from JS.",
+      "revId": "aa6afb01683edb95ddba5971f919a32b5b179091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

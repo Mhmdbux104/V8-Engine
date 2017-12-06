@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6599a12_77b8d905",
+        "filename": "src/compiler/wasm-linkage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T09:50:12Z",
+      "side": 0,
+      "message": "I think I remember you mentioning that this was only for testing. If so, is it OK to add these back now?",
+      "revId": "3ed1f280f35d4ff961fb46fffd92fab16438e0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
