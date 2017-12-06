@@ -151,7 +151,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void BuildAwait(int suspend_id);
 
-  void BuildArrayLiteralSpread(Spread* spread, RegisterList append_args);
+  void BuildArrayLiteralSpread(Spread* spread, Register array, Register index,
+                               FeedbackSlot slot, FeedbackSlot count_slot);
 
   void AllocateTopLevelRegisters();
   void VisitArgumentsObject(Variable* variable);
