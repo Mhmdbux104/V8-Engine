@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d2924be_cdd58c03",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "\"kWrappedExpression\" doesn\u0027t sound like the right name to me (it sounds like it\u0027s wrapping an expression, whereas it\u0027s actually wrapping a whole function body). How about just \"kWrapped\"?",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8334872e_dfda251b",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "This looks pretty hacky to me, is there not a way to just compile and return the function directly?",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a7c0064_ea1a0394",
         "filename": "src/compiler.h",
         "patchSetId": 2
@@ -19,6 +53,171 @@
         "endLine": 104,
         "endChar": 67
       },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26e726c9_55305f7d",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "Please add a comment for this method.",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a301f6c3_f5054cd3",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13725,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "I\u0027d find this easier to read if this check was inverted and did an early return of source; that\u0027d allow the rest of the logic to be unindented.",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4690dc_9a457950",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13731,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "Minor reuqest: please change this to AppendCString(\", \"), to provide nicer formatting.",
+      "range": {
+        "startLine": 13731,
+        "startChar": 42,
+        "endLine": 13731,
+        "endChar": 43
+      },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8752bfb3_79425608",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need this BlockState.",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5126eb6e_6b41a879",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused, is this return statement actually used anywhere? It doesn\u0027t look to me like api.cc runs this IIFE.",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e17af9_240f4e0d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "Can you add the treatment of arguments to this comment?",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5c0f5b_eeae437b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "Please add a const bool to name this arg.",
+      "range": {
+        "startLine": 801,
+        "startChar": 44,
+        "endLine": 801,
+        "endChar": 49
+      },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ef9d4d_9990a40f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "This is the bit of this CL I don\u0027t like, as you\u0027re duplicating code from elsewhere but missing some things. From reading other function-parsing code, you need to add, at least:\n\n- RewriteDestructuringAssignments(); please add a test that covers this (e.g., a function that includes `[x, y] \u003d [1, 2]`).\n- Strict octal literal checking (you can check this by adding code that does `\"use strict\"; 05` or similar).\n- Test for CheckConflictingVarDeclarations (you can test this with `{ { let x { var x } } }`).\n\nBut that list also seems awfully fragile. Can you refactor this in some way so that if something new needs to be done after parsing a function, this case isn\u0027t skipped accidentally?",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b85bd3_a52b9364",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-06T15:55:34Z",
+      "side": 1,
+      "message": "Please add a comment here, and to the other method below. Neither of these is obvious on its face.",
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
