@@ -22,6 +22,30 @@
       "revId": "c206f2fa3d836222e500a099202710276ae6cd78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ba0000_8264d862",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-06T17:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d13bb7c3_b8ba96e8",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "c206f2fa3d836222e500a099202710276ae6cd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

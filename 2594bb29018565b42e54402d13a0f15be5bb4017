@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "939d694b_61268115",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-06T17:48:19Z",
+      "side": 1,
+      "message": "No :)",
+      "parentUuid": "4dfd4b5c_b34880ed",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "2594bb29018565b42e54402d13a0f15be5bb4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a11a2df4_8f6ccf07",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 12
@@ -59,6 +83,30 @@
       "writtenOn": "2017-12-06T14:27:02Z",
       "side": 1,
       "message": "The params you\u0027ve passed in here already contain all the flags from the context.\n\nI wonder if we can make it more formal if a test is a slow test (and requires a *4 or *2 factor). E.g. set this information also as part of deciding which variant this is.",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 31
+      },
+      "revId": "2594bb29018565b42e54402d13a0f15be5bb4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4508f748_951876ba",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-06T17:48:19Z",
+      "side": 1,
+      "message": "I will remove context parameter, but I will leave improving get_timeout for a different CL.",
+      "parentUuid": "a11a2df4_8f6ccf07",
       "range": {
         "startLine": 141,
         "startChar": 25,
