@@ -163,6 +163,40 @@
     },
     {
       "key": {
+        "uuid": "0886f3ed_f70498e7",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T18:54:44Z",
+      "side": 1,
+      "message": "ModuleEnv is const by construction, so const ModuleEnv is redundant.",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856444a4_b1e25ea2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-06T18:54:44Z",
+      "side": 1,
+      "message": "Again, const ModuleEnv* is redundant.",
+      "revId": "5de035a7895bac10c9b06c6ed659a4656322f89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ebe48e2_879104f3",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 11
