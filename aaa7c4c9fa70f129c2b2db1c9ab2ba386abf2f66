@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6904a51a_0722655d",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-06T14:27:02Z",
+      "side": 0,
+      "message": "Was that actually used?",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "aaa7c4c9fa70f129c2b2db1c9ab2ba386abf2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
