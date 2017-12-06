@@ -1,6 +1,7 @@
 // Copyright 2017 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+(() => {
 
 function benchy(name, test, testSetup) {
   new BenchmarkSuite(name, [1000],
@@ -9,97 +10,99 @@ function benchy(name, test, testSetup) {
       ]);
 }
 
-benchy('NaiveFindReplacement', NaiveFind, NaiveFindSetup);
-benchy('DoubleFind', DoubleFind, DoubleFindSetup);
-benchy('SmiFind', SmiFind, SmiFindSetup);
-benchy('FastFind', FastFind, FastFindSetup);
-benchy('GenericFind', GenericFind, ObjectFindSetup);
-benchy('OptFastFind', OptFastFind, FastFindSetup);
+benchy('NaiveFindReplacement', Naive, NaiveSetup);
+benchy('DoubleFind', Double, DoubleSetup);
+benchy('SmiFind', Smi, SmiSetup);
+benchy('FastFind', Fast, FastSetup);
+benchy('GenericFind', Generic, ObjectSetup);
+benchy('OptFastFind', OptFast, FastSetup);
 
-let find_array;
+let array;
 // Initialize func variable to ensure the first test doesn't benefit from
 // global object property tracking.
-let find_func = 0;
-let find_result;
-const find_array_size = 100;
-const find_max_index = find_array_size - 1;
+let func = 0;
+let result;
+const array_size = 100;
+const max_index = array_size - 1;
 
 // Although these functions have the same code, they are separated for
 // clean IC feedback.
-function DoubleFind() {
-  find_result = find_array.find(find_func);
+function Double() {
+  result = array.find(func);
 }
-function SmiFind() {
-  find_result = find_array.find(find_func);
+function Smi() {
+  result = array.find(func);
 }
-function FastFind() {
-  find_result = find_array.find(find_func);
+function Fast() {
+  result = array.find(func);
 }
 
 // Make sure we inline the callback, pick up all possible TurboFan
 // optimizations.
-function RunOptFastFind(multiple) {
+function RunOptFast(multiple) {
   // Use of variable multiple in the callback function forces
   // context creation without escape analysis.
   //
   // Also, the arrow function requires inlining based on
   // SharedFunctionInfo.
-  find_result = find_array.find((v, i, a) => v === `value ${multiple}`);
+  result = array.find((v, i, a) => v === `value ${multiple}`);
 }
 
-// Don't optimize because I want to optimize RunOptFastFind with a parameter
+// Don't optimize because I want to optimize RunOptFast with a parameter
 // to be used in the callback.
-%NeverOptimizeFunction(OptFastFind);
-function OptFastFind() { RunOptFastFind(find_max_index); }
+%NeverOptimizeFunction(OptFast);
+function OptFast() { RunOptFast(max_index); }
 
-function NaiveFind() {
+function Naive() {
   let index = -1;
-  const length = find_array == null ? 0 : find_array.length;
+  const length = array == null ? 0 : array.length;
 
   for (let index = 0; index < length; index++) {
-    const value = find_array[index];
-    if (find_func(value, index, find_array)) {
-      find_result = value;
+    const value = array[index];
+    if (func(value, index, array)) {
+      result = value;
       break;
     }
   }
 }
 
-function GenericFind() {
-  find_result = Array.prototype.find.call(find_array, find_func);
+function Generic() {
+  result = Array.prototype.find.call(array, func);
 }
 
-function NaiveFindSetup() {
-  // Prime NaiveFind with polymorphic cases.
-  find_array = [1, 2, 3];
-  find_func = (v, i, a) => v === find_max_index;
-  NaiveFind();
-  NaiveFind();
-  find_array = [3.4]; NaiveFind();
-  find_array = new Array(10); find_array[0] = 'hello'; NaiveFind();
-  SmiFindSetup();
-  delete find_array[1];
+function NaiveSetup() {
+  // Prime Naive with polymorphic cases.
+  array = [1, 2, 3];
+  func = (v, i, a) => v === max_index;
+  Naive();
+  Naive();
+  array = [3.4]; Naive();
+  array = new Array(10); array[0] = 'hello'; Naive();
+  SmiSetup();
+  delete array[1];
 }
 
-function SmiFindSetup() {
-  find_array = Array.from({ length: find_array_size }, (_, i) => i);
-  find_func = (value, index, object) => value === find_max_index;
+function SmiSetup() {
+  array = Array.from({ length: array_size }, (_, i) => i);
+  func = (value, index, object) => value === max_index;
 }
 
-function DoubleFindSetup() {
-  find_array = Array.from({ length: find_array_size }, (_, i) => i + 0.5);
-  find_func = (value, index, object) => value === find_max_index + 0.5;
+function DoubleSetup() {
+  array = Array.from({ length: array_size }, (_, i) => i + 0.5);
+  func = (value, index, object) => value === max_index + 0.5;
 }
 
-function FastFindSetup() {
-  find_array = Array.from({ length: find_array_size }, (_, i) => `value ${i}`);
-  find_func = (value, index, object) => value === `value ${find_max_index}`;
+function FastSetup() {
+  array = Array.from({ length: array_size }, (_, i) => `value ${i}`);
+  func = (value, index, object) => value === `value ${max_index}`;
 }
 
-function ObjectFindSetup() {
-  find_array = { length: find_array_size };
-  for (let i = 0; i < find_array_size; i++) {
-    find_array[i] = i;
+function ObjectSetup() {
+  array = { length: array_size };
+  for (let i = 0; i < array_size; i++) {
+    array[i] = i;
   }
-  find_func = (value, index, object) => value === find_max_index;
+  func = (value, index, object) => value === max_index;
 }
+
+})();
