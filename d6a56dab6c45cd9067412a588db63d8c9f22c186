@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1acab14_81221852",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-06T18:17:30Z",
+      "side": 1,
+      "message": "This is confusing without some explanation of how CallCount is represented (it seems you want to use the LSB as a flag but that\u0027s not clear here). Could you make this explicit - preferably via some data-structure that describes the call count bit-pattern structure (or at worst case at least with a comment, although those always rot in my experience).",
+      "range": {
+        "startLine": 589,
+        "startChar": 39,
+        "endLine": 589,
+        "endChar": 53
+      },
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640b34ab_2860abea",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-06T18:17:30Z",
+      "side": 1,
+      "message": "You could add a CSA_ASSERT here to check the LSB is always zero - this would give more confidance that it is actually the case since it would check on every update and not just for functions which end up getting optimized as with your current DCHECK.",
+      "range": {
+        "startLine": 590,
+        "startChar": 10,
+        "endLine": 590,
+        "endChar": 11
+      },
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
