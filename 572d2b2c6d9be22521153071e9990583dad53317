@@ -52,6 +52,24 @@
       "revId": "572d2b2c6d9be22521153071e9990583dad53317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b2ee3e_d0e23312",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-06T18:25:43Z",
+      "side": 1,
+      "message": "I really, really don\u0027t like the `generator_-\u003e`, because it makes virtually every builder() command take up an extra line, and hurts readability, with no real benefits.\n\nI\u0027ve gotten rid of the base class and moved these small helpers to IteratorRecord.",
+      "parentUuid": "dcf199fe_b816d92b",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
