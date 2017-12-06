@@ -2168,7 +2168,8 @@ class FunctionLiteral final : public Expression {
     kAnonymousExpression,
     kNamedExpression,
     kDeclaration,
-    kAccessorOrMethod
+    kAccessorOrMethod,
+    kWrappedExpression,
   };
 
   enum IdType { kIdTypeInvalid = -1, kIdTypeTopLevel = 0 };
@@ -2198,6 +2199,9 @@ class FunctionLiteral final : public Expression {
   }
   bool is_anonymous_expression() const {
     return function_type() == kAnonymousExpression;
+  }
+  bool is_wrapped_expression() const {
+    return function_type() == kWrappedExpression;
   }
   LanguageMode language_mode() const;
 
@@ -2344,7 +2348,7 @@ class FunctionLiteral final : public Expression {
   }
 
   class FunctionTypeBits
-      : public BitField<FunctionType, Expression::kNextBitFieldIndex, 2> {};
+      : public BitField<FunctionType, Expression::kNextBitFieldIndex, 3> {};
   class Pretenure : public BitField<bool, FunctionTypeBits::kNext, 1> {};
   class HasDuplicateParameters : public BitField<bool, Pretenure::kNext, 1> {};
   class DontOptimizeReasonField

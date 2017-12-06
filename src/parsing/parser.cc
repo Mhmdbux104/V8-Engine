@@ -668,11 +668,9 @@ FunctionLiteral* Parser::DoParseProgram(ParseInfo* info) {
     }
 
     DeclarationScope* scope = outer->AsDeclarationScope();
-
     scope->set_start_position(0);
 
     FunctionState function_state(&function_state_, &scope_, scope);
-
     ZoneList<Statement*>* body = new(zone()) ZoneList<Statement*>(16, zone());
     bool ok = true;
     int beg_pos = scanner()->location().beg_pos;
@@ -700,6 +698,8 @@ FunctionLiteral* Parser::DoParseProgram(ParseInfo* info) {
       ParseModuleItemList(body, &ok);
       ok = ok && module()->Validate(this->scope()->AsModuleScope(),
                                     pending_error_handler(), zone());
+    } else if (info->is_wrapped()) {
+      ParseWrapped(info, body, scope, zone(), &ok);
     } else {
       // Don't count the mode in the use counters--give the program a chance
       // to enable script-wide strict mode below.
@@ -750,6 +750,74 @@ FunctionLiteral* Parser::DoParseProgram(ParseInfo* info) {
   DCHECK_NULL(target_stack_);
 
   return result;
+}
+
+void Parser::ParseWrapped(ParseInfo* info, ZoneList<Statement*>* body,
+                          DeclarationScope* outer_scope, Zone* zone, bool* ok) {
+  DCHECK(info->is_wrapped());
+  ParsingModeScope parsing_mode(this, PARSE_EAGERLY);
+
+  // Set function and block state for the outer eval scope.
+  DCHECK(outer_scope->is_eval_scope());
+  FunctionState function_state(&function_state_, &scope_, outer_scope);
+  BlockState block_state(&scope_, outer_scope);
+
+  FunctionLiteral* function_literal =
+      ParseWrappedFunctionLiteral(info, zone, CHECK_OK_VOID);
+
+  Statement* return_statement = factory()->NewReturnStatement(
+      function_literal, kNoSourcePosition, kNoSourcePosition);
+  body->Add(return_statement, zone);
+}
+
+FunctionLiteral* Parser::ParseWrappedFunctionLiteral(ParseInfo* info,
+                                                     Zone* zone, bool* ok) {
+  // Create an AST as if it was parsed from the source wrapped into an IIFE
+  // (function() { <source> })
+  const AstRawString* empty_string = ast_value_factory()->empty_string();
+  const FunctionKind function_kind = kNormalFunction;
+  const FunctionLiteral::FunctionType function_type =
+      FunctionLiteral::kWrappedExpression;
+  const int literal_id = GetNextFunctionLiteralId();
+
+  ZoneList<Statement*>* statements = new (zone) ZoneList<Statement*>(16, zone);
+  DeclarationScope* function_scope = NewFunctionScope(function_kind, zone);
+
+  function_scope->set_start_position(scanner()->location().beg_pos);
+  int param_count;
+
+  {
+    FunctionState function_state(&function_state_, &scope_, function_scope);
+    ParserFormalParameters formals(function_scope);
+    DCHECK_EQ(0, formals.arity);
+    Handle<FixedArray> wrapped_arguments(info->script()->wrapped_arguments());
+    param_count = wrapped_arguments->length();
+    for (int i = 0; i < param_count; i++) {
+      const AstRawString* argument_string = ast_value_factory()->GetString(
+          Handle<String>(String::cast(wrapped_arguments->get(i))));
+      Expression* argument =
+          ExpressionFromIdentifier(argument_string, kNoSourcePosition);
+      AddFormalParameter(&formals, argument, NullExpression(),
+                         kNoSourcePosition, false);
+    }
+    DCHECK_EQ(param_count, formals.arity);
+    DeclareFormalParameters(formals.scope, formals.params, formals.is_simple);
+
+    // Actually parse the source.
+    ParseFunctionBody(statements, empty_string, 0, formals, function_kind,
+                      function_type, ok);
+  }
+
+  CheckConflictingVarDeclarations(function_scope, CHECK_OK_VALUE(nullptr));
+
+  // We don't actually use the top-level function. It only exists so that we
+  // don't violate the invariant that a top-level function exists.
+  DCHECK_EQ(Script::kWrappedFunctionLiteralId, literal_id);
+  const int property_count = 0;
+  return factory()->NewFunctionLiteral(
+      empty_string, function_scope, statements, property_count, param_count,
+      param_count, FunctionLiteral::kNoDuplicateParameters, function_type,
+      FunctionLiteral::kShouldEagerCompile, 0, true, literal_id, nullptr);
 }
 
 FunctionLiteral* Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
@@ -927,6 +995,8 @@ FunctionLiteral* Parser::DoParseFunction(ParseInfo* info,
       DCHECK_EQ(scope(), outer);
       result = DefaultConstructor(raw_name, IsDerivedConstructor(kind),
                                   info->start_position(), info->end_position());
+    } else if (info->is_wrapped()) {
+      result = ParseWrappedFunctionLiteral(info, zone(), &ok);
     } else {
       result = ParseFunctionLiteral(
           raw_name, Scanner::Location::invalid(), kSkipFunctionNameCheck, kind,
