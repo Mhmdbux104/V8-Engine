@@ -16,6 +16,24 @@
       "revId": "572d2b2c6d9be22521153071e9990583dad53317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c621a49f_569c19f4",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-07T14:30:36Z",
+      "side": 0,
+      "message": "The checks are still there, but implemented elsewhere (e.g. https://chromium-review.googlesource.com/c/v8/v8/+/687997/27/src/interpreter/bytecode-generator.cc#905).\n\nThe removal allows doing https://chromium-review.googlesource.com/c/v8/v8/+/687997/27/src/interpreter/bytecode-generator.cc#3318 without running into the DCHECK, but will still hit a DCHECK if the suspend id is actually used.",
+      "parentUuid": "f2b2dcb4_1f3e1db3",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
