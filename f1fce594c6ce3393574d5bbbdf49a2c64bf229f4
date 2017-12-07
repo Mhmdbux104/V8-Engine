@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9ccb5d6_effe7b29",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa5234f_237a1342",
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec353e76_b37686f4",
         "filename": "tools/predictable_wrapper.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "02b3d082_fb22b22f",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec353e76_b37686f4",
+      "range": {
+        "startLine": 13,
+        "startChar": 71,
+        "endLine": 13,
+        "endChar": 72
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86d03f0_f8ba6e49",
         "filename": "tools/predictable_wrapper.py",
         "patchSetId": 4
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "81f6b52c_d155afe4",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "because an inner method writes to it. This is actually one of the simplest pythonic ways of doing this. The other would be to use a class field (if it\u0027s surrounded by a class).\n\nAnyways... refactored it a bit. This is gone now.",
+      "parentUuid": "b86d03f0_f8ba6e49",
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4a10529_d2e9626a",
         "filename": "tools/predictable_wrapper.py",
         "patchSetId": 4
@@ -70,6 +130,30 @@
       "writtenOn": "2017-12-07T11:30:24Z",
       "side": 1,
       "message": "Do we need to print stdout/stderr for every run?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc7b4e8_6f9e5f02",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "Why not? It\u0027s only shown by the calling test runner if there is an error. And if there is, seeing everything might help debugging. And it\u0027s just factor 3 in the worst case for the size.",
+      "parentUuid": "c4a10529_d2e9626a",
       "range": {
         "startLine": 39,
         "startChar": 4,
@@ -128,6 +212,54 @@
     },
     {
       "key": {
+        "uuid": "cd4aab1f_38524b0f",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd2d472_741d7ebe",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c439020_7dac2a0e",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c18581_96a9c518",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cccfdc4e_47f2197a",
         "filename": "tools/predictable_wrapper.py",
         "patchSetId": 4
@@ -139,6 +271,30 @@
       "writtenOn": "2017-12-07T11:30:24Z",
       "side": 1,
       "message": "no need for else here, all paths in if return something.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004b52f8_a9c92d8d",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T13:23:59Z",
+      "side": 1,
+      "message": "done. refactored a bit, order is different now.",
+      "parentUuid": "cccfdc4e_47f2197a",
       "range": {
         "startLine": 67,
         "startChar": 4,
