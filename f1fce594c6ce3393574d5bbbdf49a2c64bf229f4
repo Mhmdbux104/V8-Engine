@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aa5234f_237a1342",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-07T11:23:26Z",
+      "side": 1,
+      "message": "a test for this please?",
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b86d03f0_f8ba6e49",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-07T11:23:26Z",
+      "side": 1,
+      "message": "why does this have to be a slice and not just bool?",
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd2d472_741d7ebe",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-07T11:23:26Z",
+      "side": 1,
+      "message": "make it a constant and reuse in for-loop above.. makes it easier to add more tries in the future",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
