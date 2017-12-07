@@ -346,7 +346,7 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
       if (exported_wrapper == nullptr) {
         Handle<Code> new_wrapper = compiler::CompileWasmToWasmWrapper(
             isolate, wasm_code, wasm_function->sig, new_context_address,
-            exported_function->instance()->UseTrapHandler());
+            exported_function->instance()->use_trap_handler());
         exported_wrapper = native_module->AddExportedWrapper(
             new_wrapper, wasm_code.GetWasmCode()->index());
       }
@@ -358,7 +358,7 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
       int func_index = exported_function->function_index();
       code = compiler::CompileWasmToWasmWrapper(
           isolate, wasm_code, wasm_function->sig, new_context_address,
-          instance->UseTrapHandler());
+          instance->use_trap_handler());
       // TODO(6792): No longer needed once WebAssembly code is off heap.
       CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
       AttachWasmFunctionInfo(isolate, Handle<Code>::cast(code), instance,
@@ -560,7 +560,7 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   return old_size / WasmModule::kPageSize;
 }
 
-bool WasmInstanceObject::UseTrapHandler() const {
+bool WasmInstanceObject::use_trap_handler() const {
   return compiled_module()->use_trap_handler();
 }
 

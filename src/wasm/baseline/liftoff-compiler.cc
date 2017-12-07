@@ -72,8 +72,7 @@ class LiftoffCompiler {
   using Decoder = WasmFullDecoder<validate, LiftoffCompiler>;
 
   LiftoffCompiler(LiftoffAssembler* liftoff_asm,
-                  compiler::CallDescriptor* call_desc,
-                  const compiler::ModuleEnv* env)
+                  compiler::CallDescriptor* call_desc, compiler::ModuleEnv* env)
       : asm_(liftoff_asm), call_desc_(call_desc), env_(env) {}
 
   bool ok() const { return ok_; }

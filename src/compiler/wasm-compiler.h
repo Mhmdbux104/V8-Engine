@@ -112,8 +112,6 @@ class WasmCompilationUnit final {
 
   size_t memory_cost() const { return memory_cost_; }
 
-  bool UseTrapHandler() const { return use_trap_handler_; }
-
  private:
   void PackProtectedInstructions(Handle<Code> code) const;
 
@@ -156,7 +154,6 @@ class WasmCompilationUnit final {
   size_t memory_cost_ = 0;
   wasm::NativeModule* native_module_;
   bool lower_simd_;
-  const bool use_trap_handler_;
   std::shared_ptr<std::vector<trap_handler::ProtectedInstructionData>>
       protected_instructions_;
   CompilationMode mode_;
@@ -217,7 +214,7 @@ Handle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig,
 typedef ZoneVector<Node*> NodeVector;
 class WasmGraphBuilder {
  public:
-  WasmGraphBuilder(const ModuleEnv* env, Zone* zone, JSGraph* graph,
+  WasmGraphBuilder(ModuleEnv* env, Zone* zone, JSGraph* graph,
                    Handle<Code> centry_stub, wasm::FunctionSig* sig,
                    compiler::SourcePositionTable* spt = nullptr,
                    RuntimeExceptionSupport res = kRuntimeExceptionSupport)
@@ -411,7 +408,7 @@ class WasmGraphBuilder {
 
   const wasm::WasmModule* module() { return env_ ? env_->module : nullptr; }
 
-  bool UseTrapHandler() const { return use_trap_handler_; }
+  bool use_trap_handler() const { return use_trap_handler_; }
 
  private:
   static const int kDefaultBufferSize = 16;
@@ -419,7 +416,7 @@ class WasmGraphBuilder {
   Zone* zone_;
   JSGraph* jsgraph_;
   Node* centry_stub_node_;
-  const ModuleEnv* env_ = nullptr;
+  ModuleEnv* env_ = nullptr;
   Node* wasm_context_ = nullptr;
   NodeVector signature_tables_;
   NodeVector function_tables_;
@@ -445,7 +442,7 @@ class WasmGraphBuilder {
 
   compiler::SourcePositionTable* source_position_table_ = nullptr;
 
-  WasmGraphBuilder(const ModuleEnv*, bool use_trap_handler, Zone*, JSGraph*,
+  WasmGraphBuilder(ModuleEnv*, bool use_trap_handler, Zone*, JSGraph*,
                    Handle<Code> centry_stub_, wasm::FunctionSig*,
                    compiler::SourcePositionTable*, RuntimeExceptionSupport);
 
