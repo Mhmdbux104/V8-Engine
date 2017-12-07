@@ -61,16 +61,16 @@ wasm-decode {HEX}...{HEX} (module+38, 41 bytes)
 {set_env = {HEX}, state = R, control = #{NUMBER}:Start}
   @3        #i32.const           | B1 |  i@3:i32.const[1]
   @5        #set_local           | B1 |
-  @7        #loop                |{set_env = {HEX}, state = R, control = #{NUMBER}:Merge}
- B1L1 |
-  @9        #block               |{set_env = {HEX}, state = R, control = #{NUMBER}:Merge}
- B1L1B0 |
+{set_env = {HEX}, state = R, control = #{NUMBER}:Merge}
+  @7        #loop                | B1L1 |
+{set_env = {HEX}, state = R, control = #{NUMBER}:Merge}
+  @9        #block               | B1L1B0 |
   @11       #get_local           | B1L1B0 |  i@11:get_local[0]
   @13       #br_if               | B1L1B0 |
   @15       #get_local           | B1L1B0 |  i@15:get_local[1]
   @17       #return              | B1L1B0* |
-  @18       #end                 |{set_env = {HEX}, state = R, control = #{NUMBER}:IfTrue}
- B1L1 |
+{set_env = {HEX}, state = R, control = #{NUMBER}:IfTrue}
+  @18       #end                 | B1L1 |
   @19       #get_local           | B1L1 |  i@19:get_local[1]
   @21       #get_local           | B1L1 |  i@19:get_local[1] i@21:get_local[2]
   @23       #i32.add             | B1L1 |  i@23:i32.add
@@ -83,7 +83,7 @@ wasm-decode {HEX}...{HEX} (module+38, 41 bytes)
   @35       #set_local           | B1L1 |
   @37       #br                  | B1L1* |
   @39       #end                 | B1# |  i@39:end
-  @40       #end                 |  @40       #xx:(implicit) return   |
 {set_env = {HEX}, state = U}
-  |
+  @40       #end                 |
+  @40       #(implicit) return   |  |
 wasm-decode ok
