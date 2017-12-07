@@ -52,6 +52,24 @@
       "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600b83b7_fa80cd00",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-07T19:01:31Z",
+      "side": 1,
+      "message": "Done\n\nMoved things around so that we compile in one place, too. That removes the need for additional comments, and keeps scoping as it was.",
+      "parentUuid": "75001a88_15eea9e6",
+      "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
