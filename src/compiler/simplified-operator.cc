@@ -12,6 +12,7 @@
 #include "src/objects-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/name.h"
+#include "src/vector-slot-pair.h"
 
 namespace v8 {
 namespace internal {

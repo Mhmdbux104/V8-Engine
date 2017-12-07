@@ -29,6 +29,7 @@ namespace compiler {
 // Forward declarations.
 class Operator;
 struct SimplifiedOperatorGlobalCache;
+class VectorSlotPair;
 
 enum BaseTaggedness : uint8_t { kUntaggedBase, kTaggedBase };
 

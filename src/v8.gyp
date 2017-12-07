@@ -1435,6 +1435,8 @@
         'value-serializer.cc',
         'value-serializer.h',
         'vector.h',
+        'vector-slot-pair.cc',
+        'vector-slot-pair.h',
         'version.cc',
         'version.h',
         'visitors.cc',

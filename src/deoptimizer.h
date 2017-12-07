@@ -14,6 +14,7 @@
 #include "src/frame-constants.h"
 #include "src/macro-assembler.h"
 #include "src/source-position.h"
+#include "src/vector-slot-pair.h"
 #include "src/zone/zone-chunk-list.h"
 
 namespace v8 {
