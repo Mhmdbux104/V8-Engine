@@ -152,10 +152,16 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void BuildCallIterator(Expression* iterable,
                          IteratorType hint = IteratorType::kNormal);
+  IteratorRecord BuildGetIterator(Expression* iterable, Register iterator,
+                                  IteratorType hint = IteratorType::kNormal);
   IteratorRecord BuildGetIterator(Expression* iterable,
                                   IteratorType hint = IteratorType::kNormal);
   void BuildIteratorNext(const IteratorRecord& iterator,
                          Register value = Register::invalid_value());
+  void BuildIteratorClose(const IteratorRecord& iterator, Register value,
+                          int suspend_id = -1);
+  void BuildCallIteratorMethod(Register iterator, const AstRawString* method,
+                               Register value, BytecodeLabel* if_called);
 
   void BuildArrayLiteralSpread(Spread* spread, RegisterList append_args);
 
