@@ -1056,8 +1056,6 @@ class ExternalReference BASE_EMBEDDED {
 
   static ExternalReference force_slow_path(Isolate* isolate);
 
-  static ExternalReference fixed_typed_array_base_data_offset();
-
  private:
   explicit ExternalReference(void* address)
       : address_(address) {}

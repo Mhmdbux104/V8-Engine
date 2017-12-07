@@ -2056,7 +2056,6 @@ JSNativeContextSpecialization::BuildElementAccess(
   if (IsFixedTypedArrayElementsKind(elements_kind)) {
     Node* buffer;
     Node* length;
-    Node* base_pointer;
     Node* external_pointer;
 
     // Check if we can constant-fold information about the {receiver} (i.e.
@@ -2071,13 +2070,11 @@ JSNativeContextSpecialization::BuildElementAccess(
       // Check if the {receiver}s buffer was neutered.
       buffer = jsgraph()->HeapConstant(typed_array->GetBuffer());
 
-      // Load the (known) base and external pointer for the {receiver}. The
+      // Load the (known) external pointer for the {receiver}. The
       // {external_pointer} might be invalid if the {buffer} was neutered, so
       // we need to make sure that any access is properly guarded.
-      base_pointer = jsgraph()->ZeroConstant();
-      external_pointer = jsgraph()->PointerConstant(
-          FixedTypedArrayBase::cast(typed_array->elements())
-              ->external_pointer());
+      external_pointer =
+          jsgraph()->PointerConstant(typed_array->data_pointer());
     } else {
       // Load the {receiver}s length.
       length = effect = graph()->NewNode(
@@ -2089,20 +2086,11 @@ JSNativeContextSpecialization::BuildElementAccess(
           simplified()->LoadField(AccessBuilder::ForJSArrayBufferViewBuffer()),
           receiver, effect, control);
 
-      // Load the elements for the {receiver}.
-      Node* elements = effect = graph()->NewNode(
-          simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
-          receiver, effect, control);
-
-      // Load the base and external pointer for the {receiver}s {elements}.
-      base_pointer = effect = graph()->NewNode(
-          simplified()->LoadField(
-              AccessBuilder::ForFixedTypedArrayBaseBasePointer()),
-          elements, effect, control);
+      // Load the data pointer for the {receiver}.
       external_pointer = effect = graph()->NewNode(
           simplified()->LoadField(
-              AccessBuilder::ForFixedTypedArrayBaseExternalPointer()),
-          elements, effect, control);
+              AccessBuilder::ForJSArrayBufferViewDataPointer()),
+          receiver, effect, control);
     }
 
     // See if we can skip the neutering check.
@@ -2153,7 +2141,7 @@ JSNativeContextSpecialization::BuildElementAccess(
             // Perform the actual load
             vtrue = etrue = graph()->NewNode(
                 simplified()->LoadTypedElement(external_array_type), buffer,
-                base_pointer, external_pointer, index, etrue, if_true);
+                external_pointer, index, etrue, if_true);
           }
 
           Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
@@ -2174,7 +2162,7 @@ JSNativeContextSpecialization::BuildElementAccess(
           // Perform the actual load.
           value = effect = graph()->NewNode(
               simplified()->LoadTypedElement(external_array_type), buffer,
-              base_pointer, external_pointer, index, effect, control);
+              external_pointer, index, effect, control);
         }
         break;
       }
@@ -2210,7 +2198,7 @@ JSNativeContextSpecialization::BuildElementAccess(
             // Perform the actual store.
             etrue = graph()->NewNode(
                 simplified()->StoreTypedElement(external_array_type), buffer,
-                base_pointer, external_pointer, index, value, etrue, if_true);
+                external_pointer, index, value, etrue, if_true);
           }
 
           Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
@@ -2226,7 +2214,7 @@ JSNativeContextSpecialization::BuildElementAccess(
           // Perform the actual store
           effect = graph()->NewNode(
               simplified()->StoreTypedElement(external_array_type), buffer,
-              base_pointer, external_pointer, index, value, effect, control);
+              external_pointer, index, value, effect, control);
         }
         break;
       }

@@ -80,16 +80,16 @@ enum Where { AT_START, AT_END };
     FixedArray)                                                               \
   V(SlowStringWrapperElementsAccessor, SLOW_STRING_WRAPPER_ELEMENTS,          \
     FixedArray)                                                               \
-  V(FixedUint8ElementsAccessor, UINT8_ELEMENTS, FixedUint8Array)              \
-  V(FixedInt8ElementsAccessor, INT8_ELEMENTS, FixedInt8Array)                 \
-  V(FixedUint16ElementsAccessor, UINT16_ELEMENTS, FixedUint16Array)           \
-  V(FixedInt16ElementsAccessor, INT16_ELEMENTS, FixedInt16Array)              \
-  V(FixedUint32ElementsAccessor, UINT32_ELEMENTS, FixedUint32Array)           \
-  V(FixedInt32ElementsAccessor, INT32_ELEMENTS, FixedInt32Array)              \
-  V(FixedFloat32ElementsAccessor, FLOAT32_ELEMENTS, FixedFloat32Array)        \
-  V(FixedFloat64ElementsAccessor, FLOAT64_ELEMENTS, FixedFloat64Array)        \
+  V(FixedUint8ElementsAccessor, UINT8_ELEMENTS, TypedUint8Array)              \
+  V(FixedInt8ElementsAccessor, INT8_ELEMENTS, TypedInt8Array)                 \
+  V(FixedUint16ElementsAccessor, UINT16_ELEMENTS, TypedUint16Array)           \
+  V(FixedInt16ElementsAccessor, INT16_ELEMENTS, TypedInt16Array)              \
+  V(FixedUint32ElementsAccessor, UINT32_ELEMENTS, TypedUint32Array)           \
+  V(FixedInt32ElementsAccessor, INT32_ELEMENTS, TypedInt32Array)              \
+  V(FixedFloat32ElementsAccessor, FLOAT32_ELEMENTS, TypedFloat32Array)        \
+  V(FixedFloat64ElementsAccessor, FLOAT64_ELEMENTS, TypedFloat64Array)        \
   V(FixedUint8ClampedElementsAccessor, UINT8_CLAMPED_ELEMENTS,                \
-    FixedUint8ClampedArray)
+    TypedUint8ClampedArray)
 
 template<ElementsKind Kind> class ElementsKindTraits {
  public:
@@ -560,6 +560,8 @@ class ElementsAccessorBase : public ElementsAccessor {
       if (length_obj->IsSmi()) {
         length = Smi::ToInt(length_obj);
       }
+    } else if (holder->IsJSTypedArray()) {
+      length = static_cast<int>(JSTypedArray::cast(holder)->length_value());
     } else {
       length = fixed_array_base->length();
     }
@@ -2830,22 +2832,33 @@ class TypedElementsAccessor
 
   static inline void SetImpl(Handle<JSObject> holder, uint32_t entry,
                              Object* value) {
-    SetImpl(holder->elements(), entry, value);
+    BackingStore::cast(*holder)->SetValue(entry, value);
   }
 
   static inline void SetImpl(FixedArrayBase* backing_store, uint32_t entry,
                              Object* value) {
-    BackingStore::cast(backing_store)->SetValue(entry, value);
+    // We can't do this with only an elements() pointer.
+    UNREACHABLE();
   }
 
   static inline void SetImpl(FixedArrayBase* backing_store, uint32_t entry,
                              Object* value, WriteBarrierMode mode) {
-    BackingStore::cast(backing_store)->SetValue(entry, value);
+    // We can't do this with only an elements() pointer.
+    UNREACHABLE();
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase* backing_store,
+  static Handle<Object> GetInternalImpl(Handle<JSObject> holder,
+                                        uint32_t entry) {
+    return GetImpl(holder, entry);
+  }
+
+  static Handle<Object> GetImpl(Handle<JSObject> holder, uint32_t entry) {
+    return BackingStore::get(BackingStore::cast(*holder), entry);
+  }
+
+  static Handle<Object> GetImpl(Isolate* isolate, JSObject* holder,
                                 uint32_t entry) {
-    return BackingStore::get(BackingStore::cast(backing_store), entry);
+    UNREACHABLE();
   }
 
   static PropertyDetails GetDetailsImpl(JSObject* holder, uint32_t entry) {
@@ -2900,7 +2913,7 @@ class TypedElementsAccessor
   static uint32_t GetCapacityImpl(JSObject* holder,
                                   FixedArrayBase* backing_store) {
     if (WasNeutered(holder)) return 0;
-    return backing_store->length();
+    return JSTypedArray::cast(holder)->length_value();
   }
 
   static uint32_t NumberOfElementsImpl(JSObject* receiver,
@@ -2911,11 +2924,9 @@ class TypedElementsAccessor
   static void AddElementsToKeyAccumulatorImpl(Handle<JSObject> receiver,
                                               KeyAccumulator* accumulator,
                                               AddKeyConversion convert) {
-    Isolate* isolate = receiver->GetIsolate();
-    Handle<FixedArrayBase> elements(receiver->elements());
-    uint32_t length = AccessorClass::GetCapacityImpl(*receiver, *elements);
+    uint32_t length = AccessorClass::GetCapacityImpl(*receiver, nullptr);
     for (uint32_t i = 0; i < length; i++) {
-      Handle<Object> value = AccessorClass::GetImpl(isolate, *elements, i);
+      Handle<Object> value = AccessorClass::GetImpl(receiver, i);
       accumulator->AddKey(value, convert);
     }
   }
@@ -2926,11 +2937,9 @@ class TypedElementsAccessor
       PropertyFilter filter) {
     int count = 0;
     if ((filter & ONLY_CONFIGURABLE) == 0) {
-      Handle<FixedArrayBase> elements(object->elements());
-      uint32_t length = AccessorClass::GetCapacityImpl(*object, *elements);
+      uint32_t length = AccessorClass::GetCapacityImpl(*object, nullptr);
       for (uint32_t index = 0; index < length; ++index) {
-        Handle<Object> value =
-            AccessorClass::GetImpl(isolate, *elements, index);
+        Handle<Object> value = AccessorClass::GetImpl(object, index);
         if (get_entries) {
           value = MakeEntryPair(isolate, index, value);
         }
@@ -2962,8 +2971,7 @@ class TypedElementsAccessor
     DCHECK_LE(end, array->length_value());
 
     DisallowHeapAllocation no_gc;
-    BackingStore* elements = BackingStore::cast(receiver->elements());
-    ctype* data = static_cast<ctype*>(elements->DataPtr());
+    ctype* data = static_cast<ctype*>(array->data_pointer());
     std::fill(data + start, data + end, value);
     return *array;
   }
@@ -2980,9 +2988,11 @@ class TypedElementsAccessor
       return Just(value->IsUndefined(isolate) && length > start_from);
     }
 
-    BackingStore* elements = BackingStore::cast(receiver->elements());
+    // Fast-path: If we are looking for undefined and the range includes
+    // elements that are out-of-bounds, then we know they will be undefined.
+    BackingStore* array = BackingStore::cast(*receiver);
     if (value->IsUndefined(isolate) &&
-        length > static_cast<uint32_t>(elements->length())) {
+        length > static_cast<uint32_t>(Smi::ToInt(array->length()))) {
       return Just(true);
     }
     if (!value->IsNumber()) return Just(false);
@@ -3003,19 +3013,19 @@ class TypedElementsAccessor
 
     // Prototype has no elements, and not searching for the hole --- limit
     // search to backing store length.
-    if (static_cast<uint32_t>(elements->length()) < length) {
-      length = elements->length();
+    if (static_cast<uint32_t>(Smi::ToInt(array->length())) < length) {
+      length = Smi::ToInt(array->length());
     }
 
     if (!std::isnan(search_value)) {
       for (uint32_t k = start_from; k < length; ++k) {
-        double element_k = elements->get_scalar(k);
+        double element_k = array->get_scalar(k);
         if (element_k == search_value) return Just(true);
       }
       return Just(false);
     } else {
       for (uint32_t k = start_from; k < length; ++k) {
-        double element_k = elements->get_scalar(k);
+        double element_k = array->get_scalar(k);
         if (std::isnan(element_k)) return Just(true);
       }
       return Just(false);
@@ -3030,7 +3040,7 @@ class TypedElementsAccessor
 
     if (WasNeutered(*receiver)) return Just<int64_t>(-1);
 
-    BackingStore* elements = BackingStore::cast(receiver->elements());
+    BackingStore* array = BackingStore::cast(*receiver);
     if (!value->IsNumber()) return Just<int64_t>(-1);
 
     double search_value = value->Number();
@@ -3049,8 +3059,8 @@ class TypedElementsAccessor
 
     // Prototype has no elements, and not searching for the hole --- limit
     // search to backing store length.
-    if (static_cast<uint32_t>(elements->length()) < length) {
-      length = elements->length();
+    if (static_cast<uint32_t>(Smi::ToInt(array->length())) < length) {
+      length = Smi::ToInt(array->length());
     }
 
     if (std::isnan(search_value)) {
@@ -3063,7 +3073,7 @@ class TypedElementsAccessor
     }
 
     for (uint32_t k = start_from; k < length; ++k) {
-      ctype element_k = elements->get_scalar(k);
+      ctype element_k = array->get_scalar(k);
       if (element_k == typed_search_value) return Just<int64_t>(k);
     }
     return Just<int64_t>(-1);
@@ -3077,7 +3087,7 @@ class TypedElementsAccessor
     DCHECK(!WasNeutered(*receiver));
 
     if (!value->IsNumber()) return Just<int64_t>(-1);
-    BackingStore* elements = BackingStore::cast(receiver->elements());
+    BackingStore* array = BackingStore::cast(*receiver);
 
     double search_value = value->Number();
 
@@ -3100,11 +3110,11 @@ class TypedElementsAccessor
       return Just<int64_t>(-1);  // Loss of precision.
     }
 
-    DCHECK_LT(start_from, elements->length());
+    DCHECK_LT(start_from, Smi::ToInt(array->length()));
 
     uint32_t k = start_from;
     do {
-      ctype element_k = elements->get_scalar(k);
+      ctype element_k = array->get_scalar(k);
       if (element_k == typed_search_value) return Just<int64_t>(k);
     } while (k-- != 0);
     return Just<int64_t>(-1);
@@ -3114,12 +3124,12 @@ class TypedElementsAccessor
     DisallowHeapAllocation no_gc;
     DCHECK(!WasNeutered(receiver));
 
-    BackingStore* elements = BackingStore::cast(receiver->elements());
+    BackingStore* array = BackingStore::cast(receiver);
 
-    uint32_t len = elements->length();
+    uint32_t len = Smi::ToInt(array->length());
     if (len == 0) return;
 
-    ctype* data = static_cast<ctype*>(elements->DataPtr());
+    ctype* data = static_cast<ctype*>(array->data_pointer());
     std::reverse(data, data + len);
   }
 
@@ -3129,9 +3139,8 @@ class TypedElementsAccessor
     DCHECK(!WasNeutered(*object));
     DCHECK(object->IsJSTypedArray());
     Handle<FixedArray> result = isolate->factory()->NewFixedArray(length);
-    Handle<BackingStore> elements(BackingStore::cast(object->elements()));
     for (uint32_t i = 0; i < length; i++) {
-      Handle<Object> value = AccessorClass::GetImpl(isolate, *elements, i);
+      Handle<Object> value = AccessorClass::GetImpl(object, i);
       result->set(i, *value);
     }
     return result;
@@ -3140,7 +3149,6 @@ class TypedElementsAccessor
   static Handle<JSObject> SliceWithResultImpl(Handle<JSObject> receiver,
                                               uint32_t start, uint32_t end,
                                               Handle<JSObject> result) {
-    Isolate* isolate = receiver->GetIsolate();
     DCHECK(!WasNeutered(*receiver));
     DCHECK(result->IsJSTypedArray());
     DCHECK(!WasNeutered(*result));
@@ -3156,14 +3164,11 @@ class TypedElementsAccessor
       int64_t count = end - start;
 
       DisallowHeapAllocation no_gc;
-      BackingStore* src_elements = BackingStore::cast(receiver->elements());
-      BackingStore* result_elements =
-          BackingStore::cast(result_array->elements());
 
-      DCHECK_LE(count, result_elements->length());
+      DCHECK_LE(count, Smi::ToInt(result_array->length()));
       uint8_t* src =
-          static_cast<uint8_t*>(src_elements->DataPtr()) + start * element_size;
-      uint8_t* result = static_cast<uint8_t*>(result_elements->DataPtr());
+          static_cast<uint8_t*>(array->data_pointer()) + start * element_size;
+      uint8_t* result = static_cast<uint8_t*>(result_array->data_pointer());
       if (array->buffer() != result_array->buffer()) {
         std::memcpy(result, src, count * element_size);
       } else {
@@ -3179,10 +3184,9 @@ class TypedElementsAccessor
 
     // If the types of the two typed arrays are different, properly convert
     // elements
-    Handle<BackingStore> from(BackingStore::cast(array->elements()), isolate);
     ElementsAccessor* result_accessor = result_array->GetElementsAccessor();
     for (uint32_t i = start; i < end; i++) {
-      Handle<Object> elem = AccessorClass::GetImpl(isolate, *from, i);
+      Handle<Object> elem = AccessorClass::GetImpl(array, i);
       result_accessor->Set(result_array, i - start, *elem);
     }
     return result_array;
@@ -3195,13 +3199,12 @@ class TypedElementsAccessor
   }
 
   template <typename SourceTraits>
-  static void CopyBetweenBackingStores(FixedTypedArrayBase* source,
-                                       BackingStore* dest, size_t length,
-                                       uint32_t offset) {
-    FixedTypedArray<SourceTraits>* source_fta =
-        FixedTypedArray<SourceTraits>::cast(source);
+  static void CopyBetweenBackingStores(JSTypedArray* source, BackingStore* dest,
+                                       size_t length, uint32_t offset) {
+    SpecificJSTypedArray<SourceTraits>* source_ta =
+        SpecificJSTypedArray<SourceTraits>::cast(source);
     for (uint32_t i = 0; i < length; i++) {
-      typename SourceTraits::ElementType elem = source_fta->get_scalar(i);
+      typename SourceTraits::ElementType elem = source_ta->get_scalar(i);
       dest->set(offset + i, dest->from(elem));
     }
   }
@@ -3213,19 +3216,16 @@ class TypedElementsAccessor
     // side-effects, as the source elements will always be a number.
     DisallowHeapAllocation no_gc;
 
-    FixedTypedArrayBase* source_elements =
-        FixedTypedArrayBase::cast(source->elements());
-    BackingStore* destination_elements =
-        BackingStore::cast(destination->elements());
+    BackingStore* destination_typed(BackingStore::cast(destination));
 
     DCHECK_LE(offset, destination->length_value());
     DCHECK_LE(source->length_value(), destination->length_value() - offset);
     DCHECK(source->length()->IsSmi());
     DCHECK_EQ(length, source->length_value());
 
-    InstanceType source_type = source_elements->map()->instance_type();
+    InstanceType source_type = source->elements()->map()->instance_type();
     InstanceType destination_type =
-        destination_elements->map()->instance_type();
+        destination->elements()->map()->instance_type();
 
     bool same_type = source_type == destination_type;
     bool same_size = source->element_size() == destination->element_size();
@@ -3235,8 +3235,8 @@ class TypedElementsAccessor
     // We assume the source and destination don't overlap, even though they
     // can share the same buffer. This is always true for newly allocated
     // TypedArrays.
-    uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
-    uint8_t* dest_data = static_cast<uint8_t*>(destination_elements->DataPtr());
+    uint8_t* source_data = static_cast<uint8_t*>(source->data_pointer());
+    uint8_t* dest_data = static_cast<uint8_t*>(destination->data_pointer());
     size_t source_byte_length = NumberToSize(source->byte_length());
     size_t dest_byte_length = NumberToSize(destination->byte_length());
     CHECK(dest_data + dest_byte_length <= source_data ||
@@ -3254,10 +3254,10 @@ class TypedElementsAccessor
       // We use scalar accessors below to avoid boxing/unboxing, so there are
       // no allocations.
       switch (source->GetElementsKind()) {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)         \
-  case TYPE##_ELEMENTS:                                         \
-    CopyBetweenBackingStores<Type##ArrayTraits>(                \
-        source_elements, destination_elements, length, offset); \
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)                    \
+  case TYPE##_ELEMENTS:                                                    \
+    CopyBetweenBackingStores<Type##ArrayTraits>(source, destination_typed, \
+                                                length, offset);           \
     break;
         TYPED_ARRAYS(TYPED_ARRAY_CASE)
         default:
@@ -3298,7 +3298,7 @@ class TypedElementsAccessor
     DisallowJavascriptExecution no_js(isolate);
 
     ElementsKind kind = source->GetElementsKind();
-    BackingStore* dest = BackingStore::cast(destination->elements());
+    BackingStore* dest = BackingStore::cast(destination);
 
     // When we find the hole, we normally have to look up the element on the
     // prototype chain, which is not handled here and we return false instead.
@@ -3366,8 +3366,8 @@ class TypedElementsAccessor
                                         Handle<JSTypedArray> destination,
                                         size_t length, uint32_t offset) {
     Isolate* isolate = source->GetIsolate();
-    Handle<BackingStore> destination_elements(
-        BackingStore::cast(destination->elements()));
+    Handle<BackingStore> destination_typed =
+        Handle<BackingStore>::cast(destination);
     for (uint32_t i = 0; i < length; i++) {
       LookupIterator it(isolate, source, i, source);
       Handle<Object> elem;
@@ -3386,7 +3386,7 @@ class TypedElementsAccessor
       }
       // The spec says we store the length, then get each element, so we don't
       // need to check changes to length.
-      destination_elements->SetValue(offset + i, *elem);
+      destination_typed->SetValue(offset + i, *elem);
     }
     return *isolate->factory()->undefined_value();
   }
@@ -4476,5 +4476,8 @@ Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate, Arguments* args,
 }
 
 ElementsAccessor** ElementsAccessor::elements_accessors_ = nullptr;
+
+#undef ELEMENTS_LIST
+
 }  // namespace internal
 }  // namespace v8

@@ -564,17 +564,10 @@ Reduction JSBuiltinReducer::ReduceTypedArrayIteratorNext(
           iterator, next_index, etrue2, if_true2);
 
       if (kind != IterationKind::kKeys) {
-        Node* elements = etrue2 = graph()->NewNode(
-            simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
-            array, etrue2, if_true2);
-        Node* base_ptr = etrue2 = graph()->NewNode(
-            simplified()->LoadField(
-                AccessBuilder::ForFixedTypedArrayBaseBasePointer()),
-            elements, etrue2, if_true2);
         Node* external_ptr = etrue2 = graph()->NewNode(
             simplified()->LoadField(
-                AccessBuilder::ForFixedTypedArrayBaseExternalPointer()),
-            elements, etrue2, if_true2);
+                AccessBuilder::ForJSArrayBufferViewDataPointer()),
+            array, etrue2, if_true2);
 
         ExternalArrayType array_type = kExternalInt8Array;
         switch (elements_kind) {
@@ -590,7 +583,7 @@ Reduction JSBuiltinReducer::ReduceTypedArrayIteratorNext(
 
         Node* value = etrue2 =
             graph()->NewNode(simplified()->LoadTypedElement(array_type), buffer,
-                             base_ptr, external_ptr, index, etrue2, if_true2);
+                             external_ptr, index, etrue2, if_true2);
 
         if (kind == IterationKind::kEntries) {
           // Allocate elements for key/value pair

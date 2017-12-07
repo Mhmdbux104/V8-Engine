@@ -36,7 +36,7 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferNeuter) {
   if (!array_buffer->is_neuterable()) {
     return isolate->heap()->undefined_value();
   }
-  if (array_buffer->backing_store() == nullptr) {
+  if (array_buffer->was_neutered()) {
     CHECK_EQ(Smi::kZero, array_buffer->byte_length());
     return isolate->heap()->undefined_value();
   }
@@ -48,7 +48,10 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferNeuter) {
   array_buffer->set_is_external(true);
   isolate->heap()->UnregisterArrayBuffer(*array_buffer);
   array_buffer->Neuter();
-  isolate->array_buffer_allocator()->Free(backing_store, byte_length);
+  // 0-length ArrayBuffer don't allocate a backing store.
+  if (backing_store != nullptr) {
+    isolate->array_buffer_allocator()->Free(backing_store, byte_length);
+  }
   return isolate->heap()->undefined_value();
 }
 
@@ -135,18 +138,16 @@ RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
   size_t length = array->length_value();
   if (length <= 1) return *array;
 
-  Handle<FixedTypedArrayBase> elements(
-      FixedTypedArrayBase::cast(array->elements()));
   switch (array->type()) {
-#define TYPED_ARRAY_SORT(Type, type, TYPE, ctype, size)     \
-  case kExternal##Type##Array: {                            \
-    ctype* data = static_cast<ctype*>(elements->DataPtr()); \
-    if (kExternal##Type##Array == kExternalFloat64Array ||  \
-        kExternal##Type##Array == kExternalFloat32Array)    \
-      std::sort(data, data + length, CompareNum<ctype>);    \
-    else                                                    \
-      std::sort(data, data + length);                       \
-    break;                                                  \
+#define TYPED_ARRAY_SORT(Type, type, TYPE, ctype, size)       \
+  case kExternal##Type##Array: {                              \
+    ctype* data = static_cast<ctype*>(array->data_pointer()); \
+    if (kExternal##Type##Array == kExternalFloat64Array ||    \
+        kExternal##Type##Array == kExternalFloat32Array)      \
+      std::sort(data, data + length, CompareNum<ctype>);      \
+    else                                                      \
+      std::sort(data, data + length);                         \
+    break;                                                    \
   }
 
     TYPED_ARRAYS(TYPED_ARRAY_SORT)
@@ -221,12 +222,8 @@ Object* TypedArraySetFromOverlapping(Isolate* isolate,
                                      Handle<JSTypedArray> source,
                                      uint32_t offset) {
 #ifdef DEBUG
-  Handle<FixedTypedArrayBase> source_elements(
-      FixedTypedArrayBase::cast(source->elements()));
-  Handle<FixedTypedArrayBase> target_elements(
-      FixedTypedArrayBase::cast(target->elements()));
-  uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
-  uint8_t* target_data = static_cast<uint8_t*>(target_elements->DataPtr());
+  uint8_t* source_data = static_cast<uint8_t*>(source->data_pointer());
+  uint8_t* target_data = static_cast<uint8_t*>(target->data_pointer());
   size_t source_byte_length = NumberToSize(source->byte_length());
   size_t target_byte_length = NumberToSize(target->byte_length());
 
