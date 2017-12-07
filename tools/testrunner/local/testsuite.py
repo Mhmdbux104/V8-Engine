@@ -29,11 +29,12 @@
 import fnmatch
 import imp
 import os
+import traceback
 
 from . import command
 from . import statusfile
 from . import utils
-from ..objects import testcase
+from ..objects.testcase import TestCase
 from variants import ALL_VARIANTS, ALL_VARIANT_FLAGS, FAST_VARIANT_FLAGS
 
 
@@ -48,9 +49,9 @@ class VariantGenerator(object):
     self.fast_variants = FAST_VARIANTS & variants
     self.standard_variant = STANDARD_VARIANT & variants
 
-  def FilterVariantsByTest(self, testcase):
+  def FilterVariantsByTest(self, test):
     result = self.all_variants
-    outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
+    outcomes = test.suite.GetStatusFileOutcomes(test.name, test.variant)
     if outcomes:
       if statusfile.OnlyStandardVariant(outcomes):
         return self.standard_variant
@@ -58,8 +59,8 @@ class VariantGenerator(object):
         result = self.fast_variants
     return result
 
-  def GetFlagSets(self, testcase, variant):
-    outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
+  def GetFlagSets(self, test, variant):
+    outcomes = test.suite.GetStatusFileOutcomes(test.name, test.variant)
     if outcomes and statusfile.OnlyFastVariants(outcomes):
       return FAST_VARIANT_FLAGS[variant]
     else:
@@ -67,7 +68,6 @@ class VariantGenerator(object):
 
 
 class TestSuite(object):
-
   @staticmethod
   def LoadTestSuite(root, global_init=True):
     name = root.split(os.path.sep)[-1]
@@ -76,8 +76,10 @@ class TestSuite(object):
       (f, pathname, description) = imp.find_module("testcfg", [root])
       module = imp.load_module(name + "_testcfg", f, pathname, description)
       return module.GetSuite(name, root)
-    except ImportError:
-      # Use default if no testcfg is present.
+    except ImportError as e:
+      print '>>> EXCEPTION: %s' % e
+      traceback.print_exc()
+      print 'Using GoogleTestSuite'
       return GoogleTestSuite(name, root)
     finally:
       if f:
@@ -93,19 +95,13 @@ class TestSuite(object):
     self.total_duration = None  # float, assigned on demand
 
     self._outcomes_cache = dict()
+    self._cache = {}
 
   def suffix(self):
     return ".js"
 
   def status_file(self):
     return "%s/%s.status" % (self.root, self.name)
-
-  # Used in the status file and for stdout printing.
-  def CommonTestName(self, testcase):
-    if utils.IsWindows():
-      return testcase.path.replace("\\", "/")
-    else:
-      return testcase.path
 
   def ListTests(self, context):
     raise NotImplementedError
@@ -140,17 +136,6 @@ class TestSuite(object):
   def ReadTestCases(self, context):
     self.tests = self.ListTests(context)
 
-  def GetStatusfileFlags(self, test):
-    """Gets runtime flags from a status file.
-
-    Every outcome that starts with "--" is a flag. Status file has to be loaded
-    before using this function.
-    """
-    flags = []
-    for outcome in self.GetStatusFileOutcomes(test):
-      if outcome.startswith('--'):
-        flags.append(outcome)
-    return flags
 
   def FilterTestCasesByStatus(self,
                               slow_tests_mode=None,
@@ -179,7 +164,7 @@ class TestSuite(object):
         (mode == 'skip' and pass_fail))
 
     def _compliant(test):
-      outcomes = self.GetStatusFileOutcomes(test)
+      outcomes = self.GetStatusFileOutcomes(test.name, test.variant)
       if statusfile.DoSkip(outcomes):
         return False
       if _skip_slow(statusfile.IsSlow(outcomes), slow_tests_mode):
@@ -207,7 +192,7 @@ class TestSuite(object):
     used_rules = set()
 
     for t in self.tests:
-      testname = self.CommonTestName(t)
+      testname = t.name
       variant = t.variant or ""
 
       if testname in self.rules.get(variant, {}):
@@ -256,14 +241,14 @@ class TestSuite(object):
           break
     self.tests = filtered
 
-  def GetExpectedOutcomes(self, testcase):
+  def GetExpectedOutcomes(self, test):
     """Gets expected outcomes from status file.
 
     It differs from GetStatusFileOutcomes by selecting only outcomes that can
     be result of test execution.
     Status file has to be loaded before using this function.
     """
-    outcomes = self.GetStatusFileOutcomes(testcase)
+    outcomes = self.GetStatusFileOutcomes(test.name, test.variant)
 
     expected = []
     if (statusfile.FAIL in outcomes or
@@ -278,14 +263,14 @@ class TestSuite(object):
 
     return expected or [statusfile.PASS]
 
-  def GetStatusFileOutcomes(self, testcase):
+  def GetStatusFileOutcomes(self, testname, variant=None):
     """Gets outcomes from status file.
 
     Merges variant dependent and independent rules. Status file has to be loaded
     before using this function.
     """
-    variant = testcase.variant or ''
-    testname = self.CommonTestName(testcase)
+
+    variant = variant or ''
     cache_key = '%s$%s' % (testname, variant)
 
     if cache_key not in self._outcomes_cache:
@@ -309,55 +294,6 @@ class TestSuite(object):
       self._outcomes_cache[cache_key] = outcomes
 
     return self._outcomes_cache[cache_key]
-
-  def GetCommand(self, test, context):
-    shell = self.GetShellForTestCase(test)
-    shell_flags = []
-    if shell == 'd8':
-      shell_flags.append('--test')
-    if utils.IsWindows():
-      shell += '.exe'
-    if context.random_seed:
-      shell_flags.append('--random-seed=%s' % context.random_seed)
-    files, flags, env = self.GetParametersForTestCase(test, context)
-
-    return command.Command(
-      cmd_prefix=context.command_prefix,
-      shell=os.path.abspath(os.path.join(context.shell_dir, shell)),
-      args=(
-          shell_flags +
-          files +
-          context.extra_flags +
-          flags
-      ),
-      env=env,
-      timeout=self.GetTimeout(test, context),
-      verbose=context.verbose
-    )
-
-  def GetTimeout(self, testcase, context):
-    timeout = context.timeout
-    if ("--stress-opt" in testcase.flags or
-        "--stress-opt" in context.mode_flags or
-        "--stress-opt" in context.extra_flags):
-      timeout *= 4
-    if "--noenable-vfp3" in context.extra_flags:
-      timeout *= 2
-
-    # TODO(majeski): make it slow outcome dependent.
-    timeout *= 2
-    return timeout
-
-  def GetShellForTestCase(self, testcase):
-    """Returns shell to be executed for this test case."""
-    return 'd8'
-
-  def GetParametersForTestCase(self, testcase, context):
-    """Returns a tuple of (files, flags, env) for this test case."""
-    raise NotImplementedError
-
-  def GetSourceForTest(self, testcase):
-    return "(no source available)"
 
   def IsFailureOutput(self, testcase):
     return testcase.output.exit_code != 0
@@ -396,6 +332,19 @@ class TestSuite(object):
       self.total_duration += t.duration
     return self.total_duration
 
+  def _create_test(self, path, **kwargs):
+    test = self._test_class()(self, path, self._path_to_name(path), **kwargs)
+    test.precompute()
+    return test
+
+  def _test_class(self):
+    raise NotImplementedError
+
+  def _path_to_name(self, path):
+    if utils.IsWindows():
+      path = path.replace("\\", "/")
+    return path
+
 
 class StandardVariantGenerator(VariantGenerator):
   def FilterVariantsByTest(self, testcase):
@@ -408,7 +357,7 @@ class GoogleTestSuite(TestSuite):
 
   def ListTests(self, context):
     shell = os.path.abspath(
-      os.path.join(context.shell_dir, self.GetShellForTestCase(None)))
+      os.path.join(context.shell_dir, self.name))
     if utils.IsWindows():
       shell += ".exe"
 
@@ -438,22 +387,41 @@ class GoogleTestSuite(TestSuite):
       if test_desc.endswith('.'):
         test_case = test_desc
       elif test_case and test_desc:
-        test = testcase.TestCase(self, test_case + test_desc)
-        tests.append(test)
+        test_path = test_case + test_desc
+        tests.append(self._create_test(test_path))
     tests.sort(key=lambda t: t.path)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    flags = (
-      testcase.flags +
-      ["--gtest_filter=" + testcase.path] +
-      ["--gtest_random_seed=%s" % context.random_seed] +
-      ["--gtest_print_time=0"] +
-      context.mode_flags)
-    return [], flags, {}
+  def _create_test(self, path):
+    return super(GoogleTestSuite, self)._create_test(path, shell=self.name)
+
+  def _test_class(self):
+    return GoogleTestCase
 
   def _VariantGeneratorFactory(self):
     return StandardVariantGenerator
 
-  def GetShellForTestCase(self, testcase):
-    return self.name
+
+class GoogleTestCase(TestCase):
+  def __init__(self, suite, path, name, shell):
+    super(GoogleTestCase, self).__init__(suite, path, name)
+    self._shell = shell
+
+  def _copy(self):
+    return self.__class__(self.suite, self.path, self.name, self._shell)
+
+  def _get_cmd_params(self, ctx):
+    return (
+        self._get_files_params(ctx) +
+        self._get_extra_flags(ctx) +
+        self._get_user_flags() +
+        self._get_statusfile_flags() +
+        ["--gtest_filter=" + self.path] +
+        ["--gtest_random_seed=%s" % ctx.random_seed] +
+        ["--gtest_print_time=0"] +
+        self._get_mode_flags(ctx) +
+        self._get_source_flags()
+    )
+
+  def _get_shell(self):
+    return self._shell
