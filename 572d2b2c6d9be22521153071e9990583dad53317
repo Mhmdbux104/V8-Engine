@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2b2dcb4_1f3e1db3",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-07T13:32:28Z",
+      "side": 0,
+      "message": "Why are you removing these checks?",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
