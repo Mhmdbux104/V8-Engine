@@ -1120,6 +1120,8 @@ bool IsOutOfBoundsAccess(Handle<Object> receiver, uint32_t index) {
   uint32_t length = 0;
   if (receiver->IsJSArray()) {
     JSArray::cast(*receiver)->length()->ToArrayLength(&length);
+  } else if (receiver->IsJSTypedArray()) {
+    length = JSTypedArray::cast(*receiver)->length_value();
   } else if (receiver->IsString()) {
     length = String::cast(*receiver)->length();
   } else if (receiver->IsJSObject()) {
@@ -1866,7 +1868,6 @@ void KeyedStoreIC::StoreElementPolymorphicHandlers(
     handlers->push_back(handler);
   }
 }
-
 
 static KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver,
                                          uint32_t index, Handle<Object> value) {

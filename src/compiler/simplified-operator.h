@@ -545,10 +545,10 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* TransitionAndStoreNonNumberElement(Handle<Map> fast_map,
                                                      Type* value_type);
 
-  // load-typed-element buffer, [base + external + index]
+  // load-typed-element buffer, [external + index]
   const Operator* LoadTypedElement(ExternalArrayType const&);
 
-  // store-typed-element buffer, [base + external + index], value
+  // store-typed-element buffer, [external + index], value
   const Operator* StoreTypedElement(ExternalArrayType const&);
 
   // Abort (for terminating execution on internal error).

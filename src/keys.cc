@@ -425,7 +425,13 @@ FastKeyAccumulator::GetOwnKeysWithUninitializedEnumCache() {
   Handle<JSObject> object = Handle<JSObject>::cast(receiver_);
   // Uninitalized enum cache
   Map* map = object->map();
-  if (object->elements()->length() != 0) {
+
+  if (object->IsJSTypedArray()) {
+    if (JSTypedArray::cast(*object)->length_value() != 0) {
+      // Assume that there are elements.
+      return MaybeHandle<FixedArray>();
+    }
+  } else if (object->elements()->length() != 0) {
     // Assume that there are elements.
     return MaybeHandle<FixedArray>();
   }

@@ -395,41 +395,36 @@ int32_t Serializer<AllocatorT>::ObjectSerializer::SerializeBackingStore(
 }
 
 template <class AllocatorT>
-void Serializer<AllocatorT>::ObjectSerializer::SerializeJSTypedArray() {
-  JSTypedArray* typed_array = JSTypedArray::cast(object_);
-  FixedTypedArrayBase* elements =
-      FixedTypedArrayBase::cast(typed_array->elements());
+void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBufferView() {
+  JSArrayBufferView* view = JSArrayBufferView::cast(object_);
 
-  if (!typed_array->WasNeutered()) {
-    bool off_heap = elements->base_pointer() == nullptr;
+  CHECK(view->byte_length()->IsSmi());
+  if (NumberToInt32(view->byte_length()) > 0) {
+    // Explicitly serialize the backing store now.
+    JSArrayBuffer* buffer = JSArrayBuffer::cast(view->buffer());
+    CHECK(buffer->byte_length()->IsSmi());
+    CHECK(view->byte_offset()->IsSmi());
+    int32_t byte_length = NumberToInt32(buffer->byte_length());
+    int32_t byte_offset = NumberToInt32(view->byte_offset());
 
-    if (off_heap) {
-      // Explicitly serialize the backing store now.
-      JSArrayBuffer* buffer = JSArrayBuffer::cast(typed_array->buffer());
-      CHECK(buffer->byte_length()->IsSmi());
-      CHECK(typed_array->byte_offset()->IsSmi());
-      int32_t byte_length = NumberToInt32(buffer->byte_length());
-      int32_t byte_offset = NumberToInt32(typed_array->byte_offset());
+    // We need to calculate the backing store from the external pointer
+    // because the ArrayBuffer may already have been serialized.
+    void* backing_store = reinterpret_cast<void*>(
+        reinterpret_cast<intptr_t>(view->data_pointer()) - byte_offset);
+    int32_t ref = SerializeBackingStore(backing_store, byte_length);
 
-      // We need to calculate the backing store from the external pointer
-      // because the ArrayBuffer may already have been serialized.
-      void* backing_store = reinterpret_cast<void*>(
-          reinterpret_cast<intptr_t>(elements->external_pointer()) -
-          byte_offset);
-      int32_t ref = SerializeBackingStore(backing_store, byte_length);
-
-      // The external_pointer is the backing_store + typed_array->byte_offset.
-      // To properly share the buffer, we set the backing store ref here. On
-      // deserialization we re-add the byte_offset to external_pointer.
-      elements->set_external_pointer(Smi::FromInt(ref));
-    }
+    // The external_pointer is the backing_store + view->byte_offset.
+    // To properly share the buffer, we set the backing store ref here. On
+    // deserialization we re-add the byte_offset to external_pointer.
+    view->set_data_pointer(Smi::FromInt(ref));
   } else {
     // When a JSArrayBuffer is neutered, the FixedTypedArray that points to the
     // same backing store does not know anything about it. This fixup step finds
     // neutered TypedArrays and clears the values in the FixedTypedArray so that
     // we don't try to serialize the now invalid backing store.
-    elements->set_external_pointer(Smi::kZero);
-    elements->set_length(0);
+    view->set_data_pointer(Smi::kZero);
+    // TODO(petermarshall): Do we need this?
+    // view->set_length(0);
   }
   SerializeObject();
 }
@@ -443,11 +438,12 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBuffer() {
   CHECK(buffer->byte_length()->IsSmi());
   int32_t byte_length = NumberToInt32(buffer->byte_length());
 
-  // The embedder-allocated backing store only exists for the off-heap case.
+  // The backing store will be null if the buffer was neutered.
   if (backing_store != nullptr) {
     int32_t ref = SerializeBackingStore(backing_store, byte_length);
     buffer->set_backing_store(Smi::FromInt(ref));
   }
+
   SerializeObject();
 }
 
@@ -578,8 +574,8 @@ void Serializer<AllocatorT>::ObjectSerializer::Serialize() {
   } else if (object_->IsSeqTwoByteString()) {
     SeqTwoByteString::cast(object_)->clear_padding();
   }
-  if (object_->IsJSTypedArray()) {
-    SerializeJSTypedArray();
+  if (object_->IsJSArrayBufferView()) {
+    SerializeJSArrayBufferView();
     return;
   }
   if (object_->IsJSArrayBuffer()) {
