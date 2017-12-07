@@ -31,14 +31,14 @@ import shutil
 from testrunner.local import command
 from testrunner.local import testsuite
 from testrunner.local import utils
-from testrunner.objects import testcase
+from testrunner.objects.testcase import TestCase
+
+SHELL = 'cctest'
 
 
 class CcTestSuite(testsuite.TestSuite):
-  SHELL = 'cctest'
-
   def ListTests(self, context):
-    shell = os.path.abspath(os.path.join(context.shell_dir, self.SHELL))
+    shell = os.path.abspath(os.path.join(context.shell_dir, SHELL))
     if utils.IsWindows():
       shell += ".exe"
     cmd = command.Command(
@@ -51,18 +51,20 @@ class CcTestSuite(testsuite.TestSuite):
       print output.stdout
       print output.stderr
       return []
-    tests = []
-    for test_desc in output.stdout.strip().split():
-      test = testcase.TestCase(self, test_desc)
-      tests.append(test)
+    tests = map(self._create_test, output.stdout.strip().split())
     tests.sort(key=lambda t: t.path)
     return tests
 
-  def GetShellForTestCase(self, testcase):
-    return self.SHELL
+  def _test_class(self):
+    return CcTestCase
 
-  def GetParametersForTestCase(self, testcase, context):
-    return [testcase.path], testcase.flags + context.mode_flags, {}
+
+class CcTestCase(TestCase):
+  def _get_shell(self):
+    return SHELL
+
+  def _get_files_params(self, ctx):
+    return [self.path]
 
 
 def GetSuite(name, root):
