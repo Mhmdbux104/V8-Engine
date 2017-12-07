@@ -105,7 +105,10 @@ void TypeProfile::SelectMode(Isolate* isolate, debug::TypeProfile::Mode mode) {
     }
   } else {
     DCHECK_EQ(debug::TypeProfile::Mode::kCollect, mode);
-    isolate->MaybeInitializeVectorListFromHeap();
+    if (isolate->factory()->feedback_vectors_for_profiling_tools()->IsUndefined(
+            isolate)) {
+      isolate->InitializeVectorListFromHeap();
+    }
   }
   isolate->set_type_profile_mode(mode);
 }
