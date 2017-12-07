@@ -29,9 +29,8 @@ import os
 import re
 
 from testrunner.local import testsuite
-from testrunner.objects import testcase
+from testrunner.objects.testcase import TestCase
 
-FLAGS_PATTERN = re.compile(r"//\s+Flags:(.*)")
 FILES_PATTERN = re.compile(r"//\s+Files:(.*)")
 ENV_PATTERN = re.compile(r"//\s+Environment Variables:(.*)")
 SELF_SCRIPT_PATTERN = re.compile(r"//\s+Env: TEST_FILE_NAME")
@@ -40,10 +39,6 @@ NO_HARNESS_PATTERN = re.compile(r"^// NO HARNESS$", flags=re.MULTILINE)
 
 
 class MjsunitTestSuite(testsuite.TestSuite):
-
-  def __init__(self, name, root):
-    super(MjsunitTestSuite, self).__init__(name, root)
-
   def ListTests(self, context):
     tests = []
     for dirname, dirs, files in os.walk(self.root, followlinks=True):
@@ -56,19 +51,31 @@ class MjsunitTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
+  def _create_test(self, path):
+    return super(MjsunitTestSuite, self)._create_test(path, root=self.root)
 
-    flags = testcase.flags + context.mode_flags
-    env = self._get_env(source)
+  def _test_class(self):
+    return MjsunitTestCase
 
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
+
+class MjsunitTestCase(TestCase):
+  def __init__(self, suite, path, name, root):
+    super(MjsunitTestCase, self).__init__(suite, path, name)
+    self.root = root
+
+    # precomputed
+    self._source_files = None
+    self._source_flags = None
+    self._mjsunit_files = None
+    self._files_suffix = None
+    self._env = None
+
+  def precompute(self):
+    source = self._get_source()
 
     files_list = []  # List of file names to append to command arguments.
     files_match = FILES_PATTERN.search(source);
@@ -81,26 +88,38 @@ class MjsunitTestSuite(testsuite.TestSuite):
         break
     files = [ os.path.normpath(os.path.join(self.root, '..', '..', f))
               for f in files_list ]
-    testfilename = os.path.join(self.root, testcase.path + self.suffix())
+    testfilename = os.path.join(self.root, self.path + self._get_suffix())
     if SELF_SCRIPT_PATTERN.search(source):
       files = (
         ["-e", "TEST_FILE_NAME=\"%s\"" % testfilename.replace("\\", "\\\\")] +
         files)
 
-    if not context.no_harness and not NO_HARNESS_PATTERN.search(source):
-      files.append(os.path.join(self.root, "mjsunit.js"))
+    if NO_HARNESS_PATTERN.search(source):
+      mjsunit_files = []
+    else:
+      mjsunit_files = [os.path.join(self.root, "mjsunit.js")]
 
+    files_suffix = []
     if MODULE_PATTERN.search(source):
-      files.append("--module")
-    files.append(testfilename)
+      files_suffix.append("--module")
+    files_suffix.append(testfilename)
 
-    all_files = list(files)
-    if context.isolates:
-      all_files += ["--isolate"] + files
+    self._source_files = files
+    self._source_flags = self._parse_source_flags(source)
+    self._mjsunit_files = mjsunit_files
+    self._files_suffix = files_suffix
+    self._env = self._parse_source_env(source)
 
-    return all_files, flags, env
+  def _copy(self):
+    copy = self.__class__(self.suite, self.path, self.name, self.root)
+    copy._source_files = self._source_files
+    copy._source_flags = self._source_flags
+    copy._mjsunit_files = self._mjsunit_files
+    copy._files_suffix = self._files_suffix
+    copy._env = self._env
+    return copy
 
-  def _get_env(self, source):
+  def _parse_source_env(self, source):
     env_match = ENV_PATTERN.search(source)
     env = {}
     if env_match:
@@ -109,8 +128,24 @@ class MjsunitTestSuite(testsuite.TestSuite):
         env[var] = value
     return env
 
-  def GetSourceForTest(self, testcase):
-    filename = os.path.join(self.root, testcase.path + self.suffix())
+  def _get_source_flags(self):
+    return self._source_flags
+
+  def _get_files_params(self, ctx):
+    files = list(self._source_files)
+    if not ctx.no_harness:
+      files += self._mjsunit_files
+    files += self._files_suffix
+    if ctx.isolates:
+      files += ['--isolate'] + files
+
+    return files
+
+  def _get_cmd_env(self):
+    return self._env
+
+  def _get_source(self):
+    filename = os.path.join(self.root, self.path + self._get_suffix())
     with open(filename) as f:
       return f.read()
 
