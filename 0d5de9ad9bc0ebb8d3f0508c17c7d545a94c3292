@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f024a46_b54e9fa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T14:21:48Z",
+      "side": 1,
+      "message": "Nit: Please use imperative tense, omit the dot at the end, and ideally stay within 50 characters for the title.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "0d5de9ad9bc0ebb8d3f0508c17c7d545a94c3292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f46f4c5_85bc0101",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T14:21:48Z",
+      "side": 1,
+      "message": "Why do we need this flag for wasm-to-wasm wrappers? I guess it\u0027s never being used, so we should emit it here and just pass a dummy value to the graph builder (with a comment explaining why this is ok).",
+      "range": {
+        "startLine": 194,
+        "startChar": 38,
+        "endLine": 194,
+        "endChar": 59
+      },
+      "revId": "0d5de9ad9bc0ebb8d3f0508c17c7d545a94c3292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236cebc5_033f0b32",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T14:21:48Z",
+      "side": 1,
+      "message": "Another const ModuleEnv*.",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 17
+      },
+      "revId": "0d5de9ad9bc0ebb8d3f0508c17c7d545a94c3292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d165950_822caa4e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T14:21:48Z",
+      "side": 1,
+      "message": "Just got a merge conflict with this one. As Ben noted, ModuleEnv is already immutable, so we don\u0027t pass it as const pointer.",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "0d5de9ad9bc0ebb8d3f0508c17c7d545a94c3292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
