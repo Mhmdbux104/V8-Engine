@@ -20,6 +20,7 @@ namespace compiler {
 
 class Reduction;
 class SourcePositionTable;
+class VectorSlotPair;
 
 // The BytecodeGraphBuilder produces a high-level IR graph based on
 // interpreter bytecodes.
