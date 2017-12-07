@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "498cd863_42644bf4",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T18:30:04Z",
+      "side": 1,
+      "message": "nit: Please add a short comment, similar to the one for the call frequency above (especially mentioning that this is derived from feedback as well).",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c279d57_0a9c5cab",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T18:30:04Z",
+      "side": 1,
+      "message": "nit: Please use underscore_case for arguments (here and everywhere else). See here: https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 164,
+        "startChar": 56,
+        "endLine": 164,
+        "endChar": 70
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0911eb2_f25315f0",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T18:30:04Z",
+      "side": 1,
+      "message": "nit: Simple getter, better use underscore_case without the \"get\" prefix to stay in sync with the other getters in this class.",
+      "range": {
+        "startLine": 178,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 24
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a0ba525_973346e4",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T18:30:04Z",
+      "side": 1,
+      "message": "Instead of this being a plain bool, lets introduce an enum for better type safety. I was thinking along the lines of ...\n\nenum CallOptimizationHint { kAllowCallOptimizations, kDisallowArrayBuiltinOptimization }\n\nFeel free to come up with names that you think are better suited for the enum values.\n\nThis means all the function names should probably also be renamed accordingly.",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 6
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
