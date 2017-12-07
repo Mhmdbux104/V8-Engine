@@ -1034,6 +1034,42 @@ Code* ExtractWasmToWasmCallee(Code* wasm_to_wasm) {
   return callee;
 }
 
+const WasmCode* WasmExtractWasmToWasmCallee(const WasmCodeManager* code_manager,
+                                            const WasmCode* wasm_to_wasm) {
+  DCHECK_EQ(WasmCode::kWasmToWasmWrapper, wasm_to_wasm->kind());
+  // Find the one code target in this wrapper.
+  RelocIterator it(wasm_to_wasm->instructions(), wasm_to_wasm->reloc_info(),
+                   wasm_to_wasm->constant_pool(),
+                   RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
+  DCHECK(!it.done());
+  const WasmCode* callee =
+      code_manager->LookupCode(it.rinfo()->js_to_wasm_address());
+#ifdef DEBUG
+  it.next();
+  DCHECK(it.done());
+#endif
+  return callee;
+}
+
+void WasmPatchWasmToWasmWrapper(Isolate* isolate, WasmCode* wasm_to_wasm,
+                                const WasmCode* new_target) {
+  TRACE_LAZY("Patching wasm-to-wasm wrapper.\n");
+  DCHECK_EQ(WasmCode::kWasmToWasmWrapper, wasm_to_wasm->kind());
+  // the wrapper may be from a different native module.
+  NativeModuleModificationScope scope(wasm_to_wasm->owner());
+  // Find the one code target in this wrapper.
+  RelocIterator it(wasm_to_wasm->instructions(), wasm_to_wasm->reloc_info(),
+                   wasm_to_wasm->constant_pool(),
+                   RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
+  DCHECK(!it.done());
+  it.rinfo()->set_js_to_wasm_address(isolate,
+                                     new_target->instructions().start());
+#ifdef DEBUG
+  it.next();
+  DCHECK(it.done());
+#endif
+}
+
 void PatchWasmToWasmWrapper(Isolate* isolate, Code* wasm_to_wasm,
                             Code* new_target) {
   DCHECK_EQ(Code::WASM_TO_WASM_FUNCTION, wasm_to_wasm->kind());
@@ -1216,16 +1252,24 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileFromJsToWasm(
   CompileFunction(isolate, instance, exported_func_index);
   {
     DisallowHeapAllocation no_gc;
+    CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
     int idx = 0;
     for (RelocIterator it(*js_to_wasm_caller,
                           RelocInfo::ModeMask(RelocInfo::JS_TO_WASM_CALL));
          !it.done(); it.next()) {
       ++idx;
+      wasm::WasmCode* current_callee =
+          isolate->wasm_engine()->code_manager()->LookupCode(
+              it.rinfo()->js_to_wasm_address());
       const wasm::WasmCode* callee_compiled =
           compiled_module->GetNativeModule()->GetCode(exported_func_index);
       DCHECK_NOT_NULL(callee_compiled);
-      it.rinfo()->set_js_to_wasm_address(
-          isolate, callee_compiled->instructions().start());
+      if (current_callee->kind() == WasmCode::kWasmToWasmWrapper) {
+        WasmPatchWasmToWasmWrapper(isolate, current_callee, callee_compiled);
+      } else {
+        it.rinfo()->set_js_to_wasm_address(
+            isolate, callee_compiled->instructions().start());
+      }
     }
     DCHECK_EQ(1, idx);
   }
@@ -1254,6 +1298,7 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
   struct WasmDirectCallData {
     uint32_t offset = 0;
     uint32_t func_index = 0;
+    WasmCode* wasm_to_wasm = nullptr;
   };
   std::vector<Maybe<WasmDirectCallData>> non_compiled_functions;
   Decoder decoder(nullptr, nullptr);
@@ -1275,11 +1320,21 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
                           wasm_caller->constant_pool(),
                           RelocInfo::ModeMask(RelocInfo::WASM_CALL));
          !it.done(); it.next()) {
-      const WasmCode* callee =
-          isolate->wasm_engine()->code_manager()->LookupCode(
-              it.rinfo()->target_address());
+      WasmCode* callee = isolate->wasm_engine()->code_manager()->LookupCode(
+          it.rinfo()->target_address());
       if (callee->kind() != WasmCode::kLazyStub) {
-        non_compiled_functions.push_back(Nothing<WasmDirectCallData>());
+        if (callee->kind() == WasmCode::kWasmToWasmWrapper) {
+          TRACE_LAZY("Callee is a wasm-to-wasm.\n");
+          const WasmCode* actual_callee = WasmExtractWasmToWasmCallee(
+              isolate->wasm_engine()->code_manager(), callee);
+          WasmDirectCallData data;
+          data.wasm_to_wasm = callee;
+          data.func_index = actual_callee->index();
+          maybe_func_to_return_idx = Just(actual_callee->index());
+          non_compiled_functions.push_back(Just<WasmDirectCallData>(data));
+        } else {
+          non_compiled_functions.push_back(Nothing<WasmDirectCallData>());
+        }
         continue;
       }
       // TODO(clemensh): Introduce safe_cast<T, bool> which (D)CHECKS
@@ -1334,12 +1389,17 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
          !it.done(); it.next(), ++idx) {
       auto& info = non_compiled_functions[idx];
       if (info.IsNothing()) continue;
-      uint32_t lookup = info.ToChecked().func_index;
+      const WasmDirectCallData& data = info.ToChecked();
+      uint32_t lookup = data.func_index;
       const WasmCode* callee_compiled =
           compiled_module->GetNativeModule()->GetCode(lookup);
-      if (callee_compiled->kind() != WasmCode::kFunction) continue;
-      it.rinfo()->set_wasm_call_address(
-          isolate, callee_compiled->instructions().start());
+      if (data.wasm_to_wasm != nullptr) {
+        WasmPatchWasmToWasmWrapper(isolate, data.wasm_to_wasm, callee_compiled);
+      } else {
+        if (callee_compiled->kind() != WasmCode::kFunction) continue;
+        it.rinfo()->set_wasm_call_address(
+            isolate, callee_compiled->instructions().start());
+      }
       ++patched;
     }
     DCHECK_EQ(non_compiled_functions.size(), idx);
