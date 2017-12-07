@@ -65,34 +65,87 @@ void LiftoffAssembler::SpillContext(Register context) {
   mov(liftoff::GetContextOperand(), context);
 }
 
+// Encode memory access parameters such that we can handle the different cases
+// in a switch statement.
+static constexpr inline uint8_t encode_memop_type(int value_size_log_2,
+                                                  int mem_size_log_2,
+                                                  bool sign_extend = false) {
+  return (value_size_log_2 == 3 ? 1 : 0) |  // bit 0: result size 4 or 8
+         mem_size_log_2 << 1 |              // bits 1..2: mem size log 2
+         (sign_extend ? 1 : 0) << 3;        // bit 3: sign extend
+}
+
 void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
-                            uint32_t offset_imm, int size,
-                            LiftoffRegList pinned) {
-  Operand src_op = Operand(src_addr, offset_imm);
+                            Register offset_reg, uint32_t offset_imm,
+                            int result_size_log_2, int load_size_log_2,
+                            bool sign_extend, LiftoffRegList pinned) {
+  Operand src_op = offset_reg == no_reg
+                       ? Operand(src_addr, offset_imm)
+                       : Operand(src_addr, offset_reg, times_1, offset_imm);
   if (offset_imm > kMaxInt) {
     // The immediate can not be encoded in the operand. Load it to a register
     // first.
     Register src = GetUnusedRegister(kGpReg, pinned).gp();
     mov(src, Immediate(offset_imm));
+    if (offset_reg != no_reg) {
+      emit_ptrsize_add(src, src, offset_reg);
+    }
     src_op = Operand(src_addr, src, times_1, 0);
   }
-  DCHECK_EQ(4, size);
-  mov(dst.gp(), src_op);
+  if (dst.is_fp()) UNIMPLEMENTED();
+  switch (encode_memop_type(result_size_log_2, load_size_log_2, sign_extend)) {
+    case encode_memop_type(2, 0, false):
+      movzx_b(dst.gp(), src_op);
+      break;
+    case encode_memop_type(2, 0, true):
+      movsx_b(dst.gp(), src_op);
+      break;
+    case encode_memop_type(2, 1, false):
+      movzx_w(dst.gp(), src_op);
+      break;
+    case encode_memop_type(2, 1, true):
+      movsx_w(dst.gp(), src_op);
+      break;
+    case encode_memop_type(2, 2, true):
+    case encode_memop_type(2, 2, false):
+      mov(dst.gp(), src_op);
+      break;
+    default:
+      UNREACHABLE();
+  }
 }
 
-void LiftoffAssembler::Store(Register dst_addr, uint32_t offset_imm,
-                             LiftoffRegister src, int size,
+void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
+                             uint32_t offset_imm, LiftoffRegister src,
+                             int value_size_log_2, int store_size_log_2,
                              LiftoffRegList pinned) {
-  Operand dst_op = Operand(dst_addr, offset_imm);
+  Operand dst_op = offset_reg == no_reg
+                       ? Operand(dst_addr, offset_imm)
+                       : Operand(dst_addr, offset_reg, times_1, offset_imm);
   if (offset_imm > kMaxInt) {
     // The immediate can not be encoded in the operand. Load it to a register
     // first.
     Register dst = GetUnusedRegister(kGpReg, pinned).gp();
     mov(dst, Immediate(offset_imm));
+    if (offset_reg != no_reg) {
+      emit_ptrsize_add(dst, dst, offset_reg);
+    }
     dst_op = Operand(dst_addr, dst, times_1, 0);
   }
-  DCHECK_EQ(4, size);
-  mov(dst_op, src.gp());
+  if (src.is_fp()) UNIMPLEMENTED();
+  switch (encode_memop_type(value_size_log_2, store_size_log_2)) {
+    case encode_memop_type(2, 0):
+      mov_b(dst_op, src.gp());
+      break;
+    case encode_memop_type(2, 1):
+      mov_w(dst_op, src.gp());
+      break;
+    case encode_memop_type(2, 2):
+      mov(dst_op, src.gp());
+      break;
+    default:
+      UNREACHABLE();
+  }
 }
 
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
@@ -183,6 +236,11 @@ void LiftoffAssembler::emit_i32_add(Register dst, Register lhs, Register rhs) {
   }
 }
 
+void LiftoffAssembler::emit_ptrsize_add(Register dst, Register lhs,
+                                        Register rhs) {
+  emit_i32_add(dst, lhs, rhs);
+}
+
 void LiftoffAssembler::emit_i32_sub(Register dst, Register lhs, Register rhs) {
   if (dst == rhs) {
     neg(dst);
@@ -218,9 +276,7 @@ void LiftoffAssembler::emit_f32_add(DoubleRegister dst, DoubleRegister lhs,
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
     vaddss(dst, lhs, rhs);
-    return;
-  }
-  if (dst == rhs) {
+  } else if (dst == rhs) {
     addss(dst, lhs);
   } else {
     if (dst != lhs) movss(dst, lhs);
@@ -233,9 +289,7 @@ void LiftoffAssembler::emit_f32_sub(DoubleRegister dst, DoubleRegister lhs,
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
     vsubss(dst, lhs, rhs);
-    return;
-  }
-  if (dst == rhs) {
+  } else if (dst == rhs) {
     movss(kScratchDoubleReg, rhs);
     movss(dst, lhs);
     subss(dst, kScratchDoubleReg);
@@ -250,9 +304,7 @@ void LiftoffAssembler::emit_f32_mul(DoubleRegister dst, DoubleRegister lhs,
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope scope(this, AVX);
     vmulss(dst, lhs, rhs);
-    return;
-  }
-  if (dst == rhs) {
+  } else if (dst == rhs) {
     mulss(dst, lhs);
   } else {
     if (dst != lhs) movss(dst, lhs);
@@ -263,6 +315,16 @@ void LiftoffAssembler::emit_f32_mul(DoubleRegister dst, DoubleRegister lhs,
 void LiftoffAssembler::JumpIfZero(Register reg, Label* label) {
   test(reg, reg);
   j(zero, label);
+}
+
+void LiftoffAssembler::CallTrapCallbackForTesting() {
+  PrepareCallCFunction(0, GetUnusedRegister(kGpReg).gp());
+  CallCFunction(
+      ExternalReference::wasm_call_trap_callback_for_testing(isolate()), 0);
+}
+
+void LiftoffAssembler::AssertUnreachable(BailoutReason reason) {
+  TurboAssembler::AssertUnreachable(reason);
 }
 
 }  // namespace wasm
