@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fac7984_22094648",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T18:35:25Z",
+      "side": 1,
+      "message": "nit: capitalization",
+      "range": {
+        "startLine": 1058,
+        "startChar": 5,
+        "endLine": 1058,
+        "endChar": 6
+      },
+      "revId": "9210883191881f314d30063e7ad7b1eccad91f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170b4912_b6ff8b7b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T18:35:25Z",
+      "side": 1,
+      "message": "This is a loop with a trip count of exactly 1, right? Wouldn\u0027t it be simpler to make this straight-line code, like in the new methods above?",
+      "revId": "9210883191881f314d30063e7ad7b1eccad91f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

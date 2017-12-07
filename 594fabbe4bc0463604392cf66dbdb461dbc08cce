@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "593c693a_dbbe2f83",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T18:35:25Z",
+      "side": 1,
+      "message": "Huh, why is this needed? Isn\u0027t this guaranteed to compile on the native heap?\nAlso, the name shouldn\u0027t be \"no_gc\".",
+      "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
