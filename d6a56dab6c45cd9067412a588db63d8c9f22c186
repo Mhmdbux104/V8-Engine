@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b21acd1a_6a2dc373",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-07T05:46:36Z",
+      "side": 1,
+      "message": "Nit: The semantics is DCHECK_EQ(expected, actual) so please reverse the order :-)",
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1acab14_81221852",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -25,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "3f88343f_2155b670",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-07T05:46:36Z",
+      "side": 1,
+      "message": "So a BitField in feedback-vector.h? On the CallICNexus?",
+      "parentUuid": "b1acab14_81221852",
+      "range": {
+        "startLine": 589,
+        "startChar": 39,
+        "endLine": 589,
+        "endChar": 53
+      },
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "640b34ab_2860abea",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -36,6 +77,30 @@
       "writtenOn": "2017-12-06T18:17:30Z",
       "side": 1,
       "message": "You could add a CSA_ASSERT here to check the LSB is always zero - this would give more confidance that it is actually the case since it would check on every update and not just for functions which end up getting optimized as with your current DCHECK.",
+      "range": {
+        "startLine": 590,
+        "startChar": 10,
+        "endLine": 590,
+        "endChar": 11
+      },
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb5ed5d_769ebbcf",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-07T05:46:36Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s even better than having the DCHECK_EQ in C++.",
+      "parentUuid": "640b34ab_2860abea",
       "range": {
         "startLine": 590,
         "startChar": 10,
