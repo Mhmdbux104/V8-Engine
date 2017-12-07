@@ -19,9 +19,30 @@ class Isolate;
  */
 class Task {
  public:
+  /**
+   * A coarse grained type indicating which subsystem created the task. Do *not*
+   * use for prioritization as tasks of the same type can have different
+   * requirements.
+   */
+  enum Type {
+    kUnspecified,
+    kCompiler,
+    kGarbageCollection,
+    kInterpreter,
+    kParser,
+    kWebAssembly
+  };
+
+  Task() : type_(kUnspecified) {}
+  explicit Task(Type type) : type_(type) {}
   virtual ~Task() = default;
 
   virtual void Run() = 0;
+
+  Type type() const { return type_; }
+
+ private:
+  const Type type_;
 };
 
 /**
