@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12019483_65abec26",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2924be_cdd58c03",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8334872e_dfda251b",
         "filename": "src/compiler.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-06T15:55:34Z",
       "side": 1,
       "message": "This looks pretty hacky to me, is there not a way to just compile and return the function directly?",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86026cc7_f741d3c4",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "I\u0027m currently shying away from not having a top-level function at all.\n\nI now changed this to call the top-level function to return the wrapper function. I will explore in later CLs whether we can get rid of the top-level function and directly instantiate the wrapper function.",
+      "parentUuid": "8334872e_dfda251b",
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +112,48 @@
     },
     {
       "key": {
+        "uuid": "1322dc98_68d150de",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7c0064_ea1a0394",
+      "range": {
+        "startLine": 104,
+        "startChar": 49,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b93d2494_8cc96b60",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e726c9_55305f7d",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a301f6c3_f5054cd3",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -90,6 +168,24 @@
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b2cb83_a69ba17d",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13725,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a301f6c3_f5054cd3",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +209,30 @@
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7fbac7_8e34160d",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13731,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb4690dc_9a457950",
+      "range": {
+        "startLine": 13731,
+        "startChar": 42,
+        "endLine": 13731,
+        "endChar": 43
+      },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "e13c8526_d461b1bf",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "I added it here so that the top-level function still has an AST that makes sense, and the SFI for the inner function wrapper is retained by the code of the top-level function.\n\nAlso this code is now actually being used.",
+      "parentUuid": "5126eb6e_6b41a879",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5e17af9_240f4e0d",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -164,6 +302,24 @@
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0411748e_fac83fd6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e17af9_240f4e0d",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +343,30 @@
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6448001b_5ee712d1",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5c0f5b_eeae437b",
+      "range": {
+        "startLine": 801,
+        "startChar": 44,
+        "endLine": 801,
+        "endChar": 49
+      },
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -221,6 +401,24 @@
       "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2349e0a0_5218094d",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-07T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b85bd3_a52b9364",
+      "revId": "df723b403a28a6cf8b9a0e7dfc73c078f4c463c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
