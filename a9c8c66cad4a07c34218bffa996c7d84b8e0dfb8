@@ -46,6 +46,30 @@
       "revId": "a9c8c66cad4a07c34218bffa996c7d84b8e0dfb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88daa34d_714aef71",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-07T14:16:15Z",
+      "side": 1,
+      "message": "Since it affects the size of the allocated fixed array above, removing first_spread_index_ would mean getting the count from a separate loop --- or else allocating a truncated FixedArray after (which seems wasteful).\n\nI\u0027ll re-add the DCHECK",
+      "parentUuid": "4022cf91_17aa6a59",
+      "range": {
+        "startLine": 560,
+        "startChar": 4,
+        "endLine": 560,
+        "endChar": 6
+      },
+      "revId": "a9c8c66cad4a07c34218bffa996c7d84b8e0dfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
