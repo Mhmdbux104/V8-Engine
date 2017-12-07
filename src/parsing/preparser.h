@@ -962,6 +962,11 @@ class PreParser : public ParserBase<PreParser> {
                                   FunctionKind kind, int function_token_pos,
                                   FunctionLiteral::FunctionType function_type,
                                   LanguageMode language_mode, bool* ok);
+
+  PreParserExpression InitializeObjectLiteral(PreParserExpression literal) {
+    return literal;
+  }
+
   LazyParsingResult ParseStatementListAndLogFunction(
       PreParserFormalParameters* formals, bool maybe_abort, bool* ok);
 
