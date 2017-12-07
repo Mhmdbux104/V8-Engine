@@ -26,18 +26,11 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import os
-import re
 
 from testrunner.local import testsuite
-from testrunner.objects import testcase
-
-FLAGS_PATTERN = re.compile(r"//\s+Flags:(.*)")
+from testrunner.objects.testcase import TestCase
 
 class IntlTestSuite(testsuite.TestSuite):
-
-  def __init__(self, name, root):
-    super(IntlTestSuite, self).__init__(name, root)
-
   def ListTests(self, context):
     tests = []
     for dirname, dirs, files in os.walk(self.root):
@@ -52,34 +45,63 @@ class IntlTestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = testcase.TestCase(self, testname)
+          test = self._create_test(testname)
           tests.append(test)
     return tests
 
-  def GetParametersForTestCase(self, testcase, context):
-    source = self.GetSourceForTest(testcase)
-    flags = testcase.flags + ["--allow-natives-syntax"] + context.mode_flags
-    flags_match = re.findall(FLAGS_PATTERN, source)
-    for match in flags_match:
-      flags += match.strip().split()
+  def _create_test(self, path):
+    return super(IntlTestSuite, self)._create_test(path, root=self.root)
 
-    files = []
-    files.append(os.path.join(self.root, "assert.js"))
-    files.append(os.path.join(self.root, "utils.js"))
-    files.append(os.path.join(self.root, "regexp-prepare.js"))
-    files.append(os.path.join(self.root, testcase.path + self.suffix()))
-    files.append(os.path.join(self.root, "regexp-assert.js"))
+  def _test_class(self):
+    return IntlTestCase
 
-    all_files = list(files)
-    if context.isolates:
-      all_files += ["--isolate"] + files
 
-    return all_files, flags, {}
+class IntlTestCase(TestCase):
+  def __init__(self, suite, path, name, root):
+    super(IntlTestCase, self).__init__(suite, path, name)
+    self.root = root
 
-  def GetSourceForTest(self, testcase):
-    filename = os.path.join(self.root, testcase.path + self.suffix())
-    with open(filename) as f:
-      return f.read()
+    # precomputed
+    self._source_flags = None
+
+  def precompute(self):
+    self._source_flags = self._parse_source_flags()
+
+  def _copy(self):
+    copy = self.__class__(self.suite, self.path, self.name, self.root)
+    copy._source_flags = self._source_flags
+    return copy
+
+  def _get_cmd_params(self, ctx):
+    return (
+        self._get_files_params(ctx) +
+        self._get_extra_flags(ctx) +
+        self._get_user_flags() +
+        self._get_statusfile_flags() +
+        ['--allow-natives-syntax'] +
+        self._get_mode_flags(ctx) +
+        self._get_source_flags()
+    )
+
+  def _get_files_params(self, ctx):
+    files = map(lambda f: os.path.join(self.root, f), [
+        'assert.js',
+        'utils.js',
+        'regexp-prepare.js',
+        self.path + self._get_suffix(),
+        'regexp-assert.js',
+    ])
+
+    if ctx.isolates:
+      files += ['--isolate'] + files
+    return files
+
+  def _get_source_flags(self):
+    return self._source_flags
+
+  def _get_source_path(self):
+    return os.path.join(self.root, self.path + self._get_suffix())
+
 
 def GetSuite(name, root):
   return IntlTestSuite(name, root)
