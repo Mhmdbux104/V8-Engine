@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7a3cc55_2f9f50ff",
+        "filename": "src/vector-slot-pair.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T12:15:11Z",
+      "side": 1,
+      "message": "nit: V8_VECTOR_SLOT_PAIR_H_",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 39
+      },
+      "revId": "5110f5367a6a01cadc633f67cb7c87b8ab991d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051aac50_f146cfa1",
+        "filename": "src/vector-slot-pair.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T12:15:11Z",
+      "side": 1,
+      "message": "nit: Should not reside in the \"compiler\" namespace anymore if it is used outside of TurboFan as well soon.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "5110f5367a6a01cadc633f67cb7c87b8ab991d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7da450_5a256a72",
+        "filename": "src/vector-slot-pair.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T12:15:11Z",
+      "side": 1,
+      "message": "nit: V8_VECTOR_SLOT_PAIR_H_",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "5110f5367a6a01cadc633f67cb7c87b8ab991d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
