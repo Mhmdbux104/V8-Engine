@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a8d2c45_cd0513b2",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8227,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-07T22:12:34Z",
+      "side": 0,
+      "message": "Comment is now incorrect, at least for worker-memory.js test.",
+      "range": {
+        "startLine": 8226,
+        "startChar": 0,
+        "endLine": 8227,
+        "endChar": 20
+      },
+      "revId": "75c1c6c68291e9ae20a4ee23cd4375d30e00ab72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c165e3c1_364486d8",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8229,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-07T22:12:34Z",
+      "side": 0,
+      "message": "This causes a large memory leak in d8, since only byte_length bytes get freed later on.",
+      "range": {
+        "startLine": 8229,
+        "startChar": 0,
+        "endLine": 8229,
+        "endChar": 44
+      },
+      "revId": "75c1c6c68291e9ae20a4ee23cd4375d30e00ab72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
