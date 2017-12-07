@@ -34,6 +34,24 @@
       "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75001a88_15eea9e6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-07T18:43:30Z",
+      "side": 1,
+      "message": "At least a comment please. And can you please close the DisallowHeapAllocation scope instead of overriding it by an AllowHeapAllocation scope? I find the \"Allow...\" scopes very dangerous in general, because they might generally break assumptions in caller code (there might be more than one \"Disallow...\" scope, and that\u0027s not in our control).\nIn other locations, we used a {base::Optional\u003cDisallowHeapAllocation\u003e} for this, it it\u0027s too much work to leave the scope of that scope (hope you get what I mean).",
+      "parentUuid": "e87dabf8_f57398cc",
+      "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
