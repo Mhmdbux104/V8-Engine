@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e03bcc72_b7079642",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-07T10:15:18Z",
+      "side": 1,
+      "message": "It is fine to add the implication temporarily in order to get a dry-run that covers everything. I\u0027d still suggest to land the implication separately. What I meant by \"easier to revert\" is that reverting the implication can be done solely with Gerrit, no need to prepare a separate CL. Sheriffs will just revert the offending CL. By having the flag flip and the implementation work in one Cl you risk sheriffs just reverting the entire thing. There already is a CL (i.e. https://chromium-review.googlesource.com/c/v8/v8/+/809265) on which you already have a +1, so separating out the flag flip into a separate CL is zero additional work for you now, and might prevent a revert/reland cycle of this entire CL in the future. Does that explain my motivation for separating it?",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 46
+      },
+      "revId": "cf36c877fb0da9a47ab92e46d30d6727f81ae8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
