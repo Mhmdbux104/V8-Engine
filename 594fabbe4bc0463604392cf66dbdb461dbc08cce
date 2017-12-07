@@ -16,6 +16,24 @@
       "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e87dabf8_f57398cc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-07T18:37:12Z",
+      "side": 1,
+      "message": "because wasm-to-wasm wrappers first compile on the GC heap... and because source positions and exception handlers are still on the GC heap. Point in time. I can add a TODO?",
+      "parentUuid": "593c693a_dbbe2f83",
+      "revId": "594fabbe4bc0463604392cf66dbdb461dbc08cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
