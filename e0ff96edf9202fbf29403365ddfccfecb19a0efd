@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4624fffc_8da3a336",
+        "filename": "test/cctest/heap/test-embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-07T12:43:06Z",
+      "side": 1,
+      "message": "Looks like SetAlignedPointerInInternalField is called for each api_object.\nCan we merge it to ConstructTraceableJSApiObject(context, first_field, second_field)?",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "e0ff96edf9202fbf29403365ddfccfecb19a0efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
