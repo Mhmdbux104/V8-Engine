@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb3f9ef7_f95dca53",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-07T15:26:50Z",
+      "side": 1,
+      "message": "All of the actual codegen is now done in BytecodeGenerator, though I still have this wrapper for some reason. I might consider decoupling the BytecodeGenerator versions from IteratorRecord, and have the wrappers expand to `generator-\u003eBuildIteratorNext(object(), next(), type());` or something.",
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
