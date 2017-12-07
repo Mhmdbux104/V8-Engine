@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fb7ebf6_cd2cf402",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T17:43:00Z",
+      "side": 1,
+      "message": "nit: It might not be clear for everybody what this means. Sounds as if CHECKs are enabled.",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "643da2e05d948ec06244f39543d480b7611b0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4caf29cd_5d6c2071",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T17:43:00Z",
+      "side": 1,
+      "message": "nit: Move to where the other trace_* flags are?",
+      "range": {
+        "startLine": 693,
+        "startChar": 12,
+        "endLine": 693,
+        "endChar": 26
+      },
+      "revId": "643da2e05d948ec06244f39543d480b7611b0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f985f109_6f30ea4e",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T17:43:00Z",
+      "side": 1,
+      "message": "this is meant to be extensible, right? Maybe write \"enables analysis mode for fuzz testing with e.g. stress_marking and stress_scavenge\". Not sure... or call the flag something more GC specific as long as it\u0027s not extended yet to something else, like e.g. deopt fuzzing.",
+      "range": {
+        "startLine": 695,
+        "startChar": 12,
+        "endLine": 695,
+        "endChar": 27
+      },
+      "revId": "643da2e05d948ec06244f39543d480b7611b0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0259fbc_19a76d55",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5677,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T17:43:00Z",
+      "side": 1,
+      "message": "nit: Is this necessary? You could keep the initialization, since the value is not used later. Shorter code...",
+      "range": {
+        "startLine": 5675,
+        "startChar": 3,
+        "endLine": 5677,
+        "endChar": 5
+      },
+      "revId": "643da2e05d948ec06244f39543d480b7611b0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58955984_18859a2a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T17:43:00Z",
+      "side": 1,
+      "message": "nit: Maybe better: \"This is tracked and printed when specifying ...\"",
+      "range": {
+        "startLine": 2428,
+        "startChar": 64,
+        "endLine": 2429,
+        "endChar": 9
+      },
+      "revId": "643da2e05d948ec06244f39543d480b7611b0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e69bc8_72f2eef6",
+        "filename": "src/heap/stress-scavenge-observer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-07T17:43:00Z",
+      "side": 1,
+      "message": "nit: Also maybe unnecessary. Just initialize the limit...",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "643da2e05d948ec06244f39543d480b7611b0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
