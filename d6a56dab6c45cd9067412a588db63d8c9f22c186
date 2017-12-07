@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7140b091_f024a3c9",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-07T09:53:40Z",
+      "side": 1,
+      "message": "This got removed.",
+      "parentUuid": "b21acd1a_6a2dc373",
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1acab14_81221852",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "72f98eb5_040af40c",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-07T09:53:40Z",
+      "side": 1,
+      "message": "I added a BitField on CallICNexus. PTAL",
+      "parentUuid": "3f88343f_2155b670",
+      "range": {
+        "startLine": 589,
+        "startChar": 39,
+        "endLine": 589,
+        "endChar": 53
+      },
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "640b34ab_2860abea",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -110,6 +152,30 @@
       "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4df435ec_669e178a",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-07T09:53:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fb5ed5d_769ebbcf",
+      "range": {
+        "startLine": 590,
+        "startChar": 10,
+        "endLine": 590,
+        "endChar": 11
+      },
+      "revId": "d6a56dab6c45cd9067412a588db63d8c9f22c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
