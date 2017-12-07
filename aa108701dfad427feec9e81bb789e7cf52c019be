@@ -22,6 +22,30 @@
       "revId": "aa108701dfad427feec9e81bb789e7cf52c019be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690446ad_4086443f",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-12-07T21:25:59Z",
+      "side": 1,
+      "message": "You\u0027re right. I believe it worked in my manual tests because GC is rarely called from such frames.\nRemoved it.",
+      "parentUuid": "af81c369_ac960642",
+      "range": {
+        "startLine": 547,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 47
+      },
+      "revId": "aa108701dfad427feec9e81bb789e7cf52c019be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
