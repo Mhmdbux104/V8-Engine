@@ -70,6 +70,24 @@
       "revId": "572d2b2c6d9be22521153071e9990583dad53317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e46087_dd1c0038",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-07T14:29:39Z",
+      "side": 1,
+      "message": "Unfortunately I don\u0027t have time to review this fully today, but to comment on this. One of my original requests was to move almost all (or all) the actual bytecode generation out of IteratorRecord and back to BytecodeGenerator and just have IteratorRecord be a wrapper around the set of registers holding iterator state. Once this is done then the generator_-\u003e isn\u0027t an issue since we simply don\u0027t builder commands in this helper class.  My request is we structure this something like follows:\n\n  class IteratorRecord {\n   ...\n   IteratorType type() const { return type_; }\n   Register object() const { return object_; }\n   Register next() const { return next_; }\n  }\n\nIteratorRecord BytecodeGenerator::BuildGetIterator(...) ...\n\nvoid BytecodeGenerator::BuildIteratorNext(const IteratorRecord\u0026 iterator, ...)\nvoid BytecodeGenerator::BuildIteratorDone(const IteratorRecord\u0026 iterator, ...)\netc.\n\n\nThis way we keep the logic of bytecode generation in the bytecode generator where it belongs (and is consistent with the design elsewhere).",
+      "parentUuid": "13b2ee3e_d0e23312",
+      "revId": "572d2b2c6d9be22521153071e9990583dad53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
