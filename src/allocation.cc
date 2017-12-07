@@ -38,6 +38,15 @@ void* AlignedAllocInternal(size_t size, size_t alignment) {
   return ptr;
 }
 
+static base::LazyInstance<DefaultMemoryManager>::type default_memory_manager =
+    LAZY_INSTANCE_INITIALIZER;
+
+MemoryManager* GetMemoryManager() {
+  MemoryManager* result = V8::GetCurrentPlatform()->GetMemoryManager();
+  if (result) return result;
+  return default_memory_manager.Pointer();
+}
+
 }  // namespace
 
 void* Malloced::New(size_t size) {
@@ -103,27 +112,77 @@ void AlignedFree(void *ptr) {
 #endif
 }
 
-byte* AllocateSystemPage(void* address, size_t* allocated) {
-  size_t page_size = base::OS::AllocatePageSize();
-  void* result = base::OS::Allocate(address, page_size, page_size,
-                                    base::OS::MemoryPermission::kReadWrite);
+#define STATIC_ASSERT_ENUM(a, b)                            \
+  static_assert(static_cast<int>(a) == static_cast<int>(b), \
+                "mismatching enum: " #a)
+
+// v8::internal::MemoryPermission must match v8::MemoryManager::Permission.
+STATIC_ASSERT_ENUM(MemoryPermission::kNoAccess,
+                   v8::MemoryManager::Permission::kNoAccess);
+STATIC_ASSERT_ENUM(MemoryPermission::kReadWrite,
+                   v8::MemoryManager::Permission::kReadWrite);
+STATIC_ASSERT_ENUM(MemoryPermission::kReadWriteExecute,
+                   v8::MemoryManager::Permission::kReadWriteExecute);
+STATIC_ASSERT_ENUM(MemoryPermission::kReadExecute,
+                   v8::MemoryManager::Permission::kReadExecute);
+
+// base::OS::MemoryPermission must match v8::MemoryManager::Permission.
+STATIC_ASSERT_ENUM(base::OS::MemoryPermission::kNoAccess,
+                   v8::MemoryManager::Permission::kNoAccess);
+STATIC_ASSERT_ENUM(base::OS::MemoryPermission::kReadWrite,
+                   v8::MemoryManager::Permission::kReadWrite);
+STATIC_ASSERT_ENUM(base::OS::MemoryPermission::kReadWriteExecute,
+                   v8::MemoryManager::Permission::kReadWriteExecute);
+STATIC_ASSERT_ENUM(base::OS::MemoryPermission::kReadExecute,
+                   v8::MemoryManager::Permission::kReadExecute);
+
+#undef STATIC_ASSERT_ENUM
+
+size_t AllocatePageSize() { return GetMemoryManager()->AllocatePageSize(); }
+
+size_t CommitPageSize() { return GetMemoryManager()->CommitPageSize(); }
+
+void* GetRandomMmapAddr() { return GetMemoryManager()->GetRandomMmapAddr(); }
+
+void* AllocatePages(void* address, size_t size, size_t alignment,
+                    MemoryPermission access) {
+  return GetMemoryManager()->AllocatePages(
+      address, size, alignment,
+      static_cast<v8::MemoryManager::Permission>(access));
+}
+
+byte* AllocatePage(void* address, size_t* allocated) {
+  size_t page_size = AllocatePageSize();
+  void* result = AllocatePages(address, page_size, page_size,
+                               MemoryPermission::kReadWrite);
   if (result != nullptr) *allocated = page_size;
   return static_cast<byte*>(result);
+}
+
+bool FreePages(void* address, const size_t size) {
+  return GetMemoryManager()->FreePages(address, size);
+}
+
+bool ReleasePages(void* address, size_t size, size_t new_size) {
+  return GetMemoryManager()->ReleasePages(reinterpret_cast<byte*>(address),
+                                          size, new_size);
+}
+
+bool SetPermissions(void* address, size_t size, MemoryPermission access) {
+  return GetMemoryManager()->SetPermissions(
+      address, size, static_cast<v8::MemoryManager::Permission>(access));
 }
 
 VirtualMemory::VirtualMemory() : address_(nullptr), size_(0) {}
 
 VirtualMemory::VirtualMemory(size_t size, void* hint, size_t alignment)
     : address_(nullptr), size_(0) {
-  size_t page_size = base::OS::AllocatePageSize();
+  size_t page_size = AllocatePageSize();
   size_t alloc_size = RoundUp(size, page_size);
-  address_ = base::OS::Allocate(hint, alloc_size, alignment,
-                                base::OS::MemoryPermission::kNoAccess);
+  address_ =
+      AllocatePages(hint, alloc_size, alignment, MemoryPermission::kNoAccess);
   if (address_ != nullptr) {
     size_ = alloc_size;
-#if defined(LEAK_SANITIZER)
-    __lsan_register_root_region(address_, size_);
-#endif
   }
 }
 
@@ -139,9 +198,9 @@ void VirtualMemory::Reset() {
 }
 
 bool VirtualMemory::SetPermissions(void* address, size_t size,
-                                   base::OS::MemoryPermission access) {
+                                   MemoryPermission access) {
   CHECK(InVM(address, size));
-  bool result = base::OS::SetPermissions(address, size, access);
+  bool result = v8::internal::SetPermissions(address, size, access);
   DCHECK(result);
   USE(result);
   return result;
@@ -149,8 +208,7 @@ bool VirtualMemory::SetPermissions(void* address, size_t size,
 
 size_t VirtualMemory::Release(void* free_start) {
   DCHECK(IsReserved());
-  DCHECK(IsAddressAligned(static_cast<Address>(free_start),
-                          base::OS::CommitPageSize()));
+  DCHECK(IsAddressAligned(static_cast<Address>(free_start), CommitPageSize()));
   // Notice: Order is important here. The VirtualMemory object might live
   // inside the allocated region.
   const size_t free_size = size_ - (reinterpret_cast<size_t>(free_start) -
@@ -159,11 +217,7 @@ size_t VirtualMemory::Release(void* free_start) {
   DCHECK_LT(address_, free_start);
   DCHECK_LT(free_start, reinterpret_cast<void*>(
                             reinterpret_cast<size_t>(address_) + size_));
-#if defined(LEAK_SANITIZER)
-  __lsan_unregister_root_region(address_, size_);
-  __lsan_register_root_region(address_, size_ - free_size);
-#endif
-  CHECK(base::OS::Release(free_start, free_size));
+  CHECK(ReleasePages(address_, size_, size_ - free_size));
   size_ -= free_size;
   return free_size;
 }
@@ -176,10 +230,7 @@ void VirtualMemory::Free() {
   size_t size = size_;
   CHECK(InVM(address, size));
   Reset();
-#if defined(LEAK_SANITIZER)
-  __lsan_unregister_root_region(address, size);
-#endif
-  CHECK(base::OS::Free(address, size));
+  CHECK(FreePages(address, size));
 }
 
 void VirtualMemory::TakeControl(VirtualMemory* from) {
@@ -214,6 +265,70 @@ bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
   VirtualMemory second_try(size, hint, alignment);
   result->TakeControl(&second_try);
   return result->IsReserved();
+}
+
+size_t DefaultMemoryManager::AllocatePageSize() {
+  return base::OS::AllocatePageSize();
+}
+
+size_t DefaultMemoryManager::CommitPageSize() {
+  return base::OS::CommitPageSize();
+}
+
+void* DefaultMemoryManager::GetRandomMmapAddr() {
+  return base::OS::GetRandomMmapAddr();
+}
+
+void* DefaultMemoryManager::AllocatePages(
+    void* address, size_t size, size_t alignment,
+    v8::MemoryManager::Permission access) {
+  size_t worst_case_size = size + alignment - AllocatePageSize();
+  void* result = nullptr;
+  do {
+    result =
+        base::OS::Allocate(address, size, alignment,
+                           static_cast<base::OS::MemoryPermission>(access));
+  } while (result == nullptr && OnCriticalMemoryPressure(worst_case_size));
+#if defined(LEAK_SANITIZER)
+  if (result != nullptr) {
+    __lsan_register_root_region(result, size);
+  }
+#endif
+  return result;
+}
+
+bool DefaultMemoryManager::FreePages(void* address, const size_t size) {
+  bool result = base::OS::Free(address, size);
+#if defined(LEAK_SANITIZER)
+  if (result) {
+    __lsan_unregister_root_region(address, size);
+  }
+#endif
+  return result;
+}
+
+bool DefaultMemoryManager::ReleasePages(void* address, size_t size,
+                                        size_t new_size) {
+  DCHECK_LT(new_size, size);
+  bool result = base::OS::Release(reinterpret_cast<byte*>(address) + new_size,
+                                  size - new_size);
+#if defined(LEAK_SANITIZER)
+  if (result) {
+    __lsan_unregister_root_region(address, size);
+    __lsan_register_root_region(address, new_size);
+  }
+#endif
+  return result;
+}
+
+bool DefaultMemoryManager::SetPermissions(
+    void* address, size_t size, v8::MemoryManager::Permission access) {
+  return base::OS::SetPermissions(
+      address, size, static_cast<base::OS::MemoryPermission>(access));
+}
+
+bool DefaultMemoryManager::OnCriticalMemoryPressure(size_t length) {
+  return false;
 }
 
 }  // namespace internal
