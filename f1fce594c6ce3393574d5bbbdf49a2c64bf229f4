@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "ec353e76_b37686f4",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-07T11:30:24Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "range": {
+        "startLine": 13,
+        "startChar": 71,
+        "endLine": 13,
+        "endChar": 72
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b86d03f0_f8ba6e49",
         "filename": "tools/predictable_wrapper.py",
         "patchSetId": 4
@@ -30,6 +53,29 @@
       "writtenOn": "2017-12-07T11:23:26Z",
       "side": 1,
       "message": "why does this have to be a slice and not just bool?",
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a10529_d2e9626a",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-07T11:30:24Z",
+      "side": 1,
+      "message": "Do we need to print stdout/stderr for every run?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 50
+      },
       "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -52,6 +98,52 @@
         "startChar": 16,
         "endLine": 57,
         "endChar": 17
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c18581_96a9c518",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-07T11:30:24Z",
+      "side": 1,
+      "message": "nit: if",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cccfdc4e_47f2197a",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-07T11:30:24Z",
+      "side": 1,
+      "message": "no need for else here, all paths in if return something.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 8
       },
       "revId": "f1fce594c6ce3393574d5bbbdf49a2c64bf229f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
