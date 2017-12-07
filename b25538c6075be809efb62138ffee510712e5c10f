@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff19f9b2_8c283437",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-07T17:30:11Z",
+      "side": 1,
+      "message": "Rather than the literal 2 here, can we instead do something like:\n  1 \u003c\u003c CallICNexus::CallCount::kShift or similar to tie it directly to the CallCount bitfield.",
+      "range": {
+        "startLine": 590,
+        "startChar": 52,
+        "endLine": 590,
+        "endChar": 53
+      },
+      "revId": "b25538c6075be809efb62138ffee510712e5c10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
