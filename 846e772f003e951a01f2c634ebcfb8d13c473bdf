@@ -22,6 +22,30 @@
       "revId": "846e772f003e951a01f2c634ebcfb8d13c473bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568dfc0d_f73f1244",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-08T14:06:33Z",
+      "side": 1,
+      "message": "please remove before landing",
+      "parentUuid": "c556fef0_04134a25",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "846e772f003e951a01f2c634ebcfb8d13c473bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
