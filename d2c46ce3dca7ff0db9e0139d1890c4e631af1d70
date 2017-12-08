@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea3f4115_c1da1d40",
+        "filename": "src/vector-slot-pair.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T14:37:11Z",
+      "side": 1,
+      "message": "FeedbackSlot\u0027s output operator is defined as follows:\nreturn os \u003c\u003c \"#\" \u003c\u003c slot.id_;\nResulting in {address}#{slot}, which I thought is fine.\nI can, however, change it to effectively yield {address}, #{slot}. \nThe latter would be resilient against changes in FeedbackSlot\u0027s \noutput format.",
+      "parentUuid": "347d606d_ec87bb90",
+      "range": {
+        "startLine": 29,
+        "startChar": 62,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "d2c46ce3dca7ff0db9e0139d1890c4e631af1d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03f8dd10_d6a9ed0e",
         "filename": "src/vector-slot-pair.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d2c46ce3dca7ff0db9e0139d1890c4e631af1d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc81d4b_001a9873",
+        "filename": "src/vector-slot-pair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T14:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f8dd10_d6a9ed0e",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "d2c46ce3dca7ff0db9e0139d1890c4e631af1d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
