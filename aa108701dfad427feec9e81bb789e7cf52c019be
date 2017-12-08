@@ -46,6 +46,30 @@
       "revId": "aa108701dfad427feec9e81bb789e7cf52c019be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36dc30cc_0a571634",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-08T12:51:59Z",
+      "side": 1,
+      "message": "Ack. Cool. Thanks!",
+      "parentUuid": "690446ad_4086443f",
+      "range": {
+        "startLine": 547,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 47
+      },
+      "revId": "aa108701dfad427feec9e81bb789e7cf52c019be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
