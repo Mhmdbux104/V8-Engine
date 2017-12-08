@@ -184,6 +184,24 @@ class TestCase(object):
   def _get_source_path(self):
     return None
 
+  def has_failed(self, output, ctx=None):
+    if ctx and ctx.predictable:
+      # Only check the exit code of the predictable_wrapper in
+      # verify-predictable mode.
+      execution_failed = output.exit_code != 0
+    else:
+      execution_failed = self.is_failure_output(output)
+    if self.should_fail():
+      return not execution_failed
+    else:
+      return execution_failed
+
+  def should_fail(self):
+    return False
+
+  def is_failure_output(self, output):
+    return output.exit_code != 0
+
   def __cmp__(self, other):
     # Make sure that test cases are sorted correctly if sorted without
     # key function. But using a key function is preferred for speed.

@@ -87,14 +87,6 @@ class MozillaTestSuite(testsuite.TestSuite):
   def _test_class(self):
     return MozillaTestCase
 
-  def IsNegativeTest(self, testcase):
-    return testcase.path.endswith("-n")
-
-  def IsFailureOutput(self, testcase):
-    if testcase.output.exit_code != 0:
-      return True
-    return "FAILED!" in testcase.output.stdout
-
 
 class MozillaTestCase(TestCase):
   def __init__(self, suite, path, name, root, testroot):
@@ -133,6 +125,13 @@ class MozillaTestCase(TestCase):
 
   def _get_source_path(self):
     return os.path.join(self.testroot, self.path + self._get_suffix())
+
+  def should_fail(self):
+    return self.path.endswith('-n')
+
+  def is_failure_output(self, output):
+    return (super(MozillaTestCase, self).is_failure_output(output) or
+            'FAILED!' in output.stdout )
 
 
 def GetSuite(name, root):

@@ -92,7 +92,7 @@ class PromiseAplusTestSuite(testsuite.TestSuite):
     with open(filename) as f:
       return f.read()
 
-  def IsNegativeTest(self, testcase):
+  def is_negative(self, testcase):
     return '@negative' in self.GetSourceForTest(testcase)
 
   def IsFailureOutput(self, testcase):
