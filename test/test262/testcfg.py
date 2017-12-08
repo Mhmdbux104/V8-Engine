@@ -37,7 +37,7 @@ import tarfile
 from testrunner.local import statusfile
 from testrunner.local import testsuite
 from testrunner.local import utils
-from testrunner.objects import testcase
+from testrunner.objects.testcase import TestCase
 
 # TODO(littledan): move the flag mapping into the status file
 FEATURE_FLAGS = {
@@ -102,14 +102,14 @@ FAST_VARIANTS = {
 }
 
 class Test262VariantGenerator(testsuite.VariantGenerator):
-  def GetFlagSets(self, testcase, variant):
-    outcomes = testcase.suite.GetStatusFileOutcomes(testcase)
+  def GetFlagSets(self, test, variant):
+    outcomes = test.suite.GetStatusFileOutcomes(test.name, test.variant)
     if outcomes and statusfile.OnlyFastVariants(outcomes):
       variant_flags = FAST_VARIANTS
     else:
       variant_flags = ALL_VARIANTS
 
-    test_record = self.suite.GetTestRecord(testcase)
+    test_record = test._test_record
     if "noStrict" in test_record:
       return variant_flags["nostrict"][variant]
     if "onlyStrict" in test_record:
@@ -129,7 +129,39 @@ class Test262TestSuite(testsuite.TestSuite):
                     for f in TEST_262_HARNESS_FILES]
     self.harness += [os.path.join(self.root, "harness-adapt.js")]
     self.localtestroot = os.path.join(self.root, *TEST_262_LOCAL_TESTS_PATH)
-    self.ParseTestRecord = None
+
+    self._extract_sources()
+    self._parse_test_record = self._load_parse_test_record()
+
+  def _extract_sources(self):
+    # The archive is created only on swarming. Local checkouts have the
+    # data folder.
+    if (os.path.exists(ARCHIVE) and
+        # Check for a JS file from the archive if we need to unpack. Some other
+        # files from the archive unfortunately exist due to a bug in the
+        # isolate_processor.
+        # TODO(machenbach): Migrate this to GN to avoid using the faulty
+        # isolate_processor: http://crbug.com/669910
+        not os.path.exists(os.path.join(DATA, 'test', 'harness', 'error.js'))):
+      print "Extracting archive..."
+      tar = tarfile.open(ARCHIVE)
+      tar.extractall(path=os.path.dirname(ARCHIVE))
+      tar.close()
+
+  def _load_parse_test_record(self):
+    root = os.path.join(self.root, *TEST_262_TOOLS_PATH)
+    f = None
+    try:
+      (f, pathname, description) = imp.find_module("parseTestRecord", [root])
+      module = imp.load_module("parseTestRecord", f, pathname, description)
+      return module.parseTestRecord
+    except:
+      print ('Cannot load parseTestRecord; '
+             'you may need to gclient sync for test262')
+      raise
+    finally:
+      if f:
+        f.close()
 
   def ListTests(self, context):
     testnames = set()
@@ -149,91 +181,27 @@ class Test262TestSuite(testsuite.TestSuite):
         fullpath = os.path.join(dirname, filename)
         relpath = re.match(TEST_262_RELPATH_REGEXP, fullpath).group(1)
         testnames.add(relpath.replace(os.path.sep, "/"))
-    cases = [testcase.TestCase(self, testname) for testname in testnames]
+    cases = map(self._create_test, testnames)
     return [case for case in cases if len(
                 SKIPPED_FEATURES.intersection(
-                    self.GetTestRecord(case).get("features", []))) == 0]
+                    case._test_record.get("features", []))) == 0]
 
-  def GetParametersForTestCase(self, testcase, context):
-    files = (
-        list(self.harness) +
-        ([os.path.join(self.root, "harness-agent.js")]
-         if testcase.path.startswith('built-ins/Atomics') else []) +
-        self.GetIncludesForTest(testcase) +
-        (["--module"] if "module" in self.GetTestRecord(testcase) else []) +
-        [self.GetPathForTest(testcase)]
-    )
-    flags = (
-        testcase.flags + context.mode_flags +
-        (["--throws"] if "negative" in self.GetTestRecord(testcase)
-                      else []) +
-        (["--allow-natives-syntax"]
-         if "detachArrayBuffer.js" in
-            self.GetTestRecord(testcase).get("includes", [])
-         else []) +
-        ([flag for (feature, flag) in FEATURE_FLAGS.items()
-          if feature in self.GetTestRecord(testcase).get("features", [])])
-    )
-    return files, flags, {}
+  def _create_test(self, path):
+    return super(Test262TestSuite, self)._create_test(
+        path,
+        root=self.root,
+        localtestroot=self.localtestroot,
+        testroot=self.testroot,
+        harnesspath=self.harnesspath,
+        harness=self.harness,
+        parse_test_record=self._parse_test_record)
 
-  def _VariantGeneratorFactory(self):
-    return Test262VariantGenerator
-
-  def LoadParseTestRecord(self):
-    if not self.ParseTestRecord:
-      root = os.path.join(self.root, *TEST_262_TOOLS_PATH)
-      f = None
-      try:
-        (f, pathname, description) = imp.find_module("parseTestRecord", [root])
-        module = imp.load_module("parseTestRecord", f, pathname, description)
-        self.ParseTestRecord = module.parseTestRecord
-      except:
-        raise ImportError("Cannot load parseTestRecord; you may need to "
-                          "gclient sync for test262")
-      finally:
-        if f:
-          f.close()
-    return self.ParseTestRecord
-
-  def GetTestRecord(self, testcase):
-    if not hasattr(testcase, "test_record"):
-      ParseTestRecord = self.LoadParseTestRecord()
-      testcase.test_record = ParseTestRecord(self.GetSourceForTest(testcase),
-                                             testcase.path)
-    return testcase.test_record
-
-  def BasePath(self, filename):
-    return self.root if filename in TEST_262_NATIVE_FILES else self.harnesspath
-
-  def GetIncludesForTest(self, testcase):
-    test_record = self.GetTestRecord(testcase)
-    return [os.path.join(self.BasePath(filename), filename)
-            for filename in test_record.get("includes", [])]
-
-  def GetPathForTest(self, testcase):
-    filename = os.path.join(self.localtestroot, testcase.path + ".js")
-    if not os.path.exists(filename):
-      filename = os.path.join(self.testroot, testcase.path + ".js")
-    return filename
-
-  def GetSourceForTest(self, testcase):
-    with open(self.GetPathForTest(testcase)) as f:
-      return f.read()
-
-  def _ParseException(self, str, testcase):
-    # somefile:somelinenumber: someerror[: sometext]
-    # somefile might include an optional drive letter on windows e.g. "e:".
-    match = re.search(
-        '^(?:\w:)?[^:]*:[0-9]+: ([^: ]+?)($|: )', str, re.MULTILINE)
-    if match:
-      return match.group(1).strip()
-    else:
-      print "Error parsing exception for %s" % testcase.GetLabel()
-      return None
+  def _test_class(self):
+    return Test262TestCase
 
   def IsFailureOutput(self, testcase):
     output = testcase.output
-    test_record = self.GetTestRecord(testcase)
+    test_record = testcase._test_record
     if output.exit_code != 0:
       return True
     if ("negative" in test_record and
@@ -243,27 +211,105 @@ class Test262TestSuite(testsuite.TestSuite):
         return True
     return "FAILED!" in output.stdout
 
-  def GetExpectedOutcomes(self, testcase):
-    outcomes = self.GetStatusFileOutcomes(testcase)
-    if (statusfile.FAIL_SLOPPY in outcomes and
-        '--use-strict' not in testcase.flags):
-      return [statusfile.FAIL]
-    return super(Test262TestSuite, self).GetExpectedOutcomes(testcase)
+  def _ParseException(self, str, testcase):
+    # somefile:somelinenumber: someerror[: sometext]
+    # somefile might include an optional drive letter on windows e.g. "e:".
+    match = re.search(
+        '^(?:\w:)?[^:]*:[0-9]+: ([^: ]+?)($|: )', str, re.MULTILINE)
+    if match:
+      return match.group(1).strip()
+    else:
+      print "Error parsing exception for %s" % testcase
+      return None
 
-  def PrepareSources(self):
-    # The archive is created only on swarming. Local checkouts have the
-    # data folder.
-    if (os.path.exists(ARCHIVE) and
-        # Check for a JS file from the archive if we need to unpack. Some other
-        # files from the archive unfortunately exist due to a bug in the
-        # isolate_processor.
-        # TODO(machenbach): Migrate this to GN to avoid using the faulty
-        # isolate_processor: http://crbug.com/669910
-        not os.path.exists(os.path.join(DATA, 'test', 'harness', 'error.js'))):
-      print "Extracting archive..."
-      tar = tarfile.open(ARCHIVE)
-      tar.extractall(path=os.path.dirname(ARCHIVE))
-      tar.close()
+  def GetExpectedOutcomes(self, test):
+    outcomes = self.GetStatusFileOutcomes(test.name, test.variant)
+    if (statusfile.FAIL_SLOPPY in outcomes and
+        '--use-strict' not in test.cmd.args):
+      return [statusfile.FAIL]
+    return super(Test262TestSuite, self).GetExpectedOutcomes(test)
+
+  def _VariantGeneratorFactory(self):
+    return Test262VariantGenerator
+
+
+class Test262TestCase(TestCase):
+  def __init__(self, suite, path, name, root, localtestroot, testroot,
+               harnesspath, harness, parse_test_record):
+    super(Test262TestCase, self).__init__(suite, path, name)
+    self.root = root
+    self._localtestroot = localtestroot
+    self._testroot = testroot
+    self._harnesspath = harnesspath
+    self._harness = harness
+    self._parse_test_record = parse_test_record
+
+    # precomputed
+    self._test_record = None
+
+  def precompute(self):
+    assert self._parse_test_record
+
+    source = self.get_source()
+    self._test_record = self._parse_test_record(source, self.path)
+
+    # Won't be needed any more.
+    self._parse_test_record = None
+
+  def _copy(self):
+    copy = self.__class__(
+        self.suite,
+        self.path,
+        self.name,
+        root=self.root,
+        localtestroot=self._localtestroot,
+        testroot=self._testroot,
+        harnesspath=self._harnesspath,
+        harness=self._harness,
+        parse_test_record=self._parse_test_record
+    )
+    copy._test_record = self._test_record
+    return copy
+
+  def _get_cmd_params(self, ctx):
+    return (
+        self._get_files_params(ctx) +
+        self._get_extra_flags(ctx) +
+        self._get_user_flags() +
+        self._get_statusfile_flags() +
+        self._get_mode_flags(ctx) +
+        self._get_source_flags() +
+        (["--throws"] if "negative" in self._test_record else []) +
+        (["--allow-natives-syntax"]
+         if "detachArrayBuffer.js" in self._test_record.get("includes", [])
+         else []) +
+        ([flag for (feature, flag) in FEATURE_FLAGS.items()
+          if feature in self._test_record.get("features", [])])
+    )
+
+  def _get_files_params(self, ctx):
+    return (
+        list(self._harness) +
+        ([os.path.join(self.root, "harness-agent.js")]
+         if self.path.startswith('built-ins/Atomics') else []) +
+        self._get_includes() +
+        (["--module"] if "module" in self._test_record else []) +
+        [self._get_source_path()]
+    )
+
+  def _get_includes(self):
+    return [os.path.join(self._base_path(filename), filename)
+            for filename in self._test_record.get("includes", [])]
+
+  def _base_path(self, filename):
+    return self.root if filename in TEST_262_NATIVE_FILES else self._harnesspath
+
+  def _get_source_path(self):
+    filename = self.path + self._get_suffix()
+    path = os.path.join(self._localtestroot, filename)
+    if os.path.exists(path):
+      return path
+    return os.path.join(self._testroot, filename)
 
 
 def GetSuite(name, root):
