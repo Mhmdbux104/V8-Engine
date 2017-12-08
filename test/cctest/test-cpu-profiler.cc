@@ -2295,6 +2295,57 @@ TEST(CodeEntriesMemoryLeak) {
   CHECK_GE(10000ul, profiler_listener->entries_count_for_test());
 }
 
+TEST(NativeFrameStackTrace) {
+  // A test for issue https://crbug.com/768540
+  // When a sample lands in a native function which has not EXIT frame
+  // stack frame iterator used to bail out and produce an empty stack trace.
+  // The source code below makes v8 call the
+  // v8::internal::StringTable::LookupStringIfExists_NoAllocate native function
+  // without producing an EXIT frame.
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::Context> env = CcTest::NewContext(PROFILER_EXTENSION);
+  v8::Context::Scope context_scope(env);
+
+  const char* source = R"(
+      function jsFunction() {
+        var s = {};
+        for (var i = 0; i < 1e4; ++i) {
+          for (var j = 0; j < 100; j++) {
+            s['item' + j] = 'alph';
+          }
+        }
+      })";
+
+  CompileRun(source);
+  v8::Local<v8::Function> function = GetFunction(env, "jsFunction");
+
+  ProfilerHelper helper(env);
+
+  v8::CpuProfile* profile = helper.Run(function, nullptr, 0, 100, 0, true);
+
+  // Count the fraction of samples landing in 'jsFunction' (valid stack)
+  // vs '(program)' (no stack captured).
+  int jsFunctionSamples = 0;
+  int programSamples = 0;
+  int counting = false;
+  for (int i = 0, count = profile->GetSamplesCount(); i < count; ++i) {
+    const v8::CpuProfileNode* node = profile->GetSample(i);
+    if (node->GetFunctionNameStr() == std::string("jsFunction")) {
+      ++jsFunctionSamples;
+      counting = true;
+    }
+    if (counting && node->GetFunctionNameStr() == std::string("(program)"))
+      ++programSamples;
+  }
+
+  double validSamplesRatio =
+      1. * jsFunctionSamples / (jsFunctionSamples + programSamples);
+  i::PrintF("Ratio: %g\n", validSamplesRatio);
+  CHECK_GE(validSamplesRatio, 0.5);
+
+  profile->Delete();
+}
+
 }  // namespace test_cpu_profiler
 }  // namespace internal
 }  // namespace v8
