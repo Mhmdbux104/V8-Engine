@@ -22,6 +22,30 @@
       "revId": "5a1d2cce738c24966bba741433cc3b2e35a3450f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc4d860_7b679035",
+        "filename": "src/d8.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-08T22:40:49Z",
+      "side": 1,
+      "message": "Split off into:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/818198",
+      "parentUuid": "79dda542_409c2c90",
+      "range": {
+        "startLine": 2234,
+        "startChar": 49,
+        "endLine": 2234,
+        "endChar": 56
+      },
+      "revId": "5a1d2cce738c24966bba741433cc3b2e35a3450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

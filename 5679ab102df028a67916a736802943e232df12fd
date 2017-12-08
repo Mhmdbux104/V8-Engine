@@ -22,6 +22,30 @@
       "revId": "5679ab102df028a67916a736802943e232df12fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24707249_a1e48ba5",
+        "filename": "src/d8.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-08T22:40:49Z",
+      "side": 0,
+      "message": "OK, this started as a necessary part of the CL, before I split off the change to the ArrayBuffer Allocators. I\u0027ll split it and the change below into their own CL.",
+      "parentUuid": "8ec29b1c_cbb56efb",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "5679ab102df028a67916a736802943e232df12fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
