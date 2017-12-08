@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "627bef4c_53807650",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Redundant? Use self.suite.root. The same for other test cases in other test suites.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ecf341_5d742129",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "nit: as before, redundant, rather take both from self.suite.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84914f21_316769ad",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "nit: make this public",
+      "range": {
+        "startLine": 111,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 24
+      },
+      "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

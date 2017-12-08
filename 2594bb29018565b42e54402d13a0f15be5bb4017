@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "4acab561_a60f0af3",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Maybe also try to copy the variant and user_flags field? If it was set, it would be lost, which is unintuitive for copy.\n\nE.g. just assign as extra statements, don\u0027t pass to constructor.",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "2594bb29018565b42e54402d13a0f15be5bb4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a11a2df4_8f6ccf07",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 12

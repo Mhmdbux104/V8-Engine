@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3f0976_b37760f7",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Are they in this position? On the left there is nothing between user_flags and enable-inspector flag...",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "41b16b699e0445f699e7f3466cb1076b3a9b3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ffa80f_5b426546",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Some versions of this method (at this point) seem to include status file flags, some don;t. I know that the feature is just used by test262 and mozilla.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "41b16b699e0445f699e7f3466cb1076b3a9b3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6359ede3_f205d2c7",
+        "filename": "test/mkgrokdump/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Does that not also get mode_flags?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "41b16b699e0445f699e7f3466cb1076b3a9b3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ca7ce3_511b7059",
+        "filename": "tools/testrunner/local/perfdata.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "The flags before might not have contained a few volatile things, e.g. --random-seed. We should key only by things that can be statically inferred.",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "41b16b699e0445f699e7f3466cb1076b3a9b3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

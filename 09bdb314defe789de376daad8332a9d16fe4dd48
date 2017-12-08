@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3610283c_105a7c7b",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d inline t.name and maybe call it test.name",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 23
+      },
+      "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caae7faa_c8dff90d",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "nit: Just return?",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 13
+      },
+      "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c631322_e43497a2",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Is this redundant now? Before it was suite.name and path, now label contains suite.name and self.name, but path is also in the tuple, which is nearly the same as self.name. Just suite.name might be faster?",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

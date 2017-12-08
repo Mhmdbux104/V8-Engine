@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605afdb5_b87fdd46",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T14:20:07Z",
+      "side": 1,
+      "message": "Maybe introduce a dedicated function for getting a key from a test. The string representation might change over time, e.g. be debug friendly...",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "8734937a7b8f58cbb51c0b86b6dcd48e52fc6e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
