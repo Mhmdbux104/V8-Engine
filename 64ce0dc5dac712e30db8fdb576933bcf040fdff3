@@ -16,6 +16,24 @@
       "revId": "64ce0dc5dac712e30db8fdb576933bcf040fdff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff932acc_c3d73c8d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-08T16:21:10Z",
+      "side": 1,
+      "message": "There are pros/cons to both places:\n\nHere, it\u0027s easy to mark the location as including the entire await expression\n\nUp there, the error has precedence over any errors recorded during the operand parsing.\n\nSo for instance, `let [await f.b] \u003d []` will report the error at the `.` being unexpected in a binding pattern, instead of the `await f.b` being an invalid target.\n\nI like the message this produces in this case, so that\u0027s my reasoning for putting it there, but I\u0027m happy to move it or make them consistent if people prefer.\n\nA more exotic option would be to record the error early, and update the location information after parsing the operand.",
+      "parentUuid": "ce5a6598_1185c526",
+      "revId": "64ce0dc5dac712e30db8fdb576933bcf040fdff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
