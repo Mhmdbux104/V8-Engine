@@ -65,54 +65,6 @@ class MessageTestSuite(testsuite.TestSuite):
     return super(MessageTestSuite, self).CreateVariantGenerator(
         variants + ["preparser"])
 
-  def _IgnoreLine(self, string):
-    """Ignore empty lines, valgrind output, Android output."""
-    if not string: return True
-    if not string.strip(): return True
-    return (string.startswith("==") or string.startswith("**") or
-            string.startswith("ANDROID"))
-
-  def _GetExpectedFail(self, testcase):
-    path = testcase.path
-    while path:
-      (head, tail) = os.path.split(path)
-      if tail == "fail":
-        return True
-      path = head
-    return False
-
-  def IsFailureOutput(self, testcase):
-    output = testcase.output
-    testpath = testcase.path
-    expected_fail = self._GetExpectedFail(testcase)
-    fail = testcase.output.exit_code != 0
-    if expected_fail != fail:
-      return True
-    expected_path = os.path.join(self.root, testpath + ".out")
-    expected_lines = []
-    # Can't use utils.ReadLinesFrom() here because it strips whitespace.
-    with open(expected_path) as f:
-      for line in f:
-        if line.startswith("#") or not line.strip(): continue
-        expected_lines.append(line)
-    raw_lines = output.stdout.splitlines()
-    actual_lines = [ s for s in raw_lines if not self._IgnoreLine(s) ]
-    env = { "basename": os.path.basename(testpath + ".js") }
-    if len(expected_lines) != len(actual_lines):
-      return True
-    for (expected, actual) in itertools.izip_longest(
-        expected_lines, actual_lines, fillvalue=''):
-      pattern = re.escape(expected.rstrip() % env)
-      pattern = pattern.replace("\\*", ".*")
-      pattern = pattern.replace("\\{NUMBER\\}", "\d+(?:\.\d*)?")
-      pattern = "^%s$" % pattern
-      if not re.match(pattern, actual):
-        return True
-    return False
-
-  def StripOutputForTransmit(self, testcase):
-    pass
-
 
 class MessageTestCase(TestCase):
   def __init__(self, suite, path, name, root):
@@ -153,6 +105,50 @@ class MessageTestCase(TestCase):
 
   def _get_source_path(self):
     return os.path.join(self.root, self.path + self._get_suffix())
+
+  def is_failure_output(self, output):
+    fail = output.exit_code != 0
+    if self._expected_fail() != fail:
+      return True
+    expected_path = os.path.join(self.root, self.path + ".out")
+    expected_lines = []
+    # Can't use utils.ReadLinesFrom() here because it strips whitespace.
+    with open(expected_path) as f:
+      for line in f:
+        if line.startswith("#") or not line.strip():
+          continue
+        expected_lines.append(line)
+    raw_lines = output.stdout.splitlines()
+    actual_lines = [ s for s in raw_lines if not self._ignore_line(s) ]
+    env = { "basename": os.path.basename(self.path + ".js") }
+    if len(expected_lines) != len(actual_lines):
+      return True
+    for (expected, actual) in itertools.izip_longest(
+        expected_lines, actual_lines, fillvalue=''):
+      pattern = re.escape(expected.rstrip() % env)
+      pattern = pattern.replace("\\*", ".*")
+      pattern = pattern.replace("\\{NUMBER\\}", "\d+(?:\.\d*)?")
+      pattern = "^%s$" % pattern
+      if not re.match(pattern, actual):
+        return True
+    return False
+
+  def _expected_fail(self):
+    path = self.path
+    while path:
+      (head, tail) = os.path.split(path)
+      if tail == "fail":
+        return True
+      path = head
+    return False
+
+  def _ignore_line(self, string):
+    """Ignore empty lines, valgrind output, Android output."""
+    if not string or not string.strip():
+      return True
+    return (string.startswith("==") or string.startswith("**") or
+            string.startswith("ANDROID"))
+
 
 def GetSuite(name, root):
   return MessageTestSuite(name, root)
