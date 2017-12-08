@@ -403,6 +403,14 @@ bool Heap::InNewSpace(Object* object) {
   bool result =
       object->IsHeapObject() &&
       Page::FromAddress(HeapObject::cast(object)->address())->InNewSpace();
+  if (!(!result || gc_state_ != NOT_IN_GC || InToSpace(object))) {
+    V8_Fatal(__FILE__, __LINE__,
+             "jbroman debug fail: InNewSpace=%d GCState=%d Flags=%d\n", result,
+             gc_state_,
+             MemoryChunk::FromAddress(HeapObject::cast(object)->address())
+                 ->GetFlags());
+  }
+
   DCHECK(!result ||                 // Either not in new space
          gc_state_ != NOT_IN_GC ||  // ... or in the middle of GC
          InToSpace(object));        // ... or in to-space (where we allocate).
