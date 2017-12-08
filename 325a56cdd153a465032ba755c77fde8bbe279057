@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d12b809_99d69558",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T20:22:53Z",
+      "side": 1,
+      "message": "Meh, I made this for the webkit testsuite, but it breaks the mozilla suite:\nhttps://build.chromium.org/p/client.v8/builders/V8%20Linux%20-%20predictable/builds/14975\n\nBut lets not revert, since the bot is FYI. I\u0027ll fix this somehow. I\u0027d probably simply just not allow expected failures in predicable mode. Then I could move this logic here into HasUnexpectedOutput below.",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 55
+      },
+      "revId": "325a56cdd153a465032ba755c77fde8bbe279057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
