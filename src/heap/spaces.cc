@@ -1153,38 +1153,38 @@ bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
   DCHECK_EQ(0, commit_size % page_size);
   DCHECK_EQ(0, reserved_size % page_size);
   const size_t guard_size = CodePageGuardSize();
-  const size_t pre_guard_offset = CodePageGuardStartOffset();
-  const size_t code_area_offset = CodePageAreaStartOffset();
   // reserved_size includes two guard regions, commit_size does not.
   DCHECK_LE(commit_size, reserved_size - 2 * guard_size);
-  const Address pre_guard_page = start + pre_guard_offset;
-  const Address code_area = start + code_area_offset;
-  const Address post_guard_page = start + reserved_size - guard_size;
-  // Commit the non-executable header, from start to pre-code guard page.
-  if (vm->SetPermissions(start, pre_guard_offset,
+  // Commit page header (not executable).
+  Address header = start;
+  size_t header_size = CodePageGuardStartOffset();
+  if (vm->SetPermissions(header, header_size,
                          base::OS::MemoryPermission::kReadWrite)) {
-    // Create the pre-code guard page, following the header.
-    if (vm->SetPermissions(pre_guard_page, page_size,
+    // Create guard page after the header.
+    if (vm->SetPermissions(start + CodePageGuardStartOffset(), guard_size,
                            base::OS::MemoryPermission::kNoAccess)) {
-      // Commit the executable code body.
-      if (vm->SetPermissions(code_area, commit_size - pre_guard_offset,
+      // Commit page body (executable).
+      Address body = start + CodePageAreaStartOffset();
+      size_t body_size = commit_size - CodePageGuardStartOffset();
+      if (vm->SetPermissions(body, body_size,
                              base::OS::MemoryPermission::kReadWrite)) {
-        // Create the post-code guard page.
-        if (vm->SetPermissions(post_guard_page, page_size,
+        // Create guard page before the end.
+        if (vm->SetPermissions(start + reserved_size - guard_size, guard_size,
                                base::OS::MemoryPermission::kNoAccess)) {
-          UpdateAllocatedSpaceLimits(start, code_area + commit_size);
+          UpdateAllocatedSpaceLimits(start, start + CodePageAreaStartOffset() +
+                                                commit_size -
+                                                CodePageGuardStartOffset());
           return true;
         }
-        vm->SetPermissions(code_area, commit_size,
+        vm->SetPermissions(body, body_size,
                            base::OS::MemoryPermission::kNoAccess);
       }
     }
-    vm->SetPermissions(start, pre_guard_offset,
+    vm->SetPermissions(header, header_size,
                        base::OS::MemoryPermission::kNoAccess);
   }
   return false;
 }
-
 
 // -----------------------------------------------------------------------------
 // MemoryChunk implementation
