@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9766577a_bc77f4e4",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-08T22:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "887f7563_c026d4fd",
+      "range": {
+        "startLine": 2094,
+        "startChar": 0,
+        "endLine": 2094,
+        "endChar": 72
+      },
+      "revId": "7f57fd8a57fe86a5b9b9593e0a2308ea7d9233dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98d07d10_04825f7b",
         "filename": "src/compiler/x64/code-generator-x64.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-08T20:09:02Z",
       "side": 1,
       "message": "Could we just shufps in this case?",
+      "range": {
+        "startLine": 2245,
+        "startChar": 0,
+        "endLine": 2245,
+        "endChar": 48
+      },
+      "revId": "7f57fd8a57fe86a5b9b9593e0a2308ea7d9233dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdeb0ee_03bcb777",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-08T22:30:33Z",
+      "side": 1,
+      "message": "Ideally splat would be shufps(dst, dst, 0x0), and extract below would be shufps(dst, dst, i.InputInt8(1)). But using i.OutputDoubleRegister(), and i.OutputSimd128Register() interchangeably is causing spurious failures in the tests, Still debugging, in the meantime added an explicit moves to force to i.DoubleRegister() seems to work.",
+      "parentUuid": "98d07d10_04825f7b",
       "range": {
         "startLine": 2245,
         "startChar": 0,
@@ -82,6 +130,30 @@
       "writtenOn": "2017-12-08T20:09:02Z",
       "side": 1,
       "message": "DCHECK to ensure DefineSameAsFirst is used in instruction selector, e.g.\nDCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));",
+      "range": {
+        "startLine": 2275,
+        "startChar": 0,
+        "endLine": 2275,
+        "endChar": 69
+      },
+      "revId": "7f57fd8a57fe86a5b9b9593e0a2308ea7d9233dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170c1b34_97099806",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-08T22:30:33Z",
+      "side": 1,
+      "message": "Added here and to other BinOps below.",
+      "parentUuid": "a8f88997_3b46510c",
       "range": {
         "startLine": 2275,
         "startChar": 0,
