@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11975424_c784dfef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-08T21:55:55Z",
+      "side": 1,
+      "message": "Larger or equal",
+      "revId": "457e7caf13a1bfc1539c433c7153fcf1ac7a50d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
