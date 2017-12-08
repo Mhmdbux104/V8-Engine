@@ -5211,7 +5211,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseIfStatement(
   }
   StatementT stmt =
       factory()->NewIfStatement(condition, then_statement, else_statement, pos);
+
+  // include the " else ".
+  if (!else_range.IsEmpty()) else_range.start = then_range.end;
   impl()->RecordIfStatementSourceRange(stmt, then_range, else_range);
+
   return stmt;
 }
 
