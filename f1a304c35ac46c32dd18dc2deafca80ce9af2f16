@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f41effd_3126d112",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5207,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-08T11:33:10Z",
+      "side": 1,
+      "message": "Nit: IMHO it\u0027s a bit cleaner to move the SourceRangeScope to before Check(Token::ELSE) and then call range_scope.Finalize() after parsing the else branch. Does that work wrt whitespace between the then-branch and the else token?",
+      "revId": "f1a304c35ac46c32dd18dc2deafca80ce9af2f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
