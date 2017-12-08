@@ -63,6 +63,24 @@
       "revId": "cf36c877fb0da9a47ab92e46d30d6727f81ae8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5c20c8_552eb37f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-08T01:47:33Z",
+      "side": 1,
+      "message": "Addressed in https://chromium-review.googlesource.com/c/v8/v8/+/814498. Note we didn\u0027t have quadratic runtime since wasm-to-wasm wrappers have one reloc info element. Nevertheless, there are other efficiency merits to following the on-the-gc model.",
+      "parentUuid": "1e62457b_1b4c3541",
+      "revId": "cf36c877fb0da9a47ab92e46d30d6727f81ae8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
