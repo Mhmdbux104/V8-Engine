@@ -110,20 +110,20 @@ void AstNumberingVisitor::VisitReturnStatement(ReturnStatement* node) {
 }
 
 void AstNumberingVisitor::VisitSuspend(Suspend* node) {
+  Visit(node->expression());
   node->set_suspend_id(suspend_count_);
   suspend_count_++;
-  Visit(node->expression());
 }
 
 void AstNumberingVisitor::VisitYield(Yield* node) { VisitSuspend(node); }
 
 void AstNumberingVisitor::VisitYieldStar(YieldStar* node) {
-  node->set_suspend_id(suspend_count_++);
+  Visit(node->expression());
   if (IsAsyncGeneratorFunction(function_kind_)) {
     node->set_await_iterator_close_suspend_id(suspend_count_++);
     node->set_await_delegated_iterator_output_suspend_id(suspend_count_++);
   }
-  Visit(node->expression());
+  node->set_suspend_id(suspend_count_++);
 }
 
 void AstNumberingVisitor::VisitAwait(Await* node) { VisitSuspend(node); }
@@ -169,14 +169,14 @@ void AstNumberingVisitor::VisitDoWhileStatement(DoWhileStatement* node) {
   node->set_first_suspend_id(suspend_count_);
   Visit(node->body());
   Visit(node->cond());
-  node->set_suspend_count(suspend_count_ - node->first_suspend_id());
+  DCHECK_EQ(node->suspend_count(), suspend_count_ - node->first_suspend_id());
 }
 
 void AstNumberingVisitor::VisitWhileStatement(WhileStatement* node) {
   node->set_first_suspend_id(suspend_count_);
   Visit(node->cond());
   Visit(node->body());
-  node->set_suspend_count(suspend_count_ - node->first_suspend_id());
+  DCHECK_EQ(node->suspend_count(), suspend_count_ - node->first_suspend_id());
 }
 
 void AstNumberingVisitor::VisitTryCatchStatement(TryCatchStatement* node) {
@@ -202,7 +202,10 @@ void AstNumberingVisitor::VisitAssignment(Assignment* node) {
 
 void AstNumberingVisitor::VisitCompoundAssignment(CompoundAssignment* node) {
   VisitBinaryOperation(node->binary_operation());
-  VisitAssignment(node);
+  // We don't need to recurse down the assignment version since we already did
+  // the binop.
+  DCHECK_EQ(node->target(), node->binary_operation()->left());
+  DCHECK_EQ(node->value(), node->binary_operation()->right());
 }
 
 void AstNumberingVisitor::VisitBinaryOperation(BinaryOperation* node) {
@@ -246,7 +249,7 @@ void AstNumberingVisitor::VisitForInStatement(ForInStatement* node) {
   node->set_first_suspend_id(suspend_count_);
   Visit(node->each());
   Visit(node->body());
-  node->set_suspend_count(suspend_count_ - node->first_suspend_id());
+  DCHECK_EQ(node->suspend_count(), suspend_count_ - node->first_suspend_id());
 }
 
 void AstNumberingVisitor::VisitForOfStatement(ForOfStatement* node) {
@@ -256,7 +259,7 @@ void AstNumberingVisitor::VisitForOfStatement(ForOfStatement* node) {
   Visit(node->result_done());
   Visit(node->assign_each());
   Visit(node->body());
-  node->set_suspend_count(suspend_count_ - node->first_suspend_id());
+  DCHECK_EQ(node->suspend_count(), suspend_count_ - node->first_suspend_id());
 }
 
 void AstNumberingVisitor::VisitConditional(Conditional* node) {
@@ -267,8 +270,10 @@ void AstNumberingVisitor::VisitConditional(Conditional* node) {
 
 void AstNumberingVisitor::VisitIfStatement(IfStatement* node) {
   Visit(node->condition());
-  Visit(node->then_statement());
-  if (node->HasElseStatement()) {
+  if (!node->condition()->ToBooleanIsFalse()) {
+    Visit(node->then_statement());
+  }
+  if (node->HasElseStatement() && !node->condition()->ToBooleanIsTrue()) {
     Visit(node->else_statement());
   }
 }
@@ -287,7 +292,7 @@ void AstNumberingVisitor::VisitForStatement(ForStatement* node) {
   if (node->cond() != nullptr) Visit(node->cond());
   if (node->next() != nullptr) Visit(node->next());
   Visit(node->body());
-  node->set_suspend_count(suspend_count_ - node->first_suspend_id());
+  DCHECK_EQ(node->suspend_count(), suspend_count_ - node->first_suspend_id());
 }
 
 void AstNumberingVisitor::VisitClassLiteral(ClassLiteral* node) {
@@ -385,7 +390,7 @@ bool AstNumberingVisitor::Renumber(FunctionLiteral* node) {
   VisitDeclarations(scope->declarations());
   VisitStatements(node->body());
 
-  node->set_suspend_count(suspend_count_);
+  DCHECK_EQ(node->suspend_count(), suspend_count_);
 
   return !HasStackOverflow();
 }

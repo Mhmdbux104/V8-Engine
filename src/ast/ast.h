@@ -451,7 +451,10 @@ class IterationStatement : public BreakableStatement {
         body_(nullptr),
         suspend_count_(0),
         first_suspend_id_(0) {}
-  void Initialize(Statement* body) { body_ = body; }
+  void Initialize(Statement* body, int suspend_count) {
+    body_ = body;
+    suspend_count_ = suspend_count;
+  }
 
   static const uint8_t kNextBitFieldIndex =
       BreakableStatement::kNextBitFieldIndex;
@@ -466,8 +469,8 @@ class IterationStatement : public BreakableStatement {
 
 class DoWhileStatement final : public IterationStatement {
  public:
-  void Initialize(Expression* cond, Statement* body) {
-    IterationStatement::Initialize(body);
+  void Initialize(Expression* cond, Statement* body, int suspend_count) {
+    IterationStatement::Initialize(body, suspend_count);
     cond_ = cond;
   }
 
@@ -485,8 +488,8 @@ class DoWhileStatement final : public IterationStatement {
 
 class WhileStatement final : public IterationStatement {
  public:
-  void Initialize(Expression* cond, Statement* body) {
-    IterationStatement::Initialize(body);
+  void Initialize(Expression* cond, Statement* body, int suspend_count) {
+    IterationStatement::Initialize(body, suspend_count);
     cond_ = cond;
   }
 
@@ -505,8 +508,8 @@ class WhileStatement final : public IterationStatement {
 class ForStatement final : public IterationStatement {
  public:
   void Initialize(Statement* init, Expression* cond, Statement* next,
-                  Statement* body) {
-    IterationStatement::Initialize(body);
+                  Statement* body, int suspend_count) {
+    IterationStatement::Initialize(body, suspend_count);
     init_ = init;
     cond_ = cond;
     next_ = next;
@@ -553,8 +556,9 @@ class ForEachStatement : public IterationStatement {
 
 class ForInStatement final : public ForEachStatement {
  public:
-  void Initialize(Expression* each, Expression* subject, Statement* body) {
-    ForEachStatement::Initialize(body);
+  void Initialize(Expression* each, Expression* subject, Statement* body,
+                  int suspend_count) {
+    ForEachStatement::Initialize(body, suspend_count);
     each_ = each;
     subject_ = subject;
   }
@@ -591,8 +595,9 @@ class ForOfStatement final : public ForEachStatement {
  public:
   void Initialize(Statement* body, Variable* iterator,
                   Expression* assign_iterator, Expression* next_result,
-                  Expression* result_done, Expression* assign_each) {
-    ForEachStatement::Initialize(body);
+                  Expression* result_done, Expression* assign_each,
+                  int suspend_count) {
+    ForEachStatement::Initialize(body, suspend_count);
     iterator_ = iterator;
     assign_iterator_ = assign_iterator;
     next_result_ = next_result;

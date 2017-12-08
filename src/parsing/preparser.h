@@ -490,10 +490,12 @@ class PreParserStatement {
 
   void set_scope(Scope* scope) {}
   void Initialize(const PreParserExpression& cond, PreParserStatement body,
-                  const SourceRange& body_range = {}) {}
+                  int start_suspend_count, const SourceRange& body_range = {}) {
+  }
   void Initialize(PreParserStatement init, const PreParserExpression& cond,
                   PreParserStatement next, PreParserStatement body,
-                  const SourceRange& body_range = {}) {}
+                  int start_suspend_count, const SourceRange& body_range = {}) {
+  }
 
  private:
   enum Type {
@@ -1328,7 +1330,8 @@ class PreParser : public ParserBase<PreParser> {
 
   V8_INLINE PreParserStatement InitializeForEachStatement(
       PreParserStatement stmt, const PreParserExpression& each,
-      const PreParserExpression& subject, PreParserStatement body) {
+      const PreParserExpression& subject, PreParserStatement body,
+      int start_suspend_count) {
     MarkExpressionAsAssigned(each);
     return stmt;
   }
@@ -1336,7 +1339,7 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE PreParserStatement InitializeForOfStatement(
       PreParserStatement stmt, const PreParserExpression& each,
       const PreParserExpression& iterable, PreParserStatement body,
-      bool finalize, IteratorType type,
+      bool finalize, IteratorType type, int start_suspend_count,
       int next_result_pos = kNoSourcePosition) {
     MarkExpressionAsAssigned(each);
     return stmt;
@@ -1381,8 +1384,8 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE StatementT DesugarLexicalBindingsInForStatement(
       PreParserStatement loop, PreParserStatement init,
       const PreParserExpression& cond, PreParserStatement next,
-      PreParserStatement body, Scope* inner_scope, const ForInfo& for_info,
-      bool* ok) {
+      PreParserStatement body, int start_suspend_count, Scope* inner_scope,
+      const ForInfo& for_info, bool* ok) {
     // See Parser::DesugarLexicalBindingsInForStatement.
     if (track_unresolved_variables_) {
       for (auto name : for_info.bound_names) {

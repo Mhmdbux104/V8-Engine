@@ -146,9 +146,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildNewLocalWithContext(Scope* scope);
 
   void BuildGeneratorPrologue();
-  void BuildSuspendPoint(int suspend_id);
+  void BuildSuspendPoint();
 
-  void BuildAwait(int suspend_id);
+  void BuildAwait();
 
   void BuildCallIterator(Expression* iterable,
                          IteratorType hint = IteratorType::kNormal);
@@ -333,6 +333,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   BytecodeJumpTable* generator_jump_table_;
   Register generator_state_;
   int loop_depth_;
+  int suspend_count_;
 
   HandlerTable::CatchPrediction catch_prediction_;
 };
