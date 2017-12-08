@@ -93,9 +93,6 @@ class TestSuite(object):
     self._outcomes_cache = dict()
     self._cache = {}
 
-  def suffix(self):
-    return ".js"
-
   def status_file(self):
     return "%s/%s.status" % (self.root, self.name)
 
@@ -283,42 +280,21 @@ class TestSuite(object):
 
     return self._outcomes_cache[cache_key]
 
-  def IsFailureOutput(self, testcase):
-    return testcase.output.exit_code != 0
-
-  def IsNegativeTest(self, testcase):
-    return False
-
-  def HasFailed(self, testcase):
-    execution_failed = self.IsFailureOutput(testcase)
-    if self.IsNegativeTest(testcase):
-      return not execution_failed
-    else:
-      return execution_failed
+  def HasFailed(self, testcase, output):
+    return testcase.is_failure_output(output) != testcase.should_fail()
 
   def GetOutcome(self, testcase):
     if testcase.output.HasCrashed():
       return statusfile.CRASH
     elif testcase.output.HasTimedOut():
       return statusfile.TIMEOUT
-    elif self.HasFailed(testcase):
+    elif self.HasFailed(testcase, testcase.output):
       return statusfile.FAIL
     else:
       return statusfile.PASS
 
   def HasUnexpectedOutput(self, testcase):
     return self.GetOutcome(testcase) not in self.GetExpectedOutcomes(testcase)
-
-  def StripOutputForTransmit(self, testcase):
-    if not self.HasUnexpectedOutput(testcase):
-      testcase.output.stdout = ""
-      testcase.output.stderr = ""
-
-  def CalculateTotalDuration(self):
-    self.total_duration = 0.0
-    for t in self.tests:
-      self.total_duration += t.duration
-    return self.total_duration
 
   def _create_test(self, path, **kwargs):
     test = self._test_class()(self, path, self._path_to_name(path), **kwargs)

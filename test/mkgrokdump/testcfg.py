@@ -16,11 +16,34 @@ class MkGrokdump(testsuite.TestSuite):
     test = self._create_test(SHELL)
     return [test]
 
+  def _create_test(self, path):
+    return super(MkGrokdump, self)._create_test(path, root=self.root)
+
   def _test_class(self):
     return MkGrokTestCase
 
-  def IsFailureOutput(self, testcase):
-    output = testcase.output
+
+class MkGrokTestCase(TestCase):
+  def __init__(self, suite, path, name, root):
+    super(MkGrokTestCase, self).__init__(suite, path, name)
+    self.root = root
+
+  def _copy(self):
+    return self.__class__(self.suite, self.path, self.name, self.root)
+
+  def _get_user_flags(self):
+    return []
+
+  def _get_statusfile_flags(self):
+    return []
+
+  def _get_mode_flags(self, ctx):
+    return []
+
+  def _get_shell(self):
+    return SHELL
+
+  def is_failure_output(self, output):
     v8_path = os.path.dirname(os.path.dirname(os.path.abspath(self.root)))
     expected_path = os.path.join(v8_path, "tools", "v8heapconst.py")
     with open(expected_path) as f:
@@ -39,20 +62,6 @@ class MkGrokdump(testsuite.TestSuite):
       output.stdout = diffstring
       return True
     return False
-
-
-class MkGrokTestCase(TestCase):
-  def _get_user_flags(self):
-    return []
-
-  def _get_statusfile_flags(self):
-    return []
-
-  def _get_mode_flags(self, ctx):
-    return []
-
-  def _get_shell(self):
-    return SHELL
 
 
 def GetSuite(name, root):
