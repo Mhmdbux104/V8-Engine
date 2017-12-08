@@ -39,6 +39,30 @@
       "revId": "b25538c6075be809efb62138ffee510712e5c10f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4145af80_75a0fcdb",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff19f9b2_8c283437",
+      "range": {
+        "startLine": 590,
+        "startChar": 52,
+        "endLine": 590,
+        "endChar": 53
+      },
+      "revId": "b25538c6075be809efb62138ffee510712e5c10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
