@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b920e80_0b22f40e",
+        "filename": "test/intl/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 0,
+      "message": "nit: Maybe the common flags pattern and a simple helper method that extracts flags from sources could be pulled into a separate CL",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "0503f4ad4a17c4945b10f7d538b59a718dd9f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

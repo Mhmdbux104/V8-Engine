@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61469d8c_7de14f13",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4039916_1f7e147f",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd83aeaa_d2d1ddb4",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c62d0f_384f78c3",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4681681b_7af1ff6a",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419747ec_734f22cc",
+        "filename": "test/mkgrokdump/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a316899_ffcc6b33",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babf0a97_e872fb5c",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c700cf_5ec73d02",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract creating this testcfg.py to separate CL",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e960d5ee_65037ed7",
+        "filename": "tools/testrunner/deopt_fuzzer.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "Needs resolution.",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 44
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b89a90_0ffa2120",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "needs resolution",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 44
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3133e281_6d12c0e7",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673d5b94_87e6bf36",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: maybe unused?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f5c430_84f8a28e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: maybe unused?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1daa0512_5768c139",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-08T15:00:08Z",
+      "side": 1,
+      "message": "nit: Maybe adding this extra field and changing the tests could be extracted too?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
