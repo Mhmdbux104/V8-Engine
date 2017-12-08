@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f78a767b_fd65f66e",
+        "filename": "src/allocation.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-08T13:13:21Z",
+      "side": 1,
+      "message": "nit: choose nullptr or null for comments.",
+      "range": {
+        "startLine": 110,
+        "startChar": 64,
+        "endLine": 110,
+        "endChar": 68
+      },
+      "revId": "dbf26e9bd5ef88f7805b9b4253d87f8c96cdbd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7335da27_88e065f1",
+        "filename": "src/allocation.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-08T13:13:21Z",
+      "side": 1,
+      "message": "nit: |address| and |size|",
+      "range": {
+        "startLine": 114,
+        "startChar": 54,
+        "endLine": 114,
+        "endChar": 61
+      },
+      "revId": "dbf26e9bd5ef88f7805b9b4253d87f8c96cdbd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a29a50_ba7caff2",
+        "filename": "src/allocation.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-08T13:13:21Z",
+      "side": 1,
+      "message": "nit: ditto",
+      "range": {
+        "startLine": 121,
+        "startChar": 48,
+        "endLine": 121,
+        "endChar": 56
+      },
+      "revId": "dbf26e9bd5ef88f7805b9b4253d87f8c96cdbd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31125b6f_b0c1bd83",
+        "filename": "src/allocation.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-08T13:13:21Z",
+      "side": 1,
+      "message": "nit: ditto",
+      "range": {
+        "startLine": 129,
+        "startChar": 54,
+        "endLine": 129,
+        "endChar": 61
+      },
+      "revId": "dbf26e9bd5ef88f7805b9b4253d87f8c96cdbd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ad895a_f4c410d1",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-08T13:13:21Z",
+      "side": 1,
+      "message": "This will probably not be enough to guard us against using it. Not sure about a simple approach that is easy to implement here.",
+      "range": {
+        "startLine": 160,
+        "startChar": 15,
+        "endLine": 160,
+        "endChar": 25
+      },
+      "revId": "dbf26e9bd5ef88f7805b9b4253d87f8c96cdbd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

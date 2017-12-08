@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ec29b1c_cbb56efb",
+        "filename": "src/d8.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-08T13:13:21Z",
+      "side": 0,
+      "message": "nit: In general, it would be nice to have smaller things like this one go into separate CLs that don\u0027t require discussions :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "5679ab102df028a67916a736802943e232df12fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
