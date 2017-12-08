@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "439a468d_4acc67d7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-08T18:48:27Z",
+      "side": 1,
+      "message": "I\u0027ve changed this to just use ModuleEnv and default to false if none is given. Trap handlers on wrappers don\u0027t really mean anything because wrappers shouldn\u0027t be doing Wasm memory instructions.",
+      "parentUuid": "6d59c804_7ac16520",
+      "revId": "a5a7f543d478c0bf7dd14cee09777b811e707802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39ad951d_db9fc4a2",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "a5a7f543d478c0bf7dd14cee09777b811e707802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a79e9c_8e5bc9f3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4463,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-08T18:48:27Z",
+      "side": 1,
+      "message": "Agreed. It would be nice to have a dynamic way to enforce that wrappers don\u0027t try to generate Wasm memory instructions, but that\u0027s probably more trouble than it\u0027s worth.\n\nDone.",
+      "parentUuid": "39ad951d_db9fc4a2",
+      "range": {
+        "startLine": 4463,
+        "startChar": 38,
+        "endLine": 4463,
+        "endChar": 59
+      },
+      "revId": "a5a7f543d478c0bf7dd14cee09777b811e707802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
