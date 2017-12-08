@@ -7,11 +7,14 @@ set -e
 
 TOOLS_WASM_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 V8_DIR="${TOOLS_WASM_DIR}/../.."
+SPEC_TEST_DIR=${V8_DIR}/test/wasm-spec-tests
 
 cd ${V8_DIR}
 
-mkdir -p ./test/wasm-spec-tests/tests/
-rm -rf ./test/wasm-spec-tests/tests/*
+mkdir -p ${SPEC_TEST_DIR}/tests
+mkdir -p ${SPEC_TEST_DIR}/tmp
+rm -rf ${SPEC_TEST_DIR}/tests/*
+rm -rf ${SPEC_TEST_DIR}/tmp/*
 
 ./tools/dev/gm.py x64.release d8
 
@@ -20,11 +23,12 @@ make clean all
 
 cd ${V8_DIR}/test/wasm-js/test/core
 
-./run.py --wasm ${V8_DIR}/test/wasm-js/interpreter/wasm --js ${V8_DIR}/out/x64.release/d8
 
-cp ${V8_DIR}/test/wasm-js/test/core/output/*.js ${V8_DIR}/test/wasm-spec-tests/tests
+./run.py --wasm ${V8_DIR}/test/wasm-js/interpreter/wasm --js ${V8_DIR}/out/x64.release/d8 --out ${SPEC_TEST_DIR}/tmp
+cp ${SPEC_TEST_DIR}/tmp/*.js ${SPEC_TEST_DIR}/tests
+rm -rf ${SPEC_TEST_DIR}/tmp
 
-cd ${V8_DIR}/test/wasm-spec-tests
+cd ${SPEC_TEST_DIR}
 upload_to_google_storage.py -a -b v8-wasm-spec-tests tests
 
 
