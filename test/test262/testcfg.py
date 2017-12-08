@@ -199,29 +199,6 @@ class Test262TestSuite(testsuite.TestSuite):
   def _test_class(self):
     return Test262TestCase
 
-  def IsFailureOutput(self, testcase):
-    output = testcase.output
-    test_record = testcase._test_record
-    if output.exit_code != 0:
-      return True
-    if ("negative" in test_record and
-        "type" in test_record["negative"] and
-        self._ParseException(output.stdout, testcase) !=
-            test_record["negative"]["type"]):
-        return True
-    return "FAILED!" in output.stdout
-
-  def _ParseException(self, str, testcase):
-    # somefile:somelinenumber: someerror[: sometext]
-    # somefile might include an optional drive letter on windows e.g. "e:".
-    match = re.search(
-        '^(?:\w:)?[^:]*:[0-9]+: ([^: ]+?)($|: )', str, re.MULTILINE)
-    if match:
-      return match.group(1).strip()
-    else:
-      print "Error parsing exception for %s" % testcase
-      return None
-
   def GetExpectedOutcomes(self, test):
     outcomes = self.GetStatusFileOutcomes(test.name, test.variant)
     if (statusfile.FAIL_SLOPPY in outcomes and
@@ -310,6 +287,27 @@ class Test262TestCase(TestCase):
     if os.path.exists(path):
       return path
     return os.path.join(self._testroot, filename)
+
+  def is_failure_output(self, output):
+    if output.exit_code != 0:
+      return True
+    if ("negative" in self._test_record and
+        "type" in self._test_record["negative"] and
+        self._parse_exception(output.stdout) !=
+            self._test_record["negative"]["type"]):
+        return True
+    return "FAILED!" in output.stdout
+
+  def _parse_exception(self, string):
+    # somefile:somelinenumber: someerror[: sometext]
+    # somefile might include an optional drive letter on windows e.g. "e:".
+    match = re.search(
+        '^(?:\w:)?[^:]*:[0-9]+: ([^: ]+?)($|: )', string, re.MULTILINE)
+    if match:
+      return match.group(1).strip()
+    else:
+      print "Error parsing exception for %s" % self
+      return None
 
 
 def GetSuite(name, root):
