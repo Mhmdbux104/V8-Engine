@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b72d8a6b_c9816f01",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498cd863_42644bf4",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c279d57_0a9c5cab",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0177ddc6_4731c7fe",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c279d57_0a9c5cab",
+      "range": {
+        "startLine": 164,
+        "startChar": 56,
+        "endLine": 164,
+        "endChar": 70
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,54 @@
       "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159d4a6c_bd8d2b05",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0911eb2_f25315f0",
+      "range": {
+        "startLine": 178,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 24
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69d1f0b3_1efdc857",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-08T14:08:45Z",
+      "side": 1,
+      "message": "The enum is called SpeculationMode and resides in globals.h.",
+      "parentUuid": "1a0ba525_973346e4",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 6
+      },
+      "revId": "748817de8ebd2716024f39f6f57e17b5cfb1ba19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
