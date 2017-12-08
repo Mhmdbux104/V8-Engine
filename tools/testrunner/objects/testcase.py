@@ -184,6 +184,15 @@ class TestCase(object):
   def _get_source_path(self):
     return None
 
+  def has_failed(self, output):
+    return self.is_failure_output(output) != self.should_fail()
+
+  def should_fail(self):
+    return False
+
+  def is_failure_output(self, output):
+    return output.exit_code != 0
+
   def __cmp__(self, other):
     # Make sure that test cases are sorted correctly if sorted without
     # key function. But using a key function is preferred for speed.
