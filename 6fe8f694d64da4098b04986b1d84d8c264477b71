@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c50c3ae_50090c4a",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-09T00:14:34Z",
+      "side": 1,
+      "message": "Can you add a comment indicating env_ \u003d\u003d nullptr means we\u0027re not compiling wasm functions (i.e. compiling wrappers or interpreter stubs)",
+      "revId": "6fe8f694d64da4098b04986b1d84d8c264477b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04189856_0c15c9db",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-09T00:14:34Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer the source of truth to be spelled out, meaning, no wrapper member, and just let the callers ask compiled_module().",
+      "revId": "6fe8f694d64da4098b04986b1d84d8c264477b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
