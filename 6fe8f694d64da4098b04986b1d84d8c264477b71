@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80997c20_a33dbc05",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-09T00:21:54Z",
+      "side": 1,
+      "message": "Done\n\nI added the comment down where ModuleEnv is declared.",
+      "parentUuid": "2c50c3ae_50090c4a",
+      "revId": "6fe8f694d64da4098b04986b1d84d8c264477b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04189856_0c15c9db",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "6fe8f694d64da4098b04986b1d84d8c264477b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2d6f2e_e47c1ea3",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-09T00:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04189856_0c15c9db",
+      "revId": "6fe8f694d64da4098b04986b1d84d8c264477b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
