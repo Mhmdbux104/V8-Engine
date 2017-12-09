@@ -16,6 +16,24 @@
       "revId": "27cff23c4d7b42e43a45d2dc9e4afc77485a0aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1f4cf2_9ef8af39",
+        "filename": "test/message/object-binding-pattern-await-computed-name.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-09T04:05:06Z",
+      "side": 0,
+      "message": "keen eye—its not the only one in this directory like that, either. It’s asserting that there’s no exception, I guess",
+      "parentUuid": "e0255d1a_f9cb3327",
+      "revId": "27cff23c4d7b42e43a45d2dc9e4afc77485a0aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
