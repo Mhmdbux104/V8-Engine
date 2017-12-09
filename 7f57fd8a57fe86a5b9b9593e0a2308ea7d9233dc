@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1b87deaf_75baea4a",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-09T00:02:17Z",
+      "side": 1,
+      "message": "shufps(dst, dst, 0x0) would require Splat to use DefineSameAsFirst. Have you tried shufps(dst, i.InputDoubleRegister(0), 0x0); ?\n\nAlso, since Float, Double and Simd128 registers are really all XmmRegisters, it shouldn\u0027t matter how the register operand is generated - except that there is type checking in InstructionOperand code so you would need to use InputFloatRegister and InputSimd128Register in these methods. This machine type checking isn\u0027t done for DoubleRegister because there are many places where type is ignored that I couldn\u0027t change it easily. It\u0027s a TODO to tighten this type checking.",
+      "parentUuid": "1bdeb0ee_03bcb777",
+      "range": {
+        "startLine": 2245,
+        "startChar": 0,
+        "endLine": 2245,
+        "endChar": 48
+      },
+      "revId": "7f57fd8a57fe86a5b9b9593e0a2308ea7d9233dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e3b4904_381f7d21",
         "filename": "src/compiler/x64/code-generator-x64.cc",
         "patchSetId": 4
