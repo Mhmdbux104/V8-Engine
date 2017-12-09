@@ -414,6 +414,12 @@ class NativeModuleModificationScope final {
   NativeModule* native_module_;
 };
 
+class RelocInfoExtensions final {
+ public:
+  static void SetCalleeTag(RelocInfo* rinfo, uint32_t tag);
+  static uint32_t GetCalleeTag(RelocInfo* rinfo);
+};
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
