@@ -414,6 +414,16 @@ class NativeModuleModificationScope final {
   NativeModule* native_module_;
 };
 
+// Utilities specific to wasm code generation. We embed a tag for call sites -
+// the index of the called function - when serializing and when creating the
+// code, initially. These APIs offer accessors. The implementation has platform
+// specific nuances.
+class RelocInfoExtensions final {
+ public:
+  static void SetCalleeTag(RelocInfo* rinfo, uint32_t tag);
+  static uint32_t GetCalleeTag(RelocInfo* rinfo);
+};
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
