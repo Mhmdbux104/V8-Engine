@@ -34,6 +34,24 @@
       "revId": "27cff23c4d7b42e43a45d2dc9e4afc77485a0aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8edd7f3_72492336",
+        "filename": "test/message/object-binding-pattern-await-computed-name.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-12-09T04:43:57Z",
+      "side": 0,
+      "message": "in that case, why is it a message test? it can just be an mjsunit test. i don\u0027t feel too strongly about this given that there are other files with empty expectations. it\u0027s up to you",
+      "parentUuid": "3d1f4cf2_9ef8af39",
+      "revId": "27cff23c4d7b42e43a45d2dc9e4afc77485a0aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
