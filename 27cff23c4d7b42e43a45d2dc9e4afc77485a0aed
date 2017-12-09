@@ -52,6 +52,24 @@
       "revId": "27cff23c4d7b42e43a45d2dc9e4afc77485a0aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5baea8ef_b46c26da",
+        "filename": "test/message/object-binding-pattern-await-computed-name.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-09T16:25:21Z",
+      "side": 0,
+      "message": "Since I noticed that we had other tests following the same pattern, and without more of them it only really makes sense for WASM tests, I threw it in here, but that\u0027s the only reason.\n\nI don\u0027t think it matters that much, the only thing extra that I\u0027d want is the option to omit the .out file entirely if no message is expected, but that\u0027s a project for another day.",
+      "parentUuid": "f8edd7f3_72492336",
+      "revId": "27cff23c4d7b42e43a45d2dc9e4afc77485a0aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
