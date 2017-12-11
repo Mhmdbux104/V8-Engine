@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d11a6ee6_8b4882e8",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-11T10:24:18Z",
+      "side": 0,
+      "message": "Let me know if you feel strongly that it\u0027s worth keeping this.",
+      "revId": "bea6e8404cbf0e80f78eabd64dbb301e2acbeee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
