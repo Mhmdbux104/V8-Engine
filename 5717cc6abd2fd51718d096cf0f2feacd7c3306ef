@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7915db0f_131ab03e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-11T17:06:21Z",
+      "side": 1,
+      "message": "We can shrink one line of code from the CL by moving this outside the if statement, and sharing it with the non-delegating case. ¯\\_(ツ)_/¯",
+      "revId": "5717cc6abd2fd51718d096cf0f2feacd7c3306ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
