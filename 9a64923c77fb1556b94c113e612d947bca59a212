@@ -16,6 +16,24 @@
       "revId": "9a64923c77fb1556b94c113e612d947bca59a212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892eb5b9_3181b53f",
+        "filename": "src/x64/simulator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-11T15:24:33Z",
+      "side": 1,
+      "message": "I don\u0027t see a particular strong reason. Happy to remove them in a follow-up CL. Since these empty files haven\u0027t been introduced by my CL, but existed before. I\u0027d like to make it a separate CL though.",
+      "parentUuid": "e31cc160_953caed3",
+      "revId": "9a64923c77fb1556b94c113e612d947bca59a212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
