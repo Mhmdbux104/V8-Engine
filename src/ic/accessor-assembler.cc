@@ -20,6 +20,31 @@ using compiler::Node;
 
 //////////////////// Private helpers.
 
+// Loads dataX field from the DataHandler object.
+Node* AccessorAssembler::LoadHandlerDataField(Node* handler, int data_index) {
+#ifdef DEBUG
+  Node* handler_map = LoadMap(handler);
+  Node* instance_type = LoadMapInstanceType(handler_map);
+#endif
+  CSA_ASSERT(this,
+             Word32Or(InstanceTypeEqual(instance_type, LOAD_HANDLER_TYPE),
+                      InstanceTypeEqual(instance_type, STORE_HANDLER_TYPE)));
+  int offset = 0;
+  int minimum_size = 0;
+  if (data_index == 1) {
+    offset = DataHandler::kData1Offset;
+    minimum_size = DataHandler::kSizeWithData1;
+  } else {
+    DCHECK_EQ(2, data_index);
+    offset = DataHandler::kData2Offset;
+    minimum_size = DataHandler::kSizeWithData2;
+  }
+  CSA_ASSERT(this, UintPtrGreaterThanOrEqual(
+                       LoadMapInstanceSizeInWords(handler_map),
+                       IntPtrConstant(minimum_size / kPointerSize)));
+  return LoadObjectField(handler, offset);
+}
+
 Node* AccessorAssembler::TryMonomorphicCase(Node* slot, Node* vector,
                                             Node* receiver_map,
                                             Label* if_handler,
@@ -152,9 +177,8 @@ void AccessorAssembler::HandleLoadICHandlerCase(
   BIND(&try_proto_handler);
   {
     GotoIf(IsCodeMap(LoadMap(handler)), &call_handler);
-    HandleLoadICProtoHandlerCase(p, handler, &var_holder, &var_smi_handler,
-                                 &if_smi_handler, miss, exit_point, false,
-                                 ic_mode);
+    HandleLoadICProtoHandler(p, handler, &var_holder, &var_smi_handler,
+                             &if_smi_handler, miss, exit_point, false, ic_mode);
   }
 
   BIND(&call_handler);
@@ -539,7 +563,115 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   exit_point->Return(AllocateHeapNumberWithValue(var_double_value.value()));
 }
 
-void AccessorAssembler::HandleLoadICProtoHandlerCase(
+// Performs actions common to both load and store handlers:
+// 1. Checks prototype validity cell.
+// 2. If |on_code_handler| is provided, then it checks if the sub handler is
+//    a smi or code and if it's a code then it calls |on_code_handler| to
+//    generate a code that handles Code handlers.
+//    If |on_code_handler| is not provided, then only smi sub handler are
+//    expected.
+// 3. Does access check on receiver if ICHandler::DoAccessCheckOnReceiverBits
+//    bit is set in the smi handler.
+// 4. Does dictionary lookup on receiver if ICHandler::LookupOnReceiverBits bit
+//    is set in the smi handler. If |on_found_on_receiver| is provided then
+//    it calls it to generate a code that handles the "found on receiver case"
+//    or just misses if the |on_found_on_receiver| is not provided.
+// 5. Falls through in a case of a smi handler which is returned from this
+//    function (tagged!).
+template <typename ICHandler, typename ICParameters>
+Node* AccessorAssembler::HandleProtoHandler(
+    const ICParameters* p, Node* handler, const OnCodeHandler& on_code_handler,
+    const OnFoundOnReceiver& on_found_on_receiver, Label* miss,
+    ICMode ic_mode) {
+  //
+  // Check prototype validity cell.
+  //
+  {
+    Label done(this);
+    Node* validity_cell =
+        LoadObjectField(handler, ICHandler::kValidityCellOffset);
+    GotoIf(WordEqual(validity_cell, SmiConstant(0)), &done);
+    Node* cell_value = LoadObjectField(validity_cell, Cell::kValueOffset);
+    GotoIf(WordNotEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)),
+           miss);
+    Goto(&done);
+    BIND(&done);
+  }
+
+  //
+  // Check smi handler bits.
+  //
+  {
+    Node* smi_or_code_handler =
+        LoadObjectField(handler, ICHandler::kSmiHandlerOffset);
+    if (on_code_handler) {
+      Label if_smi_handler(this);
+      GotoIf(TaggedIsSmi(smi_or_code_handler), &if_smi_handler);
+
+      CSA_ASSERT(this, IsCodeMap(LoadMap(smi_or_code_handler)));
+      on_code_handler(smi_or_code_handler);
+
+      BIND(&if_smi_handler);
+    } else {
+      CSA_ASSERT(this, TaggedIsSmi(smi_or_code_handler));
+    }
+    Node* handler_flags = SmiUntag(smi_or_code_handler);
+
+    Label done(this), if_do_access_check(this), if_lookup_on_receiver(this);
+    int mask = ICHandler::LookupOnReceiverBits::kMask |
+               ICHandler::DoAccessCheckOnReceiverBits::kMask;
+    GotoIf(IsClearWord(handler_flags, mask), &done);
+    // Only one of the bits can be set at a time.
+    CSA_ASSERT(this, WordNotEqual(WordAnd(handler_flags, IntPtrConstant(mask)),
+                                  IntPtrConstant(mask)));
+    if (ic_mode == ICMode::kGlobalIC) {
+      Goto(&if_do_access_check);
+    } else {
+      DCHECK_EQ(ICMode::kNonGlobalIC, ic_mode);
+      Branch(IsSetWord<LoadHandler::DoAccessCheckOnReceiverBits>(handler_flags),
+             &if_do_access_check, &if_lookup_on_receiver);
+    }
+
+    BIND(&if_do_access_check);
+    {
+      Node* data2 = LoadHandlerDataField(handler, 2);
+      Node* expected_native_context = LoadWeakCellValue(data2, miss);
+      EmitAccessCheck(expected_native_context, p->context, p->receiver, &done,
+                      miss);
+    }
+
+    if (ic_mode == ICMode::kNonGlobalIC) {
+      // Dictionary lookup on receiver is not necessary for Load/StoreGlobalIC
+      // because prototype validity cell check already guards modifications of
+      // the global object.
+      BIND(&if_lookup_on_receiver);
+      {
+        DCHECK_EQ(ICMode::kNonGlobalIC, ic_mode);
+        CSA_ASSERT(this, Word32BinaryNot(HasInstanceType(
+                             p->receiver, JS_GLOBAL_OBJECT_TYPE)));
+
+        Node* properties = LoadSlowProperties(p->receiver);
+        VARIABLE(var_name_index, MachineType::PointerRepresentation());
+        Label found(this, &var_name_index);
+        NameDictionaryLookup<NameDictionary>(properties, p->name, &found,
+                                             &var_name_index, &done);
+        BIND(&found);
+        {
+          if (on_found_on_receiver) {
+            on_found_on_receiver(properties, var_name_index.value());
+          } else {
+            Goto(miss);
+          }
+        }
+      }
+    }
+
+    BIND(&done);
+    return smi_or_code_handler;
+  }
+}
+
+void AccessorAssembler::HandleLoadICProtoHandler(
     const LoadICParameters* p, Node* handler, Variable* var_holder,
     Variable* var_smi_handler, Label* if_smi_handler, Label* miss,
     ExitPoint* exit_point, bool throw_reference_error_if_nonexistent,
@@ -547,74 +679,24 @@ void AccessorAssembler::HandleLoadICProtoHandlerCase(
   DCHECK_EQ(MachineRepresentation::kTagged, var_holder->rep());
   DCHECK_EQ(MachineRepresentation::kTagged, var_smi_handler->rep());
 
-  Label validity_cell_check_done(this);
-  Node* validity_cell =
-      LoadObjectField(handler, LoadHandler::kValidityCellOffset);
-  GotoIf(WordEqual(validity_cell, IntPtrConstant(0)),
-         &validity_cell_check_done);
-  Node* cell_value = LoadObjectField(validity_cell, Cell::kValueOffset);
-  GotoIf(WordNotEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)),
-         miss);
-  Goto(&validity_cell_check_done);
-
-  BIND(&validity_cell_check_done);
-  Node* smi_handler = LoadObjectField(handler, LoadHandler::kSmiHandlerOffset);
-  CSA_ASSERT(this, TaggedIsSmi(smi_handler));
-  Node* handler_flags = SmiUntag(smi_handler);
-
-  Label check_prototypes(this), if_do_access_check(this),
-      if_lookup_on_receiver(this);
-  int mask = LoadHandler::LookupOnReceiverBits::kMask |
-             LoadHandler::DoAccessCheckOnReceiverBits::kMask;
-  GotoIf(IsClearWord(handler_flags, mask), &check_prototypes);
-  // Only one of the bits can be set at a time.
-  CSA_ASSERT(this, WordNotEqual(WordAnd(handler_flags, IntPtrConstant(mask)),
-                                IntPtrConstant(mask)));
-  if (ic_mode == ICMode::kGlobalIC) {
-    Goto(&if_do_access_check);
-  } else {
-    DCHECK_EQ(ICMode::kNonGlobalIC, ic_mode);
-    Branch(IsSetWord<LoadHandler::DoAccessCheckOnReceiverBits>(handler_flags),
-           &if_do_access_check, &if_lookup_on_receiver);
-  }
-
-  BIND(&if_do_access_check);
-  {
-    Node* data2 = LoadObjectField(handler, LoadHandler::kData2Offset);
-    Node* expected_native_context = LoadWeakCellValue(data2, miss);
-    EmitAccessCheck(expected_native_context, p->context, p->receiver,
-                    &check_prototypes, miss);
-  }
-
-  if (ic_mode == ICMode::kNonGlobalIC) {
-    // Lookups on receiver are not necessary for LoadGlobalIC.
-    BIND(&if_lookup_on_receiver);
-    {
-      DCHECK_EQ(ICMode::kNonGlobalIC, ic_mode);
-      CSA_ASSERT(this, Word32BinaryNot(HasInstanceType(p->receiver,
-                                                       JS_GLOBAL_OBJECT_TYPE)));
-
-      Node* properties = LoadSlowProperties(p->receiver);
-      VARIABLE(var_name_index, MachineType::PointerRepresentation());
-      Label found(this, &var_name_index);
-      NameDictionaryLookup<NameDictionary>(properties, p->name, &found,
-                                           &var_name_index, &check_prototypes);
-      BIND(&found);
-      {
+  Node* smi_handler = HandleProtoHandler<LoadHandler>(
+      p, handler,
+      // Code sub-handlers are not expected in LoadICs, so no |on_code_handler|.
+      nullptr,
+      // on_found_on_receiver
+      [=](Node* properties, Node* name_index) {
         VARIABLE(var_details, MachineRepresentation::kWord32);
         VARIABLE(var_value, MachineRepresentation::kTagged);
-        LoadPropertyFromNameDictionary(properties, var_name_index.value(),
-                                       &var_details, &var_value);
+        LoadPropertyFromNameDictionary(properties, name_index, &var_details,
+                                       &var_value);
         Node* value =
             CallGetterIfAccessor(var_value.value(), var_details.value(),
                                  p->context, p->receiver, miss);
         exit_point->Return(value);
-      }
-    }
-  }
+      },
+      miss, ic_mode);
 
-  BIND(&check_prototypes);
-  Node* maybe_holder_cell = LoadObjectField(handler, LoadHandler::kData1Offset);
+  Node* maybe_holder_cell = LoadHandlerDataField(handler, 1);
 
   Label load_from_cached_holder(this), done(this);
 
@@ -644,8 +726,10 @@ void AccessorAssembler::HandleLoadICProtoHandlerCase(
   }
 
   BIND(&done);
-  var_smi_handler->Bind(smi_handler);
-  Goto(if_smi_handler);
+  {
+    var_smi_handler->Bind(smi_handler);
+    Goto(if_smi_handler);
+  }
 }
 
 void AccessorAssembler::EmitAccessCheck(Node* expected_native_context,
@@ -679,7 +763,7 @@ void AccessorAssembler::HandleLoadGlobalICHandlerCase(
   VARIABLE(var_smi_handler, MachineRepresentation::kTagged);
   Label if_smi_handler(this);
 
-  HandleLoadICProtoHandlerCase(
+  HandleLoadICProtoHandler(
       &p, handler, &var_holder, &var_smi_handler, &if_smi_handler, miss,
       exit_point, throw_reference_error_if_nonexistent, ICMode::kGlobalIC);
   BIND(&if_smi_handler);
@@ -711,7 +795,7 @@ void AccessorAssembler::HandleStoreICNativeDataProperty(
 }
 
 void AccessorAssembler::HandleStoreICHandlerCase(
-    const StoreICParameters* p, Node* handler, Label* miss,
+    const StoreICParameters* p, Node* handler, Label* miss, ICMode ic_mode,
     ElementSupport support_elements) {
   Label if_smi_handler(this), if_nonsmi_handler(this);
   Label if_proto_handler(this), if_element_handler(this), call_handler(this),
@@ -804,7 +888,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   }
 
   BIND(&if_proto_handler);
-  HandleStoreICProtoHandler(p, handler, miss, support_elements);
+  HandleStoreICProtoHandler(p, handler, miss, ic_mode, support_elements);
 
   // |handler| is a heap object. Must be code, call it.
   BIND(&call_handler);
@@ -856,48 +940,47 @@ void AccessorAssembler::HandleStoreAccessor(const StoreICParameters* p,
 }
 
 void AccessorAssembler::HandleStoreICProtoHandler(
-    const StoreICParameters* p, Node* handler, Label* miss,
+    const StoreICParameters* p, Node* handler, Label* miss, ICMode ic_mode,
     ElementSupport support_elements) {
   Comment("HandleStoreICProtoHandler");
 
-  Label validity_cell_check_done(this);
-  Node* validity_cell =
-      LoadObjectField(handler, StoreHandler::kValidityCellOffset);
-  GotoIf(WordEqual(validity_cell, IntPtrConstant(0)),
-         &validity_cell_check_done);
-  Node* cell_value = LoadObjectField(validity_cell, Cell::kValueOffset);
-  GotoIf(WordNotEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)),
-         miss);
-  Goto(&validity_cell_check_done);
-
-  BIND(&validity_cell_check_done);
-  Node* smi_or_code = LoadObjectField(handler, StoreHandler::kSmiHandlerOffset);
-
   Label do_store(this);
-  GotoIfNot(TaggedIsSmi(smi_or_code), &do_store);
-
-  Label if_do_access_check(this);
-  {
-    Node* handler_flags = SmiUntag(smi_or_code);
-    Branch(IsSetWord<StoreHandler::DoAccessCheckOnReceiverBits>(handler_flags),
-           &if_do_access_check, &do_store);
+  OnCodeHandler on_code_handler;
+  if (support_elements == kSupportElements) {
+    // Code sub-handlers are expected in KeyedStoreICs, but at this point
+    // it's not yet clear if we are dealing with normal element store or
+    // transitioning element store, so we just proceed handler processing.
+    on_code_handler = [=, &do_store](Node* code) { Goto(&do_store); };
   }
-  BIND(&if_do_access_check);
-  {
-    Node* data2 = LoadObjectField(handler, StoreHandler::kData2Offset);
-    Node* expected_native_context = LoadWeakCellValue(data2, miss);
 
-    EmitAccessCheck(expected_native_context, p->context, p->receiver, &do_store,
-                    miss);
-  }
+  Node* smi_or_code = HandleProtoHandler<StoreHandler>(
+      p, handler,
+      // on_code_handler,
+      [=, &do_store](Node* code) { Goto(&do_store); },
+      // on_found_on_receiver
+      [=](Node* properties, Node* name_index) {
+        // TODO(ishell): combine with |found| case inside |if_store_normal|.
+        Node* details =
+            LoadDetailsByKeyIndex<NameDictionary>(properties, name_index);
+        // Check that the property is a writable data property (no accessor).
+        const int kTypeAndReadOnlyMask =
+            PropertyDetails::KindField::kMask |
+            PropertyDetails::kAttributesReadOnlyMask;
+        STATIC_ASSERT(kData == 0);
+        GotoIf(IsSetWord32(details, kTypeAndReadOnlyMask), miss);
+
+        StoreValueByKeyIndex<NameDictionary>(properties, name_index, p->value);
+        Return(p->value);
+      },
+      miss, ic_mode);
+  Goto(&do_store);
 
   VARIABLE(var_transition_map_or_holder, MachineRepresentation::kTagged);
   Label if_transition_map(this), if_holder_object(this);
 
   BIND(&do_store);
   {
-    Node* maybe_transition_cell =
-        LoadObjectField(handler, StoreHandler::kData1Offset);
+    Node* maybe_transition_cell = LoadHandlerDataField(handler, 1);
     var_transition_map_or_holder.Bind(maybe_transition_cell);
 
     Label unwrap_cell(this);
@@ -2547,7 +2630,8 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   BIND(&if_handler);
   {
     Comment("StoreIC_if_handler");
-    HandleStoreICHandlerCase(p, var_handler.value(), &miss);
+    HandleStoreICHandlerCase(p, var_handler.value(), &miss,
+                             ICMode::kNonGlobalIC);
   }
 
   BIND(&try_polymorphic);
@@ -2613,7 +2697,7 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     p.receiver =
         LoadContextElement(native_context, Context::GLOBAL_PROXY_INDEX);
 
-    HandleStoreICHandlerCase(&p, handler, &miss);
+    HandleStoreICHandlerCase(&p, handler, &miss, ICMode::kGlobalIC);
   }
 
   BIND(&miss);
@@ -2707,7 +2791,8 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     BIND(&if_handler);
     {
       Comment("KeyedStoreIC_if_handler");
-      HandleStoreICHandlerCase(p, var_handler.value(), &miss, kSupportElements);
+      HandleStoreICHandlerCase(p, var_handler.value(), &miss,
+                               ICMode::kNonGlobalIC, kSupportElements);
     }
 
     BIND(&try_polymorphic);
