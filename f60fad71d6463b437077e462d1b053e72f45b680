@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "43ef996d_3696580c",
+        "filename": "test/inspector/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-11T20:18:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t use source for anything else, just like in the intl suite.",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "f60fad71d6463b437077e462d1b053e72f45b680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbac0e43_212fefe9",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 2
