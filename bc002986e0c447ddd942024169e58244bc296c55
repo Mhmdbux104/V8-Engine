@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "50fcf620_5ac6d4d9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Am I right in saying this constructor will go away with your next CL which refactors YieldStar to save the iterator next value? If so could you add a TODO to this effect please.",
+      "range": {
+        "startLine": 840,
+        "startChar": 2,
+        "endLine": 840,
+        "endChar": 16
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da028a36_bbaeb8da",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Could you DCHECK none of the registers are invalid",
+      "range": {
+        "startLine": 845,
+        "startChar": 69,
+        "endLine": 845,
+        "endChar": 70
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb3f9ef7_f95dca53",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -13,6 +59,346 @@
       "writtenOn": "2017-12-07T15:26:50Z",
       "side": 1,
       "message": "All of the actual codegen is now done in BytecodeGenerator, though I still have this wrapper for some reason. I might consider decoupling the BytecodeGenerator versions from IteratorRecord, and have the wrappers expand to `generator-\u003eBuildIteratorNext(object(), next(), type());` or something.",
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067dfcac_f1a2c78d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand the reason  this wrapper is still necessary - could you just inline BuildIteratorNext(iterator_record) in the one callsite and remove this please.",
+      "parentUuid": "cb3f9ef7_f95dca53",
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e5e789_4e96e88f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Could we call this FirstSpreadOrEndValue or similar to make it clear it is the last value if there are no spreads",
+      "range": {
+        "startLine": 2330,
+        "startChar": 23,
+        "endLine": 2330,
+        "endChar": 34
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c0ef78_92a31257",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "following - also fullstop at end of comments.",
+      "range": {
+        "startLine": 2345,
+        "startChar": 41,
+        "endLine": 2345,
+        "endChar": 51
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627a0949_acbf7082",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Please don\u0027t allocate RegisterList\u0027s directly - they should be allocated via the register_allocator. Don\u0027t try to overlap a reglist with another set of registers, just move registers where they are needed (and the register optimizer should hopefully optimize away any unecessary moves).\n\nAlso, could you just allocate args where they are needed (inside the for-loop branches or in BuildArrayLiteralSpread) within a RegisterAllocationScope to deallocate on each iteration.",
+      "range": {
+        "startLine": 2346,
+        "startChar": 2,
+        "endLine": 2348,
+        "endChar": 40
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d706d6ca_51676569",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Rather than over-complicate this case (which should be unusual I would expect) let\u0027s just allocate new slot each time we do ++array.length in the code below.",
+      "range": {
+        "startLine": 2349,
+        "startChar": 2,
+        "endLine": 2351,
+        "endChar": 26
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb54d3c_18c0c14e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "As above, let\u0027s not pass append_args in but instead just pass literal as a register",
+      "range": {
+        "startLine": 2385,
+        "startChar": 2,
+        "endLine": 2385,
+        "endChar": 45
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab137f7d_c37313ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Can we remove this for now - it sounds like the previous statement position being here was only a side-effect of the fact it was desugered as a for loop / do expression. I\u0027d rather we add this explicitly if we decide we need it (or if there are debugger tests that break without it).",
+      "range": {
+        "startLine": 2389,
+        "startChar": 2,
+        "endLine": 2389,
+        "endChar": 68
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c28ee2_fd38bbcd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Can we write this in non-spec language (i.e., something like \"Get the next value from the iterator by ...).",
+      "range": {
+        "startLine": 2394,
+        "startChar": 5,
+        "endLine": 2394,
+        "endChar": 53
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5034aace_16095082",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4092,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Can we keep this as BuildGetIterator and call the one below BuildGetIteratorRecord",
+      "range": {
+        "startLine": 4092,
+        "startChar": 24,
+        "endLine": 4092,
+        "endChar": 41
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0cdbf50_7f2ca386",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "As above - BuildGetIteratorRecord. Also could you add a comment that the IteratorRecord is only valid while the current register_allocation_scope is alive.",
+      "range": {
+        "startLine": 4158,
+        "startChar": 53,
+        "endLine": 4158,
+        "endChar": 69
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8ed4a7_4dbe07d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4174,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "nit - just check this in the IteratorRecord constructor",
+      "range": {
+        "startLine": 4174,
+        "startChar": 2,
+        "endLine": 4174,
+        "endChar": 39
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4672d741_1c36f343",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "nit - alphabetical order",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02791e4_6108f7e8",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "Please remove the default here",
+      "range": {
+        "startLine": 154,
+        "startChar": 42,
+        "endLine": 154,
+        "endChar": 66
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fcbf5f3_737324fd",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 156,
+        "startChar": 51,
+        "endLine": 156,
+        "endChar": 75
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e210a2b2_31a29e2f",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-11T13:35:32Z",
+      "side": 1,
+      "message": "I don\u0027t like default parameters unless it\u0027s super obvious what the default values represent and when it should be overridden. In this case the \"value\" is never set to anything other than the default right now, so please remove the argument for now and we can decide if a default argument is the right move when it needs to be added back.",
+      "range": {
+        "startLine": 158,
+        "startChar": 25,
+        "endLine": 158,
+        "endChar": 67
+      },
       "revId": "bc002986e0c447ddd942024169e58244bc296c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
