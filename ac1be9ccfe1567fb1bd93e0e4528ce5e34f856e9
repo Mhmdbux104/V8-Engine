@@ -16,6 +16,24 @@
       "revId": "ac1be9ccfe1567fb1bd93e0e4528ce5e34f856e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e429379_582da4f6",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-11T12:06:48Z",
+      "side": 1,
+      "message": "How do we compute the enum value from the arguments then? If-cascade / switch-cascade?\nOr would you define the enum values such that they match this computation, and then just cast the result of this computation to the enum?",
+      "parentUuid": "7eb023f0_64df9fc8",
+      "revId": "ac1be9ccfe1567fb1bd93e0e4528ce5e34f856e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
