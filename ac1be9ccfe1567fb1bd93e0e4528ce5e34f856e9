@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eb023f0_64df9fc8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-11T09:04:01Z",
+      "side": 1,
+      "message": "This is a neat mechanism, cool use of constexpr. However, I wonder if it might be simpler to simply define an enum for this purpose? Especially considering we have the actual memtype at the call site.",
+      "revId": "ac1be9ccfe1567fb1bd93e0e4528ce5e34f856e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
