@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10a74f8a_11826eaf",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-11T15:16:21Z",
+      "side": 1,
+      "message": "There is still a \u0027+ 2\u0027 here. That\u0027s why asan fails.\nAs noted above, the \u0027+ 2\u0027 can probably be completely removed.",
+      "range": {
+        "startLine": 739,
+        "startChar": 57,
+        "endLine": 739,
+        "endChar": 61
+      },
+      "revId": "801a069d081d9474fcc8f35574647cf7ab5671f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

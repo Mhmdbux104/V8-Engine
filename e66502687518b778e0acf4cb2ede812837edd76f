@@ -248,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "59bf6cbc_e212f21c",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-11T15:16:21Z",
+      "side": 1,
+      "message": "Now that I look at it again, it seems that the \u0027+ 2\u0027 was never needed. Originally, Enrico wanted to store the Nodes for mem_start and mem_size in the \u0027locals\u0027 section of the SsaEnv. But then, he added mem_start and mem_size fields explicitly. So the last two slots were probably always dead.\nSo now the \u0027+ 1\u0027 should also not be needed, or did I miss something?",
+      "parentUuid": "f969463b_59ad2a19",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "e66502687518b778e0acf4cb2ede812837edd76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84f421a7_ccbcb310",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 2
