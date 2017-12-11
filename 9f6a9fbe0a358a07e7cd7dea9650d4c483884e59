@@ -22,6 +22,30 @@
       "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d455fba_94da1773",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5518,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:17:35Z",
+      "side": 1,
+      "message": "Let\u0027s say we have a big gap and we get 60% and 120% one after another. With \"\u003c\" I will fuzz over (0; 60] so no matter what I get I will cause early marking. With min(100, x) I will fuzz over (0; 100] but values in (60; 100] won\u0027t make any impact.",
+      "parentUuid": "da1521c1_af1a478a",
+      "range": {
+        "startLine": 5518,
+        "startChar": 28,
+        "endLine": 5518,
+        "endChar": 29
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
