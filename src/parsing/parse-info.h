@@ -86,6 +86,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
                 set_block_coverage_enabled)
   FLAG_ACCESSOR(kOnBackgroundThread, on_background_thread,
                 set_on_background_thread)
+  FLAG_ACCESSOR(kWrapped, is_wrapped, set_wrapped)
 #undef FLAG_ACCESSOR
 
   void set_parse_restriction(ParseRestriction restriction) {
@@ -263,6 +264,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kIsAsmWasmBroken = 1 << 12,
     kRequiresInstanceFieldsInitializer = 1 << 13,
     kOnBackgroundThread = 1 << 14,
+    kWrapped = 1 << 15,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------
