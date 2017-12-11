@@ -105,7 +105,7 @@ class WebkitTestSuite(testsuite.TestSuite):
     incremental marking output."""
     if not string: return True
     return (string.startswith("==") or string.startswith("**") or
-            string.startswith("ANDROID") or "[IncrementalMarking]" in string or
+            string.startswith("ANDROID") or "###" in string or
             # FIXME(machenbach): The test driver shouldn't try to use slow
             # asserts if they weren't compiled. This fails in optdebug=2.
             string == "Warning: unknown flag --enable-slow-asserts." or
