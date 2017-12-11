@@ -846,10 +846,11 @@ Address CompileLazy(Isolate* isolate) {
     // information here to patch all export tables.
     for (int idx = 0, end = exp_deopt_data->length(); idx < end; idx += 2) {
       if (exp_deopt_data->get(idx)->IsUndefined(isolate)) break;
-      FixedArray* exp_table = FixedArray::cast(exp_deopt_data->get(idx));
       int exp_index = Smi::ToInt(exp_deopt_data->get(idx + 1));
       Handle<Foreign> foreign_holder = isolate->factory()->NewForeign(
           result->instructions().start(), TENURED);
+      Handle<FixedArray> exp_table =
+          handle(FixedArray::cast(exp_deopt_data->get(idx)));
       exp_table->set(exp_index, *foreign_holder);
     }
     // TODO(6792): No longer needed once WebAssembly code is off heap.
