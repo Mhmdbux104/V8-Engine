@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "113b54a5_88133b15",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-11T10:33:08Z",
+      "side": 1,
+      "message": "I see, other array builtins are only inlined for packed elements kinds.. Interesting.",
+      "revId": "f07dba4f689963195e0d12185dddedfdf602414d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
