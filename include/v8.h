@@ -6508,6 +6508,8 @@ class V8_EXPORT HeapStatistics {
   size_t heap_size_limit() { return heap_size_limit_; }
   size_t malloced_memory() { return malloced_memory_; }
   size_t peak_malloced_memory() { return peak_malloced_memory_; }
+  size_t number_of_native_contexts() { return number_of_native_contexts_; }
+  size_t number_of_detached_contexts() { return number_of_detached_contexts_; }
 
   /**
    * Returns a 0/1 boolean, which signifies whether the V8 overwrite heap
@@ -6524,6 +6526,8 @@ class V8_EXPORT HeapStatistics {
   size_t heap_size_limit_;
   size_t malloced_memory_;
   size_t peak_malloced_memory_;
+  size_t number_of_native_contexts_;
+  size_t number_of_detached_contexts_;
   bool does_zap_garbage_;
 
   friend class V8;
