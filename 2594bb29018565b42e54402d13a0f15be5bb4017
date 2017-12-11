@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "409d0c0c_029f9e31",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "My idea was to keep base class as the owner of user_flags and variant and leave _copy() to be implemented by subclasses, so that subclass doesn\u0027t need to worry about these two fields. That\u0027s why I assign it in create_variant().\n\nBut there is a one problem, I add new flags to copy.user_flags and I should copy user_flags from original test and then add new flags instead.",
+      "parentUuid": "4acab561_a60f0af3",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "2594bb29018565b42e54402d13a0f15be5bb4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a11a2df4_8f6ccf07",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 12

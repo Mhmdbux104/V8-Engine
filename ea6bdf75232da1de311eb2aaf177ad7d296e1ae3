@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7879426_4cd2af89",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "61469d8c_7de14f13",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4039916_1f7e147f",
         "filename": "test/cctest/testcfg.py",
         "patchSetId": 24
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ed4c0665_f371a01d",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "c4039916_1f7e147f",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd83aeaa_d2d1ddb4",
         "filename": "test/cctest/testcfg.py",
         "patchSetId": 24
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-08T15:00:08Z",
       "side": 1,
       "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27b6169_7c68d57c",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "bd83aeaa_d2d1ddb4",
       "range": {
         "startLine": 54,
         "startChar": 12,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b24b925a_3f59500c",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "44c62d0f_384f78c3",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4681681b_7af1ff6a",
         "filename": "test/mjsunit/testcfg.py",
         "patchSetId": 24
@@ -105,6 +201,30 @@
       "writtenOn": "2017-12-08T15:00:08Z",
       "side": 1,
       "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cfe46a7_fb194544",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "4681681b_7af1ff6a",
       "range": {
         "startLine": 97,
         "startChar": 4,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "8003ddb3_7f70443d",
+        "filename": "test/mkgrokdump/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "419747ec_734f22cc",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a316899_ffcc6b33",
         "filename": "test/preparser/testcfg.py",
         "patchSetId": 24
@@ -151,6 +295,30 @@
       "writtenOn": "2017-12-08T15:00:08Z",
       "side": 1,
       "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909f9648_e8400d3f",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "6a316899_ffcc6b33",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "8c06ff8e_7baf4b41",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819551",
+      "parentUuid": "babf0a97_e872fb5c",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08c700cf_5ec73d02",
         "filename": "test/unittests/testcfg.py",
         "patchSetId": 24
@@ -197,6 +389,30 @@
       "writtenOn": "2017-12-08T15:00:08Z",
       "side": 1,
       "message": "nit: extract creating this testcfg.py to separate CL",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3416485e_fb6cd9bf",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done.\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819253",
+      "parentUuid": "08c700cf_5ec73d02",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "cc097f58_c560b2c0",
+        "filename": "tools/testrunner/deopt_fuzzer.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e960d5ee_65037ed7",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 44
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9b89a90_0ffa2120",
         "filename": "tools/testrunner/gc_fuzzer.py",
         "patchSetId": 24
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "3f8184d9_b6ffcd91",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b89a90_0ffa2120",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 44
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3133e281_6d12c0e7",
         "filename": "tools/testrunner/local/execution.py",
         "patchSetId": 24
@@ -266,6 +530,30 @@
       "writtenOn": "2017-12-08T15:00:08Z",
       "side": 1,
       "message": "nit: extract to separate CL",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a169d4c_3b33fcb4",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done\nhttps://chromium-review.googlesource.com/c/v8/v8/+/819550",
+      "parentUuid": "3133e281_6d12c0e7",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "e2ce26ae_740a3448",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673d5b94_87e6bf36",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7f5c430_84f8a28e",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 24
@@ -321,6 +633,30 @@
       "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb1f773_2b7e8940",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f5c430_84f8a28e",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "ea6bdf75232da1de311eb2aaf177ad7d296e1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

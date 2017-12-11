@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcb4e52c_9ec19439",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "627bef4c_53807650",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43ecf341_5d742129",
         "filename": "test/mozilla/testcfg.py",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "25815b5f_64ef705e",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ecf341_5d742129",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84914f21_316769ad",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d125d77b_55900c6b",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84914f21_316769ad",
+      "range": {
+        "startLine": 111,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 24
+      },
+      "revId": "9866d55410aa55b891b0ba9c9ca899860fc3b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

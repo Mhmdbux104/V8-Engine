@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "097e4c32_1f9a870b",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3610283c_105a7c7b",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 23
+      },
+      "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caae7faa_c8dff90d",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3e5c0ef9_7d249b66",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caae7faa_c8dff90d",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 13
+      },
+      "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c631322_e43497a2",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be92419b_69ea86a5",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T20:35:53Z",
+      "side": 1,
+      "message": "Fixed in some later iteration.",
+      "parentUuid": "2c631322_e43497a2",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "09bdb314defe789de376daad8332a9d16fe4dd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
