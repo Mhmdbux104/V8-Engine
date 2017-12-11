@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d129fd_c3605cda",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-11T20:36:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this can do something weird like return the_hole_value or something, but I hope not!\n\nThis could be deleted, but I\u0027m torn:\nWe sort of let people customize the error message with the constructor field, but it\u0027s unclear if that\u0027s better than using the constructor that actually created the object, as far as the Map is concerned. Maybe it would be better to just use Map::GetConstructor() rather than the data property load (and, if the actual receiver is a JSProxy, maybe do something like \u0027#Proxy\u003ctarget-ctor\u003e\u0027 or something, since we won\u0027t get a data property for Proxies anyhow)\n\nbut this is a pretty minor point.",
+      "revId": "3609d6c5e0e829b370c509d32fdeb7ecb9ea6aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
