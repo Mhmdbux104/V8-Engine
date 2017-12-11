@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec6afd3_86ab90f9",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-11T17:13:21Z",
+      "side": 1,
+      "message": "Hm, we could also get rid of env_count now.",
+      "revId": "cca3150de9cdf69d298669cc758a5ad09761814b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
