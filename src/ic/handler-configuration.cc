@@ -21,14 +21,16 @@ Handle<Smi> SetBitFieldValue(Isolate* isolate, Handle<Smi> smi_handler,
   return handle(Smi::FromInt(config), isolate);
 }
 
-template <typename ICHandler, bool fill_array = true>
-int InitPrototypeChecks(Isolate* isolate, Handle<Map> receiver_map,
-                        Handle<JSReceiver> holder, Handle<Name> name,
-                        Handle<ICHandler> handler,
-                        Handle<Smi>* smi_handler = nullptr) {
-  if (!holder.is_null() && holder->map() == *receiver_map) return 0;
-
+template <typename ICHandler, bool fill_handler = true>
+int InitPrototypeChecksImpl(Isolate* isolate, Handle<ICHandler> handler,
+                            Handle<Smi>* smi_handler, Handle<Map> receiver_map,
+                            Handle<JSReceiver> holder, Handle<Object> data1,
+                            MaybeHandle<Object> maybe_data2) {
   int checks_count = 0;
+  if (!holder.is_null() && holder->map() == *receiver_map) {
+    // Holder-is-receiver case itselt does not add entries unless there are
+    // optional data2 value provided.
+  }
   if (receiver_map->IsPrimitiveMap() || receiver_map->IsJSGlobalProxyMap()) {
     // The validity cell check for primitive and global proxy receivers does
     // not guarantee that certain native context ever had access to other
@@ -36,7 +38,7 @@ int InitPrototypeChecks(Isolate* isolate, Handle<Map> receiver_map,
     // be used in other native context through the megamorphic stub cache.
     // So we record the original native context to which this handler
     // corresponds.
-    if (fill_array) {
+    if (fill_handler) {
       Handle<Context> native_context = isolate->native_context();
       handler->set_data2(native_context->self_weak_cell());
     } else {
@@ -47,11 +49,28 @@ int InitPrototypeChecks(Isolate* isolate, Handle<Map> receiver_map,
     checks_count++;
   } else if (receiver_map->is_dictionary_map() &&
              !receiver_map->IsJSGlobalObjectMap()) {
-    if (!fill_array) {
+    if (!fill_handler) {
       // Enable lookup on receiver.
       typedef typename ICHandler::LookupOnReceiverBits Bit;
       *smi_handler = SetBitFieldValue<Bit>(isolate, *smi_handler, true);
     }
+  }
+  if (fill_handler) {
+    handler->set_data1(*data1);
+  }
+  Handle<Object> data2;
+  if (maybe_data2.ToHandle(&data2)) {
+    if (fill_handler) {
+      // This value will go either to data2 or data3 slot depending on whether
+      // data2 slot is already occupied by native context.
+      if (checks_count == 0) {
+        handler->set_data2(*data2);
+      } else {
+        DCHECK_EQ(1, checks_count);
+        handler->set_data3(*data2);
+      }
+    }
+    checks_count++;
   }
   return checks_count;
 }
@@ -63,12 +82,23 @@ int InitPrototypeChecks(Isolate* isolate, Handle<Map> receiver_map,
 // Returns -1 if the handler has to be compiled or the number of prototype
 // checks otherwise.
 template <typename ICHandler>
-int GetPrototypeCheckCount(Isolate* isolate, Handle<Map> receiver_map,
-                           Handle<JSReceiver> holder, Handle<Name> name,
-                           Handle<Smi>* smi_handler) {
+int GetPrototypeCheckCount(
+    Isolate* isolate, Handle<Smi>* smi_handler, Handle<Map> receiver_map,
+    Handle<JSReceiver> holder, Handle<Object> data1,
+    MaybeHandle<Object> maybe_data2 = MaybeHandle<Object>()) {
   DCHECK_NOT_NULL(smi_handler);
-  return InitPrototypeChecks<ICHandler, false>(
-      isolate, receiver_map, holder, name, Handle<ICHandler>(), smi_handler);
+  return InitPrototypeChecksImpl<ICHandler, false>(isolate, Handle<ICHandler>(),
+                                                   smi_handler, receiver_map,
+                                                   holder, data1, maybe_data2);
+}
+
+template <typename ICHandler>
+void InitPrototypeChecks(
+    Isolate* isolate, Handle<ICHandler> handler, Handle<Map> receiver_map,
+    Handle<JSReceiver> holder, Handle<Object> data1,
+    MaybeHandle<Object> maybe_data2 = MaybeHandle<Object>()) {
+  InitPrototypeChecksImpl<ICHandler, true>(
+      isolate, handler, nullptr, receiver_map, holder, data1, maybe_data2);
 }
 
 }  // namespace
@@ -77,28 +107,28 @@ int GetPrototypeCheckCount(Isolate* isolate, Handle<Map> receiver_map,
 Handle<Object> LoadHandler::LoadFromPrototype(Isolate* isolate,
                                               Handle<Map> receiver_map,
                                               Handle<JSReceiver> holder,
-                                              Handle<Name> name,
                                               Handle<Smi> smi_handler,
-                                              MaybeHandle<Object> maybe_data) {
+                                              MaybeHandle<Object> maybe_data1,
+                                              MaybeHandle<Object> maybe_data2) {
+  Handle<Object> data1;
+  if (!maybe_data1.ToHandle(&data1)) {
+    data1 = Map::GetOrCreatePrototypeWeakCell(holder, isolate);
+  }
+
   int checks_count = GetPrototypeCheckCount<LoadHandler>(
-      isolate, receiver_map, holder, name, &smi_handler);
+      isolate, &smi_handler, receiver_map, holder, data1, maybe_data2);
 
   Handle<Cell> validity_cell =
       Map::GetOrCreatePrototypeChainValidityCell(receiver_map, isolate);
   DCHECK(!validity_cell.is_null());
-
-  Handle<Object> data;
-  if (!maybe_data.ToHandle(&data)) {
-    data = Map::GetOrCreatePrototypeWeakCell(holder, isolate);
-  }
 
   int data_count = 1 + checks_count;
   Handle<LoadHandler> handler = isolate->factory()->NewLoadHandler(data_count);
 
   handler->set_smi_handler(*smi_handler);
   handler->set_validity_cell(*validity_cell);
-  handler->set_data1(*data);
-  InitPrototypeChecks(isolate, receiver_map, holder, name, handler);
+  InitPrototypeChecks(isolate, handler, receiver_map, holder, data1,
+                      maybe_data2);
   return handler;
 }
 
@@ -106,11 +136,11 @@ Handle<Object> LoadHandler::LoadFromPrototype(Isolate* isolate,
 Handle<Object> LoadHandler::LoadFullChain(Isolate* isolate,
                                           Handle<Map> receiver_map,
                                           Handle<Object> holder,
-                                          Handle<Name> name,
                                           Handle<Smi> smi_handler) {
-  Handle<JSReceiver> end;  // null handle
+  Handle<JSReceiver> end;  // null handle, means full prototype chain lookup.
+  Handle<Object> data1 = holder;
   int checks_count = GetPrototypeCheckCount<LoadHandler>(
-      isolate, receiver_map, end, name, &smi_handler);
+      isolate, &smi_handler, receiver_map, end, data1);
 
   Handle<Object> validity_cell =
       Map::GetOrCreatePrototypeChainValidityCell(receiver_map, isolate);
@@ -126,8 +156,7 @@ Handle<Object> LoadHandler::LoadFullChain(Isolate* isolate,
 
   handler->set_smi_handler(*smi_handler);
   handler->set_validity_cell(*validity_cell);
-  handler->set_data1(*holder);
-  InitPrototypeChecks(isolate, receiver_map, end, name, handler);
+  InitPrototypeChecks(isolate, handler, receiver_map, end, data1);
   return handler;
 }
 
@@ -195,10 +224,15 @@ Handle<Smi> StoreHandler::StoreTransition(Isolate* isolate,
 // static
 Handle<Object> StoreHandler::StoreThroughPrototype(
     Isolate* isolate, Handle<Map> receiver_map, Handle<JSReceiver> holder,
-    Handle<Name> name, Handle<Smi> smi_handler,
-    MaybeHandle<Object> maybe_data) {
+    Handle<Smi> smi_handler, MaybeHandle<Object> maybe_data1,
+    MaybeHandle<Object> maybe_data2) {
+  Handle<Object> data1;
+  if (!maybe_data1.ToHandle(&data1)) {
+    data1 = Map::GetOrCreatePrototypeWeakCell(holder, isolate);
+  }
+
   int checks_count = GetPrototypeCheckCount<StoreHandler>(
-      isolate, receiver_map, holder, name, &smi_handler);
+      isolate, &smi_handler, receiver_map, holder, data1, maybe_data2);
 
   Handle<Object> validity_cell =
       Map::GetOrCreatePrototypeChainValidityCell(receiver_map, isolate);
@@ -207,19 +241,14 @@ Handle<Object> StoreHandler::StoreThroughPrototype(
     validity_cell = handle(Smi::kZero, isolate);
   }
 
-  Handle<Object> data;
-  if (!maybe_data.ToHandle(&data)) {
-    data = Map::GetOrCreatePrototypeWeakCell(holder, isolate);
-  }
-
   int data_count = 1 + checks_count;
   Handle<StoreHandler> handler =
       isolate->factory()->NewStoreHandler(data_count);
 
   handler->set_smi_handler(*smi_handler);
   handler->set_validity_cell(*validity_cell);
-  handler->set_data1(*data);
-  InitPrototypeChecks(isolate, receiver_map, holder, name, handler);
+  InitPrototypeChecks(isolate, handler, receiver_map, holder, data1,
+                      maybe_data2);
   return handler;
 }
 
@@ -233,12 +262,11 @@ Handle<Object> StoreHandler::StoreGlobal(Isolate* isolate,
 Handle<Object> StoreHandler::StoreProxy(Isolate* isolate,
                                         Handle<Map> receiver_map,
                                         Handle<JSProxy> proxy,
-                                        Handle<JSReceiver> receiver,
-                                        Handle<Name> name) {
+                                        Handle<JSReceiver> receiver) {
   Handle<Smi> smi_handler = StoreProxy(isolate);
   if (receiver.is_identical_to(proxy)) return smi_handler;
   Handle<WeakCell> holder_cell = isolate->factory()->NewWeakCell(proxy);
-  return StoreThroughPrototype(isolate, receiver_map, proxy, name, smi_handler,
+  return StoreThroughPrototype(isolate, receiver_map, proxy, smi_handler,
                                holder_cell);
 }
 
