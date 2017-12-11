@@ -2586,9 +2586,10 @@ void TextNode::GetQuickCheckDetails(QuickCheckDetails* details,
         pos->value = 0;
       } else {
         int first_range = 0;
-        while (ranges->at(first_range).from() > char_mask) {
+        int range_count = ranges->length();
+        while (range_count == 0 || ranges->at(first_range).from() > char_mask) {
           first_range++;
-          if (first_range == ranges->length()) {
+          if (first_range >= range_count) {
             details->set_cannot_match();
             pos->determines_perfectly = false;
             return;
@@ -2609,7 +2610,7 @@ void TextNode::GetQuickCheckDetails(QuickCheckDetails* details,
         }
         uint32_t common_bits = ~SmearBitsRight(differing_bits);
         uint32_t bits = (from & common_bits);
-        for (int i = first_range + 1; i < ranges->length(); i++) {
+        for (int i = first_range + 1; i < range_count; i++) {
           CharacterRange range = ranges->at(i);
           uc16 from = range.from();
           uc16 to = range.to();
@@ -5991,10 +5992,10 @@ void CharacterRange::AddCaseEquivalents(Isolate* isolate, Zone* zone,
 
 bool CharacterRange::IsCanonical(ZoneList<CharacterRange>* ranges) {
   DCHECK_NOT_NULL(ranges);
-  int n = ranges->length();
-  if (n <= 1) return true;
+  int range_count = ranges->length();
+  if (range_count <= 1) return true;
   int max = ranges->at(0).to();
-  for (int i = 1; i < n; i++) {
+  for (int i = 1; i < range_count; i++) {
     CharacterRange next_range = ranges->at(i);
     if (next_range.from() <= max + 1) return false;
     max = next_range.to();
@@ -6098,13 +6099,13 @@ void CharacterSet::Canonicalize() {
 
 
 void CharacterRange::Canonicalize(ZoneList<CharacterRange>* character_ranges) {
-  if (character_ranges->length() <= 1) return;
+  int range_count = character_ranges->length();
+  if (range_count <= 1) return;
   // Check whether ranges are already canonical (increasing, non-overlapping,
   // non-adjacent).
-  int n = character_ranges->length();
   int max = character_ranges->at(0).to();
   int i = 1;
-  while (i < n) {
+  while (i < range_count) {
     CharacterRange current = character_ranges->at(i);
     if (current.from() <= max + 1) {
       break;
@@ -6113,7 +6114,7 @@ void CharacterRange::Canonicalize(ZoneList<CharacterRange>* character_ranges) {
     i++;
   }
   // Canonical until the i'th range. If that's all of them, we are done.
-  if (i == n) return;
+  if (i == range_count) return;
 
   // The ranges at index i and forward are not canonicalized. Make them so by
   // doing the equivalent of insertion sort (inserting each into the previous
@@ -6127,7 +6128,7 @@ void CharacterRange::Canonicalize(ZoneList<CharacterRange>* character_ranges) {
                                                num_canonical,
                                                character_ranges->at(read));
     read++;
-  } while (read < n);
+  } while (read < range_count);
   character_ranges->Rewind(num_canonical);
 
   DCHECK(CharacterRange::IsCanonical(character_ranges));
