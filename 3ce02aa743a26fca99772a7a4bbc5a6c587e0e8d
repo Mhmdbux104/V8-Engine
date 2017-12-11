@@ -52,6 +52,24 @@
       "revId": "3ce02aa743a26fca99772a7a4bbc5a6c587e0e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26640e7a_906e5345",
+        "filename": "src/s390/code-stubs-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-11T21:33:42Z",
+      "side": 0,
+      "message": "fwiw, r10 should only be needed just before calling EntryTrampoline. If you need r10 free on this arch between here and then, you could special case this for the RunMicrotasksEntryStub just before calling the entry trampoline, and undo the changes to JSEntryTrampoline.\n\nYou’re free to initialize the root reg wherever convenient, so long as it’s done before the RunMicrotasks stub is called.",
+      "parentUuid": "5bc5949a_e0f90c7c",
+      "revId": "3ce02aa743a26fca99772a7a4bbc5a6c587e0e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
