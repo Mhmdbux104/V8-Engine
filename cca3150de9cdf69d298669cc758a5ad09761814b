@@ -16,6 +16,24 @@
       "revId": "cca3150de9cdf69d298669cc758a5ad09761814b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "584616f5_b00c936a",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119337
+      },
+      "writtenOn": "2017-12-11T17:17:47Z",
+      "side": 1,
+      "message": "I thought so too, but I just left it because it does make the code a tiny smidgen clearer.",
+      "parentUuid": "3ec6afd3_86ab90f9",
+      "revId": "cca3150de9cdf69d298669cc758a5ad09761814b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
