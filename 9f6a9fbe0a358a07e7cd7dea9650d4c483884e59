@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da1521c1_af1a478a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5518,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-11T20:10:58Z",
+      "side": 1,
+      "message": "Maybe set it to exactly 100 if any value above is met?",
+      "range": {
+        "startLine": 5518,
+        "startChar": 28,
+        "endLine": 5518,
+        "endChar": 29
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
