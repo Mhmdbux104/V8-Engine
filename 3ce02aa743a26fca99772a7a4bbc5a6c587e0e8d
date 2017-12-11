@@ -34,6 +34,24 @@
       "revId": "3ce02aa743a26fca99772a7a4bbc5a6c587e0e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc5949a_e0f90c7c",
+        "filename": "src/s390/code-stubs-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2017-12-11T21:28:44Z",
+      "side": 0,
+      "message": "Okay, so this is removed to avoid overwritting the root reg (r10)?   But later on, we have a StoreMultipleP that writes r7-r10 onto the stack.  Is it now writing garbage to that frame pointer slot?  I think we need a -1 in there.",
+      "parentUuid": "b8e6c843_a4789212",
+      "revId": "3ce02aa743a26fca99772a7a4bbc5a6c587e0e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
