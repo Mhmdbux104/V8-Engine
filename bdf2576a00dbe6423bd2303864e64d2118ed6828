@@ -16,6 +16,24 @@
       "revId": "bdf2576a00dbe6423bd2303864e64d2118ed6828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d8767c2_c8356ee6",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-11T12:01:53Z",
+      "side": 1,
+      "message": "Follow-up CL...",
+      "parentUuid": "ccddb4ec_26cd5de8",
+      "revId": "bdf2576a00dbe6423bd2303864e64d2118ed6828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
