@@ -16,6 +16,24 @@
       "revId": "d01428579cdf65eba2b0a2ff1d989bbe16f44608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de36bb4a_02509a26",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7073,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-11T19:14:44Z",
+      "side": 0,
+      "message": "FWIW, I based the removal on how this is handled in Chromium. There, the counter is removed from `third_party/WebKit/public/platform/web_feature.mojom`, and the label in `tools/metrics/histograms/enums.xml` gets updated to say `(obsolete)`.\n\nHappy to update the patch to keep this line though. Done.",
+      "parentUuid": "ab1b9cec_dd7cc5d2",
+      "revId": "d01428579cdf65eba2b0a2ff1d989bbe16f44608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
