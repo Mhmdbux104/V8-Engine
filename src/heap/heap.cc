@@ -5514,11 +5514,8 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
       }
 
       if (FLAG_fuzzer_gc_analysis) {
-        // Skips values >=100% since they already trigger marking.
-        if (current_percent < 100.0) {
-          max_marking_limit_reached_ =
-              std::max(max_marking_limit_reached_, current_percent);
-        }
+        max_marking_limit_reached_ =
+            std::max(max_marking_limit_reached_, current_percent);
       } else if (static_cast<int>(current_percent) >=
                  stress_marking_percentage_) {
         stress_marking_percentage_ = NextStressMarkingLimit();
