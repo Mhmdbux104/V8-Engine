@@ -64,9 +64,9 @@ check(mul_by_1023, 2, 2046);
 check(mul_by_1024, 2, 2048);
 check(mul_by_1025, 2, 2050);
 
-// Deopt on minus zero.
 assertEquals(-0, mul_by_neg_128(0));
-assertUnoptimized(mul_by_neg_128);
+
+// Deopt on minus zero.
 assertEquals(-0, mul_by_2(-0));
 assertUnoptimized(mul_by_2);
 
