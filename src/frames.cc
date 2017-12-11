@@ -1526,6 +1526,7 @@ void OptimizedFrame::GetFunctions(
   Translation::Opcode opcode = static_cast<Translation::Opcode>(it.Next());
   DCHECK_EQ(Translation::BEGIN, opcode);
   it.Next();  // Skip frame count.
+  it.Next();  // Skip update feedback count.
   int jsframe_count = it.Next();
 
   // We insert the frames in reverse order because the frames

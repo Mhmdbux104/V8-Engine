@@ -2015,6 +2015,11 @@ void Translation::StoreLiteral(int literal_id) {
   buffer_->Add(literal_id);
 }
 
+void Translation::AddUpdateFeedback(int vector_literal, int slot) {
+  buffer_->Add(UPDATE_FEEDBACK);
+  buffer_->Add(vector_literal);
+  buffer_->Add(slot);
+}
 
 void Translation::StoreJSFrameFunction() {
   StoreStackSlot((StandardFrameConstants::kCallerPCOffset -
@@ -2042,9 +2047,10 @@ int Translation::NumberOfOperandsFor(Opcode opcode) {
     case DOUBLE_STACK_SLOT:
     case LITERAL:
       return 1;
-    case BEGIN:
     case ARGUMENTS_ADAPTOR_FRAME:
+    case UPDATE_FEEDBACK:
       return 2;
+    case BEGIN:
     case INTERPRETED_FRAME:
     case CONSTRUCT_STUB_FRAME:
     case BUILTIN_CONTINUATION_FRAME:
@@ -2747,7 +2753,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
       return TranslatedFrame::JavaScriptBuiltinContinuationFrame(
           bailout_id, shared_info, height_with_context);
     }
-
+    case Translation::UPDATE_FEEDBACK:
     case Translation::BEGIN:
     case Translation::DUPLICATED_OBJECT:
     case Translation::ARGUMENTS_ELEMENTS:
@@ -2890,6 +2896,7 @@ int TranslatedState::CreateNextTranslatedValue(
     case Translation::CONSTRUCT_STUB_FRAME:
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME:
     case Translation::BUILTIN_CONTINUATION_FRAME:
+    case Translation::UPDATE_FEEDBACK:
       // Peeled off before getting here.
       break;
 
@@ -3184,9 +3191,15 @@ void TranslatedState::Init(Address input_frame_pointer,
   CHECK(opcode == Translation::BEGIN);
 
   int count = iterator->Next();
-  iterator->Next();  // Drop JS frames count.
-
   frames_.reserve(count);
+  iterator->Next();  // Drop JS frames count.
+  int update_feedback_count = iterator->Next();
+  DCHECK_GE(update_feedback_count, 0);
+  DCHECK_LE(update_feedback_count, 1);
+
+  if (update_feedback_count == 1) {
+    ProcessUpdateFeedback(iterator, literal_array);
+  }
 
   std::stack<int> nested_counts;
 
@@ -3829,6 +3842,16 @@ void TranslatedState::VerifyMaterializedObjects() {
     }
   }
 #endif
+}
+
+void TranslatedState::ProcessUpdateFeedback(TranslationIterator* iterator,
+                                            FixedArray* literal_array) {
+  iterator->Next();  // Skip UPDATE_FEEDBACK.
+  FeedbackVector* vec =
+      FeedbackVector::cast(literal_array->get(iterator->Next()));
+  FeedbackSlot slot(iterator->Next());
+  CallICNexus nexus(vec, slot);
+  nexus.SetSpeculationMode(SpeculationMode::kDisallowSpeculation);
 }
 
 }  // namespace internal
