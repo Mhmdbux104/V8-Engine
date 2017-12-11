@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "858a1d18_1dba0ea5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-11T07:22:36Z",
+      "side": 1,
+      "message": "Is it actually necessary to allocate a new Foreign in the loop for each entry, or can we just allocate one outside the loop?",
+      "revId": "2a8980021400cd32901248812f93c88ed0d0252b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
