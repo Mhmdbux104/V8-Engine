@@ -16,6 +16,24 @@
       "revId": "f1a304c35ac46c32dd18dc2deafca80ce9af2f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b9968f_00fd7dad",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5207,
+      "author": {
+        "id": 1250850
+      },
+      "writtenOn": "2017-12-11T05:03:22Z",
+      "side": 1,
+      "message": "this doesn\u0027t quite work because the whitespace isn\u0027t part of the then or else statement, so you end up with what looks like missing block coverage:\n\n}\"[here]\"else {",
+      "parentUuid": "2f41effd_3126d112",
+      "revId": "f1a304c35ac46c32dd18dc2deafca80ce9af2f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
