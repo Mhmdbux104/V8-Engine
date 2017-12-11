@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "3283d0c0_e1e871b1",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-11T19:54:57Z",
+      "side": 1,
+      "message": "Sorry, I meant to say I\u0027ve tried shufps(dst, i.InputDoubleRegister(0), 0x0), and shufps(dst, dst, 0x0) using DefineSameAsFirst with the same test fails. Agree that it shouldn\u0027t matter how the register operand is generated as they\u0027re all XMM registers. I\u0027ve used it interchangeably for ReplaceLane below, but I\u0027m having trouble with figuring out why it doesn\u0027t work as it should for splat/extract using shufps. I\u0027ve added a TODO here for me to get rid of the redundant moves.",
+      "parentUuid": "1b87deaf_75baea4a",
+      "range": {
+        "startLine": 2245,
+        "startChar": 0,
+        "endLine": 2245,
+        "endChar": 48
+      },
+      "revId": "7f57fd8a57fe86a5b9b9593e0a2308ea7d9233dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e3b4904_381f7d21",
         "filename": "src/compiler/x64/code-generator-x64.cc",
         "patchSetId": 4
