@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7be813c1_4b47d863",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6530,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-11T16:46:21Z",
+      "side": 1,
+      "message": "nit: Reorder if binary compatibility is important.",
+      "range": {
+        "startLine": 6530,
+        "startChar": 2,
+        "endLine": 6530,
+        "endChar": 8
+      },
+      "revId": "8e02908c6f6818f6df3018335f874c0ded0d2730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
