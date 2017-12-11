@@ -34,6 +34,24 @@
       "revId": "9a64923c77fb1556b94c113e612d947bca59a212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae79c231_57be5046",
+        "filename": "src/x64/simulator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-11T15:25:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "892eb5b9_3181b53f",
+      "revId": "9a64923c77fb1556b94c113e612d947bca59a212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
