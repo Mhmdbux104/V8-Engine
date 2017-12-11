@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25263e5f_76a0f4c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-11T19:48:23Z",
+      "side": 1,
+      "message": "nit: drop this",
+      "range": {
+        "startLine": 10,
+        "startChar": 52,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "bf40381e586294082dff86c28e3a3221c60ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0557a656_6a1a2f5d",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-11T19:48:23Z",
+      "side": 1,
+      "message": "nit: Maybe a bit verbose in general. If you want to print more it should only be printed in verbose mode, or controlled by the progress classes - e.g. there only in verbose progress.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "bf40381e586294082dff86c28e3a3221c60ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
