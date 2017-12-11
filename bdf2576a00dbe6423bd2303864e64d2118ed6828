@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccddb4ec_26cd5de8",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-11T11:48:34Z",
+      "side": 1,
+      "message": "This can also be removed I think. (Removing kNumber broke something in TF when I tried it.)",
+      "revId": "bdf2576a00dbe6423bd2303864e64d2118ed6828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
