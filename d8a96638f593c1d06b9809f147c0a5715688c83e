@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84cd1b14_6b884b28",
+        "filename": "src/third_party/utf8-decoder/utf8-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-11T10:13:03Z",
+      "side": 1,
+      "message": "Is it true that at this point, when calling this func, *state is not REJECT? (Since we should never feed more data to the reject state.) If that\u0027s true, please add a DCHECK (or wait, is it even possible to add a DCHECK in third_party... if that\u0027s difficult, then let\u0027s skip that.)",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 4
+      },
+      "revId": "d8a96638f593c1d06b9809f147c0a5715688c83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
