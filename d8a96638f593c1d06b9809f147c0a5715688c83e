@@ -22,6 +22,30 @@
       "revId": "d8a96638f593c1d06b9809f147c0a5715688c83e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee59485_d4adb8e1",
+        "filename": "src/third_party/utf8-decoder/utf8-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1191225
+      },
+      "writtenOn": "2017-12-11T20:55:31Z",
+      "side": 1,
+      "message": "\u003e Is it true that at this point, when calling this func, *state is not REJECT?\n\nFor current code, yes. Though we could easily modify Utf8::ValidateEncoding to just run through the entire stream instead of checking for rejection at every iteration.\n\n\u003e is it even possible to add a DCHECK in third_party\n\nSeems to compile, but I make no guarantees.",
+      "parentUuid": "84cd1b14_6b884b28",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 4
+      },
+      "revId": "d8a96638f593c1d06b9809f147c0a5715688c83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
