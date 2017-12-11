@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc338c46_c73208dc",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T15:49:02Z",
+      "side": 1,
+      "message": "Sometimes we need to load source to parse flags and other things (like files) and we don\u0027t want to load the source multiple times. That\u0027s why I have this parameter, but when we only care about flags I think is more convenient to leave loading source code for the _parse_source_flags function so I made source parameter optional.",
+      "parentUuid": "fbac0e43_212fefe9",
+      "revId": "f60fad71d6463b437077e462d1b053e72f45b680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59f9c55f_ec7bf93b",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-12-11T15:27:50Z",
       "side": 1,
       "message": "This is also different from match.strip().split() from before.",
+      "range": {
+        "startLine": 359,
+        "startChar": 15,
+        "endLine": 359,
+        "endChar": 41
+      },
+      "revId": "f60fad71d6463b437077e462d1b053e72f45b680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a5ac12_6e30124c",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-11T15:49:02Z",
+      "side": 1,
+      "message": "For almost all flags the result will be the same, but in one place we have:\n```\n// Flags: --embed \u0027function c(f, ...args) { return f(...args); }\u0027\n```\nand we need shlex to take \u0027\u0027 into account when splitting.",
+      "parentUuid": "59f9c55f_ec7bf93b",
       "range": {
         "startLine": 359,
         "startChar": 15,
