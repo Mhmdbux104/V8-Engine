@@ -2222,19 +2222,9 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
   Handle<Object> value = args.at(0);
   Handle<Smi> slot = args.at<Smi>(1);
   Handle<FeedbackVector> vector = args.at<FeedbackVector>(2);
+  Handle<Object> object = args.at(3);
   CONVERT_ARG_HANDLE_CHECKED(String, name, 4);
 
-#ifdef DEBUG
-  {
-    FeedbackSlot vector_slot = vector->ToSlot(slot->value());
-    FeedbackSlotKind slot_kind = vector->GetKind(vector_slot);
-    DCHECK(IsStoreGlobalICKind(slot_kind));
-    Handle<Object> receiver = args.at(3);
-    DCHECK(receiver->IsJSGlobalProxy());
-  }
-#endif
-
-  Handle<JSGlobalObject> global = isolate->global_object();
   Handle<Context> native_context = isolate->native_context();
   Handle<ScriptContextTable> script_contexts(
       native_context->script_context_table());
@@ -2245,7 +2235,7 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
         script_contexts, lookup_result.context_index);
     if (lookup_result.mode == CONST) {
       THROW_NEW_ERROR_RETURN_FAILURE(
-          isolate, NewTypeError(MessageTemplate::kConstAssign, global, name));
+          isolate, NewTypeError(MessageTemplate::kConstAssign, object, name));
     }
 
     Handle<Object> previous_value =
@@ -2264,7 +2254,7 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
   LanguageMode language_mode = vector->GetLanguageMode(vector_slot);
   RETURN_RESULT_OR_FAILURE(
       isolate,
-      Runtime::SetObjectProperty(isolate, global, name, value, language_mode));
+      Runtime::SetObjectProperty(isolate, object, name, value, language_mode));
 }
 
 // Used from ic-<arch>.cc.

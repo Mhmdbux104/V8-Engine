@@ -464,7 +464,7 @@ class StoreGlobalDescriptor : public CallInterfaceDescriptor {
                                                CallInterfaceDescriptor)
 
   static const bool kPassLastArgsOnStack =
-      StoreDescriptor::kPassLastArgsOnStack;
+      StoreGlobalDescriptor::kPassLastArgsOnStack;
   // Pass value and slot through the stack.
   static const int kStackArgumentsCount = kPassLastArgsOnStack ? 2 : 0;
 
