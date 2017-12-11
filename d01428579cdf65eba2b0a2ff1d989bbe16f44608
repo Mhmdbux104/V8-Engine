@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab1b9cec_dd7cc5d2",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7073,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-11T18:38:35Z",
+      "side": 0,
+      "message": "I don\u0027t think there\u0027s any benefit to removing this from the API at the moment. We should figure out what we want to do about all the now-defunct usecounters in this list (this is not the only one whose counting has been removed).",
+      "revId": "d01428579cdf65eba2b0a2ff1d989bbe16f44608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
