@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b3ca8835_9a282cac",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-12-11T15:04:17Z",
+      "side": 1,
+      "message": "I think this should not be done here, it should just store the feedback into the translated state and the caller should update the feedback if necessary.",
+      "range": {
+        "startLine": 3201,
+        "startChar": 4,
+        "endLine": 3201,
+        "endChar": 51
+      },
+      "revId": "3165192168570a3f3f45e0aa791c75ffab0be978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb855b8a_0c8b3b23",
         "filename": "src/deoptimizer.cc",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2017-12-11T14:04:09Z",
       "side": 1,
       "message": "Do you want another DCHECK for UPDATE_FEEDBACK here?",
+      "revId": "3165192168570a3f3f45e0aa791c75ffab0be978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d824409_92f27ae7",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-12-11T15:04:17Z",
+      "side": 1,
+      "message": "Is it already checked somewhere? I thought not.\n\nI would actually got for CHECK rather than DCHECK.",
+      "parentUuid": "cb855b8a_0c8b3b23",
       "revId": "3165192168570a3f3f45e0aa791c75ffab0be978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
