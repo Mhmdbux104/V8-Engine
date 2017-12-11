@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12981179_1da9a59a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1119337
+      },
+      "writtenOn": "2017-12-11T10:43:54Z",
+      "side": 1,
+      "message": "Having a class seems like overhead here. If these are WASM specific, let\u0027s use a specific name and not try to generalize it (otherwise it\u0027s just confusing).",
+      "revId": "01707a899e2a1312e18b51e587ecbc2e92455262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
