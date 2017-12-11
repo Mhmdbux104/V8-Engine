@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c810e5a7_d6c94fd4",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-11T15:43:12Z",
+      "side": 1,
+      "message": "Rename to --trace_stress_scavenge\n\nI would also introduce a flag to --trace_stress__marking and decouple it from --trace_incremental_marking",
+      "range": {
+        "startLine": 643,
+        "startChar": 12,
+        "endLine": 643,
+        "endChar": 26
+      },
+      "revId": "8eb5555eec1c4687f28cb57c945139e0fe49ccad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
