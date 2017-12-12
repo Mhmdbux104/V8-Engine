@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c0a6880_034dc738",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T16:16:51Z",
+      "side": 1,
+      "message": "itself",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "e9826883a1c059e59c499e0e6fc633fcc4db4886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc09aca4_f0903812",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T16:16:51Z",
+      "side": 1,
+      "message": "is an optional",
+      "revId": "e9826883a1c059e59c499e0e6fc633fcc4db4886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d481489_59f271dc",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T16:16:51Z",
+      "side": 1,
+      "message": "I wonder whether it wouldn\u0027t be cleaner to separate smi_handler update from storing data.",
+      "revId": "e9826883a1c059e59c499e0e6fc633fcc4db4886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
