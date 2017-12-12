@@ -640,7 +640,7 @@
   'd8/d8-os': [SKIP],
 
   # BUG(v8:7166).
-  'harmony/futex': [SKIP],
+  'es8/futex': [SKIP],
   'd8/enable-tracing': [SKIP],
 }],  # 'predictable == True'
 

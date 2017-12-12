@@ -2952,15 +2952,20 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         name, Builtins::kSharedArrayBufferPrototypeGetByteLength,
         BuiltinFunctionId::kSharedArrayBufferByteLength,
         Builtins::kSharedArrayBufferPrototypeSlice);
+    JSObject::AddProperty(global, name, shared_array_buffer_fun, DONT_ENUM);
     InstallWithIntrinsicDefaultProto(isolate, shared_array_buffer_fun,
                                      Context::SHARED_ARRAY_BUFFER_FUN_INDEX);
     InstallSpeciesGetter(shared_array_buffer_fun);
   }
 
   {  // -- A t o m i c s
+    Handle<String> name = factory->InternalizeUtf8String("Atomics");
     Handle<JSObject> atomics_object =
         factory->NewJSObject(isolate->object_function(), TENURED);
-    native_context()->set_atomics_object(*atomics_object);
+    JSObject::AddProperty(global, name, atomics_object, DONT_ENUM);
+    JSObject::AddProperty(
+        atomics_object, factory->to_string_tag_symbol(), name,
+        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
 
     SimpleInstallFunction(atomics_object, "load", Builtins::kAtomicsLoad, 2,
                           true);
@@ -4325,28 +4330,6 @@ void InstallPublicSymbol(Factory* factory, Handle<Context> native_context,
   PropertyAttributes attributes =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
   JSObject::AddProperty(symbol, name_string, value, attributes);
-}
-
-void Genesis::InitializeGlobal_harmony_sharedarraybuffer() {
-  if (!FLAG_harmony_sharedarraybuffer) return;
-
-  Handle<JSGlobalObject> global(native_context()->global_object());
-  Isolate* isolate = global->GetIsolate();
-  Factory* factory = isolate->factory();
-
-  {
-    Handle<String> name = factory->InternalizeUtf8String("SharedArrayBuffer");
-    JSObject::AddProperty(global, name, isolate->shared_array_buffer_fun(),
-                          DONT_ENUM);
-  }
-
-  {
-    Handle<String> name = factory->InternalizeUtf8String("Atomics");
-    JSObject::AddProperty(global, name, isolate->atomics_object(), DONT_ENUM);
-    JSObject::AddProperty(
-        isolate->atomics_object(), factory->to_string_tag_symbol(), name,
-        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
-  }
 }
 
 void Genesis::InitializeGlobal_harmony_array_prototype_values() {
