@@ -8601,7 +8601,7 @@ class V8_EXPORT Context {
    * Detaches the global object from its context before
    * the global object can be reused to create a new context.
    */
-  void DetachGlobal();
+  void tachGlobal();
 
   /**
    * Creates a new context and returns a handle to the newly allocated
