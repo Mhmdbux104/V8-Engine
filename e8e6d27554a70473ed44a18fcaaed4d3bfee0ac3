@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad5f5ace_08832bf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:37:57Z",
+      "side": 1,
+      "message": "nit: areat/area/",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "e8e6d27554a70473ed44a18fcaaed4d3bfee0ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38db4fe9_936a47e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:37:57Z",
+      "side": 1,
+      "message": "nit: changes",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "e8e6d27554a70473ed44a18fcaaed4d3bfee0ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a19d35_bb52a96d",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:37:57Z",
+      "side": 1,
+      "message": "nit: FreeSpace::cast otherwise there is no DCHECK. Or just add an IsFiller() check.",
+      "range": {
+        "startLine": 856,
+        "startChar": 13,
+        "endLine": 856,
+        "endChar": 23
+      },
+      "revId": "e8e6d27554a70473ed44a18fcaaed4d3bfee0ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777bdd50_260d6464",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:37:57Z",
+      "side": 1,
+      "message": "nit: I am unsure whether the compiler will complain about unused SkipFillers in release mode.",
+      "range": {
+        "startLine": 875,
+        "startChar": 24,
+        "endLine": 875,
+        "endChar": 35
+      },
+      "revId": "e8e6d27554a70473ed44a18fcaaed4d3bfee0ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ede8fe_923b8e8a",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:37:57Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 732,
+        "startChar": 13,
+        "endLine": 732,
+        "endChar": 26
+      },
+      "revId": "e8e6d27554a70473ed44a18fcaaed4d3bfee0ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
