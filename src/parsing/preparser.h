@@ -961,7 +961,8 @@ class PreParser : public ParserBase<PreParser> {
                                   FunctionNameValidity function_name_validity,
                                   FunctionKind kind, int function_token_pos,
                                   FunctionLiteral::FunctionType function_type,
-                                  LanguageMode language_mode, bool* ok);
+                                  LanguageMode language_mode,
+                                  Handle<FixedArray> arguments, bool* ok);
   LazyParsingResult ParseStatementListAndLogFunction(
       PreParserFormalParameters* formals, bool maybe_abort, bool* ok);
 
