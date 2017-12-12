@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "815afaeb_132d2ac1",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "Other suites put their own flags between statusfile and mode flags (debugger, intl, unittests) or at the end (mozilla, test262), so I\u0027ll try to put everything at the end as a _get_suite_flags.",
+      "parentUuid": "a5a2202e_b0089879",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66d080cf_03381a96",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 28
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-12T15:26:58Z",
       "side": 1,
       "message": "What\u0027s the advantage of separate precompute compared to just having this in the constructor? I know this would ease testing if we\u0027d do any...",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 21
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f866975_becbf9f8",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "Basically less code.\n\nIf we would explicitly precompute inside init then we would have to pass the flag if we should precompute or not (False for init in _copy()). Then all constructors would have to check the flag and precompute if necessary. I personally like it better when the init/copy/precompute logic is defined only in the base class and subclasses just override whatever they need.",
+      "parentUuid": "66d080cf_03381a96",
       "range": {
         "startLine": 327,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "77b5106b_7f652e81",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0ba9cc_92cbc654",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fd2f1f1_a487841d",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 28
@@ -91,6 +163,30 @@
       "revId": "ce2a84251012e86866238068c73265bf47055396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbedb47f_587b95b8",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fd2f1f1_a487841d",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bd0d2481_b91dea55",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "I will go back to tuples for now.",
+      "parentUuid": "ab057186_d5f0671d",
+      "range": {
+        "startLine": 190,
+        "startChar": 15,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7e3fdc6_7dea7818",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 28
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "e8fafc6a_766c1497",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e3fdc6_7dea7818",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 195,
+        "endChar": 12
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a33fa59e_af7394fe",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 28
@@ -160,6 +304,30 @@
       "revId": "ce2a84251012e86866238068c73265bf47055396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78dd6810_d0f4a491",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T21:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33fa59e_af7394fe",
+      "range": {
+        "startLine": 196,
+        "startChar": 53,
+        "endLine": 196,
+        "endChar": 68
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
