@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f92a5e_7b7746f0",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-12T16:06:47Z",
+      "side": 1,
+      "message": "Please migrate chromium to new methods and remove old one.",
+      "revId": "e2a3c5fa0bb1a0e5bd851dcda49f9b53a4c8e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
