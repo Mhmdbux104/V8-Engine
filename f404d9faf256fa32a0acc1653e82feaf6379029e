@@ -16,6 +16,24 @@
       "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd8a8a6_ff948fff",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-12-12T22:58:30Z",
+      "side": 0,
+      "message": "\u003e What about just passing in the property-list to AllocateStorageFor map instead, and letting that one do the WriteToField internally?\n\ni.e., essentially moving the body of this into a new overload of AllocateStorageForMap? Or using JSObject::WriteToField inside AllocateStorageForMap (which doesn\u0027t seem likely to be an improvement over using it here)?\n\nThere\u0027s a couple things that become slightly more expensive (e.g. we\u0027d actually have to check for the WriteBarrierMode, but here we happen to be able to easily deduce it from |pretenure_), but that might be okay if we\u0027re okay with that oddly-specific API.\n\nNot quite sure I understand what you have in mind.\n\n\u003e Also, if IsDouble() and value-\u003eIsHeapNumber(), we could just swap the map for the MutableHeapNumber map.\n\nAh, neat. (There also aren\u0027t doubles in my case, so I didn\u0027t worry about making that case faster, just not-slower and correct.)\n\nIt still doesn\u0027t seem to eliminate the possibility of needing a heap-allocation, sadly, as the field representation could still be double and we hit an element that parsed into a Smi (and so it needs to be boxed into a new HeapNumber).\n\nIf you still think it\u0027s an optimization worth adding, I can do so.",
+      "parentUuid": "0766251c_88c83908",
+      "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

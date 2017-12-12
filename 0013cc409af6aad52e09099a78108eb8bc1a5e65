@@ -16,6 +16,24 @@
       "revId": "0013cc409af6aad52e09099a78108eb8bc1a5e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581be5e9_b1d6fa7e",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2017-12-12T22:58:30Z",
+      "side": 1,
+      "message": "As it happens my test case didn\u0027t need elements (and I suspect that most JSON objects don\u0027t). But I think this is more complicated, because we don\u0027t immediately know here what the right elements kind is. We\u0027d have to iterate through the element values, run them through ElementKindLattice, and then transition the map, allocate and populate the elements backing store. (Right?)\n\nThat seems like a lot of work for this CL. I could do it in a follow-up, but it didn\u0027t seem high priority to me because it seemed both non-trivial and unlikely to occur in most JSON objects.\n\n(In case it\u0027s slightly obscured, this only happens in cases where we see {\"1\":\"foo\"} or similar; ParseJsonArray already roughly this for arrays.)",
+      "parentUuid": "7374cef5_6fc2db03",
+      "revId": "0013cc409af6aad52e09099a78108eb8bc1a5e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
