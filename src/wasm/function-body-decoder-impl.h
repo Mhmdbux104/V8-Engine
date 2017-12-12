@@ -1977,50 +1977,29 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
   }
 
-  int DecodeLoadMem(ValueType type, MachineType mem_type) {
+  int DecodeLoadMem(ValueType type, MachineType mem_type, int prefix_len = 0) {
     if (!CheckHasMemory()) return 0;
     MemoryAccessOperand<validate> operand(
-        this, this->pc_, ElementSizeLog2Of(mem_type.representation()));
+        this, this->pc_ + prefix_len,
+        ElementSizeLog2Of(mem_type.representation()));
 
     auto index = Pop(0, kWasmI32);
     auto* result = Push(type);
     CALL_INTERFACE_IF_REACHABLE(LoadMem, type, mem_type, operand, index,
                                 result);
-    return 1 + operand.length;
+    return prefix_len + operand.length;
   }
 
-  int DecodeStoreMem(ValueType type, MachineType mem_type) {
+  int DecodeStoreMem(ValueType type, MachineType mem_type, int prefix_len = 0) {
     if (!CheckHasMemory()) return 0;
     MemoryAccessOperand<validate> operand(
-        this, this->pc_, ElementSizeLog2Of(mem_type.representation()));
+        this, this->pc_ + prefix_len,
+        ElementSizeLog2Of(mem_type.representation()));
     auto value = Pop(1, type);
     auto index = Pop(0, kWasmI32);
     CALL_INTERFACE_IF_REACHABLE(StoreMem, type, mem_type, operand, index,
                                 value);
-    return 1 + operand.length;
-  }
-
-  int DecodePrefixedLoadMem(ValueType type, MachineType mem_type) {
-    if (!CheckHasMemory()) return 0;
-    MemoryAccessOperand<validate> operand(
-        this, this->pc_ + 1, ElementSizeLog2Of(mem_type.representation()));
-
-    auto index = Pop(0, kWasmI32);
-    auto* result = Push(type);
-    CALL_INTERFACE_IF_REACHABLE(LoadMem, type, mem_type, operand, index,
-                                result);
-    return operand.length;
-  }
-
-  int DecodePrefixedStoreMem(ValueType type, MachineType mem_type) {
-    if (!CheckHasMemory()) return 0;
-    MemoryAccessOperand<validate> operand(
-        this, this->pc_ + 1, ElementSizeLog2Of(mem_type.representation()));
-    auto value = Pop(1, type);
-    auto index = Pop(0, kWasmI32);
-    CALL_INTERFACE_IF_REACHABLE(StoreMem, type, mem_type, operand, index,
-                                value);
-    return operand.length;
+    return prefix_len + operand.length;
   }
 
   unsigned SimdExtractLane(WasmOpcode opcode, ValueType type) {
@@ -2109,10 +2088,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         break;
       }
       case kExprS128LoadMem:
-        len = DecodePrefixedLoadMem(kWasmS128, MachineType::Simd128());
+        len = DecodeLoadMem(kWasmS128, MachineType::Simd128(), 1);
         break;
       case kExprS128StoreMem:
-        len = DecodePrefixedStoreMem(kWasmS128, MachineType::Simd128());
+        len = DecodeStoreMem(kWasmS128, MachineType::Simd128(), 1);
         break;
       default: {
         FunctionSig* sig = WasmOpcodes::Signature(opcode);
