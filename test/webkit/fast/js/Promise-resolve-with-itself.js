@@ -34,7 +34,7 @@ promise.then(function () {
 }, function (error) {
   testPassed('rejected');
   result = error.toString();
-  shouldBeEqualToString('result', 'TypeError: Chaining cycle detected for promise #<Promise>');
+  shouldBeEqualToString('result', 'TypeError: Chaining cycle detected for promise [object Promise]');
 }).then(finishJSTest, finishJSTest);
 
 resolve(promise);

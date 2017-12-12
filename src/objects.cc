@@ -343,6 +343,7 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
                                              Handle<Object> input) {
   DisallowJavascriptExecution no_js(isolate);
 
+  Handle<Object> tag_obj;
   if (input->IsString() || input->IsNumeric() || input->IsOddball()) {
     return Object::ToString(isolate, input).ToHandleChecked();
   } else if (input->IsFunction()) {
@@ -383,13 +384,21 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
     Handle<Object> to_string = JSReceiver::GetDataProperty(
         receiver, isolate->factory()->toString_string());
 
+    tag_obj = JSReceiver::GetDataProperty(
+        receiver, isolate->factory()->to_string_tag_symbol());
+
     if (IsErrorObject(isolate, input) ||
         *to_string == *isolate->error_to_string()) {
       // When internally formatting error objects, use a side-effects-free
       // version of Error.prototype.toString independent of the actually
       // installed toString method.
       return NoSideEffectsErrorToString(isolate, input);
-    } else if (*to_string == *isolate->object_to_string()) {
+    } else if (!tag_obj->IsString()) {
+      // If there is no Symbol.toStringTag data property, or the value is not a
+      // String, attempt to get the class name from the constructor (relying on
+      // the "constructor" data property. If the constructor name is a
+      // non-empty string, fall through to the Object.prototype.toString
+      // simulation below.
       Handle<Object> ctor = JSReceiver::GetDataProperty(
           receiver, isolate->factory()->constructor_string());
       if (ctor->IsFunction()) {
@@ -399,9 +408,28 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
                           isolate, Handle<JSBoundFunction>::cast(ctor))
                           .ToHandleChecked();
         } else if (ctor->IsJSFunction()) {
-          Handle<Object> ctor_name_obj =
-              JSFunction::GetName(isolate, Handle<JSFunction>::cast(ctor));
-          ctor_name = AsStringOrEmpty(isolate, ctor_name_obj);
+          Handle<JSFunction> func = Handle<JSFunction>::cast(ctor);
+          int id = func->shared()->HasLazyDeserializationBuiltinId()
+                       ? func->shared()->lazy_deserialization_builtin_id()
+                       : func->code()->builtin_index();
+          switch (id) {
+            case Builtins::kArrayConstructor:
+            case Builtins::kBooleanConstructor:
+            case Builtins::kDateConstructor:
+            case Builtins::kInternalArrayConstructor:
+            case Builtins::kNumberConstructor:
+            case Builtins::kRegExpConstructor:
+            case Builtins::kStringConstructor:
+            case Builtins::kSymbolConstructor:
+              // For builtin constructors, delegate to [[className]]
+              ctor_name = isolate->factory()->empty_string();
+              break;
+            default: {
+              Handle<Object> ctor_name_obj = JSFunction::GetName(isolate, func);
+              ctor_name = AsStringOrEmpty(isolate, ctor_name_obj);
+              break;
+            }
+          }
         }
 
         if (ctor_name->length() != 0) {
@@ -417,6 +445,7 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
   }
 
   // At this point, input is either none of the above or a JSReceiver.
+  DCHECK(!tag_obj.is_null());
 
   Handle<JSReceiver> receiver;
   if (input->IsJSReceiver()) {
@@ -435,8 +464,6 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
   }
 
   Handle<String> builtin_tag = handle(receiver->class_name(), isolate);
-  Handle<Object> tag_obj = JSReceiver::GetDataProperty(
-      receiver, isolate->factory()->to_string_tag_symbol());
   Handle<String> tag =
       tag_obj->IsString() ? Handle<String>::cast(tag_obj) : builtin_tag;
 
