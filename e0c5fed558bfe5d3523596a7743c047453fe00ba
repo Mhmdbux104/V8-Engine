@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ffbc1dd_cc7bd043",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-12T06:33:30Z",
+      "side": 1,
+      "message": "umm... why don\u0027t we canonicalize the ranges first, so that we get increasing and non-overlapping ranges, and then just cut off once we exceed the char_mask?",
+      "range": {
+        "startLine": 2590,
+        "startChar": 35,
+        "endLine": 2590,
+        "endChar": 41
+      },
+      "revId": "e0c5fed558bfe5d3523596a7743c047453fe00ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
