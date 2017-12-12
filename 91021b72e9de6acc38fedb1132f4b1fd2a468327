@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ece9dcd_229feabb",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T08:31:03Z",
+      "side": 1,
+      "message": "ha, tricky CL... those are the builders that moved... :)\n\nplease wait with moving more triggered builders until https://crbug.com/794094 is resolved.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "91021b72e9de6acc38fedb1132f4b1fd2a468327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
