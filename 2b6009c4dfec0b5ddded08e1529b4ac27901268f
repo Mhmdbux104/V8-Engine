@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "014d5d5f_8737e72f",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 0,
+      "message": "Check whether Tuple3 is still used at all now...",
+      "revId": "2b6009c4dfec0b5ddded08e1529b4ac27901268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

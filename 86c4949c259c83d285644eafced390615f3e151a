@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffda0e27_6ef19ac3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 1,
+      "message": "Rename check_prototypes since we don\u0027t anymore :)",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9778f038_2ca05cd6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 1,
+      "message": "We don\u0027t really need to support access checks for global loads because it\u0027s not possible in the browser (the global object\u0027s prototype chain is immutable). Just take the slow path if this is the case.",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e031a7_82807897",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 1,
+      "message": "Again not necessary for global store.",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9a3711_5e584fa1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 1,
+      "message": "Nor can it be a transition",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8801ef05_34ea9748",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 1,
+      "message": "Can drop this",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7177bb0_60934c91",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:50:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure? :)\nWouldn\u0027t the smi handler have access checks enabled?",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
