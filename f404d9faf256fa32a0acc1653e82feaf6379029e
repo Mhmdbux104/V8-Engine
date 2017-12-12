@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0766251c_88c83908",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T16:47:19Z",
+      "side": 0,
+      "message": "What about just passing in the property-list to AllocateStorageFor map instead, and letting that one do the WriteToField internally?\n\nAlso, if IsDouble() and value-\u003eIsHeapNumber(), we could just swap the map for the MutableHeapNumber map.",
+      "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

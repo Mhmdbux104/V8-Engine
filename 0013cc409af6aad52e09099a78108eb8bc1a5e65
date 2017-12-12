@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7374cef5_6fc2db03",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T16:47:19Z",
+      "side": 1,
+      "message": "We should immediately create the backing store with the right size if dense or immediately allocate a proper-sized dictionary if sparse.",
+      "revId": "0013cc409af6aad52e09099a78108eb8bc1a5e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
