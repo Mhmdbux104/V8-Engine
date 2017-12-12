@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7413ffb7_e3f2a780",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T08:27:58Z",
+      "side": 1,
+      "message": "So, we do not care for the indentation in those files? If we really don\u0027t maybe we could be even more aggressive and also drop empty lines?",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "8418b12e673f20cbfb33d4ecca4e65d1f8ff4c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d40bae_7a3a32ff",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T08:27:58Z",
+      "side": 1,
+      "message": "This whole template seems to not go through RemoveCommentsAndWhitespace. Maybe change the order. Or at least remove those comments here?",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 14
+      },
+      "revId": "8418b12e673f20cbfb33d4ecca4e65d1f8ff4c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
