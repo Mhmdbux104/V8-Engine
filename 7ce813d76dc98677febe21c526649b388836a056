@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73a6b816_a8bc09b5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T15:29:21Z",
+      "side": 1,
+      "message": "Add TODO to make the bits uniform across handlers and remove this templatization.",
+      "revId": "7ce813d76dc98677febe21c526649b388836a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e16395_8a276c4e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T15:29:21Z",
+      "side": 1,
+      "message": "Down from here is not necessary if it\u0027s a global ic.",
+      "revId": "7ce813d76dc98677febe21c526649b388836a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecda650c_a96f1f63",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T15:29:21Z",
+      "side": 1,
+      "message": "This is unnecessary it seems since we already pass it in right below.",
+      "revId": "7ce813d76dc98677febe21c526649b388836a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
