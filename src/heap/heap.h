@@ -202,6 +202,8 @@ using v8::MemoryPressureLevel;
   V(PropertyCell, empty_property_cell, EmptyPropertyCell)                      \
   V(WeakCell, empty_weak_cell, EmptyWeakCell)                                  \
   V(InterceptorInfo, noop_interceptor_info, NoOpInterceptorInfo)               \
+  V(AccessorInfo, reconfigure_to_data_property_info,                           \
+    ReconfigureToDataPropertyInfo)                                             \
   /* Protectors */                                                             \
   V(Cell, array_constructor_protector, ArrayConstructorProtector)              \
   V(PropertyCell, no_elements_protector, NoElementsProtector)                  \
