@@ -3731,22 +3731,36 @@ Node* WasmGraphBuilder::BuildAsmjsLoadMem(MachineType type, Node* index) {
 
 Node* WasmGraphBuilder::BuildAsmjsStoreMem(MachineType type, Node* index,
                                            Node* val) {
-  // TODO(turbofan): fold bounds checks for constant asm.js stores.
-  // asm.js semantics use CheckedStore (i.e. ignore OOB writes).
+  auto m = jsgraph()->machine();
+  auto g = graph();
+  auto c = jsgraph()->common();
   DCHECK_NOT_NULL(context_cache_);
   Node* mem_start = context_cache_->mem_start;
   Node* mem_size = context_cache_->mem_size;
   DCHECK_NOT_NULL(mem_start);
   DCHECK_NOT_NULL(mem_size);
-  if (jsgraph()->machine()->Is64()) {
-    index =
-        graph()->NewNode(jsgraph()->machine()->ChangeUint32ToUint64(), index);
+  const Operator* cmp_op = m->Uint32LessThan();
+  if (m->Is64()) {
+    index = g->NewNode(m->ChangeUint32ToUint64(), index);
+    cmp_op = m->Uint64LessThan();
   }
-  const Operator* op =
-      jsgraph()->machine()->CheckedStore(type.representation());
-  Node* store = graph()->NewNode(op, mem_start, index, mem_size, val, *effect_,
-                                 *control_);
-  *effect_ = store;
+
+  // Asm.js semantics are to ignore OOB writes.
+  // Note that we check against the memory size ignoring the size of the
+  // stored value, which is conservative if misaligned. Technically, asm.js
+  // should never have misaligned accesses.
+  Diamond bounds_check(g, c, g->NewNode(cmp_op, index, mem_size),
+                       BranchHint::kTrue);
+  bounds_check.Chain(*control_);
+
+  const Operator* store_op = m->Store(StoreRepresentation(
+      type.representation(), WriteBarrierKind::kNoWriteBarrier));
+  Node* store = g->NewNode(store_op, mem_start, index, val, *effect_,
+                           bounds_check.if_true);
+  Node* effect_phi =
+      g->NewNode(c->EffectPhi(2), store, *effect_, bounds_check.merge);
+  *effect_ = effect_phi;
+  *control_ = bounds_check.merge;
   return val;
 }
 
