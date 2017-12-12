@@ -231,6 +231,10 @@ std::ostream& operator<<(std::ostream& os, CheckMapsParameters const& p) {
   return os;
 }
 
+VectorSlotPair const& CheckBoundsParametersOf(Operator const* op) {
+  DCHECK_EQ(IrOpcode::kCheckBounds, op->opcode());
+  return OpParameter<VectorSlotPair>(op);
+}
 CheckMapsParameters const& CheckMapsParametersOf(Operator const* op) {
   DCHECK_EQ(IrOpcode::kCheckMaps, op->opcode());
   return OpParameter<CheckMapsParameters>(op);
@@ -648,7 +652,6 @@ DeoptimizeReason DeoptimizeReasonOf(const Operator* op) {
   V(SpeculativeNumberLessThanOrEqual)
 
 #define CHECKED_OP_LIST(V)               \
-  V(CheckBounds, 2, 1)                   \
   V(CheckHeapObject, 1, 1)               \
   V(CheckInternalizedString, 1, 1)       \
   V(CheckNumber, 1, 1)                   \
@@ -748,6 +751,14 @@ struct SimplifiedOperatorGlobalCache final {
                    0, 0, 0, 1, 0, 0) {}
   };
   ArgumentsFrameOperator kArgumentsFrame;
+
+  struct CheckBoundsNoFeedback final : public Operator1<VectorSlotPair> {
+    CheckBoundsNoFeedback()
+        : Operator1<VectorSlotPair>(
+              IrOpcode::kCheckBounds, Operator::kFoldable | Operator::kNoThrow,
+              "CheckBounds", 2, 1, 1, 1, 1, 0, VectorSlotPair()) {}
+  };
+  CheckBoundsNoFeedback kCheckBoundsNoFeedback;
 
   template <CheckForMinusZeroMode kMode>
   struct ChangeFloat64ToTaggedOperator final
@@ -1024,6 +1035,16 @@ const Operator* SimplifiedOperatorBuilder::CheckedTruncateTaggedToWord32(
       return &cache_.kCheckedTruncateTaggedToWord32NumberOrOddballOperator;
   }
   UNREACHABLE();
+}
+
+const Operator* SimplifiedOperatorBuilder::CheckBounds(
+    const VectorSlotPair& feedback) {
+  if (!feedback.IsValid()) {
+    return &cache_.kCheckBoundsNoFeedback;
+  }
+  return new (zone()) Operator1<VectorSlotPair>(
+      IrOpcode::kCheckBounds, Operator::kFoldable | Operator::kNoThrow,
+      "CheckBounds", 2, 1, 1, 1, 1, 0, feedback);
 }
 
 const Operator* SimplifiedOperatorBuilder::CheckMaps(
