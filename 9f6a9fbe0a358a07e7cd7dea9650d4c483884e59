@@ -94,6 +94,30 @@
       "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6c9972_230c7302",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5518,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-12T09:28:08Z",
+      "side": 1,
+      "message": "We don\u0027t need the information if garbage collection was triggered or not, it will be only use for determining what values we should pass with --stress-* flags.",
+      "parentUuid": "ebea69a2_f0c5c176",
+      "range": {
+        "startLine": 5518,
+        "startChar": 28,
+        "endLine": 5518,
+        "endChar": 29
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
