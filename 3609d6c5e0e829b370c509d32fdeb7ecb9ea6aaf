@@ -16,6 +16,24 @@
       "revId": "3609d6c5e0e829b370c509d32fdeb7ecb9ea6aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6036b756_8d17b64b",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T15:09:32Z",
+      "side": 1,
+      "message": "map-\u003eGetConstructor() does *not* return the constructor that originally created the object because of memory reasons. Otherwise we\u0027d need to keep constructors (and their feedback vectors, code, constant pools, ...) alive just because instances are still alive. We return Object at least in certain cases. Only for API objects do we keep the original thing so we can get to [[class_name]]; and even that we want to get rid of in the long run.\n\nGetConstructor is essentially used to get to the CreationContext. This is the reason why we don\u0027t already use GetConstructor.",
+      "parentUuid": "22d129fd_c3605cda",
+      "revId": "3609d6c5e0e829b370c509d32fdeb7ecb9ea6aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
