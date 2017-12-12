@@ -2962,6 +2962,7 @@ Block* Parser::BuildParameterInitializationBlock(
           factory()->NewUndefinedLiteral(kNoSourcePosition), kNoSourcePosition);
       initial_value = factory()->NewConditional(
           condition, parameter->initializer, initial_value, kNoSourcePosition);
+      DCHECK_NE(kNoSourcePosition, parameter->initializer->position());
       descriptor.initialization_pos = parameter->initializer->position();
     }
 
