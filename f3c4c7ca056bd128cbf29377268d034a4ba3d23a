@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30096408_241a7371",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3736,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-12T15:15:05Z",
+      "side": 1,
+      "message": "nit: These one-letter local variables are really confusing. Would it be OK to just use the getters directly below, similar to the rest of the file?",
+      "range": {
+        "startLine": 3734,
+        "startChar": 0,
+        "endLine": 3736,
+        "endChar": 31
+      },
+      "revId": "f3c4c7ca056bd128cbf29377268d034a4ba3d23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
