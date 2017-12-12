@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0e8b71c_b4351107",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-12T20:26:45Z",
+      "side": 1,
+      "message": "We\u0027re returning nullptr here to indicate a failure to grow. When this happens, if it\u0027s called from wasm, we retain the older memory, and return -1 later on. So nothing to free in that case. \nWhen Memory.Grow is called from JS, RangeError is thrown, and detach is called which frees the memory, so nothing more is needed here.",
+      "parentUuid": "e020e19c_064f61eb",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "1c9dc5a6b554eff31c5ebfbd5b4da1b862e6d5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a708f9a4_3608b791",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-12T13:48:20Z",
       "side": 1,
       "message": "Similarly, do we need to free something here?",
+      "range": {
+        "startLine": 403,
+        "startChar": 13,
+        "endLine": 403,
+        "endChar": 19
+      },
+      "revId": "1c9dc5a6b554eff31c5ebfbd5b4da1b862e6d5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a03ed42_4355ead1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-12T20:26:45Z",
+      "side": 1,
+      "message": "Same as previous comment, it\u0027s only used as an indicator of failure to grow. And memory is detached later from JS.",
+      "parentUuid": "a708f9a4_3608b791",
       "range": {
         "startLine": 403,
         "startChar": 13,
