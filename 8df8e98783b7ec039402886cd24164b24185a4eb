@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "2bd97007_1373b948",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-12-12T18:48:33Z",
+      "side": 1,
+      "message": "Probably so that we can set a good start position in the line below.",
+      "parentUuid": "a30d0f11_d252dc67",
+      "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6cb4c5a_5bb8fe7f",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 11
