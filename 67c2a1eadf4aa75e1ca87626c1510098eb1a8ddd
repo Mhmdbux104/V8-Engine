@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d93a9665_570b23b3",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:56:49Z",
+      "side": 1,
+      "message": "If this is only used for elements, perhaps store_element_handler_map or so?",
+      "revId": "67c2a1eadf4aa75e1ca87626c1510098eb1a8ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2994ed_3756bbff",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-12T14:56:49Z",
+      "side": 1,
+      "message": "Why don\u0027t we just do it based on smi-handler type?",
+      "revId": "67c2a1eadf4aa75e1ca87626c1510098eb1a8ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
