@@ -142,6 +142,8 @@ class ShellArrayBufferAllocator : public ArrayBufferAllocatorBase {
 
  private:
   virtual size_t GetAllocLength(size_t length) const {
+    // If length is above the limit, don't round up as that may overflow.
+    if (length >= kTwoGB) return kTwoGB;
     size_t page_size = base::OS::AllocatePageSize();
     size_t alloc_size = RoundUp(length, page_size);
     return alloc_size;
