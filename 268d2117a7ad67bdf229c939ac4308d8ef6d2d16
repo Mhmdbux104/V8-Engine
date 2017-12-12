@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b2491c5_156d8964",
+        "filename": "src/v8.gyp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Food for thoughts for the future: How does this exactly work when we cross-compile? Will this action be called twice, once for host once for target? I remember there was some configuration magic about host/target toolchain in some gyp targets. I don\u0027t know if that\u0027ll apply here.\n\nBut actually this should not be called twice, there should rather just be one call that within gn has two rounds on host and target toolchains. Probably seen from node\u0027s gyp p-o-v we don\u0027t need two toolchains there as V8 is the only part that requires a run on the host I assume.",
+      "range": {
+        "startLine": 2580,
+        "startChar": 21,
+        "endLine": 2580,
+        "endChar": 34
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eec972fd_707c7d65",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "this needs indentation",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd9200a3_aaa4fbbf",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "I think gn wants double quotes around strings.",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9809620_a941867f",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d put all things that should end up in separate lines into a list first and then write them using join. That\u0027s easier to extend and we don\u0027t get it wrong where to place the various \\n:\n\nlines \u003d []\nfor ...\n  lines.append(line)\nlines.append(another_line)\n\nargs_file.write(\u0027\\n\u0027.join(lines))",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

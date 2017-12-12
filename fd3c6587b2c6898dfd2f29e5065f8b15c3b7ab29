@@ -566,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "8d1709cf_a304f5cc",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "562d2458_bfa25525",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83035d5_9beff09f",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -610,6 +634,30 @@
       "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0223c8c_dfffb0f6",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8f7fdb4_f07cca07",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -660,6 +708,30 @@
     },
     {
       "key": {
+        "uuid": "9a0c2540_7073ad64",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c18be79c_a6cdd45a",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c01bea17_60ed8934",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 5
@@ -704,6 +776,30 @@
       "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7369d414_7e58cc33",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78872ce8_a6f3d874",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -798,6 +894,30 @@
       "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f52fc66_d4616421",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd4164f0_73fe1687",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -942,6 +1062,30 @@
     },
     {
       "key": {
+        "uuid": "26c48dc4_c6aa1635",
+        "filename": "tools/node/fetch_deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61bd373b_d59bf8fa",
+      "range": {
+        "startLine": 70,
+        "startChar": 45,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb7c0d80_b7a1b1cf",
         "filename": "tools/node/node_common.py",
         "patchSetId": 5
@@ -986,6 +1130,30 @@
       "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa163a1_f373d48f",
+        "filename": "tools/node/node_common.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T13:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5c4f5b8_5fdc3009",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "fd3c6587b2c6898dfd2f29e5065f8b15c3b7ab29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
