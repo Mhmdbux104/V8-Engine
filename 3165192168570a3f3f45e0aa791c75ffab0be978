@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32a1f0dd_65eb9f2a",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-12T12:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ca8835_9a282cac",
+      "range": {
+        "startLine": 3201,
+        "startChar": 4,
+        "endLine": 3201,
+        "endChar": 51
+      },
+      "revId": "3165192168570a3f3f45e0aa791c75ffab0be978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb855b8a_0c8b3b23",
         "filename": "src/deoptimizer.cc",
         "patchSetId": 1
@@ -57,6 +81,24 @@
       "revId": "3165192168570a3f3f45e0aa791c75ffab0be978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cd9dc9_424ffa0e",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-12T12:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d824409_92f27ae7",
+      "revId": "3165192168570a3f3f45e0aa791c75ffab0be978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
