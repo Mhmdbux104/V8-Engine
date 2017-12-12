@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8cdbf84_fae18fd5",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-12T07:34:09Z",
+      "side": 1,
+      "message": "I avoided the term IIFE because it means Immediately Invoked. Which in this case is not quite...\n\nI added a comment and renamed it kWrappedAsFunction.",
+      "parentUuid": "de78833d_3a3d97c2",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 12
+      },
+      "revId": "36f8017da6a01e04da72715bedd683c8ac3d2d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0be37c3a_6ef8176b",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "58f21f76_af6487d6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3192,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-12T07:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be37c3a_6ef8176b",
+      "range": {
+        "startLine": 3192,
+        "startChar": 4,
+        "endLine": 3192,
+        "endChar": 28
+      },
+      "revId": "36f8017da6a01e04da72715bedd683c8ac3d2d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f0c9a84_87e09846",
         "filename": "src/parsing/parser.h",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-11T09:36:16Z",
       "side": 1,
       "message": "This function is potentially called on a background thread so it shouldn\u0027t use handles.\n\nThe handle will probably be null in the background case though, since your wrapped-function-parsing is probably done only in the foreground thread?\n\nBut still I\u0027d like to avoid even having the handle here.\n\nImo a more elegant solution would be to convert to AstRawString earlier (e.g., in ParseWrapped) and pass a ZoneList of AstRawString here. And pls add an assert that we\u0027re on the main thread when doing the conversion. Wdyt?\n\nThen you can pass a ZoneList* as a parameter, that\u0027ll also clean up the callsites (no need to create the null handles).",
+      "range": {
+        "startLine": 434,
+        "startChar": 34,
+        "endLine": 434,
+        "endChar": 62
+      },
+      "revId": "36f8017da6a01e04da72715bedd683c8ac3d2d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437bdb20_35359e4a",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-12T07:34:09Z",
+      "side": 1,
+      "message": "Done. I moved the allocation of argument expressions to the outside.",
+      "parentUuid": "2f0c9a84_87e09846",
       "range": {
         "startLine": 434,
         "startChar": 34,
