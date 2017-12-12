@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5a2202e_b0089879",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "Ideally there\u0027d be no need to overwrite _get_cmd_params. Maybe you could add another method _get_suite_flags, positioned right here? The default would be empty and this suite would overwrite it and pass those three flags.\n\nIf other suites do something similar, but in a different position, we should find a compromise location. E.g. those three flags here could be concatenated at any position.",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d080cf_03381a96",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of separate precompute compared to just having this in the constructor? I know this would ease testing if we\u0027d do any...",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 21
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0ba9cc_92cbc654",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "nit: Wondering about this name. How about variant_flags?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd2f1f1_a487841d",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "nit: Maybe premature optimization, but if self.user_flags is empty, we could just keep a reference to flags. Otherwise the list is copied all the time.\n\nMaybe in some extra CL we can wrap the variant flags and certain other immutable things with \"freeze\", to be sure they\u0027re not mutated.",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab057186_d5f0671d",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "nit: Probably again premature optimization, but the cmp function on tuples is probably faster, as it is sorted by one tuple key after the other. with get_id we need to build the string representation each time.\n\nWe could also just store the string id in an extra precomputed immutable field and just return it?",
+      "range": {
+        "startLine": 190,
+        "startChar": 15,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e3fdc6_7dea7818",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "nit: id is colliding slightly with the field id, which is something completely different. The field will go away soon, but maybe add a TODO there to clarify this.",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 195,
+        "endChar": 12
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a33fa59e_af7394fe",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-12T15:26:58Z",
+      "side": 1,
+      "message": "This will be standard list stringification, right? Maybe make it nicer using \u0027 \u0027.join(self.user_flags)?",
+      "range": {
+        "startLine": 196,
+        "startChar": 53,
+        "endLine": 196,
+        "endChar": 68
+      },
+      "revId": "ce2a84251012e86866238068c73265bf47055396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
