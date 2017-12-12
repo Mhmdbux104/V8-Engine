@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0ff6db7_2e8e63a5",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-12-12T17:53:54Z",
+      "side": 1,
+      "message": "This will break.",
+      "revId": "8c205c0b3aa3b4f7f79dfc97782b8614e5454fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
