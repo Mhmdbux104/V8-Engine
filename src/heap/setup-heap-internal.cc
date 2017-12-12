@@ -391,6 +391,14 @@ void Heap::CreateApiObjects() {
       isolate->factory()->NewStruct(INTERCEPTOR_INFO_TYPE, TENURED));
   info->set_flags(0);
   set_noop_interceptor_info(*info);
+
+  Handle<AccessorInfo> accessor_info = isolate->factory()->NewAccessorInfo();
+  Handle<Foreign> setter =
+      isolate->factory()->NewForeign(reinterpret_cast<v8::internal::Address>(
+                                         &Accessors::ReconfigureToDataProperty),
+                                     TENURED);
+  accessor_info->set_setter(*setter);
+  set_reconfigure_to_data_property_info(*accessor_info);
 }
 
 void Heap::CreateInitialObjects() {
