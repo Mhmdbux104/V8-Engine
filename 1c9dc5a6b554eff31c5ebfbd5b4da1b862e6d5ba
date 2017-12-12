@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e020e19c_064f61eb",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:48:20Z",
+      "side": 1,
+      "message": "Do we need to free the region if we fail to set the protection?",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "1c9dc5a6b554eff31c5ebfbd5b4da1b862e6d5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a708f9a4_3608b791",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-12T13:48:20Z",
+      "side": 1,
+      "message": "Similarly, do we need to free something here?",
+      "range": {
+        "startLine": 403,
+        "startChar": 13,
+        "endLine": 403,
+        "endChar": 19
+      },
+      "revId": "1c9dc5a6b554eff31c5ebfbd5b4da1b862e6d5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
