@@ -431,6 +431,30 @@
     },
     {
       "key": {
+        "uuid": "14073735_9f5ff791",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-12T11:06:24Z",
+      "side": 1,
+      "message": "Ack thanks.",
+      "parentUuid": "0abc2d8f_6a2d960e",
+      "range": {
+        "startLine": 2389,
+        "startChar": 2,
+        "endLine": 2389,
+        "endChar": 68
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46c28ee2_fd38bbcd",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
@@ -795,6 +819,30 @@
       "side": 1,
       "message": "So, originally this was supposed to be used for VisitYieldStar too (the only thing which passes a value), but I seem to have omitted that change in this CL. I\u0027m fine to remove it. (thinking about it, since yield* is the only thing that needs certain behaviours, there\u0027s no need to wrap those particular behaviours).\n\nSo, I decided the following: BuildIteratorNext() needs to do more than just perform CallProperty.. There\u0027s now a place to put an await (when it\u0027s needed), and a mandatory register operand to store the result object, and will throw an exception if the result is not a receiver (which it should have done before but apparently didn\u0027t). So this way it does more, and can be reused by most iterator users in the spec.",
       "parentUuid": "e210a2b2_31a29e2f",
+      "range": {
+        "startLine": 158,
+        "startChar": 25,
+        "endLine": 158,
+        "endChar": 67
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7397e09d_1f92bb2b",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-12T11:06:24Z",
+      "side": 1,
+      "message": "Sounds good to me, thanks.",
+      "parentUuid": "76d1df55_1127358f",
       "range": {
         "startLine": 158,
         "startChar": 25,
