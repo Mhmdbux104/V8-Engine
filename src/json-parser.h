@@ -52,6 +52,62 @@ class JsonParser BASE_EMBEDDED {
   static const int kEndOfString = -1;
 
  private:
+
+  struct StackItem {
+    StackItem() : type(Type::Top) {}
+
+    enum class Type {
+      Object,
+      ObjectKey,
+      Array,
+      Top
+    };
+    Type type;
+
+    struct DataForObject {
+      DataForObject(Handle<JSObject> object) : object(object), map(object->map()), transitioning(true) {}
+      Handle<JSObject> object;
+      Handle<Map> map;
+      Handle<Map> target;
+      bool transitioning;
+    };
+
+    struct DataForObjectKey {
+      Handle<String> key;
+    };
+// For Object, we need to store the current set of read key-value pairs.
+
+    // For ObjectKey, we need to store the currently read key.
+
+    // For Array, we need to store the currently read elements.
+    union {
+      DataForObject data_for_object;
+      DataForObjectKey data_for_object_key;
+    };
+    // FIXME: maybe we should just store some kind of a generic handle, not a union.
+
+    static StackItem Top() {
+      StackItem i;
+      i.type = Type::Top;
+      return i;
+    }
+
+    static StackItem Object(Handle<JSObject> object) {
+      StackItem i;
+      i.type = Type::Object;
+      i.data_for_object = DataForObject(object);
+      return i;
+    }
+
+    static StackItem ObjectKey(Handle<String> key) {
+      StackItem i;
+      i.type = Type::ObjectKey;
+      i.data_for_object_key = DataForObjectKey(key);
+      return i;
+    }
+};
+
+
   JsonParser(Isolate* isolate, Handle<String> source);
 
   // Parse a string containing a single JSON value.
@@ -107,6 +163,10 @@ class JsonParser BASE_EMBEDDED {
   // A JSON value is either a (double-quoted) string literal, a number literal,
   // one of "true", "false", or "null", or an object or array literal.
   Handle<Object> ParseJsonValue();
+
+  Handle<Object> ParseJsonValue2();
+  void ParseKey(Handle<Map> map, Handle<String>* key, Handle<Map>* target, bool* transitioning, bool* unexpected_character);
+  void CompleteValue(Handle<Object> last_completed_value, std::stack<StackItem>* thing_stack);
 
   // Parse a JSON object literal (grammar production JSONObject).
   // An object literal is a squiggly-braced and comma separated sequence

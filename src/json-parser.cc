@@ -509,6 +509,251 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
   return scope.CloseAndEscape(json_object);
 }
 
+// template <bool seq_one_byte>
+// Handle<String> JsonParser<seq_one_byte>::ParseKey() {
+//   DCHECK_EQ(c0_, '"');
+//   Advance();
+
+//   if (IsDecimalDigit(c0_)) {
+//     ParseElementResult element_result = ParseElement(json_object);
+//     if (element_result == kNullHandle) return Handle<Object>::null();
+//     if (element_result == kElementFound) continue;
+//   }
+// }
+
+// FIXME: need target
+template <bool seq_one_byte>
+void JsonParser<seq_one_byte>::AddKeyValuePairToObject(Handle<String> key, Handle<Object> value, std::stack<StackItem>* thing_stack) {
+  DCHECK_EQ(thing_stack->top().type, StackItem::Type::Object);
+  bool* transitioning = &(thing_stack->top().transitioning);
+
+  if (*transitioning) {
+    PropertyDetails details =
+        target->instance_descriptors()->GetDetails(descriptor);
+    Representation expected_representation = details.representation();
+
+    if (value->FitsRepresentation(expected_representation)) {
+      if (expected_representation.IsHeapObject() &&
+          !target->instance_descriptors()
+          ->GetFieldType(descriptor)
+          ->NowContains(value)) {
+        Handle<FieldType> value_type(
+            value->OptimalType(isolate(), expected_representation));
+        Map::GeneralizeField(target, descriptor, details.constness(),
+                             expected_representation, value_type);
+      }
+      DCHECK(target->instance_descriptors()
+             ->GetFieldType(descriptor)
+             ->NowContains(value));
+      properties.push_back(value);
+      *map = *target;
+      descriptor++;
+    } else {
+      *transitioning = false;
+      // Commit the intermediate state to the object and stop transitioning.
+      CommitStateToJsonObject(json_object, map, properties.GetVector());
+
+      JSObject::DefinePropertyOrElementIgnoreAttributes(json_object, key, value)
+          .Check();
+    }
+  } else {
+    JSObject::DefinePropertyOrElementIgnoreAttributes(json_object, key,
+                                                      value)
+        .Check();
+  }
+}
+
+
+template <bool seq_one_byte>
+void JsonParser<seq_one_byte>::CompleteValue(Handle<Object> last_completed_value, std::stack<StackItem>* thing_stack) {
+
+  while (true) {
+    typename StackItem::Type type = thing_stack->top().type;
+    switch (type) {
+      case StackItem::Type::ObjectKey:
+        // We've read the key before, and we just received the value.
+        Handle<String> key = thing_stack->top().data_for_object_key.key;
+        thing_stack->pop();
+
+        // Add the key-value pair into the object.
+        AddKeyValuePairToObject(key, last_completed_value, thing_stack);
+
+        // We cannot pop anything more from the stack; the object might contain
+        // more keys.
+        return;
+      case StackItem::Type::Top:
+        // Finished reading the top level item (object or array).
+        return;
+      default:
+        UNREACHABLE();
+    }
+  }
+
+}
+
+// FIXME: transitioning needs to be in the object data!
+template <bool seq_one_byte>
+void JsonParser<seq_one_byte>::ParseKey(Handle<Map> map, Handle<String>* key, Handle<Map>* target, bool* transitioning, bool* unexpected_character) {
+  // Try to follow existing transitions as long as possible. Once we stop
+  // transitioning, no transition can be found anymore.
+  if (*transitioning) {
+    // First check whether there is a single expected transition. If so, try
+    // to parse it first.
+    bool follow_expected = false;
+    if (seq_one_byte) {
+      DisallowHeapAllocation no_gc;
+      TransitionsAccessor transitions(*map, &no_gc);
+      *key = transitions.ExpectedTransitionKey();
+      follow_expected = !key->is_null() && ParseJsonString(*key);
+      // If the expected transition hits, follow it.
+      if (follow_expected) {
+        *target = transitions.ExpectedTransitionTarget();
+      }
+    }
+    if (!follow_expected) {
+      // If the expected transition failed, parse an internalized string and
+      // try to find a matching transition.
+      *key = ParseJsonInternalizedString();
+      if (key->is_null()) {
+        *unexpected_character = true;
+        return;
+      }
+
+      *target = TransitionsAccessor(map).FindTransitionToField(*key);
+      // If a transition was found, follow it and continue.
+      *transitioning = !target->is_null();
+    }
+  }
+}
+
+template <bool seq_one_byte>
+Handle<Object> JsonParser<seq_one_byte>::ParseJsonValue2() {
+  // FIXME: do we put the HandleScope on top? Doesn't it keep too much handles... or not?
+  HandleScope scope(isolate());
+  // Need to store the keys we're parsing too, plus, the previous array values!
+  std::stack<StackItem> thing_stack;
+  thing_stack.push(StackItem::Top());
+
+  // The last completed value.
+  Handle<Object> last_value = Handle<Object>::null();
+
+  while (true) {
+    typename StackItem::Type type = thing_stack.top().type;
+
+    if (type == StackItem::Type::Object) {
+      if (c0_ == '}') {
+        StackItem::DataForObject* data = &(thing_stack.top().data_for_object);
+        // If we transitioned until the very end, transition the map now.
+        if (data->transitioning) {
+          CommitStateToJsonObject(data->object, data->map, properties.GetVector());
+        }
+
+        last_value = data->object;
+        if (last_value.is_null) {
+          return ReportUnexpectedCharacter();
+        }
+        // Completed a value; use it (either store it in an array if we're
+        // inside an array, or use it as a value for a key-value pair inside an
+        // object, if we're inside an object).
+        thing_stack.pop();
+        AdvanceSkipWhitespace();
+        continue;
+      }
+
+      // Want to read a key next.
+      if (c0_ != '"') return ReportUnexpectedCharacter();
+      // FIXME: array index keys and string keys.
+
+      typename StackItem::DataForObject* data = &(thing_stack.top().data_for_object);
+      Handle<String> key;
+      bool unexpected_character = false;
+      ParseKey(&(data->map), &key, &(data->target), &(data->transitioning), &unexpected_character);
+      if (unexpected_character) {
+        return ReportUnexpectedCharacter();
+      }
+
+      if (c0_ != ':') return ReportUnexpectedCharacter();
+      AdvanceSkipWhitespace();
+      thing_stack.emplace(StackItem::ObjectKey(key));
+      // Next we'll parse the value, and once it's done, we'll pop ObjectKey out
+      // of the stack.
+      continue;
+    }
+    // FIXME: where to read the comma?? Trailing commas are not allowed?? Don't read too many commas.
+
+
+    if (type == StackItem::Type::Array || type == StackItem::Type::ObjectKey) {
+      if (c0_ == '{') {
+        Handle<JSObject> json_object =
+            factory()->NewJSObject(object_constructor(), pretenure_);
+        thing_stack.emplace(StackItem::Object(json_object));
+        AdvanceSkipWhitespace();
+        continue;
+      }
+
+    }
+  }
+  return last_value;
+
+
+
+  // while (true) {
+
+  //   if (thing_stack.top() == ParsingItem::None || thing_stack.top() == ParsingItem::Array) {
+  //   }
+
+
+  //   if (c0_ == '{') {
+  //     thing_stack.push(ParsingItem::Object);
+  //     AdvanceSkipWhitespace();
+  //     continue;
+  //   }
+  //   if (c0_ == '}') {
+  //     if (thing_stack.top() != ParsingItem::Object) {
+  //       // FIXME: unexpected
+  //     }
+  //     thing_stack.pop();
+  //     AdvanceSkipWhitespace();
+  //     continue;
+  //   }
+
+  //   // If we're inside an object, parse a key-value pair.
+
+  // }
+  //   if (c0_ == '"') return ParseJsonString();
+  //   if ((c0_ >= '0' && c0_ <= '9') || c0_ == '-') return ParseJsonNumber();
+  // if (c0_ == '{') return ParseJsonObject();
+  // if (c0_ == '[') return ParseJsonArray();
+  // if (c0_ == 'f') {
+  //   if (AdvanceGetChar() == 'a' && AdvanceGetChar() == 'l' &&
+  //       AdvanceGetChar() == 's' && AdvanceGetChar() == 'e') {
+  //     AdvanceSkipWhitespace();
+  //     return factory()->false_value();
+  //   }
+  //   return ReportUnexpectedCharacter();
+  // }
+  // if (c0_ == 't') {
+  //   if (AdvanceGetChar() == 'r' && AdvanceGetChar() == 'u' &&
+  //       AdvanceGetChar() == 'e') {
+  //     AdvanceSkipWhitespace();
+  //     return factory()->true_value();
+  //   }
+  //   return ReportUnexpectedCharacter();
+  // }
+  // if (c0_ == 'n') {
+  //   if (AdvanceGetChar() == 'u' && AdvanceGetChar() == 'l' &&
+  //       AdvanceGetChar() == 'l') {
+  //     AdvanceSkipWhitespace();
+  //     return factory()->null_value();
+  //   }
+  //   return ReportUnexpectedCharacter();
+  // }
+  // return ReportUnexpectedCharacter();
+
+
+  return Handle<Object>::null();
+}
+
 template <bool seq_one_byte>
 void JsonParser<seq_one_byte>::CommitStateToJsonObject(
     Handle<JSObject> json_object, Handle<Map> map,
