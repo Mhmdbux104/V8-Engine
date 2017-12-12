@@ -46,6 +46,30 @@
       "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f1ed2a_c45a8f13",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5518,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-12T08:05:44Z",
+      "side": 1,
+      "message": "The flag will never reach 100%. How can be certain that garbage collection triggered based on the flag output?",
+      "parentUuid": "5d455fba_94da1773",
+      "range": {
+        "startLine": 5518,
+        "startChar": 28,
+        "endLine": 5518,
+        "endChar": 29
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
