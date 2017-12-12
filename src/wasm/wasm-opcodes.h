@@ -564,15 +564,16 @@ class LoadType {
 
   // Allow implicit convertion of the enum value to this wrapper.
   constexpr LoadType(LoadTypeValue val)  // NOLINT(runtime/explicit)
-      : val(val) {}
+      : val_(val) {}
 
-  constexpr unsigned GetSizeLog2() const { return kLoadSizeLog2[val]; }
+  constexpr LoadTypeValue value() const { return val_; }
+  constexpr unsigned GetSizeLog2() const { return kLoadSizeLog2[val_]; }
   constexpr unsigned GetSize() const { return 1 << GetSizeLog2(); }
-  constexpr ValueType GetValueType() const { return kValueType[val]; }
-  constexpr MachineType GetMemType() const { return kMemType[val]; }
+  constexpr ValueType GetValueType() const { return kValueType[val_]; }
+  constexpr MachineType GetMemType() const { return kMemType[val_]; }
 
  private:
-  const LoadTypeValue val;
+  const LoadTypeValue val_;
 
   static constexpr uint8_t kLoadSizeLog2[] = {
 #define LOAD_SIZE(_, __, ___, size) size,
@@ -615,15 +616,16 @@ class StoreType {
 
   // Allow implicit convertion of the enum value to this wrapper.
   constexpr StoreType(StoreTypeValue val)  // NOLINT(runtime/explicit)
-      : val(val) {}
+      : val_(val) {}
 
-  constexpr unsigned GetSizeLog2() const { return kStoreSizeLog2[val]; }
+  constexpr StoreTypeValue value() const { return val_; }
+  constexpr unsigned GetSizeLog2() const { return kStoreSizeLog2[val_]; }
   constexpr unsigned GetSize() const { return 1 << GetSizeLog2(); }
-  constexpr ValueType GetValueType() const { return kValueType[val]; }
-  constexpr ValueType GetMemRep() const { return kMemRep[val]; }
+  constexpr ValueType GetValueType() const { return kValueType[val_]; }
+  constexpr ValueType GetMemRep() const { return kMemRep[val_]; }
 
  private:
-  const StoreTypeValue val;
+  const StoreTypeValue val_;
 
   static constexpr uint8_t kStoreSizeLog2[] = {
 #define STORE_SIZE(_, __, ___, size) size,
