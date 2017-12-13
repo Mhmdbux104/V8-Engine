@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "b83686c2_e3775382",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "\u003d\u003e \"trace stress marking progress\"",
+      "range": {
+        "startLine": 643,
+        "startChar": 48,
+        "endLine": 643,
+        "endChar": 56
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35ebd89_14aa07b5",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "\u003d\u003e \"trace stress scavenge progress\"",
+      "range": {
+        "startLine": 645,
+        "startChar": 30,
+        "endLine": 645,
+        "endChar": 31
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7e4d80_6ad7cf8a",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "fuzzer_gc_analysis does not make sense if it is not called with --stress-marking or --stress-scavenge. Let\u0027s put a flag implication on both to turn them on by default with --fuzzer_gc_analysis",
+      "range": {
+        "startLine": 696,
+        "startChar": 12,
+        "endLine": 696,
+        "endChar": 30
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da1521c1_af1a478a",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -115,6 +184,92 @@
         "endLine": 5518,
         "endChar": 29
       },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54edce3_cbe39a6a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "\u003d\u003e \"The maximum percent of ...\"",
+      "range": {
+        "startLine": 2428,
+        "startChar": 5,
+        "endLine": 2428,
+        "endChar": 9
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3c8b00_fb40ba63",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "\u003d\u003e \"This is tracked when specifying --fuzzer-gc-analysis\"",
+      "range": {
+        "startLine": 2429,
+        "startChar": 22,
+        "endLine": 2429,
+        "endChar": 29
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757681c2_8df681d3",
+        "filename": "src/heap/stress-scavenge-observer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "Why is this todo here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5607206b_97a9eac0",
+        "filename": "src/heap/stress-scavenge-observer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-13T20:48:38Z",
+      "side": 1,
+      "message": "\u003d\u003e \"The maximum...\"",
       "revId": "9f6a9fbe0a358a07e7cd7dea9650d4c483884e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
