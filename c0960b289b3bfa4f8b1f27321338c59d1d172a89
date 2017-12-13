@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "9b742bca_33e040ac",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T12:46:10Z",
+      "side": 1,
+      "message": "Done. I placed the TODO in \"simulator-base.h\" so that it is not burried in the arhcitecture-specific ports.",
+      "parentUuid": "3b24b8e0_1191aebd",
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c5e840_4ec6b7d5",
         "filename": "src/arm64/simulator-arm64.h",
         "patchSetId": 2
@@ -56,6 +74,24 @@
       "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72792d1_3f446ac5",
+        "filename": "src/arm64/simulator-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T12:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c5e840_4ec6b7d5",
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "55cf0323_e540b907",
+        "filename": "src/simulator-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T12:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "190ddf39_ec3ce1fb",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fda2a2c0_c15ec726",
         "filename": "src/simulator-base.h",
         "patchSetId": 2
@@ -102,6 +162,30 @@
       "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eadd93ba_1513cf7e",
+        "filename": "src/simulator-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T12:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda2a2c0_c15ec726",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
