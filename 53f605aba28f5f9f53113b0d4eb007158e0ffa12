@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7db67fc7_06dc356c",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-13T22:27:11Z",
+      "side": 1,
+      "message": "Done, wasn\u0027t sure if DEPRECATE_SOON was relevant if I\u0027m replacing with a method of the same name, added now.",
+      "parentUuid": "ac1b881d_2132b827",
+      "revId": "53f605aba28f5f9f53113b0d4eb007158e0ffa12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c9d8e9a_9737792e",
         "filename": "src/api.cc",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "53f605aba28f5f9f53113b0d4eb007158e0ffa12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c028442_7ecf4a19",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-13T22:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9d8e9a_9737792e",
+      "revId": "53f605aba28f5f9f53113b0d4eb007158e0ffa12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
