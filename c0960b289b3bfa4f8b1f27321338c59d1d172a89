@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8c226e0c_c915671f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-13T11:56:19Z",
+      "side": 1,
+      "message": "Nit: most people omit this dot, as also git omits it on its own generated commit messages. You also typically do not have it on email subjects.\nNot sure if there is any style guide on this, but I also prefer omitting it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 52,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b24b8e0_1191aebd",
         "filename": "src/arm/simulator-arm.cc",
         "patchSetId": 2
