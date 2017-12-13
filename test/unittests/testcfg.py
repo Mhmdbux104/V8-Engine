@@ -6,11 +6,11 @@ import os
 
 from testrunner.local import command
 from testrunner.local import utils
-from testrunner.local.testsuite import TestSuite, StandardVariantGenerator
-from testrunner.objects.testcase import TestCase
+from testrunner.local import testsuite
+from testrunner.objects import testcase
 
 
-class GoogleTestSuite(TestSuite):
+class GoogleTestSuite(testsuite.TestSuite):
   def ListTests(self, context):
     shell = os.path.abspath(os.path.join(context.shell_dir, self.name))
     if utils.IsWindows():
@@ -51,10 +51,10 @@ class GoogleTestSuite(TestSuite):
     return GoogleTestCase
 
   def _VariantGeneratorFactory(self):
-    return StandardVariantGenerator
+    return testsuite.StandardVariantGenerator
 
 
-class GoogleTestCase(TestCase):
+class GoogleTestCase(testcase.TestCase):
   def _get_suite_flags(self, ctx):
     return (
         ["--gtest_filter=" + self.path] +

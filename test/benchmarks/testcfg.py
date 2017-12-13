@@ -31,7 +31,7 @@ import shutil
 
 from testrunner.local import statusfile
 from testrunner.local import testsuite
-from testrunner.objects.testcase import TestCase
+from testrunner.objects import testcase
 
 
 class BenchmarksVariantGenerator(testsuite.VariantGenerator):
@@ -44,7 +44,7 @@ class BenchmarksVariantGenerator(testsuite.VariantGenerator):
       return self.standard_variant
     return self.fast_variants
 
-  def GetFlagSets(self, testcase, variant):
+  def GetFlagSets(self, test, variant):
     return testsuite.FAST_VARIANT_FLAGS[variant]
 
 
@@ -116,13 +116,13 @@ class BenchmarksTestSuite(testsuite.TestSuite):
     return tests
 
   def _test_class(self):
-    return BenchmarksTestCase
+    return TestCase
 
   def _VariantGeneratorFactory(self):
     return BenchmarksVariantGenerator
 
 
-class BenchmarksTestCase(TestCase):
+class TestCase(testcase.TestCase):
   def _get_files_params(self, ctx):
     path = self.path
     testroot = self.suite.testroot

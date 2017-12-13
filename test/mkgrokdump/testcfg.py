@@ -6,7 +6,7 @@ import os
 import difflib
 
 from testrunner.local import testsuite
-from testrunner.objects.testcase import TestCase
+from testrunner.objects import testcase
 
 
 SHELL = 'mkgrokdump'
@@ -17,10 +17,10 @@ class MkGrokdump(testsuite.TestSuite):
     return [test]
 
   def _test_class(self):
-    return MkGrokTestCase
+    return TestCase
 
-  def IsFailureOutput(self, testcase):
-    output = testcase.output
+  def IsFailureOutput(self, test):
+    output = test.output
     v8_path = os.path.dirname(os.path.dirname(os.path.abspath(self.root)))
     expected_path = os.path.join(v8_path, "tools", "v8heapconst.py")
     with open(expected_path) as f:
@@ -41,7 +41,7 @@ class MkGrokdump(testsuite.TestSuite):
     return False
 
 
-class MkGrokTestCase(TestCase):
+class TestCase(testcase.TestCase):
   def _get_variant_flags(self):
     return []
 
