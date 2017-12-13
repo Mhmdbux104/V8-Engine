@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9f534605_28c2d3c6",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4381,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-12-13T22:30:10Z",
+      "side": 1,
+      "message": "Oh, I misunderstood the CL description. Do you mean that the intent is to rename SetProtectionChecked to SetProtection?",
+      "parentUuid": "7db67fc7_06dc356c",
+      "revId": "53f605aba28f5f9f53113b0d4eb007158e0ffa12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c9d8e9a_9737792e",
         "filename": "src/api.cc",
         "patchSetId": 2
