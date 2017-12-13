@@ -34,6 +34,24 @@
       "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479335a4_3380cd45",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-13T08:38:02Z",
+      "side": 0,
+      "message": "My suggestion was to use WriteToField inside of AllocateStorageForMap. Not for performance reasons but for code quality reasons :)\n\nThe question is what your change exactly makes faster. If it\u0027s just the WriteBarrierMode, what about just passing it into WriteToField? If it\u0027s avoiding the double loop: do WriteToField inside of the loop in AllocateStorageForMap to use only a single loop. I mainly don\u0027t really like all these lowlevel details being spread all over. V8 used to be in that state and that caused us to have 15 different all slightly differently broken copies of accessing properties... If we can get the benefits while reusing code that would be much preferred.\n\nYou are right about the smi case, and I suppose it doesn\u0027t matter that much for now; you could simply add a comment about it.",
+      "parentUuid": "6cd8a8a6_ff948fff",
+      "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
