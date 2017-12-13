@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3711aaec_9a24fc26",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-13T10:59:18Z",
+      "side": 1,
+      "message": "Oh I see, SafeLoadElements sets `k` to CheckBounds, which is why it needs to be done before NumberAdd below. \n\nI\u0027d vote for making that explicit instead of hiding it in SafeLoadElement, it\u0027s very easy to miss currently.",
+      "revId": "112c1d17c3f36e660b598c32e77ad5d0b310fa35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
