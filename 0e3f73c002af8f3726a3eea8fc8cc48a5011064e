@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2081fdc_4e4e5f32",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-13T08:57:14Z",
+      "side": 1,
+      "message": "This will create a new Object each time SpreadIterable is called, I doubt that kind of overhead is acceptable. Also, please don\u0027t add new macros here as we\u0027re in the process of phasing out .js builtins - if needed, you can always add them in the respective file instead.",
+      "revId": "0e3f73c002af8f3726a3eea8fc8cc48a5011064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
