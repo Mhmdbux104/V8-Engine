@@ -22,6 +22,30 @@
       "revId": "aba57b116410d42d0cfc8201680398a9d83b54cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df746c73_a04d7195",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-13T08:30:05Z",
+      "side": 0,
+      "message": "IMHO, there is no need. I\u0027ve already migrated it (in buildbucket.config on meta/config branch) and not planning to bring it back to CQ since it wasn\u0027t there in the first place.",
+      "parentUuid": "e2937109_8a852155",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 7
+      },
+      "revId": "aba57b116410d42d0cfc8201680398a9d83b54cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
