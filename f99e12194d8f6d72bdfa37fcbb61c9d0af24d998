@@ -39,6 +39,24 @@
       "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27e73b2_9a058f3a",
+        "filename": "test/debugger/debug/es6/debug-stepnext-for.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-13T21:25:00Z",
+      "side": 1,
+      "message": "Can spread operator throw an exception or trigger JavaScript execution?\nI just worried that if we set breakpoint at the following line and ...b trigger exception or any other code execution then we will break after this execution/exception.\nvar a \u003d [...b];",
+      "parentUuid": "001a33ec_93d5cb88",
+      "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
