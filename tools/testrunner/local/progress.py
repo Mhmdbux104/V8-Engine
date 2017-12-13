@@ -50,7 +50,7 @@ class ProgressIndicator(object):
   def Done(self):
     pass
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     pass
 
   def Heartbeat(self):
@@ -129,7 +129,7 @@ class SimpleProgressIndicator(ProgressIndicator):
 
 class VerboseProgressIndicator(SimpleProgressIndicator):
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     if has_unexpected_output:
       if output.HasCrashed():
         outcome = 'CRASH'
@@ -147,7 +147,7 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
 
 class DotsProgressIndicator(SimpleProgressIndicator):
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     total = self.runner.succeeded + len(self.runner.failed)
     if (total > 1) and (total % 50 == 1):
       sys.stdout.write('\n')
@@ -179,7 +179,7 @@ class CompactProgressIndicator(ProgressIndicator):
     self.PrintProgress('Done')
     print ""  # Line break.
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     self.PrintProgress(str(test))
     if has_unexpected_output:
       self.ClearLine(self.last_status_length)
@@ -270,7 +270,7 @@ class JUnitTestProgressIndicator(ProgressIndicator):
     if self.outfile != sys.stdout:
       self.outfile.close()
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     fail_text = ""
     if has_unexpected_output:
       stdout = output.stdout.strip()
@@ -287,7 +287,7 @@ class JUnitTestProgressIndicator(ProgressIndicator):
     self.outputter.HasRunTest(
         test_name=str(test),
         test_cmd=test.cmd.to_string(relative=True),
-        test_duration=test.duration,
+        test_duration=duration,
         test_failure=fail_text)
 
 
@@ -309,21 +309,25 @@ class JsonTestProgressIndicator(ProgressIndicator):
         # Buildbot might start out with an empty file.
         complete_results = json.loads(f.read() or "[]")
 
+    timed_tests = [t for t in self.tests
+                   if self.runner.durations[t] is not None]
+
     duration_mean = None
     if self.tests:
       # Get duration mean.
       duration_mean = (
-          sum(t.duration for t in self.tests) / float(len(self.tests)))
+          sum(self.runner.durations[t] for t in timed_tests) /
+          float(len(self.tests)))
 
     # Sort tests by duration.
-    timed_tests = [t for t in self.tests if t.duration is not None]
-    timed_tests.sort(lambda a, b: cmp(b.duration, a.duration))
+    timed_tests.sort(lambda a, b:
+                     cmp(self.runner.durations[a], self.runner.durations[b]))
     slowest_tests = [
       {
         "name": str(test),
         "flags": test.cmd.args,
         "command": test.cmd.to_string(relative=True),
-        "duration": test.duration,
+        "duration": self.runner.durations[test],
         "marked_slow": statusfile.IsSlow(
             test.suite.GetStatusFileOutcomes(test.name, test.variant)),
       } for test in timed_tests[:20]
@@ -341,7 +345,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
     with open(self.json_test_results, "w") as f:
       f.write(json.dumps(complete_results))
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     # Buffer all tests for sorting the durations in the end.
     self.tests.append(test)
     if not has_unexpected_output:
@@ -359,7 +363,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
       "exit_code": output.exit_code,
       "result": test.suite.GetOutcome(test),
       "expected": test.suite.GetExpectedOutcomes(test),
-      "duration": test.duration,
+      "duration": duration,
 
       # TODO(machenbach): This stores only the global random seed from the
       # context and not possible overrides when using random-seed stress.
@@ -394,7 +398,7 @@ class FlakinessTestProgressIndicator(ProgressIndicator):
         "version": 3,
       }, f)
 
-  def HasRun(self, test, output, has_unexpected_output):
+  def HasRun(self, test, output, duration, has_unexpected_output):
     key = test.get_id()
     outcome = test.suite.GetOutcome(test)
     assert outcome in ["PASS", "FAIL", "CRASH", "TIMEOUT"]
@@ -404,14 +408,14 @@ class FlakinessTestProgressIndicator(ProgressIndicator):
       self.results[key] = {
         "actual": outcome,
         "expected": " ".join(expected_outcomes),
-        "times": [test.duration],
+        "times": [duration],
       }
       self.summary[outcome] = self.summary[outcome] + 1
     else:
       # This is a rerun and a previous result exists.
       result = self.results[key]
       result["actual"] = "%s %s" % (result["actual"], outcome)
-      result["times"].append(test.duration)
+      result["times"].append(duration)
 
 
 PROGRESS_INDICATORS = {

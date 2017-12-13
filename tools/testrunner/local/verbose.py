@@ -86,16 +86,16 @@ def FormatTime(d):
   return time.strftime("%M:%S.", time.gmtime(d)) + ("%03i" % millis)
 
 
-def PrintTestDurations(suites, overall_time):
+def PrintTestDurations(suites, durations, overall_time):
     # Write the times to stderr to make it easy to separate from the
     # test output.
     print
     sys.stderr.write("--- Total time: %s ---\n" % FormatTime(overall_time))
     timed_tests = [ t for s in suites for t in s.tests
-                    if t.duration is not None ]
-    timed_tests.sort(lambda a, b: cmp(b.duration, a.duration))
+                    if durations[t] is not None ]
+    timed_tests.sort(lambda a, b: cmp(durations[b], durations[a]))
     index = 1
     for test in timed_tests[:20]:
-      t = FormatTime(test.duration)
+      t = FormatTime(durations[test])
       sys.stderr.write("%4i (%s) %s\n" % (index, t, test))
       index += 1
