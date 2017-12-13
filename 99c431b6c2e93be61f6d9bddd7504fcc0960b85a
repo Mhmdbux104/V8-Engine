@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "438fc11d_3e2c53db",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-13T20:05:37Z",
+      "side": 1,
+      "message": "eventually, you shouldn\u0027t need this once you rely on your task service account v8-ci-builder@...\nand then you don\u0027t need to deploy puppet creds for v8-bot.",
+      "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8cbfd5d_d67802c9",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 6
@@ -31,6 +48,41 @@
       "side": 1,
       "message": "Discussed offline with Nodir. We didn\u0027t need this for v8-try-builder, because it\u0027s part of project-v8-tryjob-access, but here we don\u0027t have such a group (service-account-v8-bot should be removed after fully migrating to LUCI).",
       "parentUuid": "f8cbfd5d_d67802c9",
+      "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f2ed03_39056072",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-13T20:05:37Z",
+      "side": 1,
+      "message": "you do need this.",
+      "parentUuid": "f8cbfd5d_d67802c9",
+      "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c309c3b_eec71ffc",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-13T20:05:37Z",
+      "side": 1,
+      "message": "good.",
       "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
