@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63cc08fa_4dc63e05",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-13T18:01:46Z",
+      "side": 1,
+      "message": "A little googling confirms MSAN doesn\u0027t poison calloc\u0027ed memory. Removing the line.",
+      "parentUuid": "1d47f75f_84a7e233",
+      "revId": "47eff1d880e0ee2bb20f463333846a833a1da12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee6c4e63_f321d095",
         "filename": "src/d8.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-13T10:28:43Z",
       "side": 1,
       "message": "You can even make these constexpr if you are feeling adventurous.",
+      "revId": "47eff1d880e0ee2bb20f463333846a833a1da12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2572419a_3d987fe0",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-13T18:01:46Z",
+      "side": 1,
+      "message": "I always feel adventurous when working on V8. Done",
+      "parentUuid": "ee6c4e63_f321d095",
       "revId": "47eff1d880e0ee2bb20f463333846a833a1da12f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
