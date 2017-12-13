@@ -76,6 +76,8 @@ class ArrayBufferAllocatorBase : public v8::ArrayBuffer::Allocator {
   virtual ~ArrayBufferAllocatorBase() = default;
 
   void* Allocate(size_t length) override {
+    // If length is above the limit, don't round up as that may overflow.
+    if (length >= kTwoGB) return nullptr;
     size_t alloc_length = GetAllocLength(length);
     // TODO(titzer): allocations should fail if >= 2gb because array buffers
     // store their lengths as a SMI internally.
@@ -92,6 +94,8 @@ class ArrayBufferAllocatorBase : public v8::ArrayBuffer::Allocator {
   }
 
   void* AllocateUninitialized(size_t length) override {
+    // If length is above the limit, don't round up as that may overflow.
+    if (length >= kTwoGB) return nullptr;
     size_t alloc_length = GetAllocLength(length);
     // TODO(titzer): allocations should fail if >= 2gb because array buffers
     // store their lengths as a SMI internally.
