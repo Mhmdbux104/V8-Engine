@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c9d8e9a_9737792e",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-13T22:02:12Z",
+      "side": 1,
+      "message": "nit: to avoid code duplication, could this method just become CHECK(SetProtectionChecked(data, length, protection)?",
+      "revId": "53f605aba28f5f9f53113b0d4eb007158e0ffa12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
