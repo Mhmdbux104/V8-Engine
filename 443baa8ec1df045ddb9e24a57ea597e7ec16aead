@@ -22,6 +22,30 @@
       "revId": "443baa8ec1df045ddb9e24a57ea597e7ec16aead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea847ced_9aa4d8f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1226606
+      },
+      "writtenOn": "2017-12-13T20:47:07Z",
+      "side": 1,
+      "message": "When I build ChromePublic.apk, I got inside assets\\natives_blob.bin, which definitely contains JS and is smaller after this patch.",
+      "parentUuid": "1c4a280d_8fc0d383",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "443baa8ec1df045ddb9e24a57ea597e7ec16aead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
