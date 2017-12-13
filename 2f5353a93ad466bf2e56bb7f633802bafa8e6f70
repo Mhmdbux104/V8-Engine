@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7874a78e_915c6a59",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-13T10:41:46Z",
+      "side": 1,
+      "message": "I just noticed that this has a weird naming. We should probably fix this at some point :)",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 21
+      },
+      "revId": "2f5353a93ad466bf2e56bb7f633802bafa8e6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
