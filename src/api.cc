@@ -479,6 +479,12 @@ void v8::ArrayBuffer::Allocator::SetProtection(
   UNIMPLEMENTED();
 }
 
+bool v8::ArrayBuffer::Allocator::SetProtectionChecked(
+    void* data, size_t length,
+    v8::ArrayBuffer::Allocator::Protection protection) {
+  UNIMPLEMENTED();
+}
+
 namespace {
 
 class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
@@ -539,13 +545,19 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
   virtual void SetProtection(
       void* data, size_t length,
       v8::ArrayBuffer::Allocator::Protection protection) {
+    CHECK(SetProtectionChecked(data, length, protection));
+  }
+
+  virtual bool SetProtectionChecked(
+      void* data, size_t length,
+      v8::ArrayBuffer::Allocator::Protection protection) {
     DCHECK(protection == v8::ArrayBuffer::Allocator::Protection::kNoAccess ||
            protection == v8::ArrayBuffer::Allocator::Protection::kReadWrite);
     base::OS::MemoryPermission permission =
         (protection == v8::ArrayBuffer::Allocator::Protection::kReadWrite)
             ? base::OS::MemoryPermission::kReadWrite
             : base::OS::MemoryPermission::kNoAccess;
-    CHECK(base::OS::SetPermissions(data, length, permission));
+    return base::OS::SetPermissions(data, length, permission);
   }
 };
 
