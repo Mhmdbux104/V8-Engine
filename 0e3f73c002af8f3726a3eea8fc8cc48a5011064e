@@ -33,6 +33,24 @@
       "revId": "0e3f73c002af8f3726a3eea8fc8cc48a5011064e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ce23e7_4761ed88",
+        "filename": "src/js/spread.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-13T12:20:18Z",
+      "side": 1,
+      "message": "On this subject, one iteration of my draft CL[1] to get rid of AST desugaring adds a “JumpIfCallable” bytecode, which is used in GetIterator to throw or not throw a specific error. I eventually only used it for IteratorClose, but it might not be a bad way to do it.\n\n[1] https://chromium-review.googlesource.com/#/c/v8/v8/+/804396/",
+      "parentUuid": "78f8495e_01fe89c6",
+      "revId": "0e3f73c002af8f3726a3eea8fc8cc48a5011064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
