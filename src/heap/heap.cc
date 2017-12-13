@@ -871,14 +871,14 @@ void Heap::ProcessPretenuringFeedback() {
 }
 
 void Heap::InvalidateCodeEmbeddedObjects(Code* code) {
-  MemoryChunk* chunk = MemoryChunk::FromAddress(code->address());
-  CodePageMemoryModificationScope modification_scope(chunk);
+  CodeMemoryModificationScope scope(code_space(), code->address(),
+                                    code->Size());
   code->InvalidateEmbeddedObjects();
 }
 
 void Heap::InvalidateCodeDeoptimizationData(Code* code) {
-  MemoryChunk* chunk = MemoryChunk::FromAddress(code->address());
-  CodePageMemoryModificationScope modification_scope(chunk);
+  CodeMemoryModificationScope scope(code_space(), code->address(),
+                                    code->Size());
   code->set_deoptimization_data(empty_fixed_array());
 }
 
@@ -3101,6 +3101,8 @@ AllocationResult Heap::AllocateCode(int object_size, Movability movability) {
 
   HeapObject* result = nullptr;
   if (!allocation.To(&result)) return allocation;
+  CodeMemoryModificationScope scope(code_space(), result->address(),
+                                    object_size);
   if (movability == kImmovable) {
     Address address = result->address();
     MemoryChunk* chunk = MemoryChunk::FromAddress(address);
@@ -3153,13 +3155,10 @@ AllocationResult Heap::AllocateCode(
   int object_size = Code::SizeFor(RoundUp(body_size, kObjectAlignment));
 
   Code* code = nullptr;
-  CodeSpaceMemoryModificationScope code_allocation(this);
   AllocationResult allocation = AllocateCode(object_size, movability);
   if (!allocation.To(&code)) return allocation;
 
-  // The code object has not been fully initialized yet.  We rely on the
-  // fact that no allocation will happen from this point on.
-  DisallowHeapAllocation no_gc;
+  CodeMemoryModificationScope scope(code_space(), code->address(), object_size);
   code->set_instruction_size(desc.instr_size);
   code->set_relocation_info(reloc_info);
   code->initialize_flags(kind, has_unwinding_info, is_turbofanned, stack_slots);
@@ -3212,7 +3211,6 @@ AllocationResult Heap::AllocateCode(
 }
 
 AllocationResult Heap::CopyCode(Code* code, CodeDataContainer* data_container) {
-  CodeSpaceMemoryModificationScope code_modification(this);
   AllocationResult allocation;
 
   HeapObject* result = nullptr;
@@ -3220,6 +3218,8 @@ AllocationResult Heap::CopyCode(Code* code, CodeDataContainer* data_container) {
   int obj_size = code->Size();
   allocation = AllocateRaw(obj_size, CODE_SPACE);
   if (!allocation.To(&result)) return allocation;
+
+  CodeMemoryModificationScope scope(code_space(), result->address(), obj_size);
 
   // Copy code object.
   Address old_addr = code->address();
@@ -5514,7 +5514,6 @@ void Heap::DisableInlineAllocation() {
 
   // Update inline allocation limit for old spaces.
   PagedSpaces spaces(this);
-  CodeSpaceMemoryModificationScope modification_scope(this);
   for (PagedSpace* space = spaces.next(); space != nullptr;
        space = spaces.next()) {
     space->EmptyAllocationInfo();

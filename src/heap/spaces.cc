@@ -576,6 +576,8 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
 
   DCHECK(base == chunk->address());
 
+  MemoryChunk::ZapBlock(chunk->address(), kHeaderSize);
+
   chunk->heap_ = heap;
   chunk->size_ = size;
   chunk->area_start_ = area_start;
@@ -626,7 +628,29 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   if (reservation != nullptr) {
     chunk->reservation_.TakeControl(reservation);
   }
+
+  chunk->ZapInAllocationArea(chunk->area_start(), chunk->area_size());
+
   return chunk;
+}
+
+void MemoryChunk::ZapBlock(Address start, size_t size) {
+  if (Heap::ShouldZapGarbage()) {
+    for (size_t s = 0; s + kPointerSize <= size; s += kPointerSize) {
+      Memory::Address_at(start + s) = kZapValue;
+    }
+  }
+}
+
+void MemoryChunk::ZapInAllocationArea(Address start, size_t size) {
+  if (Heap::ShouldZapGarbage()) {
+    MemoryChunk* chunk = MemoryChunk::FromAddress(start);
+    DCHECK(chunk->Contains(start));
+    DCHECK(chunk->Contains(start + size - kPointerSize));
+    CodeMemoryModificationScope scope(static_cast<PagedSpace*>(chunk->owner()),
+                                      start, size);
+    ZapBlock(start, size);
+  }
 }
 
 Page* PagedSpace::InitializePage(MemoryChunk* chunk, Executability executable) {
@@ -796,11 +820,6 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
       size_executable_.Increment(reservation.size());
     }
 
-    if (Heap::ShouldZapGarbage()) {
-      ZapBlock(base, CodePageGuardStartOffset());
-      ZapBlock(base + CodePageAreaStartOffset(), commit_area_size);
-    }
-
     area_start = base + CodePageAreaStartOffset();
     area_end = area_start + commit_area_size;
   } else {
@@ -814,10 +833,6 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
                               executable, address_hint, &reservation);
 
     if (base == nullptr) return nullptr;
-
-    if (Heap::ShouldZapGarbage()) {
-      ZapBlock(base, Page::kObjectStartOffset + commit_area_size);
-    }
 
     area_start = base + Page::kObjectStartOffset;
     area_end = area_start + commit_area_size;
@@ -1100,10 +1115,6 @@ bool MemoryAllocator::CommitBlock(Address start, size_t size,
                                   Executability executable) {
   if (!CommitMemory(start, size, executable)) return false;
 
-  if (Heap::ShouldZapGarbage()) {
-    ZapBlock(start, size);
-  }
-
   isolate_->counters()->memory_allocated()->Increment(static_cast<int>(size));
   return true;
 }
@@ -1115,13 +1126,6 @@ bool MemoryAllocator::UncommitBlock(Address start, size_t size) {
     return false;
   isolate_->counters()->memory_allocated()->Decrement(static_cast<int>(size));
   return true;
-}
-
-
-void MemoryAllocator::ZapBlock(Address start, size_t size) {
-  for (size_t s = 0; s + kPointerSize <= size; s += kPointerSize) {
-    Memory::Address_at(start + s) = kZapValue;
-  }
 }
 
 #ifdef DEBUG
@@ -1185,8 +1189,15 @@ bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
     if (vm->SetPermissions(pre_guard_page, page_size,
                            base::OS::MemoryPermission::kNoAccess)) {
       // Commit the executable code body.
+
+      base::OS::MemoryPermission permission =
+          base::OS::MemoryPermission::kReadWrite;
+      if (isolate_->heap()->write_protect_code_memory() &&
+          isolate_->heap()->code_space_memory_modification_scope_depth() == 0) {
+        permission = base::OS::MemoryPermission::kReadExecute;
+      }
       if (vm->SetPermissions(code_area, commit_size - pre_guard_offset,
-                             base::OS::MemoryPermission::kReadWrite)) {
+                             permission)) {
         // Create the post-code guard page.
         if (vm->SetPermissions(post_guard_page, page_size,
                                base::OS::MemoryPermission::kNoAccess)) {
@@ -2775,6 +2786,7 @@ FreeSpace* FreeListCategory::TryPickNodeFromList(size_t minimum_size,
 
   FreeSpace* node = PickNodeFromList(node_size);
   if ((node != nullptr) && (*node_size < minimum_size)) {
+    CodeMemoryModificationScope scope(node);
     Free(node, *node_size, kLinkCategory);
     *node_size = 0;
     return nullptr;
@@ -2862,6 +2874,9 @@ void FreeList::Reset() {
 
 size_t FreeList::Free(Address start, size_t size_in_bytes, FreeMode mode) {
   if (size_in_bytes == 0) return 0;
+
+  CodeMemoryModificationScope modification_scope(owner(), start,
+                                                 FreeSpace::kSize);
 
   owner()->heap()->CreateFillerObjectAt(start, static_cast<int>(size_in_bytes),
                                         ClearRecordedSlots::kNo);
@@ -2993,12 +3008,7 @@ bool FreeList::Allocate(size_t size_in_bytes) {
 
   DCHECK_GE(new_node_size, size_in_bytes);
 
-#ifdef DEBUG
-  for (size_t i = 0; i < size_in_bytes / kPointerSize; i++) {
-    reinterpret_cast<Object**>(new_node->address())[i] =
-        Smi::FromInt(kCodeZapValue);
-  }
-#endif
+  MemoryChunk::ZapInAllocationArea(new_node->address(), size_in_bytes);
 
   // The old-space-step might have finished sweeping and restarted marking.
   // Verify that it did not turn the page of the new node into an evacuation

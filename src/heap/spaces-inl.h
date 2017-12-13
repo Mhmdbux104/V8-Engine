@@ -299,8 +299,9 @@ AllocationResult LocalAllocationBuffer::AllocateRawAligned(
 }
 
 bool PagedSpace::EnsureLinearAllocationArea(int size_in_bytes) {
-  if (allocation_info_.top() + size_in_bytes <= allocation_info_.limit())
+  if (allocation_info_.top() + size_in_bytes <= allocation_info_.limit()) {
     return true;
+  }
   if (free_list_.Allocate(size_in_bytes)) return true;
   return SlowAllocateRaw(size_in_bytes);
 }
@@ -519,6 +520,44 @@ bool LocalAllocationBuffer::TryFreeLast(HeapObject* object, int object_size) {
     }
   }
   return false;
+}
+
+CodeMemoryModificationScope::CodeMemoryModificationScope(PagedSpace* space,
+                                                         Address start,
+                                                         size_t area_size)
+    : modification_start_(
+          RoundDown(start, MemoryAllocator::GetCommitPageSize())),
+      modification_size_(
+          RoundUp(start + area_size, MemoryAllocator::GetCommitPageSize()) -
+          modification_start_),
+      scope_active_(
+          space->identity() == CODE_SPACE &&
+          space->heap()->write_protect_code_memory() &&
+          MemoryChunk::FromAddress(start)->write_unprotect_counter() == 0) {
+  printf("CodeMemoryModificationScope %d %d %lu owner: %d| %lu\n",
+         scope_active_, space->heap()->write_protect_code_memory(),
+         MemoryChunk::FromAddress(start)->write_unprotect_counter(),
+         MemoryChunk::FromAddress(start)->owner()->identity(),
+         space->heap()->code_space_memory_modification_scope_depth());
+  // If there is an outer scope open for the MemoryChunk that changed already
+  // the access rights, this scope is inactive.
+  if (scope_active_) {
+    CHECK(base::OS::SetPermissions(modification_start_, modification_size_,
+                                   base::OS::MemoryPermission::kReadWrite));
+  }
+}
+
+CodeMemoryModificationScope::CodeMemoryModificationScope(HeapObject* object)
+    : CodeMemoryModificationScope(
+          reinterpret_cast<PagedSpace*>(
+              MemoryChunk::FromAddress(object->address())->owner()),
+          object->address(), object->Size()) {}
+
+CodeMemoryModificationScope::~CodeMemoryModificationScope() {
+  if (scope_active_) {
+    CHECK(base::OS::SetPermissions(modification_start_, modification_size_,
+                                   base::OS::MemoryPermission::kReadExecute));
+  }
 }
 
 }  // namespace internal
