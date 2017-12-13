@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7efd3085_8b7e6a4d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-13T17:31:42Z",
+      "side": 1,
+      "message": "I overlooked this before, but can we change the order of the parameters here to have the reason and the VectorSlotPair first? This is in line with the convention that everything that belongs to the Operator comes before any input Nodes.",
+      "revId": "4dedd01a481becc7631f30ae0875db7066d8dd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
