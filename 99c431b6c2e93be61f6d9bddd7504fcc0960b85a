@@ -16,6 +16,24 @@
       "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eff4b5e_d4331957",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-13T20:03:58Z",
+      "side": 1,
+      "message": "Discussed offline with Nodir. We didn\u0027t need this for v8-try-builder, because it\u0027s part of project-v8-tryjob-access, but here we don\u0027t have such a group (service-account-v8-bot should be removed after fully migrating to LUCI).",
+      "parentUuid": "f8cbfd5d_d67802c9",
+      "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
