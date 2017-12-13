@@ -3207,6 +3207,8 @@ void Map::AccountAddedPropertyField() {
 #ifdef DEBUG
   int new_unused = UnusedPropertyFields() - 1;
   if (new_unused < 0) new_unused += JSObject::kFieldsAdded;
+  new_unused =
+      std::min(kMaxNumberOfDescriptors - NumberOfOwnDescriptors(), new_unused);
 #endif
   int value = used_or_unused_instance_size_in_words();
   if (value >= JSObject::kFieldsAdded) {
@@ -3227,7 +3229,9 @@ void Map::AccountAddedOutOfObjectPropertyField(int unused_in_property_array) {
   if (unused_in_property_array < 0) {
     unused_in_property_array += JSObject::kFieldsAdded;
   }
-  DCHECK_GE(unused_in_property_array, 0);
+  unused_in_property_array =
+      std::min(kMaxNumberOfDescriptors - NumberOfOwnDescriptors(),
+               unused_in_property_array);
   DCHECK_LT(unused_in_property_array, JSObject::kFieldsAdded);
   set_used_or_unused_instance_size_in_words(unused_in_property_array);
   DCHECK_EQ(unused_in_property_array, UnusedPropertyFields());
