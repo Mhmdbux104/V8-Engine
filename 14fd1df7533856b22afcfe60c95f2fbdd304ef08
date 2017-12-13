@@ -16,6 +16,24 @@
       "revId": "14fd1df7533856b22afcfe60c95f2fbdd304ef08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a935f42_580eba09",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-13T13:40:42Z",
+      "side": 1,
+      "message": "To be able to use test as a key in dictionary. I mean we can without custom __hash__, but since we\u0027ve overridden __cmp__ it\u0027s recommended to also override __hash__.",
+      "parentUuid": "b039fca0_9d90145d",
+      "revId": "14fd1df7533856b22afcfe60c95f2fbdd304ef08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
