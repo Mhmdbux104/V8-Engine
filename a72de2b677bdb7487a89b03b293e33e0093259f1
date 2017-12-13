@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c425c08_24c8cdf7",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T17:21:44Z",
+      "side": 1,
+      "message": "nit: Comment looks borked, maybe \"[...] in the respective language mode\" or drop it completely.",
+      "range": {
+        "startLine": 251,
+        "startChar": 55,
+        "endLine": 251,
+        "endChar": 62
+      },
+      "revId": "a72de2b677bdb7487a89b03b293e33e0093259f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328111b0_abec9660",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ThisFunction.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T17:21:44Z",
+      "side": 1,
+      "message": "nit: Something looks off with this change. Why did this file change at all? There is no global store here at all.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "a72de2b677bdb7487a89b03b293e33e0093259f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf073637_84d93410",
+        "filename": "test/unittests/interpreter/bytecode-array-builder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-12-13T17:21:44Z",
+      "side": 1,
+      "message": "nit: Only one of these is needed now, lets drop one and rename the slot to \"store_global_slot\".",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 58
+      },
+      "revId": "a72de2b677bdb7487a89b03b293e33e0093259f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
