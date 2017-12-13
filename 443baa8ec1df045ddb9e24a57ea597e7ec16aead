@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c4a280d_8fc0d383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-13T08:25:34Z",
+      "side": 1,
+      "message": "I\u0027m still not getting the main purpose. You describe this reduces JS file size, but this tool transforms JS files to C files. AFAIK those C files are just compiled afterwards and not included. Or is it used differently on Android?\n\nDeferring to Yang who knows this tool better.",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "443baa8ec1df045ddb9e24a57ea597e7ec16aead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
