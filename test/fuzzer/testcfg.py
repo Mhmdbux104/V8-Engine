@@ -5,7 +5,7 @@
 import os
 
 from testrunner.local import testsuite
-from testrunner.objects.testcase import TestCase
+from testrunner.objects import testcase
 
 
 class FuzzerVariantGenerator(testsuite.VariantGenerator):
@@ -36,13 +36,13 @@ class FuzzerTestSuite(testsuite.TestSuite):
     return tests
 
   def _test_class(self):
-    return FuzzerTestCase
+    return TestCase
 
   def _VariantGeneratorFactory(self):
     return FuzzerVariantGenerator
 
 
-class FuzzerTestCase(TestCase):
+class TestCase(testcase.TestCase):
   def _get_files_params(self, ctx):
     suite, name = self.path.split('/')
     return [os.path.join(self.suite.root, suite, name)]
