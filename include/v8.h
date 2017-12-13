@@ -4375,9 +4375,21 @@ class V8_EXPORT ArrayBuffer : public Object {
      * is committed.
      */
     // TODO(eholk): make this pure virtual once blink implements this.
-    virtual void SetProtection(void* data, size_t length,
-                               Protection protection);
+    V8_DEPRECATE_SOON("Use SetProtectionChecked",
+                      virtual void SetProtection(void* data, size_t length,
+                                                 Protection protection));
 
+    /**
+     * Change the protection on a region of memory, return false if setting
+     * protection is unsuccessful.
+     *
+     * On platforms that make a distinction between reserving and committing
+     * memory, changing the protection to kReadWrite must also ensure the memory
+     * is committed.
+     */
+    // TODO(eholk): make this pure virtual once blink implements this.
+    virtual bool SetProtectionChecked(void* data, size_t length,
+                                      Protection protection);
     /**
      * malloc/free based convenience allocator.
      *
