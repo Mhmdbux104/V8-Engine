@@ -479,6 +479,30 @@
     },
     {
       "key": {
+        "uuid": "983bd584_fc7d4f36",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-13T11:01:24Z",
+      "side": 1,
+      "message": "I\u0027d prefer we stick with the current version if DevTools folks are happy - the previous behavior seems to have been more by accident due to the desugaring than planned, and I don\u0027t think a spread expression should cause a statement breakpoint.",
+      "parentUuid": "57a08f42_0a0e7c4f",
+      "range": {
+        "startLine": 2389,
+        "startChar": 2,
+        "endLine": 2389,
+        "endChar": 68
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46c28ee2_fd38bbcd",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17

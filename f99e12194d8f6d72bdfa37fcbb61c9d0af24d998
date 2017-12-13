@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9253c9fe_54a911c0",
+        "filename": "test/debugger/debug/es6/debug-stepnext-for.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-13T11:01:24Z",
+      "side": 1,
+      "message": "Remove this please.",
+      "range": {
+        "startLine": 126,
+        "startChar": 33,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "001a33ec_93d5cb88",
+        "filename": "test/debugger/debug/es6/debug-stepnext-for.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-13T11:01:24Z",
+      "side": 1,
+      "message": "Alexey: are you happy with this rebase - I believe the previous behavior was accidental due to the way the spread was desugared, and I don\u0027t think a spread expression should cause a statement breakpoint specifically - WDYT?",
+      "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
