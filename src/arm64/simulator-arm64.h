@@ -637,6 +637,8 @@ class LogicVRegister {
   bool round_[kQRegSize];
 };
 
+// Using multiple inheritance here is permitted because {DecoderVisitor} is a
+// pure interface class with only pure virtual methods.
 class Simulator : public DecoderVisitor, public SimulatorBase {
  public:
   static void FlushICache(base::CustomMatcherHashMap* i_cache, void* start,

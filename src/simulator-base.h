@@ -15,12 +15,14 @@ class Redirection;
 
 class SimulatorBase {
  public:
-  // Call on process start.
+  // Call on process start and exit.
   static void InitializeOncePerProcess();
+  // TODO(mstarzinger): Move implementation to "simulator-base.cc" file.
   static void GlobalTearDown();
 
-  // Call on isolate initialization.
+  // Call on isolate initialization and teardown.
   static void Initialize(Isolate* isolate);
+  // TODO(mstarzinger): Move implementation to "simulator-base.cc" file.
   static void TearDown(base::CustomMatcherHashMap* i_cache);
 
   static base::Mutex* redirection_mutex() { return redirection_mutex_; }
