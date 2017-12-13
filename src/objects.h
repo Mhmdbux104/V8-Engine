@@ -1938,6 +1938,8 @@ class PropertyArray : public HeapObject {
   typedef BodyDescriptor BodyDescriptorWeak;
 
   static const int kLengthFieldSize = 10;
+  static const int kMaxLength = (1 << kLengthFieldSize) - 1;
+  STATIC_ASSERT(kMaxNumberOfDescriptors + kFieldsAdded <= kMaxLength);
   class LengthField : public BitField<int, 0, kLengthFieldSize> {};
   class HashField : public BitField<int, kLengthFieldSize,
                                     kSmiValueSize - kLengthFieldSize - 1> {};
