@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b3d816c_9382001a",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-13T08:17:30Z",
+      "side": 1,
+      "message": "Ah, just saw: Since all those new bots run tests, they should overwrite the default timeout. Possibly with 3600, since they are optional and possibly slow.",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 24
+      },
+      "revId": "eb24fdd33d98a4b37793e72f1998c764127dc710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
