@@ -4378,6 +4378,8 @@ class V8_EXPORT ArrayBuffer : public Object {
     virtual void SetProtection(void* data, size_t length,
                                Protection protection);
 
+    virtual bool SetProtectionChecked(void* data, size_t length,
+                                      Protection protection);
     /**
      * malloc/free based convenience allocator.
      *
