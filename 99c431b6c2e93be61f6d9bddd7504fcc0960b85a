@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8cbfd5d_d67802c9",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-13T19:51:31Z",
+      "side": 1,
+      "message": "I am not sure this is needed, but we have builders triggering other builders and they will use this service account. Or is already part of some group that has scheduler permission?",
+      "revId": "99c431b6c2e93be61f6d9bddd7504fcc0960b85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
