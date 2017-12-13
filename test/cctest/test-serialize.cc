@@ -1226,12 +1226,20 @@ int CountBuiltins() {
 static Handle<SharedFunctionInfo> CompileScript(
     Isolate* isolate, Handle<String> source, Handle<String> name,
     ScriptData** cached_data, v8::ScriptCompiler::CompileOptions options) {
-  return Compiler::GetSharedFunctionInfoForScript(
-             source, name, 0, 0, v8::ScriptOriginOptions(), Handle<Object>(),
-             Handle<Context>(isolate->native_context()), nullptr, cached_data,
-             options, ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE,
-             Handle<FixedArray>())
-      .ToHandleChecked();
+  Handle<SharedFunctionInfo> shared_info =
+      Compiler::GetSharedFunctionInfoForScript(
+          source, name, 0, 0, v8::ScriptOriginOptions(), Handle<Object>(),
+          Handle<Context>(isolate->native_context()), nullptr, cached_data,
+          options, ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE,
+          Handle<FixedArray>())
+          .ToHandleChecked();
+  ScriptCompiler::CachedData* cache = ScriptCompiler::CreateCodeCache(
+      ToApiHandle<UnboundScript>(shared_info), Utils::ToLocal(source));
+  uint8_t* data = new uint8_t[cache->length];
+  memcpy(data, cache->data, cache->length);
+  *cached_data = new ScriptData(data, cache->length);
+  delete cache;
+  return shared_info;
 }
 
 TEST(CodeSerializerOnePlusOne) {
@@ -1872,6 +1880,9 @@ v8::ScriptCompiler::CachedData* ProduceCache(
     v8::Local<v8::UnboundScript> script =
         v8::ScriptCompiler::CompileUnboundScript(isolate1, &source, options)
             .ToLocalChecked();
+    if (cacheType != CodeCacheType::kAfterExecute) {
+      cache = ScriptCompiler::CreateCodeCache(script, source_str);
+    }
 
     v8::Local<v8::Value> result = script->BindToCurrentContext()
                                       ->Run(isolate1->GetCurrentContext())
@@ -1883,13 +1894,6 @@ v8::ScriptCompiler::CachedData* ProduceCache(
 
     if (cacheType == CodeCacheType::kAfterExecute) {
       cache = ScriptCompiler::CreateCodeCache(script, source_str);
-    } else {
-      const ScriptCompiler::CachedData* data = source.GetCachedData();
-      CHECK(data);
-      uint8_t* buffer = NewArray<uint8_t>(data->length);
-      MemCopy(buffer, data->data, data->length);
-      cache = new v8::ScriptCompiler::CachedData(
-          buffer, data->length, v8::ScriptCompiler::CachedData::BufferOwned);
     }
     CHECK(cache);
   }
@@ -2135,7 +2139,8 @@ TEST(CodeSerializerWithHarmonyScoping) {
         v8::ScriptCompiler::CompileUnboundScript(
             isolate1, &source, v8::ScriptCompiler::kProduceCodeCache)
             .ToLocalChecked();
-    const v8::ScriptCompiler::CachedData* data = source.GetCachedData();
+    const v8::ScriptCompiler::CachedData* data =
+        ScriptCompiler::CreateCodeCache(script, source_str);
     CHECK(data);
     // Persist cached data.
     uint8_t* buffer = NewArray<uint8_t>(data->length);

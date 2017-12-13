@@ -618,8 +618,7 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
                                            : options.compile_options;
       maybe_script =
           ScriptCompiler::Compile(context, &script_source, compile_options);
-      if (compile_options == ScriptCompiler::kProduceCodeCache ||
-          compile_options == ScriptCompiler::kProduceParserCache) {
+      if (compile_options == ScriptCompiler::kProduceParserCache) {
         StoreInCodeCache(isolate, source, script_source.GetCachedData());
       }
     }
@@ -631,7 +630,16 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       return false;
     }
 
+    if (options.compile_options == ScriptCompiler::kProduceCodeCache &&
+        !options.cache_code_after_execute) {
+      ScriptCompiler::CachedData* cached_data =
+          ScriptCompiler::CreateCodeCache(script->GetUnboundScript(), source);
+      StoreInCodeCache(isolate, source, cached_data);
+      delete cached_data;
+    }
+
     maybe_result = script->Run(realm);
+
     if (options.compile_options == ScriptCompiler::kProduceCodeCache &&
         options.cache_code_after_execute) {
       // Serialize and store it in memory for the next execution.
@@ -640,6 +648,7 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       StoreInCodeCache(isolate, source, cached_data);
       delete cached_data;
     }
+
     if (!EmptyMessageQueues(isolate)) success = false;
     data->realm_current_ = data->realm_switch_;
   }
