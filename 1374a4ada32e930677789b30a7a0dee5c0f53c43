@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "402150ae_6b10fa30",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-13T10:41:08Z",
+      "side": 1,
+      "message": "Should I create a CheckBoundsParameters class with one data field?",
+      "range": {
+        "startLine": 757,
+        "startChar": 36,
+        "endLine": 757,
+        "endChar": 0
+      },
+      "revId": "1374a4ada32e930677789b30a7a0dee5c0f53c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
