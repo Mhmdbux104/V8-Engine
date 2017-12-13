@@ -16,6 +16,23 @@
       "revId": "0e3f73c002af8f3726a3eea8fc8cc48a5011064e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f8495e_01fe89c6",
+        "filename": "src/js/spread.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-13T09:04:36Z",
+      "side": 1,
+      "message": "The in operator is observable, i.e. can have arbitrary side effects. So this change is not correct. I don\u0027t think we should try to solve it in the JS builtins at this point, but instead try to generate a better error message from for..of in general.",
+      "revId": "0e3f73c002af8f3726a3eea8fc8cc48a5011064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
