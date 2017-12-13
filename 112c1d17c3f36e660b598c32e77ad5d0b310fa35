@@ -16,6 +16,24 @@
       "revId": "112c1d17c3f36e660b598c32e77ad5d0b310fa35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18503e8f_9fa0db7b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-13T17:26:24Z",
+      "side": 1,
+      "message": "Yeah I was also a bit surprised by the SafeLoadElements abstraction here. But that explains why it needs the Node** for k :-)\nFeel free to refactor this.",
+      "parentUuid": "3711aaec_9a24fc26",
+      "revId": "112c1d17c3f36e660b598c32e77ad5d0b310fa35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
