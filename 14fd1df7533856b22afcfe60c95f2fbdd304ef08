@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b039fca0_9d90145d",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-13T13:38:14Z",
+      "side": 1,
+      "message": "Why was this added?",
+      "revId": "14fd1df7533856b22afcfe60c95f2fbdd304ef08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
