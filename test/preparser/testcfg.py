@@ -29,7 +29,7 @@
 import os
 
 from testrunner.local import testsuite
-from testrunner.objects.testcase import TestCase
+from testrunner.objects import testcase
 
 
 class PreparserTestSuite(testsuite.TestSuite):
@@ -70,15 +70,15 @@ class PreparserTestSuite(testsuite.TestSuite):
         path, source=source, template_flags=template_flags)
 
   def _test_class(self):
-    return PreparserTestCase
+    return TestCase
 
   def _VariantGeneratorFactory(self):
     return testsuite.StandardVariantGenerator
 
 
-class PreparserTestCase(TestCase):
+class TestCase(testcase.TestCase):
   def __init__(self, suite, path, name, source, template_flags):
-    super(PreparserTestCase, self).__init__(suite, path, name)
+    super(TestCase, self).__init__(suite, path, name)
     self._source = source
     self._template_flags = template_flags
 
