@@ -75,6 +75,24 @@
       "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331d9579_a68b3533",
+        "filename": "test/debugger/debug/es6/debug-stepnext-for.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-13T22:38:26Z",
+      "side": 1,
+      "message": "If I define method by Symbol.iterator then I will get strange stepping behavior in two cases:\n- execution is paused at previous line before spread:\n.. here is some statement ..\n[...{[Symbol.iterator]:myIterator}]\non step-into action I will directly go to myIterator code, it can looks very confusing if I have \"...a\" and I do not know that this object has custom iterator.\n- I should press step-into on previous line to debug this iterator, otherwise it is too late.\n\nI believe that everything about spread operator and custom iterators is complicated already and we should be as straightforward and as predictable as possible.",
+      "parentUuid": "72086244_ba7551c2",
+      "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
