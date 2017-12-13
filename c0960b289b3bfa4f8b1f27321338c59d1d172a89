@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b24b8e0_1191aebd",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-13T11:53:28Z",
+      "side": 1,
+      "message": "This code looks pretty platform independent, apart from {Redirection} being a platform-specific class. I guess you also plan to unify those?\nCan you place a TODO here (or in {simulator-base.h}) to move the implementation of {GlobalTearDown} to {simulator-base.cc}?",
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c5e840_4ec6b7d5",
+        "filename": "src/arm64/simulator-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-13T11:53:28Z",
+      "side": 1,
+      "message": "Can you add a comment that multiple inheritance is OK here since DecoderVisit is a \"pure interface\"?\nhttps://google.github.io/styleguide/cppguide.html#Multiple_Inheritance\nAccording to the style guide, we would have to add the \"Interface\" suffix to \"DecoderVisitor\", but I guess that\u0027s ok for now.",
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "190ddf39_ec3ce1fb",
+        "filename": "src/simulator-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-13T11:53:28Z",
+      "side": 1,
+      "message": "... and exit.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda2a2c0_c15ec726",
+        "filename": "src/simulator-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-13T11:53:28Z",
+      "side": 1,
+      "message": "... and teardown.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "c0960b289b3bfa4f8b1f27321338c59d1d172a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
