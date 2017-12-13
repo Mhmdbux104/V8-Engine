@@ -357,7 +357,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
       "stdout": output.stdout,
       "stderr": output.stderr,
       "exit_code": output.exit_code,
-      "result": test.suite.GetOutcome(test),
+      "result": test.suite.GetOutcome(test, output),
       "expected": test.suite.GetExpectedOutcomes(test),
       "duration": test.duration,
 
