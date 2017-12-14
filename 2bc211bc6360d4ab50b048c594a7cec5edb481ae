@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4235998_02f1e83a",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:06:09Z",
+      "side": 1,
+      "message": "Could duration be moved into output if that makes sense? They are frequently passed around together.",
+      "range": {
+        "startLine": 113,
+        "startChar": 44,
+        "endLine": 113,
+        "endChar": 52
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b385712d_55e33e61",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:06:09Z",
+      "side": 1,
+      "message": "fly-by nit: if",
+      "range": {
+        "startLine": 139,
+        "startChar": 30,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea51c2a7_e1bae51e",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:06:09Z",
+      "side": 1,
+      "message": "Note that this is a potentially expensive operation. Within this lambda it might be called much more often than once per test. How about:\n\ntests_with_perf \u003d [(self.perfdata.FetchPerfData(t) or 1.0, t) for t in self.tests]\ntests_with_perf.sort(key\u003dlambda x: x[0], reverse\u003dTrue)\nself.tests \u003d [x[1] for x in tests_with_perf]\n\nMaybe there\u0027s something in collections that does this shorter?",
+      "range": {
+        "startLine": 141,
+        "startChar": 50,
+        "endLine": 141,
+        "endChar": 66
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e30042_3071c8ec",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:06:09Z",
+      "side": 1,
+      "message": "Also here we could store a list of tuples of (duration, test) and then work with that. This\u0027ll lead to a linear number of hash lookups in the durations dict.",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 15
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c55aa17_27e1a6b1",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:06:09Z",
+      "side": 1,
+      "message": "Instead of a durations dict in the execution layer, each progress indicator could track the tests they\u0027re interested in on their own through this HasRun callback and keep their own state.\n\nE.g. here we could append to a list of tuples of (duration, test), which would then be available in the Done callback.\n\nA thing to consider: test runs are not unique. Re-runs were never accounted for. Previously we\u0027d overwrite the duration field in the rerun versions of a test. The dict-based approach would preserve that. But since this was basically a bug, using a list would fix this bug.\n\nI\u0027m not so sure what to do with the PrintTestDurations feature below. I think it was not well-implemented. It should be a progress indicator that when active just prints the durations in the Done callback. Otherwise it could work like I suggested for this JsonTestProgressIndicator and collect test durations. In the main runner, we\u0027d only add this indicator when the option to print is set.",
+      "range": {
+        "startLine": 348,
+        "startChar": 33,
+        "endLine": 348,
+        "endChar": 41
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
