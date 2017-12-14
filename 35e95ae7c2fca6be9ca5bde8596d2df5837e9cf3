@@ -16,6 +16,24 @@
       "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d73f22_244c35e3",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-14T10:53:30Z",
+      "side": 1,
+      "message": "I thought about this but ultimately decided to keep the fix as noninvasive as possible. \n\nNot sure a dedicated error message for invalid property name vs. invalid property value is that valuable. Maybe the error message could be made more generic to cover both cases, e.g. \u0027Invalid unicode property\u0027. WDYT?",
+      "parentUuid": "58687fd7_0d217932",
+      "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
