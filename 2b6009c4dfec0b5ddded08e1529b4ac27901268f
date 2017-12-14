@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4882afe4_1d9c2a6d",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T08:29:28Z",
+      "side": 1,
+      "message": "I\u0027ll clean this up in a follow-up CL.",
+      "parentUuid": "69418b4b_69c42376",
+      "revId": "2b6009c4dfec0b5ddded08e1529b4ac27901268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07c7febb_ad535baf",
         "filename": "src/ic/handler-configuration.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "2b6009c4dfec0b5ddded08e1529b4ac27901268f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0318264_66089fb5",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T08:29:28Z",
+      "side": 1,
+      "message": "Ack. Added to the list of ideas ))",
+      "parentUuid": "07c7febb_ad535baf",
+      "revId": "2b6009c4dfec0b5ddded08e1529b4ac27901268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
