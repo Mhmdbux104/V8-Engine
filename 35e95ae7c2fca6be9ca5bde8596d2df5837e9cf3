@@ -52,6 +52,24 @@
       "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e03a0d_a033d4bc",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-14T11:32:40Z",
+      "side": 1,
+      "message": "Right, but IMHO improving the error message is a separate issue to fixing the current crasher bug and should not be done in this CL :)",
+      "parentUuid": "f369fc91_694f966b",
+      "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
