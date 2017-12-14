@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73528e91_f2abdda6",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T12:40:04Z",
+      "side": 1,
+      "message": "I think it makes sense to keep the naming this way. It will become more clear in one the follow-up CLs.",
+      "parentUuid": "d93a9665_570b23b3",
+      "revId": "67c2a1eadf4aa75e1ca87626c1510098eb1a8ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a2994ed_3756bbff",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-12T14:56:49Z",
       "side": 1,
       "message": "Why don\u0027t we just do it based on smi-handler type?",
+      "revId": "67c2a1eadf4aa75e1ca87626c1510098eb1a8ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a3de13_f0c40c59",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T12:40:04Z",
+      "side": 1,
+      "message": "We only use Tuple2 or StoreHandler0 for non-transitioning elements stores. In this case we put one of the elements store stubs instead of smi handler.",
+      "parentUuid": "9a2994ed_3756bbff",
       "revId": "67c2a1eadf4aa75e1ca87626c1510098eb1a8ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
