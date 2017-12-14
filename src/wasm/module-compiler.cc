@@ -3531,15 +3531,12 @@ void InstanceBuilder::LoadTableSegments(Handle<FixedArray> code_table,
         WasmCodeWrapper wasm_code = EnsureTableExportLazyDeoptData(
             isolate_, instance, code_table, native_module, func_index,
             table_instance.function_table, table_index, &num_table_exports);
-        Handle<Object> value_to_update_with;
         if (!wasm_code.IsCodeObject()) {
           Handle<Foreign> as_foreign = isolate_->factory()->NewForeign(
               wasm_code.GetWasmCode()->instructions().start(), TENURED);
           table_instance.function_table->set(table_index, *as_foreign);
-          value_to_update_with = as_foreign;
         } else {
           table_instance.function_table->set(table_index, *wasm_code.GetCode());
-          value_to_update_with = wasm_code.GetCode();
         }
         if (!all_dispatch_tables.is_null()) {
           if (js_wrappers_[func_index].is_null()) {
@@ -3569,8 +3566,10 @@ void InstanceBuilder::LoadTableSegments(Handle<FixedArray> code_table,
           table_instance.js_wrappers->set(table_index,
                                           *js_wrappers_[func_index]);
 
+          Handle<Object> wrapped_code = GetOrCreateIndirectCallWrapper(
+              isolate_, instance, wasm_code, func_index, function->sig);
           UpdateDispatchTables(isolate_, all_dispatch_tables, table_index,
-                               function, value_to_update_with);
+                               function, wrapped_code);
         }
       }
     }
