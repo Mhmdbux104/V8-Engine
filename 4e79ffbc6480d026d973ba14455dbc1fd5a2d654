@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab6cc71b_44e0d673",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-14T12:18:28Z",
+      "side": 1,
+      "message": "I don\u0027t know why we do \"step - 1\" in new space.\n\nThe \"RoundSizeDownToObjectAlignment(static_cast\u003cint\u003e(step))\" seems more reasonable to me.",
+      "range": {
+        "startLine": 1647,
+        "startChar": 19,
+        "endLine": 1647,
+        "endChar": 39
+      },
+      "revId": "4e79ffbc6480d026d973ba14455dbc1fd5a2d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
