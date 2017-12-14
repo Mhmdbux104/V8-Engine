@@ -34,6 +34,24 @@
       "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f369fc91_694f966b",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-12-14T11:21:54Z",
+      "side": 1,
+      "message": "Maybe a less invasive change would be to have ParsePropertyClass take a bool *is_value_error that is set to true for a property value error and false for a property name error? Then ParseDisjunction can return the correct error based on this?\n\nIn any case changing it to \u0027Invalid unicode property\u0027 would definitely be a step in the right direction over the current error (which reads incorrectly to me).",
+      "parentUuid": "a8d73f22_244c35e3",
+      "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
