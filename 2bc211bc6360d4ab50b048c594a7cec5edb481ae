@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8044f0ef_3b30e869",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:28:21Z",
+      "side": 1,
+      "message": "Maybe pass the test id and also move it into the output?",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4235998_02f1e83a",
         "filename": "tools/testrunner/local/execution.py",
         "patchSetId": 3
@@ -64,6 +87,29 @@
         "startChar": 50,
         "endLine": 141,
         "endChar": 66
+      },
+      "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a2488f_319f396e",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-14T10:28:21Z",
+      "side": 1,
+      "message": "fly-by comment for a separate CL: If our IDs are consecutive monotonic numbers for all tests aka 0,1,2... we could just make this test_map a list instead with the IDs being the indexes. No hashing and no dict lookups required.",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 32
       },
       "revId": "2bc211bc6360d4ab50b048c594a7cec5edb481ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
