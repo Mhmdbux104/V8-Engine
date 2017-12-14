@@ -601,3 +601,49 @@ function js_div(a, b) { return (a / b) | 0; }
       () => instance0.exports.main(0), WebAssembly.RuntimeError,
       /signature mismatch/);
 })();
+
+
+(function SelfRemovingTableImport() {
+  print("SelfRemovingTableImport...");
+
+  let builder = new WasmModuleBuilder();
+  let sig = builder.addType(kSig_i_v);
+  builder.addFunction('main', kSig_i_v)
+    .addBody([kExprI32Const, 0, kExprCallIndirect, sig, kTableZero])
+    .exportAs('main');
+
+  builder.setFunctionTableBounds(1, 1);
+  builder.addExportOfKind('table', kExternalTable);
+
+  let module1 = new WebAssembly.Module(builder.toBuffer());
+  let instance1 = new WebAssembly.Instance(module1);
+
+  builder = new WasmModuleBuilder();
+  builder.addImport('', 'remover', kSig_i_v);
+  builder.addFunction('main', kSig_i_v)
+    .addBody([
+      kExprCallFunction, 0, kExprI32Const, 4, kExprI32Add
+    ]);
+  builder.addImportedTable('', 'table');
+  builder.addFunctionTableInit(0, false, [1], true);
+
+  let module2 = new WebAssembly.Module(builder.toBuffer());
+  var table = instance1.exports.table;
+
+  let instance2 = new WebAssembly.Instance(module2, {
+    '': {
+      table: table,
+      remover: () => {
+        assertTrue(table.get(0) != null &&
+                   table.get(0) != undefined);
+        instance1.exports.table.set(0, null);
+        gc();
+        gc();
+        return 1;
+      }
+    }
+  });
+
+  assertEquals(instance1.exports.main(), 5);
+  assertEquals(table.get(0), null);
+})();
