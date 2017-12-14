@@ -16,6 +16,24 @@
       "revId": "2b6009c4dfec0b5ddded08e1529b4ac27901268f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85fde044_710c65c5",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 0,
+      "message": "We don\u0027t use Tuple3 directly anymore, but we have TemplateObjectDescription which shares the layout and instance type with Tuple3. Let\u0027s clean this up in a follow-up CL.",
+      "parentUuid": "014d5d5f_8737e72f",
+      "revId": "2b6009c4dfec0b5ddded08e1529b4ac27901268f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

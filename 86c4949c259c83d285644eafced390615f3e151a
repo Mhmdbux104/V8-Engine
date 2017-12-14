@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "386eb0ad_ce6b6869",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffda0e27_6ef19ac3",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9778f038_2ca05cd6",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "745841de_ca4bfa1d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "9778f038_2ca05cd6",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70e031a7_82807897",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-12-12T14:50:20Z",
       "side": 1,
       "message": "Again not necessary for global store.",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b52705c_3be40a8b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 1,
+      "message": "I cleaned this up in a follow-up CL.",
+      "parentUuid": "70e031a7_82807897",
       "revId": "86c4949c259c83d285644eafced390615f3e151a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "72831dc0_be34c709",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 1,
+      "message": "I cleaned this up in a follow-up CL.",
+      "parentUuid": "0b9a3711_5e584fa1",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8801ef05_34ea9748",
         "filename": "src/ic/handler-configuration-inl.h",
         "patchSetId": 2
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7dce3b95_1d80c00d",
+        "filename": "src/ic/handler-configuration-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 1,
+      "message": "I did that already in one of the follow-up CLs.",
+      "parentUuid": "8801ef05_34ea9748",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7177bb0_60934c91",
         "filename": "src/ic/handler-configuration.cc",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2017-12-12T14:50:20Z",
       "side": 1,
       "message": "I\u0027m not sure? :)\nWouldn\u0027t the smi handler have access checks enabled?",
+      "revId": "86c4949c259c83d285644eafced390615f3e151a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f666a61b_81647401",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T09:57:50Z",
+      "side": 1,
+      "message": "Added a comment and DCHECKs.",
+      "parentUuid": "e7177bb0_60934c91",
       "revId": "86c4949c259c83d285644eafced390615f3e151a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
