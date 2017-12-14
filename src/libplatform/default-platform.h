@@ -27,6 +27,7 @@ class Thread;
 class WorkerThread;
 class DefaultForegroundTaskRunner;
 class DefaultBackgroundTaskRunner;
+class DefaultMemoryManager;
 
 class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
  public:
@@ -54,6 +55,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   void SetTimeFunctionForTesting(TimeFunction time_function);
 
   // v8::Platform implementation.
+  v8::MemoryManager* GetMemoryManager() override;
   size_t NumberOfAvailableBackgroundThreads() override;
   std::shared_ptr<TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate) override;
@@ -82,6 +84,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
       foreground_task_runner_map_;
 
   std::unique_ptr<TracingController> tracing_controller_;
+  std::unique_ptr<MemoryManager> memory_manager_;
 
   TimeFunction time_function_for_testing_;
   DISALLOW_COPY_AND_ASSIGN(DefaultPlatform);
