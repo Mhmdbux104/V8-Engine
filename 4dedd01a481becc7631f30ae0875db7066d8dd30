@@ -16,6 +16,24 @@
       "revId": "4dedd01a481becc7631f30ae0875db7066d8dd30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "617d95fb_cf71777f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-14T07:59:48Z",
+      "side": 1,
+      "message": "This is addressed in https://chromium-review.googlesource.com/c/v8/v8/+/826625",
+      "parentUuid": "7efd3085_8b7e6a4d",
+      "revId": "4dedd01a481becc7631f30ae0875db7066d8dd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
