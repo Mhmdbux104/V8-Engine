@@ -70,6 +70,24 @@
       "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0279453f_70579736",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-12-14T11:37:28Z",
+      "side": 1,
+      "message": "Fixing this in a follow up CL sounds good to me :)",
+      "parentUuid": "a7e03a0d_a033d4bc",
+      "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
