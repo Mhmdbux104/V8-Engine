@@ -88,6 +88,24 @@
       "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee2022dd_35f07972",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-14T12:15:35Z",
+      "side": 1,
+      "message": "Yes! I don’t want this discussion to block landing this CL.\n\nI’m still a little worried that with this approach, `RegExpParser::ParsePropertyClass` parses `/\\p{0\u003dBar}/u` without error. But this doesn’t matter in practice as long as we still throw elsewhere (like in this case, when ICU fails to recognize the property `0`).",
+      "parentUuid": "0279453f_70579736",
+      "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
