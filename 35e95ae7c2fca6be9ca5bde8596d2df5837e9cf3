@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58687fd7_0d217932",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-14T10:40:13Z",
+      "side": 1,
+      "message": "Would it make sense to add `IsUnicodePropertyNameCharacter`? We could then rewrite `RegExpParser::ParsePropertyClass` to more closely match the spec, i.e. differentiate `\\p{UnicodePropertyName\u003dUnicodePropertyValue}` from `\\p{LoneUnicodePropertyNameOrValue}`.\n\nDoing so could help us improve the error message for this case:\n\n    /\\p{Script\u003dBar}/u;\n    // Uncaught SyntaxError: Invalid regular expression: /\\p{Script\u003dBar}/: Invalid property name\n\n(It should say invalid property *value*.)\n\nNot sure if this would be worth it, though. Thoughts?",
+      "revId": "35e95ae7c2fca6be9ca5bde8596d2df5837e9cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
