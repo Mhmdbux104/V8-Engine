@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "26ddc3c9_7d958ef7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T14:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a6b816_a8bc09b5",
+      "revId": "7ce813d76dc98677febe21c526649b388836a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3e16395_8a276c4e",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-12T15:29:21Z",
       "side": 1,
       "message": "Down from here is not necessary if it\u0027s a global ic.",
+      "revId": "7ce813d76dc98677febe21c526649b388836a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161075c5_9fc18412",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T14:23:41Z",
+      "side": 1,
+      "message": "Indeed, thanks!",
+      "parentUuid": "c3e16395_8a276c4e",
       "revId": "7ce813d76dc98677febe21c526649b388836a056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "7ce813d76dc98677febe21c526649b388836a056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecda4c81_55c186b0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-14T14:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecda650c_a96f1f63",
+      "revId": "7ce813d76dc98677febe21c526649b388836a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
