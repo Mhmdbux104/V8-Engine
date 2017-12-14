@@ -22,6 +22,30 @@
       "revId": "4e79ffbc6480d026d973ba14455dbc1fd5a2d654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0775a633_6486a651",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-12-14T15:34:51Z",
+      "side": 1,
+      "message": "Actually, \"step - 1\" make a lot more sense for at least the Sampling Heap Profiler. The idea is that we want to sample the object that actually straddles the `top + step` boundary. Using a slightly lower value makes us sample slightly more frequently which introduces a statistical error in the sampling.\n\nIdeally, IMO, we would use the same `step-1` for old space as well, but we presently have an assumption, for old space, that the limit is always round. I personally would like to be able remove that assumption, but that is probably out of scope for now.",
+      "parentUuid": "ab6cc71b_44e0d673",
+      "range": {
+        "startLine": 1647,
+        "startChar": 19,
+        "endLine": 1647,
+        "endChar": 39
+      },
+      "revId": "4e79ffbc6480d026d973ba14455dbc1fd5a2d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
