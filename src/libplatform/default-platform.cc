@@ -15,6 +15,7 @@
 #include "src/base/sys-info.h"
 #include "src/libplatform/default-background-task-runner.h"
 #include "src/libplatform/default-foreground-task-runner.h"
+#include "src/libplatform/default-memory-manager.h"
 
 namespace v8 {
 namespace platform {
@@ -84,6 +85,7 @@ DefaultPlatform::DefaultPlatform(
     : thread_pool_size_(0),
       idle_task_support_(idle_task_support),
       tracing_controller_(std::move(tracing_controller)),
+      memory_manager_(new DefaultMemoryManager()),
       time_function_for_testing_(nullptr) {
   if (!tracing_controller_) {
     tracing::TracingController* controller = new tracing::TracingController();
@@ -252,6 +254,10 @@ size_t DefaultPlatform::NumberOfAvailableBackgroundThreads() {
 
 Platform::StackTracePrinter DefaultPlatform::GetStackTracePrinter() {
   return PrintStackTrace;
+}
+
+v8::MemoryManager* DefaultPlatform::GetMemoryManager() {
+  return memory_manager_.get();
 }
 
 }  // namespace platform
