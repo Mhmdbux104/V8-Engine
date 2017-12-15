@@ -384,6 +384,24 @@
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a7f81e_ea26e342",
+        "filename": "test/mjsunit/es6/typedarray-species-proto.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T13:03:53Z",
+      "side": 1,
+      "message": "Sure but we could assert that the species protector is not updated, no?",
+      "parentUuid": "977ec3e1_a2551151",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
