@@ -90,9 +90,9 @@ class ArrayBufferAllocatorBase : public v8::ArrayBuffer::Allocator {
     allocator_->Free(data, length, mode);
   }
 
-  void SetProtection(void* data, size_t length,
-                     Protection protection) override {
-    allocator_->SetProtection(data, length, protection);
+  bool SetProtection(Protection protection, void* data,
+                     size_t length) override {
+    return allocator_->SetProtection(protection, data, length);
   }
 
  private:

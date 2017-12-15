@@ -4368,16 +4368,16 @@ class V8_EXPORT ArrayBuffer : public Object {
     enum class Protection { kNoAccess, kReadWrite };
 
     /**
-     * Change the protection on a region of memory.
+     * Change the protection on a region of memory, return false if setting
+     * protection is unsuccessful.
      *
      * On platforms that make a distinction between reserving and committing
      * memory, changing the protection to kReadWrite must also ensure the memory
      * is committed.
      */
     // TODO(eholk): make this pure virtual once blink implements this.
-    virtual void SetProtection(void* data, size_t length,
-                               Protection protection);
-
+    virtual bool SetProtection(Protection protection, void* data,
+                               size_t length);
     /**
      * malloc/free based convenience allocator.
      *
