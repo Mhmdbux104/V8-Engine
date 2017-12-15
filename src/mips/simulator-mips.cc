@@ -833,18 +833,6 @@ void Simulator::FlushICache(base::CustomMatcherHashMap* i_cache,
   }
 }
 
-CachePage* Simulator::GetCachePage(base::CustomMatcherHashMap* i_cache,
-                                   void* page) {
-  base::CustomMatcherHashMap::Entry* entry =
-      i_cache->LookupOrInsert(page, ICacheHash(page));
-  if (entry->value == nullptr) {
-    CachePage* new_page = new CachePage();
-    entry->value = new_page;
-  }
-  return reinterpret_cast<CachePage*>(entry->value);
-}
-
-
 // Flush from start up to and not including start + size.
 void Simulator::FlushOnePage(base::CustomMatcherHashMap* i_cache,
                              intptr_t start, int size) {
