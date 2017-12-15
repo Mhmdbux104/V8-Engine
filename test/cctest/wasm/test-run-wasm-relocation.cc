@@ -36,7 +36,7 @@ WASM_COMPILED_EXEC_TEST(RunPatchWasmContext) {
       reinterpret_cast<Address>(old_wasm_context);
 
   uint32_t new_global_data[3] = {0, 0, 0};
-  WasmContext new_wasm_context = {0, 0,
+  WasmContext new_wasm_context = {nullptr, 0, 0,
                                   reinterpret_cast<byte*>(new_global_data)};
 
   {
