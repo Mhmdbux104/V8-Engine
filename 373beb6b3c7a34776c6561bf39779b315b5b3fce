@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d231e0_aa536c96",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-15T19:40:41Z",
+      "side": 1,
+      "message": "As discussed: Just do it (there is {RoundUpToPowerOfTwo} in base/bits.h).",
+      "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d278c996_f270d784",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-15T19:40:41Z",
+      "side": 1,
+      "message": "As discussed: Please move all mem_mask related stuff to the next CL.",
+      "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef93d8f3_10f47276",
+        "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-15T19:40:41Z",
+      "side": 1,
+      "message": "This makes me think that WasmContext should have a default constructor.",
+      "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
