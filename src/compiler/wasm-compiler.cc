@@ -3251,28 +3251,52 @@ void WasmGraphBuilder::InitContextCache(WasmContextCacheNodes* context_cache) {
   }
 
   context_cache->mem_size = mem_size;
+
+  // Load the memory mask.
+  Node* mem_mask = graph()->NewNode(
+      jsgraph()->machine()->Load(MachineType::Uint32()), wasm_context_,
+      jsgraph()->Int32Constant(
+          static_cast<int32_t>(offsetof(WasmContext, mem_mask))),
+      *effect_, *control_);
+  *effect_ = mem_mask;
+  if (jsgraph()->machine()->Is64()) {
+    mem_mask = graph()->NewNode(jsgraph()->machine()->ChangeUint32ToUint64(),
+                                mem_mask);
+  }
+
+  context_cache->mem_mask = mem_mask;
 }
 
 void WasmGraphBuilder::PrepareContextCacheForLoop(
     WasmContextCacheNodes* context_cache, Node* control) {
-  // Introduce phis for mem_size and mem_start.
-  context_cache->mem_size =
-      Phi(MachineRepresentation::kWord32, 1, &context_cache->mem_size, control);
-  context_cache->mem_start = Phi(MachineType::PointerRepresentation(), 1,
-                                 &context_cache->mem_start, control);
+#define INTRODUCE_PHI(field, rep)                                       \
+  do {                                                                  \
+    context_cache->field = Phi(rep, 1, &context_cache->field, control); \
+  } while (false)
+
+  INTRODUCE_PHI(mem_start, MachineType::PointerRepresentation());
+  INTRODUCE_PHI(mem_size, MachineRepresentation::kWord32);
+  INTRODUCE_PHI(mem_mask, MachineRepresentation::kWord32);
+
+#undef INTRODUCE_PHI
 }
 
 void WasmGraphBuilder::NewContextCacheMerge(WasmContextCacheNodes* to,
                                             WasmContextCacheNodes* from,
                                             Node* merge) {
-  if (to->mem_size != from->mem_size) {
-    Node* vals[] = {to->mem_size, from->mem_size};
-    to->mem_size = Phi(MachineRepresentation::kWord32, 2, vals, merge);
-  }
-  if (to->mem_start != from->mem_start) {
-    Node* vals[] = {to->mem_start, from->mem_start};
-    to->mem_start = Phi(MachineType::PointerRepresentation(), 2, vals, merge);
-  }
+#define INTRODUCE_PHI(field, rep)              \
+  do {                                         \
+    if (to->field != from->field) {            \
+      Node* vals[] = {to->field, from->field}; \
+      to->field = Phi(rep, 2, vals, merge);    \
+    }                                          \
+  } while (false)
+
+  INTRODUCE_PHI(mem_start, MachineType::PointerRepresentation());
+  INTRODUCE_PHI(mem_size, MachineRepresentation::kWord32);
+  INTRODUCE_PHI(mem_mask, MachineRepresentation::kWord32);
+
+#undef INTRODUCE_PHI
 }
 
 void WasmGraphBuilder::MergeContextCacheInto(WasmContextCacheNodes* to,
@@ -3282,6 +3306,8 @@ void WasmGraphBuilder::MergeContextCacheInto(WasmContextCacheNodes* to,
                                       to->mem_size, from->mem_size);
   to->mem_start = CreateOrMergeIntoPhi(MachineType::PointerRepresentation(),
                                        merge, to->mem_start, from->mem_start);
+  to->mem_mask = CreateOrMergeIntoPhi(MachineRepresentation::kWord32, merge,
+                                      to->mem_mask, from->mem_mask);
 }
 
 Node* WasmGraphBuilder::CreateOrMergeIntoPhi(wasm::ValueType type, Node* merge,
@@ -3483,13 +3509,23 @@ Node* WasmGraphBuilder::SetGlobal(uint32_t index, Node* val) {
   return node;
 }
 
-void WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
-                                      uint32_t offset,
-                                      wasm::WasmCodePosition position) {
-  if (FLAG_wasm_no_bounds_checks) return;
+Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
+                                       uint32_t offset,
+                                       wasm::WasmCodePosition position) {
+  if (FLAG_wasm_no_bounds_checks) return index;
   DCHECK_NOT_NULL(context_cache_);
   Node* mem_size = context_cache_->mem_size;
+  Node* mem_mask = context_cache_->mem_mask;
   DCHECK_NOT_NULL(mem_size);
+  DCHECK_NOT_NULL(mem_mask);
+
+  auto m = jsgraph()->machine();
+  if (use_trap_handler()) {
+    // Simply zero out the 32-bits on 64-bit targets and let the trap handler
+    // do its job.
+    return m->Is64() ? graph()->NewNode(m->ChangeUint32ToUint64(), index)
+                     : index;
+  }
 
   uint32_t min_size = env_->module->initial_pages * wasm::WasmModule::kPageSize;
   uint32_t max_size =
@@ -3501,7 +3537,8 @@ void WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
     // The access will be out of bounds, even for the largest memory.
     TrapIfEq32(wasm::kTrapMemOutOfBounds, jsgraph()->Int32Constant(0), 0,
                position);
-    return;
+    return m->Is64() ? jsgraph()->Int64Constant(0)
+                     : jsgraph()->Int32Constant(0);
   }
   uint32_t end_offset = offset + access_size;
 
@@ -3528,11 +3565,14 @@ void WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
       if ((index_val + offset + access_size) <= min_size) {
         // The input index is a constant and everything is statically within
         // bounds of the smallest possible memory.
-        return;
+        return index;
       }
     }
   }
 
+  // Compute the effective size of the memory, which is the size of the memory
+  // minus the statically known offset, minus the byte size of the access minus
+  // one.
   Node* effective_size;
   if (jsgraph()->machine()->Is32()) {
     effective_size =
@@ -3544,12 +3584,13 @@ void WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
         jsgraph()->Int64Constant(static_cast<int64_t>(end_offset - 1)));
   }
 
-  const Operator* less = jsgraph()->machine()->Is32()
-                             ? jsgraph()->machine()->Uint32LessThan()
-                             : jsgraph()->machine()->Uint64LessThan();
-
+  // Introduce the actual bounds check.
+  const Operator* less = m->Is32() ? m->Uint32LessThan() : m->Uint64LessThan();
   Node* cond = graph()->NewNode(less, index, effective_size);
   TrapIfFalse(wasm::kTrapMemOutOfBounds, cond, position);
+
+  // In the fallthrough case, condition the index with the memory mask.
+  return graph()->NewNode(m->WordAnd(), index, mem_mask);
 }
 
 const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
@@ -3602,15 +3643,10 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
                                 wasm::WasmCodePosition position) {
   Node* load;
 
-  if (jsgraph()->machine()->Is64()) {
-    index =
-        graph()->NewNode(jsgraph()->machine()->ChangeUint32ToUint64(), index);
-  }
-  // Wasm semantics throw on OOB. Introduce explicit bounds check.
-  if (!use_trap_handler()) {
-    BoundsCheckMem(wasm::WasmOpcodes::MemSize(memtype), index, offset,
-                   position);
-  }
+  // Wasm semantics throw on OOB. Introduce explicit bounds check and
+  // conditioning when not using the trap handler.
+  index = BoundsCheckMem(wasm::WasmOpcodes::MemSize(memtype), index, offset,
+                         position);
 
   if (memtype.representation() == MachineRepresentation::kWord8 ||
       jsgraph()->machine()->UnalignedLoadSupported(memtype.representation())) {
@@ -3662,15 +3698,8 @@ Node* WasmGraphBuilder::StoreMem(MachineRepresentation mem_rep, Node* index,
                                  wasm::ValueType type) {
   Node* store;
 
-  if (jsgraph()->machine()->Is64()) {
-    index =
-        graph()->NewNode(jsgraph()->machine()->ChangeUint32ToUint64(), index);
-  }
-  // Wasm semantics throw on OOB. Introduce explicit bounds check.
-  if (!use_trap_handler()) {
-    BoundsCheckMem(wasm::WasmOpcodes::MemSize(mem_rep), index, offset,
-                   position);
-  }
+  index = BoundsCheckMem(wasm::WasmOpcodes::MemSize(mem_rep), index, offset,
+                         position);
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   val = BuildChangeEndiannessStore(val, mem_rep, type);
@@ -4233,14 +4262,15 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
   // TODO(gdeepti): Add alignment validation, traps on misalignment
   Node* node;
   switch (opcode) {
-#define BUILD_ATOMIC_BINOP(Name, Operation, Type)                              \
-  case wasm::kExpr##Name: {                                                    \
-    BoundsCheckMem(wasm::WasmOpcodes::MemSize(MachineType::Type()), inputs[0], \
-                   offset, position);                                          \
-    node = graph()->NewNode(                                                   \
-        jsgraph()->machine()->Atomic##Operation(MachineType::Type()),          \
-        MemBuffer(offset), inputs[0], inputs[1], *effect_, *control_);         \
-    break;                                                                     \
+#define BUILD_ATOMIC_BINOP(Name, Operation, Type)                       \
+  case wasm::kExpr##Name: {                                             \
+    Node* index =                                                       \
+        BoundsCheckMem(wasm::WasmOpcodes::MemSize(MachineType::Type()), \
+                       inputs[0], offset, position);                    \
+    node = graph()->NewNode(                                            \
+        jsgraph()->machine()->Atomic##Operation(MachineType::Type()),   \
+        MemBuffer(offset), index, inputs[1], *effect_, *control_);      \
+    break;                                                              \
   }
     ATOMIC_BINOP_LIST(BUILD_ATOMIC_BINOP)
 #undef BUILD_ATOMIC_BINOP
@@ -4258,26 +4288,28 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
     ATOMIC_TERNARY_LIST(BUILD_ATOMIC_TERNARY_OP)
 #undef BUILD_ATOMIC_TERNARY_OP
 
-#define BUILD_ATOMIC_LOAD_OP(Name, Type)                                       \
-  case wasm::kExpr##Name: {                                                    \
-    BoundsCheckMem(wasm::WasmOpcodes::MemSize(MachineType::Type()), inputs[0], \
-                   offset, position);                                          \
-    node = graph()->NewNode(                                                   \
-        jsgraph()->machine()->AtomicLoad(MachineType::Type()),                 \
-        MemBuffer(offset), inputs[0], *effect_, *control_);                    \
-    break;                                                                     \
+#define BUILD_ATOMIC_LOAD_OP(Name, Type)                                \
+  case wasm::kExpr##Name: {                                             \
+    Node* index =                                                       \
+        BoundsCheckMem(wasm::WasmOpcodes::MemSize(MachineType::Type()), \
+                       inputs[0], offset, position);                    \
+    node = graph()->NewNode(                                            \
+        jsgraph()->machine()->AtomicLoad(MachineType::Type()),          \
+        MemBuffer(offset), index, *effect_, *control_);                 \
+    break;                                                              \
   }
     ATOMIC_LOAD_LIST(BUILD_ATOMIC_LOAD_OP)
 #undef BUILD_ATOMIC_LOAD_OP
 
-#define BUILD_ATOMIC_STORE_OP(Name, Type, Rep)                                 \
-  case wasm::kExpr##Name: {                                                    \
-    BoundsCheckMem(wasm::WasmOpcodes::MemSize(MachineType::Type()), inputs[0], \
-                   offset, position);                                          \
-    node = graph()->NewNode(                                                   \
-        jsgraph()->machine()->AtomicStore(MachineRepresentation::Rep),         \
-        MemBuffer(offset), inputs[0], inputs[1], *effect_, *control_);         \
-    break;                                                                     \
+#define BUILD_ATOMIC_STORE_OP(Name, Type, Rep)                          \
+  case wasm::kExpr##Name: {                                             \
+    Node* index =                                                       \
+        BoundsCheckMem(wasm::WasmOpcodes::MemSize(MachineType::Type()), \
+                       inputs[0], offset, position);                    \
+    node = graph()->NewNode(                                            \
+        jsgraph()->machine()->AtomicStore(MachineRepresentation::Rep),  \
+        MemBuffer(offset), index, inputs[1], *effect_, *control_);      \
+    break;                                                              \
   }
     ATOMIC_STORE_LIST(BUILD_ATOMIC_STORE_OP)
 #undef BUILD_ATOMIC_STORE_OP
