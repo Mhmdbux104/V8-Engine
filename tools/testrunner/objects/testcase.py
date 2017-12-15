@@ -30,6 +30,7 @@ import re
 import shlex
 
 from ..local import command
+from ..local import statusfile
 from ..local import utils
 
 FLAGS_PATTERN = re.compile(r"//\s+Flags:(.*)")
@@ -45,6 +46,9 @@ class TestCase(object):
     self.variant = None       # name of the used testing variant
     self.variant_flags = []   # list of strings, flags specific to this test
 
+    self.expected_outcomes = None
+    self.is_slow = False
+
     self.id = None  # int, used to map result back to TestCase instance
     self.run = 1  # The nth time this test is executed.
     self.cmd = None
@@ -54,7 +58,7 @@ class TestCase(object):
     object (like flags from source file). Values calculated here should be
     immutable and shared among all copies (in _copy implementation).
     """
-    pass
+    self._prepare_expected_outcomes()
 
   def create_variant(self, variant, flags):
     copy = self._copy()
@@ -63,6 +67,11 @@ class TestCase(object):
     else:
       copy.variant_flags = self.variant_flags + flags
     copy.variant = variant
+    if self._copy_share_outcomes(variant, flags):
+      copy.expected_outcomes = self.expected_outcomes
+      copy.is_slow = self.is_slow
+    else:
+      copy._prepare_expected_outcomes()
     return copy
 
   def _copy(self):
@@ -70,6 +79,29 @@ class TestCase(object):
     additional constructor parameters or precomputed fields.
     """
     return self.__class__(self.suite, self.path, self.name)
+
+  def _copy_share_outcomes(self, variant, flags):
+    """Determines if expected outcomes should be shared with a new test variant.
+    """
+    return self.variant == variant
+
+  def _prepare_expected_outcomes(self):
+    status_file_outcomes = self.suite.GetStatusFileOutcomes(self.name,
+                                                            self.variant)
+    self._parse_status_file_outcomes(status_file_outcomes)
+
+  def _parse_status_file_outcomes(self, outcomes):
+    self.is_slow = statusfile.IsSlow(outcomes)
+
+    self.expected_outcomes = []
+    if (statusfile.FAIL in outcomes or
+        statusfile.FAIL_OK in outcomes):
+      self.expected_outcomes.append(statusfile.FAIL)
+    if statusfile.CRASH in outcomes:
+      self.expected_outcomes.append(statusfile.CRASH)
+    if statusfile.PASS in outcomes:
+      self.expected_outcomes.append(statusfile.PASS)
+    self.expected_outcomes = self.expected_outcomes or [statusfile.PASS]
 
   def get_command(self, context):
     params = self._get_cmd_params(context)

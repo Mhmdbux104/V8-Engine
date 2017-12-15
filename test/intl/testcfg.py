@@ -61,6 +61,8 @@ class TestCase(testcase.TestCase):
     self._source_flags = None
 
   def precompute(self):
+    super(TestCase, self).precompute()
+
     self._source_flags = self._parse_source_flags()
 
   def _copy(self):

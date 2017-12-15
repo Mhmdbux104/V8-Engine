@@ -71,6 +71,8 @@ class TestCase(testcase.TestCase):
     self._env = None
 
   def precompute(self):
+    super(TestCase, self).precompute()
+
     source = self.get_source()
 
     files_list = []  # List of file names to append to command arguments.
