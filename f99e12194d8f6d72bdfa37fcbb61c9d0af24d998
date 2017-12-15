@@ -93,6 +93,24 @@
       "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83f04e9_d6b39baa",
+        "filename": "test/debugger/debug/es6/debug-stepnext-for.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-15T16:43:53Z",
+      "side": 1,
+      "message": "I\u0027ve restored the breakpoint. If it looks good to you, lets land it and I\u0027ll move onto the other parts of this project",
+      "parentUuid": "331d9579_a68b3533",
+      "revId": "f99e12194d8f6d72bdfa37fcbb61c9d0af24d998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
