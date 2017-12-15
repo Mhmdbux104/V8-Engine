@@ -20,38 +20,6 @@
 namespace v8 {
 namespace internal {
 
-namespace {
-
-// A vector-like data structure that uses a larger vector for allocation, and
-// provides limited utility access. The original vector must not be used for the
-// duration, and it may even be reallocated. This allows vector storage to be
-// reused for the properties of sibling objects.
-template <typename Container>
-class VectorSegment {
- public:
-  using value_type = typename Container::value_type;
-
-  explicit VectorSegment(Container* container)
-      : container_(*container), begin_(container->size()) {}
-  ~VectorSegment() { container_.resize(begin_); }
-
-  Vector<const value_type> GetVector() const {
-    return Vector<const value_type>(container_.data() + begin_,
-                                    container_.size() - begin_);
-  }
-
-  template <typename T>
-  void push_back(T&& value) {
-    container_.push_back(std::forward<T>(value));
-  }
-
- private:
-  Container& container_;
-  const typename Container::size_type begin_;
-};
-
-}  // namespace
-
 MaybeHandle<Object> JsonParseInternalizer::Internalize(Isolate* isolate,
                                                        Handle<Object> object,
                                                        Handle<Object> reviver) {
@@ -157,8 +125,12 @@ template <bool seq_one_byte>
 MaybeHandle<Object> JsonParser<seq_one_byte>::ParseJson() {
   // Advance to the first character (possibly EOS)
   AdvanceSkipWhitespace();
-  Handle<Object> result = ParseJsonValue();
+  // Handle<Object> result = ParseJsonValue();
+  printf("Calling ParseJsonValue2\n");
+  Handle<Object> result = ParseJsonValue2();
+  printf("Calling ParseJsonValue2 done\n");
   if (result.is_null() || c0_ != kEndOfString) {
+    printf("Result is not good\n");
     // Some exception (for example stack overflow) is already pending.
     if (isolate_->has_pending_exception()) return Handle<Object>::null();
 
@@ -203,6 +175,9 @@ MaybeHandle<Object> JsonParser<seq_one_byte>::ParseJson() {
     Handle<Object> error = factory->NewSyntaxError(message, arg1, arg2);
     return isolate()->template Throw<Object>(error, &location);
   }
+  // printf("gonna print the result now\n");
+  // result->Print();
+  // printf("that's it\n");
   return result;
 }
 
@@ -319,6 +294,32 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonValue() {
     return ReportUnexpectedCharacter();
   }
   return ReportUnexpectedCharacter();
+}
+
+template <bool seq_one_byte>
+bool JsonParser<seq_one_byte>::ParseArrayIndex(uint32_t* index) {
+  DCHECK_EQ(*index, 0);
+  printf("ParsArrayIndex\n");
+  // Maybe an array index, try to parse it.
+  if (c0_ == '0') {
+    // With a leading zero, the string has to be "0" only to be an index.
+    Advance();
+  } else {
+    do {
+      int d = c0_ - '0';
+      if (*index > 429496729U - ((d + 3) >> 3)) break;
+      *index = (*index * 10) + d;
+      Advance();
+    } while (IsDecimalDigit(c0_));
+  }
+
+  if (c0_ == '"') {
+    // Successfully parsed index.
+    AdvanceSkipWhitespace();
+    printf("ParsArrayIndex succeeded\n");
+    return true;
+  }
+  return false;
 }
 
 template <bool seq_one_byte>
@@ -507,6 +508,312 @@ Handle<Object> JsonParser<seq_one_byte>::ParseJsonObject() {
   }
   AdvanceSkipWhitespace();
   return scope.CloseAndEscape(json_object);
+}
+
+template <bool seq_one_byte>
+void JsonParser<seq_one_byte>::AddKeyValuePairToObject(Handle<String> key, Handle<Object> value, std::stack<StackItem>* parse_stack) {
+  DCHECK_EQ(parse_stack->top().type, StackItem::Type::Object);
+  typename StackItem::DataForObject* data = &(parse_stack->top().data_for_object);
+  printf("Add key value pair\n");
+  key->Print();
+  value->Print();
+
+  if (data->transitioning) {
+    printf("is transitioning\n");
+    PropertyDetails details =
+        data->target->instance_descriptors()->GetDetails(data->descriptor);
+    Representation expected_representation = details.representation();
+
+    if (value->FitsRepresentation(expected_representation)) {
+      if (expected_representation.IsHeapObject() &&
+          !data->target->instance_descriptors()
+          ->GetFieldType(data->descriptor)
+          ->NowContains(value)) {
+        printf("generalizefield blah blah\n");
+        Handle<FieldType> value_type(
+            value->OptimalType(isolate(), expected_representation));
+        Map::GeneralizeField(data->target, data->descriptor, details.constness(),
+                             expected_representation, value_type);
+      }
+      printf("adding to properties\n");
+      DCHECK((data->target)->instance_descriptors()
+             ->GetFieldType(data->descriptor)
+             ->NowContains(value));
+      data->properties.push_back(value);
+      data->map = data->target;
+      ++data->descriptor;
+    } else {
+      printf("stopping transitioning, committing existing state\n");
+      for (auto s : data->properties.GetVector()) {
+        s->Print();
+      }
+      data->transitioning = false;
+      // Commit the intermediate state to the object and stop transitioning.
+      CommitStateToJsonObject(data->json_object, data->map, data->properties.GetVector());
+
+      JSObject::DefinePropertyOrElementIgnoreAttributes(data->json_object, key, value)
+          .Check();
+    }
+  } else {
+    printf("is not transitioning\n");
+    JSObject::DefinePropertyOrElementIgnoreAttributes(data->json_object, key,
+                                                      value)
+        .Check();
+  }
+}
+
+
+template <bool seq_one_byte>
+void JsonParser<seq_one_byte>::CompleteValue(Handle<Object> last_completed_value, std::stack<StackItem>* parse_stack) {
+  typename StackItem::Type type = parse_stack->top().type;
+  switch (type) {
+    case StackItem::Type::ObjectKey: {
+      // We've read the key before, and we just received the value.
+      Handle<String> key = parse_stack->top().data_for_object_key.key;
+      parse_stack->pop();
+
+      // Add the key-value pair into the object.
+      printf("Add key\n");
+      key->Print();
+      last_completed_value->Print();
+      AddKeyValuePairToObject(key, last_completed_value, parse_stack);
+
+      // We cannot pop anything more from the stack; the object might contain
+      // more keys.
+      return;
+    }
+    case StackItem::Type::ObjectIndex: {
+      printf("objectindex...\n");
+      // We've read the index before, and we just received the value.
+      uint32_t index = parse_stack->top().data_for_object_index.index;
+      parse_stack->pop();
+
+      DCHECK_EQ(parse_stack->top().type, StackItem::Type::Object);
+      typename StackItem::DataForObject* data = &(parse_stack->top().data_for_object);
+
+      // Add the element into the object.
+      JSObject::SetOwnElementIgnoreAttributes(data->json_object, index, last_completed_value, NONE)
+          .Assert();
+
+      // We cannot pop anything more from the stack; the object might contain
+      // more keys.
+      return;
+    }
+    case StackItem::Type::Top:
+      // Finished reading the top level item (object or array).
+      return;
+    default:
+      UNREACHABLE();
+  }
+
+}
+
+template <bool seq_one_byte>
+void JsonParser<seq_one_byte>::ParseKey(Handle<String>* key, typename StackItem::DataForObject* data, bool* unexpected_character) {
+  // Try to follow existing transitions as long as possible. Once we stop
+  // transitioning, no transition can be found anymore.
+  if (data->transitioning) {
+    // First check whether there is a single expected transition. If so, try
+    // to parse it first.
+    bool follow_expected = false;
+    if (seq_one_byte) {
+      DisallowHeapAllocation no_gc;
+      TransitionsAccessor transitions(*data->map, &no_gc);
+      *key = transitions.ExpectedTransitionKey();
+      follow_expected = !key->is_null() && ParseJsonString(*key);
+      // If the expected transition hits, follow it.
+      if (follow_expected) {
+        data->target = transitions.ExpectedTransitionTarget();
+      }
+    }
+    if (!follow_expected) {
+      // If the expected transition failed, parse an internalized string and
+      // try to find a matching transition.
+      *key = ParseJsonInternalizedString();
+      if (key->is_null()) {
+        *unexpected_character = true;
+        return;
+      }
+
+      data->target = TransitionsAccessor(data->map).FindTransitionToField(*key);
+      // If a transition was found, follow it and continue.
+      data->transitioning = !data->target.is_null();
+      CommitStateToJsonObject(data->json_object, data->map, data->properties.GetVector());
+    }
+  } else {
+    *key = ParseJsonInternalizedString();
+  }
+}
+
+template <bool seq_one_byte>
+Handle<Object> JsonParser<seq_one_byte>::ParseJsonValue2() {
+  printf("ParseJsonValue2\n");
+  // FIXME: do we put the HandleScope on top? Doesn't it keep too much handles... or not? Does the HandleScope need to go to the stack item? Urgh!
+  HandleScope scope(isolate());
+  // Need to store the keys we're parsing too, plus, the previous array values!
+  std::stack<StackItem> parse_stack;
+  parse_stack.push(StackItem::Top());
+
+  // The last completed value.
+  Handle<Object> last_value = Handle<Object>::null();
+
+  while (true) {
+    typename StackItem::Type type = parse_stack.top().type;
+    printf("Looping, type is %d, char is %c\n", type, c0_);
+
+    if (type == StackItem::Type::Array || type == StackItem::Type::ObjectKey || type == StackItem::Type::ObjectIndex || type == StackItem::Type::Top) {
+      printf("Expecting a value next\n");
+      if (c0_ == '{') {
+        printf("Starting to parse an object\n");
+        Handle<JSObject> json_object =
+            factory()->NewJSObject(object_constructor(), pretenure_);
+        parse_stack.emplace(StackItem::Object(json_object, &properties_));
+        AdvanceSkipWhitespace();
+        continue;
+      }
+      // FIXME: handling [ goes here
+
+      else if (c0_ == kEndOfString) {
+        printf("saw end of string\n");
+        if (type != StackItem::Type::Top) {
+          last_value = Handle<Object>::null();
+        }
+        break;
+      }
+
+      if (type == StackItem::Type::Top) {
+        return ReportUnexpectedCharacter();
+      }
+      if (c0_ == '"') {
+        last_value = ParseJsonString();
+      } else if ((c0_ >= '0' && c0_ <= '9') || c0_ == '-') {
+        last_value = ParseJsonNumber();
+      } else if (c0_ == 'f') {
+        if (AdvanceGetChar() == 'a' && AdvanceGetChar() == 'l' &&
+            AdvanceGetChar() == 's' && AdvanceGetChar() == 'e') {
+          AdvanceSkipWhitespace();
+          last_value = factory()->false_value();
+        } else {
+          return ReportUnexpectedCharacter();
+        }
+      } else if (c0_ == 't') {
+        if (AdvanceGetChar() == 'r' && AdvanceGetChar() == 'u' &&
+            AdvanceGetChar() == 'e') {
+          AdvanceSkipWhitespace();
+          last_value = factory()->true_value();
+        } else {
+          return ReportUnexpectedCharacter();
+        }
+      } else if (c0_ == 'n') {
+        if (AdvanceGetChar() == 'u' && AdvanceGetChar() == 'l' &&
+            AdvanceGetChar() == 'l') {
+          AdvanceSkipWhitespace();
+          last_value = factory()->null_value();
+        } else {
+          return ReportUnexpectedCharacter();
+        }
+      } else {
+        return ReportUnexpectedCharacter();
+      }
+
+      // Completed a value; use it (either store it in an array if we're
+      // inside an array, or use it as a value for a key-value pair inside an
+      // object, if we're inside an object).
+      CompleteValue(last_value, &parse_stack);
+
+    } else if (type == StackItem::Type::Object) {
+      // Parsing inside an object (but haven't just seen a key).
+      typename StackItem::DataForObject* data = &(parse_stack.top().data_for_object);
+      printf("Inside Object (saw_one_property %d, saw_comma %d)\n", data->saw_one_property, data->saw_comma);
+      if (MatchSkipWhiteSpace(',')) {
+        if (!data->saw_one_property || data->saw_comma) {
+          return ReportUnexpectedCharacter();
+        }
+        printf("got comma\n");
+        data->saw_comma = true;
+        // Continue below the else if.
+      } else if (c0_ == '}') {
+        printf("Object ending\n");
+        if (data->saw_comma) {
+          return ReportUnexpectedCharacter();
+        }
+
+        // If we transitioned until the very end, transition the map now.
+        if (data->transitioning) {
+          CommitStateToJsonObject(data->json_object, data->map, data->properties.GetVector());
+        }
+
+        last_value = data->json_object;
+        // printf("Got a value\n");
+        // last_value->Print();
+        if (last_value.is_null()) {
+          return ReportUnexpectedCharacter();
+        }
+        parse_stack.pop();
+
+        // Completed a value; use it (either store it in an array if we're
+        // inside an array, or use it as a value for a key-value pair inside an
+        // object, if we're inside an object).
+        CompleteValue(last_value, &parse_stack);
+
+        AdvanceSkipWhitespace();
+        continue;
+      }
+
+      // Want to read a key next.
+      int start_position = position_;
+      if (c0_ != '"') {
+        return ReportUnexpectedCharacter();
+      }
+      Advance();
+      data->saw_one_property = true;
+      data->saw_comma = false;
+      if (IsDecimalDigit(c0_)) {
+        printf("first decimal digit\n");
+        uint32_t index = 0;
+        if (ParseArrayIndex(&index)) {
+          if (c0_ != ':') {
+            return ReportUnexpectedCharacter();
+          }
+          AdvanceSkipWhitespace();
+          parse_stack.emplace(StackItem::ObjectIndex(index));
+          continue;
+        }
+      }
+      // Not an index, fallback to the slow path.
+
+      position_ = start_position;
+#ifdef DEBUG
+      c0_ = '"';
+#endif
+
+      Handle<String> key;
+      bool unexpected_character = false;
+      printf("calling parsekey\n");
+      ParseKey(&key, data, &unexpected_character);
+      if (unexpected_character) {
+        printf("parsekey returns unexpected\n");
+        return ReportUnexpectedCharacter();
+      }
+
+      printf("Parsed a key\n");
+      if (c0_ != ':') {
+        printf("no : after key, the char is %c\n", c0_);
+        return ReportUnexpectedCharacter();
+      }
+      AdvanceSkipWhitespace();
+      parse_stack.emplace(StackItem::ObjectKey(key));
+      // Next we'll parse the value, and once it's done, we'll pop ObjectKey out
+      // of the stack.
+      continue;
+    }
+
+    // Assert we handled this case before
+    DCHECK_NE(c0_, kEndOfString);
+
+  }
+  printf("Exited the loop\n");
+  return scope.CloseAndEscape(last_value);
 }
 
 template <bool seq_one_byte>
