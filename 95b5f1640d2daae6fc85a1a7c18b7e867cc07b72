@@ -16,6 +16,24 @@
       "revId": "95b5f1640d2daae6fc85a1a7c18b7e867cc07b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc1a0db_8a8632fa",
+        "filename": "test/mjsunit/compiler/deopt-array-push.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2017-12-15T14:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9b0508_77a79092",
+      "revId": "95b5f1640d2daae6fc85a1a7c18b7e867cc07b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
