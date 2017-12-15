@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0203dab6_d0070b88",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T08:54:25Z",
+      "side": 1,
+      "message": "And we could also generally fold consecutive whitespaces (including newlines).",
+      "parentUuid": "7413ffb7_e3f2a780",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "8418b12e673f20cbfb33d4ecca4e65d1f8ff4c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60d40bae_7a3a32ff",
         "filename": "tools/js2c.py",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "8418b12e673f20cbfb33d4ecca4e65d1f8ff4c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff90497d_f525b3a9",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T08:54:25Z",
+      "side": 1,
+      "message": "RemoveCommentsAndWhiteSpace only changes JS code, this is the resulting C++ code.",
+      "parentUuid": "60d40bae_7a3a32ff",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 14
+      },
+      "revId": "8418b12e673f20cbfb33d4ecca4e65d1f8ff4c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
