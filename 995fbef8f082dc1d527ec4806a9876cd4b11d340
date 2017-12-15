@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "21c40cec_08bd5056",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e9e284_db11f1ea",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b58e824_0eb49949",
         "filename": "src/lookup.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef17438_96e53d55",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b58e824_0eb49949",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1424aacc_4cc234d3",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe305a61_da1e3a12",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6cfc82b_328003a5",
         "filename": "src/lookup.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d248af70_983cb030",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cfc82b_328003a5",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1e76d0e3_49368ac8",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16632,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d650a0_7f4e1fba",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8572fda9_f1802bb1",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac80b60_d832a7af",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16651,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8572fda9_f1802bb1",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "6e7641f5_42489b7c",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1135d15f_60e3a725",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f203d97_9e31a6c2",
         "filename": "src/objects/js-array.h",
         "patchSetId": 2
@@ -135,6 +261,24 @@
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1d6f59_d2d7e8c8",
+        "filename": "src/objects/js-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f203d97_9e31a6c2",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "a5f25317_00549ce5",
+        "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c401247a_54859d6c",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf5154a9_e3a21a7d",
         "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
         "patchSetId": 2
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "76f586a8_66aa385f",
+        "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "Done.\n\nI realize SpeciesProtector is always false after the first loop iteration. So, I added ResetSpeciesProtector.",
+      "parentUuid": "cf5154a9_e3a21a7d",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eee81cd0_27f73790",
         "filename": "test/mjsunit/es6/typedarray-species-proto.js",
         "patchSetId": 2
@@ -183,6 +363,24 @@
       "writtenOn": "2017-12-15T11:36:43Z",
       "side": 1,
       "message": "assertTrue(%SpeciesProtector()) before and after.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977ec3e1_a2551151",
+        "filename": "test/mjsunit/es6/typedarray-species-proto.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:01:59Z",
+      "side": 1,
+      "message": "it was intended. this does not update species protector. TypedArraySpeciesCreate will check if the prototype is modified or not.",
+      "parentUuid": "eee81cd0_27f73790",
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
