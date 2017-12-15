@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d582469b_11574653",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-15T22:05:06Z",
+      "side": 1,
+      "message": "If we make turning on guards independent of traps, you\u0027d want to do this just for 32-bit?",
+      "revId": "2d59719938f91d89bb72d4d32aeefd9ba42428fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
