@@ -72,6 +72,25 @@
   assertEquals(100, lazyChanger());
 })();
 
+// Lazy deopt from a callback that will always return false and no element is
+// found. Verifies the lazy-after-callback continuation builtin.
+(() => {
+  const a = [1, 2, 3, 4, 5];
+  function lazyChanger(deopt) {
+    return a.find((v, i) => {
+      if (i === 3 && deopt) {
+        %DeoptimizeNow();
+       }
+      return false;
+    });
+  }
+  assertEquals(undefined, lazyChanger());
+  lazyChanger();
+  %OptimizeFunctionOnNextCall(lazyChanger);
+  assertEquals(undefined, lazyChanger(true));
+  assertEquals(undefined, lazyChanger());
+})();
+
 // Lazy deopt from a callback that changes the input array. Deopt in a callback
 // execution that returns false.
 (() => {
@@ -407,4 +426,17 @@
   withHoles();
   %OptimizeFunctionOnNextCall(withHoles);
   assertArrayEquals([1.5, 2.5, undefined, 3.5, 4.5], withHoles());
+})();
+
+// Handle callback is not callable.
+(() => {
+  const a = [1, 2, 3, 4, 5];
+  function notCallable() {
+    return a.find(undefined);
+  }
+
+  assertThrows(notCallable, TypeError);
+  try { notCallable(); } catch(e) { }
+  %OptimizeFunctionOnNextCall(notCallable);
+  assertThrows(notCallable, TypeError);
 })();
