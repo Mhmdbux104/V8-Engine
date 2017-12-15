@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f40845df_ed8c12ce",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T13:37:30Z",
+      "side": 1,
+      "message": "I thought the no_cache_reason thing is just a descriptive value, and not supposed to affect how we actually compile.",
+      "revId": "5cc6998c2f92f6e37d2a3755c670bff9646a2991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
