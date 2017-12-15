@@ -103,101 +103,64 @@ void AlignedFree(void *ptr) {
 #endif
 }
 
-#define STATIC_ASSERT_ENUM(a, b)                            \
-  static_assert(static_cast<int>(a) == static_cast<int>(b), \
-                "mismatching enum: " #a)
+size_t AllocatePageSize() {
+  return V8::GetCurrentPlatform()->GetMemoryManager()->AllocatePageSize();
+}
 
-STATIC_ASSERT_ENUM(MemoryPermission::kNoAccess,
-                   base::OS::MemoryPermission::kNoAccess);
-STATIC_ASSERT_ENUM(MemoryPermission::kReadWrite,
-                   base::OS::MemoryPermission::kReadWrite);
-STATIC_ASSERT_ENUM(MemoryPermission::kReadWriteExecute,
-                   base::OS::MemoryPermission::kReadWriteExecute);
-STATIC_ASSERT_ENUM(MemoryPermission::kReadExecute,
-                   base::OS::MemoryPermission::kReadExecute);
+size_t CommitPageSize() {
+  return V8::GetCurrentPlatform()->GetMemoryManager()->CommitPageSize();
+}
 
-#undef STATIC_ASSERT_ENUM
-
-// Default Memory Manager.
-// TODO(bbudge) Move this to libplatform.
-class DefaultMemoryManager {
- public:
-  static size_t AllocatePageSize() { return base::OS::AllocatePageSize(); }
-  static size_t CommitPageSize() { return base::OS::CommitPageSize(); }
-
-  static void* GetRandomMmapAddr() { return base::OS::GetRandomMmapAddr(); }
-
-  static void* AllocatePages(void* address, size_t size, size_t alignment,
-                             MemoryPermission access) {
-    void* result =
-        base::OS::Allocate(address, size, alignment,
-                           static_cast<base::OS::MemoryPermission>(access));
-#if defined(LEAK_SANITIZER)
-    if (result != nullptr) {
-      __lsan_register_root_region(result, size);
-    }
-#endif
-    return result;
-  }
-
-  static bool FreePages(void* address, const size_t size) {
-    bool result = base::OS::Free(address, size);
-#if defined(LEAK_SANITIZER)
-    if (result) {
-      __lsan_unregister_root_region(address, size);
-    }
-#endif
-    return result;
-  }
-
-  static bool ReleasePages(void* address, size_t size, size_t new_size) {
-    DCHECK_LT(new_size, size);
-    bool result = base::OS::Release(reinterpret_cast<byte*>(address) + new_size,
-                                    size - new_size);
-#if defined(LEAK_SANITIZER)
-    if (result) {
-      __lsan_unregister_root_region(address, size);
-      __lsan_register_root_region(address, new_size);
-    }
-#endif
-    return result;
-  }
-
-  static bool SetPermissions(void* address, size_t size,
-                             MemoryPermission access) {
-    return base::OS::SetPermissions(
-        address, size, static_cast<base::OS::MemoryPermission>(access));
-  }
-};
-
-size_t AllocatePageSize() { return DefaultMemoryManager::AllocatePageSize(); }
-
-size_t CommitPageSize() { return DefaultMemoryManager::CommitPageSize(); }
-
-// Generate a random address to be used for hinting allocation calls.
-void* GetRandomMmapAddr() { return DefaultMemoryManager::GetRandomMmapAddr(); }
+void* GetRandomMmapAddr() {
+  return V8::GetCurrentPlatform()->GetMemoryManager()->GetRandomMmapAddr();
+}
 
 void* AllocatePages(void* address, size_t size, size_t alignment,
-                    MemoryPermission access) {
-  return DefaultMemoryManager::AllocatePages(address, size, alignment, access);
+                    MemoryManager::Permission access) {
+  void* result = V8::GetCurrentPlatform()->GetMemoryManager()->AllocatePages(
+      address, size, alignment, access);
+#if defined(LEAK_SANITIZER)
+  if (result != nullptr) {
+    __lsan_register_root_region(result, size);
+  }
+#endif
+  return result;
 }
 
 bool FreePages(void* address, const size_t size) {
-  return DefaultMemoryManager::FreePages(address, size);
+  bool result =
+      V8::GetCurrentPlatform()->GetMemoryManager()->FreePages(address, size);
+#if defined(LEAK_SANITIZER)
+  if (result) {
+    __lsan_unregister_root_region(address, size);
+  }
+#endif
+  return result;
 }
 
 bool ReleasePages(void* address, size_t size, size_t new_size) {
-  return DefaultMemoryManager::ReleasePages(address, size, new_size);
+  DCHECK_LT(new_size, size);
+  bool result = V8::GetCurrentPlatform()->GetMemoryManager()->ReleasePages(
+      address, size, new_size);
+#if defined(LEAK_SANITIZER)
+  if (result) {
+    __lsan_unregister_root_region(address, size);
+    __lsan_register_root_region(address, new_size);
+  }
+#endif
+  return result;
 }
 
-bool SetPermissions(void* address, size_t size, MemoryPermission access) {
-  return DefaultMemoryManager::SetPermissions(address, size, access);
+bool SetPermissions(void* address, size_t size,
+                    MemoryManager::Permission access) {
+  return V8::GetCurrentPlatform()->GetMemoryManager()->SetPermissions(
+      address, size, access);
 }
 
 byte* AllocatePage(void* address, size_t* allocated) {
   size_t page_size = AllocatePageSize();
-  void* result = AllocatePages(address, page_size, page_size,
-                               MemoryPermission::kReadWrite);
+  void* result =
+      AllocatePages(address, page_size, page_size, MemoryManager::kReadWrite);
   if (result != nullptr) *allocated = page_size;
   return static_cast<byte*>(result);
 }
@@ -209,7 +172,7 @@ VirtualMemory::VirtualMemory(size_t size, void* hint, size_t alignment)
   size_t page_size = AllocatePageSize();
   size_t alloc_size = RoundUp(size, page_size);
   address_ =
-      AllocatePages(hint, alloc_size, alignment, MemoryPermission::kNoAccess);
+      AllocatePages(hint, alloc_size, alignment, MemoryManager::kNoAccess);
   if (address_ != nullptr) {
     size_ = alloc_size;
   }
@@ -227,7 +190,7 @@ void VirtualMemory::Reset() {
 }
 
 bool VirtualMemory::SetPermissions(void* address, size_t size,
-                                   MemoryPermission access) {
+                                   MemoryManager::Permission access) {
   CHECK(InVM(address, size));
   bool result = v8::internal::SetPermissions(address, size, access);
   DCHECK(result);
