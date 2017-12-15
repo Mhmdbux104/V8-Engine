@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05293730_684ece6c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T11:37:31Z",
+      "side": 1,
+      "message": "Good catch! I wanted to find a test where this fails, but then it occurred to me that this change is not actually necessary. I added some DCHECKs though.",
+      "parentUuid": "13f3f939_31030e64",
+      "range": {
+        "startLine": 2573,
+        "startChar": 12,
+        "endLine": 2573,
+        "endChar": 68
+      },
+      "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a30d0f11_d252dc67",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 11
@@ -77,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "dc827dca_8f82c97b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T11:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6cb4c5a_5bb8fe7f",
+      "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e0db022_22419cc3",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 11
@@ -94,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "92183787_4f03151c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3197,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T11:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e0db022_22419cc3",
+      "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ee93ccf_0aa3fe83",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 11
@@ -108,6 +168,24 @@
       "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9573a26b_d88e4404",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T11:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee93ccf_0aa3fe83",
+      "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +209,30 @@
       "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0897bb_07e32777",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-15T11:37:31Z",
+      "side": 1,
+      "message": "renamed to arguments_for_wrapped_function",
+      "parentUuid": "fb95c4b7_1f0d043d",
+      "range": {
+        "startLine": 437,
+        "startChar": 65,
+        "endLine": 437,
+        "endChar": 79
+      },
+      "revId": "8df8e98783b7ec039402886cd24164b24185a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
