@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79a2c4d7_ae00604b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4122,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-15T19:08:29Z",
+      "side": 1,
+      "message": "`object` has a later index than `next` to allow it to be contiguous with the `input` register from VisitYieldStar, to avoid generating unneeded Movs",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7df471_9d807551",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-15T19:08:29Z",
+      "side": 1,
+      "message": "So,I didn\u0027t want to do anything like this, but the\n\n```\nRegisterList args \u003d register_allocator()-\u003eNewRegisterList(2);\nbuilder()-\u003eMoveRegister(receiver, args[0]);\nbuilder()-\u003eMoveRegister(value, args[1]);\n```\n\napproach wasn\u0027t able to eliminate the Mov operands, and it wound up growing bytecode a lot for yield*, and the register optimizer doesn\u0027t seem to be able to eliminate those.",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
