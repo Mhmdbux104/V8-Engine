@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45c80824_e6be5505",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-15T19:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d231e0_aa536c96",
+      "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d278c996_f270d784",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "12eff4f6_437b1b1c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-15T19:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d278c996_f270d784",
+      "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef93d8f3_10f47276",
         "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-12-15T19:40:41Z",
       "side": 1,
       "message": "This makes me think that WasmContext should have a default constructor.",
+      "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b328124_4fecaf2c",
+        "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-15T19:54:16Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "ef93d8f3_10f47276",
       "revId": "373beb6b3c7a34776c6561bf39779b315b5b3fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
