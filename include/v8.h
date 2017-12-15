@@ -1443,7 +1443,9 @@ class V8_EXPORT ScriptCompiler {
     kNoCacheBecauseExtensionModule,
     kNoCacheBecausePacScript,
     kNoCacheBecauseInDocumentWrite,
-    kNoCacheBecauseResourceWithNoCacheHandler
+    kNoCacheBecauseResourceWithNoCacheHandler,
+    kNoCacheBecauseDeferredProduceCodeCache,
+    kNoCacheBecauseDeferredProduceFullCodeCache
   };
 
   /**
