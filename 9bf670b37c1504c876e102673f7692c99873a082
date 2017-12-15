@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4086618b_e19f5fe3",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-15T12:03:52Z",
+      "side": 1,
+      "message": "test.is_slow",
+      "range": {
+        "startLine": 327,
+        "startChar": 23,
+        "endLine": 328,
+        "endChar": 70
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a19ee4_635f474e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-15T12:03:52Z",
+      "side": 1,
+      "message": "test.is_slow",
+      "range": {
+        "startLine": 151,
+        "startChar": 20,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29b3c84_0c279486",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-15T12:03:52Z",
+      "side": 1,
+      "message": "Keep all outcomes and implement methods for is_slow etc. or create fields also for:\nis_pass_or_fail\nis_fail_ok\ndo_skip\nstandard_variant\nfast_variant",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
