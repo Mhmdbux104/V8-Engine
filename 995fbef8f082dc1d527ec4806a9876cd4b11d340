@@ -402,6 +402,24 @@
       "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6cddd6_f43b6e85",
+        "filename": "test/mjsunit/es6/typedarray-species-proto.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T13:07:11Z",
+      "side": 1,
+      "message": "ah I misread your text. Done.",
+      "parentUuid": "b0a7f81e_ea26e342",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
