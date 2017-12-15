@@ -52,6 +52,142 @@ class JsonParser BASE_EMBEDDED {
   static const int kEndOfString = -1;
 
  private:
+  class ElementKindLattice {
+   private:
+    enum {
+      SMI_ELEMENTS,
+      NUMBER_ELEMENTS,
+      OBJECT_ELEMENTS,
+    };
+
+   public:
+    ElementKindLattice() : value_(SMI_ELEMENTS) {}
+    ElementKindLattice(const ElementKindLattice& other) : value_(other.value_) {}
+
+    void Update(Handle<Object> o) {
+      if (o->IsSmi()) {
+        return;
+      } else if (o->IsHeapNumber()) {
+        if (value_ < NUMBER_ELEMENTS) value_ = NUMBER_ELEMENTS;
+      } else {
+        DCHECK(!o->IsNumber());
+        value_ = OBJECT_ELEMENTS;
+      }
+    }
+
+    ElementsKind GetElementsKind() const {
+      switch (value_) {
+        case SMI_ELEMENTS:
+          return PACKED_SMI_ELEMENTS;
+        case NUMBER_ELEMENTS:
+          return PACKED_DOUBLE_ELEMENTS;
+        case OBJECT_ELEMENTS:
+          return PACKED_ELEMENTS;
+        default:
+          UNREACHABLE();
+          return PACKED_ELEMENTS;
+      }
+    }
+
+   private:
+    int value_;
+  };
+
+  struct StackItem {
+    enum class Type {
+      // Parsing inside an object
+      Object,
+      // Parsing inside an object, just seen a key
+      ObjectKey,
+      // Parsing inside an object, just seen an array index
+      ObjectIndex,
+      // Parsing inside an array
+      Array,
+      // Parsing top level
+      Top
+    };
+    Type type;
+
+    struct DataForObject {
+      DataForObject(Handle<JSObject> json_object, ZoneVector<Handle<Object>>* properties_vector) : json_object(json_object), map(json_object->map()), descriptor(0), properties(properties_vector), transitioning(true), saw_comma(false), saw_one_property(false) {}
+      ~DataForObject() {}
+
+      Handle<JSObject> json_object;
+      Handle<Map> map;
+      Handle<Map> target;
+      int descriptor;
+      VectorSegment<ZoneVector<Handle<Object>>> properties;
+      bool transitioning;
+      bool saw_comma:1;
+      bool saw_one_property:1;
+    };
+
+    struct DataForObjectKey {
+      DataForObjectKey(Handle<String> key) : key(key) {}
+      Handle<String> key;
+    };
+
+    struct DataForObjectIndex {
+      DataForObjectIndex(uint32_t index) : index(index) {}
+      uint32_t index;
+    };
+
+    struct DataForArray {
+      // DataForArray(HandleScope* handle_scope, Zone* zone) : handle_scope(handle_scope), elements(zone) {}
+      // ~DataForArray() { delete handle_scope; }
+      // HandleScope* handle_scope;  // Owned.
+      DataForArray(ZoneVector<Handle<Object>>* elements_vector) : elements(elements_vector), saw_comma(false), saw_one_element(false) {}
+      ~DataForArray() {}
+      Handle<Object> json_array;
+      VectorSegment<ZoneVector<Handle<Object>>> elements;
+      //ElementKindLattice lattice;
+      bool saw_comma:1;
+      bool saw_one_element:1;
+    };
+
+    union {
+      DataForObject data_for_object;
+      DataForObjectKey data_for_object_key;
+      DataForObjectIndex data_for_object_index;
+      DataForArray data_for_array;
+    };
+
+    StackItem() : type(Type::Top) {}
+
+    StackItem(const DataForObject& data) : type(Type::Object), data_for_object(data) {}
+    StackItem(const DataForObjectKey& data) : type(Type::ObjectKey), data_for_object_key(data) {}
+    StackItem(const DataForObjectIndex& data) : type(Type::ObjectIndex), data_for_object_index(data) {}
+    StackItem(const DataForArray& data) : type(Type::Array), data_for_array(data) {}
+
+    ~StackItem() {
+      if (type == Type::Object) {
+        data_for_object.~DataForObject();
+      } else if (type == Type::Array) {
+        data_for_array.~DataForArray();
+      }
+    }
+
+    static StackItem ParsingTop() {
+      return StackItem();
+    }
+
+    static StackItem ParsingObject(Handle<JSObject> object, ZoneVector<Handle<Object>>* properties_vector) {
+      return StackItem(DataForObject(object, properties_vector));
+    }
+
+    static StackItem ParsingObjectKey(Handle<String> key) {
+      return StackItem(DataForObjectKey(key));
+    }
+
+    static StackItem ParsingObjectIndex(uint32_t index) {
+      return StackItem(DataForObjectIndex(index));
+    }
+
+    static StackItem ParsingArray(ZoneVector<Handle<Object>>* elements) {
+      return StackItem(DataForArray(elements));
+    }
+  };
+
   JsonParser(Isolate* isolate, Handle<String> source);
 
   // Parse a string containing a single JSON value.
@@ -107,6 +243,12 @@ class JsonParser BASE_EMBEDDED {
   // A JSON value is either a (double-quoted) string literal, a number literal,
   // one of "true", "false", or "null", or an object or array literal.
   Handle<Object> ParseJsonValue();
+
+  Handle<Object> ParseJsonValue2();
+  void ParseKey(Handle<String>* key, typename StackItem::DataForObject* data, bool* unexpected_character);
+  bool ParseArrayIndex(uint32_t* index);
+  void AddKeyValuePairToObject(Handle<String> key, Handle<Object> value, std::stack<StackItem>* parse_stack);
+  void CompleteValue(Handle<Object> last_completed_value, std::stack<StackItem>* parse_stack);
 
   // Parse a JSON object literal (grammar production JSONObject).
   // An object literal is a squiggly-braced and comma separated sequence
