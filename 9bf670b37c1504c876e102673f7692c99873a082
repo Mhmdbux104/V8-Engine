@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "53f605f4_0b85e5ab",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-15T12:34:25Z",
+      "side": 1,
+      "message": "how about we move this to the base class? The other test suites don\u0027t have it, but it won\u0027t hurt them either. sloppy/strict mode are generally supported features and not really limited. to test262. We could also move the variant creation, but that can be a different CL.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4086618b_e19f5fe3",
         "filename": "tools/testrunner/local/progress.py",
         "patchSetId": 2
@@ -64,6 +87,53 @@
         "startChar": 4,
         "endLine": 50,
         "endChar": 16
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b513e16c_a0fe3158",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-15T12:34:25Z",
+      "side": 1,
+      "message": "I\u0027d make expected outcomes computed properties for now (where required). E.g.:\n\n@property\ndef is_fail(self):\n  return FAIL in expected_outcomes\n\nAs for the modifiers: Right now you don\u0027t store outcomes yet. So either store it and then use computed properties too, or store skip/slow/etc in real properties. It maybe doesn\u0027t really matter. We could easily change it later.",
+      "parentUuid": "c29b3c84_0c279486",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a90138f_66acdf55",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-15T12:34:25Z",
+      "side": 1,
+      "message": "I\u0027m still wondering if this could not just be moved into the constructor?\n\nPro:\n- simpler code\n- nobody will forget the super calls in the overwritten precompute methods\n- nobody will forget default initialization in the subclass constructors\n\nCon:\n- Might make testing/mocking harder (do we plan to do this?)\n- I know subclass method dispatch during class construction is fragile and can cause trouble, but I think not for the methods we have set up so far.\n\nAny other thoughts?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 23
       },
       "revId": "9bf670b37c1504c876e102673f7692c99873a082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
