@@ -16623,12 +16623,48 @@ MaybeHandle<JSTypedArray> JSTypedArray::Create(Isolate* isolate,
 }
 
 // static
+MaybeHandle<JSTypedArray> JSTypedArray::CreateFast(
+    Isolate* isolate, Handle<JSTypedArray> exemplar, int argc,
+    Handle<Object>* argv, const char* method_name) {
+  DCHECK_GT(argc, 0);
+  DCHECK_IMPLIES(argc == 1, argv[0]->IsSmi());
+  DCHECK_IMPLIES(argc == 3, argv[0]->IsJSArrayBuffer());
+  DCHECK_IMPLIES(argc == 3, argv[1]->IsSmi());
+  DCHECK_IMPLIES(argc == 3, argv[2]->IsSmi());
+
+  // 1. Let newTypedArray be ? Construct(constructor, argumentList).
+  Handle<JSTypedArray> new_array;
+  if (argc == 1) {
+    size_t length = argv[0]->Number();
+    new_array = isolate->factory()->NewJSTypedArray(exemplar->GetElementsKind(),
+                                                    length);
+  } else if (argc == 3) {
+    Handle<JSArrayBuffer> buffer(JSArrayBuffer::cast(*argv[0]));
+    size_t byte_offset = argv[1]->Number();
+    size_t length = argv[2]->Number();
+    new_array = isolate->factory()->NewJSTypedArray(exemplar->type(), buffer,
+                                                    byte_offset, length);
+  } else {
+    UNREACHABLE();
+  }
+
+  // We don't need a validation step for this fast path since NewJSTypedArray
+  // always returns a non-neutered typed array.
+  return new_array;
+}
+
+// static
 MaybeHandle<JSTypedArray> JSTypedArray::SpeciesCreate(
     Isolate* isolate, Handle<JSTypedArray> exemplar, int argc,
     Handle<Object>* argv, const char* method_name) {
   // 1. Assert: exemplar is an Object that has a [[TypedArrayName]] internal
   // slot.
   DCHECK(exemplar->IsJSTypedArray());
+
+  if (exemplar->HasJSTypedArrayPrototype(isolate) &&
+      isolate->IsArraySpeciesLookupChainIntact()) {
+    return CreateFast(isolate, exemplar, argc, argv, method_name);
+  }
 
   // 2. Let defaultConstructor be the intrinsic object listed in column one of
   // Table 51 for exemplar.[[TypedArrayName]].

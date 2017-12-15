@@ -237,13 +237,28 @@ void LookupIterator::ReloadPropertyInformation() {
   DCHECK(IsFound() || !holder_->HasFastProperties());
 }
 
+namespace {
+bool IsInAnyTypedArrayFunctionContext(Isolate* isolate, JSReceiver* holder) {
+  uint32_t contexts[] = {
+      Context::UINT8_ARRAY_FUN_INDEX,   Context::UINT8_CLAMPED_ARRAY_FUN_INDEX,
+      Context::UINT16_ARRAY_FUN_INDEX,  Context::UINT32_ARRAY_FUN_INDEX,
+      Context::INT8_ARRAY_FUN_INDEX,    Context::INT16_ARRAY_FUN_INDEX,
+      Context::INT32_ARRAY_FUN_INDEX,   Context::FLOAT32_ARRAY_FUN_INDEX,
+      Context::FLOAT64_ARRAY_FUN_INDEX, Context::TYPED_ARRAY_FUN_INDEX};
+
+  return std::any_of(
+      std::begin(contexts), std::end(contexts),
+      [=](uint32_t idx) { return isolate->IsInAnyContext(holder, idx); });
+}
+}  // namespace
+
 void LookupIterator::InternalUpdateProtector() {
   if (isolate_->bootstrapper()->IsActive()) return;
 
   if (*name_ == heap()->constructor_string()) {
     if (!isolate_->IsArraySpeciesLookupChainIntact()) return;
     // Setting the constructor property could change an instance's @@species
-    if (holder_->IsJSArray()) {
+    if (holder_->IsJSArray() || holder_->IsJSTypedArray()) {
       isolate_->CountUsage(
           v8::Isolate::UseCounterFeature::kArrayInstanceConstructorModified);
       isolate_->InvalidateArraySpeciesProtector();
@@ -252,7 +267,9 @@ void LookupIterator::InternalUpdateProtector() {
       // Setting the constructor of Array.prototype of any realm also needs
       // to invalidate the species protector
       if (isolate_->IsInAnyContext(*holder_,
-                                   Context::INITIAL_ARRAY_PROTOTYPE_INDEX)) {
+                                   Context::INITIAL_ARRAY_PROTOTYPE_INDEX) ||
+          isolate_->IsInAnyContext(holder_->map()->prototype(),
+                                   Context::TYPED_ARRAY_PROTOTYPE_INDEX)) {
         isolate_->CountUsage(v8::Isolate::UseCounterFeature::
                                  kArrayPrototypeConstructorModified);
         isolate_->InvalidateArraySpeciesProtector();
@@ -262,7 +279,8 @@ void LookupIterator::InternalUpdateProtector() {
     if (!isolate_->IsArraySpeciesLookupChainIntact()) return;
     // Setting the Symbol.species property of any Array constructor invalidates
     // the species protector
-    if (isolate_->IsInAnyContext(*holder_, Context::ARRAY_FUNCTION_INDEX)) {
+    if (isolate_->IsInAnyContext(*holder_, Context::ARRAY_FUNCTION_INDEX) ||
+        IsInAnyTypedArrayFunctionContext(isolate_, *holder_)) {
       isolate_->CountUsage(
           v8::Isolate::UseCounterFeature::kArraySpeciesModified);
       isolate_->InvalidateArraySpeciesProtector();
