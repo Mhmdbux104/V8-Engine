@@ -503,6 +503,30 @@
     },
     {
       "key": {
+        "uuid": "a02f4592_b46ac115",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-15T15:53:18Z",
+      "side": 1,
+      "message": "Given the discussion, I\u0027ve re-added the breakpoint",
+      "parentUuid": "983bd584_fc7d4f36",
+      "range": {
+        "startLine": 2389,
+        "startChar": 2,
+        "endLine": 2389,
+        "endChar": 68
+      },
+      "revId": "bc002986e0c447ddd942024169e58244bc296c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46c28ee2_fd38bbcd",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 17
