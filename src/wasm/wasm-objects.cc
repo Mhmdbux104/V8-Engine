@@ -361,6 +361,14 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
       CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
       AttachWasmFunctionInfo(isolate, Handle<Code>::cast(code), instance,
                              func_index);
+      Handle<FixedArray> deopt_data =
+          handle(wasm_code.GetCode()->deoptimization_data(), isolate);
+      if (!deopt_data->IsFixedArray()) {
+        DCHECK_GE(deopt_data->length(), 1);
+        deopt_data = isolate->factory()->NewFixedArray(1, TENURED);
+        wasm_code.GetCode()->set_deoptimization_data(*deopt_data);
+      }
+      deopt_data->set(0, *instance);
     }
   }
   UpdateDispatchTables(isolate, dispatch_tables, index, wasm_function, code);
@@ -430,6 +438,18 @@ void SetInstanceMemory(Isolate* isolate, Handle<WasmInstanceObject> instance,
     wasm_context->mem_start[offset] = val;
   }
 #endif
+}
+
+WasmInstanceObject* GetInstanceObjectFromDeoptValue(Object* instance_link) {
+  if (instance_link->IsWeakCell()) {
+    WeakCell* cell = WeakCell::cast(instance_link);
+    if (cell->cleared()) return nullptr;
+    return WasmInstanceObject::cast(cell->value());
+  }
+  if (instance_link->IsWasmInstanceObject()) {
+    return WasmInstanceObject::cast(instance_link);
+  }
+  return nullptr;
 }
 
 }  // namespace
@@ -645,11 +665,7 @@ WasmInstanceObject* WasmInstanceObject::GetOwningInstanceGC(Code* code) {
   FixedArray* deopt_data = code->deoptimization_data();
   DCHECK_EQ(code->kind() == Code::WASM_INTERPRETER_ENTRY ? 1 : 2,
             deopt_data->length());
-  Object* weak_link = deopt_data->get(0);
-  DCHECK(weak_link->IsWeakCell());
-  WeakCell* cell = WeakCell::cast(weak_link);
-  if (cell->cleared()) return nullptr;
-  return WasmInstanceObject::cast(cell->value());
+  return GetInstanceObjectFromDeoptValue(deopt_data->get(0));
 }
 
 void WasmInstanceObject::ValidateInstancesChainForTesting(
@@ -1886,12 +1902,9 @@ WasmFunctionInfo GetWasmFunctionInfo(Isolate* isolate, Handle<Code> code) {
   FixedArray* deopt_data = code->deoptimization_data();
   DCHECK_LE(2, deopt_data->length());
   MaybeHandle<WasmInstanceObject> instance;
-  Object* maybe_weak_instance = deopt_data->get(0);
-  if (maybe_weak_instance->IsWeakCell()) {
-    Object* maybe_instance = WeakCell::cast(maybe_weak_instance)->value();
-    if (maybe_instance) {
-      instance = handle(WasmInstanceObject::cast(maybe_instance), isolate);
-    }
+  Object* maybe_instance = GetInstanceObjectFromDeoptValue(deopt_data->get(0));
+  if (maybe_instance != nullptr) {
+    instance = handle(WasmInstanceObject::cast(maybe_instance), isolate);
   }
   int func_index = Smi::ToInt(deopt_data->get(1));
   return {instance, func_index};
