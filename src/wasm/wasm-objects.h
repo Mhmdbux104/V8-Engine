@@ -53,16 +53,35 @@ class WasmInstanceObject;
   static const int k##name##Offset = \
       kSize + (k##name##Index - kFieldCount) * kPointerSize;
 
+inline uint32_t MemMaskOf(size_t mem_size) {
+  DCHECK_LE(mem_size,
+            wasm::kV8MaxWasmMemoryPages * wasm::kSpecMaxWasmMemoryPages);
+  // TODO(wasm): use base::bits instead.
+  uint32_t mask = 0;
+  while (mask < mem_size) mask = (mask << 1) | 1;
+  return mask;
+}
+
 // Wasm context used to store the mem_size and mem_start address of the linear
 // memory. These variables can be accessed at C++ level at graph build time
 // (e.g., initialized during instance building / changed at runtime by
 // grow_memory). The address of the WasmContext is provided to the wasm entry
 // functions using a RelocatableIntPtrConstant, then the address is passed as
 // parameter to the other wasm functions.
+// Note that generated code can directly read from instances of this struct.
 struct WasmContext {
   byte* mem_start;
-  uint32_t mem_size;
+  uint32_t mem_size;  // TODO(titzer): uintptr_t?
+  uint32_t mem_mask;  // TODO(titzer): uintptr_t?
   byte* globals_start;
+
+  inline void SetRawMemory(void* mem_start, size_t mem_size) {
+    DCHECK_LE(mem_size,
+              wasm::kV8MaxWasmMemoryPages * wasm::kSpecMaxWasmMemoryPages);
+    this->mem_start = static_cast<byte*>(mem_start);
+    this->mem_size = static_cast<uint32_t>(mem_size);
+    this->mem_mask = MemMaskOf(mem_size);
+  }
 };
 
 // Representation of a WebAssembly.Module JavaScript-level object.
