@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d110b1d8_865aca67",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1226606
+      },
+      "writtenOn": "2017-12-15T22:35:21Z",
+      "side": 1,
+      "message": "When we will do it, Chrome building process is crashing (and because of it I haven\u0027t proposed it).",
+      "parentUuid": "0203dab6_d0070b88",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "8418b12e673f20cbfb33d4ecca4e65d1f8ff4c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60d40bae_7a3a32ff",
         "filename": "tools/js2c.py",
         "patchSetId": 2
