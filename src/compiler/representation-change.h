@@ -191,6 +191,7 @@ class UseInfo {
     return UseInfo(MachineRepresentation::kTaggedSigned, Truncation::Any(),
                    TypeCheckKind::kSignedSmall);
   }
+  // XXX below are only ones with custom identify_zeros
   static UseInfo CheckedSignedSmallAsWord32(IdentifyZeros identify_zeros) {
     return UseInfo(MachineRepresentation::kWord32,
                    Truncation::Any(identify_zeros),
