@@ -63,6 +63,7 @@ class WasmInstanceObject;
 struct WasmContext {
   byte* mem_start = nullptr;
   uint32_t mem_size = 0;  // TODO(titzer): uintptr_t?
+  uint32_t mem_mask = 0;  // TODO(titzer): uintptr_t?
   byte* globals_start = nullptr;
 
   inline void SetRawMemory(void* mem_start, size_t mem_size) {
@@ -70,6 +71,8 @@ struct WasmContext {
               wasm::kV8MaxWasmMemoryPages * wasm::kSpecMaxWasmMemoryPages);
     this->mem_start = static_cast<byte*>(mem_start);
     this->mem_size = static_cast<uint32_t>(mem_size);
+    this->mem_mask = RoundUpToPowerOfTwo32(mem_size) - 1;
+    DCHECK_LE(mem_size, this->mem_mask + 1);
   }
 };
 
