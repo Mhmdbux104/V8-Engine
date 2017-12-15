@@ -212,12 +212,6 @@ class TestSuite(testsuite.TestSuite):
       print "Error parsing exception for %s" % test
       return None
 
-  def GetExpectedOutcomes(self, test):
-    outcomes = self.GetStatusFileOutcomes(test.name, test.variant)
-    if (statusfile.FAIL_SLOPPY in outcomes and not test.uses_strict()):
-      return [statusfile.FAIL]
-    return super(TestSuite, self).GetExpectedOutcomes(test)
-
   def _VariantGeneratorFactory(self):
     return VariantGenerator
 
@@ -230,6 +224,8 @@ class TestCase(testcase.TestCase):
     self.test_record = None
 
   def precompute(self):
+    super(TestCase, self).precompute()
+
     source = self.get_source()
     self.test_record = self.suite.parse_test_record(source, self.path)
 
@@ -237,6 +233,15 @@ class TestCase(testcase.TestCase):
     copy = super(TestCase, self)._copy()
     copy.test_record = self.test_record
     return copy
+
+  def _copy_share_outcomes(self, variant, flags):
+    return (not flags and
+            super(TestCase, self)._copy_share_outcomes(variant, flags))
+
+  def _parse_status_file_outcomes(self, outcomes):
+    super(TestCase, self)._parse_status_file_outcomes(outcomes)
+    if statusfile.FAIL_SLOPPY in outcomes and not self.uses_strict():
+      self.expected_outcomes = [statusfile.FAIL]
 
   def _get_files_params(self, ctx):
     return (

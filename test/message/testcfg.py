@@ -120,6 +120,8 @@ class TestCase(testcase.TestCase):
     self._source_flags = None
 
   def precompute(self):
+    super(TestCase, self).precompute()
+
     source = self.get_source()
     self._source_files = self._parse_source_files(source)
     self._source_flags = self._parse_source_flags(source)
