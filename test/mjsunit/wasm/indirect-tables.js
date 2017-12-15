@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --expose-wasm
+// Flags: --expose-wasm --expose-gc
 
 load("test/mjsunit/wasm/wasm-constants.js");
 load("test/mjsunit/wasm/wasm-module-builder.js");
@@ -600,4 +600,62 @@ function js_div(a, b) { return (a / b) | 0; }
   assertThrows(
       () => instance0.exports.main(0), WebAssembly.RuntimeError,
       /signature mismatch/);
+})();
+
+(function SelfRemovingTableImport() {
+  print("SelfRemovingTableImport...");
+
+  function setup() {
+    let builder = new WasmModuleBuilder();
+    let sig = builder.addType(kSig_i_v);
+    builder.addFunction('main', kSig_i_v)
+      .addBody([kExprI32Const, 0, kExprCallIndirect, sig, kTableZero])
+      .exportAs('main');
+
+    builder.addImportedTable('', 'table');
+
+    let module1 = new WebAssembly.Module(builder.toBuffer());
+    let table = new WebAssembly.Table({initial:1, element:"anyfunc"});
+    let instance1 = new WebAssembly.Instance(module1, {'':{table: table}});
+
+    builder = new WasmModuleBuilder();
+    builder.addImport('', 'remover', kSig_i_v);
+    builder.addImportedMemory('', 'memory', 1);
+    // Call the JS first, then do something involving instance-specific
+    // context. This verifies the instance didn't get GC-ed, thus the
+    // context being invalidated.
+    builder.addFunction('main', kSig_i_v)
+      .addBody([
+        kExprCallFunction, 0,
+        kExprI32Const, 0, kExprI32LoadMem, 0, 0,
+        kExprI32Add
+      ]).exportAs('main');
+
+    let mem = new WebAssembly.Memory({initial:1});
+    let view = new Int32Array(mem.buffer);
+    view[0] = 4;
+
+    let module2 = new WebAssembly.Module(builder.toBuffer());
+    let instance2 = new WebAssembly.Instance(module2, {
+      '': {
+        remover: () => {
+          assertTrue(table.get(0) != null &&
+                     table.get(0) != undefined);
+          table.set(0, null);
+          gc();
+          gc();
+          gc();
+          return 3;
+        },
+        'memory': mem
+      }
+    });
+    table.set(0, instance2.exports.main);
+    return instance1;
+  }
+  var instance = setup();
+  gc();
+  gc();
+  gc();
+  assertEquals(7, instance.exports.main());
 })();
