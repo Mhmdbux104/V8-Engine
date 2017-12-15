@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e9e284_db11f1ea",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "This name doesn\u0027t make sense to me, what about \u0027IsTypedArrayFunctionInAnyContext\u0027 or \u0027IsAnyTypedArrayFunctionInAnyContext\u0027?",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b58e824_0eb49949",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Please use the TYPED_ARRAY macro to create this list.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe305a61_da1e3a12",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Could we return early if `holder` is not a JSFunction?",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cfc82b_328003a5",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Please update relevant comments here and below.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d650a0_7f4e1fba",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16632,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Is it really guaranteed that beginByteOffset is a Smi? We could also check IsNumber() since that\u0027s what we rely on below.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8572fda9_f1802bb1",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Then DCHECK(!new_array-\u003eWasNeutered())?",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1135d15f_60e3a725",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Are null/JSProxy/JSObject the only possible types stored in map()-\u003eprototype()? Why not just\n\n  if (!proto-\u003eIsJSObject()) return false;",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f203d97_9e31a6c2",
+        "filename": "src/objects/js-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Please add a comment explaining differences to Create/SpeciesCreate.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c401247a_54859d6c",
+        "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Nit: Please update these descriptions for the specific testcase. Likewise in other tests.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5154a9_e3a21a7d",
+        "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "Nit: Here and in other tests, please assertTrue(%SpeciesProtector) prior to overwriting `constructor`.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee81cd0_27f73790",
+        "filename": "test/mjsunit/es6/typedarray-species-proto.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T11:36:43Z",
+      "side": 1,
+      "message": "assertTrue(%SpeciesProtector()) before and after.",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
