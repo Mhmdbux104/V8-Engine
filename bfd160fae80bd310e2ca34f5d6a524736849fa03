@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f75892_0a3434d7",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5252,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-12-15T11:55:49Z",
+      "side": 1,
+      "message": "What about\n\nif (!prototype-\u003eIsJSObject()) return MaybeHandle\u003cMap\u003e();\n..\nif (!js_prototype-\u003emap()-\u003eis_prototype_map()) return MaybeHandle\u003cMap\u003e();\nif (!info-\u003eHasObjectCreateMap()) return MaybeHandle\u003cMap\u003e();\nreturn handle(info-\u003eObjectCreateMap(), isolate);\n\nNo super strong feelings about it though.",
+      "revId": "bfd160fae80bd310e2ca34f5d6a524736849fa03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
