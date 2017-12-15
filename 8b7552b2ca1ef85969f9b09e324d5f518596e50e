@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe1a460f_3957c855",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-15T11:33:09Z",
+      "side": 1,
+      "message": "Maybe DCHECK that step \u003e\u003d 1?",
+      "range": {
+        "startLine": 1650,
+        "startChar": 15,
+        "endLine": 1650,
+        "endChar": 19
+      },
+      "revId": "8b7552b2ca1ef85969f9b09e324d5f518596e50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

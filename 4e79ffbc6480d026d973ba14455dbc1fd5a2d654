@@ -46,6 +46,30 @@
       "revId": "4e79ffbc6480d026d973ba14455dbc1fd5a2d654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e24f94_8fa1a613",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-15T11:33:09Z",
+      "side": 1,
+      "message": "I see. Thanks for explaining.",
+      "parentUuid": "0775a633_6486a651",
+      "range": {
+        "startLine": 1647,
+        "startChar": 19,
+        "endLine": 1647,
+        "endChar": 39
+      },
+      "revId": "4e79ffbc6480d026d973ba14455dbc1fd5a2d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
