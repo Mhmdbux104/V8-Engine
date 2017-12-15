@@ -352,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "e12b977d_8f681d0f",
+        "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-15T13:07:56Z",
+      "side": 1,
+      "message": "Ouch, yeah that\u0027s unfortunate. I\u0027m a bit wary of ResetSpeciesProtector since that will basically put the system into in inconsistent state (the protector says \u0027everything\u0027s fine\u0027 but actually the prototype has been modified). Another possibility would be to move these to cctests/unittests and create a new isolate for each loop iteration.",
+      "parentUuid": "76f586a8_66aa385f",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eee81cd0_27f73790",
         "filename": "test/mjsunit/es6/typedarray-species-proto.js",
         "patchSetId": 2
