@@ -388,6 +388,24 @@
     },
     {
       "key": {
+        "uuid": "e8202d47_41480cac",
+        "filename": "test/mjsunit/es6/typedarray-species-parent-constructor.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-15T16:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c17fb27_b0e37c4f",
+      "revId": "995fbef8f082dc1d527ec4806a9876cd4b11d340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eee81cd0_27f73790",
         "filename": "test/mjsunit/es6/typedarray-species-proto.js",
         "patchSetId": 2
