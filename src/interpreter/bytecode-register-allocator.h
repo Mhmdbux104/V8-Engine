@@ -52,6 +52,16 @@ class BytecodeRegisterAllocator final {
     return reg_list;
   }
 
+  RegisterList NewRegisterList(Register r1, Register r2) {
+    DCHECK(Register::AreContiguous(r1, r2));
+    DCHECK(r2.is_valid());
+    RegisterList reg_list(r1.index(), 2);
+    if (observer_) {
+      observer_->RegisterListAllocateEvent(reg_list);
+    }
+    return reg_list;
+  }
+
   // Returns a growable register list.
   RegisterList NewGrowableRegisterList() {
     RegisterList reg_list(next_register_index_, 0);
