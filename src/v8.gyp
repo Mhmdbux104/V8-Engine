@@ -2219,6 +2219,8 @@
         'libplatform/default-background-task-runner.h',
         'libplatform/default-foreground-task-runner.cc',
         'libplatform/default-foreground-task-runner.h',
+        'libplatform/default-page-allocator.cc',
+        'libplatform/default-page-allocator.h',
         'libplatform/default-platform.cc',
         'libplatform/default-platform.h',
         'libplatform/task-queue.cc',

@@ -2653,6 +2653,8 @@ v8_component("v8_libplatform") {
     "src/libplatform/default-background-task-runner.h",
     "src/libplatform/default-foreground-task-runner.cc",
     "src/libplatform/default-foreground-task-runner.h",
+    "src/libplatform/default-page-allocator.cc",
+    "src/libplatform/default-page-allocator.h",
     "src/libplatform/default-platform.cc",
     "src/libplatform/default-platform.h",
     "src/libplatform/task-queue.cc",
