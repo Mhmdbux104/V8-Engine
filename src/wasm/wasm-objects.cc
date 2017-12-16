@@ -609,7 +609,8 @@ WasmInstanceObject* WasmInstanceObject::GetOwningInstance(
   DisallowHeapAllocation no_gc;
   Object* weak_link = nullptr;
   DCHECK(code->kind() == wasm::WasmCode::kFunction ||
-         code->kind() == wasm::WasmCode::kInterpreterStub);
+         code->kind() == wasm::WasmCode::kInterpreterStub ||
+         code->kind() == wasm::WasmCode::kWasmToJsWrapper);
   weak_link = code->owner()->compiled_module()->ptr_to_weak_owning_instance();
   DCHECK(weak_link->IsWeakCell());
   WeakCell* cell = WeakCell::cast(weak_link);
@@ -620,7 +621,8 @@ WasmInstanceObject* WasmInstanceObject::GetOwningInstance(
 WasmInstanceObject* WasmInstanceObject::GetOwningInstanceGC(Code* code) {
   DisallowHeapAllocation no_gc;
   DCHECK(code->kind() == Code::WASM_FUNCTION ||
-         code->kind() == Code::WASM_INTERPRETER_ENTRY);
+         code->kind() == Code::WASM_INTERPRETER_ENTRY ||
+         code->kind() == Code::WASM_TO_JS_FUNCTION);
   FixedArray* deopt_data = code->deoptimization_data();
   DCHECK_EQ(code->kind() == Code::WASM_INTERPRETER_ENTRY ? 1 : 2,
             deopt_data->length());

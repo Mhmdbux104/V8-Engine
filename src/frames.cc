@@ -799,6 +799,11 @@ void StandardFrame::IterateCompiledFrame(RootVisitor* v) const {
     safepoint_entry = table.FindEntry(inner_pointer);
     stack_slots = wasm_code->stack_slots();
     has_tagged_params = wasm_code->kind() != wasm::WasmCode::kFunction;
+    if (wasm_code->kind() == wasm::WasmCode::kWasmToJsWrapper) {
+      // This is the place we exited to JS. Root the instance.
+      Object* instance = WasmInstanceObject::GetOwningInstance(wasm_code);
+      v->VisitRootPointer(Root::kTop, &instance);
+    }
   } else {
     InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
         isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
@@ -811,6 +816,10 @@ void StandardFrame::IterateCompiledFrame(RootVisitor* v) const {
     }
 
     code = entry->code;
+    if (code->kind() == Code::WASM_TO_JS_FUNCTION) {
+      Object* instance = WasmInstanceObject::GetOwningInstanceGC(code);
+      v->VisitRootPointer(Root::kTop, &instance);
+    }
     safepoint_entry = entry->safepoint_entry;
     stack_slots = code->stack_slots();
     has_tagged_params = code->has_tagged_params();

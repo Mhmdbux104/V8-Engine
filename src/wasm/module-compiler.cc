@@ -2520,11 +2520,12 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     //--------------------------------------------------------------------------
     Handle<WeakCell> weak_link = factory->NewWeakCell(instance);
 
-    for (int i = num_imported_functions + FLAG_skip_compiling_wasm_funcs,
+    for (int i = FLAG_skip_compiling_wasm_funcs,
              num_functions = static_cast<int>(module_->functions.size());
          i < num_functions; ++i) {
       Handle<Code> code = handle(Code::cast(code_table->get(i)), isolate_);
-      if (code->kind() == Code::WASM_FUNCTION) {
+      if (code->kind() == Code::WASM_FUNCTION ||
+          code->kind() == Code::WASM_TO_JS_FUNCTION) {
         AttachWasmFunctionInfo(isolate_, code, weak_link, i);
         continue;
       }
@@ -2915,6 +2916,7 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
             module_->function_tables[num_imported_tables];
         TableInstance& table_instance = table_instances_[num_imported_tables];
         table_instance.table_object = Handle<WasmTableObject>::cast(value);
+        instance->set_table_object(*table_instance.table_object);
         table_instance.js_wrappers = Handle<FixedArray>(
             table_instance.table_object->functions(), isolate_);
 
