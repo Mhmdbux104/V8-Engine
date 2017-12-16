@@ -85,5 +85,72 @@ TEST(AllocateNotExternal) {
   CHECK_EQ(memory, buffer->GetContents().Data());
 }
 
+void TestSpeciesProtector(std::function<std::string(std::string)> code_gen) {
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  std::string typed_array_constructors[] = {
+      "Uint8Array",        "Int8Array",    "Uint16Array",
+      "Int16Array",        "Uint32Array",  "Int32Array",
+      "Uint8ClampedArray", "Float32Array", "Float64Array"};
+
+  for (auto& constructor : typed_array_constructors) {
+    v8::Isolate* isolate = v8::Isolate::New(create_params);
+    isolate->Enter();
+    {
+      LocalContext context(isolate);
+      v8::HandleScope scope(isolate);
+      v8::TryCatch try_catch(isolate);
+
+      CompileRun(("let x = new " + constructor + "(); x").c_str());
+      v8::Local<v8::Value> constructor_obj = CompileRun(constructor.c_str());
+      CHECK_EQ(constructor_obj, CompileRun("x.slice().constructor"));
+      CHECK_EQ(constructor_obj, CompileRun("x.map(()=>{}).constructor"));
+      std::string decl = "class MyTypedArray extends " + constructor + " { }";
+      CompileRun(decl.c_str());
+
+      v8::internal::Isolate* i_isolate =
+          reinterpret_cast<v8::internal::Isolate*>(isolate);
+      CHECK(i_isolate->IsArraySpeciesLookupChainIntact());
+      std::string code = code_gen(constructor);
+      CompileRun(code.c_str());
+      CHECK(!i_isolate->IsArraySpeciesLookupChainIntact());
+
+      v8::Local<v8::Value> my_typed_array = CompileRun("MyTypedArray");
+      CHECK_EQ(my_typed_array, CompileRun("x.slice().constructor"));
+      CHECK_EQ(my_typed_array, CompileRun("x.map(()=>{}).constructor"));
+    }
+    isolate->Exit();
+    isolate->Dispose();
+  }
+}
+
+TEST(SpeciesConstructor) {
+  auto code_gen = [](std::string) { return "x.constructor = MyTypedArray"; };
+  TestSpeciesProtector(code_gen);
+}
+
+TEST(SpeciesConstructorAccessor) {
+  auto code_gen = [](std::string) {
+    return "Object.defineProperty(x, 'constructor',"
+           "{get() {return MyTypedArray;}})";
+  };
+  TestSpeciesProtector(code_gen);
+}
+
+TEST(SpeciesModified) {
+  auto code_gen = [](std::string constructor) {
+    return "Object.defineProperty(" + constructor +
+           ", Symbol.species, {value:MyTypedArray})";
+  };
+  TestSpeciesProtector(code_gen);
+}
+
+TEST(SpeciesParentConstructor) {
+  auto code_gen = [](std::string constructor) {
+    return constructor + ".prototype.constructor = MyTypedArray";
+  };
+  TestSpeciesProtector(code_gen);
+}
+
 }  // namespace internal
 }  // namespace v8
