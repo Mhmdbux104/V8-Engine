@@ -101,3 +101,14 @@ function assertMemoryIsValid(memory) {
   assertThrows(() => new WebAssembly.Instance(module,
          {m: {imported_mem: memory}}), WebAssembly.LinkError);
 })();
+
+(function TestInstantiateWithNotImportedSharedMemory() {
+  print("TestInstantiateWithImportNotSharedDefined");
+  let memory = new WebAssembly.Memory({
+    initial: 0, maximum: 10, shared: false});
+  let builder = new WasmModuleBuilder();
+  builder.addImportedMemory("m", "imported_mem", 0, 10, "shared");
+  let module = new WebAssembly.Module(builder.toBuffer());
+  assertThrows(() => new WebAssembly.Instance(module,
+         {m: {imported_mem: memory}}), WebAssembly.LinkError);
+})();
