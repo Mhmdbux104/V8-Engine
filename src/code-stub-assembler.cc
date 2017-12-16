@@ -581,6 +581,23 @@ TNode<Object> CodeStubAssembler::NumberMin(SloppyTNode<Object> a,
   return TNode<Object>::UncheckedCast(result.value());
 }
 
+TNode<Smi> CodeStubAssembler::RelativeIndex(SloppyTNode<Number> idx,
+                                            SloppyTNode<Number> length) {
+  TVARIABLE(Object, var_result);
+  Label relative_positive(this), relative_done(this);
+
+  GotoIfNumberGreaterThanOrEqual(idx, SmiConstant(0), &relative_positive);
+  var_result = NumberMax(NumberAdd(length, idx), NumberConstant(0));
+  Goto(&relative_done);
+
+  BIND(&relative_positive);
+  var_result = NumberMin(idx, length);
+  Goto(&relative_done);
+
+  BIND(&relative_done);
+  return TNode<Smi>::UncheckedCast(var_result);
+}
+
 Node* CodeStubAssembler::SmiMod(Node* a, Node* b) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
   Label return_result(this, &var_result),
@@ -10288,9 +10305,9 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
   return result;
 }
 
-Node* CodeStubAssembler::TypedArraySpeciesCreateByLength(Node* context,
-                                                         Node* originalArray,
-                                                         Node* len) {
+TNode<Object> CodeStubAssembler::TypedArraySpeciesCreateByLength(
+    SloppyTNode<Context> context, SloppyTNode<Object> originalArray,
+    SloppyTNode<Smi> len) {
   // TODO(tebbi): Install a fast path as well, which avoids the runtime
   // call.
   return CallRuntime(Runtime::kTypedArraySpeciesCreateByLength, context,
