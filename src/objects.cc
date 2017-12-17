@@ -16641,15 +16641,8 @@ MaybeHandle<JSTypedArray> JSTypedArray::Create(Isolate* isolate,
 }
 
 // static
-MaybeHandle<JSTypedArray> JSTypedArray::SpeciesCreate(
-    Isolate* isolate, Handle<JSTypedArray> exemplar, int argc,
-    Handle<Object>* argv, const char* method_name) {
-  // 1. Assert: exemplar is an Object that has a [[TypedArrayName]] internal
-  // slot.
-  DCHECK(exemplar->IsJSTypedArray());
-
-  // 2. Let defaultConstructor be the intrinsic object listed in column one of
-  // Table 51 for exemplar.[[TypedArrayName]].
+MaybeHandle<Object> JSTypedArray::SpeciesConstructor(
+    Isolate* isolate, Handle<JSTypedArray> exemplar) {
   Handle<JSFunction> default_ctor = isolate->uint8_array_fun();
   switch (exemplar->type()) {
 #define TYPED_ARRAY_CTOR(Type, type, TYPE, ctype, size) \
@@ -16664,12 +16657,28 @@ MaybeHandle<JSTypedArray> JSTypedArray::SpeciesCreate(
       UNREACHABLE();
   }
 
-  // 3. Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
   Handle<Object> ctor;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, ctor,
-      Object::SpeciesConstructor(isolate, exemplar, default_ctor),
-      JSTypedArray);
+      Object::SpeciesConstructor(isolate, exemplar, default_ctor), Object);
+
+  return ctor;
+}
+
+// static
+MaybeHandle<JSTypedArray> JSTypedArray::SpeciesCreate(
+    Isolate* isolate, Handle<JSTypedArray> exemplar, int argc,
+    Handle<Object>* argv, const char* method_name) {
+  // 1. Assert: exemplar is an Object that has a [[TypedArrayName]] internal
+  // slot.
+  DCHECK(exemplar->IsJSTypedArray());
+
+  // 2. Let defaultConstructor be the intrinsic object listed in column one of
+  // Table 51 for exemplar.[[TypedArrayName]].
+  // 3. Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
+  Handle<Object> ctor;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, ctor, SpeciesConstructor(isolate, exemplar), JSTypedArray);
 
   // 4. Return ? TypedArrayCreate(constructor, argumentList).
   return Create(isolate, ctor, argc, argv, method_name);

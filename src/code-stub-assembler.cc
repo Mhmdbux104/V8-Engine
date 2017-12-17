@@ -10288,13 +10288,56 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
   return result;
 }
 
-Node* CodeStubAssembler::TypedArraySpeciesCreateByLength(Node* context,
-                                                         Node* originalArray,
-                                                         Node* len) {
-  // TODO(tebbi): Install a fast path as well, which avoids the runtime
-  // call.
-  return CallRuntime(Runtime::kTypedArraySpeciesCreateByLength, context,
-                     originalArray, len);
+TNode<JSTypedArray> CodeStubAssembler::ValidateTypedArray(
+    SloppyTNode<Context> context, SloppyTNode<Object> obj) {
+  Label if_typedarray(this), validation_done(this);
+
+  // If it is not a typed array, throw
+  GotoIf(HasInstanceType(obj, JS_TYPED_ARRAY_TYPE), &if_typedarray);
+  ThrowTypeError(context, MessageTemplate::kNotTypedArray);
+
+  BIND(&if_typedarray);
+  // If the typed array's buffer is detached, throw
+  TNode<Object> buffer =
+      LoadObjectField(CAST(obj), JSTypedArray::kBufferOffset);
+  GotoIfNot(IsDetachedBuffer(buffer), &validation_done);
+  // TODO(cwhan.tunz): Pass method name
+  ThrowTypeError(context, MessageTemplate::kDetachedOperation, "");
+
+  BIND(&validation_done);
+  return CAST(obj);
+}
+
+TNode<Object> CodeStubAssembler::TypedArraySpeciesCreateByLength(
+    SloppyTNode<Context> context, SloppyTNode<Object> exemplar,
+    SloppyTNode<Smi> len) {
+  CSA_ASSERT(this, HasInstanceType(buffer, JS_TYPED_ARRAY_TYPE));
+
+  Label create_done(this);
+
+  // Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
+  TNode<Object> constructor =
+      CallRuntime(Runtime::kTypedArraySpeciesConstructor, context, exemplar);
+
+  // Let newTypedArray be ? Construct(constructor, argumentList).
+  // TODO(cwhan.tunz): fast path
+  TNode<Object> new_object = CAST(ConstructJS(CodeFactory::Construct(isolate()),
+                                              context, constructor, len));
+
+  // Perform ? ValidateTypedArray(newTypedArray).
+  TNode<JSTypedArray> new_array = ValidateTypedArray(context, new_object);
+
+  // If argumentList is a List of a single Number, then
+  // If newTypedArray.[[ArrayLength]] < size, throw a TypeError exception.
+  TNode<Smi> new_length = SmiFromWord(
+      LoadAndUntagObjectField(new_array, JSTypedArray::kLengthOffset));
+  GotoIfNot(SmiLessThan(new_length, len), &create_done);
+  // TODO(cwhan.tunz): Pass method name
+  ThrowTypeError(context, MessageTemplate::kTypedArrayTooShort, "");
+
+  // Return newTypedArray.
+  BIND(&create_done);
+  return new_array;
 }
 
 Node* CodeStubAssembler::IsDetachedBuffer(Node* buffer) {

@@ -312,6 +312,8 @@ class JSTypedArray : public JSArrayBufferView {
                                                  Handle<JSTypedArray> exemplar,
                                                  int argc, Handle<Object>* argv,
                                                  const char* method_name);
+  static MaybeHandle<Object> SpeciesConstructor(Isolate* isolate,
+                                                Handle<JSTypedArray> exemplar);
 
   // Dispatched behavior.
   DECL_PRINTER(JSTypedArray)
