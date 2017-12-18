@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caa93971_11f946e9",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": "Avoid `arguments`; use rest arguments instead.",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1067d26_e152c68f",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": ";",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9037f22_407340c4",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": ";",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776022b6_aad38728",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": "Not just any `d8` build — this needs a debug build, right? If so, let’s make that explicit here.",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3f7152_9d97a94d",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": "We either have to change the units, or we change the 1024 value below.\n\n1 kB \u003d 1000 bytes\n1 KiB \u003d 1024 bytes\n\nhttps://en.wikipedia.org/wiki/Kilobyte",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105c26b1_028ad1ea",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": ";",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ee54bb_f736deeb",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": ";",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec70458_02fad2ef",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-18T17:11:41Z",
+      "side": 1,
+      "message": "I keep giggling every time I see “funktions” for some reason",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
