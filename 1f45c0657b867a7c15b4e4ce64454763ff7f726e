@@ -105,6 +105,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c39d68c_ee02b67a",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-12-18T17:05:40Z",
+      "side": 1,
+      "message": "Ack, don\u0027t know about the history or the tradeoffs there. Unfortunately, I don\u0027t think it\u0027s possible to fix this in the register optimizer (in its current one pass design), so if we want to be completely optimal about register use I can see the advantage of your new function.",
+      "parentUuid": "bb6eb057_620d6814",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
