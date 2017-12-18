@@ -22,6 +22,30 @@
       "revId": "12aab15f4dc60c4a740f4d62bf8bdb90e12dcab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913cd856_a67731bd",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-18T17:08:39Z",
+      "side": 1,
+      "message": "Definitely, I forgot about it when I introduced _statusfile_flags.\nDone.",
+      "parentUuid": "c04e683e_0f7d70ef",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "12aab15f4dc60c4a740f4d62bf8bdb90e12dcab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
