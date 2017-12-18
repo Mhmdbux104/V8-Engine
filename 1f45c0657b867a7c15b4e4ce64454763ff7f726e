@@ -69,6 +69,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41b7acb_64ca5097",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-12-18T16:56:15Z",
+      "side": 1,
+      "message": "Ah, in that example I believe it\u0027s flushing the registers because of the jump.\n\nIf you can guarantee that they are contiguous, are you not able to just alias into a register list (haven\u0027t read into the rest of the CL)?\n\n    RegisterList args \u003d register_allocator()-\u003eNewRegisterList(2);\n    Register receiver \u003d args[0];\n    Register value \u003d args[1];",
+      "parentUuid": "df3bfb69_6da8d798",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
