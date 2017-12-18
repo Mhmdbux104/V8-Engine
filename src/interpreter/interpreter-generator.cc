@@ -174,9 +174,10 @@ class InterpreterLoadGlobalAssembler : public InterpreterAssembler {
       Variable var_result(this, MachineRepresentation::kTagged);
       ExitPoint exit_point(this, &done, &var_result);
 
+      // TODO(ishell): pass context as lambda.
       accessor_asm.LoadGlobalIC_TryPropertyCellCase(
-          feedback_vector, feedback_slot, &exit_point, &try_handler, &miss,
-          CodeStubAssembler::INTPTR_PARAMETERS);
+          GetContext(), feedback_vector, feedback_slot, &exit_point,
+          &try_handler, &miss, CodeStubAssembler::INTPTR_PARAMETERS);
 
       BIND(&done);
       SetAccumulator(var_result.value());
