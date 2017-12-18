@@ -5,6 +5,7 @@
 
 load('../base.js');
 load('harmony-string.js');
+load('string-indexof.js');
 
 
 var success = true;
@@ -20,7 +21,7 @@ function PrintError(name, error) {
 }
 
 
-BenchmarkSuite.config.doWarmup = undefined;
+BenchmarkSuite.config.doWarmup = true;
 BenchmarkSuite.config.doDeterministic = undefined;
 
 BenchmarkSuite.RunSuites({ NotifyResult: PrintResult,
