@@ -16,6 +16,24 @@
       "revId": "2d59719938f91d89bb72d4d32aeefd9ba42428fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ab50b3_67834e1b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-12-18T04:07:00Z",
+      "side": 1,
+      "message": "I thought about that too, but I think we need a backup plan if we fail to allocate guard regions, which would be bounds checking, which also requires masking.",
+      "parentUuid": "d582469b_11574653",
+      "revId": "2d59719938f91d89bb72d4d32aeefd9ba42428fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
