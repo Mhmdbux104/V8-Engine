@@ -60,51 +60,51 @@ class TestSuite(testsuite.TestSuite):
 
 
 class TestCase(testcase.TestCase):
-  def __init__(self, *args, **kwargs):
-    super(TestCase, self).__init__(*args, **kwargs)
+  def __init__(self, suite, path, name, precompute):
+    super(TestCase, self).__init__(suite, path, name, precompute)
 
-    # precomputed
     self._source_files = None
     self._source_flags = None
     self._mjsunit_files = None
     self._files_suffix = None
     self._env = None
 
-  def precompute(self):
-    source = self.get_source()
+    if precompute:
+      source = self.get_source()
 
-    files_list = []  # List of file names to append to command arguments.
-    files_match = FILES_PATTERN.search(source);
-    # Accept several lines of 'Files:'.
-    while True:
-      if files_match:
-        files_list += files_match.group(1).strip().split()
-        files_match = FILES_PATTERN.search(source, files_match.end())
+      files_list = []  # List of file names to append to command arguments.
+      files_match = FILES_PATTERN.search(source);
+      # Accept several lines of 'Files:'.
+      while True:
+        if files_match:
+          files_list += files_match.group(1).strip().split()
+          files_match = FILES_PATTERN.search(source, files_match.end())
+        else:
+          break
+      files = [ os.path.normpath(os.path.join(self.suite.root, '..', '..', f))
+                for f in files_list ]
+      testfilename = os.path.join(self.suite.root,
+                                  self.path + self._get_suffix())
+      if SELF_SCRIPT_PATTERN.search(source):
+        files = (
+          ["-e", "TEST_FILE_NAME=\"%s\"" % testfilename.replace("\\", "\\\\")] +
+          files)
+
+      if NO_HARNESS_PATTERN.search(source):
+        mjsunit_files = []
       else:
-        break
-    files = [ os.path.normpath(os.path.join(self.suite.root, '..', '..', f))
-              for f in files_list ]
-    testfilename = os.path.join(self.suite.root, self.path + self._get_suffix())
-    if SELF_SCRIPT_PATTERN.search(source):
-      files = (
-        ["-e", "TEST_FILE_NAME=\"%s\"" % testfilename.replace("\\", "\\\\")] +
-        files)
+        mjsunit_files = [os.path.join(self.suite.root, "mjsunit.js")]
 
-    if NO_HARNESS_PATTERN.search(source):
-      mjsunit_files = []
-    else:
-      mjsunit_files = [os.path.join(self.suite.root, "mjsunit.js")]
+      files_suffix = []
+      if MODULE_PATTERN.search(source):
+        files_suffix.append("--module")
+      files_suffix.append(testfilename)
 
-    files_suffix = []
-    if MODULE_PATTERN.search(source):
-      files_suffix.append("--module")
-    files_suffix.append(testfilename)
-
-    self._source_files = files
-    self._source_flags = self._parse_source_flags(source)
-    self._mjsunit_files = mjsunit_files
-    self._files_suffix = files_suffix
-    self._env = self._parse_source_env(source)
+      self._source_files = files
+      self._source_flags = self._parse_source_flags(source)
+      self._mjsunit_files = mjsunit_files
+      self._files_suffix = files_suffix
+      self._env = self._parse_source_env(source)
 
   def _copy(self):
     copy = super(TestCase, self)._copy()
