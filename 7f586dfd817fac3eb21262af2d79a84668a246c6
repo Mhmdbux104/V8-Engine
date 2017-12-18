@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ed0967a_ae790336",
+        "filename": "src/base/DEPS",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-18T03:06:17Z",
+      "side": 1,
+      "message": "Since v8-platform only defines abstractions, this didn\u0027t seem too bad to me.\n\nAlternately, I could move page-allocator to allocation, and add src/allocation to libplatform DEPS.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
