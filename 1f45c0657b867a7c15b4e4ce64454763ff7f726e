@@ -51,6 +51,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3bfb69_6da8d798",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-18T16:50:24Z",
+      "side": 1,
+      "message": "It \"works\", but the register allocator doesn\u0027t eliminate the Movs if the arguments are already contiguous. This also happens in the array spread implementation (see https://www.diffchecker.com/H6vlGN9L, the righthand side at offset 23, which adds a Mov instead of using what would be contiguous registers anyway).",
+      "parentUuid": "68ff3f10_650e878c",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
