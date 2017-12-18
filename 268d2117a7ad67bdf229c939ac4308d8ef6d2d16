@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ae11ef8a_1f0e6a68",
+        "filename": "src/v8.gyp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-18T09:29:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac56157f_6f08a958",
+      "range": {
+        "startLine": 2580,
+        "startChar": 21,
+        "endLine": 2580,
+        "endChar": 34
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eec972fd_707c7d65",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 6
