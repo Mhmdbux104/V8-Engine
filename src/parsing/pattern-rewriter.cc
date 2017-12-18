@@ -656,7 +656,7 @@ void PatternRewriter::VisitArrayLiteral(ArrayLiteral* node,
       body->statements()->Add(set_done, zone());
       body->statements()->Add(get_next, zone());
       body->statements()->Add(maybe_append_and_unset_done, zone());
-      loop->Initialize(condition, body);
+      loop->Initialize(condition, body, 0);
     }
 
     block_->statements()->Add(loop, zone());

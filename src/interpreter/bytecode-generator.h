@@ -146,9 +146,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildNewLocalWithContext(Scope* scope);
 
   void BuildGeneratorPrologue();
-  void BuildSuspendPoint(int suspend_id);
+  void BuildSuspendPoint();
 
-  void BuildAwait(int suspend_id);
+  void BuildAwait();
 
   void BuildGetIterator(Expression* iterable, IteratorType hint);
   IteratorRecord BuildGetIteratorRecord(Expression* iterable,
@@ -200,8 +200,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // Visit the header/body of a loop iteration.
   void VisitIterationHeader(IterationStatement* stmt,
                             LoopBuilder* loop_builder);
-  void VisitIterationHeader(int first_suspend_id, int suspend_count,
-                            LoopBuilder* loop_builder);
+  void VisitIterationHeader(int suspend_count, LoopBuilder* loop_builder);
   void VisitIterationBody(IterationStatement* stmt, LoopBuilder* loop_builder);
 
   // Visit a statement and switch scopes, the context is in the accumulator.
@@ -331,6 +330,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   BytecodeJumpTable* generator_jump_table_;
   Register generator_state_;
   int loop_depth_;
+  int current_suspend_id_;
 
   HandlerTable::CatchPrediction catch_prediction_;
 };

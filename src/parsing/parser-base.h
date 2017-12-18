@@ -388,6 +388,9 @@ class ParserBase {
     }
     BailoutReason dont_optimize_reason() { return dont_optimize_reason_; }
 
+    void AddSuspend() { suspend_count_++; }
+    int suspend_count() const { return suspend_count_; }
+
     FunctionKind kind() const { return scope()->function_kind(); }
     FunctionState* outer() const { return outer_function_state_; }
 
@@ -470,6 +473,9 @@ class ParserBase {
 
     // A reason, if any, why this function should not be optimized.
     BailoutReason dont_optimize_reason_;
+
+    // How many suspends are needed for this function.
+    int suspend_count_;
 
     // Record whether the next (=== immediately following) function literal is
     // preceded by a parenthesis / exclamation mark. Also record the previous
@@ -1392,6 +1398,7 @@ class ParserBase {
       // In async generators, if there is an explicit operand to the return
       // statement, await the operand.
       expr = factory()->NewAwait(expr, kNoSourcePosition);
+      function_state_->AddSuspend();
     }
     if (is_async_function()) {
       return factory()->NewAsyncReturnStatement(expr, pos, end_pos);
@@ -1549,6 +1556,7 @@ ParserBase<Impl>::FunctionState::FunctionState(
       non_patterns_to_rewrite_(0, scope->zone()),
       reported_errors_(16, scope->zone()),
       dont_optimize_reason_(kNoReason),
+      suspend_count_(0),
       next_function_is_likely_called_(false),
       previous_function_was_likely_called_(false),
       contains_function_or_eval_(false) {
@@ -3001,6 +3009,12 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   if (delegating) {
     ExpressionT yieldstar = factory()->NewYieldStar(expression, pos);
     impl()->RecordSuspendSourceRange(yieldstar, PositionAfterSemicolon());
+    function_state_->AddSuspend();
+    if (IsAsyncGeneratorFunction(function_state_->kind())) {
+      // iterator_close and delegated_iterator_output suspend ids.
+      function_state_->AddSuspend();
+      function_state_->AddSuspend();
+    }
     return yieldstar;
   }
 
@@ -3009,6 +3023,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   ExpressionT yield =
       factory()->NewYield(expression, pos, Suspend::kOnExceptionThrow);
   impl()->RecordSuspendSourceRange(yield, PositionAfterSemicolon());
+  function_state_->AddSuspend();
   return yield;
 }
 
@@ -3195,6 +3210,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
         MessageTemplate::kInvalidDestructuringTarget);
 
     ExpressionT expr = factory()->NewAwait(value, await_pos);
+    function_state_->AddSuspend();
     impl()->RecordSuspendSourceRange(expr, PositionAfterSemicolon());
     return expr;
   } else {
@@ -4304,6 +4320,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
 
   StatementListT body = impl()->NullStatementList();
   int expected_property_count = -1;
+  int suspend_count = 0;
   int function_literal_id = GetNextFunctionLiteralId();
 
   FunctionKind kind = formal_parameters.scope->function_kind();
@@ -4389,6 +4406,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     impl()->CheckConflictingVarDeclarations(formal_parameters.scope, CHECK_OK);
 
     impl()->RewriteDestructuringAssignments();
+    suspend_count = function_state.suspend_count();
   }
 
   FunctionLiteralT function_literal = factory()->NewFunctionLiteral(
@@ -4400,6 +4418,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
       formal_parameters.scope->start_position(), has_braces,
       function_literal_id, produced_preparsed_scope_data);
 
+  function_literal->set_suspend_count(suspend_count);
   function_literal->set_function_token_position(
       formal_parameters.scope->start_position());
 
@@ -5355,6 +5374,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseDoWhileStatement(
   // DoStatement ::
   //   'do' Statement 'while' '(' Expression ')' ';'
 
+  int start_suspend_count = function_state_->suspend_count();
   auto loop = factory()->NewDoWhileStatement(labels, peek_position());
   typename Types::Target target(this, loop);
 
@@ -5378,7 +5398,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseDoWhileStatement(
   // ExpectSemicolon() functionality here.
   Check(Token::SEMICOLON);
 
-  loop->Initialize(cond, body);
+  loop->Initialize(cond, body,
+                   function_state_->suspend_count() - start_suspend_count);
   impl()->RecordIterationStatementSourceRange(loop, body_range);
 
   return loop;
@@ -5390,6 +5411,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWhileStatement(
   // WhileStatement ::
   //   'while' '(' Expression ')' Statement
 
+  int start_suspend_count = function_state_->suspend_count();
   auto loop = factory()->NewWhileStatement(labels, peek_position());
   typename Types::Target target(this, loop);
 
@@ -5405,7 +5427,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWhileStatement(
     body = ParseStatement(nullptr, CHECK_OK);
   }
 
-  loop->Initialize(cond, body);
+  loop->Initialize(cond, body,
+                   function_state_->suspend_count() - start_suspend_count);
   impl()->RecordIterationStatementSourceRange(loop, body_range);
 
   return loop;
@@ -5691,9 +5714,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   ExpressionT cond = impl()->NullExpression();
   StatementT next = impl()->NullStatement();
   StatementT body = impl()->NullStatement();
+  int start_suspend_count = function_state_->suspend_count();
   ForStatementT loop =
       ParseStandardForLoop(stmt_pos, labels, &cond, &next, &body, CHECK_OK);
-  loop->Initialize(init, cond, next, body);
+  loop->Initialize(init, cond, next, body,
+                   function_state_->suspend_count() - start_suspend_count);
   return loop;
 }
 
@@ -5729,6 +5754,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
 
   BlockT init_block = impl()->RewriteForVarInLegacy(*for_info);
 
+  int start_suspend_count = function_state_->suspend_count();
   auto loop = factory()->NewForEachStatement(for_info->mode, labels, stmt_pos);
   typename Types::Target target(this, loop);
 
@@ -5773,7 +5799,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
   }
 
   StatementT final_loop = impl()->InitializeForEachStatement(
-      loop, each_variable, enumerable, body_block);
+      loop, each_variable, enumerable, body_block, start_suspend_count);
 
   init_block = impl()->CreateForEachStatementTDZ(init_block, *for_info, ok);
 
@@ -5805,6 +5831,7 @@ ParserBase<Impl>::ParseForEachStatementWithoutDeclarations(
         kSyntaxError, CHECK_OK);
   }
 
+  int start_suspend_count = function_state_->suspend_count();
   auto loop = factory()->NewForEachStatement(for_info->mode, labels, stmt_pos);
   typename Types::Target target(this, loop);
 
@@ -5827,7 +5854,8 @@ ParserBase<Impl>::ParseForEachStatementWithoutDeclarations(
     body = ParseStatement(nullptr, CHECK_OK);
     impl()->RecordIterationStatementSourceRange(loop, range_scope.Finalize());
   }
-  return impl()->InitializeForEachStatement(loop, expression, enumerable, body);
+  return impl()->InitializeForEachStatement(loop, expression, enumerable, body,
+                                            start_suspend_count);
 }
 
 template <typename Impl>
@@ -5842,6 +5870,7 @@ ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
   ExpressionT cond = impl()->NullExpression();
   StatementT next = impl()->NullStatement();
   StatementT body = impl()->NullStatement();
+  int start_suspend_count = function_state_->suspend_count();
   {
     BlockState block_state(&scope_, inner_scope);
     scope()->set_start_position(scanner()->location().beg_pos);
@@ -5855,7 +5884,8 @@ ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
       function_state_->contains_function_or_eval()) {
     scope()->set_is_hidden();
     return impl()->DesugarLexicalBindingsInForStatement(
-        loop, init, cond, next, body, inner_scope, *for_info, ok);
+        loop, init, cond, next, body, start_suspend_count, inner_scope,
+        *for_info, ok);
   } else {
     inner_scope = inner_scope->FinalizeBlockScope();
     DCHECK_NULL(inner_scope);
@@ -5879,11 +5909,13 @@ ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
     block->statements()->Add(init, zone());
     block->statements()->Add(loop, zone());
     block->set_scope(for_scope);
-    loop->Initialize(impl()->NullStatement(), cond, next, body);
+    loop->Initialize(impl()->NullStatement(), cond, next, body,
+                     function_state_->suspend_count() - start_suspend_count);
     return block;
   }
 
-  loop->Initialize(init, cond, next, body);
+  loop->Initialize(init, cond, next, body,
+                   function_state_->suspend_count() - start_suspend_count);
   return loop;
 }
 
@@ -5946,6 +5978,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   scope()->set_start_position(scanner()->location().beg_pos);
   scope()->set_is_hidden();
 
+  int start_suspend_count = function_state_->suspend_count();
   auto loop = factory()->NewForOfStatement(labels, stmt_pos);
   typename Types::Target target(this, loop);
 
@@ -6049,7 +6082,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   const bool finalize = true;
   StatementT final_loop = impl()->InitializeForOfStatement(
       loop, each_variable, iterable, body, finalize, IteratorType::kAsync,
-      each_keyword_pos);
+      start_suspend_count, each_keyword_pos);
 
   if (!has_declarations) {
     Scope* for_scope = scope()->FinalizeBlockScope();

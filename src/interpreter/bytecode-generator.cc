@@ -888,6 +888,7 @@ BytecodeGenerator::BytecodeGenerator(
       generator_jump_table_(nullptr),
       generator_state_(),
       loop_depth_(0),
+      current_suspend_id_(0),
       catch_prediction_(HandlerTable::UNCAUGHT) {
   DCHECK_EQ(closure_scope(), closure_scope()->GetClosureScope());
   if (info->has_source_range_map()) {
@@ -1125,12 +1126,10 @@ void BytecodeGenerator::AllocateTopLevelRegisters() {
 
 void BytecodeGenerator::VisitIterationHeader(IterationStatement* stmt,
                                              LoopBuilder* loop_builder) {
-  VisitIterationHeader(stmt->first_suspend_id(), stmt->suspend_count(),
-                       loop_builder);
+  VisitIterationHeader(stmt->suspend_count(), loop_builder);
 }
 
-void BytecodeGenerator::VisitIterationHeader(int first_suspend_id,
-                                             int suspend_count,
+void BytecodeGenerator::VisitIterationHeader(int suspend_count,
                                              LoopBuilder* loop_builder) {
   // Recall that suspend_count is always zero inside ordinary (i.e.
   // non-generator) functions.
@@ -1138,7 +1137,7 @@ void BytecodeGenerator::VisitIterationHeader(int first_suspend_id,
     loop_builder->LoopHeader();
   } else {
     loop_builder->LoopHeaderInGenerator(&generator_jump_table_,
-                                        first_suspend_id, suspend_count);
+                                        current_suspend_id_, suspend_count);
 
     // Perform state dispatch on the generator state, assuming this is a resume.
     builder()
@@ -2860,10 +2859,12 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
   VisitAssignment(expr);
 }
 
-// Suspends the generator to resume at |suspend_id|, with output stored in the
-// accumulator. When the generator is resumed, the sent value is loaded in the
-// accumulator.
-void BytecodeGenerator::BuildSuspendPoint(int suspend_id) {
+// Suspends the generator to resume at the next suspend_id, with output stored
+// in the accumulator. When the generator is resumed, the sent value is loaded
+// in the accumulator.
+void BytecodeGenerator::BuildSuspendPoint() {
+  int suspend_id = current_suspend_id_++;
+
   RegisterList registers = register_allocator()->AllLiveRegisters();
 
   // Save context, registers, and state. Then return.
@@ -2920,7 +2921,7 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
     }
   }
 
-  BuildSuspendPoint(expr->suspend_id());
+  BuildSuspendPoint();
   // At this point, the generator has been resumed, with the received value in
   // the accumulator.
 
@@ -3061,7 +3062,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
       // YieldStar in AsyncGenerator functions includes 3 suspend points, rather
       // than 1. These are documented in the YieldStar AST node.
       LoopBuilder loop(builder(), nullptr, nullptr);
-      VisitIterationHeader(expr->suspend_id(), expr->suspend_count(), &loop);
+      VisitIterationHeader(expr->suspend_count(), &loop);
 
       {
         BytecodeLabels after_switch(zone());
@@ -3169,7 +3170,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
             if (iterator_type == IteratorType::kAsync) {
               // For async generators, await the result of the .return() call.
-              BuildAwait(expr->await_iterator_close_suspend_id());
+              BuildAwait();
               builder()->StoreAccumulatorInRegister(output);
             }
 
@@ -3187,7 +3188,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
       if (iterator_type == IteratorType::kAsync) {
         // Await the result of the method invocation.
-        BuildAwait(expr->await_delegated_iterator_output_suspend_id());
+        BuildAwait();
       }
 
       // Check that output is an object.
@@ -3227,7 +3228,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
             .CallRuntime(Runtime::kInlineAsyncGeneratorYield, args);
       }
 
-      BuildSuspendPoint(expr->suspend_id());
+      BuildSuspendPoint();
       builder()->StoreAccumulatorInRegister(input);
       builder()
           ->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
@@ -3263,7 +3264,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
   builder()->LoadAccumulatorWithRegister(output_value);
 }
 
-void BytecodeGenerator::BuildAwait(int suspend_id) {
+void BytecodeGenerator::BuildAwait() {
   // Rather than HandlerTable::UNCAUGHT, async functions use
   // HandlerTable::ASYNC_AWAIT to communicate that top-level exceptions are
   // transformed into promise rejections. This is necessary to prevent emitting
@@ -3307,7 +3308,7 @@ void BytecodeGenerator::BuildAwait(int suspend_id) {
     builder()->CallJSRuntime(await_builtin_context_index, args);
   }
 
-  BuildSuspendPoint(suspend_id);
+  BuildSuspendPoint();
 
   Register input = register_allocator()->NewRegister();
   Register resume_mode = register_allocator()->NewRegister();
@@ -3335,7 +3336,7 @@ void BytecodeGenerator::BuildAwait(int suspend_id) {
 void BytecodeGenerator::VisitAwait(Await* expr) {
   builder()->SetExpressionPosition(expr);
   VisitForAccumulatorValue(expr->expression());
-  BuildAwait(expr->suspend_id());
+  BuildAwait();
   BuildIncrementBlockCoverageCounterIfEnabled(expr,
                                               SourceRangeKind::kContinuation);
 }
