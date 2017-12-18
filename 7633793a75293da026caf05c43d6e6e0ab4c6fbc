@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "437c74fa_a3baf479",
+        "filename": "src/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "957d473f_3cd339a0",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf3b48b5_038e909a",
         "filename": "src/objects.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-18T09:52:57Z",
       "side": 1,
       "message": "Interesting.. Is this possible after all? When does this happen?",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc6c1b1_a3808e9b",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16669,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "For instance, TA.p.subarray calls TypedArraySpeciesCreate without checking detached buffer. So, If the buffer is detached when converting arguments of subarray to integer, the new array becomes a neutered array because we created one with the neutered arraybuffer.",
+      "parentUuid": "cf3b48b5_038e909a",
       "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "527aa33f_382147e9",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16719,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "I think it helps. We can avoid to call SpeciesConstructor with the help of SpeciesProtector, but SpeciesProtector is easy to be broken.\nThe most expensive job in this function is JSTypedArray::Create due to Execution::New. We can reduce the half of the time if we take the fast path. So I think we should avoid to call the slow creation if available.",
+      "parentUuid": "4459923a_dea8fc50",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb8eaf43_848f7542",
         "filename": "test/cctest/test-typedarrays.cc",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72573d28_b4997bed",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8eaf43_848f7542",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bb617d02_c25d293c",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "Good suggestion :)",
+      "parentUuid": "731a45d8_0187445e",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5454d4a_b78dcbdf",
         "filename": "test/cctest/test-typedarrays.cc",
         "patchSetId": 8
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "4be4e748_40c8b0be",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5454d4a_b78dcbdf",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1950d4b0_47e5db7f",
         "filename": "test/cctest/test-typedarrays.cc",
         "patchSetId": 8
@@ -118,6 +226,24 @@
       "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce6f832_9ca8da8a",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1950d4b0_47e5db7f",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

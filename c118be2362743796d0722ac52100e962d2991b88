@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cb548fbc_86274800",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16652,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "We can reach CreateFast without checking the constructor. So, we cannot get the ctor at this point.",
+      "parentUuid": "12871d5c_a4b5b141",
+      "revId": "c118be2362743796d0722ac52100e962d2991b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9b7b1a0_b625525a",
         "filename": "src/objects.cc",
         "patchSetId": 4
@@ -139,6 +157,24 @@
       "revId": "c118be2362743796d0722ac52100e962d2991b88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eec4f4d_9a84a734",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16671,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-12-18T10:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d9a10a9_dadf1db6",
+      "revId": "c118be2362743796d0722ac52100e962d2991b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
