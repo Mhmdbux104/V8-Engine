@@ -87,6 +87,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6eb057_620d6814",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-18T16:58:51Z",
+      "side": 1,
+      "message": "It\u0027s doable, but (in the case of the spread literal), I was asked to use a Register (the array literal register) as a parameter to BuildArrayLiteralSpread, rather than an existing RegisterList.",
+      "parentUuid": "b41b7acb_64ca5097",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
