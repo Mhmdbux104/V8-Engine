@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a163d776_ead4af3f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-18T13:54:07Z",
+      "side": 1,
+      "message": "I guess this is to avoid loading the context if it\u0027s not needed. I\u0027d rather not have this TODO - For one I don\u0027t think that\u0027s necessary (loading the context is cheap), particularly related to the LoadGlobalIC machinery), but secondly I don\u0027t think it\u0027s should mention the possible solution (using a lamda) since there might be a different way to do it.",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "148f786cfc10775c1a51d46d3d2a4a91a2062262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
