@@ -422,7 +422,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         # First filtering by status applying the generic rules (tests without
         # variants)
         if options.warn_unused:
-          s.WarnUnusedRules(check_variant_rules=False)
+          tests = zip([t.name for t in s.tests],
+                      [t.variant for t in s.tests])
+          s.statusfile.warn_unused_rules(tests, check_variant_rules=False)
         s.FilterTestCasesByStatus(options.slow_tests, options.pass_fail_tests)
 
         if options.cat:
@@ -454,7 +456,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
 
         # Second filtering by status applying also the variant-dependent rules.
         if options.warn_unused:
-          s.WarnUnusedRules(check_variant_rules=True)
+          tests = zip([t.name for t in s.tests],
+                      [t.variant for t in s.tests])
+          s.statusfile.warn_unused_rules(tests, check_variant_rules=True)
         s.FilterTestCasesByStatus(options.slow_tests, options.pass_fail_tests)
         s.tests = self._shard_tests(s.tests, options)
 
