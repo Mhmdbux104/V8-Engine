@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23c3d4f3_b4013175",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-18T14:14:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f6c9e37_d7adb131",
+      "revId": "b9268daae3edbb6e80c6881101a089a54a21c20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2986fe7f_e9f27860",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "b9268daae3edbb6e80c6881101a089a54a21c20a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "751226d0_b0004fe3",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-18T14:14:47Z",
+      "side": 1,
+      "message": "And we don\u0027t need this precompute parameter when we\u0027re using shallow copy.\n\nIt looks so much better now :)",
+      "parentUuid": "2986fe7f_e9f27860",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "b9268daae3edbb6e80c6881101a089a54a21c20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
