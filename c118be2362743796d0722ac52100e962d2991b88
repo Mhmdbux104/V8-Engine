@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "95fc5d52_1ed06f4e",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T11:37:27Z",
+      "side": 1,
+      "message": "Yeah we could put the whole block from below into a #ifdef DEBUG block.",
+      "parentUuid": "31c35cad_64358e7a",
+      "revId": "c118be2362743796d0722ac52100e962d2991b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9b7b1a0_b625525a",
         "filename": "src/objects.cc",
         "patchSetId": 4
