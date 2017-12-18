@@ -81,6 +81,30 @@
       "revId": "b9268daae3edbb6e80c6881101a089a54a21c20a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54512473_97adce9d",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-18T15:33:56Z",
+      "side": 1,
+      "message": "Nice indeed!",
+      "parentUuid": "751226d0_b0004fe3",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "b9268daae3edbb6e80c6881101a089a54a21c20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
