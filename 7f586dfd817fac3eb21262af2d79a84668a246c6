@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d3c4e03_04b12dfd",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-18T03:08:35Z",
+      "side": 1,
+      "message": "This is a new API that will allow the embedder to release part of a reserved block of address space, to defer fragmenting the reserve as long as possible. The old method is deprecated and will be removed after chromium implements this.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 59
+      },
+      "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ed0967a_ae790336",
         "filename": "src/base/DEPS",
         "patchSetId": 9
