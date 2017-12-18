@@ -77,14 +77,14 @@ class TestSuite(testsuite.TestSuite):
 
 
 class TestCase(testcase.TestCase):
-  def __init__(self, suite, path, name, source, template_flags):
-    super(TestCase, self).__init__(suite, path, name)
+  def __init__(self, suite, path, name, precompute, source, template_flags):
+    super(TestCase, self).__init__(suite, path, name, precompute)
     self._source = source
     self._template_flags = template_flags
 
   def _copy(self):
-    return self.__class__(
-        self.suite, self.path, self.name, self._source, self._template_flags)
+    return super(TestCase, self)._copy(source=self._source,
+                                       template_flags=self._template_flags)
 
   def _get_cmd_params(self, ctx):
     return (

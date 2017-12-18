@@ -112,17 +112,16 @@ class TestSuite(testsuite.TestSuite):
 
 
 class TestCase(testcase.TestCase):
-  def __init__(self, *args, **kwargs):
-    super(TestCase, self).__init__(*args, **kwargs)
+  def __init__(self, suite, path, name, precompute):
+    super(TestCase, self).__init__(suite, path, name, precompute)
 
-    # precomputed
     self._source_files = None
     self._source_flags = None
 
-  def precompute(self):
-    source = self.get_source()
-    self._source_files = self._parse_source_files(source)
-    self._source_flags = self._parse_source_flags(source)
+    if precompute:
+      source = self.get_source()
+      self._source_files = self._parse_source_files(source)
+      self._source_flags = self._parse_source_flags(source)
 
   def _copy(self):
     copy = super(TestCase, self)._copy()
