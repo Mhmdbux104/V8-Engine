@@ -16,6 +16,24 @@
       "revId": "5cc6998c2f92f6e37d2a3755c670bff9646a2991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b278cf_d1f463c3",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-12-18T13:17:19Z",
+      "side": 1,
+      "message": "Thanks Yang. Yes I shouldn\u0027t have used no_cache_reason here. I added a EagerCompile option to compile_options now. I will remove ProduceFullCodeCache once I update chromium and node to request code cache explicitly.",
+      "parentUuid": "f40845df_ed8c12ce",
+      "revId": "5cc6998c2f92f6e37d2a3755c670bff9646a2991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
