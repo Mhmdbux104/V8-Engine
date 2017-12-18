@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29529c6b_6f4ff30d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-18T22:23:21Z",
+      "side": 1,
+      "message": "Is the \"D\" here redundant? (I\u0027m not pushing back to the change, just trying to understand the motivation in this case)",
+      "revId": "01042c1e5b8aa7545be52b443645af0e3b9423d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
