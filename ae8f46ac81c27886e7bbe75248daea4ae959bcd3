@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d5e00cc_96462b0f",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-18T15:45:59Z",
+      "side": 1,
+      "message": "It\u0027s used for calculating \"passes\" and \"fail\" in verbose. Maybe I should rewrite PrintReport in a different CL to not use statusfile_outcomes but only testcase\u0027s public properties and then make this field private?",
+      "parentUuid": "3a5cb79d_861f9372",
+      "revId": "ae8f46ac81c27886e7bbe75248daea4ae959bcd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab9565df_9c4a6339",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "ae8f46ac81c27886e7bbe75248daea4ae959bcd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c63f72a4_e97a91e6",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-18T15:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab9565df_9c4a6339",
+      "revId": "ae8f46ac81c27886e7bbe75248daea4ae959bcd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
