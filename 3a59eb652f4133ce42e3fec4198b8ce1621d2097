@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dce70040_42f60ab5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3273,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T08:34:20Z",
+      "side": 1,
+      "message": "Nit: As this macro is only used locally within this method, we can omit this \"do {...} while (false)\" construct.",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3446f7c3_366126e5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T08:34:20Z",
+      "side": 1,
+      "message": "This looks wrong (was already wrong before). In {InitContextCache}, we zero-extend the value to 64 bit, so this should also be reflected in the phi.\n(Happens several more times below, for both mem_size and mem_mask).",
+      "range": {
+        "startLine": 3278,
+        "startChar": 49,
+        "endLine": 3278,
+        "endChar": 56
+      },
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be248f38_527ed7b2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T08:34:20Z",
+      "side": 1,
+      "message": "Same here (do-while).",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52af9e04_63e3bdce",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T08:34:20Z",
+      "side": 1,
+      "message": "We should document the type of the nodes here. Currently, {index} is 32 bit, but we sometimes return an uint32 node, and sometimes uint64.\nLooking at all the places where we currently switch from 32 bit to 64 bit, I think I would actually prefer to stay 32 bit till the very end, and only promote to 64 bit for the actual load.\nAndreas, WDYT?",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35683878_d6a28f82",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T08:34:20Z",
+      "side": 1,
+      "message": "This check subsumes the check above, hence the check above can be removed.",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
