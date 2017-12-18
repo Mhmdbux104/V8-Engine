@@ -770,8 +770,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
     Goto(&loop);
     BIND(&loop);
     {
-      TNode<HeapObject> microtask =
-          TNode<HeapObject>::UncheckedCast(LoadFixedArrayElement(queue, index));
+      TNode<HeapObject> microtask = CAST(LoadFixedArrayElement(queue, index));
       index = IntPtrAdd(index, IntPtrConstant(1));
 
       CSA_ASSERT(this, TaggedIsNotSmi(microtask));

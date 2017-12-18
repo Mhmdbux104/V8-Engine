@@ -1643,7 +1643,7 @@ class StringPadAssembler : public StringBuiltinsAssembler {
       BIND(&multi_char_fill);
       {
         TNode<Int32T> const fill_length_word32 =
-            TruncateWordToWord32(var_fill_length);
+            Signed(TruncateWordToWord32(var_fill_length));
         TNode<Int32T> const pad_length_word32 = SmiToWord32(pad_length);
         TNode<Int32T> const repetitions_word32 =
             Int32Div(pad_length_word32, fill_length_word32);
