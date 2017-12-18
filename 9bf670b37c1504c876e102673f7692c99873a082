@@ -234,6 +234,30 @@
       "revId": "9bf670b37c1504c876e102673f7692c99873a082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff6b7c4_2d3c2916",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-18T12:18:13Z",
+      "side": 1,
+      "message": "Done, you convinced me :)",
+      "parentUuid": "6a90138f_66acdf55",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "9bf670b37c1504c876e102673f7692c99873a082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
