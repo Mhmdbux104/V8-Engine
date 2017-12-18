@@ -16,6 +16,24 @@
       "revId": "5717cc6abd2fd51718d096cf0f2feacd7c3306ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00331641_1976a3c1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-12-18T15:39:52Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep it close to the yield/yieldstar node creation, for consistency, but I can be convinced otherwise.",
+      "parentUuid": "7915db0f_131ab03e",
+      "revId": "5717cc6abd2fd51718d096cf0f2feacd7c3306ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
