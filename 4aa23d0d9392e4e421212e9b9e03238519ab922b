@@ -223,6 +223,23 @@
     },
     {
       "key": {
+        "uuid": "81122df6_324651c6",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-18T12:38:58Z",
+      "side": 1,
+      "message": "nit: idx \u003d\u003e index.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53918f14_32e9e765",
         "filename": "src/runtime/runtime-typedarray.cc",
         "patchSetId": 7
