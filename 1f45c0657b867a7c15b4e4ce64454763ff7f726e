@@ -33,6 +33,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ff3f10_650e878c",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-12-18T16:47:14Z",
+      "side": 1,
+      "message": "FWIW, the other way around:\n\n    Register receiver, value;\n    RegisterList args \u003d register_allocator()-\u003eNewRegisterList(2);\n    builder()-\u003eMoveRegister(args[0], receiver);\n    builder()-\u003eMoveRegister(args[1], value);\n\nshould work",
+      "parentUuid": "4d7df471_9d807551",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
