@@ -707,6 +707,13 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
     } else {
       buffer->output_nodes.resize(buffer->descriptor->ReturnCount());
       int stack_count = 0;
+      for (size_t i = 0; i < buffer->descriptor->ReturnCount(); ++i) {
+        LinkageLocation location = buffer->descriptor->GetReturnLocation(i);
+        buffer->output_nodes[i] = PushParameter(nullptr, location);
+        if (location.IsCallerFrameSlot()) {
+          stack_count += location.GetSizeInPointers();
+        }
+      }
       for (Edge const edge : call->use_edges()) {
         if (!NodeProperties::IsValueEdge(edge)) continue;
         Node* node = edge.from();
@@ -715,13 +722,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
 
         DCHECK_LT(index, buffer->output_nodes.size());
         DCHECK(!buffer->output_nodes[index].node);
-        PushParameter result = {node,
-                                buffer->descriptor->GetReturnLocation(index)};
-        buffer->output_nodes[index] = result;
-
-        if (result.location.IsCallerFrameSlot()) {
-          stack_count += result.location.GetSizeInPointers();
-        }
+        buffer->output_nodes[index].node = node;
       }
       frame_->EnsureReturnSlots(stack_count);
     }
