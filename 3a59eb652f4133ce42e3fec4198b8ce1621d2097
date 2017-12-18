@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ab22f1e6_1a1a604c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3278,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-18T09:55:23Z",
+      "side": 1,
+      "message": "This could definitely explain the failing tests.",
+      "parentUuid": "3446f7c3_366126e5",
+      "range": {
+        "startLine": 3278,
+        "startChar": 49,
+        "endLine": 3278,
+        "endChar": 56
+      },
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be248f38_527ed7b2",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
