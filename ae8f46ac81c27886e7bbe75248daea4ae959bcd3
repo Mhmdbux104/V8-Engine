@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a5cb79d_861f9372",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-18T15:34:03Z",
+      "side": 1,
+      "message": "Looks like this field can be fully encapsulated inside TestCase class. The only exception is verbose.py above that needs to know when there are no outcomes. How about defining another property called no_outcomes and then making this _statusfile_outcomes?",
+      "revId": "ae8f46ac81c27886e7bbe75248daea4ae959bcd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9565df_9c4a6339",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-18T15:34:03Z",
+      "side": 1,
+      "message": "Is this helper method really necessary? Looks like it\u0027s used in create_variant only. If inline there, code can be shortened to just:\n\n  other._prepare_outcomes(self.variant !\u003d variant)",
+      "revId": "ae8f46ac81c27886e7bbe75248daea4ae959bcd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
