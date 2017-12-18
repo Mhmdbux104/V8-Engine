@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "957d473f_3cd339a0",
+        "filename": "src/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "Nit: This list could be static const to avoid construction on each call.",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3b48b5_038e909a",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16669,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "Interesting.. Is this possible after all? When does this happen?",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4459923a_dea8fc50",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16719,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "Does this help in the real world? If not, I\u0027d prefer reducing complexity here and only calling the fast path in the common case above.",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8eaf43_848f7542",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "Nit: Again, please use the TYPED_ARRAYS macro to generate this list.",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731a45d8_0187445e",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "If we\u0027d assign constructor to a variable here, the lambda below could be turned into a simple string. Just a suggestion, feel free to keep the current solution.",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5454d4a_b78dcbdf",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "Nit: I think these can be UNINITIALIZED_TEST since we\u0027re creating our own isolate.",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1950d4b0_47e5db7f",
+        "filename": "test/cctest/test-typedarrays.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T09:52:57Z",
+      "side": 1,
+      "message": "We could also move typedarray-species-proto.js here if we pass something like \u0027bool invalidates_species_protector\u0027 to TestSpeciesProtector.",
+      "revId": "7633793a75293da026caf05c43d6e6e0ab4c6fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
