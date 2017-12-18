@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1513a6e8_d40461d7",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "I think we could replace this with CSA::ThrowIfNotInstanceType and remove the if_receiver_is_not_typedarray label.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603b3c04_d8343b1a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Nit: Check if",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6980ec_2d88a677",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Nit: Just LoadObjectField if you want a Smi.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07972246_1b147921",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "GetOptionalArgumentValue(1, source_length);\n\nThen you can continue just as above for start.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351235ad_820e6e49",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Nit: Comments terminated by period ;)",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8e6c82_0ce38bd5",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Type confusion: SmiEqual since count is a smi.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d770140c_f87a2249",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Add a CSA_ASSERT for this please.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022602bf_05868b31",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Branch(..., if_typed_array_is_neutered, call_runtime)",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f075d7_f6df35fc",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "The CL message mentions this as \u0027step 1\u0027. What are your plans for further steps?\n\nSince the common case now contains two runtime calls, I\u0027d expect it to be slower than previously.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794c3ddd_414f8733",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Three comments: \n\n1. unless this is used elsewhere, I\u0027d prefer having it in builtins-typedarray-gen.cc instead. Both to avoid cluttering c-s-a.h and to reduce shipped code size (the shipped binary contains c-s-a, but not builtins-*-gen).\n2. As currently implemented, this is quite heavy. Check out the StringPrototypeSlice builtin where we already have this logic. I think we could reuse that implementation for this case as well.\n3. To guarantee that result is a Smi, length also needs to be a Smi.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b8553d_b39e7fbd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Nit: AFAIK we could just do a CheckedCast below instead.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ec53fa_995cc3a5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Nit: Could be SloppyTNode\u003cJSTypedArray\u003e.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7a2954_e1129e73",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Nit: .\n\n;) Also I\u0027d add a space after NumberMin, as it\u0027s not closely related to that block of functions.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53918f14_32e9e765",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Please DCHECK_EQ(4, args.length());",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4bfc55_d6d7cb17",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-18T12:23:03Z",
+      "side": 1,
+      "message": "Please keep the args order consistent with ElementsAccessor::Slice below.",
+      "revId": "4aa23d0d9392e4e421212e9b9e03238519ab922b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
