@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0253ed85_1dbcb485",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3273,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T11:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce70040_42f60ab5",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3446f7c3_366126e5",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "d99c3dd0_346b14f5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T11:53:43Z",
+      "side": 1,
+      "message": "Done by not zero-extending in {InitContextCache}. We zero-extend a single time in {BoundsCheckMem} instead.",
+      "parentUuid": "ab22f1e6_1a1a604c",
+      "range": {
+        "startLine": 3278,
+        "startChar": 49,
+        "endLine": 3278,
+        "endChar": 56
+      },
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be248f38_527ed7b2",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
@@ -80,6 +122,24 @@
       "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c447285_b2007dd2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T11:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be248f38_527ed7b2",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "7424f09c_3dca0c91",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T11:53:43Z",
+      "side": 1,
+      "message": "After offline discussion, we decided that {BoundsCheckMem} should always return a ptrsize integer. Fixed this, and added documentation.",
+      "parentUuid": "52af9e04_63e3bdce",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35683878_d6a28f82",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 5
@@ -114,6 +192,24 @@
       "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8b1848_8b819760",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-18T11:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35683878_d6a28f82",
+      "revId": "3a59eb652f4133ce42e3fec4198b8ce1621d2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
