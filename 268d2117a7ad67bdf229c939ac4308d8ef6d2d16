@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac56157f_6f08a958",
+        "filename": "src/v8.gyp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-18T09:20:34Z",
+      "side": 1,
+      "message": "I think in case of cross-compile we only build this target once. The GN target should be configured to compile both host and target to produce a suitable snapshot. We\u0027ll figure that out when we get there :)",
+      "parentUuid": "6b2491c5_156d8964",
+      "range": {
+        "startLine": 2580,
+        "startChar": 21,
+        "endLine": 2580,
+        "endChar": 34
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eec972fd_707c7d65",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfe0e81_be23cad1",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-18T09:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec972fd_707c7d65",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2c28e208_21e7d8a4",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-18T09:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9200a3_aaa4fbbf",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9809620_a941867f",
         "filename": "tools/node/build_gn.py",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e92b6c78_b244abda",
+        "filename": "tools/node/build_gn.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-18T09:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9809620_a941867f",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "268d2117a7ad67bdf229c939ac4308d8ef6d2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
