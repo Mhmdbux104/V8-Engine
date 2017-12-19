@@ -16,6 +16,24 @@
       "revId": "01042c1e5b8aa7545be52b443645af0e3b9423d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f57b6443_662f5f5f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-19T08:00:22Z",
+      "side": 1,
+      "message": "Not, it\u0027s not redundant. DCHECK not only generates a slighly different error message, it also calls the (patchable) {V8_Dcheck} function instead of {V8_Fatal}.\nThere also was a refactoring recently to change all CHECKs inside \"#ifdef DEBUG\" to DCHECKs: https://crrev.com/c/665351",
+      "parentUuid": "29529c6b_6f4ff30d",
+      "revId": "01042c1e5b8aa7545be52b443645af0e3b9423d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
