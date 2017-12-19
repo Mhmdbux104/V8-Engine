@@ -94,9 +94,33 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints, native,
                     SharedFunctionInfo::IsNativeBit)
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints, is_asm_wasm_broken,
                     SharedFunctionInfo::IsAsmWasmBrokenBit)
-BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints,
-                    requires_instance_fields_initializer,
-                    SharedFunctionInfo::RequiresInstanceFieldsInitializer)
+BIT_FIELD_ACCESSORS(
+    SharedFunctionInfo, compiler_hints,
+    requires_instance_fields_initializer_or_is_class_fields_initializer,
+    SharedFunctionInfo::
+        RequiresInstanceFieldsInitializerOrIsClassFieldsInitializer)
+
+bool SharedFunctionInfo::requires_instance_fields_initializer() const {
+  if (!IsClassConstructor(kind())) return false;
+  return requires_instance_fields_initializer_or_is_class_fields_initializer();
+}
+
+void SharedFunctionInfo::set_requires_instance_fields_initializer(bool value) {
+  if (!IsClassConstructor(kind())) return;
+  set_requires_instance_fields_initializer_or_is_class_fields_initializer(
+      value);
+}
+
+bool SharedFunctionInfo::is_class_fields_initializer() const {
+  if (IsClassConstructor(kind())) return false;
+  return requires_instance_fields_initializer_or_is_class_fields_initializer();
+}
+
+void SharedFunctionInfo::set_is_class_fields_initializer(bool value) {
+  if (IsClassConstructor(kind())) return;
+  set_requires_instance_fields_initializer_or_is_class_fields_initializer(
+      value);
+}
 
 bool SharedFunctionInfo::optimization_disabled() const {
   return disable_optimization_reason() != BailoutReason::kNoReason;

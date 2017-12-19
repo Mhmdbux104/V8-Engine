@@ -333,6 +333,7 @@ void Scope::SetDefaults() {
 
   start_position_ = kNoSourcePosition;
   end_position_ = kNoSourcePosition;
+  is_class_fields_initializer_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = Context::MIN_CONTEXT_SLOTS;

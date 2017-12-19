@@ -60,8 +60,15 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   function_literal_id_ = shared->function_literal_id();
   set_language_mode(shared->language_mode());
   set_asm_wasm_broken(shared->is_asm_wasm_broken());
+  DCHECK_IMPLIES(shared->requires_instance_fields_initializer(),
+                 IsClassConstructor(shared->kind()));
+  DCHECK_IMPLIES(shared->is_class_fields_initializer(),
+                 !IsClassConstructor(shared->kind()));
+  DCHECK_IMPLIES(shared->is_class_fields_initializer(),
+                 !shared->requires_instance_fields_initializer());
   set_requires_instance_fields_initializer(
       shared->requires_instance_fields_initializer());
+  set_is_class_fields_initializer(shared->is_class_fields_initializer());
 
   Handle<Script> script(Script::cast(shared->script()));
   set_script(script);
@@ -100,6 +107,10 @@ ParseInfo::ParseInfo(Handle<Script> script)
 
   set_native(script->type() == Script::TYPE_NATIVE);
   set_eval(script->compilation_type() == Script::COMPILATION_TYPE_EVAL);
+  if (script->has_eval_from_shared()) {
+    set_is_class_fields_initializer(
+        script->eval_from_shared()->is_class_fields_initializer());
+  }
   set_module(script->origin_options().IsModule());
   DCHECK(!(is_eval() && is_module()));
 
