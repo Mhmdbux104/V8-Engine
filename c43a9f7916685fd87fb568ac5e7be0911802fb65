@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc63e1ea_58c33719",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-19T18:25:20Z",
+      "side": 1,
+      "message": "not feeling strongly about this nit: how about LazyNode? (I\u0027m personally more used to the term lazy parameter).",
+      "revId": "c43a9f7916685fd87fb568ac5e7be0911802fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e279d2_7a5ddd02",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-19T18:25:20Z",
+      "side": 1,
+      "message": "Why did this work before?",
+      "revId": "c43a9f7916685fd87fb568ac5e7be0911802fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
