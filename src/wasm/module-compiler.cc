@@ -3173,7 +3173,13 @@ Handle<JSArrayBuffer> InstanceBuilder::AllocateMemory(uint32_t num_pages) {
     thrower_->RangeError("Out of memory: wasm memory too large");
     return Handle<JSArrayBuffer>::null();
   }
+#if V8_TARGET_ARCH_64_BIT && !defined(THREAD_SANITIZER)
+  // TODO(eholk): Enable sanitizers once we have back-pressure.
+  // Always turn on guard regions in 64-bit.
+  const bool enable_guard_regions = true;
+#else
   const bool enable_guard_regions = use_trap_handler();
+#endif
   Handle<JSArrayBuffer> mem_buffer = NewArrayBuffer(
       isolate_, num_pages * WasmModule::kPageSize, enable_guard_regions);
 
