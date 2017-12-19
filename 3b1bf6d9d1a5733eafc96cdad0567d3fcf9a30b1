@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97b84804_55304b86",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-19T08:35:28Z",
+      "side": 1,
+      "message": "Can you please store this value in a local variable, in order to avoid recomputing/reloading it in the loop? Maybe even pull it out of the outer if to reuse it even more.",
+      "range": {
+        "startLine": 710,
+        "startChar": 29,
+        "endLine": 710,
+        "endChar": 62
+      },
+      "revId": "3b1bf6d9d1a5733eafc96cdad0567d3fcf9a30b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
