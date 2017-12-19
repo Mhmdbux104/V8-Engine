@@ -4744,6 +4744,11 @@ TEST(ClassFieldsNoErrors) {
     "static 'a' = 0;",
     "static 'a';",
 
+    "a = function t() { arguments; }",
+    "a = () => function() { arguments; }",
+    "static a = function t() { arguments; }",
+    "static a = () => function t() { arguments; }",
+
     // ASI
     "a = 0\n",
     "a = 0\n b",
@@ -4817,6 +4822,14 @@ TEST(ClassFieldsErrors) {
     "yield a;",
     "async a = 0",
     "async a",
+
+    "a = arguments",
+    "a = () => arguments",
+    "a = () => { arguments }",
+    "a = arguments[0]",
+    "a = delete arguments[0]",
+    "a = f(arguments)",
+    "a = () => () => arguments",
 
     // ASI requires a linebreak
     "a b",

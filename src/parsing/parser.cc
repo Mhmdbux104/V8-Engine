@@ -669,6 +669,7 @@ FunctionLiteral* Parser::DoParseProgram(ParseInfo* info) {
 
     DeclarationScope* scope = outer->AsDeclarationScope();
     scope->set_start_position(0);
+    scope->set_is_class_fields_initializer(info->is_class_fields_initializer());
 
     FunctionState function_state(&function_state_, &scope_, scope);
     ZoneList<Statement*>* body = new(zone()) ZoneList<Statement*>(16, zone());
@@ -875,6 +876,9 @@ FunctionLiteral* Parser::DoParseFunction(ParseInfo* info,
     BlockState block_state(&scope_, outer);
     DCHECK(is_sloppy(outer->language_mode()) ||
            is_strict(info->language_mode()));
+
+    outer_function->set_is_class_fields_initializer(
+        info->is_class_fields_initializer());
     FunctionLiteral::FunctionType function_type = ComputeFunctionType(info);
     FunctionKind kind = info->function_kind();
     bool ok = true;
@@ -2702,7 +2706,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
 
     if (!is_wrapped) Expect(Token::LPAREN, CHECK_OK);
     scope->set_start_position(scanner()->location().beg_pos);
-
+    // scope->set_is_class_fields_initializer(is_class_fields_initializer);
     // Eager or lazy parse? If is_lazy_top_level_function, we'll parse
     // lazily. We'll call SkipFunction, which may decide to
     // abort lazy parsing if it suspects that wasn't a good idea. If so (in
@@ -3342,6 +3346,7 @@ FunctionLiteral* Parser::CreateInitializerFunction(
   InitializeClassFieldsStatement* static_fields =
       factory()->NewInitializeClassFieldsStatement(fields, kNoSourcePosition);
   statements->Add(static_fields, zone());
+  DCHECK(scope->is_class_fields_initializer());
   return factory()->NewFunctionLiteral(
       ast_value_factory()->empty_string(), scope, statements, 0, 0, 0,
       FunctionLiteral::kNoDuplicateParameters,

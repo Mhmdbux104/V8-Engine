@@ -330,6 +330,14 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     end_position_ = statement_pos;
   }
 
+  void set_is_class_fields_initializer(bool value) {
+    is_class_fields_initializer_ = value;
+  }
+  bool is_class_fields_initializer() const {
+    return is_class_fields_initializer_;
+  }
+  bool should_ban_arguments() const { return is_class_fields_initializer(); }
+
   // Scopes created for desugaring are hidden. I.e. not visible to the debugger.
   bool is_hidden() const { return is_hidden_; }
   void set_is_hidden() { is_hidden_ = true; }
@@ -544,6 +552,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Source positions.
   int start_position_;
   int end_position_;
+
+  bool is_class_fields_initializer_ : 1;
 
   // Computed via AllocateVariables.
   int num_stack_slots_;
