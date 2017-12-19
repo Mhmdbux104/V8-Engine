@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c78b2989_d628be06",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-19T17:15:59Z",
+      "side": 1,
+      "message": "Nit: s/MacOS/macOS/",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "6154305d39febae75a6b99e542b0750d3cf60042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
