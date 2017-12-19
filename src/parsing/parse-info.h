@@ -82,6 +82,8 @@ class V8_EXPORT_PRIVATE ParseInfo {
   FLAG_ACCESSOR(kRequiresInstanceFieldsInitializer,
                 requires_instance_fields_initializer,
                 set_requires_instance_fields_initializer)
+  FLAG_ACCESSOR(kIsClassFieldsInitializer, is_class_fields_initializer,
+                set_is_class_fields_initializer)
   FLAG_ACCESSOR(kBlockCoverageEnabled, block_coverage_enabled,
                 set_block_coverage_enabled)
   FLAG_ACCESSOR(kOnBackgroundThread, on_background_thread,
@@ -266,6 +268,9 @@ class V8_EXPORT_PRIVATE ParseInfo {
     kRequiresInstanceFieldsInitializer = 1 << 13,
     kOnBackgroundThread = 1 << 14,
     kWrappedAsFunction = 1 << 15,  // Implicitly wrapped as function.
+    // NOTE(gsathya): This could be folded into
+    // kRequiredInstanceFieldsInitializer if required in the future.
+    kIsClassFieldsInitializer = 1 << 16,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------

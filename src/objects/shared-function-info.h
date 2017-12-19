@@ -337,6 +337,11 @@ class SharedFunctionInfo : public HeapObject {
   // when generating code later.
   DECL_BOOLEAN_ACCESSORS(requires_instance_fields_initializer)
 
+  // This is used to mark a class fields initializer function.
+  DECL_BOOLEAN_ACCESSORS(is_class_fields_initializer)
+
+  DECL_BOOLEAN_ACCESSORS(
+      requires_instance_fields_initializer_or_is_class_fields_initializer)
   // [source code]: Source code for the function.
   bool HasSourceCode() const;
   Handle<Object> GetSourceCode();
@@ -477,7 +482,7 @@ class SharedFunctionInfo : public HeapObject {
   V(IsAsmWasmBrokenBit, bool, 1, _)                      \
   V(FunctionMapIndexBits, int, 5, _)                     \
   V(DisabledOptimizationReasonBits, BailoutReason, 7, _) \
-  V(RequiresInstanceFieldsInitializer, bool, 1, _)
+  V(RequiresInstanceFieldsInitializerOrIsClassFieldsInitializer, bool, 1, _)
 
   DEFINE_BIT_FIELDS(COMPILER_HINTS_BIT_FIELDS)
 #undef COMPILER_HINTS_BIT_FIELDS
