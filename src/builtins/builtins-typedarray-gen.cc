@@ -1013,6 +1013,66 @@ TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kNotTypedArray);
 }
 
+// ES %TypedArray%.prototype.SubArray
+TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+  CodeStubArguments args(
+      this, ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount)));
+
+  Label if_receiver_is_not_typedarray(this, Label::kDeferred);
+
+  // Check the receiver is a typed array.
+  TNode<Object> receiver = args.GetReceiver();
+  GotoIf(TaggedIsSmi(receiver), &if_receiver_is_not_typedarray);
+  GotoIfNot(IsJSTypedArray(receiver), &if_receiver_is_not_typedarray);
+
+  TNode<JSTypedArray> source = CAST(receiver);
+  TNode<Smi> source_length =
+      CAST(LoadObjectField(source, JSTypedArray::kLengthOffset));
+
+  // Convert begin and end offset argument to integers, and calculate relative
+  // offsets.
+  TNode<Object> begin = args.GetOptionalArgumentValue(0, SmiConstant(0));
+  TNode<Number> begin_num = ToInteger(context, begin, kTruncateMinusZero);
+  CSA_ASSERT(this, IsNumberNormalized(begin_num));
+  TNode<Smi> begin_index = RelativeIndex(begin_num, source_length);
+
+  // If "undefined" is passed to "end" parameter, we should set length of the
+  // typed array to "end" parameter
+  Label end_undefined(this), end_done(this);
+  TVARIABLE(Number, end_num);
+  TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
+  GotoIf(WordEqual(end, UndefinedConstant()), &end_undefined);
+  end_num = ToInteger(context, end, kTruncateMinusZero);
+  CSA_ASSERT(this, IsNumberNormalized(end_num));
+  Goto(&end_done);
+  BIND(&end_undefined);
+  end_num = source_length;
+  Goto(&end_done);
+  BIND(&end_done);
+  TNode<Smi> end_index = RelativeIndex(end_num, source_length);
+
+  // new_length = max(end_index - begin_index, 0)
+  TNode<Smi> new_length =
+      SmiMax(SmiSub(end_index, begin_index), SmiConstant(0));
+  // begin_byte_offset = source_byte_offset + element_kind * begin_index
+  TNode<Word32T> element_kind = LoadElementsKind(source);
+  TNode<IntPtrT> element_size = GetTypedArrayElementSize(element_kind);
+  TNode<Number> source_byte_offset =
+      CAST(LoadObjectField(source, JSTypedArray::kByteOffsetOffset));
+  TNode<Number> offset = SmiMul(begin_index, SmiFromWord(element_size));
+  TNode<Number> begin_byte_offset = CAST(NumberAdd(source_byte_offset, offset));
+
+  // Handle Relative index
+  // Create a subarray with TypedArraySpeciesCreate
+  TNode<JSArrayBuffer> buffer = TypedArrayGetBuffer(context, source);
+  args.PopAndReturn(TypedArraySpeciesCreateByArrayBuffer(
+      context, source, buffer, begin_byte_offset, new_length));
+
+  BIND(&if_receiver_is_not_typedarray);
+  ThrowTypeError(context, MessageTemplate::kNotTypedArray);
+}
+
 // ES #sec-get-%typedarray%.prototype-@@tostringtag
 TF_BUILTIN(TypedArrayPrototypeToStringTag, TypedArrayBuiltinsAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
