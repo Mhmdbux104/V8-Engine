@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b8ad05_d6612b3a",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-19T09:14:29Z",
+      "side": 1,
+      "message": "You\u0027ll need to add the new file here to have infra pick it up.",
+      "revId": "27ebbf18144d8490ff23abcd76b865f178774156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e34860b_23547d41",
+        "filename": "test/js-perf-test/Strings/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-19T09:14:29Z",
+      "side": 1,
+      "message": "Just checking - do we want this? It\u0027ll also affect harmony-string.js numbers. You could enable warmup when creating the benchmark suite in string-indexof.js instead.",
+      "revId": "27ebbf18144d8490ff23abcd76b865f178774156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
