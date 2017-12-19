@@ -425,6 +425,15 @@ class MemoryChunk {
 
   static bool IsValid(MemoryChunk* chunk) { return chunk != nullptr; }
 
+  // Zaps a contiguous block of memory [start..(start+size)[ thus filling it up
+  // with a recognizable non-nullptr bit pattern. Call ZapBlock directly only
+  // for memory that is not part of the allocation area of a given memory chunk.
+  static void ZapBlock(Address start, size_t size);
+
+  // Zaps the memory in the allocation area of a memory chunk. Note that the
+  // MemoryChunk header needs to be initialzed before calling this method.
+  static void ZapInAllocationArea(Address start, size_t size);
+
   Address address() const {
     return reinterpret_cast<Address>(const_cast<MemoryChunk*>(this));
   }
@@ -639,6 +648,8 @@ class MemoryChunk {
   void SetReadAndWritable();
 
   inline void InitializeFreeListCategories();
+
+  uintptr_t write_unprotect_counter() { return write_unprotect_counter_; }
 
  protected:
   static MemoryChunk* Initialize(Heap* heap, Address base, size_t size,
@@ -1386,10 +1397,6 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   // block is contained in the initial chunk.  Returns true if it succeeded
   // and false otherwise.
   bool UncommitBlock(Address start, size_t size);
-
-  // Zaps a contiguous block of memory [start..(start+size)[ thus
-  // filling it up with a recognizable non-nullptr bit pattern.
-  void ZapBlock(Address start, size_t size);
 
   MUST_USE_RESULT bool CommitExecutableMemory(VirtualMemory* vm, Address start,
                                               size_t commit_size,
@@ -3018,6 +3025,25 @@ class MemoryChunkIterator BASE_EMBEDDED {
   PageIterator code_iterator_;
   PageIterator map_iterator_;
   LargePageIterator lo_iterator_;
+};
+
+class CodeMemoryModificationScope {
+ public:
+  inline CodeMemoryModificationScope(MemoryChunk* chunk, Address start,
+                                     size_t size);
+  explicit inline CodeMemoryModificationScope(HeapObject* object);
+
+  inline ~CodeMemoryModificationScope();
+
+ private:
+  Address modification_start_;
+  size_t modification_size_;
+  bool scope_active_;
+
+  // Disallow any GCs inside this scope, as a relocation of an object residing
+  // in memory between start and start+size could move the object of interest
+  // out of the scope.
+  DisallowHeapAllocation no_heap_allocation_;
 };
 
 }  // namespace internal
