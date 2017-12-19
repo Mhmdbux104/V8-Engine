@@ -636,22 +636,23 @@ namespace internal {
   F(IsLiftoffFunction, 1, 1)                  \
   F(FreezeWasmLazyCompilation, 1, 1)
 
-#define FOR_EACH_INTRINSIC_TYPEDARRAY(F) \
-  F(ArrayBufferGetByteLength, 1, 1)      \
-  F(ArrayBufferNeuter, 1, 1)             \
-  F(TypedArrayCopyElements, 3, 1)        \
-  F(ArrayBufferViewGetByteLength, 1, 1)  \
-  F(ArrayBufferViewGetByteOffset, 1, 1)  \
-  F(ArrayBufferViewWasNeutered, 1, 1)    \
-  F(TypedArrayGetLength, 1, 1)           \
-  F(TypedArrayGetBuffer, 1, 1)           \
-  F(TypedArraySortFast, 1, 1)            \
-  F(TypedArraySet, 2, 1)                 \
-  F(IsTypedArray, 1, 1)                  \
-  F(IsSharedTypedArray, 1, 1)            \
-  F(IsSharedIntegerTypedArray, 1, 1)     \
-  F(IsSharedInteger32TypedArray, 1, 1)   \
-  F(TypedArraySpeciesCreateByLength, 2, 1)
+#define FOR_EACH_INTRINSIC_TYPEDARRAY(F)   \
+  F(ArrayBufferGetByteLength, 1, 1)        \
+  F(ArrayBufferNeuter, 1, 1)               \
+  F(TypedArrayCopyElements, 3, 1)          \
+  F(ArrayBufferViewGetByteLength, 1, 1)    \
+  F(ArrayBufferViewGetByteOffset, 1, 1)    \
+  F(ArrayBufferViewWasNeutered, 1, 1)      \
+  F(TypedArrayGetLength, 1, 1)             \
+  F(TypedArrayGetBuffer, 1, 1)             \
+  F(TypedArraySortFast, 1, 1)              \
+  F(TypedArraySet, 2, 1)                   \
+  F(IsTypedArray, 1, 1)                    \
+  F(IsSharedTypedArray, 1, 1)              \
+  F(IsSharedIntegerTypedArray, 1, 1)       \
+  F(IsSharedInteger32TypedArray, 1, 1)     \
+  F(TypedArraySpeciesCreateByLength, 2, 1) \
+  F(TypedArraySpeciesCreateByArrayBuffer, 4, 1)
 
 #define FOR_EACH_INTRINSIC_WASM(F)   \
   F(WasmGrowMemory, 1, 1)            \

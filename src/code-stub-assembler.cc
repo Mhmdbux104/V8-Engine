@@ -581,6 +581,43 @@ TNode<Object> CodeStubAssembler::NumberMin(SloppyTNode<Object> a,
   return TNode<Object>::UncheckedCast(result.value());
 }
 
+void CodeStubAssembler::ConvertAndBoundsCheckIndex(Node* context,
+                                                   Variable* var_result,
+                                                   Node* index, Node* length) {
+  TNode<Object> const index_int =
+      ToInteger(context, index, CodeStubAssembler::kTruncateMinusZero);
+  TNode<Smi> const zero = SmiConstant(0);
+
+  Label done(this);
+  Label if_issmi(this), if_isheapnumber(this, Label::kDeferred);
+  Branch(TaggedIsSmi(index_int), &if_issmi, &if_isheapnumber);
+
+  BIND(&if_issmi);
+  {
+    TNode<Smi> const start_int_smi = CAST(index_int);
+    var_result->Bind(
+        Select(SmiLessThan(start_int_smi, zero),
+               [&] { return SmiMax(SmiAdd(length, start_int_smi), zero); },
+               [&] { return SmiMin(start_int_smi, length); },
+               MachineRepresentation::kTagged));
+    Goto(&done);
+  }
+
+  BIND(&if_isheapnumber);
+  {
+    // If {index} is a heap number, it is definitely out of bounds. If it is
+    // negative, {index} = max({length} + {index}),0) = 0'. If it is positive,
+    // set {index} to {length}.
+    TNode<HeapNumber> const start_int_hn = CAST(index_int);
+    TNode<Float64T> const float_zero = Float64Constant(0.);
+    TNode<Float64T> const start_float = LoadHeapNumberValue(start_int_hn);
+    var_result->Bind(SelectTaggedConstant<Smi>(
+        Float64LessThan(start_float, float_zero), zero, length));
+    Goto(&done);
+  }
+  BIND(&done);
+}
+
 Node* CodeStubAssembler::SmiMod(Node* a, Node* b) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
   Label return_result(this, &var_result),
@@ -10289,12 +10326,38 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
 }
 
 Node* CodeStubAssembler::TypedArraySpeciesCreateByLength(Node* context,
-                                                         Node* originalArray,
+                                                         Node* original_array,
                                                          Node* len) {
   // TODO(tebbi): Install a fast path as well, which avoids the runtime
   // call.
   return CallRuntime(Runtime::kTypedArraySpeciesCreateByLength, context,
-                     originalArray, len);
+                     original_array, len);
+}
+
+TNode<JSTypedArray> CodeStubAssembler::TypedArraySpeciesCreateByArrayBuffer(
+    SloppyTNode<Context> context, SloppyTNode<JSTypedArray> exemplar,
+    SloppyTNode<JSArrayBuffer> buffer, SloppyTNode<Number> byte_offset,
+    SloppyTNode<Smi> len) {
+  return CAST(CallRuntime(Runtime::kTypedArraySpeciesCreateByArrayBuffer,
+                          context, exemplar, buffer, byte_offset, len));
+}
+
+TNode<JSArrayBuffer> CodeStubAssembler::TypedArrayGetBuffer(
+    SloppyTNode<Context> context, SloppyTNode<JSTypedArray> array) {
+  Label call_runtime(this), done(this);
+  TVARIABLE(Object, var_result);
+
+  TNode<Object> buffer = LoadObjectField(array, JSTypedArray::kBufferOffset);
+  GotoIf(IsDetachedBuffer(buffer), &call_runtime);
+  GotoIf(IsNull(buffer), &call_runtime);
+  var_result = buffer;
+  Goto(&done);
+
+  BIND(&call_runtime);
+  var_result = CallRuntime(Runtime::kTypedArrayGetBuffer, context, array);
+
+  BIND(&done);
+  return CAST(var_result);
 }
 
 Node* CodeStubAssembler::IsDetachedBuffer(Node* buffer) {

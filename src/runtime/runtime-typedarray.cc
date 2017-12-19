@@ -203,14 +203,34 @@ RUNTIME_FUNCTION(Runtime_TypedArraySpeciesCreateByLength) {
   DCHECK_EQ(args.length(), 2);
   Handle<JSTypedArray> exemplar = args.at<JSTypedArray>(0);
   Handle<Object> length = args.at(1);
-  int argc = 1;
-  ScopedVector<Handle<Object>> argv(argc);
+  const int argc = 1;
+  Handle<Object> argv[argc];
   argv[0] = length;
   Handle<JSTypedArray> result_array;
   // TODO(tebbi): Pass correct method name.
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result_array,
-      JSTypedArray::SpeciesCreate(isolate, exemplar, argc, argv.start(), ""));
+      JSTypedArray::SpeciesCreate(isolate, exemplar, argc, argv, ""));
+  return *result_array;
+}
+
+RUNTIME_FUNCTION(Runtime_TypedArraySpeciesCreateByArrayBuffer) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 4);
+  Handle<JSTypedArray> exemplar = args.at<JSTypedArray>(0);
+  Handle<Object> buffer = args.at(1);
+  Handle<Object> byte_offset = args.at(2);
+  Handle<Object> length = args.at(3);
+  const int argc = 3;
+  Handle<Object> argv[argc];
+  argv[0] = buffer;
+  argv[1] = byte_offset;
+  argv[2] = length;
+  Handle<JSTypedArray> result_array;
+  // TODO(cwhan.tunz): Pass correct method name.
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result_array,
+      JSTypedArray::SpeciesCreate(isolate, exemplar, argc, argv, ""));
   return *result_array;
 }
 

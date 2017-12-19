@@ -204,6 +204,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Select the minimum of the two provided Number values.
   TNode<Object> NumberMin(SloppyTNode<Object> left, SloppyTNode<Object> right);
 
+  // After converting an index to an integer, calculate a relative index: if
+  // index < 0, max(length + index, 0); else min(index, length)
+  void ConvertAndBoundsCheckIndex(Node* context, Variable* var_result,
+                                  Node* index, Node* length);
+
   // Tag a Word as a Smi value.
   TNode<Smi> SmiTag(SloppyTNode<IntPtrT> value);
   // Untag a Smi value as a Word.
@@ -807,8 +812,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* AllocateJSIteratorResult(Node* context, Node* value, Node* done);
   Node* AllocateJSIteratorResultForEntry(Node* context, Node* key, Node* value);
 
-  Node* TypedArraySpeciesCreateByLength(Node* context, Node* originalArray,
+  Node* TypedArraySpeciesCreateByLength(Node* context, Node* original_array,
                                         Node* len);
+  TNode<JSTypedArray> TypedArraySpeciesCreateByArrayBuffer(
+      SloppyTNode<Context> context, SloppyTNode<JSTypedArray> exemplar,
+      SloppyTNode<JSArrayBuffer> buffer, SloppyTNode<Number> byte_offset,
+      SloppyTNode<Smi> len);
+  TNode<JSArrayBuffer> TypedArrayGetBuffer(SloppyTNode<Context> context,
+                                           SloppyTNode<JSTypedArray> array);
 
   void FillFixedArrayWithValue(ElementsKind kind, Node* array, Node* from_index,
                                Node* to_index,
