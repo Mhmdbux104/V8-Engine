@@ -16,6 +16,24 @@
       "revId": "c4751060ffa8a9358ceca18829ffd214bce3cd34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d2cd4ec_71ff9a90",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-19T11:40:43Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "2c86e0d8_355e9741",
+      "revId": "c4751060ffa8a9358ceca18829ffd214bce3cd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
