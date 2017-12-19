@@ -6303,6 +6303,70 @@ TEST(DebugBreakOffThreadTerminate) {
   CHECK(try_catch.HasTerminated());
 }
 
+static int archive_restore_breakpoint_count = 0;
+static int archive_restore_break_lines[] = {1, 2};
+
+static void DebugArchiveRestoreEventListener(
+    const v8::Debug::EventDetails& event_details) {
+  v8::Isolate* isolate = event_details.GetIsolate();
+  auto stack_traces = v8::debug::StackTraceIterator::Create(isolate);
+  if (!stack_traces->Done() &&
+      event_details.GetEvent() == v8::DebugEvent::Break) {
+    v8::debug::Location location = stack_traces->GetSourceLocation();
+    v8::internal::Debug* debug =
+        reinterpret_cast<i::Isolate*>(isolate)->debug();
+
+    switch (archive_restore_breakpoint_count) {
+      case 0:
+        CHECK_EQ(location.GetLineNumber(), archive_restore_break_lines[0]);
+        // Attempt to stop on the next line after the first debugger
+        // statement. If debug->{Archive,Restore}Debug() improperly reset
+        // thread-local debug information, the debugger will fail to stop
+        // before the start function returns.
+        debug->PrepareStep(StepNext);
+        break;
+      case 1:
+        CHECK_EQ(location.GetLineNumber(), archive_restore_break_lines[1]);
+        break;
+      default:
+        CHECK(false);
+    }
+
+    // Simulate switching threads, which causes thread-local debug
+    // information to be archived and restored.
+    char* storage = new char[debug->ArchiveSpacePerThread()];
+    debug->ArchiveDebug(storage);
+    debug->RestoreDebug(storage);
+    delete[] storage;
+
+    ++archive_restore_breakpoint_count;
+  }
+}
+
+TEST(DebugArchiveRestore) {
+  DebugLocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  SetDebugEventListener(isolate, DebugArchiveRestoreEventListener);
+
+  v8::Local<v8::Context> context = env.context();
+
+  v8::Local<v8::Function> start = CompileFunction(isolate,
+                                                  "function start() {\n"
+                                                  "  debugger;\n"
+                                                  "  return true;\n"
+                                                  "}\n",
+                                                  "start");
+
+  start->Call(context, env->Global(), 0, nullptr).ToLocalChecked();
+
+  CHECK_EQ(archive_restore_breakpoint_count, 2);
+
+  // Get rid of the debug event listener.
+  SetDebugEventListener(isolate, nullptr);
+  CheckDebuggerUnloaded();
+}
 
 static void DebugEventExpectNoException(
     const v8::Debug::EventDetails& event_details) {
