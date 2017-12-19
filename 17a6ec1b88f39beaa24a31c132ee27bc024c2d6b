@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e07ee1e_af31f8ca",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-12-19T21:43:45Z",
+      "side": 0,
+      "message": "I think there are a few places where we use use_trap_handler(). Should the change rather be in the impl of use_trap_handler()?",
+      "revId": "17a6ec1b88f39beaa24a31c132ee27bc024c2d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
