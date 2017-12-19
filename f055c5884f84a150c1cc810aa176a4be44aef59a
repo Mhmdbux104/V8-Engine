@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a0fb192_d2f52a87",
+        "filename": "ChangeLog",
+        "patchSetId": 1
+      },
+      "lineNbr": 21411,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-19T12:28:38Z",
+      "side": 1,
+      "message": "The file is used every now and then. E.g. here. I counted 5 usages by quickly browsing through the file.",
+      "range": {
+        "startLine": 21411,
+        "startChar": 8,
+        "endLine": 21411,
+        "endChar": 72
+      },
+      "revId": "f055c5884f84a150c1cc810aa176a4be44aef59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
