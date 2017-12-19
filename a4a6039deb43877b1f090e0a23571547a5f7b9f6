@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9704090e_cb3aa2d3",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-12-19T20:06:18Z",
+      "side": 1,
+      "message": "I don\u0027t think so. We have places that assume that the number of bits fits into an int.",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "a4a6039deb43877b1f090e0a23571547a5f7b9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d14b3b4_b35e5a4a",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-12-19T20:06:18Z",
+      "side": 1,
+      "message": "per CL description: no, we don\u0027t.",
+      "range": {
+        "startLine": 28,
+        "startChar": 52,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "a4a6039deb43877b1f090e0a23571547a5f7b9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
