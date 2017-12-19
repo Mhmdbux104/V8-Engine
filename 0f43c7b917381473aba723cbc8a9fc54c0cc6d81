@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "83076d15_df68d1ba",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-19T15:35:13Z",
+      "side": 1,
+      "message": "My understanding is that TSAN never uses this region, so mmapping here keeps us from interfering with its metadata.",
+      "parentUuid": "ceeec101_1504964d",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 29
+      },
+      "revId": "0f43c7b917381473aba723cbc8a9fc54c0cc6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bda28a5b_997bc4f5",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
