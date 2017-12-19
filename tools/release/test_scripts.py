@@ -901,8 +901,6 @@ Performance and stability improvements on all platforms."""
 
 Log text 1 (issue 321).
 
-Performance and stability improvements on all platforms.
-
 TBR=reviewer@chromium.org"""
 
     def ResetChangeLog():
@@ -933,8 +931,6 @@ TBR=reviewer@chromium.org"""
 """1999-07-31: Version 3.22.5
 
         Log text 1 (issue 321).
-
-        Performance and stability improvements on all platforms.
 
 
 1999-04-05: Version 3.22.4
