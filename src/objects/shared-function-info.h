@@ -339,8 +339,8 @@ class SharedFunctionInfo : public HeapObject {
 
   // [source code]: Source code for the function.
   bool HasSourceCode() const;
-  Handle<Object> GetSourceCode();
-  Handle<Object> GetSourceCodeHarmony();
+  static Handle<Object> GetSourceCode(Handle<SharedFunctionInfo> s);
+  static Handle<Object> GetSourceCodeHarmony(Handle<SharedFunctionInfo> s);
 
   // Tells whether this function should be subject to debugging.
   inline bool IsSubjectToDebugging();
