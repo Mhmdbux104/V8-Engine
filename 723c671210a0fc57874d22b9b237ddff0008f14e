@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f645484_3e9d8a2d",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-12-19T19:07:45Z",
+      "side": 1,
+      "message": "\"git cl format\" splits this into two lines, not my will :)",
+      "range": {
+        "startLine": 98,
+        "startChar": 14,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "723c671210a0fc57874d22b9b237ddff0008f14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
