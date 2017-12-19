@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6330939a_87dcb731",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-12-19T08:28:35Z",
+      "side": 1,
+      "message": "One more question here: If TSAN manages to mmap this region, our hint should be ignored, right? Why is this needed then?",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 29
+      },
+      "revId": "0f43c7b917381473aba723cbc8a9fc54c0cc6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bda28a5b_997bc4f5",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
