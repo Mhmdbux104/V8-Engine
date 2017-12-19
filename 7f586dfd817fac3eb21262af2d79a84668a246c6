@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "fea690d2_f478ffcf",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-19T21:43:49Z",
+      "side": 1,
+      "message": "Do we need to add this in this cl? You are also changing the semantics of that call.",
+      "parentUuid": "8d3c4e03_04b12dfd",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 59
+      },
+      "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd870667_0d59d016",
+        "filename": "src/allocation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-19T21:43:49Z",
+      "side": 1,
+      "message": "Would it make sense to cache the page allocator? It will never change throughout the execution.",
+      "range": {
+        "startLine": 47,
+        "startChar": 52,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ed0967a_ae790336",
         "filename": "src/base/DEPS",
         "patchSetId": 9
@@ -41,6 +88,53 @@
         "startChar": 0,
         "endLine": 4,
         "endChar": 27
+      },
+      "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29f3658_b03034e7",
+        "filename": "src/base/DEPS",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-19T21:43:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ed0967a_ae790336",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "974a1e1d_fed83a8f",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-19T21:43:49Z",
+      "side": 1,
+      "message": "alphabetic order.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 19
       },
       "revId": "7f586dfd817fac3eb21262af2d79a84668a246c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
