@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6616e22_e6289c72",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-19T23:41:10Z",
+      "side": 1,
+      "message": "Need to check for NaN as well, the result should be 0 in that case.",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bab3891_399eaac3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-19T23:41:10Z",
+      "side": 1,
+      "message": "Looks like CHECK_PROTOTYPE_OPCODE already does this?",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1432caa_b56b8475",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-19T23:41:10Z",
+      "side": 1,
+      "message": "This instruction can\u0027t trap, probably better to just remove `trap` param.",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7777818_a9ff793e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-19T23:41:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to handle NaN properly (should return 0).",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82172956_2f888a84",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-19T23:41:10Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebcc9339_7a85542d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-19T23:41:10Z",
+      "side": 1,
+      "message": "result can\u0027t be NaN, so can\u0027t produce non-determinism.",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
