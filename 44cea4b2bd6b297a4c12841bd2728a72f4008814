@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "640adea3_12ce7a9a",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-19T19:50:03Z",
+      "side": 1,
+      "message": "I wonder whether we should just use the same underlying mechanism as side-effect free debug-evaluate. I.e. just do a ToString, wrapped in a NoSideEffectScope. That pretty much guarantees to not cause any side-effects, with a few false positives that is probably fine for this use case.",
+      "range": {
+        "startLine": 342,
+        "startChar": 23,
+        "endLine": 342,
+        "endChar": 44
+      },
+      "revId": "44cea4b2bd6b297a4c12841bd2728a72f4008814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcf74960_04e29bf0",
         "filename": "src/objects.cc",
         "patchSetId": 2
