@@ -22,6 +22,30 @@
       "revId": "3b1bf6d9d1a5733eafc96cdad0567d3fcf9a30b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbbe0f87_a825073d",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-12-19T09:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b84804_55304b86",
+      "range": {
+        "startLine": 710,
+        "startChar": 29,
+        "endLine": 710,
+        "endChar": 62
+      },
+      "revId": "3b1bf6d9d1a5733eafc96cdad0567d3fcf9a30b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
