@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8a2b4fb6_643141e6",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-19T19:59:56Z",
+      "side": 1,
+      "message": "You know, now that I think about this, we could also make this a \"compile flag\". We could at build time of the builtins decide whether to only compile slow path. The test binary then would ship with the builtin generators, and we could swap out normal versions of the builtins with the slow-path builtins.\n\nJust food for thought. That might avoid potential performance issues if this flag is a runtime flag.",
+      "range": {
+        "startLine": 758,
+        "startChar": 17,
+        "endLine": 758,
+        "endChar": 41
+      },
+      "revId": "fa7a72714bc94adc362e8a3441ee5b3bd5084f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e49189f_77818cfb",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 1
@@ -87,6 +110,29 @@
         "startChar": 2,
         "endLine": 322,
         "endChar": 16
+      },
+      "revId": "fa7a72714bc94adc362e8a3441ee5b3bd5084f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23083c7_dbd555b6",
+        "filename": "test/fuzzer/regexp-builtins/mjsunit.js.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-19T19:59:56Z",
+      "side": 1,
+      "message": "Can we generate this via js2c at build time? :P",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 37
       },
       "revId": "fa7a72714bc94adc362e8a3441ee5b3bd5084f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
