@@ -1013,6 +1013,76 @@ TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kNotTypedArray);
 }
 
+// ES %TypedArray%.prototype.SubArray
+TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+  CodeStubArguments args(
+      this, ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount)));
+
+  // 1. Let O be the this value.
+  // 3. If O does not have a [[TypedArrayName]] internal slot, throw a TypeError
+  // exception.
+  TNode<Object> receiver = args.GetReceiver();
+  ThrowIfNotInstanceType(context, receiver, JS_TYPED_ARRAY_TYPE,
+                         "%TypedArray%.prototype.subarray");
+
+  TNode<JSTypedArray> source = CAST(receiver);
+
+  // 5. Let buffer be O.[[ViewedArrayBuffer]].
+  TNode<JSArrayBuffer> buffer = TypedArrayGetBuffer(context, source);
+  // 6. Let srcLength be O.[[ArrayLength]].
+  TNode<Smi> source_length =
+      CAST(LoadObjectField(source, JSTypedArray::kLengthOffset));
+
+  // 7. Let relativeBegin be ? ToInteger(begin).
+  TNode<Object> begin = args.GetOptionalArgumentValue(0, SmiConstant(0));
+  TNode<Number> begin_num = ToInteger(context, begin, kTruncateMinusZero);
+  CSA_ASSERT(this, IsNumberNormalized(begin_num));
+  // 8. If relativeBegin < 0, let beginIndex be max((srcLength + relativeBegin),
+  // 0); else let beginIndex be min(relativeBegin, srcLength).
+  TNode<Smi> begin_index = RelativeIndex(begin_num, source_length);
+
+  // 9. If end is undefined, let relativeEnd be srcLength; else, let relativeEnd
+  // be ? ToInteger(end).
+  Label end_undefined(this), end_done(this);
+  TVARIABLE(Number, end_num);
+  TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
+  GotoIf(WordEqual(end, UndefinedConstant()), &end_undefined);
+  end_num = ToInteger(context, end, kTruncateMinusZero);
+  CSA_ASSERT(this, IsNumberNormalized(end_num));
+  Goto(&end_done);
+  BIND(&end_undefined);
+  end_num = source_length;
+  Goto(&end_done);
+  BIND(&end_done);
+  // 10. If relativeEnd < 0, let endIndex be max((srcLength + relativeEnd), 0);
+  // else let endIndex be min(relativeEnd, srcLength).
+  TNode<Smi> end_index = RelativeIndex(end_num, source_length);
+
+  // 11. Let newLength be max(endIndex - beginIndex, 0).
+  TNode<Smi> new_length =
+      SmiMax(SmiSub(end_index, begin_index), SmiConstant(0));
+
+  // 12. Let constructorName be the String value of O.[[TypedArrayName]].
+  // 13. Let elementSize be the Number value of the Element Size value specified
+  // in Table 52 for constructorName.
+  TNode<Word32T> element_kind = LoadElementsKind(source);
+  TNode<IntPtrT> element_size = GetTypedArrayElementSize(element_kind);
+
+  // 14. Let srcByteOffset be O.[[ByteOffset]].
+  TNode<Number> source_byte_offset =
+      CAST(LoadObjectField(source, JSTypedArray::kByteOffsetOffset));
+
+  // 15. Let beginByteOffset be srcByteOffset + beginIndex × elementSize.
+  TNode<Number> offset = SmiMul(begin_index, SmiFromWord(element_size));
+  TNode<Number> begin_byte_offset = CAST(NumberAdd(source_byte_offset, offset));
+
+  // 16. Let argumentsList be « buffer, beginByteOffset, newLength ».
+  // 17. Return ? TypedArraySpeciesCreate(O, argumentsList).
+  args.PopAndReturn(TypedArraySpeciesCreateByArrayBuffer(
+      context, source, buffer, begin_byte_offset, new_length));
+}
+
 // ES #sec-get-%typedarray%.prototype-@@tostringtag
 TF_BUILTIN(TypedArrayPrototypeToStringTag, TypedArrayBuiltinsAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);

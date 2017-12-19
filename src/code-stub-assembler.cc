@@ -581,6 +581,23 @@ TNode<Object> CodeStubAssembler::NumberMin(SloppyTNode<Object> a,
   return TNode<Object>::UncheckedCast(result.value());
 }
 
+TNode<Smi> CodeStubAssembler::RelativeIndex(SloppyTNode<Number> index,
+                                            SloppyTNode<Smi> length) {
+  TVARIABLE(Object, var_result);
+  Label relative_positive(this), relative_done(this);
+
+  GotoIfNumberGreaterThanOrEqual(index, SmiConstant(0), &relative_positive);
+  var_result = NumberMax(NumberAdd(length, index), NumberConstant(0));
+  Goto(&relative_done);
+
+  BIND(&relative_positive);
+  var_result = NumberMin(index, length);
+  Goto(&relative_done);
+
+  BIND(&relative_done);
+  return CAST(var_result);
+}
+
 Node* CodeStubAssembler::SmiMod(Node* a, Node* b) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
   Label return_result(this, &var_result),
@@ -10289,12 +10306,25 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
 }
 
 Node* CodeStubAssembler::TypedArraySpeciesCreateByLength(Node* context,
-                                                         Node* originalArray,
+                                                         Node* original_array,
                                                          Node* len) {
   // TODO(tebbi): Install a fast path as well, which avoids the runtime
   // call.
   return CallRuntime(Runtime::kTypedArraySpeciesCreateByLength, context,
-                     originalArray, len);
+                     original_array, len);
+}
+
+TNode<JSTypedArray> CodeStubAssembler::TypedArraySpeciesCreateByArrayBuffer(
+    SloppyTNode<Context> context, SloppyTNode<JSTypedArray> exemplar,
+    SloppyTNode<JSArrayBuffer> buffer, SloppyTNode<Number> byte_offset,
+    SloppyTNode<Smi> len) {
+  return CAST(CallRuntime(Runtime::kTypedArraySpeciesCreateByArrayBuffer,
+                          context, exemplar, buffer, byte_offset, len));
+}
+
+TNode<JSArrayBuffer> CodeStubAssembler::TypedArrayGetBuffer(
+    SloppyTNode<Context> context, SloppyTNode<Object> array) {
+  return CAST(CallRuntime(Runtime::kTypedArrayGetBuffer, context, array));
 }
 
 Node* CodeStubAssembler::IsDetachedBuffer(Node* buffer) {
