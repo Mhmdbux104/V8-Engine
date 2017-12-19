@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7a20b65_1634348e",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-19T12:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a717959e_01e3f278",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 68
+      },
+      "revId": "6ff65d659afbb490cbf90acd38bbea112dee7af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f06c4b1b_7ecb8842",
         "filename": "tools/testrunner/local/statusfile.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6ff65d659afbb490cbf90acd38bbea112dee7af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "896d0797_ec4b8e6a",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2017-12-19T12:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06c4b1b_7ecb8842",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "6ff65d659afbb490cbf90acd38bbea112dee7af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
