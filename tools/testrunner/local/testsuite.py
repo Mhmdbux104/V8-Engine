@@ -171,12 +171,6 @@ class TestSuite(object):
           break
     self.tests = filtered
 
-  def IsFailureOutput(self, testcase, output):
-    return output.exit_code != 0
-
-  def IsNegativeTest(self, testcase):
-    return False
-
   def HasUnexpectedOutput(self, test, output, ctx=None):
     if ctx and ctx.predictable:
       # Only check the exit code of the predictable_wrapper in
@@ -186,7 +180,7 @@ class TestSuite(object):
       # the status file (e.g. known bugs).
       return (
           output.exit_code != 0 and
-          not self.IsNegativeTest(test) and
+          not test.get_output_proc().is_negative() and
           statusfile.FAIL not in test.expected_outcomes
       )
     return (
