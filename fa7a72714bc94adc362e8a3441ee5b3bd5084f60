@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4f8f409c_a5e78be4",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-12-20T17:08:01Z",
+      "side": 1,
+      "message": "Yes, but then we\u0027ll get a problem called \"parasitic coverage\", as the same isolate object will be used for different inputs and the program will become stateful, which is bad for fuzzing :/\n\nThis is why in other fuzzers we still create isolate on each run + invoke the GC after each input: https://cs.chromium.org/chromium/src/v8/test/fuzzer/json.cc\n\nThat makes things even slower, but gives us more or less fair coverage feedback.\n\nThere was a doc with some ideas on that issue, but we haven\u0027t found anything better so far: https://docs.google.com/document/d/1ErcNAIbdzDKfC7Ztr9DZ8g0Nw1wTJG9JiOL0kFeyMxg/edit",
+      "parentUuid": "c414bf67_e9718d40",
+      "range": {
+        "startLine": 321,
+        "startChar": 2,
+        "endLine": 321,
+        "endChar": 16
+      },
+      "revId": "fa7a72714bc94adc362e8a3441ee5b3bd5084f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1250be8c_caca246e",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 1

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad21a2e6_a289efa8",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-12-20T17:08:01Z",
+      "side": 1,
+      "message": "Sorry for the dumb question, but why do we need this?",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 16
+      },
+      "revId": "4bf05fe05d34384bc415db33389dfeec0bac9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
