@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f13ba2bc_92e28042",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-20T12:22:50Z",
+      "side": 1,
+      "message": "Can we pull these out as variables rather than inlining into the parameters.",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "6008d7e27ff563a09d215270ee96dcb03fa8a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9ed4fc_4c382407",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-12-20T12:22:50Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 174,
+        "startChar": 7,
+        "endLine": 174,
+        "endChar": 13
+      },
+      "revId": "6008d7e27ff563a09d215270ee96dcb03fa8a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
