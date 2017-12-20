@@ -705,3 +705,29 @@ function js_div(a, b) { return (a / b) | 0; }
   test(0, 7);
   test(1, 3);
 })();
+
+(function TablesAreImmutable() {
+  let table = new WebAssembly.Table({initial:2, element:'anyfunc'});
+
+  let builder = new WasmModuleBuilder();
+  builder.addFunction('main', kSig_i_v)
+    .addBody([
+      kExprI32Const, 3
+    ]).exportAs('main');
+
+  let module = new WebAssembly.Module(builder.toBuffer());
+  let instance = new WebAssembly.Instance(module);
+  table.set(0, instance.exports.main);
+  try {
+    table.set(0, null);
+    assertUnreached();
+  } catch (e) {
+    assertTrue(e instanceof RangeError);
+  }
+  try {
+    table.set(0, instance.exports.main);
+    assertUnreached();
+  } catch (e) {
+    assertTrue(e instanceof RangeError);
+  }
+})();
