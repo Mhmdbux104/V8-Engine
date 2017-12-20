@@ -45,6 +45,30 @@
       "revId": "a4a6039deb43877b1f090e0a23571547a5f7b9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6032c97_a205e25a",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-12-20T14:14:07Z",
+      "side": 1,
+      "message": "Yes, I meant for the current object layout and way of allocating. Changed the comment now to be simpler.",
+      "parentUuid": "9704090e_cb3aa2d3",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "a4a6039deb43877b1f090e0a23571547a5f7b9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
