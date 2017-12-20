@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e70762d4_fc029668",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T12:24:42Z",
+      "side": 1,
+      "message": "please add a TODO to get rid of this. An error in parse exception should lead to _is_failure_output to return True. And if there are cases where this happens, they should get fixed. We should not need to store the _test_str. The resulting printing is completely silent. It sill vanish in the output on the bots and will never be taken into acount.",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 61
+      },
+      "revId": "9e08c7bdd3530340e708e635149288c504a3432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
