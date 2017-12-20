@@ -8,8 +8,10 @@
 #include "src/interpreter/bytecode-array-builder.h"
 
 #include "src/ast/ast-source-ranges.h"
+#include "src/base/optional.h"
 #include "src/interpreter/block-coverage-builder.h"
 #include "src/interpreter/bytecode-label.h"
+#include "src/interpreter/suspend-point-manager.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -106,8 +108,7 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
               BlockCoverageBuilder* block_coverage_builder, AstNode* node)
       : BreakableControlFlowBuilder(builder, block_coverage_builder, node),
         continue_labels_(builder->zone()),
-        generator_jump_table_location_(nullptr),
-        parent_generator_jump_table_(nullptr) {
+        suspend_point_block_(nullptr) {
     if (block_coverage_builder_ != nullptr) {
       set_needs_continuation_counter();
       block_coverage_body_slot_ =
@@ -118,8 +119,8 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   ~LoopBuilder();
 
   void LoopHeader();
-  void LoopHeaderInGenerator(BytecodeJumpTable** parent_generator_jump_table,
-                             int first_resume_id, int resume_count);
+  void LoopHeaderInGenerator(SuspendPointManager* suspend_point_manager,
+                             int suspend_count);
   void LoopBody();
   void JumpToHeader(int loop_depth);
   void BindContinueTarget();
@@ -138,12 +139,10 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   // jumps from checking the loop condition to the header for do-while loops.
   BytecodeLabels continue_labels_;
 
-  // While we're in the loop, we want to have a different jump table for
-  // generator switch statements. We restore it at the end of the loop.
-  // TODO(leszeks): Storing a pointer to the BytecodeGenerator's jump table
-  // field is ugly, figure out a better way to do this.
-  BytecodeJumpTable** generator_jump_table_location_;
-  BytecodeJumpTable* parent_generator_jump_table_;
+  // While we're in the loop, we maybe also be in a sub-block of suspend points.
+  // TODO(leszeks): Storing the suspend point block probably shouldn't be the
+  // responsibility of the loop builder.
+  std::unique_ptr<SuspendPointManager::SuspendPointBlock> suspend_point_block_;
 
   int block_coverage_body_slot_;
 };
