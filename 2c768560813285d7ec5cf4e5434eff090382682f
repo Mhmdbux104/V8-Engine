@@ -149,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "d68b39d9_e6661844",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-20T23:57:31Z",
+      "side": 1,
+      "message": "I like it this way better, thanks for fixing! It\u0027s a little weird that we\u0027re explicitly freeing in the case below because the GC would just collect it later, but makes sense as otherwise Detach from the wasm-js won\u0027t work the same way consistently.",
+      "parentUuid": "ef92d7d1_e72216be",
+      "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36fe46ca_33a0e79b",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 25
