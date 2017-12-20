@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aea2f5d0_1e1fb752",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-20T18:51:32Z",
+      "side": 1,
+      "message": "Right, there\u0027s a \u0027% args-\u003einput_string.size()\u0027 that got lost there :[ Nice catch!",
+      "parentUuid": "c3ad386a_df6456e5",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "4bf05fe05d34384bc415db33389dfeec0bac9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea606537_b1c25a4d",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2017-12-20T17:08:01Z",
       "side": 1,
       "message": "Sorry for the dumb question, but why do we need this?",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 16
+      },
+      "revId": "4bf05fe05d34384bc415db33389dfeec0bac9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9d3c07_c4f8b802",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-20T18:51:32Z",
+      "side": 1,
+      "message": "Answered in the other comment. It\u0027s for `assertEquals`.",
+      "parentUuid": "ad21a2e6_a289efa8",
       "range": {
         "startLine": 364,
         "startChar": 2,

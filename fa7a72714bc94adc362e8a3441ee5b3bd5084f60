@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "617cb807_c572031d",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-20T18:51:32Z",
+      "side": 1,
+      "message": "Quick reply to catch you in MTV time: I see. With the current design, we do need some `assertEquals` functionality, which is what CompileMjsunit gives us. We could cut down the overhead e.g. by stripping down down the Mjsunit code to just the relevant parts. I\u0027ll give the doc a closer look tomorrow.",
+      "parentUuid": "4f8f409c_a5e78be4",
+      "range": {
+        "startLine": 321,
+        "startChar": 2,
+        "endLine": 321,
+        "endChar": 16
+      },
+      "revId": "fa7a72714bc94adc362e8a3441ee5b3bd5084f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1250be8c_caca246e",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 1
