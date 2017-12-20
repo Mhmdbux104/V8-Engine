@@ -698,6 +698,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kCheckMaps:
       LowerCheckMaps(node, frame_state);
       break;
+    case IrOpcode::kMaskWithMapComparison:
+      result = LowerMaskWithMapComparison(node);
+      break;
     case IrOpcode::kCompareMaps:
       result = LowerCompareMaps(node);
       break;
@@ -1426,6 +1429,33 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
     __ Goto(&done);
     __ Bind(&done);
   }
+}
+
+Node* EffectControlLinearizer::MaskedBitForMap(Node* value_map, Handle<Map> map,
+                                               Node* zero) {
+  Node* map_constant = __ HeapConstant(map);
+  Node* diff = __ IntSub(value_map, map_constant);
+  Node* minus_diff = __ IntSub(zero, diff);
+  return __ WordOr(diff, minus_diff);
+}
+
+Node* EffectControlLinearizer::LowerMaskWithMapComparison(Node* node) {
+  Node* value = node->InputAt(0);
+  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+
+  ZoneHandleSet<Map> const& maps = MaskWithMapComparisonMapsOf(node->op());
+  size_t const map_count = maps.size();
+
+  Node* zero = __ IntPtrConstant(0);
+
+  Node* mask = MaskedBitForMap(value_map, maps[0], zero);
+  for (size_t i = 1; i < map_count; i++) {
+    mask = __ WordAnd(mask, MaskedBitForMap(value_map, maps[i], zero));
+  }
+
+  mask = __ WordSar(mask, __ IntPtrConstant(kPointerSize * 8 - 1));
+  mask = __ WordXor(mask, __ IntPtrConstant(-1));
+  return __ WordAnd(value, mask);
 }
 
 Node* EffectControlLinearizer::LowerCompareMaps(Node* node) {

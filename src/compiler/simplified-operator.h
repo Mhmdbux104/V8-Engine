@@ -262,6 +262,9 @@ MapsParameterInfo const& MapGuardMapsOf(Operator const*) WARN_UNUSED_RESULT;
 MapsParameterInfo const& CompareMapsParametersOf(Operator const*)
     WARN_UNUSED_RESULT;
 
+ZoneHandleSet<Map> const& MaskWithMapComparisonMapsOf(Operator const*)
+    WARN_UNUSED_RESULT;
+
 // A descriptor for growing elements backing stores.
 enum class GrowFastElementsMode : uint8_t {
   kDoubleElements,
@@ -542,6 +545,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* MaskIndexWithBound();
   const Operator* CompareMaps(ZoneHandleSet<Map>);
   const Operator* MapGuard(ZoneHandleSet<Map> maps);
+  const Operator* MaskWithMapComparison(ZoneHandleSet<Map> maps);
 
   const Operator* CheckHeapObject();
   const Operator* CheckInternalizedString();

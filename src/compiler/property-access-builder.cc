@@ -142,9 +142,18 @@ Node* PropertyAccessBuilder::BuildCheckHeapObject(Node* receiver, Node** effect,
   return receiver;
 }
 
+// static
+void PropertyAccessBuilder::HandleSetInit(
+    ZoneHandleSet<Map>* set, std::vector<Handle<Map>> const& receiver_maps,
+    Zone* zone) {
+  for (Handle<Map> map : receiver_maps) {
+    set->insert(map, zone);
+  }
+}
+
 void PropertyAccessBuilder::BuildCheckMaps(
     Node* receiver, Node** effect, Node* control,
-    std::vector<Handle<Map>> const& receiver_maps) {
+    ZoneHandleSet<Map> const& receiver_maps) {
   HeapObjectMatcher m(receiver);
   if (m.HasValue()) {
     Handle<Map> receiver_map(m.Value()->map(), isolate());
@@ -157,16 +166,14 @@ void PropertyAccessBuilder::BuildCheckMaps(
       }
     }
   }
-  ZoneHandleSet<Map> maps;
   CheckMapsFlags flags = CheckMapsFlag::kNone;
   for (Handle<Map> map : receiver_maps) {
-    maps.insert(map, graph()->zone());
     if (map->is_migration_target()) {
       flags |= CheckMapsFlag::kTryMigrateInstance;
     }
   }
-  *effect = graph()->NewNode(simplified()->CheckMaps(flags, maps), receiver,
-                             *effect, control);
+  *effect = graph()->NewNode(simplified()->CheckMaps(flags, receiver_maps),
+                             receiver, *effect, control);
 }
 
 Node* PropertyAccessBuilder::BuildCheckValue(Node* receiver, Node** effect,

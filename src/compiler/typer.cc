@@ -1995,6 +1995,10 @@ Type* Typer::Visitor::TypeCheckMaps(Node* node) {
   UNREACHABLE();
 }
 
+Type* Typer::Visitor::TypeMaskWithMapComparison(Node* node) {
+  return Operand(node, 0);
+}
+
 Type* Typer::Visitor::TypeCompareMaps(Node* node) { return Type::Boolean(); }
 
 Type* Typer::Visitor::TypeCheckNumber(Node* node) {

@@ -202,9 +202,13 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
       constructor = access_builder.BuildCheckValue(constructor, &effect,
                                                    control, receiver);
 
+      ZoneHandleSet<Map> receiver_maps;
+      PropertyAccessBuilder::HandleSetInit(
+          &receiver_maps, access_info.receiver_maps(), graph()->zone());
+
       // Monomorphic property access.
       access_builder.BuildCheckMaps(constructor, &effect, control,
-                                    access_info.receiver_maps());
+                                    receiver_maps);
 
       // Lower to OrdinaryHasInstance(C, O).
       NodeProperties::ReplaceValueInput(node, constructor, 0);
@@ -244,9 +248,12 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     constructor =
         access_builder.BuildCheckValue(constructor, &effect, control, receiver);
 
+    ZoneHandleSet<Map> receiver_maps;
+    PropertyAccessBuilder::HandleSetInit(
+        &receiver_maps, access_info.receiver_maps(), graph()->zone());
+
     // Monomorphic property access.
-    access_builder.BuildCheckMaps(constructor, &effect, control,
-                                  access_info.receiver_maps());
+    access_builder.BuildCheckMaps(constructor, &effect, control, receiver_maps);
 
     // Create a nested frame state inside the current method's most-recent frame
     // state that will ensure that deopts that happen after this point will not
@@ -741,6 +748,9 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
                                             &receiver, &effect, control) &&
         !access_builder.TryBuildNumberCheck(access_info.receiver_maps(),
                                             &receiver, &effect, control)) {
+      ZoneHandleSet<Map> receiver_maps;
+      PropertyAccessBuilder::HandleSetInit(
+          &receiver_maps, access_info.receiver_maps(), graph()->zone());
       if (HasNumberMaps(access_info.receiver_maps())) {
         // We need to also let Smi {receiver}s through in this case, so
         // we construct a diamond, guarded by the Sminess of the {receiver}
@@ -755,7 +765,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         Node* efalse = effect;
         {
           access_builder.BuildCheckMaps(receiver, &efalse, if_false,
-                                        access_info.receiver_maps());
+                                        receiver_maps);
         }
 
         control = graph()->NewNode(common()->Merge(2), if_true, if_false);
@@ -765,7 +775,11 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         receiver =
             access_builder.BuildCheckHeapObject(receiver, &effect, control);
         access_builder.BuildCheckMaps(receiver, &effect, control,
-                                      access_info.receiver_maps());
+                                      receiver_maps);
+
+        receiver = effect =
+            graph()->NewNode(simplified()->MaskWithMapComparison(receiver_maps),
+                             receiver, effect, control);
       }
     }
 
@@ -816,7 +830,9 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
       Node* this_control = fallthrough_control;
 
       // Perform map check on {receiver}.
-      MapHandles const& receiver_maps = access_info.receiver_maps();
+      ZoneHandleSet<Map> receiver_maps;
+      PropertyAccessBuilder::HandleSetInit(
+          &receiver_maps, access_info.receiver_maps(), graph()->zone());
       {
         // Whether to insert a dedicated MapGuard node into the
         // effect to be able to learn from the control flow.
@@ -836,13 +852,9 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
           insert_map_guard = false;
         } else {
           // Explicitly branch on the {receiver_maps}.
-          ZoneHandleSet<Map> maps;
-          for (Handle<Map> map : receiver_maps) {
-            maps.insert(map, graph()->zone());
-          }
           Node* check = this_effect =
-              graph()->NewNode(simplified()->CompareMaps(maps), receiver,
-                               this_effect, this_control);
+              graph()->NewNode(simplified()->CompareMaps(receiver_maps),
+                               receiver, this_effect, this_control);
           Node* branch =
               graph()->NewNode(common()->Branch(), check, this_control);
           fallthrough_control = graph()->NewNode(common()->IfFalse(), branch);
@@ -850,7 +862,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         }
 
         // The Number case requires special treatment to also deal with Smis.
-        if (HasNumberMaps(receiver_maps)) {
+        if (HasNumberMaps(access_info.receiver_maps())) {
           // Join this check with the "receiver is smi" check above.
           DCHECK_NOT_NULL(receiverissmi_effect);
           DCHECK_NOT_NULL(receiverissmi_control);
@@ -867,12 +879,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
         // Introduce a MapGuard to learn from this on the effect chain.
         if (insert_map_guard) {
-          ZoneHandleSet<Map> maps;
-          for (auto receiver_map : receiver_maps) {
-            maps.insert(receiver_map, graph()->zone());
-          }
-          this_effect = graph()->NewNode(simplified()->MapGuard(maps), receiver,
-                                         this_effect, this_control);
+          this_effect = graph()->NewNode(simplified()->MapGuard(receiver_maps),
+                                         receiver, this_effect, this_control);
         }
       }
 
@@ -1157,9 +1165,12 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
       effect = graph()->NewNode(common()->Checkpoint(), frame_state, effect,
                                 control);
 
+      ZoneHandleSet<Map> receiver_maps;
+      PropertyAccessBuilder::HandleSetInit(
+          &receiver_maps, access_info.receiver_maps(), graph()->zone());
+
       // Perform map check on the {receiver}.
-      access_builder.BuildCheckMaps(receiver, &effect, control,
-                                    access_info.receiver_maps());
+      access_builder.BuildCheckMaps(receiver, &effect, control, receiver_maps);
 
       // Access the actual element.
       ValueEffectControl continuation =
@@ -1201,7 +1212,10 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
         }
 
         // Perform map check(s) on {receiver}.
-        MapHandles const& receiver_maps = access_info.receiver_maps();
+        ZoneHandleSet<Map> receiver_maps;
+        PropertyAccessBuilder::HandleSetInit(
+            &receiver_maps, access_info.receiver_maps(), graph()->zone());
+
         if (j == access_infos.size() - 1) {
           // Last map check on the fallthrough control path, do a
           // conditional eager deoptimization exit here.
@@ -1210,21 +1224,17 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
           fallthrough_control = nullptr;
         } else {
           // Explicitly branch on the {receiver_maps}.
-          ZoneHandleSet<Map> maps;
-          for (Handle<Map> map : receiver_maps) {
-            maps.insert(map, graph()->zone());
-          }
           Node* check = this_effect =
-              graph()->NewNode(simplified()->CompareMaps(maps), receiver,
-                               this_effect, fallthrough_control);
+              graph()->NewNode(simplified()->CompareMaps(receiver_maps),
+                               receiver, this_effect, fallthrough_control);
           Node* branch =
               graph()->NewNode(common()->Branch(), check, fallthrough_control);
           fallthrough_control = graph()->NewNode(common()->IfFalse(), branch);
           this_control = graph()->NewNode(common()->IfTrue(), branch);
 
           // Introduce a MapGuard to learn from this on the effect chain.
-          this_effect = graph()->NewNode(simplified()->MapGuard(maps), receiver,
-                                         this_effect, this_control);
+          this_effect = graph()->NewNode(simplified()->MapGuard(receiver_maps),
+                                         receiver, this_effect, this_control);
         }
 
         // Access the actual element.
@@ -1998,10 +2008,12 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreDataPropertyInLiteral(
   Node* control = NodeProperties::GetControlInput(node);
 
   // Monomorphic property access.
+  ZoneHandleSet<Map> receiver_maps;
+  PropertyAccessBuilder::HandleSetInit(
+      &receiver_maps, access_info.receiver_maps(), graph()->zone());
   PropertyAccessBuilder access_builder(jsgraph(), dependencies());
   receiver = access_builder.BuildCheckHeapObject(receiver, &effect, control);
-  access_builder.BuildCheckMaps(receiver, &effect, control,
-                                access_info.receiver_maps());
+  access_builder.BuildCheckMaps(receiver, &effect, control, receiver_maps);
 
   // Ensure that {name} matches the cached name.
   Node* name = NodeProperties::GetValueInput(node, 1);

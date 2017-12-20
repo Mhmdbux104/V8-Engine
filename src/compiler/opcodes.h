@@ -399,6 +399,7 @@
   V(FindOrderedHashMapEntry)            \
   V(FindOrderedHashMapEntryForInt32Key) \
   V(MaskIndexWithBound)                 \
+  V(MaskWithMapComparison)              \
   V(RuntimeAbort)
 
 #define SIMPLIFIED_OP_LIST(V)                 \
