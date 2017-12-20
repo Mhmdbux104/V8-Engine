@@ -22,6 +22,30 @@
       "revId": "34659c17adedb5970deef4ba69d01e7fc9ec842c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd6cfef_71e7d1dd",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-20T21:26:37Z",
+      "side": 1,
+      "message": "Yes. There are now 8 Windows bots on LUCI pool, which is 2 more than we had on Buildbot.",
+      "parentUuid": "eadccc97_ea19d92a",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 7
+      },
+      "revId": "34659c17adedb5970deef4ba69d01e7fc9ec842c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
