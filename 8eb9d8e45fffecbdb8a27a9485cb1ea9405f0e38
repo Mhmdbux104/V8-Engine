@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f456e4ab_3fcc4b23",
+        "filename": "test/webkit/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T20:45:55Z",
+      "side": 1,
+      "message": "I think this existed only because we added copyright headers to the expectation files (which was probably a mistake anyways). If the inspector tests do not have any lines starting with #, we could move this to the general shared outproc.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "8eb9d8e45fffecbdb8a27a9485cb1ea9405f0e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
