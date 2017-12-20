@@ -157,6 +157,13 @@ class AccessorAssembler : public CodeStubAssembler {
                                 Label* if_smi_handler, Label* miss,
                                 ExitPoint* exit_point, ICMode ic_mode);
 
+  void HandleLoadCallbackProperty(const LoadICParameters* p, Node* holder,
+                                  Node* handler_word, ExitPoint* exit_point);
+
+  void HandleLoadAccessor(const LoadICParameters* p, Node* call_handler_info,
+                          Node* handler_word, Node* handler, Node* handler_kind,
+                          ExitPoint* exit_point);
+
   void HandleLoadField(Node* holder, Node* handler_word,
                        Variable* var_double_value, Label* rebox_double,
                        ExitPoint* exit_point);
