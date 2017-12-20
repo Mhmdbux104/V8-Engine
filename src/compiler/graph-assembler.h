@@ -36,6 +36,8 @@ namespace compiler {
   V(WordShl)                              \
   V(WordSar)                              \
   V(WordAnd)                              \
+  V(WordOr)                               \
+  V(WordXor)                              \
   V(Word32Or)                             \
   V(Word32And)                            \
   V(Word32Xor)                            \

@@ -9,7 +9,7 @@
 
 #include "src/handles.h"
 #include "src/objects/map.h"
-#include "src/zone/zone-containers.h"
+#include "src/zone/zone-handle-set.h"
 
 namespace v8 {
 namespace internal {
@@ -39,8 +39,12 @@ class PropertyAccessBuilder {
                            Node** effect, Node* control);
 
   Node* BuildCheckHeapObject(Node* receiver, Node** effect, Node* control);
+
+  static void HandleSetInit(ZoneHandleSet<Map>* set,
+                            std::vector<Handle<Map>> const& receiver_maps,
+                            Zone* zone);
   void BuildCheckMaps(Node* receiver, Node** effect, Node* control,
-                      std::vector<Handle<Map>> const& receiver_maps);
+                      ZoneHandleSet<Map> const& receiver_maps);
   Node* BuildCheckValue(Node* receiver, Node** effect, Node* control,
                         Handle<HeapObject> value);
 
