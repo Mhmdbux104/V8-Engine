@@ -73,6 +73,7 @@
 #include "src/trap-handler/trap-handler.h"
 #include "src/unicode-cache-inl.h"
 #include "src/utils-inl.h"
+#include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/zone/zone.h"
 
@@ -18944,7 +18945,16 @@ void JSArrayBuffer::FreeBackingStore() {
   using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
   const size_t length = allocation_length();
   const AllocationMode mode = allocation_mode();
-  FreeBackingStore(GetIsolate(), {allocation_base(), length, mode});
+  Isolate* isolate = GetIsolate();
+
+  // We're using has_guard_region as a proxy for is_wasm_buffer, which seems to
+  // have gone away.
+  if (has_guard_region()) {
+    DCHECK(!is_external());
+    isolate->wasm_engine()->memory_manager()->ReleaseAddressSpace(length);
+  }
+
+  FreeBackingStore(isolate, {allocation_base(), length, mode});
 
   // Zero out the backing store and allocation base to avoid dangling
   // pointers.

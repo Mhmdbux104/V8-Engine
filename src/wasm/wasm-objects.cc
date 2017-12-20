@@ -393,6 +393,7 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
     if (new_buffer.is_null() || old_size == 0) return new_buffer;
     Address new_mem_start = static_cast<Address>(new_buffer->backing_store());
     memcpy(new_mem_start, old_mem_start, old_size);
+    old_buffer->FreeBackingStore();
     return new_buffer;
   }
 }
