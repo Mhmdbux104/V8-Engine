@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d54c1a_51a73cfc",
+        "filename": "test/mkgrokdump/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T12:48:42Z",
+      "side": 1,
+      "message": "nit: Move this outside of outproc in the suite maybe.",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "67ea80ed6d6e1592aadfbea7b5f3439aeb8255f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
