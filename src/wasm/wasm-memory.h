@@ -22,8 +22,10 @@ Handle<JSArrayBuffer> SetupArrayBuffer(
     void* backing_store, size_t size, bool is_external,
     bool enable_guard_regions, SharedFlag shared = SharedFlag::kNotShared);
 
-void DetachMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer,
-                        bool free_memory);
+void RegisterMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer);
+void UnregisterMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer);
+
+void DetachMemoryBuffer(Handle<JSArrayBuffer> buffer, bool free_memory);
 
 }  // namespace wasm
 }  // namespace internal

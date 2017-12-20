@@ -109,13 +109,27 @@ Handle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
                           size, is_external, enable_guard_regions, shared);
 }
 
-void DetachMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer,
-                        bool free_memory) {
+void RegisterMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer) {
+  const bool is_external = buffer->is_external();
+  DCHECK(!buffer->is_neuterable());
+  if (!is_external) {
+    isolate->heap()->RegisterNewArrayBuffer(*buffer);
+  }
+}
+
+void UnregisterMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer) {
+  const bool is_external = buffer->is_external();
+  DCHECK(!buffer->is_neuterable());
+  if (!is_external) {
+    isolate->heap()->UnregisterArrayBuffer(*buffer);
+  }
+}
+
+void DetachMemoryBuffer(Handle<JSArrayBuffer> buffer, bool free_memory) {
   const bool is_external = buffer->is_external();
   DCHECK(!buffer->is_neuterable());
   if (!is_external) {
     buffer->set_is_external(true);
-    isolate->heap()->UnregisterArrayBuffer(*buffer);
     if (free_memory) {
       // We need to free the memory before neutering the buffer because
       // FreeBackingStore reads buffer->allocation_base(), which is nulled out
