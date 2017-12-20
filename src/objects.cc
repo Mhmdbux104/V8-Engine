@@ -13713,7 +13713,9 @@ Handle<Object> SharedFunctionInfo::GetSourceCodeHarmony(
   if (!shared->is_wrapped()) return source;
 
   IncrementalStringBuilder builder(isolate);
-  builder.AppendCString("function (");
+  builder.AppendCString("function ");
+  builder.AppendString(Handle<String>(shared->name(), isolate));
+  builder.AppendCString("(");
   Handle<FixedArray> args(Script::cast(shared->script())->wrapped_arguments());
   int argc = args->length();
   for (int i = 0; i < argc; i++) {
