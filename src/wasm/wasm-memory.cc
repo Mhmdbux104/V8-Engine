@@ -109,6 +109,14 @@ Handle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
                           size, is_external, enable_guard_regions, shared);
 }
 
+void UnregisterMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer) {
+  const bool is_external = buffer->is_external();
+  if (!is_external) {
+    buffer->set_is_external(true);
+    isolate->heap()->UnregisterArrayBuffer(*buffer);
+  }
+}
+
 void DetachMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer,
                         bool free_memory) {
   const bool is_external = buffer->is_external();
