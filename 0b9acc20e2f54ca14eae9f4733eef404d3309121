@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e95a887_686156d7",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-20T17:01:30Z",
+      "side": 1,
+      "message": "This is a big regression for V8 embedders that don\u0027t use GN.\nCan we make loading build_config optional again?",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 27
+      },
+      "revId": "0b9acc20e2f54ca14eae9f4733eef404d3309121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
