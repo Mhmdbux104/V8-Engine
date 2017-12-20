@@ -16,6 +16,24 @@
       "revId": "a8770ce25eefe3cb860e2693ba66a3bde7f32833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19207d10_52ad9a0d",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:08:07Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/837973/",
+      "parentUuid": "eab7dc59_e1cdf987",
+      "revId": "a8770ce25eefe3cb860e2693ba66a3bde7f32833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
