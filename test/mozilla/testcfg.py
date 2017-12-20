@@ -113,9 +113,6 @@ class TestCase(testcase.TestCase):
 
 
 class OutProc(outproc.OutProc):
-  def __init__(self):
-    pass
-
   def _is_failure_output(self, output):
     return (
       output.exit_code != 0 or
@@ -123,17 +120,12 @@ class OutProc(outproc.OutProc):
     )
 
 
-class DefaultOutProc(OutProc):
-  def _is_negative(self):
-    return False
-
-
 class NegativeOutProc(OutProc):
-  def _is_negative(self):
+  def is_negative(self):
     return True
 
 
-OutProc.DEFAULT = DefaultOutProc()
+OutProc.DEFAULT = OutProc()
 OutProc.NEGATIVE = NegativeOutProc()
 
 

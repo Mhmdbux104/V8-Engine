@@ -71,7 +71,7 @@ class TestCase(testcase.TestCase):
     source = self.get_source()
     self._source_files = self._parse_source_files(source)
     self._source_flags = self._parse_source_flags(source)
-    self._out_proc = OutProc(
+    self._outproc = OutProc(
         os.path.join(self.suite.root, self.path + '.out'),
         self._is_negative(),
         os.path.basename(self.path + '.js'))
@@ -106,7 +106,7 @@ class TestCase(testcase.TestCase):
     return os.path.join(self.suite.root, self.path + self._get_suffix())
 
   def get_output_proc(self):
-    return self._out_proc
+    return self._outproc
 
 
 class OutProc(outproc.OutProc):
@@ -152,9 +152,6 @@ class OutProc(outproc.OutProc):
       string.startswith("**") or
       string.startswith("ANDROID")
     )
-
-  def _is_negative(self):
-    return False
 
 
 def GetSuite(name, root):

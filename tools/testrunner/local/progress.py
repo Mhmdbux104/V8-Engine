@@ -57,7 +57,7 @@ class ProgressIndicator(object):
     pass
 
   def PrintFailureHeader(self, test):
-    if test.suite.IsNegativeTest(test):
+    if test.get_output_proc().is_negative():
       negative_marker = '[negative] '
     else:
       negative_marker = ''

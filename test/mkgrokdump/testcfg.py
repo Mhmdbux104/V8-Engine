@@ -67,9 +67,6 @@ class OutProc(outproc.OutProc):
       return True
     return False
 
-  def _is_negative(self):
-    return False
-
 
 def GetSuite(name, root):
   return TestSuite(name, root)
