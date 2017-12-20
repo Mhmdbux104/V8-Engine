@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021585af_9324a3b9",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T20:56:21Z",
+      "side": 1,
+      "message": "nit: There\u0027s a toplevel singleton in the outproc file called DEFAULT",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 27
+      },
+      "revId": "e522d107cb04bd082a17d2fa1ffc722a62c5e246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
