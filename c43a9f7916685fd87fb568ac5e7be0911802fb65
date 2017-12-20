@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e57b188b_c8174972",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-20T10:16:05Z",
+      "side": 1,
+      "message": "LazyNode sounds better. Renamed.",
+      "parentUuid": "cc63e1ea_58c33719",
+      "revId": "c43a9f7916685fd87fb568ac5e7be0911802fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54e279d2_7a5ddd02",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-19T18:25:20Z",
       "side": 1,
       "message": "Why did this work before?",
+      "revId": "c43a9f7916685fd87fb568ac5e7be0911802fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c6ef56_3d097de7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-12-20T10:16:05Z",
+      "side": 1,
+      "message": "For non-global load ICs the \"holder\" in case of a smi handler is always the receiver. This is different for LoadGlobalIC, when the receiver is a JSGlobalProxy but the holder is JSGlobalObject. This was handled in the LoadGlobalIC_TryHandlerCase() by inlining another copy of Smi handler handling code which gets proper holder.",
+      "parentUuid": "54e279d2_7a5ddd02",
       "revId": "c43a9f7916685fd87fb568ac5e7be0911802fb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
