@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c6fae47_4cbb4243",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6335,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-20T20:18:16Z",
+      "side": 1,
+      "message": "might be better to use v8::Locker and v8::Unlocker to actually perform thread switching.",
+      "range": {
+        "startLine": 6335,
+        "startChar": 7,
+        "endLine": 6335,
+        "endChar": 15
+      },
+      "revId": "fd51f388fab89eb5d74583d083a9eaf33f5130af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
