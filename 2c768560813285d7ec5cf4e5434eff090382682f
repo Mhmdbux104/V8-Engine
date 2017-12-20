@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9a7a36_870b0eae",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-20T19:29:43Z",
+      "side": 1,
+      "message": "I think the old_buffer needs to be neutered here as well as being unregistered from the tracker. Otherwise the old_buffer still points to the same backing store as the new_buffer, and leaks memory when the new_buffer no longer exists.",
+      "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
