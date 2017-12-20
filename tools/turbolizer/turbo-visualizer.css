@@ -97,6 +97,11 @@ div.scrollable {
     overflow-y: _croll; overflow-x: hidden;
 }
 
+g.turbonode:hover rect {
+  stroke: #000000;
+  stroke-width: 7px;
+}
+
 g.control rect { 
     fill: #EFCC00;
     stroke: #080808;
@@ -120,7 +125,7 @@ g.input rect {
 }
 
 g.selected rect {
-    fill: #FFFF33;
+    /* fill: #FFFF33; */
 }
 
 circle.bubbleStyle {
@@ -156,47 +161,18 @@ circle.halfFilledBubbleStyle:hover {
     stroke-width: 3px;
 }
 
-path.effect {
+path[adjacentToHover="true"] {
+    stroke-width: 10px;
+}
+
+path {
     fill: none;
     stroke: #080808;
     stroke-width: 4px;
     cursor: default;
 }
 
-path.effect:hover {
-    stroke-width: 6px;
-}
-
-path.control {
-    fill: none;
-    stroke: #080808;
-    stroke-width: 4px;
-    cursor: default;
-}
-
-path.control:hover {
-    stroke-width: 6px;
-}
-
-path.value {
-    fill: none;
-    stroke: #888888;
-    stroke-width: 4px;
-    cursor: default;
-}
-
-path.value:hover {
-    stroke-width: 6px;
-}
-
-path.frame-state {
-    fill: none;
-    stroke: #080808;
-    stroke-width: 4px;
-    cursor: default;
-}
-
-path.frame-state:hover{
+path:hover {
     stroke-width: 6px;
 }
 

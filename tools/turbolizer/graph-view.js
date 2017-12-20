@@ -706,6 +706,7 @@ class GraphView extends View {
       .on("mousedown", function(d){
         graph.pathMouseDown.call(graph, d3.select(this), d);
       })
+      .attr("adjacentToHover", "false");
 
     // Set the correct styles on all of the paths
     visibleEdges.classed('value', function(e) {
@@ -719,7 +720,7 @@ class GraphView extends View {
     }).attr('stroke-dasharray', function(e) {
       if (e.type == 'frame-state') return "10,10";
       return (e.type == 'effect') ? "5,5" : "";
-    });
+    })
 
     // remove old links
     visibleEdges.exit().remove();
@@ -740,7 +741,8 @@ class GraphView extends View {
     var newGs = graph.visibleNodes.enter()
       .append("g");
 
-    newGs.classed("control", function(n) { return n.isControl(); })
+    newGs.classed("turbonode", function(n) { return true; })
+      .classed("control", function(n) { return n.isControl(); })
       .classed("live", function(n) { return n.isLive(); })
       .classed("dead", function(n) { return !n.isLive(); })
       .classed("javascript", function(n) { return n.isJavaScript(); })
@@ -753,6 +755,20 @@ class GraphView extends View {
       })
       .on("mouseup", function(d){
         graph.nodeMouseUp.call(graph, d3.select(this), d);
+      })
+      .on('mouseover', function(d){
+        var nodeSelection = d3.select(this);
+        let node = graph.nodeMap[d.id];
+        let adjEdges = graph.visibleEdges.filter(e => { return e.target === node  || e.source === node; });
+        adjEdges.attr('adjacentToHover', "true");
+        graph.updateGraphVisibility();
+      })
+      .on('mouseout', function(d){
+        var nodeSelection = d3.select(this);
+        let node = graph.nodeMap[d.id];
+        let adjEdges = graph.visibleEdges.filter(e => { return e.target === node  || e.source === node; });
+        adjEdges.attr('adjacentToHover', "false");
+        graph.updateGraphVisibility();
       })
       .call(graph.drag);
 
