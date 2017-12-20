@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b91af6a6_c9dd92d7",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T23:04:16Z",
+      "side": 0,
+      "message": "The issue is that it was trying to do it in two places. And in-between it was mutating the length.",
+      "parentUuid": "49b061fc_06c67eb5",
+      "revId": "c293bc010b73ea079f28d97147a8c803bd225cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41fb0ab8_a998eea5",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 25
@@ -51,6 +69,24 @@
       "revId": "c293bc010b73ea079f28d97147a8c803bd225cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01d2bff_ae115b42",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T23:04:16Z",
+      "side": 0,
+      "message": "The spec is reasonably clear that the JS grow method detaches even for zero growth.\nThe spec is unclear around the opcode, but the current behavior is that it does not detach.",
+      "parentUuid": "41fb0ab8_a998eea5",
+      "revId": "c293bc010b73ea079f28d97147a8c803bd225cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

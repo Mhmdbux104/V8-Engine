@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ee5f1ac_9f2c62ff",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18999,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T23:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ecac3ef_ce5970c9",
+      "range": {
+        "startLine": 18999,
+        "startChar": 36,
+        "endLine": 18999,
+        "endChar": 51
+      },
+      "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78019762_32b2ed6c",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 25
@@ -45,6 +69,30 @@
       "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85c3ef3_209d7767",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T23:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78019762_32b2ed6c",
+      "range": {
+        "startLine": 399,
+        "startChar": 71,
+        "endLine": 399,
+        "endChar": 77
+      },
+      "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "ef92d7d1_e72216be",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T23:04:16Z",
+      "side": 1,
+      "message": "We had been neutering farther out in the js api. But actually, it\u0027s simpler to move it here, and then also in the path below.",
+      "parentUuid": "6fe69a2e_b70cf591",
+      "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36fe46ca_33a0e79b",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 25
@@ -103,6 +169,30 @@
       "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d16f3272_65827000",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T23:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36fe46ca_33a0e79b",
+      "range": {
+        "startLine": 410,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 14
+      },
+      "revId": "2c768560813285d7ec5cf4e5434eff090382682f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
