@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444251e8_5ab546db",
+        "filename": "src/allocation.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-20T08:36:56Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t really like the static variable here. The problem is that there is no class around these allocation methods. Do you see a nicer way around this? Otherwise, let\u0027s change it back to what you had before.",
+      "revId": "16a1f7a9d598d9c66181a84c08a6fb8ba66c89a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
