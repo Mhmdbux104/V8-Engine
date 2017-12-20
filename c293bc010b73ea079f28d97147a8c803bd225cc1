@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14ad960e_be7bd136",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-20T19:31:52Z",
+      "side": 0,
+      "message": "I think this was already not mutating the array buffer size. Basically, the code would grab the backing store information, destroy the old buffer and then create a new buffer and reuse the backing store. From the ArrayBufferTracker standpoint, this is all a new, immutable buffer, even though the backing store was the same.",
+      "revId": "c293bc010b73ea079f28d97147a8c803bd225cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fb0ab8_a998eea5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-20T19:31:52Z",
+      "side": 0,
+      "message": "Does this behavior still exist? Grow_memory(0) is supposed to be equivalent to current_memory, right?",
+      "revId": "c293bc010b73ea079f28d97147a8c803bd225cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
