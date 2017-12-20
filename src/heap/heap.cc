@@ -363,17 +363,6 @@ void Heap::SetGCState(HeapState state) {
   gc_state_ = state;
 }
 
-void Heap::ReportStatisticsBeforeGC() {
-#ifdef DEBUG
-  if (FLAG_heap_stats) {
-    new_space_->CollectStatistics();
-    ReportHeapStatistics("Before GC");
-    new_space_->ClearHistograms();
-  }
-#endif  // DEBUG
-}
-
-
 void Heap::PrintShortHeapStatistics() {
   if (!FLAG_trace_gc_verbose) return;
   PrintIsolate(isolate_, "Memory allocator,   used: %6" PRIuS
@@ -432,12 +421,6 @@ void Heap::PrintShortHeapStatistics() {
 }
 
 void Heap::ReportStatisticsAfterGC() {
-#if defined(DEBUG)
-  if (FLAG_heap_stats) {
-    new_space_->CollectStatistics();
-    ReportHeapStatistics("After GC");
-  }
-#endif  // DEBUG
   for (int i = 0; i < static_cast<int>(v8::Isolate::kUseCounterFeatureCount);
        ++i) {
     int count = deferred_counters_[i];
