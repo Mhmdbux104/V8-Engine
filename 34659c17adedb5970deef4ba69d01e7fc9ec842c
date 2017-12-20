@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eadccc97_ea19d92a",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T20:58:24Z",
+      "side": 1,
+      "message": "do we have enough windows capacity for this now?",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 7
+      },
+      "revId": "34659c17adedb5970deef4ba69d01e7fc9ec842c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
