@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2738e217_b7049e0e",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13717,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-20T21:42:37Z",
+      "side": 1,
+      "message": "Is it ever possible that `shared-\u003ename_should_print_as_anonymous()` returns true here? If so, we should handle that case too.\n\nIf not, add a DCHECK, I guess",
+      "revId": "2b882eca67dace77e6bf55115401a917c2cf6e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
