@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46947e56_54d925cd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-20T18:50:08Z",
+      "side": 1,
+      "message": "Good point. I overlooked that case. Fixing.",
+      "parentUuid": "c6616e22_e6289c72",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bab3891_399eaac3",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-19T23:41:10Z",
       "side": 1,
       "message": "Looks like CHECK_PROTOTYPE_OPCODE already does this?",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f65d01_828e561c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-20T18:50:08Z",
+      "side": 1,
+      "message": "Your right! Removing.",
+      "parentUuid": "6bab3891_399eaac3",
       "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "dad1947f_0b9ec69e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-20T18:50:08Z",
+      "side": 1,
+      "message": "I used this API because it is the common API for most execute methods in the interpreter. This allows (list) macros to be used to quickly implement a set of operations. However, since we don\u0027t yet have a numeric operation that throws, removing for now.",
+      "parentUuid": "f1432caa_b56b8475",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7777818_a9ff793e",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-12-19T23:41:10Z",
       "side": 1,
       "message": "This doesn\u0027t seem to handle NaN properly (should return 0).",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9baaeee0_6d50a8c7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-20T18:50:08Z",
+      "side": 1,
+      "message": "Correct. Same oversight as mentioned in wasm-compiler.cc.",
+      "parentUuid": "d7777818_a9ff793e",
       "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "db9815de_841460ca",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-20T18:50:08Z",
+      "side": 1,
+      "message": "You are right. removing.",
+      "parentUuid": "82172956_2f888a84",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebcc9339_7a85542d",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2017-12-19T23:41:10Z",
       "side": 1,
       "message": "result can\u0027t be NaN, so can\u0027t produce non-determinism.",
+      "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75178db_045cfc97",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-20T18:50:08Z",
+      "side": 1,
+      "message": "Ok. Good to know. I didn\u0027t know what the deal with nondeterminism was so I just copied the code to be safe. Removing.",
+      "parentUuid": "ebcc9339_7a85542d",
       "revId": "585e9bf37c6d04d159b140ddf3bb57352c725bb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
