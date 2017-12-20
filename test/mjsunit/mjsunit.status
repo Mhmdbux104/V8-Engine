@@ -724,6 +724,9 @@
   'math-*': [SKIP],
   'unicode-test': [SKIP],
   'whitespaces': [SKIP],
+  # TODO(gdeepti): Re-enable these tests after we catch SetProtection fails
+  'wasm/instance-memory-gc-stress': [SKIP],
+  'wasm/memory-instance-validation': [SKIP],
 }],  # variant == wasm_traps
 
 ['variant == wasm_traps and gc_stress == True', {
