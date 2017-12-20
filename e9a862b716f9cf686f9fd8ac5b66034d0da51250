@@ -16,6 +16,24 @@
       "revId": "e9a862b716f9cf686f9fd8ac5b66034d0da51250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed10ff6c_d99e0bba",
+        "filename": "test/mjsunit/wasm/shared-memory.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-20T01:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c51c47_b946ad6a",
+      "revId": "e9a862b716f9cf686f9fd8ac5b66034d0da51250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
