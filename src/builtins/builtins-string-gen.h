@@ -45,10 +45,6 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   Node* PointerToStringDataAtIndex(Node* const string_data, Node* const index,
                                    String::Encoding encoding);
 
-  // substr and slice have a common way of handling the {start} argument.
-  void ConvertAndBoundsCheckStartArgument(Node* context, Variable* var_start,
-                                          Node* start, Node* string_length);
-
   void GenerateStringEqual(Node* context, Node* left, Node* right);
   void GenerateStringRelationalComparison(Node* context, Node* left,
                                           Node* right, Operation op);
