@@ -600,8 +600,17 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
   size_t size = static_cast<size_t>(i::wasm::WasmModule::kPageSize) *
                 static_cast<size_t>(initial);
+#if V8_TARGET_ARCH_64_BIT && !defined(THREAD_SANITIZER) && \
+    !defined(LEAK_SANITIZER) && !defined(V8_USE_ADDRESS_SANITIZER)
+  // TODO(eholk): Enable sanitizers once we have back-pressure.
+  // Always turn on guard regions in 64-bit.
+  const bool enable_guard_regions = true;
+#else
+  const bool enable_guard_regions =
+      internal::trap_handler::IsTrapHandlerEnabled();
+#endif
   i::Handle<i::JSArrayBuffer> buffer = i::wasm::NewArrayBuffer(
-      i_isolate, size, internal::trap_handler::IsTrapHandlerEnabled(),
+      i_isolate, size, enable_guard_regions,
       is_shared_memory ? i::SharedFlag::kShared : i::SharedFlag::kNotShared);
   if (buffer.is_null()) {
     thrower.RangeError("could not allocate memory");
@@ -788,8 +797,11 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
                                              : "maximum memory size exceeded");
     return;
   }
+  // Unregister and re-register during grow.
+  i::wasm::UnregisterMemoryBuffer(i_isolate, old_buffer);
   int32_t ret = i::WasmMemoryObject::Grow(i_isolate, receiver,
                                           static_cast<uint32_t>(delta_size));
+  i::wasm::RegisterMemoryBuffer(i_isolate, old_buffer);
   if (ret == -1) {
     thrower.RangeError("Unable to grow instance memory.");
     return;
