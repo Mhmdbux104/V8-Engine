@@ -487,6 +487,36 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMaps(
 }
 
 // static
+Maybe<InstanceType> NodeProperties::InferInstanceType(Node* value,
+                                                      Node* effect) {
+  while (true) {
+    switch (effect->opcode()) {
+      case IrOpcode::kDead:
+        return Nothing<InstanceType>();
+      case IrOpcode::kCheckMaps: {
+        Node* object = NodeProperties::GetValueInput(effect, 0);
+        if (IsSame(value, object)) {
+          return CheckMapsParametersOf(effect->op())
+              .maps_info()
+              .instance_type();
+        }
+      }
+      case IrOpcode::kEffectPhi:
+      // Should we only do this if the control input is IrOpcode::kLoop?
+      // Should we check all the operands?
+      /* fallthrough */
+      case IrOpcode::kCheckpoint:
+        effect = NodeProperties::GetEffectInput(effect);
+        break;
+      default:
+        // TODO(caitp): Make this generic (currently only supports very limited
+        //              cases)
+        return Nothing<InstanceType>();
+    }
+  }
+}
+
+// static
 bool NodeProperties::NoObservableSideEffectBetween(Node* effect,
                                                    Node* dominator) {
   while (effect != dominator) {

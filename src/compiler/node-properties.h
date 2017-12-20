@@ -153,6 +153,10 @@ class V8_EXPORT_PRIVATE NodeProperties final {
   static InferReceiverMapsResult InferReceiverMaps(
       Node* receiver, Node* effect, ZoneHandleSet<Map>* maps_return);
 
+  // Walk up the {effect} chain to determine the instance type of a value.
+  // Can look through potentially side effecting nodes.
+  static Maybe<InstanceType> InferInstanceType(Node* value, Node* effect);
+
   // Walks up the {effect} chain to check that there's no observable side-effect
   // between the {effect} and it's {dominator}. Aborts the walk if there's join
   // in the effect chain.
