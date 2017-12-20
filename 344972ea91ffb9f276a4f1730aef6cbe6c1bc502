@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e155754_c0900d8b",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caa93971_11f946e9",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1067d26_e152c68f",
         "filename": "tools/parse-processor.html",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a368cc6_627a8cb1",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1067d26_e152c68f",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "762924ac_35580af1",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9037f22_407340c4",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "776022b6_aad38728",
         "filename": "tools/parse-processor.html",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ce3f66fd_c885aaf9",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "This works in any build, but I just noticed that the flags are outdated :).",
+      "parentUuid": "776022b6_aad38728",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a3f7152_9d97a94d",
         "filename": "tools/parse-processor.js",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91cd8be3_df2badfe",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "sticking to the metric kB.",
+      "parentUuid": "5a3f7152_9d97a94d",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "060664e7_653c2a55",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105c26b1_028ad1ea",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98ee54bb_f736deeb",
         "filename": "tools/parse-processor.js",
         "patchSetId": 3
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "cfe08b48_d3eaf252",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ee54bb_f736deeb",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dec70458_02fad2ef",
         "filename": "tools/parse-processor.js",
         "patchSetId": 3
@@ -141,6 +273,24 @@
       "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf971c9_e1c4e59a",
+        "filename": "tools/parse-processor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-12-20T12:04:03Z",
+      "side": 1,
+      "message": "ze funktion is gut!",
+      "parentUuid": "dec70458_02fad2ef",
+      "revId": "344972ea91ffb9f276a4f1730aef6cbe6c1bc502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
