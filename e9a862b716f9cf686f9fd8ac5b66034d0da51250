@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44c51c47_b946ad6a",
+        "filename": "test/mjsunit/wasm/shared-memory.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-12-20T00:56:06Z",
+      "side": 1,
+      "message": "TestAtomicOpWithSharedMemoryDefined",
+      "revId": "e9a862b716f9cf686f9fd8ac5b66034d0da51250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
