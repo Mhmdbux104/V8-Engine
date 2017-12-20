@@ -16,6 +16,24 @@
       "revId": "17a6ec1b88f39beaa24a31c132ee27bc024c2d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55de9458_4ee20ac7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-12-20T07:10:48Z",
+      "side": 0,
+      "message": "Eric suggested in the allocator rather than here offline.\nI don\u0027t want to turn on traps, just the guards.",
+      "parentUuid": "8e07ee1e_af31f8ca",
+      "revId": "17a6ec1b88f39beaa24a31c132ee27bc024c2d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
