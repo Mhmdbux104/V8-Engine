@@ -16,6 +16,24 @@
       "revId": "16a1f7a9d598d9c66181a84c08a6fb8ba66c89a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf2e1b3_b6b6f42d",
+        "filename": "src/allocation.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-20T15:44:52Z",
+      "side": 1,
+      "message": "I\u0027ve reworked this to use a LazyInstance of v8::PageAllocator* and an initializer struct that does this dance.",
+      "parentUuid": "444251e8_5ab546db",
+      "revId": "16a1f7a9d598d9c66181a84c08a6fb8ba66c89a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
