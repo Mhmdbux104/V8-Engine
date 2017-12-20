@@ -244,6 +244,11 @@ MapsParameterInfo const& MapGuardMapsOf(Operator const* op) {
   return OpParameter<MapsParameterInfo>(op);
 }
 
+ZoneHandleSet<Map> const& MaskWithMapComparisonMapsOf(Operator const* op) {
+  DCHECK_EQ(IrOpcode::kMaskWithMapComparison, op->opcode());
+  return OpParameter<ZoneHandleSet<Map>>(op);
+}
+
 size_t hash_value(CheckTaggedInputMode mode) {
   return static_cast<size_t>(mode);
 }
@@ -1170,6 +1175,15 @@ const Operator* SimplifiedOperatorBuilder::MapGuard(ZoneHandleSet<Map> maps) {
       "MapGuard",                                    // name
       1, 1, 1, 0, 1, 0,                              // counts
       MapsParameterInfo(maps));                      // parameter
+}
+
+const Operator* SimplifiedOperatorBuilder::MaskWithMapComparison(
+    ZoneHandleSet<Map> maps) {
+  return new (zone()) Operator1<ZoneHandleSet<Map>>(      // --
+      IrOpcode::kMaskWithMapComparison, Operator::kPure,  // opcode
+      "MaskWithMapComparison",                            // name
+      1, 1, 1, 1, 1, 0,                                   // counts
+      maps);                                              // parameter
 }
 
 const Operator* SimplifiedOperatorBuilder::CompareMaps(

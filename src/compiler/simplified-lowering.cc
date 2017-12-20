@@ -2893,6 +2893,10 @@ class RepresentationSelector {
         VisitInputs(node);
         return SetOutput(node, MachineRepresentation::kNone);
       }
+      case IrOpcode::kMaskWithMapComparison: {
+        VisitUnop(node, UseInfo::AnyTagged(), MachineRepresentation::kTagged);
+        return;
+      }
       case IrOpcode::kCompareMaps:
         return VisitUnop(node, UseInfo::AnyTagged(),
                          MachineRepresentation::kBit);
