@@ -24,6 +24,7 @@ namespace interpreter {
 class GlobalDeclarationsBuilder;
 class LoopBuilder;
 class BlockCoverageBuilder;
+class SuspendPointManager;
 class BytecodeJumpTable;
 
 class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
@@ -146,9 +147,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildNewLocalWithContext(Scope* scope);
 
   void BuildGeneratorPrologue();
-  void BuildSuspendPoint(int suspend_id);
+  void BuildSuspendPoint();
 
-  void BuildAwait(int suspend_id);
+  void BuildAwait();
 
   void BuildGetIterator(Expression* iterable, IteratorType hint);
   IteratorRecord BuildGetIteratorRecord(Expression* iterable,
@@ -200,8 +201,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // Visit the header/body of a loop iteration.
   void VisitIterationHeader(IterationStatement* stmt,
                             LoopBuilder* loop_builder);
-  void VisitIterationHeader(int first_suspend_id, int suspend_count,
-                            LoopBuilder* loop_builder);
+  void VisitIterationHeader(int suspend_count, LoopBuilder* loop_builder);
   void VisitIterationBody(IterationStatement* stmt, LoopBuilder* loop_builder);
 
   // Visit a statement and switch scopes, the context is in the accumulator.
@@ -308,6 +308,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   const AstStringConstants* ast_string_constants_;
   DeclarationScope* closure_scope_;
   Scope* current_scope_;
+  SuspendPointManager* suspend_point_manager_;
 
   FeedbackSlotCache* feedback_slot_cache_;
 
@@ -328,7 +329,6 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   Register incoming_new_target_or_generator_;
 
-  BytecodeJumpTable* generator_jump_table_;
   Register generator_state_;
   int loop_depth_;
 

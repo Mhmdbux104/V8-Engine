@@ -1114,6 +1114,7 @@
         'interpreter/interpreter-generator.h',
         'interpreter/interpreter-intrinsics.cc',
         'interpreter/interpreter-intrinsics.h',
+        'interpreter/suspend-point-manager.h',
         'isolate-inl.h',
         'isolate.cc',
         'isolate.h',
