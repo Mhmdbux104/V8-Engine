@@ -485,6 +485,12 @@ void WasmMemoryObject::SetupNewBufferWithSameBackingStore(
   Handle<JSArrayBuffer> new_buffer;
 
   constexpr bool is_external = false;
+  if (old_buffer->is_external()) {
+    // We are effectively internalizing an array buffer. As such, we will start
+    // tracking the address space associated with it again.
+    CHECK(isolate->wasm_engine()->memory_manager()->ReserveAddressSpace(
+        old_buffer->allocation_length()));
+  }
   new_buffer = wasm::SetupArrayBuffer(
       isolate, old_buffer->allocation_base(), old_buffer->allocation_length(),
       old_buffer->backing_store(), size * WasmModule::kPageSize, is_external,
