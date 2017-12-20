@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa65819f_381c1e05",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T09:14:22Z",
+      "side": 1,
+      "message": "At some point I think those raw calls to methods of output should go through the outproc API as well.",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 28
+      },
+      "revId": "034789e8851be89c82002ac5bae04316f762d278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d1d43b_563d3885",
+        "filename": "tools/testrunner/objects/outproc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T09:14:22Z",
+      "side": 1,
+      "message": "nit: parse sounds so general. How about get_outcome like before?",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "034789e8851be89c82002ac5bae04316f762d278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5080ac9a_c2c9c676",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-20T09:14:22Z",
+      "side": 1,
+      "message": "I was wondering to which degree several test cases could share the same output processor by default? Also there where we have state we could use singletons, e.g. one output processor for negative tests, one for positive tests, etc. Output processors that want a particular expectation file need to be unique.\n\nHowever, when sending the outproc classes to subprocesses, I don\u0027t see how that\u0027d work easily, so never mind for now. Just food for thoughts and probably premature optimization.",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 36
+      },
+      "revId": "034789e8851be89c82002ac5bae04316f762d278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
