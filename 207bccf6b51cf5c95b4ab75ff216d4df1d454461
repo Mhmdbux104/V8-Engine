@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc473d3a_42367451",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-21T15:16:13Z",
+      "side": 1,
+      "message": "Note on buildbot this was tied to 3 32-core machines. Those have also a special hack in compile.py to use more goma threads in parallel. Can we get the same bots back on luci? Then we\u0027d need some special dimension for those to not confuse them with the other bots.",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "207bccf6b51cf5c95b4ab75ff216d4df1d454461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ffc3394_18424d82",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-21T15:16:13Z",
+      "side": 1,
+      "message": "Did we have this experiment before?",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "207bccf6b51cf5c95b4ab75ff216d4df1d454461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
