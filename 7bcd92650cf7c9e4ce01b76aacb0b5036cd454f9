@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a66dc540_e82129f1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-12-21T20:44:05Z",
+      "side": 1,
+      "message": "Looks like using e.g. OneConstant() avoids a few `if` checks.",
+      "parentUuid": "0dc9fcfe_51bafa88",
+      "revId": "7bcd92650cf7c9e4ce01b76aacb0b5036cd454f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2be66732_6632c959",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
