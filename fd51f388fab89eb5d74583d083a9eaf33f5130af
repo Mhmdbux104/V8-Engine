@@ -46,6 +46,30 @@
       "revId": "fd51f388fab89eb5d74583d083a9eaf33f5130af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121bcf7d_45d7606c",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6335,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-12-21T11:41:58Z",
+      "side": 1,
+      "message": "We have tests in test/cctest/test-lockers.cc. I think the failure is simply due to wrong usage of the lockers API, but I haven\u0027t investigated.",
+      "parentUuid": "b3fbc93a_8953d5ea",
+      "range": {
+        "startLine": 6335,
+        "startChar": 7,
+        "endLine": 6335,
+        "endChar": 15
+      },
+      "revId": "fd51f388fab89eb5d74583d083a9eaf33f5130af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
