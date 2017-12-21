@@ -22,6 +22,30 @@
       "revId": "fd51f388fab89eb5d74583d083a9eaf33f5130af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fbc93a_8953d5ea",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6335,
+      "author": {
+        "id": 1256823
+      },
+      "writtenOn": "2017-12-21T02:03:01Z",
+      "side": 1,
+      "message": "So... I tried that (and of course that\u0027s what my original code does), but locking the test `Isolate` caused problems that seemed unrelated to the changes in this commit, such as\n\n# Fatal error in .././src/api.h, line 506\n# Debug check failed: blocks_.empty().\n\nI noticed that neither `v8::Locker` nor `v8::Unlocker` are used anywhere else in this test file, presumably because of these issues. It seemed simpler to test the key functions directly, though I am open to any other approach that works.",
+      "parentUuid": "7c6fae47_4cbb4243",
+      "range": {
+        "startLine": 6335,
+        "startChar": 7,
+        "endLine": 6335,
+        "endChar": 15
+      },
+      "revId": "fd51f388fab89eb5d74583d083a9eaf33f5130af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
