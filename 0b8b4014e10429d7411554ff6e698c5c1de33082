@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34e16257_2f97875e",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-21T19:35:19Z",
+      "side": 1,
+      "message": "Ups, sorry I didn\u0027t notice that the break here would require to keep track of the current_effect. In that case, just go with continue here instead of break and don\u0027t do the current_effect dance. I.e. just\n\n```\nNode* control \u003d GetControlInput(effect);\nif (control-\u003eopcode() !\u003d IrOpcode::kLoop) {\n  DCHECK_EQ(IrOpcode::kMerge, control-\u003eopcode());\n  return kNoReceiverMaps;\n}\n// Continue search for receiver map outside the loop. Since operations\n// inside the loop may change the map, the result is unreliable.\neffect \u003d GetEffectInput(effect, 0);\nresult \u003d kUnreliableReceiverMaps;\ncontinue;\n```",
+      "revId": "0b8b4014e10429d7411554ff6e698c5c1de33082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
