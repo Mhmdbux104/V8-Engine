@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38669be2_794bd54d",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-12-21T22:52:27Z",
+      "side": 1,
+      "message": "In the future, NewArrayBuffer will always try to allocate guard regions. The name of this parameter is changing to reflect that it will now mean the allocation should fail if it can\u0027t get guard regions, whereas require_guard_regions \u003d\u003d false implies that NewArrayBuffer may fall back on unguarded buffers.",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "08fb33aba79ab06a6143534227ba183cb6f35a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
