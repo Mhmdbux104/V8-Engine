@@ -22,6 +22,30 @@
       "revId": "bf1defc1ca3138f2d20f5d9ce21c421cddd0e3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5258a59e_5b566348",
+        "filename": "src/allocation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-21T18:10:14Z",
+      "side": 1,
+      "message": "I copied this from:\nhttps://cs.chromium.org/chromium/src/v8/src/elements-kind.cc?rcl\u003df5b1d1d4f29b238ca2f0a13bf3a7b7067854592d\u0026l\u003d68\n\nHowever, I can create a static instance of the default allocator (trivially constructible, stateless) and hide it in the initialization function.",
+      "parentUuid": "c87e7369_9b97ab6c",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "bf1defc1ca3138f2d20f5d9ce21c421cddd0e3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
