@@ -461,6 +461,14 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMaps(
         if (IsSame(receiver, effect)) receiver = GetValueInput(effect, 0);
         break;
       }
+      case IrOpcode::kEffectPhi: {
+        if (GetControlInput(effect)->opcode() == IrOpcode::kLoop) {
+          result = kUnreliableReceiverMaps;
+          effect = GetEffectInput(effect);
+          continue;
+        }
+        /* fallthrough */
+      }
       default: {
         DCHECK_EQ(1, effect->op()->EffectOutputCount());
         if (effect->op()->EffectInputCount() != 1) {
