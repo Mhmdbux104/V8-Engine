@@ -22,6 +22,30 @@
       "revId": "137af30c37b83060f157a4330289c0095cb603a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "995a841e_a1c79e13",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-21T13:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0cbd0e0_22e7da03",
+      "range": {
+        "startLine": 77,
+        "startChar": 33,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "137af30c37b83060f157a4330289c0095cb603a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
