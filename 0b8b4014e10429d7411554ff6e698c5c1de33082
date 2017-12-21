@@ -16,6 +16,24 @@
       "revId": "0b8b4014e10429d7411554ff6e698c5c1de33082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759ca720_0a494276",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-21T19:57:31Z",
+      "side": 1,
+      "message": "Ok, done (added the DCHECK, etc)",
+      "parentUuid": "34e16257_2f97875e",
+      "revId": "0b8b4014e10429d7411554ff6e698c5c1de33082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
