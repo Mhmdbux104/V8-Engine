@@ -1971,7 +1971,7 @@ bool Isolate::OptionalRescheduleException(bool is_bottom_call) {
     Address external_handler_address =
         thread_local_top()->try_catch_handler_address();
     JavaScriptFrameIterator it(this);
-    if (it.done() || (it.frame()->sp() > external_handler_address)) {
+    if (!it.done() && (it.frame()->sp() > external_handler_address)) {
       clear_exception = true;
     }
   }
