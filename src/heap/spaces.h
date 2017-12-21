@@ -2085,13 +2085,10 @@ class V8_EXPORT_PRIVATE PagedSpace
   // due to being too small to use for allocation.
   virtual size_t Waste() { return free_list_.wasted_bytes(); }
 
-  enum UpdateSkipList { UPDATE_SKIP_LIST, IGNORE_SKIP_LIST };
-
   // Allocate the requested number of bytes in the space if possible, return a
-  // failure object if not. Only use IGNORE_SKIP_LIST if the skip list is going
-  // to be manually updated later.
+  // failure object if not.
   MUST_USE_RESULT inline AllocationResult AllocateRawUnaligned(
-      int size_in_bytes, UpdateSkipList update_skip_list = UPDATE_SKIP_LIST);
+      int size_in_bytes);
 
   // Allocate the requested number of bytes in the space double aligned if
   // possible, return a failure object if not.
@@ -2308,6 +2305,30 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   // Used in cctest.
   friend class heap::HeapTester;
+};
+
+class CodeSpace : public PagedSpace {
+ public:
+  CodeSpace(Heap* heap, AllocationSpace id, Executability executable)
+      : PagedSpace(heap, id, executable) {}
+
+  enum UpdateSkipList { UPDATE_SKIP_LIST, IGNORE_SKIP_LIST };
+
+  // Allocate the requested number of bytes in the space if possible, return a
+  // failure object if not. Only use IGNORE_SKIP_LIST if the skip list is going
+  // to be manually updated later.
+  MUST_USE_RESULT inline AllocationResult AllocateRawUnaligned(
+      int size_in_bytes, UpdateSkipList update_skip_list = UPDATE_SKIP_LIST);
+
+ private:
+  // Slow path of AllocateRaw. This function is space-dependent. Returns false
+  // if there is not enough space and the caller has to retry after
+  // collecting garbage.
+  // MUST_USE_RESULT virtual bool SlowAllocateRaw(int size_in_bytes);
+
+  // Implementation of SlowAllocateRaw. Returns false if there is not enough
+  // space and the caller has to retry after collecting garbage.
+  // MUST_USE_RESULT bool RawSlowAllocateRaw(int size_in_bytes);
 };
 
 enum SemiSpaceId { kFromSpace = 0, kToSpace = 1 };

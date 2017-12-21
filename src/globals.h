@@ -476,6 +476,7 @@ class Descriptor;
 class DescriptorArray;
 class TransitionArray;
 class ExternalReference;
+class CodeSpace;
 class FixedArray;
 class FreeStoreAllocationPolicy;
 class FunctionTemplateInfo;

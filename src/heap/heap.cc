@@ -1448,8 +1448,8 @@ bool Heap::ReserveSpace(Reservation* reservations, std::vector<Address>* maps) {
         int num_maps = reserved_size / Map::kSize;
         for (int i = 0; i < num_maps; i++) {
           // The deserializer will update the skip list.
-          AllocationResult allocation = map_space()->AllocateRawUnaligned(
-              Map::kSize, PagedSpace::IGNORE_SKIP_LIST);
+          AllocationResult allocation =
+              map_space()->AllocateRawUnaligned(Map::kSize);
           HeapObject* free_space = nullptr;
           if (allocation.To(&free_space)) {
             // Mark with a free list node, in case we have a GC before
@@ -1478,10 +1478,12 @@ bool Heap::ReserveSpace(Reservation* reservations, std::vector<Address>* maps) {
                         static_cast<AllocationSpace>(space)));
           if (space == NEW_SPACE) {
             allocation = new_space()->AllocateRawUnaligned(size);
+          } else if (space == CODE_SPACE) {
+            allocation = code_space()->AllocateRawUnaligned(
+                size, CodeSpace::IGNORE_SKIP_LIST);
           } else {
             // The deserializer will update the skip list.
-            allocation = paged_space(space)->AllocateRawUnaligned(
-                size, PagedSpace::IGNORE_SKIP_LIST);
+            allocation = paged_space(space)->AllocateRawUnaligned(size);
           }
           HeapObject* free_space = nullptr;
           if (allocation.To(&free_space)) {
@@ -5596,7 +5598,8 @@ bool Heap::SetUp() {
       new OldSpace(this, OLD_SPACE, NOT_EXECUTABLE);
   if (!old_space_->SetUp()) return false;
 
-  space_[CODE_SPACE] = code_space_ = new OldSpace(this, CODE_SPACE, EXECUTABLE);
+  space_[CODE_SPACE] = code_space_ =
+      new CodeSpace(this, CODE_SPACE, EXECUTABLE);
   if (!code_space_->SetUp()) return false;
 
   space_[MAP_SPACE] = map_space_ = new MapSpace(this, MAP_SPACE);
@@ -6131,18 +6134,6 @@ PagedSpace* PagedSpaces::next() {
       return heap_->code_space();
     case MAP_SPACE:
       return heap_->map_space();
-    default:
-      return nullptr;
-  }
-}
-
-
-OldSpace* OldSpaces::next() {
-  switch (counter_++) {
-    case OLD_SPACE:
-      return heap_->old_space();
-    case CODE_SPACE:
-      return heap_->code_space();
     default:
       return nullptr;
   }
