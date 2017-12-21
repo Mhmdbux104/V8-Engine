@@ -389,6 +389,7 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMaps(
   }
   InferReceiverMapsResult result = kReliableReceiverMaps;
   while (true) {
+    Node* current_effect = effect;
     switch (effect->opcode()) {
       case IrOpcode::kMapGuard: {
         Node* const object = GetValueInput(effect, 0);
@@ -461,6 +462,17 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMaps(
         if (IsSame(receiver, effect)) receiver = GetValueInput(effect, 0);
         break;
       }
+      case IrOpcode::kEffectPhi: {
+        Node* control = GetControlInput(effect);
+        if (control->opcode() != IrOpcode::kLoop) return kNoReceiverMaps;
+
+        // Continue search for receiver map outside the loop. Since operations
+        // inside the loop may change the map, the result is unreliable.
+        effect = GetEffectInput(effect, 0);
+        // Stop walking the effect chain once we hit the definition of
+        result = kUnreliableReceiverMaps;
+        break;
+      }
       default: {
         DCHECK_EQ(1, effect->op()->EffectOutputCount());
         if (effect->op()->EffectInputCount() != 1) {
@@ -480,9 +492,11 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMaps(
     // the {receiver} along the {effect}s.
     if (IsSame(receiver, effect)) return kNoReceiverMaps;
 
-    // Continue with the next {effect}.
-    DCHECK_EQ(1, effect->op()->EffectInputCount());
-    effect = NodeProperties::GetEffectInput(effect);
+    if (current_effect == effect) {
+      // Continue with the next {effect}.
+      DCHECK_EQ(1, effect->op()->EffectInputCount());
+      effect = NodeProperties::GetEffectInput(effect);
+    }
   }
 }
 
