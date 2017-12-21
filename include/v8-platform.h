@@ -261,11 +261,20 @@ class Platform {
    * Embedder overrides of this function must NOT call back into V8.
    */
   virtual void OnCriticalMemoryPressure() {
-    // TODO(bbudge) Change this method by adding a failed_allocation_size
-    // parameter, and to return a bool. This will allow embedders to manage a
-    // reserve, rather than simply release it all on a failure.
+    // TODO(bbudge) Remove this when embedders override the following method.
     // See crbug.com/634547.
   }
+
+  /**
+   * Enables the embedder to respond in cases where V8 can't allocate large
+   * blocks of memory. The |length| parameter is the size of the failed
+   * allocation. Returns true if memory is now available. Returns false if no
+   * memory could be found. V8 retries failed allocations until it succeeds or
+   * this method returns false, in which case V8 exits with a fatal error.
+   *
+   * Embedder overrides of this function must NOT call back into V8.
+   */
+  virtual bool OnCriticalMemoryPressure(size_t length) { return false; }
 
   /**
    * Gets the number of threads that are used to execute background tasks. Is

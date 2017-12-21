@@ -127,6 +127,10 @@ V8_WARN_UNUSED_RESULT bool SetPermissions(void* address, size_t size,
 V8_EXPORT_PRIVATE
 V8_WARN_UNUSED_RESULT byte* AllocatePage(void* address, size_t* allocated);
 
+// Callback that may free reserved memory regions to allow allocations to
+// succeed. Returns |true| if allocation should retry, false otherwise.
+V8_EXPORT_PRIVATE bool OnCriticalMemoryPressure(size_t length);
+
 // Represents and controls an area of reserved memory.
 class V8_EXPORT_PRIVATE VirtualMemory {
  public:
