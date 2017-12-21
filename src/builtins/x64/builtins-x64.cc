@@ -887,7 +887,7 @@ static void AdvanceBytecodeOffset(MacroAssembler* masm, Register bytecode_array,
 //   o rsp: stack pointer (pointing to return address)
 //
 // The function builds an interpreter frame.  See InterpreterFrameConstants in
-// frames.h for its layout.
+// frame-constants.h for its layout.
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   ProfileEntryHookStub::MaybeCallEntryHook(masm);
 
