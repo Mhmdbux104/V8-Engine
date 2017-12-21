@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c87e7369_9b97ab6c",
+        "filename": "src/allocation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-12-21T12:12:35Z",
+      "side": 1,
+      "message": "Leak sanitizer may complain if we don\u0027t delete the memory. This may not be a real issue for this particular instance.",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "bf1defc1ca3138f2d20f5d9ce21c421cddd0e3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
