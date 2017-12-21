@@ -22,6 +22,99 @@
       "revId": "e522d107cb04bd082a17d2fa1ffc722a62c5e246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c726d80_70491bc0",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-21T00:30:52Z",
+      "side": 1,
+      "message": "This confused me as well, but this is a different instance because it is created from a derived class in this file instead of parent class in outproc module. Perhaps a different name... MOZILLA_DEFAULT and MOZILLA_NEGATIVE?",
+      "parentUuid": "021585af_9324a3b9",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 27
+      },
+      "revId": "e522d107cb04bd082a17d2fa1ffc722a62c5e246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74545512_d75d59fc",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-21T00:30:52Z",
+      "side": 1,
+      "message": "With suggestions below, this would become simply\n\n  test.output_proc.negative",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 50
+      },
+      "revId": "e522d107cb04bd082a17d2fa1ffc722a62c5e246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252c08ba_af44833d",
+        "filename": "tools/testrunner/objects/outproc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-21T00:30:52Z",
+      "side": 1,
+      "message": "IMHO this can become a property named \"negative\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "e522d107cb04bd082a17d2fa1ffc722a62c5e246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f4aa00_4b8f61b4",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-12-21T00:30:52Z",
+      "side": 1,
+      "message": "Similarly this can be a property called \"output_proc\"\nThe function get_source above would then become \"source\" property for consistency.",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 21
+      },
+      "revId": "e522d107cb04bd082a17d2fa1ffc722a62c5e246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
