@@ -10,13 +10,14 @@
 #include "src/handles.h"
 #include "src/isolate-inl.h"
 #include "src/string-search.h"
+#include "src/third_party/utf8-decoder/utf8-decoder.h"
 #include "src/unicode-inl.h"
 
 namespace v8 {
 namespace internal {
 
 namespace {  // anonymous namespace for DecodeURI helper functions
-bool IsReservedPredicate(uc16 c) {
+bool IsReservedPredicate(const uint8_t c) {
   switch (c) {
     case '#':
     case '$':
@@ -35,34 +36,6 @@ bool IsReservedPredicate(uc16 c) {
   }
 }
 
-bool IsReplacementCharacter(const uint8_t* octets, int length) {
-  // The replacement character is at codepoint U+FFFD in the Unicode Specials
-  // table. Its UTF-8 encoding is 0xEF 0xBF 0xBD.
-  if (length != 3 || octets[0] != 0xEF || octets[1] != 0xBF ||
-      octets[2] != 0xBD) {
-    return false;
-  }
-  return true;
-}
-
-bool DecodeOctets(const uint8_t* octets, int length,
-                  std::vector<uc16>* buffer) {
-  size_t cursor = 0;
-  uc32 value = unibrow::Utf8::ValueOf(octets, length, &cursor);
-  if (value == unibrow::Utf8::kBadChar &&
-      !IsReplacementCharacter(octets, length)) {
-    return false;
-  }
-
-  if (value <= static_cast<uc32>(unibrow::Utf16::kMaxNonSurrogateCharCode)) {
-    buffer->push_back(value);
-  } else {
-    buffer->push_back(unibrow::Utf16::LeadSurrogate(value));
-    buffer->push_back(unibrow::Utf16::TrailSurrogate(value));
-  }
-  return true;
-}
-
 int TwoDigitHex(uc16 character1, uc16 character2) {
   if (character1 > 'f') return -1;
   int high = HexValue(character1);
@@ -73,102 +46,193 @@ int TwoDigitHex(uc16 character1, uc16 character2) {
   return (high << 4) + low;
 }
 
-template <typename T>
-void AddToBuffer(uc16 decoded, String::FlatContent* uri_content, int index,
-                 bool is_uri, std::vector<T>* buffer) {
-  if (is_uri && IsReservedPredicate(decoded)) {
-    buffer->push_back('%');
-    uc16 first = uri_content->Get(index + 1);
-    uc16 second = uri_content->Get(index + 2);
-    DCHECK_GT(std::numeric_limits<T>::max(), first);
-    DCHECK_GT(std::numeric_limits<T>::max(), second);
+template <typename SourceChar, typename DestChar>
+static MaybeHandle<String> DecodeSlow(Isolate* isolate, Handle<String> uri,
+                                      bool is_uri, int length, bool two_byte) {
+  Handle<String> decoded_handle;
+  Address decoded;
 
-    buffer->push_back(first);
-    buffer->push_back(second);
+  if (two_byte) {
+    Handle<SeqTwoByteString> handle =
+        isolate->factory()->NewRawTwoByteString(length).ToHandleChecked();
+
+    decoded_handle = handle;
+    decoded = handle->GetCharsAddress();
   } else {
-    buffer->push_back(decoded);
+    Handle<SeqOneByteString> handle =
+        isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
+
+    decoded_handle = handle;
+    decoded = handle->GetCharsAddress();
   }
+
+  DisallowHeapAllocation no_allocation;
+  Vector<const SourceChar> content = uri->GetCharVector<SourceChar>();
+  AllowHeapAllocation allocate_error_and_return;
+
+  const SourceChar* const end = content.end();
+
+  // The current octet that we are decoding.
+  const SourceChar* k = std::find(content.begin(), end, '%');
+
+  // The position of the first octet in this series.
+  const SourceChar* start_of_octets = k;
+
+  // The position of the first character after the last decoded octet.
+  // Everything from this point on (up to the start of the next octet sequence)
+  // will need to be copied to the insertion point if a new octet series is
+  // encountered.
+  const SourceChar* start_of_chars = content.begin();
+
+  // The current "insertion" pointer, where we move our decoded and normal
+  // characters.
+  DestChar* insertion = reinterpret_cast<DestChar*>(decoded);
+
+  // The current octet series' accumulating buffer.
+  uint32_t buffer = 0;
+
+  // The state of the decoding FSM.
+  Utf8DfaDecoder::State state = Utf8DfaDecoder::State::kAccept;
+
+  // Normally, we'd have to check for k < length - 2, but we've already
+  // done that check.
+  while (k < end) {
+    // The character at k is always a '%', guaranteed by the std::find.
+    // So, interpret the hex chars as a single value and decode.
+    int two_digits = TwoDigitHex(*(k + 1), *(k + 2));
+    Utf8DfaDecoder::Decode(two_digits, &state, &buffer);
+
+    switch (state) {
+      case Utf8DfaDecoder::State::kAccept:
+        // A full code point has been found!
+
+        // If this code point is a reserved char (decodeURI), don't decode it.
+        if (!is_uri || buffer > '@' || !IsReservedPredicate(buffer)) {
+          // We first need copy any normal characters over, after the last
+          // decoded octet series.
+          const size_t chars = start_of_octets - start_of_chars;
+          if (chars) {
+            CopyChars(insertion, start_of_chars, chars);
+            insertion += chars;
+          }
+
+          // Push either a single character, or a surrogate character.
+          if (buffer <=
+              static_cast<uc32>(unibrow::Utf16::kMaxNonSurrogateCharCode)) {
+            *insertion++ = buffer;
+          } else {
+            *insertion++ = unibrow::Utf16::LeadSurrogate(buffer);
+            *insertion++ = unibrow::Utf16::TrailSurrogate(buffer);
+          }
+
+          // Now, the first char after this octet is the next start_of_chars.
+          start_of_chars = k + 3;
+        }
+
+        // Find our next '%', after this sequence
+        k = start_of_octets = std::find(k + 3, end, '%');
+        buffer = 0;
+        break;
+
+      default:
+        // We're in the middle of a multi-octet series.
+        // Move to the next octet.
+        k += 3;
+
+        // If we've reached the end of the string, or the new position isn't a
+        // '%', we've encountered an invalid octet series.
+        if (k >= end || *k != '%') {
+          THROW_NEW_ERROR(isolate, NewURIError(), String);
+        }
+        break;
+
+      case Utf8DfaDecoder::State::kReject:
+        THROW_NEW_ERROR(isolate, NewURIError(), String);
+    }
+  }
+
+  // Finally, if there are any normal characters after the last decoded octets,
+  // we need to copy them over.
+  const size_t chars = end - start_of_chars;
+  if (chars) {
+    CopyChars(insertion, start_of_chars, chars);
+  }
+
+  return decoded_handle;
 }
 
-bool IntoTwoByte(int index, bool is_uri, int uri_length,
-                 String::FlatContent* uri_content, std::vector<uc16>* buffer) {
-  for (int k = index; k < uri_length; k++) {
-    uc16 code = uri_content->Get(k);
-    if (code == '%') {
-      int two_digits;
-      if (k + 2 >= uri_length ||
-          (two_digits = TwoDigitHex(uri_content->Get(k + 1),
-                                    uri_content->Get(k + 2))) < 0) {
-        return false;
+template <typename Char>
+static MaybeHandle<String> DecodePrivate(Isolate* isolate, Handle<String> uri,
+                                         bool is_uri, bool two_byte) {
+  int length;
+
+  // Let's determine the total decoded length of the URI.
+  {
+    DisallowHeapAllocation no_allocation;
+    Vector<const Char> content = uri->GetCharVector<Char>();
+    AllowHeapAllocation allocate_error_and_return;
+
+    length = content.length();
+
+    const Char* const end = content.end();
+
+    auto percent = std::find(content.begin(), end, '%');
+
+    // If there are no percents to decode, we can early return.
+    if (percent == end) {
+      return uri;
+    }
+
+    // Loop through the URI finding each octet. From the lead octet, we can
+    // determine the expected length of the decode (if the octets are valid).
+    while (percent < end - 2) {
+      int two_digits = TwoDigitHex(*(percent + 1), *(percent + 2));
+      if (two_digits == -1) {
+        THROW_NEW_ERROR(isolate, NewURIError(), String);
       }
-      k += 2;
-      uc16 decoded = static_cast<uc16>(two_digits);
-      if (decoded > unibrow::Utf8::kMaxOneByteChar) {
-        uint8_t octets[unibrow::Utf8::kMaxEncodedSize];
-        octets[0] = decoded;
 
-        int number_of_continuation_bytes = 0;
-        while ((decoded << ++number_of_continuation_bytes) & 0x80) {
-          if (number_of_continuation_bytes > 3 || k + 3 >= uri_length) {
-            return false;
-          }
-          if (uri_content->Get(++k) != '%' ||
-              (two_digits = TwoDigitHex(uri_content->Get(k + 1),
-                                        uri_content->Get(k + 2))) < 0) {
-            return false;
-          }
-          k += 2;
-          uc16 continuation_byte = static_cast<uc16>(two_digits);
-          octets[number_of_continuation_bytes] = continuation_byte;
-        }
+      if (!two_byte) {
+        two_byte = two_digits >= 0x80;
+      }
 
-        if (!DecodeOctets(octets, number_of_continuation_bytes, buffer)) {
-          return false;
-        }
+      if (is_uri && IsReservedPredicate(two_digits)) {
+        // reserved bytes don't get decoded
+      } else if ((two_digits & 0xC0) == 0x80) {
+        // Continuation byte
+        length -= 3;
+      } else if (two_digits < 0xF0) {
+        // Single octets, double octets, and triple octets all decode into a
+        // single char (either uint8_t or uc16)
+        length = length - 3 + 1;
       } else {
-        AddToBuffer(decoded, uri_content, k - 2, is_uri, buffer);
+        // Quadruple octets all decode into two uc16 chars.
+        length = length - 3 + 2;
       }
-    } else {
-      buffer->push_back(code);
+
+      percent = std::find(percent + 3, end, '%');
+    }
+
+    // '%' in the last 2 chars is an easily detectable early error,
+    // and it cleans up logic further down.
+    if (percent < end) {
+      THROW_NEW_ERROR(isolate, NewURIError(), String);
+    }
+
+    // If we "decoded" only reserved chars, we can early return.
+    if (length == content.length()) {
+      return uri;
+    } else if (length <= 0) {
+      // The length is non-positive because of missing or superfluous
+      // continuation bytes ("%F0", or "%80").
+      THROW_NEW_ERROR(isolate, NewURIError(), String);
     }
   }
-  return true;
-}
 
-bool IntoOneAndTwoByte(Handle<String> uri, bool is_uri,
-                       std::vector<uint8_t>* one_byte_buffer,
-                       std::vector<uc16>* two_byte_buffer) {
-  DisallowHeapAllocation no_gc;
-  String::FlatContent uri_content = uri->GetFlatContent();
-
-  int uri_length = uri->length();
-  for (int k = 0; k < uri_length; k++) {
-    uc16 code = uri_content.Get(k);
-    if (code == '%') {
-      int two_digits;
-      if (k + 2 >= uri_length ||
-          (two_digits = TwoDigitHex(uri_content.Get(k + 1),
-                                    uri_content.Get(k + 2))) < 0) {
-        return false;
-      }
-
-      uc16 decoded = static_cast<uc16>(two_digits);
-      if (decoded > unibrow::Utf8::kMaxOneByteChar) {
-        return IntoTwoByte(k, is_uri, uri_length, &uri_content,
-                           two_byte_buffer);
-      }
-
-      AddToBuffer(decoded, &uri_content, k, is_uri, one_byte_buffer);
-      k += 2;
-    } else {
-      if (code > unibrow::Utf8::kMaxOneByteChar) {
-        return IntoTwoByte(k, is_uri, uri_length, &uri_content,
-                           two_byte_buffer);
-      }
-      one_byte_buffer->push_back(code);
-    }
+  if (two_byte) {
+    return DecodeSlow<Char, uc16>(isolate, uri, is_uri, length, true);
+  } else {
+    return DecodeSlow<uint8_t, uint8_t>(isolate, uri, is_uri, length, false);
   }
-  return true;
 }
 
 }  // anonymous namespace
@@ -176,30 +240,9 @@ bool IntoOneAndTwoByte(Handle<String> uri, bool is_uri,
 MaybeHandle<String> Uri::Decode(Isolate* isolate, Handle<String> uri,
                                 bool is_uri) {
   uri = String::Flatten(uri);
-  std::vector<uint8_t> one_byte_buffer;
-  std::vector<uc16> two_byte_buffer;
-
-  if (!IntoOneAndTwoByte(uri, is_uri, &one_byte_buffer, &two_byte_buffer)) {
-    THROW_NEW_ERROR(isolate, NewURIError(), String);
-  }
-
-  if (two_byte_buffer.empty()) {
-    return isolate->factory()->NewStringFromOneByte(Vector<const uint8_t>(
-        one_byte_buffer.data(), static_cast<int>(one_byte_buffer.size())));
-  }
-
-  Handle<SeqTwoByteString> result;
-  int result_length =
-      static_cast<int>(one_byte_buffer.size() + two_byte_buffer.size());
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result, isolate->factory()->NewRawTwoByteString(result_length),
-      String);
-
-  CopyChars(result->GetChars(), one_byte_buffer.data(), one_byte_buffer.size());
-  CopyChars(result->GetChars() + one_byte_buffer.size(), two_byte_buffer.data(),
-            two_byte_buffer.size());
-
-  return result;
+  return uri->IsOneByteRepresentationUnderneath()
+             ? DecodePrivate<uint8_t>(isolate, uri, is_uri, false)
+             : DecodePrivate<uc16>(isolate, uri, is_uri, true);
 }
 
 namespace {  // anonymous namespace for EncodeURI helper functions
@@ -227,16 +270,16 @@ bool IsUnescapePredicateInUriComponent(uc16 c) {
 bool IsUriSeparator(uc16 c) {
   switch (c) {
     case '#':
-    case ':':
-    case ';':
-    case '/':
-    case '?':
     case '$':
     case '&':
     case '+':
     case ',':
-    case '@':
+    case '/':
+    case ':':
+    case ';':
     case '=':
+    case '?':
+    case '@':
       return true;
     default:
       return false;
@@ -491,7 +534,6 @@ static MaybeHandle<String> EscapePrivate(Isolate* isolate,
 }  // Anonymous namespace
 
 MaybeHandle<String> Uri::Escape(Isolate* isolate, Handle<String> string) {
-  Handle<String> result;
   string = String::Flatten(string);
   return string->IsOneByteRepresentationUnderneath()
              ? EscapePrivate<uint8_t>(isolate, string)
@@ -499,7 +541,6 @@ MaybeHandle<String> Uri::Escape(Isolate* isolate, Handle<String> string) {
 }
 
 MaybeHandle<String> Uri::Unescape(Isolate* isolate, Handle<String> string) {
-  Handle<String> result;
   string = String::Flatten(string);
   return string->IsOneByteRepresentationUnderneath()
              ? UnescapePrivate<uint8_t>(isolate, string)
