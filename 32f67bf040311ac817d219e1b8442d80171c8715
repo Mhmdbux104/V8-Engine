@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca19595e_f4e6ff80",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-21T10:30:22Z",
+      "side": 1,
+      "message": "Thanks - I think we should actually add this to all TFJ builtins. My idea is something like\n\n  if (Builtins::KindOf(...) \u003d\u003d Builtins::TFJ) PerformStackCheck\n\nin the TF_BUILTIN macro but perhaps there\u0027s a better way? But I\u0027m fine with landing this as a quick fix and solving the general issue separately.",
+      "revId": "32f67bf040311ac817d219e1b8442d80171c8715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f56afc_45f7e4e3",
+        "filename": "test/mjsunit/regress/regress-796427.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-21T10:30:22Z",
+      "side": 1,
+      "message": "For a faster test:\n\n  // Flags: --stack-size\u003d150",
+      "revId": "32f67bf040311ac817d219e1b8442d80171c8715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
