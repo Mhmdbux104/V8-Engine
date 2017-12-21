@@ -186,7 +186,7 @@ class TestSuite(object):
       # the status file (e.g. known bugs).
       return (
           output.exit_code != 0 and
-          not self.IsNegativeTest(test) and
+          not test.get_output_proc()._is_negative() and
           statusfile.FAIL not in test.expected_outcomes
       )
     return (
