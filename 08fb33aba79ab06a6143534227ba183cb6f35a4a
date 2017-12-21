@@ -22,6 +22,30 @@
       "revId": "08fb33aba79ab06a6143534227ba183cb6f35a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd77cf62_9fc4953d",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-21T23:22:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38669be2_794bd54d",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "08fb33aba79ab06a6143534227ba183cb6f35a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

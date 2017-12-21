@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57cc23b6_03042b7e",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8021,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-12-21T23:22:03Z",
+      "side": 1,
+      "message": "As I understand this, whenever an ArrayBuffer is unregistered from the tracker, the address space should be released. Could this just be collapsed into the UnregisterArrayBuffer method below? This is a side effect of the implementation, so I\u0027m not sure if it belongs in the Api.",
+      "revId": "3a3e960a64d5742bbd9d0f1601e898419e1fe86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
