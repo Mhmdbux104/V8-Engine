@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2076e75f_9df75b6a",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-21T18:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd1e84e_828edc66",
+      "revId": "5043e5941a32b189930da7c3c71e24267ef785c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41d95367_ae0e9aae",
         "filename": "src/compiler/node-properties.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5043e5941a32b189930da7c3c71e24267ef785c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ff7003_0bc2d063",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-12-21T18:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d95367_ae0e9aae",
+      "revId": "5043e5941a32b189930da7c3c71e24267ef785c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
