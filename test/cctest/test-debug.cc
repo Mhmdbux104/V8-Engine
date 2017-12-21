@@ -6303,6 +6303,129 @@ TEST(DebugBreakOffThreadTerminate) {
   CHECK(try_catch.HasTerminated());
 }
 
+class ArchiveRestoreThread : public v8::base::Thread {
+ public:
+  explicit ArchiveRestoreThread(v8::Isolate* isolate, int spawn_count)
+      : Thread(Options("ArchiveRestoreThread")),
+        isolate_(isolate),
+        spawn_count_(spawn_count) {}
+
+  virtual void Run() {
+    v8::Locker locker(isolate_);
+    isolate_->Enter();
+
+    if (spawn_count_ > 1) {
+      v8::Unlocker unlocker(isolate_);
+      ArchiveRestoreThread child(isolate_, spawn_count_ - 1);
+      child.Start();
+      child.Join();
+    }
+
+    isolate_->Exit();
+  }
+
+ private:
+  v8::Isolate* isolate_;
+  int spawn_count_;
+};
+
+static int archive_restore_breakpoint_count = 0;
+static int archive_restore_break_lines[] = {1, 2};
+static bool archive_restore_spawn_actual_threads = true;
+
+static void DebugArchiveRestoreEventListener(
+    const v8::Debug::EventDetails& event_details) {
+  v8::Isolate* isolate = event_details.GetIsolate();
+  auto stack_traces = v8::debug::StackTraceIterator::Create(isolate);
+  if (!stack_traces->Done() &&
+      event_details.GetEvent() == v8::DebugEvent::Break) {
+    v8::debug::Location location = stack_traces->GetSourceLocation();
+    v8::internal::Debug* debug =
+        reinterpret_cast<i::Isolate*>(isolate)->debug();
+
+    switch (archive_restore_breakpoint_count) {
+      case 0:
+        CHECK_EQ(location.GetLineNumber(), archive_restore_break_lines[0]);
+        // Attempt to stop on the next line after the first debugger
+        // statement. If debug->{Archive,Restore}Debug() improperly reset
+        // thread-local debug information, the debugger will fail to stop
+        // before the start function returns.
+        debug->PrepareStep(StepNext);
+        break;
+      case 1:
+        CHECK_EQ(location.GetLineNumber(), archive_restore_break_lines[1]);
+        break;
+      default:
+        CHECK(false);
+    }
+
+    // This test can run in two different modes, depending on this bool.
+    if (archive_restore_spawn_actual_threads) {
+      // Spawn a thread that spawns a thread that spawns a thread (and so
+      // on) so that the ThreadManager is forced to archive and restore
+      // the current thread, regardless of lazily_archived_thread_ logic.
+      v8::Locker locker(isolate);
+      v8::Unlocker unlocker(isolate);
+      ArchiveRestoreThread thread(isolate, 5);
+      thread.Start();
+      thread.Join();
+    } else {
+      // Another more direct but less realistic way of testing the
+      // Debug::{Archive,Restore}Debug methods:
+      char* storage = new char[debug->ArchiveSpacePerThread()];
+      debug->ArchiveDebug(storage);
+      debug->RestoreDebug(storage);
+      delete[] storage;
+    }
+
+    ++archive_restore_breakpoint_count;
+  }
+}
+
+TEST(DebugArchiveRestore) {
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  {
+    v8::Locker locker(isolate);
+    isolate->Enter();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(isolate);
+    v8::Context::Scope context_scope(context);
+    v8::internal::Debug* debug =
+        reinterpret_cast<i::Isolate*>(isolate)->debug();
+    CHECK(debug->Load());
+
+    SetDebugEventListener(isolate, DebugArchiveRestoreEventListener);
+
+    v8::Local<v8::Function> start = CompileFunction(isolate,
+                                                    "function start() {\n"
+                                                    "  debugger;\n"
+                                                    "  return true;\n"
+                                                    "}\n",
+                                                    "start");
+
+    // Run a version of this test that spawns actual threads, which forces
+    // the Debug::{Archive,Restore}Debug methods to be called indirectly.
+    archive_restore_breakpoint_count = 0;
+    archive_restore_spawn_actual_threads = true;
+    start->Call(context, context->Global(), 0, nullptr).ToLocalChecked();
+    CHECK_EQ(archive_restore_breakpoint_count, 2);
+
+    // Repeat the test without actually spawning threads, but calling the
+    // Debug::{Archive,Restore}Debug methods directly.
+    archive_restore_breakpoint_count = 0;
+    archive_restore_spawn_actual_threads = false;
+    start->Call(context, context->Global(), 0, nullptr).ToLocalChecked();
+    CHECK_EQ(archive_restore_breakpoint_count, 2);
+
+    // Get rid of the debug event listener.
+    SetDebugEventListener(isolate, nullptr);
+
+    isolate->Exit();
+  }
+  isolate->Dispose();
+}
 
 static void DebugEventExpectNoException(
     const v8::Debug::EventDetails& event_details) {
