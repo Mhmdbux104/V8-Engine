@@ -9,13 +9,12 @@
 
 #include "src/wasm/compilation-manager.h"
 #include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-memory.h"
 
 namespace v8 {
 namespace internal {
 
 namespace wasm {
-
-class CompilationManager;
 
 // The central data structure that represents an engine instance capable of
 // loading, instantiating, and executing WASM code.
@@ -28,9 +27,12 @@ class WasmEngine {
 
   WasmCodeManager* code_manager() const { return code_manager_.get(); }
 
+  MemoryManager* memory_manager() { return &memory_manager_; }
+
  private:
   CompilationManager compilation_manager_;
   std::unique_ptr<WasmCodeManager> code_manager_;
+  MemoryManager memory_manager_;
 };
 
 }  // namespace wasm
