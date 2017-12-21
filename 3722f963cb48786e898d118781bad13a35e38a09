@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f761d238_5e4132c2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-21T10:40:58Z",
+      "side": 1,
+      "message": "Nice, I like this!",
+      "revId": "3722f963cb48786e898d118781bad13a35e38a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2862b70_f1172ee2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-21T10:40:58Z",
+      "side": 1,
+      "message": "Maybe include the (numeric) opcode here (use {this-\u003eerrorf(pc, format, args...)}).",
+      "revId": "3722f963cb48786e898d118781bad13a35e38a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5972b559_39c7c130",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-21T10:40:58Z",
+      "side": 1,
+      "message": "Why not just putting this in the default case?",
+      "revId": "3722f963cb48786e898d118781bad13a35e38a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29656c3a_49c3314c",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-21T10:40:58Z",
+      "side": 1,
+      "message": "Would it be equivalent to compute the upper bound as:\nconstexpr float kUpperBound \u003d std::numeric_limits\u003cint\u003e::max();\n\nand then check for \"\u003c\u003d kUpperBound\" below (and similar for lower bound)?\n\nIf yes, think would make the code simpler and you wouldn\u0027t need the complex comments.",
+      "revId": "3722f963cb48786e898d118781bad13a35e38a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
