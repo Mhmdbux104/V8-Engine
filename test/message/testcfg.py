@@ -71,8 +71,10 @@ class TestCase(testcase.TestCase):
     source = self.get_source()
     self._source_files = self._parse_source_files(source)
     self._source_flags = self._parse_source_flags(source)
-    self._out_proc = OutProc(os.path.join(self.suite.root, self.path + '.out'),
-                             self._expected_fail())
+    self._outproc = OutProc(
+        os.path.join(self.suite.root, self.path + '.out'),
+        self._is_negative(),
+        os.path.basename(self.path + '.js'))
 
   def _parse_source_files(self, source):
     files = []
@@ -81,7 +83,7 @@ class TestCase(testcase.TestCase):
     files.append(os.path.join(self.suite.root, self.path + ".js"))
     return files
 
-  def _expected_fail(self):
+  def _is_negative(self):
     path = self.path
     while path:
       head, tail = os.path.split(path)
@@ -103,14 +105,18 @@ class TestCase(testcase.TestCase):
   def _get_source_path(self):
     return os.path.join(self.suite.root, self.path + self._get_suffix())
 
-  def get_output_proc(self):
-    return self._out_proc
+  @property
+  def output_proc(self):
+    return self._outproc
 
 
 class OutProc(outproc.OutProc):
-  def __init__(self, expected_path, expected_fail):
+  def __init__(self, expected_path, expected_fail, basename):
     self._expected_path = expected_path
     self._expected_fail = expected_fail
+    self._env = {
+      'basename': os.path.basename(basename),
+    }
 
   def _is_failure_output(self, output):
     fail = output.exit_code != 0
@@ -128,16 +134,9 @@ class OutProc(outproc.OutProc):
     actual_lines = [ s for s in raw_lines if not self._ignore_line(s) ]
     if len(expected_lines) != len(actual_lines):
       return True
-
-    basename = os.path.basename(self._expected_path)
-    # Change the extension.
-    jsfile = os.path.splitext(basename)[0] + '.js'
-    env = {
-      'basename': jsfile,
-    }
     for (expected, actual) in itertools.izip_longest(
         expected_lines, actual_lines, fillvalue=''):
-      pattern = re.escape(expected.rstrip() % env)
+      pattern = re.escape(expected.rstrip() % self._env)
       pattern = pattern.replace('\\*', '.*')
       pattern = pattern.replace('\\{NUMBER\\}', '\d+(?:\.\d*)?')
       pattern = '^%s$' % pattern
@@ -154,9 +153,6 @@ class OutProc(outproc.OutProc):
       string.startswith("**") or
       string.startswith("ANDROID")
     )
-
-  def _is_negative(self):
-    return False
 
 
 def GetSuite(name, root):
