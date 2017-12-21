@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd12e137_3017a107",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-12-21T23:29:20Z",
+      "side": 1,
+      "message": "Maybe we should require some minimal length and enforce it in the beginning of LLVMFuzzerTestOneInput?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64573903_f6f766a8",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-12-21T23:29:20Z",
+      "side": 1,
+      "message": "Are you planning to commit this, or it\u0027s just for local debug? Would it make sense to move this under preprocessor flag instead of constant global variable?",
+      "range": {
+        "startLine": 354,
+        "startChar": 8,
+        "endLine": 354,
+        "endChar": 15
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11dea5c3_2a297e14",
+        "filename": "test/fuzzer/regexp_builtins/mjsunit.js.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-12-21T23:29:20Z",
+      "side": 1,
+      "message": "wouldn\u0027t sizeof(test_fuzzer_regexp_builtins_mjsunit_js) work here?",
+      "range": {
+        "startLine": 496,
+        "startChar": 58,
+        "endLine": 496,
+        "endChar": 62
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
