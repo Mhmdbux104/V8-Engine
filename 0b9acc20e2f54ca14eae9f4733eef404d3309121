@@ -22,6 +22,30 @@
       "revId": "0b9acc20e2f54ca14eae9f4733eef404d3309121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae9fe2c_77a389c4",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-21T08:12:58Z",
+      "side": 1,
+      "message": "We also generate the build config in gyp. If there are cases were it\u0027s missing or misplaced, those are bugs. Do you have a repro? (or do you mean Bazel?)",
+      "parentUuid": "3e95a887_686156d7",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 27
+      },
+      "revId": "0b9acc20e2f54ca14eae9f4733eef404d3309121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
