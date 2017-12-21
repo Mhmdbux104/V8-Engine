@@ -42,9 +42,6 @@ class ExpectedOutProc(OutProc):
     self._expected_filename = expected_filename
 
   def _is_failure_output(self, output):
-    if output.exit_code != 0:
-      return True
-
     with open(self._expected_filename, 'r') as f:
       expected_lines = f.readlines()
 
@@ -56,7 +53,7 @@ class ExpectedOutProc(OutProc):
       ):
         if expected != actual:
           return True
-      return False
+    return False
 
   def _act_block_iterator(self, output):
     """Iterates over blocks of actual output lines."""
