@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6999e99f_125d498f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-21T18:13:13Z",
+      "side": 1,
+      "message": "Nit: Use consistent naming, i.e. either always new_something or always checked_something.",
+      "range": {
+        "startLine": 2532,
+        "startChar": 10,
+        "endLine": 2532,
+        "endChar": 26
+      },
+      "revId": "b69fe38301c512e22a47171d830613b55dd715be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
