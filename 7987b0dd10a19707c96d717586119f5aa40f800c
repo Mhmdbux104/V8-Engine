@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5242c39_70f16b07",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-12-21T19:24:45Z",
+      "side": 1,
+      "message": "Note that this change will be reversed when https://github.com/tc39/test262/pull/1377 lands and is pulled in in a test262 roll.",
+      "revId": "7987b0dd10a19707c96d717586119f5aa40f800c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
