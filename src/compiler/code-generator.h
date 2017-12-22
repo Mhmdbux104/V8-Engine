@@ -368,6 +368,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   SourcePositionTableBuilder source_position_table_builder_;
   std::vector<trap_handler::ProtectedInstructionData>* protected_instructions_;
   CodeGenResult result_;
+  base::RandomNumberGenerator* random_number_generator_;
 };
 
 }  // namespace compiler
