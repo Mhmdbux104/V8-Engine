@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "379a282d_ee091dbd",
+        "filename": "test/fuzzer/regexp-builtins/mjsunit.js.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-12-22T06:23:38Z",
+      "side": 1,
+      "message": "Actually, js2c enforces a couple of rules, e.g. that the .js file does not contain `eval`. It may be simpler to just use this static snapshot. Wdyt?",
+      "parentUuid": "5dcb893a_799e73a9",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "fa7a72714bc94adc362e8a3441ee5b3bd5084f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76c85fa4_ebede9c2",
         "filename": "test/fuzzer/regexp-builtins/mjsunit.js.h",
         "patchSetId": 1
