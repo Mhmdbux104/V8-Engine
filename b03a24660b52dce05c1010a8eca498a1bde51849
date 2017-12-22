@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb434ae3_5b9eb302",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-22T09:09:04Z",
+      "side": 1,
+      "message": "Could you please make it a helper function instead of macro?",
+      "range": {
+        "startLine": 301,
+        "startChar": 8,
+        "endLine": 301,
+        "endChar": 12
+      },
+      "revId": "b03a24660b52dce05c1010a8eca498a1bde51849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7334db21_59b146cf",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-12-22T09:09:04Z",
+      "side": 1,
+      "message": "To help readability, could you please add a comment for each branch explaining the state of the registers and why the instructions achieve the desired state?",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 33
+      },
+      "revId": "b03a24660b52dce05c1010a8eca498a1bde51849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
