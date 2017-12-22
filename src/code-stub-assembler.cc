@@ -7100,10 +7100,6 @@ void CodeStubAssembler::TryPrototypeChainLookup(
                                 &next_proto, if_bailout);
       BIND(&next_proto);
 
-      // Bailout if it can be an integer indexed exotic case.
-      GotoIf(InstanceTypeEqual(holder_instance_type, JS_TYPED_ARRAY_TYPE),
-             if_bailout);
-
       Node* proto = LoadMapPrototype(holder_map);
 
       GotoIf(IsNull(proto), if_end);
@@ -7136,6 +7132,11 @@ void CodeStubAssembler::TryPrototypeChainLookup(
                                var_holder_instance_type.value(),
                                var_index.value(), &next_proto, if_bailout);
       BIND(&next_proto);
+
+      // Bailout if it can be an integer indexed exotic case.
+      GotoIf(InstanceTypeEqual(var_holder_instance_type.value(),
+                               JS_TYPED_ARRAY_TYPE),
+             if_bailout);
 
       Node* proto = LoadMapPrototype(var_holder_map.value());
 
