@@ -298,15 +298,32 @@ void TurboAssembler::CallRecordWriteStub(
   Register fp_mode_parameter(callable.descriptor().GetRegisterParameter(
       RecordWriteDescriptor::kFPMode));
 
-  pushq(object);
-  pushq(address);
+#define MOVQ(dst, src) \
+  if (dst != src) {    \
+    movq(dst, src);    \
+  }
 
-  popq(slot_parameter);
-  popq(object_parameter);
+  if (slot_parameter != object) {
+    MOVQ(slot_parameter, address)
+    MOVQ(object_parameter, object)
+  } else if (object_parameter == address) {
+    xchgq(slot_parameter, object_parameter);
+  } else {
+    MOVQ(object_parameter, object)
+    MOVQ(slot_parameter, address)
+  }
+#undef MOVQ
 
   LoadAddress(isolate_parameter, ExternalReference::isolate_address(isolate()));
-  Move(remembered_set_parameter, Smi::FromEnum(remembered_set_action));
-  Move(fp_mode_parameter, Smi::FromEnum(fp_mode));
+
+  Smi* smi_rsa = Smi::FromEnum(remembered_set_action);
+  Smi* smi_fm = Smi::FromEnum(fp_mode);
+  Move(remembered_set_parameter, smi_rsa);
+  if (smi_rsa != smi_fm) {
+    Move(fp_mode_parameter, smi_fm);
+  } else {
+    movq(fp_mode_parameter, remembered_set_parameter);
+  }
   Call(callable.code(), RelocInfo::CODE_TARGET);
 
   RestoreRegisters(registers);
