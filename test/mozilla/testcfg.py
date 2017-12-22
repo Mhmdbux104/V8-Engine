@@ -108,27 +108,44 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
+    if not self._expected_outcomes:
+      if self.path.endswith('-n'):
+        return MOZILLA_PASS_NEGATIVE
+      return MOZILLA_PASS_DEFAULT
     if self.path.endswith('-n'):
-      return MOZILLA_NEGATIVE
-    return MOZILLA_DEFAULT
+      return NegativeOutProc(self._expected_outcomes)
+    return OutProc(self._expected_outcomes)
+
+
+def _is_failure_output(self, output):
+  return (
+    output.exit_code != 0 or
+    'FAILED!' in output.stdout
+  )
 
 
 class OutProc(outproc.OutProc):
-  def _is_failure_output(self, output):
-    return (
-      output.exit_code != 0 or
-      'FAILED!' in output.stdout
-    )
+  """Optimized for positive tests."""
+OutProc._is_failure_output = _is_failure_output
 
 
-class NegativeOutProc(OutProc):
-  @property
-  def negative(self):
-    return True
+class NegativeOutProc(outproc.NegativeOutProc):
+  """Optimized for negative tests."""
+NegativeOutProc._is_failure_output = _is_failure_output
 
 
-MOZILLA_DEFAULT = OutProc()
-MOZILLA_NEGATIVE = NegativeOutProc()
+class PassOutProc(outproc.PassOutProc):
+  """Optimized for positive tests expected to PASS."""
+PassOutProc._is_failure_output = _is_failure_output
+
+
+class NegativePassOutProc(outproc.NegativePassOutProc):
+  """Optimized for negative tests expected to PASS."""
+NegativePassOutProc._is_failure_output = _is_failure_output
+
+
+MOZILLA_PASS_DEFAULT = PassOutProc()
+MOZILLA_PASS_NEGATIVE = NegativePassOutProc()
 
 
 def GetSuite(name, root):

@@ -200,16 +200,11 @@ class TestCase(testcase.TestCase):
 
     source = self.get_source()
     self.test_record = self.suite.parse_test_record(source, self.path)
-
-    expected_exception = (
+    self._expected_exception = (
         self.test_record
           .get('negative', {})
           .get('type', None)
     )
-    if expected_exception is None:
-      self._outproc = NO_EXCEPTION
-    else:
-      self._outproc = OutProc(expected_exception)
 
   def _get_files_params(self, ctx):
     return (
@@ -250,18 +245,20 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    return self._outproc
+    if self._expected_exception is None:
+      return NoExceptionOutProc(self._expected_outcomes)
+    return OutProc(self._expected_outcomes, self._expected_exception)
 
 
 class OutProc(outproc.OutProc):
-  def __init__(self, expected_exception=None):
+  def __init__(self, expected_outcomes, expected_exception=None):
+    super(OutProc, self).__init__(expected_outcomes)
     self._expected_exception = expected_exception
 
   def _is_failure_output(self, output):
     if output.exit_code != 0:
       return True
-    if (self._expected_exception and
-        self._expected_exception != self._parse_exception(output.stdout)):
+    if (self._expected_exception != self._parse_exception(output.stdout)):
       return True
     return 'FAILED!' in output.stdout
 
@@ -276,7 +273,13 @@ class OutProc(outproc.OutProc):
       return None
 
 
-NO_EXCEPTION = OutProc()
+class NoExceptionOutProc(outproc.OutProc):
+  """Output processor optimized for tests without expected exception."""
+  def _is_failure_output(self, output):
+    return (
+      output.exit_code != 0 or
+      'FAILED!' in output.stdout
+    )
 
 
 def GetSuite(name, root):
