@@ -432,6 +432,10 @@ InjectedScript.prototype = {
             return true;
         }
 
+        function asArrayBuffer(object, property, ctor) {
+            addPropertyIfNeeded(descriptors, { name: property, value: new ctor(object), isOwn: true, enumerable: false, configurable: false, __proto__: null });
+        }
+
         if (propertyNamesOnly) {
             for (var i = 0; i < propertyNamesOnly.length; ++i) {
                 var name = propertyNamesOnly[i];
@@ -459,6 +463,15 @@ InjectedScript.prototype = {
             o = /** @type {!Object} */ (o);
             if (InjectedScriptHost.subtype(o) === "proxy")
                 continue;
+
+            if (InjectedScriptHost.subtype(o) === "arraybuffer") {
+                asArrayBuffer(o, '[[Int8Array]]', Int8Array);
+                asArrayBuffer(o, '[[Uint8Array]]', Uint8Array);
+                if (o.byteLength % 2 === 0)
+                    asArrayBuffer(o, '[[Int16Array]]', Int16Array);
+                if (o.byteLength % 4 === 0)
+                    asArrayBuffer(o, '[[Int32Array]]', Int32Array);
+            }
 
             try {
                 if (skipGetOwnPropertyNames && o === object) {
@@ -927,6 +940,10 @@ InjectedScript.RemoteObject.prototype = {
 
             // Ignore size property of map, set.
             if ((subtype === "map" || subtype === "set") && descriptor.name === "size")
+                return true;
+
+            // Ignore ArrayBuffer previews
+            if (subtype === 'arraybuffer' && descriptor.name.match(/^\[\[U?[iI]nt\d+Array\]\]$/))
                 return true;
 
             // Never preview prototype properties.

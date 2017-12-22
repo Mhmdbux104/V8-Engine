@@ -50,3 +50,10 @@ Running test: testObjectThrowsLength
 
 Running test: testTypedArrayWithoutLength
   __proto__ own object undefined
+
+Running test: testArrayBuffer
+  [[Int16Array]] own object undefined
+  [[Int32Array]] own object undefined
+  [[Int8Array]] own object undefined
+  [[Uint8Array]] own object undefined
+  __proto__ own object undefined
