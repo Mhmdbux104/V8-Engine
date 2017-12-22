@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce3f10a5_68ca6918",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-12-22T14:07:59Z",
+      "side": 0,
+      "message": "No idea what that code does. probably dead code in v8 land. I\u0027d rather not touch it.",
+      "range": {
+        "startLine": 503,
+        "startChar": 9,
+        "endLine": 503,
+        "endChar": 21
+      },
+      "revId": "e6e6e83848818c9f706b37ad97b496df4e0f1b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
