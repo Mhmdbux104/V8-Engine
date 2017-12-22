@@ -7,6 +7,7 @@
 #include "src/address-map.h"
 #include "src/assembler-inl.h"
 #include "src/base/adapters.h"
+#include "src/base/utils/random-number-generator.h"
 #include "src/compilation-info.h"
 #include "src/compiler/code-generator-impl.h"
 #include "src/compiler/linkage.h"
@@ -72,7 +73,8 @@ CodeGenerator::CodeGenerator(
       optimized_out_literal_id_(-1),
       source_position_table_builder_(info->SourcePositionRecordingMode()),
       protected_instructions_(protected_instructions),
-      result_(kSuccess) {
+      result_(kSuccess),
+      random_number_generator_(isolate_->random_number_generator()) {
   for (int i = 0; i < code->InstructionBlockCount(); ++i) {
     new (&labels_[i]) Label;
   }
@@ -98,6 +100,12 @@ void CodeGenerator::AddProtectedInstructionLanding(uint32_t instr_offset,
 void CodeGenerator::CreateFrameAccessState(Frame* frame) {
   FinishFrame(frame);
   frame_access_state_ = new (zone()) FrameAccessState(frame);
+}
+
+void CodeGenerator::AssembleRandomNops() {
+  uint32_t rand = static_cast<uint32_t>(random_number_generator_->NextInt());
+  int nop_len = static_cast<int>(rand % 10);
+  tasm()->Nop(nop_len);
 }
 
 CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
@@ -173,6 +181,9 @@ void CodeGenerator::AssembleCode() {
   unwinding_info_writer_.SetNumberOfInstructionBlocks(
       code()->InstructionBlockCount());
 
+  if (info->IsWasm()) {
+    AssembleRandomNops();
+  }
   // Assemble all non-deferred blocks, followed by deferred ones.
   for (int deferred = 0; deferred < 2; ++deferred) {
     for (const InstructionBlock* block : code()->instruction_blocks()) {
@@ -183,6 +194,9 @@ void CodeGenerator::AssembleCode() {
       // Align loop headers on 16-byte boundaries.
       if (block->IsLoopHeader() && !tasm()->jump_optimization_info()) {
         tasm()->Align(16);
+        if (info->IsWasm()) {
+          AssembleRandomNops();
+        }
       }
       // Bind a label for a block.
       current_block_ = block->rpo_number();
