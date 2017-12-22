@@ -3,14 +3,21 @@
 # found in the LICENSE file.
 
 import itertools
+import collections
 
 from ..local import statusfile
+
+
+Result = collections.namedtuple('Result', ['has_unexpected_output', 'output'])
 
 
 class OutProc(object):
   """Output processor optimized for positive tests."""
   def __init__(self, expected_outcomes):
     self._expected_outcomes = expected_outcomes
+
+  def process(self, output):
+    return Result(self.has_unexpected_output(output), output)
 
   def has_unexpected_output(self, output):
     return self.get_outcome(output) not in self.expected_outcomes
