@@ -60,6 +60,14 @@ InspectorTest.runAsyncTestSuite([
     let props = await Protocol.Runtime.getProperties({ objectId, ownProperties: true });
     logGetPropertiesResult(props.result);
   },
+
+  async function testArrayBuffer() {
+    let objectId = (await Protocol.Runtime.evaluate({
+      expression: 'new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]).buffer'
+    })).result.result.objectId;
+    let props = await Protocol.Runtime.getProperties({ objectId, ownProperties: true });
+    logGetPropertiesResult(props.result);
+  },
 ]);
 
 function logGetPropertiesResult(protocolResult) {
