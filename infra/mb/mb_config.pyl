@@ -190,7 +190,7 @@
       'V8 s390x - sim - beta branch': 'gn_release_simulate_s390x',
       'V8 s390x - sim - stable branch': 'gn_release_simulate_s390x',
     },
-    'tryserver.v8': {
+    'luci.v8.try': {
       'v8_fuchsia_rel_ng': 'gn_release_x64_fuchsia_trybot',
       'v8_linux_rel_ng': 'gn_release_x86_gcmole_trybot',
       'v8_linux_verify_csa_rel_ng': 'gn_release_x86_verify_csa',
