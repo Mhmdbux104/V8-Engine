@@ -279,6 +279,7 @@
   var spliced;
 
   for (var i = 0; i < 13; i++) {
+    print(i);
     bad_start = { valueOf: function() { array.push(2*i); return -1; } };
     bad_count = { valueOf: function() { array.push(2*i + 1); return 1; } };
     spliced = array.splice(bad_start, bad_count);

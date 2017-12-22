@@ -263,6 +263,7 @@ namespace internal {
   TFJ(FastArraySlice, SharedFunctionInfo::kDontAdaptArgumentsSentinel)         \
   /* ES6 #sec-array.prototype.splice */                                        \
   CPP(ArraySplice)                                                             \
+  TFJ(FastArraySplice, SharedFunctionInfo::kDontAdaptArgumentsSentinel)        \
   /* ES6 #sec-array.prototype.unshift */                                       \
   CPP(ArrayUnshift)                                                            \
   /* Support for Array.from and other array-copying idioms */                  \
