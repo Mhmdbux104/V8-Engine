@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2318c838_ceeab4c6",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-12-22T00:18:48Z",
+      "side": 1,
+      "message": "nit: this could be moved out of if / else blocks.",
+      "range": {
+        "startLine": 1994,
+        "startChar": 0,
+        "endLine": 1994,
+        "endChar": 75
+      },
+      "revId": "bb0b1487982c1ab97d24945812a8c87166dda434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
