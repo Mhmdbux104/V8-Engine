@@ -500,7 +500,7 @@ class MetaBuildWrapper(object):
       MASTERS_TO_SKIP = (
         'client.skia',
         'client.v8.fyi',
-        'tryserver.v8',
+        'luci.v8.try',
       )
       if master in MASTERS_TO_SKIP:
         # Skip these bots because converting them is the responsibility of

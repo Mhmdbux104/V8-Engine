@@ -9,7 +9,7 @@ require tests added for specific trybots to pass.
 
 The test specifications are defined in a V8-side folder called infra/testing.
 Every master has an optional file named `<mastername>.pyl`. E.g.
-`tryserver.v8.pyl`.
+`luci.v8.try.pyl`.
 
 The structure of each file is:
 ```
@@ -49,7 +49,7 @@ for the release and debug CI bots and the corresponding trybot (where
 applicable). E.g.
 
 ```
-tryserver.v8:
+luci.v8.try:
   v8_linux64_rel_ng_triggered
 client.v8:
   V8 Linux64
@@ -62,7 +62,7 @@ status file for the selected testing variants only. If you want to add FYI tests
 set of bots:
 
 ```
-tryserver.v8:
+luci.v8.try:
   v8_linux64_fyi_rel_ng_triggered
 client.v8:
   V8 Linux64 - fyi
