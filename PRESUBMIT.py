@@ -283,6 +283,8 @@ def _CommonChecks(input_api, output_api):
   results.extend(_CheckMacroUndefs(input_api, output_api))
   results.extend(input_api.RunTests(
     input_api.canned_checks.CheckVPythonSpec(input_api, output_api)))
+  results.extend(
+      input_api.canned_checks.CheckChangedLUCIConfigs(input_api, output_api))
   return results
 
 
