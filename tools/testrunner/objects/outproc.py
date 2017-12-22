@@ -8,6 +8,13 @@ from ..local import statusfile
 
 
 class OutProc(object):
+  """Output processor optimized for positive tests."""
+  def __init__(self, expected_outcomes):
+    self._expected_outcomes = expected_outcomes
+
+  def has_unexpected_output(self, output):
+    return self.get_outcome(output) not in self.expected_outcomes
+
   def get_outcome(self, output):
     if output.HasCrashed():
       return statusfile.CRASH
@@ -31,12 +38,50 @@ class OutProc(object):
   def negative(self):
     return False
 
+  @property
+  def expected_outcomes(self):
+    return self._expected_outcomes or [statusfile.PASS]
 
-DEFAULT = OutProc()
+
+class NegativeOutProc(OutProc):
+  """Output processor optimized for negative tests."""
+  @property
+  def negative(self):
+    return True
+
+
+class PassOutProc(OutProc):
+  """
+  Output processor optimized for positive tests that are expected to PASS.
+  It doesn't store expected outputs as OutProc.
+  """
+  def __init__(self):
+    pass
+
+  @property
+  def expected_outcomes(self):
+    return [statusfile.PASS]
+
+
+class NegativePassOutProc(PassOutProc):
+  """
+  Output processor optimized for negative tests that are expected to PASS.
+  It doesn't store expected outputs as OutProc.
+  """
+  @property
+  def negative(self):
+    return True
+
+
+DEFAULT = PassOutProc()
 
 
 class ExpectedOutProc(OutProc):
-  def __init__(self, expected_filename):
+  """Output processor that has is_failure_output depending on comparing the
+  output with the expected output.
+  """
+  def __init__(self, expected_outcomes, expected_filename):
+    super(ExpectedOutProc, self).__init__(expected_outcomes)
     self._expected_filename = expected_filename
 
   def _is_failure_output(self, output):

@@ -53,7 +53,7 @@ class TestCase(object):
     self.cmd = None
 
     self._statusfile_outcomes = None
-    self.expected_outcomes = None
+    self._expected_outcomes = None # optimization: None == [statusfile.PASS]
     self._statusfile_flags = None
     self._prepare_outcomes()
 
@@ -82,7 +82,7 @@ class TestCase(object):
       outcomes = self.suite.statusfile.get_outcomes(self.name, self.variant)
       self._statusfile_outcomes = filter(not_flag, outcomes)
       self._statusfile_flags = filter(is_flag, outcomes)
-    self.expected_outcomes = (
+    self._expected_outcomes = (
       self._parse_status_file_outcomes(self._statusfile_outcomes))
 
   def _parse_status_file_outcomes(self, outcomes):
@@ -96,9 +96,15 @@ class TestCase(object):
       expected_outcomes.append(statusfile.FAIL)
     if statusfile.CRASH in outcomes:
       expected_outcomes.append(statusfile.CRASH)
-    if statusfile.PASS in outcomes:
+
+    # Do not add PASS if there is nothing else. None == [PASS] internally.
+    if expected_outcomes and statusfile.PASS in outcomes:
       expected_outcomes.append(statusfile.PASS)
-    return expected_outcomes or [statusfile.PASS]
+    return expected_outcomes or None
+
+  @property
+  def expected_outcomes(self):
+    return self._expected_outcomes or [statusfile.PASS]
 
   @property
   def do_skip(self):
@@ -239,7 +245,9 @@ class TestCase(object):
 
   @property
   def output_proc(self):
-    return outproc.DEFAULT
+    if not self._expected_outcomes:
+      return outproc.DEFAULT
+    return outproc.OutProc(self._expected_outcomes)
 
   def __cmp__(self, other):
     # Make sure that test cases are sorted correctly if sorted without
