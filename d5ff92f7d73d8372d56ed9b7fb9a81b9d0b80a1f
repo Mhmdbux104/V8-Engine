@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b20102ac_daba61eb",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1243002
+      },
+      "writtenOn": "2017-12-27T20:22:31Z",
+      "side": 1,
+      "message": "In my tests I determined that this line could probably be done in the constructor.\nThis would save the time taken to create the object when AFL restarts the process. \nI don\u0027t think this is a very big gain, so I\u0027m leaving it here where I think it is less likely to break, but if it definitely will not cause breakages I guess it would be better to move to the constructor. \nWDYT?",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
