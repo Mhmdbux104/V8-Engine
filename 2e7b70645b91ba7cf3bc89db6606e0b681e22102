@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e288b8_dacd8618",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-27T20:09:27Z",
+      "side": 1,
+      "message": "Nit: I\u0027d rather turn the DCHECK_EQ into\n\nDCHECK(control-\u003eopcode() \u003d\u003d IrOpcode::kDead ||\n       control-\u003eopcode() \u003d\u003d IrOpcode::kMerge);",
+      "revId": "2e7b70645b91ba7cf3bc89db6606e0b681e22102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
