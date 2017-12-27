@@ -4,7 +4,8 @@
 # found in the LICENSE file.
 
 from Queue import Empty
-from multiprocessing import Event, Process, Queue
+from threading import Event, Thread
+from Queue import Queue
 import traceback
 
 
@@ -114,7 +115,7 @@ class Pool():
       self.advance = self._advance_more
 
       for w in xrange(self.num_workers):
-        p = Process(target=Worker, args=(fn,
+        p = Thread(target=Worker, args=(fn,
                                          self.work_queue,
                                          self.done_queue,
                                          self.done,
