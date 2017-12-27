@@ -464,6 +464,7 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMaps(
       case IrOpcode::kEffectPhi: {
         Node* control = GetControlInput(effect);
         if (control->opcode() != IrOpcode::kLoop) {
+          if (control->opcode() == IrOpcode::kDead) return kNoReceiverMaps;
           DCHECK_EQ(IrOpcode::kMerge, control->opcode());
           return kNoReceiverMaps;
         }
