@@ -60,6 +60,20 @@ InspectorTest.runAsyncTestSuite([
     let props = await Protocol.Runtime.getProperties({ objectId, ownProperties: true });
     logGetPropertiesResult(props.result);
   },
+
+  async function testArrayBuffer() {
+    let objectId = (await Protocol.Runtime.evaluate({
+      expression: 'new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]).buffer'
+    })).result.result.objectId;
+    let props = await Protocol.Runtime.getProperties({ objectId, ownProperties: true });
+    for (let prop of props.result.result) {
+      if (prop.name === '__proto__')
+        continue;
+      InspectorTest.log(prop.name);
+      let ps = await Protocol.Runtime.getProperties({ objectId: prop.value.objectId, ownProperties: true});
+      logGetPropertiesResult(ps.result);
+    }
+  },
 ]);
 
 function logGetPropertiesResult(protocolResult) {
