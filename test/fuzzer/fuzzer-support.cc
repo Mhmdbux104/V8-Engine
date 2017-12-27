@@ -8,17 +8,27 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <memory>
+
 #include "include/libplatform/libplatform.h"
 
 #include "src/flags.h"
 
 namespace v8_fuzzer {
 
-FuzzerSupport::FuzzerSupport(int* argc, char*** argv) {
+FuzzerSupport::FuzzerSupport(int* argc, char*** argv)
+    : is_thread_initialized_(false) {
   v8::internal::FLAG_expose_gc = true;
   v8::V8::SetFlagsFromCommandLine(argc, *argv, true);
   v8::V8::InitializeICUDefaultLocation((*argv)[0]);
   v8::V8::InitializeExternalStartupData((*argv)[0]);
+}
+
+// Perform initialization that must be done on the same thread on which a
+// FuzzerSupport instance is used. This is needed for AFL which will call
+// FuzzerSupport() before the process forks.
+void FuzzerSupport::ThreadInitialization() {
+  is_thread_initialized_ = true;
   platform_ = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform_.get());
   v8::V8::Initialize();
@@ -71,6 +81,9 @@ void FuzzerSupport::InitializeFuzzerSupport(int* argc, char*** argv) {
 // static
 FuzzerSupport* FuzzerSupport::Get() {
   DCHECK_NOT_NULL(FuzzerSupport::fuzzer_support_);
+  if (!FuzzerSupport::fuzzer_support_->is_thread_initialized_)
+    FuzzerSupport::fuzzer_support_->ThreadInitialization();
+
   return FuzzerSupport::fuzzer_support_.get();
 }
 
