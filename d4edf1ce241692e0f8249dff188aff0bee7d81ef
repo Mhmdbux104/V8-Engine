@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c41b15a3_c710e3b0",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-27T16:26:48Z",
+      "side": 1,
+      "message": "ctor can be redefined in user page.\nInt8Array \u003d () \u003d\u003e { throw new Error(\u0027DevTools :(\u0027); }",
+      "revId": "d4edf1ce241692e0f8249dff188aff0bee7d81ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f68b6e2_75dd5dd2",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-27T16:26:48Z",
+      "side": 1,
+      "message": "I prefer a lot of \u003d\u003d\u003d here since .match can be redefined as well.",
+      "revId": "d4edf1ce241692e0f8249dff188aff0bee7d81ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
