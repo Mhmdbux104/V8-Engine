@@ -121,6 +121,24 @@
       "revId": "3722f963cb48786e898d118781bad13a35e38a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4e3ad5_42b11e2f",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-12-27T18:55:07Z",
+      "side": 1,
+      "message": "Decided scope of changes not that large. Simplifying to use numeric limits.",
+      "parentUuid": "1286a6fc_62c2a315",
+      "revId": "3722f963cb48786e898d118781bad13a35e38a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
