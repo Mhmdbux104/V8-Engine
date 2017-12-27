@@ -5,6 +5,8 @@
 #ifndef TEST_FUZZER_FUZZER_SUPPORT_H_
 #define TEST_FUZZER_FUZZER_SUPPORT_H_
 
+#include <memory>
+
 #include "include/libplatform/libplatform.h"
 #include "include/v8.h"
 
@@ -19,6 +21,8 @@ class FuzzerSupport {
   static void InitializeFuzzerSupport(int* argc, char*** argv);
 
   static FuzzerSupport* Get();
+
+  void ThreadInitialization();
 
   v8::Isolate* GetIsolate() const { return isolate_; }
 
@@ -37,6 +41,7 @@ class FuzzerSupport {
   v8::ArrayBuffer::Allocator* allocator_;
   v8::Isolate* isolate_;
   v8::Global<v8::Context> context_;
+  bool is_thread_initialized_;
 };
 
 }  // namespace v8_fuzzer
