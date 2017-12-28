@@ -80,6 +80,32 @@ class WasmValue {
 FOREACH_WASMVAL_TYPE(DECLARE_CAST)
 #undef DECLARE_CAST
 
+// The folowing define bounds checks for WASM float to integer
+// conversions, which does truncation. Hence, the range of legal
+// values is (min - 1, max + 1). Note: This class can't handle
+// 64-bit integers because we can't verify bounds values.
+template <typename int_type, typename float_type>
+class WasmConvert {
+ public:
+  static bool IsValid(float_type v) {
+    return (kLowerBoundIsMin ? (kLowerBound <= v) : (kLowerBound < v)) &&
+           (kUpperBoundIsMax ? (v <= kUpperBound) : (v < kUpperBound));
+  }
+
+ private:
+  typedef int64_t biggest_int_type;
+  static constexpr float_type kLowerBound =
+      static_cast<float_type>(std::numeric_limits<int_type>::min()) - 1;
+  static constexpr float_type kUpperBound =
+      static_cast<float_type>(std::numeric_limits<int_type>::max()) + 1;
+  static constexpr bool kLowerBoundIsMin =
+      static_cast<biggest_int_type>(kLowerBound) ==
+      static_cast<biggest_int_type>(std::numeric_limits<int_type>::min());
+  static constexpr bool kUpperBoundIsMax =
+      static_cast<biggest_int_type>(kUpperBound) ==
+      static_cast<biggest_int_type>(std::numeric_limits<int_type>::max());
+};
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
