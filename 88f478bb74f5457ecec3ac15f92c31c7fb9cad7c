@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db134e18_665dcd30",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-12-28T15:37:44Z",
+      "side": 1,
+      "message": "Seems like, if ICU supports [\"en-US\", \"fr-FR\"] and a user requests [\"en-UK\", \"fr-FR\"] the result of locale negotiation will be \"en-US\" rather than \"fr-FR\". Is this what we want? I can imagine another locale negotiation policy where \"fr-FR\" is the preferred one.\n\nAnyway, seems like this is doing exactly what the spec says, so I guess any changes, if we want them, would be done in the bestFit matcher.",
+      "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc4d9f0_d9a4ebc9",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-12-28T15:37:44Z",
+      "side": 1,
+      "message": "Lines 465-475 look a lot like 478-489; would it be reasonable to move this logic into bestAvailableLocale to reduce the duplication (even though it differs a bit from spec factoring)?",
+      "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2173bfc1_6d91649f",
+        "filename": "test/intl/collator/default-locale.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-12-28T15:37:44Z",
+      "side": 1,
+      "message": "Nit: you can use assertNotNull here",
+      "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
