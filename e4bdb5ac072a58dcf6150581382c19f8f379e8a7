@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6858d18_aed7e250",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-28T01:15:39Z",
+      "side": 1,
+      "message": "let\u0027s call it only if subtype is typedarray, calls from JS to C++ are slow.",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0457daac_b8e30807",
+        "filename": "src/inspector/injected_script_externs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-28T01:15:39Z",
+      "side": 1,
+      "message": "your function returns Array\u003cObject\u003e|undefined",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5143d6_cc960ccb",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-28T01:15:39Z",
+      "side": 1,
+      "message": "to be on safe side, let\u0027s set return value only if tryCatch.HasCaught is false, exception can happens during v8::Array::New.",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4725d297_e42aae21",
+        "filename": "test/inspector/runtime/get-properties.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-12-28T01:15:39Z",
+      "side": 1,
+      "message": "please add a test with redefined typed array constructor which throws an exception.",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
