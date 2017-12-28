@@ -2911,17 +2911,10 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
           .LoadBoolean(catch_prediction() != HandlerTable::ASYNC_AWAIT)
           .StoreAccumulatorInRegister(args[2])  // is_caught
           .CallRuntime(Runtime::kInlineAsyncGeneratorYield, args);
-    } else {
-      // Generator yields (with the exception of the initial yield) wrap the
-      // value into IteratorResult.
-      RegisterAllocationScope register_scope(this);
-      RegisterList args = register_allocator()->NewRegisterList(2);
-      builder()
-          ->StoreAccumulatorInRegister(args[0])  // value
-          .LoadFalse()
-          .StoreAccumulatorInRegister(args[1])   // done
-          .CallRuntime(Runtime::kInlineCreateIterResultObject, args);
     }
+
+    // In the case of ordinary generators, the iterator result is created by
+    // generator resume functions. This helps TurboFan escape analysis.
   }
 
   BuildSuspendPoint(expr->suspend_id());

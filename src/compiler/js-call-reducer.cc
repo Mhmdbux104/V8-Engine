@@ -2621,6 +2621,15 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
           return ReduceReturnReceiver(node);
         case Builtins::kStringPrototypeIndexOf:
           return ReduceStringPrototypeIndexOf(function, node);
+        case Builtins::kGeneratorPrototypeNext:
+          return ReduceResumeGenerator(JSGeneratorObject::kNext, function,
+                                       node);
+        case Builtins::kGeneratorPrototypeReturn:
+          return ReduceResumeGenerator(JSGeneratorObject::kReturn, function,
+                                       node);
+        case Builtins::kGeneratorPrototypeThrow:
+          return ReduceResumeGenerator(JSGeneratorObject::kThrow, function,
+                                       node);
         default:
           break;
       }
@@ -3014,6 +3023,215 @@ Reduction JSCallReducer::ReduceStringPrototypeIndexOf(
     return Changed(node);
   }
   return NoChange();
+}
+
+Reduction JSCallReducer::ReduceResumeGenerator(
+    JSGeneratorObject::ResumeMode mode, Handle<JSFunction> function,
+    Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  CallParameters const& p = CallParametersOf(node->op());
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  Node* generator = NodeProperties::GetValueInput(node, 1);
+  Node* context = NodeProperties::GetContextInput(node);
+  Node* frame_state = NodeProperties::GetFrameStateInput(node);
+  Node* sent_value = (p.arity() == 2) ? jsgraph()->UndefinedConstant()
+                                      : NodeProperties::GetValueInput(node, 2);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  ZoneHandleSet<Map> receiver_maps;
+  NodeProperties::InferReceiverMapsResult result =
+      NodeProperties::InferReceiverMaps(generator, effect, &receiver_maps);
+  if (result == NodeProperties::kNoReceiverMaps) return NoChange();
+  for (const Handle<Map>& map : receiver_maps) {
+    // If it's possible this is called on a non-generator, abort
+    if (map->instance_type() != JS_GENERATOR_OBJECT_TYPE) return NoChange();
+  }
+  if (result == NodeProperties::kUnreliableReceiverMaps) {
+    // TODO(caitp): CheckMaps is a bit more strict than is really needed for
+    // this
+    effect = graph()->NewNode(
+        simplified()->CheckMaps(CheckMapsFlag::kNone, receiver_maps), generator,
+        effect, control);
+  }
+
+  struct Exception {
+    Node* value{nullptr};
+    Node* effect{nullptr};
+    Node* control{nullptr};
+  };
+  Exception exceptions[3] = {};
+  int exception_count = 0;
+
+  // IteratorResult fields
+  //    0: Generator is suspended
+  Node* value0 = nullptr;
+  Node* done0 = nullptr;
+  //    1: Generator is closed and resume_mode is not Throw
+  Node* value1 = nullptr;
+  Node* done1 = nullptr;
+
+  Node* continuation0 = effect =
+      graph()->NewNode(simplified()->LoadField(
+                           AccessBuilder::ForJSGeneratorObjectContinuation()),
+                       generator, effect, control);
+
+  Node* check_suspended =
+      graph()->NewNode(simplified()->NumberLessThanOrEqual(),
+                       jsgraph()->SmiConstant(0), continuation0);
+  control = graph()->NewNode(common()->Branch(BranchHint::kTrue),
+                             check_suspended, control);
+  Node* if_true0 = graph()->NewNode(common()->IfTrue(), control);
+  Node* etrue0 = effect;
+  {
+    // Generator is suspended --- Inline call to ResumeGeneratorTrampoline
+    Callable callable(CodeFactory::ResumeGenerator(isolate()));
+    CallDescriptor const* const desc = Linkage::GetStubCallDescriptor(
+        isolate(), graph()->zone(), callable.descriptor(), 0,
+        CallDescriptor::kNeedsFrameState, Operator::kNoProperties,
+        MachineType::AnyTagged(), 1);
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    value0 = if_true0 = etrue0 =
+        graph()->NewNode(common()->Call(desc), stub_code, sent_value, generator,
+                         context, frame_state, etrue0, if_true0);
+
+    Exception& e = exceptions[exception_count++];
+    e.control = e.effect = e.value =
+        graph()->NewNode(common()->IfException(), if_true0, etrue0);
+    {
+      e.effect = graph()->NewNode(
+          simplified()->StoreField(
+              AccessBuilder::ForJSGeneratorObjectContinuation()),
+          generator,
+          jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorClosed), e.effect,
+          e.control);
+    }
+
+    if_true0 = graph()->NewNode(common()->IfSuccess(), if_true0);
+    {
+      Node* continuation1 = etrue0 = graph()->NewNode(
+          simplified()->LoadField(
+              AccessBuilder::ForJSGeneratorObjectContinuation()),
+          generator, etrue0, if_true0);
+      Node* check_done = graph()->NewNode(
+          simplified()->NumberEqual(),
+          jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting),
+          continuation1);
+      Node* branch1 = graph()->NewNode(common()->Branch(BranchHint::kFalse),
+                                       check_done, if_true0);
+      Node* if_true1 = graph()->NewNode(common()->IfTrue(), branch1);
+      Node* etrue1 = etrue0;
+      {
+        // Generator was not suspended, so this is a final return
+        etrue1 = graph()->NewNode(
+            simplified()->StoreField(
+                AccessBuilder::ForJSGeneratorObjectContinuation()),
+            generator,
+            jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorClosed), etrue1,
+            if_true1);
+      }
+
+      Node* if_false1 = graph()->NewNode(common()->IfFalse(), branch1);
+      if_true0 = graph()->NewNode(common()->Merge(2), if_true1, if_false1);
+      etrue0 =
+          graph()->NewNode(common()->EffectPhi(2), etrue1, etrue0, if_true0);
+      done0 = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                               jsgraph()->TrueConstant(),
+                               jsgraph()->FalseConstant(), if_true0);
+    }
+  }
+
+  Node* if_false0 = graph()->NewNode(common()->IfFalse(), control);
+  Node* efalse0 = effect;
+  {
+    Node* check_closed = graph()->NewNode(
+        simplified()->NumberEqual(),
+        jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorClosed),
+        continuation0);
+    if_false0 = graph()->NewNode(common()->Branch(BranchHint::kTrue),
+                                 check_closed, if_false0);
+    Node* if_false2 = graph()->NewNode(common()->IfFalse(), if_false0);
+    Node* efalse2 = efalse0;
+    {
+      // Generator is already executing
+      Exception& e = exceptions[exception_count++];
+      e.control = e.effect = e.value = graph()->NewNode(
+          javascript()->CallRuntime(Runtime::kThrowGeneratorRunning), context,
+          frame_state, efalse2, if_false2);
+    }
+
+    Node* if_true2 = graph()->NewNode(common()->IfTrue(), if_false0);
+    Node* etrue2 = efalse0;
+    {
+      // Generator is closed
+      if (mode == JSGeneratorObject::kThrow) {
+        Exception& e = exceptions[exception_count++];
+        e.control = e.effect = e.value = graph()->NewNode(
+            javascript()->CallRuntime(Runtime::kThrow), sent_value, context,
+            frame_state, etrue2, if_true2);
+      } else {
+        value1 = mode == JSGeneratorObject::kNext
+                     ? jsgraph()->UndefinedConstant()
+                     : sent_value;
+        done1 = jsgraph()->TrueConstant();
+      }
+    }
+    if_false0 = graph()->NewNode(common()->Merge(1), if_true2);
+    efalse0 = graph()->NewNode(common()->EffectPhi(1), etrue2, if_false0);
+  }
+
+  control = graph()->NewNode(common()->Merge(2), if_true0, if_false0);
+  effect = graph()->NewNode(common()->EffectPhi(2), etrue0, efalse0, control);
+  Node* iter_result;
+
+  if (mode == JSGeneratorObject::kThrow) {
+    iter_result = effect = graph()->NewNode(
+        javascript()->CreateIterResultObject(), value0, done0, context, effect);
+  } else {
+    Node* value =
+        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                         value0, value1, control);
+    Node* done =
+        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                         done0, done1, control);
+    iter_result = effect = graph()->NewNode(
+        javascript()->CreateIterResultObject(), value, done, context, effect);
+  }
+
+  // Handle exceptions
+  Node* on_exception = nullptr;
+  if (NodeProperties::IsExceptionalCall(node, &on_exception)) {
+    Node* merge = nullptr;
+    Node* ephi = nullptr;
+    Node* phi = nullptr;
+
+    if (exception_count == 2) {
+      merge = graph()->NewNode(common()->Merge(2), exceptions[0].control,
+                               exceptions[1].control);
+      ephi = graph()->NewNode(common()->EffectPhi(2), exceptions[0].effect,
+                              exceptions[1].effect, merge);
+      phi = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             exceptions[0].value, exceptions[1].value, merge);
+    } else {
+      DCHECK_EQ(3, exception_count);
+      merge = graph()->NewNode(common()->Merge(2), exceptions[0].control,
+                               exceptions[1].control, exceptions[2].control);
+      ephi =
+          graph()->NewNode(common()->EffectPhi(2), exceptions[0].effect,
+                           exceptions[1].effect, exceptions[2].effect, merge);
+      phi = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             exceptions[0].value, exceptions[1].value,
+                             exceptions[2].value, merge);
+    }
+
+    ReplaceWithValue(on_exception, phi, ephi, merge);
+  }
+
+  ReplaceWithValue(node, iter_result, effect, control);
+  return Replace(iter_result);
 }
 
 Reduction JSCallReducer::ReduceJSConstructWithArrayLike(Node* node) {

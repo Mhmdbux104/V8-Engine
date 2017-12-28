@@ -51,7 +51,7 @@ void GeneratorBuiltinsAssembler::GeneratorPrototypeResume(
 
   // Resume the {receiver} using our trampoline.
   VARIABLE(var_exception, MachineRepresentation::kTagged, UndefinedConstant());
-  Label if_exception(this, Label::kDeferred), if_final_return(this);
+  Label if_exception(this, Label::kDeferred);
   Node* result = CallStub(CodeFactory::ResumeGenerator(isolate()), context,
                           value, receiver);
   // Make sure we close the generator if there was an exception.
@@ -67,19 +67,17 @@ void GeneratorBuiltinsAssembler::GeneratorPrototypeResume(
   CSA_ASSERT(this, SmiNotEqual(result_continuation, closed));
 
   Node* executing = SmiConstant(JSGeneratorObject::kGeneratorExecuting);
-  GotoIf(SmiEqual(result_continuation, executing), &if_final_return);
-
-  args->PopAndReturn(result);
-
-  BIND(&if_final_return);
-  {
-    // Close the generator.
-    StoreObjectFieldNoWriteBarrier(
-        receiver, JSGeneratorObject::kContinuationOffset, closed);
-    // Return the wrapped result.
-    args->PopAndReturn(CallBuiltin(Builtins::kCreateIterResultObject, context,
-                                   result, TrueConstant()));
-  }
+  Node* done =
+      Select(SmiEqual(result_continuation, executing),
+             [=]() {
+               // Close the generator and set `done` to true
+               StoreObjectFieldNoWriteBarrier(
+                   receiver, JSGeneratorObject::kContinuationOffset, closed);
+               return TrueConstant();
+             },
+             [=]() { return FalseConstant(); }, MachineRepresentation::kTagged);
+  args->PopAndReturn(
+      CallBuiltin(Builtins::kCreateIterResultObject, context, result, done));
 
   BIND(&if_receiverisincompatible);
   {
