@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "8c97d917_7ab11f85",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-12-28T17:06:35Z",
+      "side": 1,
+      "message": "So, we create a bunch of arrays on every preview? Are they cheap?",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6bdbee_ccac8a29",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-12-28T17:06:35Z",
+      "side": 1,
+      "message": "What about Uint16Array and Uint32Array?",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd5143d6_cc960ccb",
         "filename": "src/inspector/v8-injected-script-host.cc",
         "patchSetId": 4
