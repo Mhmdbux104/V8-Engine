@@ -1,0 +1,10 @@
+module string {
+
+verbatim kOperationLessThan = 'Operation::kLessThan';
+               
+builtin bool StringEqual(left: Object, right: Object) {
+  GenerateStringRelationalComparison(context, left, right, kOperationLessThan);
+}
+
+}
+
