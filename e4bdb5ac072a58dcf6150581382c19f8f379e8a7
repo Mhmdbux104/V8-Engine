@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6565e65c_2306054a",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1211736
+      },
+      "writtenOn": "2017-12-28T19:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6858d18_aed7e250",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0457daac_b8e30807",
         "filename": "src/inspector/injected_script_externs.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e75536_b9ae125c",
+        "filename": "src/inspector/injected_script_externs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1211736
+      },
+      "writtenOn": "2017-12-28T19:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0457daac_b8e30807",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da6cbeaf_ca275930",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1211736
+      },
+      "writtenOn": "2017-12-28T19:24:43Z",
+      "side": 1,
+      "message": "Yes. They are just a small wrappers. Their creation is cheap and does not even depend on the array buffer size.",
+      "parentUuid": "8c97d917_7ab11f85",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c6bdbee_ccac8a29",
         "filename": "src/inspector/v8-injected-script-host.cc",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2017-12-28T17:06:35Z",
       "side": 1,
       "message": "What about Uint16Array and Uint32Array?",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b05b46_74d08d1a",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1211736
+      },
+      "writtenOn": "2017-12-28T19:24:43Z",
+      "side": 1,
+      "message": "I feel like they are more niche, people would likely want to see them in hex format anyways.",
+      "parentUuid": "5c6bdbee_ccac8a29",
       "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b1794e68_3cf5f7a7",
+        "filename": "src/inspector/v8-injected-script-host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1211736
+      },
+      "writtenOn": "2017-12-28T19:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5143d6_cc960ccb",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4725d297_e42aae21",
         "filename": "test/inspector/runtime/get-properties.js",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e481b1a_f2eec750",
+        "filename": "test/inspector/runtime/get-properties.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1211736
+      },
+      "writtenOn": "2017-12-28T19:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4725d297_e42aae21",
+      "revId": "e4bdb5ac072a58dcf6150581382c19f8f379e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
