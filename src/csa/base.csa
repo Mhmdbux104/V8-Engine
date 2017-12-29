@@ -1,0 +1,28 @@
+module string {
+
+verbatim kOperationLessThan = 'Operation::kLessThan';
+
+extern function void GenerateStringRelationalComparison(Context, Object, Object, verbatim);
+extern function bool TaggedIsSmi(Object);
+        
+builtin bool StringEqual(left: Object, right: Object) {
+  Object v = right;
+  GenerateStringRelationalComparison(context, left, v, kOperationLessThan);
+}
+
+builtin bool StringLessThan3(left: Object, right: Object) {
+  Object x = left;
+  if (TaggedIsSmi(left)) {
+    GenerateStringRelationalComparison(context, left, right, kOperationLessThan);
+    if (TaggedIsSmi(right)) {
+      Object x = right;
+      GenerateStringRelationalComparison(context, right, left, kOperationLessThan);
+    } else {
+      x = right;
+      GenerateStringRelationalComparison(context, left, left, kOperationLessThan);
+    }
+  }
+}
+
+}
+
