@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "336060e9_a4d0f55e",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-29T07:16:05Z",
+      "side": 1,
+      "message": "nit: This static_cast is not needed.",
+      "range": {
+        "startLine": 2880,
+        "startChar": 6,
+        "endLine": 2880,
+        "endChar": 25
+      },
+      "revId": "013e86b83819db9d5c077e2ca909fb360ecfe77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5944b5df_4fd65ed3",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-29T07:16:05Z",
+      "side": 1,
+      "message": "We don\u0027t use assertions in V8. Please replace this by DCHECKs (DCHECK_GT, DCHECK_EQ), or even better, static_asserts:\n\nconstexpr float kLowerBound \u003d std::numeric_limits\u003cint32_t\u003e::min();\nconstexpr float kUpperBound \u003d std::numeric_limits\u003cint32_t\u003e::max();\nstatic_assert(static_cast\u003cint64_t\u003e(kUpperBound) \u003e\n    std::numeric_limits\u003cint32_t\u003e::max(),\n    \"upper bounds is out of int32_t range\");\nstatic_assert(static_cast\u003cint32_t\u003e(kLowerBound) \u003d\u003d\n    std::numeric_limits\u003cint32_t\u003e::min(),\n    \"lower bound is within int32_t range\");",
+      "range": {
+        "startLine": 2883,
+        "startChar": 2,
+        "endLine": 2883,
+        "endChar": 8
+      },
+      "revId": "013e86b83819db9d5c077e2ca909fb360ecfe77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
