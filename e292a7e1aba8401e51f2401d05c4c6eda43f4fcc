@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e206b29c_568e229d",
+        "filename": "src/compiler/redundancy-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-12-29T10:08:29Z",
+      "side": 1,
+      "message": "Nit: Can you group them into two groups? One for the kCheck* operators and one for the kChecked*? Because those operators are logically separate (the kChecked* ones are introduced by representation selection, whereas the others can be introduced early already).",
+      "revId": "e292a7e1aba8401e51f2401d05c4c6eda43f4fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
