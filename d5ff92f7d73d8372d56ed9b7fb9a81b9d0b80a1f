@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "61d28c4d_e09285d0",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-29T07:30:35Z",
+      "side": 1,
+      "message": "Was this include missing before? It does not seem to be needed because of this CL.",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c113895_be48787c",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-29T07:30:35Z",
+      "side": 1,
+      "message": "It looks like this can also be moved to the constructor. Ross, can you confirm this?",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b20102ac_daba61eb",
         "filename": "test/fuzzer/fuzzer-support.cc",
         "patchSetId": 3
@@ -13,6 +47,47 @@
       "writtenOn": "2017-12-27T20:22:31Z",
       "side": 1,
       "message": "In my tests I determined that this line could probably be done in the constructor.\nThis would save the time taken to create the object when AFL restarts the process. \nI don\u0027t think this is a very big gain, so I\u0027m leaving it here where I think it is less likely to break, but if it definitely will not cause breakages I guess it would be better to move to the constructor. \nWDYT?",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35402d13_a3c3ce37",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-29T07:30:35Z",
+      "side": 1,
+      "message": "If it can be moved to the constructor, I would prefer to do so.",
+      "parentUuid": "b20102ac_daba61eb",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1486c93_a81c9636",
+        "filename": "test/fuzzer/fuzzer-support.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-12-29T07:30:35Z",
+      "side": 1,
+      "message": "This should be named active, like \"InitializeThread\", or maybe better \"InitializeOnMainThread\", because the current name suggests that this should be called by each thread that uses the FuzzerSupport. But there should only be one thread anyway, right?",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 27
+      },
       "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
