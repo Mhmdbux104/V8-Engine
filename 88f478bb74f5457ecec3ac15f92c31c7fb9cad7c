@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6cb220ab_11c13782",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002108
+      },
+      "writtenOn": "2017-12-29T03:12:06Z",
+      "side": 1,
+      "message": "That’s the conclusion I reached as well.",
+      "parentUuid": "db134e18_665dcd30",
+      "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc4d9f0_d9a4ebc9",
         "filename": "src/js/intl.js",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "59f6b10e_b253944f",
+        "filename": "src/js/intl.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1002108
+      },
+      "writtenOn": "2017-12-29T03:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc4d9f0_d9a4ebc9",
+      "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2173bfc1_6d91649f",
         "filename": "test/intl/collator/default-locale.js",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "989d7611_bcf8ea70",
+        "filename": "test/intl/collator/default-locale.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002108
+      },
+      "writtenOn": "2017-12-29T03:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2173bfc1_6d91649f",
+      "revId": "88f478bb74f5457ecec3ac15f92c31c7fb9cad7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
