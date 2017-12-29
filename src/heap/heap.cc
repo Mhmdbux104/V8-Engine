@@ -94,6 +94,12 @@ void Heap::SetInterpreterEntryReturnPCOffset(int pc_offset) {
   set_interpreter_entry_return_pc_offset(Smi::FromInt(pc_offset));
 }
 
+void Heap::SetSerializedObjects(FixedArray* handles) {
+  DCHECK_EQ(empty_fixed_array(), serialized_objects());
+  DCHECK(isolate()->serializer_enabled());
+  set_serialized_objects(handles);
+}
+
 void Heap::SetSerializedTemplates(FixedArray* templates) {
   DCHECK_EQ(empty_fixed_array(), serialized_templates());
   DCHECK(isolate()->serializer_enabled());
@@ -2658,6 +2664,7 @@ bool Heap::RootCanBeWrittenAfterInitialization(Heap::RootListIndex root_index) {
     case kFeedbackVectorsForProfilingToolsRootIndex:
     case kNoScriptSharedFunctionInfosRootIndex:
     case kWeakStackTraceListRootIndex:
+    case kSerializedObjectsRootIndex:
     case kSerializedTemplatesRootIndex:
     case kSerializedGlobalProxySizesRootIndex:
     case kPublicSymbolTableRootIndex:
@@ -4984,6 +4991,7 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
   // Iterate over global handles.
   switch (mode) {
     case VISIT_FOR_SERIALIZATION:
+      break;
     case VISIT_ONLY_STRONG:
       isolate_->global_handles()->IterateStrongRoots(v);
       break;
@@ -5006,7 +5014,7 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
   // Iterate over eternal handles.
   if (isMinorGC) {
     isolate_->eternal_handles()->IterateNewSpaceRoots(v);
-  } else {
+  } else if (mode != VISIT_FOR_SERIALIZATION) {
     isolate_->eternal_handles()->IterateAllRoots(v);
   }
   v->Synchronize(VisitorSynchronization::kEternalHandles);

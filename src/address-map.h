@@ -42,6 +42,7 @@ class PointerToIndexHashMap
 };
 
 class AddressToIndexHashMap : public PointerToIndexHashMap<Address> {};
+class ObjectToIndexHashMap : public PointerToIndexHashMap<Object*> {};
 class HeapObjectToIndexHashMap : public PointerToIndexHashMap<HeapObject*> {};
 
 class RootIndexMap {

@@ -24,7 +24,7 @@ class StartupSerializer : public Serializer<> {
   // 2) Remaining strong references.
   // 3) Partial snapshot cache.
   // 4) Weak references (e.g. the string table).
-  void SerializeStrongReferences();
+  void SerializeStrongReferences(ObjectToIndexHashMap* object_map = nullptr);
   void SerializeWeakReferencesAndDeferred();
 
   int PartialSnapshotCacheIndex(HeapObject* o);
