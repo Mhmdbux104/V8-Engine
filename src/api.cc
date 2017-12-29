@@ -574,6 +574,7 @@ struct SnapshotCreatorData {
         default_context_(),
         contexts_(isolate),
         templates_(isolate),
+        context_independent_objects_(isolate),
         created_(false) {}
 
   static SnapshotCreatorData* cast(void* data) {
@@ -586,7 +587,9 @@ struct SnapshotCreatorData {
   SerializeInternalFieldsCallback default_embedder_fields_serializer_;
   PersistentValueVector<Context> contexts_;
   PersistentValueVector<Template> templates_;
+  PersistentValueVector<Data> context_independent_objects_;
   std::vector<SerializeInternalFieldsCallback> embedder_fields_serializers_;
+  std::vector<PersistentValueVector<Data>*> object_vectors_;
   bool created_;
 };
 
@@ -662,6 +665,56 @@ size_t SnapshotCreator::AddTemplate(Local<Template> template_obj) {
   return index;
 }
 
+static void* DecodeSmiToAligned(i::Object* value, const char* location) {
+  Utils::ApiCheck(value->IsSmi(), location, "Not a Smi");
+  return reinterpret_cast<void*>(value);
+}
+
+static i::Smi* EncodeAlignedAsSmi(void* value, const char* location) {
+  i::Smi* smi = reinterpret_cast<i::Smi*>(value);
+  Utils::ApiCheck(smi->IsSmi(), location, "Pointer is not aligned");
+  return smi;
+}
+
+size_t SnapshotCreator::AddData(MaybeLocal<Context> context,
+                                Local<Data> object) {
+  DCHECK(!object.IsEmpty());
+  SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
+  DCHECK(!data->created_);
+#if DEBUG
+  i::Handle<i::Object> i_object = v8::Utils::OpenHandle(*object);
+  if (i_object->IsHeapObject()) {
+    DCHECK_EQ(reinterpret_cast<i::Isolate*>(data->isolate_),
+              i::HeapObject::cast(*i_object)->GetIsolate());
+  }
+#endif
+
+  PersistentValueVector<Data>* objects;
+  if (context.IsEmpty()) {
+    objects = &(data->context_independent_objects_);
+  } else {
+    const char* location = "v8::SnapshotCreator::AddData";
+    i::Handle<i::Context> i_context =
+        v8::Utils::OpenHandle(*(context.ToLocalChecked()));
+    DCHECK_EQ(reinterpret_cast<i::Isolate*>(data->isolate_),
+              i_context->GetIsolate());
+    DCHECK(i_context->serialized_objects()->IsSmi());
+    void* ptr = DecodeSmiToAligned(
+        i::Smi::cast(i_context->serialized_objects()), location);
+    if (ptr == nullptr) {
+      objects = new PersistentValueVector<Data>(data->isolate_);
+      data->object_vectors_.push_back(objects);
+      i_context->set_serialized_objects(EncodeAlignedAsSmi(objects, location));
+    } else {
+      objects = reinterpret_cast<PersistentValueVector<Data>*>(ptr);
+    }
+  }
+
+  size_t index = objects->Size();
+  objects->Append(object);
+  return index;
+}
+
 StartupData SnapshotCreator::CreateBlob(
     SnapshotCreator::FunctionCodeHandling function_code_handling) {
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
@@ -669,27 +722,73 @@ StartupData SnapshotCreator::CreateBlob(
   DCHECK(!data->created_);
   DCHECK(!data->default_context_.IsEmpty());
 
-  int num_additional_contexts = static_cast<int>(data->contexts_.Size());
+  size_t num_additional_contexts = data->contexts_.Size();
 
   {
-    int num_templates = static_cast<int>(data->templates_.Size());
+    size_t num_templates = data->templates_.Size();
     i::HandleScope scope(isolate);
-    i::Handle<i::FixedArray> templates =
-        isolate->factory()->NewFixedArray(num_templates, i::TENURED);
-    for (int i = 0; i < num_templates; i++) {
-      templates->set(i, *v8::Utils::OpenHandle(*data->templates_.Get(i)));
+    i::Handle<i::FixedArray> templates = isolate->factory()->NewFixedArray(
+        static_cast<int>(num_templates), i::TENURED);
+    for (size_t i = 0; i < num_templates; i++) {
+      templates->set(static_cast<int>(i),
+                     *v8::Utils::OpenHandle(*data->templates_.Get(i)));
     }
     isolate->heap()->SetSerializedTemplates(*templates);
     data->templates_.Clear();
 
+    // context independent objects
+    size_t num_objects = data->context_independent_objects_.Size();
+    i::Handle<i::FixedArray> objects = isolate->factory()->NewFixedArray(
+        static_cast<int>(num_objects), i::TENURED);
+    for (size_t i = 0; i < num_objects; i++) {
+      objects->set(
+          static_cast<int>(i),
+          *v8::Utils::OpenHandle(*data->context_independent_objects_.Get(i)));
+    }
+    isolate->heap()->SetSerializedObjects(*objects);
+
+    // context dependent objects
+    const char* location = "v8::SnapshotCreator::CreateBlob";
+    auto set_objects = [isolate,
+                        location](i::Handle<i::Context> context) -> bool {
+      DCHECK(context->serialized_objects()->IsSmi());
+      void* ptr = DecodeSmiToAligned(
+          i::Smi::cast(context->serialized_objects()), location);
+      if (ptr == nullptr) return false;
+
+      PersistentValueVector<Data>* object_vec =
+          reinterpret_cast<PersistentValueVector<Data>*>(ptr);
+      size_t num_objects = static_cast<int>(object_vec->Size());
+      i::HandleScope scope(isolate);
+      i::Handle<i::FixedArray> objects = isolate->factory()->NewFixedArray(
+          static_cast<int>(num_objects), i::TENURED);
+      for (size_t i = 0; i < num_objects; i++) {
+        objects->set(static_cast<int>(i),
+                     *v8::Utils::OpenHandle(*object_vec->Get(i)));
+      }
+      context->set_serialized_objects(*objects);
+      return true;
+    };
+
+    size_t num_object_vectors = 0;
+    if (set_objects(
+            v8::Utils::OpenHandle(*data->default_context_.Get(data->isolate_))))
+      ++num_object_vectors;
+    for (size_t i = 0; i < num_additional_contexts; i++) {
+      if (set_objects(v8::Utils::OpenHandle(*data->contexts_.Get(i))))
+        ++num_object_vectors;
+    }
+    CHECK_EQ(data->object_vectors_.size(), num_object_vectors);
+
     // We need to store the global proxy size upfront in case we need the
     // bootstrapper to create a global proxy before we deserialize the context.
     i::Handle<i::FixedArray> global_proxy_sizes =
-        isolate->factory()->NewFixedArray(num_additional_contexts, i::TENURED);
-    for (int i = 0; i < num_additional_contexts; i++) {
+        isolate->factory()->NewFixedArray(
+            static_cast<int>(num_additional_contexts), i::TENURED);
+    for (size_t i = 0; i < num_additional_contexts; i++) {
       i::Handle<i::Context> context =
           v8::Utils::OpenHandle(*data->contexts_.Get(i));
-      global_proxy_sizes->set(i,
+      global_proxy_sizes->set(static_cast<int>(i),
                               i::Smi::FromInt(context->global_proxy()->Size()));
     }
     isolate->heap()->SetSerializedGlobalProxySizes(*global_proxy_sizes);
@@ -714,12 +813,36 @@ StartupData SnapshotCreator::CreateBlob(
     default_context =
         *v8::Utils::OpenHandle(*data->default_context_.Get(data->isolate_));
     data->default_context_.Reset();
-    for (int i = 0; i < num_additional_contexts; i++) {
+    for (size_t i = 0; i < num_additional_contexts; i++) {
       i::Handle<i::Context> context =
           v8::Utils::OpenHandle(*data->contexts_.Get(i));
       contexts.push_back(*context);
     }
     data->contexts_.Clear();
+  }
+
+  i::ObjectToIndexHashMap object_map;
+  {
+    i::HandleScope scope(isolate);
+    uint32_t next_index = 0;
+    auto build_map = [&object_map, &next_index](
+                         PersistentValueVector<Data>* objects,
+                         bool free = true) {
+      size_t num_objects = objects->Size();
+      for (size_t i = 0; i < num_objects; ++i) {
+        i::Object* obj = *v8::Utils::OpenHandle(*objects->Get(i));
+        Maybe<uint32_t> maybe_index = object_map.Get(obj);
+        if (maybe_index.IsNothing()) {
+          object_map.Set(obj, next_index++);
+        }
+      }
+      objects->Clear();
+      if (free) delete objects;
+    };
+
+    build_map(&data->context_independent_objects_, false);
+    std::for_each(data->object_vectors_.begin(), data->object_vectors_.end(),
+                  build_map);
   }
 
   // Complete in-object slack tracking for all functions.
@@ -731,7 +854,7 @@ StartupData SnapshotCreator::CreateBlob(
   }
 
   i::StartupSerializer startup_serializer(isolate, function_code_handling);
-  startup_serializer.SerializeStrongReferences();
+  startup_serializer.SerializeStrongReferences(&object_map);
 
   // Serialize each context with a new partial serializer.
   std::vector<i::SnapshotData*> context_snapshots;
@@ -751,7 +874,7 @@ StartupData SnapshotCreator::CreateBlob(
     context_snapshots.push_back(new i::SnapshotData(&partial_serializer));
   }
 
-  for (int i = 0; i < num_additional_contexts; i++) {
+  for (size_t i = 0; i < num_additional_contexts; i++) {
     i::PartialSerializer partial_serializer(
         isolate, &startup_serializer, data->embedder_fields_serializers_[i]);
     partial_serializer.Serialize(&contexts[i], true);
@@ -1148,6 +1271,37 @@ void* SealHandleScope::operator new[](size_t) { base::OS::Abort(); }
 void SealHandleScope::operator delete(void*, size_t) { base::OS::Abort(); }
 void SealHandleScope::operator delete[](void*, size_t) { base::OS::Abort(); }
 
+internal::Object** HandleScope::GetDataFromSnapshotAndRelease(Isolate* isolate,
+                                                              Context* context,
+                                                              size_t index) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::FixedArray* objects;
+  if (context == nullptr) {
+    // context independent
+    objects = i_isolate->heap()->serialized_objects();
+  } else {
+    // context dependent
+    i::Handle<i::Context> env = Utils::OpenHandle(context);
+    if (env->serialized_objects()->IsSmi()) {
+      DCHECK_EQ(env->serialized_objects(), i::Smi::kZero);
+      return nullptr;
+    }
+
+    DCHECK(env->serialized_objects()->IsFixedArray());
+    objects = i::FixedArray::cast(env->serialized_objects());
+  }
+
+  int int_index = static_cast<int>(index);
+  if (int_index < objects->length()) {
+    i::Handle<i::Object> obj(objects->get(int_index), i_isolate);
+    if (!obj->IsUndefined(i_isolate)) {
+      objects->set_undefined(i_isolate, int_index);
+      return obj.location();
+    }
+  }
+  return nullptr;
+}
+
 void Context::Enter() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
@@ -1188,19 +1342,6 @@ Context::BackupIncumbentScope::~BackupIncumbentScope() {
   i::Isolate* isolate = env->GetIsolate();
   isolate->set_top_backup_incumbent_scope(prev_);
 }
-
-static void* DecodeSmiToAligned(i::Object* value, const char* location) {
-  Utils::ApiCheck(value->IsSmi(), location, "Not a Smi");
-  return reinterpret_cast<void*>(value);
-}
-
-
-static i::Smi* EncodeAlignedAsSmi(void* value, const char* location) {
-  i::Smi* smi = reinterpret_cast<i::Smi*>(value);
-  Utils::ApiCheck(smi->IsSmi(), location, "Pointer is not aligned");
-  return smi;
-}
-
 
 static i::Handle<i::FixedArray> EmbedderDataFor(Context* context,
                                                 int index,

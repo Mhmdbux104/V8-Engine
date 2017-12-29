@@ -4,6 +4,7 @@
 
 #include "src/snapshot/startup-serializer.h"
 
+#include <iostream>
 #include "src/api.h"
 #include "src/objects-inl.h"
 #include "src/v8threads.h"
@@ -116,14 +117,51 @@ void StartupSerializer::Synchronize(VisitorSynchronization::SyncTag tag) {
   sink_.Put(kSynchronize, "Synchronize");
 }
 
-void StartupSerializer::SerializeStrongReferences() {
+static bool VerifyHandles(ObjectToIndexHashMap* object_map,
+                          GlobalHandles* global_handles,
+                          EternalHandles* eternal_handles) {
+  class Verifier : public RootVisitor {
+   public:
+    explicit Verifier(ObjectToIndexHashMap* map) : map_(map) {}
+    virtual void VisitRootPointers(Root root, Object** start, Object** end) {
+      for (Object** p = start; p < end; p++) {
+        Maybe<uint32_t> maybe_index = map_->Get(*p);
+        if (maybe_index.IsNothing()) {
+          bad_handles_.push_back(*p);
+        }
+      }
+    }
+
+    ObjectToIndexHashMap* map_;
+    std::vector<Object*> bad_handles_;
+  };
+
+  Verifier verifier(object_map);
+  global_handles->IterateAllRoots(&verifier);
+  eternal_handles->IterateAllRoots(&verifier);
+
+  size_t size = verifier.bad_handles_.size();
+  if (size == 0) return true;
+
+  std::cerr << "Unregistered handles:" << std::endl;
+  for (size_t i = 0; i < size; ++i) {
+    Brief brief(verifier.bad_handles_[i]);
+    std::cerr << brief << std::endl;
+  }
+
+  return false;
+}
+
+void StartupSerializer::SerializeStrongReferences(
+    ObjectToIndexHashMap* object_map) {
   Isolate* isolate = this->isolate();
   // No active threads.
   CHECK_NULL(isolate->thread_manager()->FirstThreadStateInUse());
   // No active or weak handles.
   CHECK(isolate->handle_scope_implementer()->blocks()->empty());
-  CHECK_EQ(0, isolate->global_handles()->global_handles_count());
-  CHECK_EQ(0, isolate->eternal_handles()->NumberOfHandles());
+  CHECK(VerifyHandles(object_map, isolate->global_handles(),
+                      isolate->eternal_handles()));
+
   // Visit smi roots.
   // Clear the stack limits to make the snapshot reproducible.
   // Reset it again afterwards.

@@ -326,6 +326,7 @@ class Local {
   template<class F1, class F2> friend class PersistentValueVector;
   template <class F>
   friend class ReturnValue;
+  friend class Isolate;
 
   explicit V8_INLINE Local(T* that) : val_(that) {}
   V8_INLINE static Local<T> New(Isolate* isolate, T* that);
@@ -888,6 +889,10 @@ class V8_EXPORT HandleScope {
   static internal::Object** CreateHandle(internal::HeapObject* heap_object,
                                          internal::Object* value);
 
+  static internal::Object** GetDataFromSnapshotAndRelease(Isolate* isolate,
+                                                          Context* context,
+                                                          size_t index);
+
   internal::Isolate* isolate_;
   internal::Object** prev_next_;
   internal::Object** prev_limit_;
@@ -899,6 +904,9 @@ class V8_EXPORT HandleScope {
   // a HeapObject* in their shortcuts.
   friend class Object;
   friend class Context;
+
+  // Isolate::GetDataFromSnapshotAndRelease uses GetDataFromSnapshotAndRelease
+  friend class Isolate;
 };
 
 
@@ -7753,6 +7761,18 @@ class V8_EXPORT Isolate {
   void SetWasmCompileStreamingCallback(ApiImplementationCallback callback);
 
   /**
+   * Get a data included in the snapshot by index and remove the data
+   * from snapshot, subsequent invocations with the same index
+   * return MaybeLocal<>.
+   */
+  template <class T>
+  MaybeLocal<T> GetDataFromSnapshotAndRelease(size_t index) {
+    T* p = reinterpret_cast<T*>(
+        HandleScope::GetDataFromSnapshotAndRelease(this, nullptr, index));
+    return Local<T>::New(this, p);
+  }
+
+  /**
   * Check if V8 is dead and therefore unusable.  This is the case after
   * fatal errors such as out-of-memory situations.
   */
@@ -8265,6 +8285,29 @@ class V8_EXPORT SnapshotCreator {
   size_t AddTemplate(Local<Template> template_obj);
 
   /**
+   * Add a context independent object to be included in the snapshot blob.
+   * \returns the index of the object in the snapshot blob.
+   */
+  template <class T>
+  size_t AddData(Local<T> object) {
+    return AddData(MaybeLocal<Context>(), Local<Data>(object));
+  }
+
+  /**
+   * Add a context dependent object to be included in the snapshot blob.
+   *
+   * \param context the Context object the object depends on,
+   * must has beed included in the snapshot blob too by either
+   * SnapshotCreator::SetDefaultContext or SnapshotCreator::AddContext
+   *
+   * \returns the index of the object in the snapshot blob.
+   */
+  template <class T>
+  size_t AddData(Local<Context> context, Local<T> object) {
+    return AddData(MaybeLocal<Context>(context), Local<Data>(object));
+  }
+
+  /**
    * Created a snapshot data blob.
    * This must not be called from within a handle scope.
    * \param function_code_handling whether to include compiled function code
@@ -8279,6 +8322,7 @@ class V8_EXPORT SnapshotCreator {
   void operator=(const SnapshotCreator&) = delete;
 
  private:
+  size_t AddData(MaybeLocal<Context> context, Local<Data> object);
   void* data_;
 };
 
@@ -8744,6 +8788,18 @@ class V8_EXPORT Context {
    * special meaning for Chrome's debugger.
    */
   void SetAlignedPointerInEmbedderData(int index, void* value);
+
+  /**
+   * Get a data included in the snapshot by index and remove the data
+   * from snapshot, subsequent invocations with the same index
+   * return MaybeLocal<>.
+   */
+  template <class T>
+  MaybeLocal<T> GetDataFromSnapshotAndRelease(size_t index) {
+    T* p = reinterpret_cast<T*>(
+        HandleScope::GetDataFromSnapshotAndRelease(GetIsolate(), this, index));
+    return Local<T>::New(GetIsolate(), p);
+  }
 
   /**
    * Control whether code generation from strings is allowed. Calling
