@@ -1,0 +1,36 @@
+module string {
+
+verbatim kOperationLessThan         = 'Operation::kLessThan';
+verbatim kOperationLessThanEqual    = 'Operation::kLessThanEqual';
+verbatim kOperationGreaterThan      = 'Operation::kGreaterThan';
+verbatim kOperationGreaterThanEqual = 'Operation::kGreaterThanEqual';
+
+extern function void Print(Object);
+extern function void GenerateStringRelationalComparison(Context, Object, Object, verbatim);
+extern function void GenerateStringEqual(Context, Object, Object);
+extern function bool TaggedIsSmi(Object);
+        
+builtin Boolean StringEqual(left: Object, right: Object) {
+  GenerateStringEqual(context, left, right);
+}
+
+builtin Boolean TestStub(left: Object, right: Object) {
+  y: Object = right;
+  x: Object = left;
+  if (TaggedIsSmi(x)) {
+    y = left;
+    if (y == x) {
+      x: Object = right;
+      y = x;
+      return true;
+    } else {
+      x = left;
+    }
+  }
+  Print(x);
+  Print(y);
+  return cast<Boolean>(x != y);
+}
+
+}
+

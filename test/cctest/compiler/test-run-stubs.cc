@@ -63,6 +63,7 @@ class StubTester {
 
  private:
   Graph* InitializeFunctionTester(Handle<Code> stub) {
+    stub->Print();
     // Add target, effect and control.
     int node_count = GetParameterCountWithContext() + 3;
     // Add extra inputs for the JSFunction parameter and the receiver (which for
@@ -231,6 +232,27 @@ TEST(RunArrayExtractDoubleStubTooBigForNewSpace) {
         static_cast<FixedDoubleArray*>(source_array->elements())->get_scalar(i),
         static_cast<FixedDoubleArray*>(result->elements())->get_scalar(i));
   }
+}
+
+TEST(RunTestStub) {
+  HandleAndZoneScope scope;
+  Isolate* isolate = scope.main_isolate();
+  Zone* zone = scope.main_zone();
+
+  StubTester tester(isolate, zone, Builtins::kTestStub);
+
+  Handle<JSArray> t1 = isolate->factory()->NewJSArray(
+      PACKED_DOUBLE_ELEMENTS, 50, 50, INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE,
+      TENURED);
+  Handle<JSArray> t2 = isolate->factory()->NewJSArray(
+      PACKED_DOUBLE_ELEMENTS, 25, 25, INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE,
+      TENURED);
+  USE(t1);
+  USE(t2);
+
+  // Actually call through to the stub, verifying its result.
+  Handle<Object> result = tester.Call(t1, t2);
+  result->Print();
 }
 
 }  // namespace compiler
