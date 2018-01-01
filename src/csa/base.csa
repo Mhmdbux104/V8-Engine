@@ -1,0 +1,50 @@
+module string {
+
+verbatim kOperationLessThan         = "Operation::kLessThan";
+verbatim kOperationLessThanEqual    = "Operation::kLessThanEqual";
+verbatim kOperationGreaterThan      = "Operation::kGreaterThan";
+verbatim kOperationGreaterThanEqual = "Operation::kGreaterThanEqual";
+
+extern function void Print(Object);
+extern function void GenerateStringRelationalComparison(Context, Object, Object, verbatim);
+extern function void GenerateStringEqual(Context, Object, Object);
+extern function bool TaggedIsSmi(Object);
+extern builtin Object ToObject(Context, Object);
+extern function number ToLength_Inline(Context, Object);
+extern function Object GetProperty(Context, Object, String);
+        
+builtin Boolean StringEqual(context: Context, left: Object, right: Object) {
+  GenerateStringEqual(context, left, right);
+}
+
+builtin Boolean TestStub(context: Context, left: Object, right: Object) {
+  y: Object = right;
+  x: Object = left;
+  z: Object = 1;
+  if (TaggedIsSmi(x)) {
+    y = left;
+    if (y == x) {
+      x: Object = right;
+      y = x;
+      return true;
+    } else {
+      x = left;
+    }
+  }
+  Print(x);
+  Print(y);
+  return cast<Boolean>(x != y);
+}
+
+builtin Object ArraySlpice(context: Context, this: Object) {
+ // 1. Let O be ToObject(this value).
+ // 2. ReturnIfAbrupt(O).
+ o : Object = ToObject(context, this);
+
+ // 3. Let len be ToLength(Get(O, "length")).
+ // 4. ReturnIfAbrupt(len).
+ len : number = ToLength_Inline(context, GetProperty(context, o, "length"));
+}
+
+}
+
