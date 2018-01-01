@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce958b78_35dcbadd",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3213,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-01T01:54:38Z",
+      "side": 1,
+      "message": "Note that this approach generates 9x9 copies of this function: https://chromium-review.googlesource.com/c/v8/v8/+/727448/3/src/elements.cc#3182",
+      "revId": "a09d38562371682aa4f33003a384ecbeed30857b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
