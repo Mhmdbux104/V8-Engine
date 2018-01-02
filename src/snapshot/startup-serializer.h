@@ -35,6 +35,11 @@ class StartupSerializer : public Serializer<> {
     return root_has_been_serialized_.test(root_index);
   }
 
+  // As safety precaution, we check whether objects referenced by global and
+  // eternal handles have been serialized. We mark them here and later check
+  // the mark in CheckHandles.
+  void MarkKnownHandles(FixedArray* serialized);
+
  private:
   class PartialCacheIndexMap {
    public:
@@ -71,6 +76,10 @@ class StartupSerializer : public Serializer<> {
 
   void CheckRehashability(HeapObject* obj);
 
+  // Check that objects referenced by global and eternal handles have been
+  // marked that they have been serialized.
+  void CheckHandles();
+
   const bool clear_function_code_;
   std::bitset<Heap::kStrongRootListLength> root_has_been_serialized_;
   PartialCacheIndexMap partial_cache_index_map_;
@@ -79,6 +88,9 @@ class StartupSerializer : public Serializer<> {
   // Indicates whether we only serialized hash tables that we can rehash.
   // TODO(yangguo): generalize rehashing, and remove this flag.
   bool can_be_rehashed_;
+
+  std::vector<bool> global_handle_visited_;
+  std::vector<bool> eternal_handle_visited_;
 
   DISALLOW_COPY_AND_ASSIGN(StartupSerializer);
 };
