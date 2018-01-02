@@ -191,6 +191,24 @@ inline ElementsKind GetHoleyElementsKind(ElementsKind packed_kind) {
   return packed_kind;
 }
 
+inline bool UnionElementsKindUptoPackedness(ElementsKind* a_out,
+                                            ElementsKind b) {
+  ElementsKind a = *a_out;
+  *a_out = std::max(a, b);
+  switch (a) {
+    case HOLEY_SMI_ELEMENTS:
+    case PACKED_SMI_ELEMENTS:
+      return b == PACKED_SMI_ELEMENTS || b == HOLEY_SMI_ELEMENTS;
+    case PACKED_ELEMENTS:
+    case HOLEY_ELEMENTS:
+      return b == PACKED_ELEMENTS || b == HOLEY_ELEMENTS;
+    case PACKED_DOUBLE_ELEMENTS:
+    case HOLEY_DOUBLE_ELEMENTS:
+      return b == PACKED_DOUBLE_ELEMENTS || b == HOLEY_DOUBLE_ELEMENTS;
+    default:
+      return false;
+  }
+}
 
 inline ElementsKind FastSmiToObjectElementsKind(ElementsKind from_kind) {
   DCHECK(IsSmiElementsKind(from_kind));

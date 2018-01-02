@@ -3428,11 +3428,12 @@ Reduction JSCallReducer::ReduceArrayPrototypePush(Node* node) {
   if (result == NodeProperties::kNoReceiverMaps) return NoChange();
   if (receiver_maps.size() == 0) return NoChange();
 
-  const ElementsKind kind = receiver_maps[0]->elements_kind();
+  ElementsKind kind = receiver_maps[0]->elements_kind();
 
   for (Handle<Map> receiver_map : receiver_maps) {
     if (!CanInlineArrayResizeOperation(receiver_map)) return NoChange();
-    if (receiver_map->elements_kind() != kind) return NoChange();
+    if (!UnionElementsKindUptoPackedness(&kind, receiver_map->elements_kind()))
+      return NoChange();
   }
 
   // Install code dependencies on the {receiver} prototype maps and the
