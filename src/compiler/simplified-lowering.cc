@@ -2551,6 +2551,11 @@ class RepresentationSelector {
         }
         return;
       }
+      case IrOpcode::kNumberIsFloat64Hole: {
+        ProcessInput(node, 0, UseInfo::TruncatingFloat64());
+        // Assume the output is boolean.
+        return SetOutput(node, MachineRepresentation::kBit);
+      }
       case IrOpcode::kTransitionAndStoreElement: {
         Type* value_type = TypeOf(node->InputAt(2));
 
