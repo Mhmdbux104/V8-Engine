@@ -22,6 +22,7 @@ StartupSerializer::StartupSerializer(
 }
 
 StartupSerializer::~StartupSerializer() {
+  CheckHandles();
   RestoreExternalReferenceRedirectors(accessor_infos_);
   RestoreExternalReferenceRedirectors(call_handler_infos_);
   OutputStatistics("StartupSerializer");
@@ -122,8 +123,17 @@ void StartupSerializer::SerializeStrongReferences() {
   CHECK_NULL(isolate->thread_manager()->FirstThreadStateInUse());
   // No active or weak handles.
   CHECK(isolate->handle_scope_implementer()->blocks()->empty());
-  CHECK_EQ(0, isolate->global_handles()->global_handles_count());
-  CHECK_EQ(0, isolate->eternal_handles()->NumberOfHandles());
+
+  global_handle_visited_.reserve(
+      isolate->global_handles()->global_handles_count());
+  std::fill(global_handle_visited_.begin(), global_handle_visited_.end(),
+            false);
+  eternal_handle_visited_.reserve(
+      isolate->eternal_handles()->NumberOfHandles());
+  std::fill(eternal_handle_visited_.begin(), eternal_handle_visited_.end(),
+            false);
+  MarkKnownHandles(isolate->heap()->serialized_objects());
+
   // Visit smi roots.
   // Clear the stack limits to make the snapshot reproducible.
   // Reset it again afterwards.
@@ -132,6 +142,70 @@ void StartupSerializer::SerializeStrongReferences() {
   isolate->heap()->SetStackLimits();
   // First visit immortal immovables to make sure they end up in the first page.
   isolate->heap()->IterateStrongRoots(this, VISIT_FOR_SERIALIZATION);
+}
+
+void StartupSerializer::MarkKnownHandles(FixedArray* serialized) {
+  class Visitor : public RootVisitor {
+   public:
+    Visitor(StartupSerializer* startup_serializer, FixedArray* serialized)
+        : startup_serializer_(startup_serializer) {
+      for (int i = 0; i < serialized->length(); i++) {
+        serialized_[serialized->get(i)] = true;
+      }
+    }
+
+    virtual void VisitRootPointers(Root root, Object** start, Object** end) {
+      std::vector<bool>& visited =
+          (root == Root::kGlobalHandles)
+              ? startup_serializer_->global_handle_visited_
+              : startup_serializer_->eternal_handle_visited_;
+      for (Object** p = start; p < end; p++) {
+        if (serialized_.find(*p) != serialized_.end()) {
+          visited[p - start] = true;
+        }
+      }
+    }
+
+   private:
+    StartupSerializer* startup_serializer_;
+    std::unordered_map<Object*, bool> serialized_;
+  };
+
+  Visitor visitor(this, serialized);
+  isolate()->global_handles()->IterateAllRoots(&visitor);
+  isolate()->eternal_handles()->IterateAllRoots(&visitor);
+}
+
+void StartupSerializer::CheckHandles() {
+  class Visitor : public RootVisitor {
+   public:
+    explicit Visitor(StartupSerializer* startup_serializer)
+        : ok(true), startup_serializer_(startup_serializer) {}
+
+    virtual void VisitRootPointers(Root root, Object** start, Object** end) {
+      std::vector<bool>& visited =
+          (root == Root::kGlobalHandles)
+              ? startup_serializer_->global_handle_visited_
+              : startup_serializer_->eternal_handle_visited_;
+      for (Object** p = start; p < end; p++) {
+        if (visited[p - start]) continue;
+        PrintF("%s handle not serialized: ",
+               root == Root::kGlobalHandles ? "global" : "eternal");
+        (*p)->Print();
+        ok = false;
+      }
+    }
+
+    bool ok;
+
+   private:
+    StartupSerializer* startup_serializer_;
+  };
+
+  Visitor visitor(this);
+  isolate()->global_handles()->IterateAllRoots(&visitor);
+  isolate()->eternal_handles()->IterateAllRoots(&visitor);
+  CHECK(visitor.ok);
 }
 
 void StartupSerializer::VisitRootPointers(Root root, Object** start,
