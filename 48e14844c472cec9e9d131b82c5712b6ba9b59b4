@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af9c1aca_2595288d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-01-02T17:11:45Z",
+      "side": 1,
+      "message": "I\u0027m unsure if this is correct, please take a good look.",
+      "range": {
+        "startLine": 3448,
+        "startChar": 38,
+        "endLine": 3448,
+        "endChar": 0
+      },
+      "revId": "48e14844c472cec9e9d131b82c5712b6ba9b59b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
