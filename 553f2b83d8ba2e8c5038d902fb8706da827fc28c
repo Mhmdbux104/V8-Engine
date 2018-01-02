@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be3d54c0_3bc26834",
+        "filename": "src/base/macros.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2018-01-02T21:50:11Z",
+      "side": 1,
+      "message": "Could you add a static check that sizeof(int_t) \u003c sizeof(biggest_int_t)",
+      "revId": "553f2b83d8ba2e8c5038d902fb8706da827fc28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
