@@ -123,6 +123,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9892172f_3ae6fe4f",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-02T11:48:43Z",
+      "side": 1,
+      "message": "I\u0027d rather keep things simple and live with the extra register shuffles for now - they aren\u0027t very expensive particularly in relation to all theo other stuff happening in iteration. As it is, I don\u0027t think this code is correct because it notifies the oberver_ that the registers are allocated twice (once for the original register allocations, and once for the RegisterListAllocateEvent below. Could you please remove this for now.",
+      "parentUuid": "7c39d68c_ee02b67a",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
