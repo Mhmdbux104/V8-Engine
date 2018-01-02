@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b020dea1_3a84e0b8",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1243002
+      },
+      "writtenOn": "2018-01-02T18:21:16Z",
+      "side": 1,
+      "message": "\u003eWas this include missing before?\n\nI think so.\nI think I was getting presubmit complaints because this file used unique_ptr without including \u003cmemory\u003e.\n\n\u003e It does not seem to be needed because of this CL. \n\nCorrect.\nI guess the issue was caused earlier but the presubmit warning didn\u0027t exist back then or was ignored.\nShould I remove this addition?",
+      "parentUuid": "61d28c4d_e09285d0",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c113895_be48787c",
         "filename": "test/fuzzer/fuzzer-support.cc",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba4f29a_c3385ab3",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1243002
+      },
+      "writtenOn": "2018-01-02T18:21:16Z",
+      "side": 1,
+      "message": "OK. Leaving this here.",
+      "parentUuid": "7efac0ec_fc5c89a1",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "83f261d8_ef38ce15",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1243002
+      },
+      "writtenOn": "2018-01-02T18:21:16Z",
+      "side": 1,
+      "message": "I\u0027ll leave this here then.",
+      "parentUuid": "b53abd25_2a8a3cb0",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1486c93_a81c9636",
         "filename": "test/fuzzer/fuzzer-support.h",
         "patchSetId": 3
@@ -118,6 +172,30 @@
       "writtenOn": "2017-12-29T07:30:35Z",
       "side": 1,
       "message": "This should be named active, like \"InitializeThread\", or maybe better \"InitializeOnMainThread\", because the current name suggests that this should be called by each thread that uses the FuzzerSupport. But there should only be one thread anyway, right?",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dad1780_760c7cf7",
+        "filename": "test/fuzzer/fuzzer-support.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1243002
+      },
+      "writtenOn": "2018-01-02T18:21:16Z",
+      "side": 1,
+      "message": "\u003eBut there should only be one thread anyway, right?\nYes. I think the name of this function is incorrect in addition to being inactive.\nDoes InitializeAfterFork sound good?",
+      "parentUuid": "d1486c93_a81c9636",
       "range": {
         "startLine": 25,
         "startChar": 7,
