@@ -92,6 +92,10 @@ class JSCallReducer final : public AdvancedReducer {
   Reduction ReduceReturnReceiver(Node* node);
   Reduction ReduceStringPrototypeIndexOf(Handle<JSFunction> function,
                                          Node* node);
+  Reduction ReduceStringPrototypeCharAt(Handle<JSFunction> function,
+                                        Node* node);
+  Reduction ReduceStringPrototypeCharCodeAt(Handle<JSFunction> function,
+                                            Node* node);
 
   Reduction ReduceSoftDeoptimize(Node* node, DeoptimizeReason reason);
 
