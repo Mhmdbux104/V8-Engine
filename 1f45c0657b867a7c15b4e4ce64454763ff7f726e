@@ -141,6 +141,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09edacc3_59dbbac4",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-02T16:35:07Z",
+      "side": 1,
+      "message": "What if I just got rid of the observer dispatches, and changed it to a more general form with template magic:\n\n```\n// Todo: use SFINAE trick to report a good error via static assert if a parameter is not\n// a Register\ntemplate\u003ctypename... Regs\u003e\nRegisterList AsContiguousRegisterList(Register firstReg, Regs otherRegs) {\n  DCHECK(Register::AreContiguous(firstReg, ...otherRegs));\n\n  return RegisterList(firstReg.index(), sizeof...(otherRegs) + 1);\n}\n```\n\nThe pros:\n- avoid unnecessary shuffling (great that it\u0027s fast, but there\u0027s no real need for it)\n- clearly shows the intent that the register list is from a set of already-contiguous registers\n- doesn\u0027t do any extra dispatching\n\nThe cons:\n- some template craziness\n\n---\n\nI\u0027ll do the other way if you really prefer that, but something about the unnecessary shuffling doesn\u0027t sit right with me, so I hope I can provide a clear way to avoid it in cases where we know we can.",
+      "parentUuid": "9892172f_3ae6fe4f",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
