@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d66e782_6aea77cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-02T17:13:27Z",
+      "side": 1,
+      "message": "Could you add a little more description for this? It looks like this change forwards these functions to the underlying platform, which seems reasonable. What was the behavior before, and what problem does this solve?",
+      "revId": "7474df362769f55bc837e3d532af75811fd0722f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
