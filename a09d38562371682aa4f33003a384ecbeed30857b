@@ -16,6 +16,24 @@
       "revId": "a09d38562371682aa4f33003a384ecbeed30857b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d02574_3f2e7134",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3213,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-02T01:34:47Z",
+      "side": 1,
+      "message": "Thanks Choongwoo, I didn\u0027t see this earlier PS in your CL.  I checked and indeed it increased the d8 binary by \u003e72KB!  After trying a few things, I found its fastest, with minimal Heap/GC and impact on binary size, to copy the source with memcpy (like in your CL) and use Zone to allocate the temporary data.\nThanks again for the tip.",
+      "parentUuid": "ce958b78_35dcbadd",
+      "revId": "a09d38562371682aa4f33003a384ecbeed30857b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
