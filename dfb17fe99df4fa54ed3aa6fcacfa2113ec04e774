@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f99ad7df_b51e9b24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2018-01-02T20:56:19Z",
+      "side": 1,
+      "message": "Sorry, I should have known that. Fixing.",
+      "parentUuid": "1524c6ad_a58040a9",
+      "revId": "dfb17fe99df4fa54ed3aa6fcacfa2113ec04e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3acb8f5_af25d184",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a5856b70_e890f29b",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2018-01-02T20:56:19Z",
+      "side": 1,
+      "message": "Removed \"The following\" and used \"Defines\" instead (more concise).",
+      "parentUuid": "e3acb8f5_af25d184",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "dfb17fe99df4fa54ed3aa6fcacfa2113ec04e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d88fc05_5a0724ba",
         "filename": "src/wasm/wasm-value.h",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2017-12-29T13:21:41Z",
       "side": 1,
       "message": "This class does not belong to this header. It\u0027s hard to say where it belongs though.\nMaybe just make it a function (template \u003ctypename int_t\u003e is_inbounds(double d)), and move it to macros.h?",
+      "revId": "dfb17fe99df4fa54ed3aa6fcacfa2113ec04e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938e6d91_f6bc28fe",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2018-01-02T20:56:19Z",
+      "side": 1,
+      "message": "I agree that this wasn\u0027t the best place to put it. I\u0027ll move it to macros.h, which looks like a better spot (and make it a functions with the constexprs within the function).",
+      "parentUuid": "4d88fc05_5a0724ba",
       "revId": "dfb17fe99df4fa54ed3aa6fcacfa2113ec04e774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
