@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c349eb09_e2bb80c7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-01-02T17:11:56Z",
+      "side": 1,
+      "message": "This is an attempt to allow mixed packed/holey arrays of the same kind (Smi/Object/Double)",
+      "range": {
+        "startLine": 3436,
+        "startChar": 24,
+        "endLine": 3436,
+        "endChar": 0
+      },
+      "revId": "a33788c5be38dc6dbaea96f773f94c550001938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
