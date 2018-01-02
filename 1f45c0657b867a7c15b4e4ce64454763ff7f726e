@@ -159,6 +159,24 @@
       "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c292cfc5_d690ffe9",
+        "filename": "src/interpreter/bytecode-register-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-02T17:05:00Z",
+      "side": 1,
+      "message": "This might be possible, however it still seems like added complexity for marginal benefit to me (in particular, it is adding assumptions in the bytecode generator that registers are always allocated consecutively which  need not be the case if we change the register allocator someday). \n\nEither way, lets do the simple thing in this CL and consider this as a separate CL if you are still keen on it - I\u0027d like to see how generally applicable it is or whether it only effects this single use-case..",
+      "parentUuid": "09edacc3_59dbbac4",
+      "revId": "1f45c0657b867a7c15b4e4ce64454763ff7f726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
