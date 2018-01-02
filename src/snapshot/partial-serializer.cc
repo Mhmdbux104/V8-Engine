@@ -46,6 +46,9 @@ void PartialSerializer::Serialize(Object** o, bool include_global_proxy) {
   SerializeDeferredObjects();
   SerializeEmbedderFields();
   Pad();
+
+  startup_serializer_->MarkKnownHandles(
+      FixedArray::cast(context->serialized_objects()));
 }
 
 void PartialSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
