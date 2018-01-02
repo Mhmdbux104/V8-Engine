@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7efac0ec_fc5c89a1",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-02T12:12:59Z",
+      "side": 1,
+      "message": "v8::V8::Initialize() needs to be called after v8::V8::InitializePlatform, so if we need to do that after construction then we also need to do v8::V8::Initialize here",
+      "parentUuid": "6c113895_be48787c",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b20102ac_daba61eb",
         "filename": "test/fuzzer/fuzzer-support.cc",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "side": 1,
       "message": "If it can be moved to the constructor, I would prefer to do so.",
       "parentUuid": "b20102ac_daba61eb",
+      "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53abd25_2a8a3cb0",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-02T12:12:59Z",
+      "side": 1,
+      "message": "I\u0027d prefer that it\u0027s left here and done while initializing the isolate - it doesn\u0027t actually do much so wouldn\u0027t save much time and I think it\u0027s simpler to do everything together.",
+      "parentUuid": "35402d13_a3c3ce37",
       "revId": "d5ff92f7d73d8372d56ed9b7fb9a81b9d0b80a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
