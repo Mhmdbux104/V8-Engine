@@ -8,17 +8,27 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <memory>
+
 #include "include/libplatform/libplatform.h"
 
 #include "src/flags.h"
 
 namespace v8_fuzzer {
 
-FuzzerSupport::FuzzerSupport(int* argc, char*** argv) {
+FuzzerSupport::FuzzerSupport(int* argc, char*** argv)
+    : is_initialization_complete_(false) {
   v8::internal::FLAG_expose_gc = true;
   v8::V8::SetFlagsFromCommandLine(argc, *argv, true);
   v8::V8::InitializeICUDefaultLocation((*argv)[0]);
   v8::V8::InitializeExternalStartupData((*argv)[0]);
+}
+
+// Perform initialization that must be done after afl-fuzz causes this process
+// to fork.
+void FuzzerSupport::InitializeAfterFork() {
+  DCHECK(!is_initialization_complete_);
+  is_initialization_complete_ = true;
   platform_ = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform_.get());
   v8::V8::Initialize();
@@ -71,6 +81,9 @@ void FuzzerSupport::InitializeFuzzerSupport(int* argc, char*** argv) {
 // static
 FuzzerSupport* FuzzerSupport::Get() {
   DCHECK_NOT_NULL(FuzzerSupport::fuzzer_support_);
+  if (!FuzzerSupport::fuzzer_support_->is_initialization_complete_)
+    FuzzerSupport::fuzzer_support_->InitializeAfterFork();
+
   return FuzzerSupport::fuzzer_support_.get();
 }
 
