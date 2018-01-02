@@ -5,6 +5,7 @@
 #ifndef V8_BASE_MACROS_H_
 #define V8_BASE_MACROS_H_
 
+#include <limits>
 #include "src/base/compiler-specific.h"
 #include "src/base/format-macros.h"
 #include "src/base/logging.h"
@@ -309,6 +310,26 @@ inline void* AlignedAddress(void* address, size_t alignment) {
   DCHECK_EQ(alignment & (alignment - 1), 0u);
   return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(address) &
                                  ~static_cast<uintptr_t>(alignment - 1));
+}
+
+// Bounds checks for WASM float to integer conversions, which does
+// truncation. Hence, the range of legal values is (min - 1, max +
+// 1). Note: This function can't handle biggest_int_t integers because
+// we can't verify bounds values.
+template <typename int_t, typename float_t, typename biggest_int_t = int64_t>
+bool is_inbounds(float_t v) {
+  constexpr float_t kLowerBound =
+      static_cast<float_t>(std::numeric_limits<int_t>::min()) - 1;
+  constexpr float_t kUpperBound =
+      static_cast<float_t>(std::numeric_limits<int_t>::max()) + 1;
+  constexpr bool kLowerBoundIsMin =
+      static_cast<biggest_int_t>(kLowerBound) ==
+      static_cast<biggest_int_t>(std::numeric_limits<int_t>::min());
+  constexpr bool kUpperBoundIsMax =
+      static_cast<biggest_int_t>(kUpperBound) ==
+      static_cast<biggest_int_t>(std::numeric_limits<int_t>::max());
+  return (kLowerBoundIsMin ? (kLowerBound <= v) : (kLowerBound < v)) &&
+         (kUpperBoundIsMax ? (v <= kUpperBound) : (v < kUpperBound));
 }
 
 #endif   // V8_BASE_MACROS_H_
