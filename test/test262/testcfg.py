@@ -47,7 +47,7 @@ FEATURE_FLAGS = {
   'regexp-named-groups': '--harmony-regexp-named-captures',
   'regexp-unicode-property-escapes': '--harmony-regexp-property',
   'Promise.prototype.finally': '--harmony-promise-finally',
-  'class-fields-public': '--harmony-class-fields',
+  'class-fields-public': '--harmony-public-fields',
 }
 
 SKIPPED_FEATURES = set(['class-fields-private', 'optional-catch-binding'])
@@ -245,23 +245,20 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    if self._expected_exception is not None:
-      return ExceptionOutProc(self.expected_outcomes, self._expected_exception)
-    if self.expected_outcomes == outproc.OUTCOMES_PASS:
-      return PASS_NO_EXCEPTION
-    return NoExceptionOutProc(self.expected_outcomes)
+    if self._expected_exception is None:
+      return NoExceptionOutProc(self._expected_outcomes)
+    return OutProc(self._expected_outcomes, self._expected_exception)
 
 
-class ExceptionOutProc(outproc.OutProc):
-  """Output processor for tests with expected exception."""
+class OutProc(outproc.OutProc):
   def __init__(self, expected_outcomes, expected_exception=None):
-    super(ExceptionOutProc, self).__init__(expected_outcomes)
+    super(OutProc, self).__init__(expected_outcomes)
     self._expected_exception = expected_exception
 
   def _is_failure_output(self, output):
     if output.exit_code != 0:
       return True
-    if self._expected_exception != self._parse_exception(output.stdout):
+    if (self._expected_exception != self._parse_exception(output.stdout)):
       return True
     return 'FAILED!' in output.stdout
 
@@ -276,27 +273,13 @@ class ExceptionOutProc(outproc.OutProc):
       return None
 
 
-def _is_failure_output(self, output):
-  return (
-    output.exit_code != 0 or
-    'FAILED!' in output.stdout
-  )
-
-
 class NoExceptionOutProc(outproc.OutProc):
   """Output processor optimized for tests without expected exception."""
-NoExceptionOutProc._is_failure_output = _is_failure_output
-
-
-class PassNoExceptionOutProc(outproc.PassOutProc):
-  """
-  Output processor optimized for tests expected to PASS without expected
-  exception.
-  """
-PassNoExceptionOutProc._is_failure_output = _is_failure_output
-
-
-PASS_NO_EXCEPTION = PassNoExceptionOutProc()
+  def _is_failure_output(self, output):
+    return (
+      output.exit_code != 0 or
+      'FAILED!' in output.stdout
+    )
 
 
 def GetSuite(name, root):

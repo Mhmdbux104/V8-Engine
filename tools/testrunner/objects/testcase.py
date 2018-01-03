@@ -38,7 +38,6 @@ from ..local import utils
 FLAGS_PATTERN = re.compile(r"//\s+Flags:(.*)")
 
 
-
 class TestCase(object):
   def __init__(self, suite, path, name):
     self.suite = suite        # TestSuite object
@@ -83,13 +82,13 @@ class TestCase(object):
       outcomes = self.suite.statusfile.get_outcomes(self.name, self.variant)
       self._statusfile_outcomes = filter(not_flag, outcomes)
       self._statusfile_flags = filter(is_flag, outcomes)
-    self.expected_outcomes = (
+    self._expected_outcomes = (
       self._parse_status_file_outcomes(self._statusfile_outcomes))
 
   def _parse_status_file_outcomes(self, outcomes):
     if (statusfile.FAIL_SLOPPY in outcomes and
         '--use-strict' not in self.variant_flags):
-      return outproc.OUTCOMES_FAIL
+      return [statusfile.FAIL]
 
     expected_outcomes = []
     if (statusfile.FAIL in outcomes or
@@ -98,15 +97,14 @@ class TestCase(object):
     if statusfile.CRASH in outcomes:
       expected_outcomes.append(statusfile.CRASH)
 
-    # Do not add PASS if there is nothing else. Empty outcomes are converted to
-    # the global [PASS].
+    # Do not add PASS if there is nothing else. None == [PASS] internally.
     if expected_outcomes and statusfile.PASS in outcomes:
       expected_outcomes.append(statusfile.PASS)
+    return expected_outcomes or None
 
-    # Avoid creating multiple instances of a list with a single FAIL.
-    if expected_outcomes == outproc.OUTCOMES_FAIL:
-      return outproc.OUTCOMES_FAIL
-    return expected_outcomes or outproc.OUTCOMES_PASS
+  @property
+  def expected_outcomes(self):
+    return self._expected_outcomes or [statusfile.PASS]
 
   @property
   def do_skip(self):
@@ -247,9 +245,9 @@ class TestCase(object):
 
   @property
   def output_proc(self):
-    if self.expected_outcomes is outproc.OUTCOMES_PASS:
+    if not self._expected_outcomes:
       return outproc.DEFAULT
-    return outproc.OutProc(self.expected_outcomes)
+    return outproc.OutProc(self._expected_outcomes)
 
   def __cmp__(self, other):
     # Make sure that test cases are sorted correctly if sorted without

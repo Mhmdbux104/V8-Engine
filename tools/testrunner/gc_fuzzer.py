@@ -36,8 +36,8 @@ SLOW_ARCHS = ["arm",
 
 
 class GCFuzzer(base_runner.BaseTestRunner):
-  def __init__(self, *args, **kwargs):
-    super(GCFuzzer, self).__init__(*args, **kwargs)
+  def __init__(self):
+    super(GCFuzzer, self).__init__()
 
     self.fuzzer_rng = None
 
@@ -118,7 +118,7 @@ class GCFuzzer(base_runner.BaseTestRunner):
     return shard
 
   def _do_execute(self, options, args):
-    suite_paths = utils.GetSuitePaths(join(self.basedir, "test"))
+    suite_paths = utils.GetSuitePaths(join(base_runner.BASE_DIR, "test"))
 
     if len(args) == 0:
       suite_paths = [ s for s in suite_paths if s in DEFAULT_TESTS ]
@@ -133,7 +133,7 @@ class GCFuzzer(base_runner.BaseTestRunner):
     suites = []
     for root in suite_paths:
       suite = testsuite.TestSuite.LoadTestSuite(
-          os.path.join(self.basedir, "test", root))
+          os.path.join(base_runner.BASE_DIR, "test", root))
       if suite:
         suites.append(suite)
 
@@ -213,7 +213,7 @@ class GCFuzzer(base_runner.BaseTestRunner):
     for s in suites:
       for t in s.tests:
         # Skip failed tests.
-        if s.HasUnexpectedOutput(t, runner.outputs[t]):
+        if t.output_proc.has_unexpected_output(runner.outputs[t]):
           print '%s failed, skipping' % t.path
           continue
         max_limit = self._get_max_limit_reached(runner.outputs[t])
