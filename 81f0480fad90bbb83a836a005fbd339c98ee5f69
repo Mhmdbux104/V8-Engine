@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cb4e435_0c2c4117",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-03T16:50:29Z",
+      "side": 1,
+      "message": "This is not yet passed yet in predictable mode, right?",
+      "range": {
+        "startLine": 118,
+        "startChar": 58,
+        "endLine": 118,
+        "endChar": 78
+      },
+      "revId": "81f0480fad90bbb83a836a005fbd339c98ee5f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
