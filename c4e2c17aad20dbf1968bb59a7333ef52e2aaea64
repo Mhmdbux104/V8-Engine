@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a7e5bd_1dcff01b",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-03T08:13:33Z",
+      "side": 1,
+      "message": "This looks very hacky. The life time of this PersistentValueVector is confusing and deleted at a somewhat obscure place.\n\nI prefer to use a growing ArrayList here and later turn it into a FixedArray.",
+      "range": {
+        "startLine": 705,
+        "startChar": 20,
+        "endLine": 705,
+        "endChar": 41
+      },
+      "revId": "c4e2c17aad20dbf1968bb59a7333ef52e2aaea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eee01f8_f54b39b8",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-03T08:13:33Z",
+      "side": 1,
+      "message": "I don\u0027t like this layering. Finding unregistered global and eternal handles should be done in the serializer, not partly here and partly in the serializer.",
+      "range": {
+        "startLine": 824,
+        "startChar": 2,
+        "endLine": 824,
+        "endChar": 37
+      },
+      "revId": "c4e2c17aad20dbf1968bb59a7333ef52e2aaea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76931ba5_c7769ddc",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-03T08:13:33Z",
+      "side": 1,
+      "message": "I don\u0027t think this belongs to the HandleScope class. It seems that you chose to do this because HandleScope is the place you can create a new v8::Local. However, that is not necessary: you could just create a v8::internal::Handle and turn it into a v8::Local via v8::Utils::ToLocal.\n\nI also don\u0027t like the way code is shared for the context-dependent and context-independent cases. They should be two separate methods that, if necessary, call into the same helper function.",
+      "range": {
+        "startLine": 1274,
+        "startChar": 32,
+        "endLine": 1274,
+        "endChar": 61
+      },
+      "revId": "c4e2c17aad20dbf1968bb59a7333ef52e2aaea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
