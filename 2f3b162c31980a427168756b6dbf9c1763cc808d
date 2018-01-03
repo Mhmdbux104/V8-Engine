@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35834f09_51fff5df",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-03T17:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f16703a_d131b155",
+      "range": {
+        "startLine": 840,
+        "startChar": 2,
+        "endLine": 847,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d87c481a_37c95994",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 34
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "38891dcf_998b8676",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-03T17:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfd3425_9f54d2eb",
+      "range": {
+        "startLine": 869,
+        "startChar": 18,
+        "endLine": 869,
+        "endChar": 31
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7df0091_c174e4db",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 34
@@ -82,6 +130,30 @@
       "writtenOn": "2018-01-03T16:10:04Z",
       "side": 1,
       "message": "Can we move these to the bytecode generator directly (like BuildIteratorNext)",
+      "range": {
+        "startLine": 859,
+        "startChar": 2,
+        "endLine": 881,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f82f9ae_755ffc42",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-03T17:16:20Z",
+      "side": 1,
+      "message": "Do you mean, instead of using BuildCallIteratorMethod, or just \"get rid of the convenience methods and put them in BytecodeGenerator\"?\n\nFor now, I\u0027m assuming the latter, so I hope that\u0027s what you meant :)\n\nIn practice, IteratorThrow is only useful for yield*, so it\u0027s not too bad to get rid of this and just use BuildCallIteratorMethod in VisitYieldStar, just a bit less concise on screen.",
+      "parentUuid": "f7df0091_c174e4db",
       "range": {
         "startLine": 859,
         "startChar": 2,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "e5c18bb7_59b00d5c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-03T17:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc234642_b5a98308",
+      "range": {
+        "startLine": 3130,
+        "startChar": 46,
+        "endLine": 3130,
+        "endChar": 64
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae02c5f0_826c4317",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 34
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "f4b67ab2_22ae0b20",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4166,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-03T17:16:20Z",
+      "side": 1,
+      "message": "So, there are a few things here:\n\n1) Yield* is the only path which passes a value to any iterator methods, except when the user explicitly authors those calls\n2) Yield* does this for several method calls, all with the same set of arguments (.next, .return and .throw)\n\nSo, if we do the register shuffling, that\u0027s an extra... 18 bytes (or at least, 6x Movs, however many bytes those take?) of Mov bytecodes per yield*, I think, for no real reason (since \u0027input\u0027 is always contiguous with the generator \u0027object\u0027 register for these paths, we should be able to just use those already contiguous registers and avoid the Movs).\n\n---\n\nI think I agree to pass in a RegisterList with both the receiver and arguments for yield*\u0027s benefit, but I\u0027d like to set up that register list ahead of time and avoid adding all those Movs. As you know, this is currently forbidden since the RegisterList(index, size) constructor is now private.\n\nWith this suggestion, we need to do these 6x Movs before it\u0027s even known that the method will be called, which doesn\u0027t seem ideal, either. Is there anything Ross-approved that will allow avoiding the 6x Movs per yield*?",
+      "parentUuid": "ae02c5f0_826c4317",
+      "range": {
+        "startLine": 4160,
+        "startChar": 0,
+        "endLine": 4166,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "892e5385_fc1f6713",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 34
@@ -151,6 +271,30 @@
       "writtenOn": "2018-01-03T16:10:04Z",
       "side": 1,
       "message": "Please move the Bind to a new line (with a new builder()-\u003e call).",
+      "range": {
+        "startLine": 4190,
+        "startChar": 30,
+        "endLine": 4190,
+        "endChar": 34
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d1104c_f4c30ab4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4190,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-03T17:16:20Z",
+      "side": 1,
+      "message": "Done, sort of (the other comment about giving BuildCallIteratorMethod a \"if-not-called\" label makes it irrelevant)",
+      "parentUuid": "892e5385_fc1f6713",
       "range": {
         "startLine": 4190,
         "startChar": 30,
