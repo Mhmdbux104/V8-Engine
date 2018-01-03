@@ -61,7 +61,7 @@ class TestCase(testcase.TestCase):
   @property
   def output_proc(self):
     return outproc.ExpectedOutProc(
-        self.expected_outcomes,
+        self._expected_outcomes,
         os.path.join(self.suite.root, self.path) + EXPECTED_SUFFIX)
 
 

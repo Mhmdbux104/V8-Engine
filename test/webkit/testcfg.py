@@ -105,7 +105,7 @@ class TestCase(testcase.TestCase):
   @property
   def output_proc(self):
     return OutProc(
-        self.expected_outcomes,
+        self._expected_outcomes,
         os.path.join(self.suite.root, self.path) + '-expected.txt')
 
 
