@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca980a99_23400f0c",
+        "filename": "src/base/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-03T09:21:22Z",
+      "side": 1,
+      "message": "It looks like this comment can be reformatted to fit in two lines.",
+      "revId": "3efcac532a35e03e8e7acf5f3f6fb79fef91d7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
