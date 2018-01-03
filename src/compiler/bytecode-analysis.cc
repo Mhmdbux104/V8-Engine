@@ -259,6 +259,7 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
   loop_stack_.push({-1, nullptr});
 
   BytecodeLivenessState* next_bytecode_in_liveness = nullptr;
+  bool is_in_resume_point = false;
 
   int osr_loop_end_offset =
       osr_bailout_id.IsNone() ? -1 : osr_bailout_id.ToInt();
@@ -312,12 +313,34 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
       BytecodeLiveness& liveness = liveness_map_.InitializeLiveness(
           current_offset, bytecode_array()->register_count(), zone());
 
-      UpdateOutLiveness(bytecode, *liveness.out, next_bytecode_in_liveness,
-                        iterator, liveness_map_);
-      liveness.in->CopyFrom(*liveness.out);
-      UpdateInLiveness(bytecode, *liveness.in, iterator);
-
-      next_bytecode_in_liveness = liveness.in;
+      // We want liveness to propagate across suspend points, that is the
+      // liveness coming into a suspend to be the same as the liveness coming
+      // out of a resume.
+      //
+      // So, we look explicitly for the pattern of bytecodes:
+      //
+      //   SuspendGenerator
+      //   Return
+      //   RestoreGeneratorRegisters   <- resume point
+      //
+      // Everything is assumed to be dead between them.
+      if (bytecode == Bytecode::kRestoreGeneratorRegisters) {
+        liveness.out->CopyFrom(*next_bytecode_in_liveness);
+        is_in_resume_point = true;
+      } else if (is_in_resume_point) {
+        if (bytecode == Bytecode::kSuspendGenerator) {
+          liveness.in->CopyFrom(*next_bytecode_in_liveness);
+          is_in_resume_point = false;
+        } else {
+          DCHECK_EQ(iterator.current_bytecode(), Bytecode::kReturn);
+        }
+      } else {
+        UpdateOutLiveness(bytecode, *liveness.out, next_bytecode_in_liveness,
+                          iterator, liveness_map_);
+        liveness.in->CopyFrom(*liveness.out);
+        UpdateInLiveness(bytecode, *liveness.in, iterator);
+        next_bytecode_in_liveness = liveness.in;
+      }
     }
   }
 
@@ -377,6 +400,19 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
 
       int current_offset = iterator.current_offset();
       BytecodeLiveness& liveness = liveness_map_.GetLiveness(current_offset);
+
+      // Propagate liveness unchanged across suspend points (see comment above).
+      if (bytecode == Bytecode::kRestoreGeneratorRegisters) {
+        liveness.out->CopyFrom(*next_bytecode_in_liveness);
+        --iterator;
+        DCHECK_EQ(iterator.current_bytecode(), Bytecode::kReturn);
+        --iterator;
+        DCHECK_EQ(iterator.current_bytecode(), Bytecode::kSuspendGenerator);
+        BytecodeLiveness& liveness =
+            liveness_map_.GetLiveness(iterator.current_offset());
+        liveness.in->CopyFrom(*next_bytecode_in_liveness);
+        continue;
+      }
 
       UpdateOutLiveness(bytecode, *liveness.out, next_bytecode_in_liveness,
                         iterator, liveness_map_);
@@ -511,10 +547,33 @@ bool BytecodeAnalysis::LivenessIsValid() {
   // Ensure that there are no liveness changes if we iterate one more time.
   for (iterator.GoToEnd(); iterator.IsValid(); --iterator) {
     Bytecode bytecode = iterator.current_bytecode();
-
     int current_offset = iterator.current_offset();
 
     BytecodeLiveness& liveness = liveness_map_.GetLiveness(current_offset);
+
+    // Special case suspend points (see comment above in analysis).
+    if (bytecode == Bytecode::kRestoreGeneratorRegisters) {
+      // Out liveness of the resume must equal the next bytecode's in liveness.
+      if (!liveness.out->Equals(*next_bytecode_in_liveness)) {
+        invalid_offset = current_offset;
+        which_invalid = 1;
+        break;
+      }
+      --iterator;
+      DCHECK_EQ(iterator.current_bytecode(), Bytecode::kReturn);
+      --iterator;
+      DCHECK_EQ(iterator.current_bytecode(), Bytecode::kSuspendGenerator);
+      current_offset = iterator.current_offset();
+      BytecodeLiveness& liveness = liveness_map_.GetLiveness(current_offset);
+      // In liveness of the suspend must equal the post-resume bytecode's in
+      // liveness.
+      if (!liveness.in->Equals(*next_bytecode_in_liveness)) {
+        invalid_offset = current_offset;
+        which_invalid = 0;
+        break;
+      }
+      continue;
+    }
 
     previous_liveness.CopyFrom(*liveness.out);
 
