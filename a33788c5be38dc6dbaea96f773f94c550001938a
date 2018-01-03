@@ -22,6 +22,46 @@
       "revId": "a33788c5be38dc6dbaea96f773f94c550001938a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ef87fe_d63911c8",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-03T03:56:10Z",
+      "side": 1,
+      "message": "This function name is a bit mysterious, although I can\u0027t really think of a better one :-(",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 43
+      },
+      "revId": "a33788c5be38dc6dbaea96f773f94c550001938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e557f812_6df31427",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-03T03:56:10Z",
+      "side": 1,
+      "message": "This looks dangerous to me and easy to oversee in the future. Can you avoid this line and instead assign to *a_out only when the condition below is true? The contract with out parameters is easier if they are only assigned in the true case.",
+      "revId": "a33788c5be38dc6dbaea96f773f94c550001938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
