@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea533ecb_91225e11",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-03T19:34:55Z",
+      "side": 1,
+      "message": "nit: This might print on Ctrl-C",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 27
+      },
+      "revId": "6bf6f88e3c04fdc799f43bed588c5ab5245b52cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
