@@ -22,6 +22,30 @@
       "revId": "d973a8bec06453cb18ea796a7184f124edd1ea6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a1700f_85ccca79",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-03T19:09:47Z",
+      "side": 1,
+      "message": "So wrong... But it should be fine now (patch 12).",
+      "parentUuid": "987a26e6_c3422320",
+      "range": {
+        "startLine": 499,
+        "startChar": 26,
+        "endLine": 499,
+        "endChar": 49
+      },
+      "revId": "d973a8bec06453cb18ea796a7184f124edd1ea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
