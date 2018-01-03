@@ -103,7 +103,7 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    return OutProc(self.expected_outcomes,
+    return OutProc(self._expected_outcomes,
                    os.path.join(self.suite.root, self.path),
                    self._expected_fail())
 

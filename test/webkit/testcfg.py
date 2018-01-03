@@ -104,22 +104,26 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    return OutProc(
-        self.expected_outcomes,
+    return WebkitOutProc(
+        self._expected_outcomes,
         os.path.join(self.suite.root, self.path) + '-expected.txt')
 
 
-class OutProc(outproc.ExpectedOutProc):
-  def _is_failure_output(self, output):
-    if output.exit_code != 0:
-      return True
-    return super(OutProc, self)._is_failure_output(output)
+class WebkitOutProc(outproc.ExpectedOutProc):
+  pass
 
-  def _ignore_expected_line(self, line):
-    return (
-        line.startswith('#') or
-        super(OutProc, self)._ignore_expected_line(line)
-    )
+
+# class OutProc(outproc.ExpectedOutProc):
+#   def _is_failure_output(self, output):
+#     if output.exit_code != 0:
+#       return True
+#     return super(OutProc, self)._is_failure_output(output)
+
+#   def _ignore_expected_line(self, line):
+#     return (
+#         line.startswith('#') or
+#         super(OutProc, self)._ignore_expected_line(line)
+#     )
 
 
 def GetSuite(name, root):
