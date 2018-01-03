@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "36c1fac6_d5e7b1a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T17:19:27Z",
+      "side": 1,
+      "message": "Yeah I was meaning the latter (i.e., add BytecodeGenerator::BuildIteratorClose() and BytecodeGenerator::BuildIteratorThrow() convenience methods instead of having them on IteratorRecord.",
+      "parentUuid": "5f82f9ae_755ffc42",
+      "range": {
+        "startLine": 859,
+        "startChar": 2,
+        "endLine": 881,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc234642_b5a98308",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 34
