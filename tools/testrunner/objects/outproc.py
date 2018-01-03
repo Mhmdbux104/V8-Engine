@@ -2,16 +2,23 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import collections
 import itertools
 
 from ..local import statusfile
 
 
-OUTCOMES_PASS = [statusfile.PASS]
-OUTCOMES_FAIL = [statusfile.FAIL]
+Result = collections.namedtuple('Result', ['has_unexpected_output', 'output'])
 
 
-class BaseOutProc(object):
+class OutProc(object):
+  """Output processor optimized for positive tests."""
+  def __init__(self, expected_outcomes):
+    self._expected_outcomes = expected_outcomes
+
+  def process(self, output):
+    return Result(self.has_unexpected_output(output), output)
+
   def has_unexpected_output(self, output):
     return self.get_outcome(output) not in self.expected_outcomes
 
@@ -40,54 +47,39 @@ class BaseOutProc(object):
 
   @property
   def expected_outcomes(self):
-    raise NotImplementedError()
+    return self._expected_outcomes or [statusfile.PASS]
 
 
-def negative(cls):
-  class Neg(cls):
-    @property
-    def negative(self):
-      return True
-  return Neg
-
-
-class PassOutProc(BaseOutProc):
-  """Output processor optimized for positive tests expected to PASS."""
-  def has_unexpected_output(self, output):
-    return self.get_outcome(output) != statusfile.PASS
-
+class NegativeOutProc(OutProc):
+  """Output processor optimized for negative tests."""
   @property
-  def expected_outcomes(self):
-    return OUTCOMES_PASS
+  def negative(self):
+    return True
 
 
-class OutProc(BaseOutProc):
-  """Output processor optimized for positive tests with expected outcomes
-  different than a single PASS.
+class PassOutProc(OutProc):
   """
-  def __init__(self, expected_outcomes):
-    self._expected_outcomes = expected_outcomes
+  Output processor optimized for positive tests that are expected to PASS.
+  It doesn't store expected outputs as OutProc.
+  """
+  def __init__(self):
+    pass
 
   @property
   def expected_outcomes(self):
-    return self._expected_outcomes
-
-  # TODO(majeski): Inherit from PassOutProc in case of OUTCOMES_PASS and remove
-  # custom get/set state.
-  def __getstate__(self):
-    d = self.__dict__
-    if self._expected_outcomes is OUTCOMES_PASS:
-      d = d.copy()
-      del d['_expected_outcomes']
-    return d
-
-  def __setstate__(self, d):
-    if '_expected_outcomes' not in d:
-      d['_expected_outcomes'] = OUTCOMES_PASS
-    self.__dict__.update(d)
+    return [statusfile.PASS]
 
 
-# TODO(majeski): Override __reduce__ to make it deserialize as one instance.
+class NegativePassOutProc(PassOutProc):
+  """
+  Output processor optimized for negative tests that are expected to PASS.
+  It doesn't store expected outputs as OutProc.
+  """
+  @property
+  def negative(self):
+    return True
+
+
 DEFAULT = PassOutProc()
 
 

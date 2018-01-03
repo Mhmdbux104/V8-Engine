@@ -49,10 +49,8 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
 // arguments:
 // ~~~
 // FixedArray setup(CodeObject* test, FixedArray state_in) {
-//   FixedArray state_out = AllocateFixedArray(state_in.length());
 //   // `test` will tail-call to its first parameter which will be `teardown`.
-//   return test(teardown, state_out, state_in[0], state_in[1],
-//               state_in[2], ...);
+//   return test(teardown, state_in[0], state_in[1], state_in[2], ...);
 // }
 // ~~~
 //
@@ -60,14 +58,11 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
 // values to pass to the `test` function. The array will have been created using
 // `GenerateInitialState()` and needs to be converted in the following way:
 //
-// | Parameter type | FixedArray element  | Conversion                         |
-// |----------------+---------------------+------------------------------------|
-// | kTagged        | Smi                 | None.                              |
-// | kFloat32       | HeapNumber          | Load value and convert to Float32. |
-// | kFloat64       | HeapNumber          | Load value.                        |
-// | kSimd128       | FixedArray<Smi>[4]  | Untag each Smi and write the       |
-// |                |                     | results into lanes of a new        |
-// |                |                     | 128-bit vector.                    |
+// | Parameter type | FixedArray element | Conversion                         |
+// |----------------+--------------------+------------------------------------|
+// | kTagged        | Smi                | None.                              |
+// | kFloat32       | HeapNumber         | Load value and convert to Float32. |
+// | kFloat64       | HeapNumber         | Load value.                        |
 //
 Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
                                 std::vector<AllocatedOperand> parameters) {
@@ -78,32 +73,6 @@ Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
   params.push_back(__ Parameter(0));
   params.push_back(
       __ HeapConstant(BuildTeardownFunction(isolate, descriptor, parameters)));
-  // First allocate the FixedArray which will hold the final results. Here we
-  // should take care of all allocations, meaning we allocate HeapNumbers and
-  // FixedArrays representing Simd128 values.
-  Node* state_out = __ AllocateFixedArray(PACKED_ELEMENTS,
-                                          __ IntPtrConstant(parameters.size()));
-  for (int i = 0; i < static_cast<int>(parameters.size()); i++) {
-    switch (parameters[i].representation()) {
-      case MachineRepresentation::kTagged:
-        break;
-      case MachineRepresentation::kFloat32:
-      case MachineRepresentation::kFloat64:
-        __ StoreFixedArrayElement(state_out, i, __ AllocateHeapNumber());
-        break;
-      case MachineRepresentation::kSimd128: {
-        __ StoreFixedArrayElement(
-            state_out, i,
-            __ AllocateFixedArray(PACKED_SMI_ELEMENTS, __ IntPtrConstant(4)));
-        break;
-      }
-      default:
-        UNREACHABLE();
-        break;
-    }
-  }
-  params.push_back(state_out);
-  // Then take each element of the initial state and pass them as arguments.
   Node* state_in = __ Parameter(1);
   for (int i = 0; i < static_cast<int>(parameters.size()); i++) {
     Node* element = __ LoadFixedArrayElement(state_in, __ IntPtrConstant(i));
@@ -118,21 +87,6 @@ Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
       case MachineRepresentation::kFloat64:
         element = __ LoadHeapNumberValue(element);
         break;
-      case MachineRepresentation::kSimd128: {
-        Node* vector = tester.raw_assembler_for_testing()->AddNode(
-            tester.raw_assembler_for_testing()->machine()->I32x4Splat(),
-            __ Int32Constant(0));
-        for (int lane = 0; lane < 4; lane++) {
-          Node* lane_value = __ SmiToWord32(
-              __ LoadFixedArrayElement(element, __ IntPtrConstant(lane)));
-          vector = tester.raw_assembler_for_testing()->AddNode(
-              tester.raw_assembler_for_testing()->machine()->I32x4ReplaceLane(
-                  lane),
-              vector, lane_value);
-        }
-        element = vector;
-        break;
-      }
       default:
         UNREACHABLE();
         break;
@@ -145,59 +99,45 @@ Handle<Code> BuildSetupFunction(Isolate* isolate, CallDescriptor* descriptor,
   return tester.GenerateCodeCloseAndEscape();
 }
 
-// Build the `teardown` function. It takes a FixedArray as argument, fills it
-// with the rest of its parameters and returns it. The parameters need to be
-// consistent with `parameters`.
+// Build the `teardown` function. It allocates and fills a FixedArray with all
+// its parameters. The parameters need to be consistent with `parameters`.
 // ~~~
-// FixedArray teardown(CodeObject* /* unused  */, FixedArray result,
+// FixedArray teardown(CodeObject* /* unused  */,
 //                     // Tagged registers.
 //                     Object* r0, Object* r1, ...,
 //                     // FP registers.
 //                     Float32 s0, Float64 d1, ...,
 //                     // Mixed stack slots.
 //                     Float64 mem0, Object* mem1, Float32 mem2, ...) {
-//   result[0] = r0;
-//   result[1] = r1;
-//   ...
-//   result[..] = s0;
-//   ...
-//   result[..] = mem0;
-//   ...
-//   return result;
+//   return new FixedArray(r0, r1, ..., s0, d1, ..., mem0, mem1, mem2, ...);
 // }
 // ~~~
 //
 // This function needs to convert its parameters into values fit for a
 // FixedArray, essentially reverting what the `setup` function did:
 //
-// | Parameter type | Parameter value   | Conversion                           |
-// |----------------+-------------------+--------------------------------------|
-// | kTagged        | Smi or HeapNumber | None.                                |
-// | kFloat32       | Raw Float32       | Convert to Float64.                  |
-// | kFloat64       | Raw Float64       | None.                                |
-// | kSimd128       | Raw Simd128       | Split into 4 Word32 values and tag   |
-// |                |                   | them.                                |
+// | Parameter type | Parameter value   | Conversion                 |
+// |----------------+-------------------+----------------------------|
+// | kTagged        | Smi or HeapNumber | None.                      |
+// | kFloat32       | Raw Float32       | Convert to Float64 and     |
+// |                |                   | allocate a new HeapNumber. |
+// | kFloat64       | Raw Float64       | Allocate a new HeapNumber. |
 //
 // Note that it is possible for a `kTagged` value to go from a Smi to a
 // HeapNumber. This is because `AssembleMove` will allocate a new HeapNumber if
 // it is asked to move a FP constant to a tagged register or slot.
 //
-// Finally, it is important that this function does not call `RecordWrite` which
-// is why "setup" is in charge of all allocations and we are using
-// SKIP_WRITE_BARRIER. The reason for this is that `RecordWrite` may clobber the
-// top 64 bits of Simd128 registers. This is the case on x64, ia32 and Arm64 for
-// example.
 Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
                                    std::vector<AllocatedOperand> parameters) {
   CodeAssemblerTester tester(isolate, descriptor);
   CodeStubAssembler assembler(tester.state());
-  Node* result_array = __ Parameter(1);
+  Node* result_array = __ AllocateFixedArray(
+      PACKED_ELEMENTS, __ IntPtrConstant(parameters.size()));
   for (int i = 0; i < static_cast<int>(parameters.size()); i++) {
-    // The first argument is not used and the second is "result_array".
-    Node* param = __ Parameter(i + 2);
+    // The first argument is not used.
+    Node* param = __ Parameter(i + 1);
     switch (parameters[i].representation()) {
       case MachineRepresentation::kTagged:
-        __ StoreFixedArrayElement(result_array, i, param, SKIP_WRITE_BARRIER);
         break;
       // Box FP values into HeapNumbers.
       case MachineRepresentation::kFloat32:
@@ -205,28 +145,13 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
             tester.raw_assembler_for_testing()->ChangeFloat32ToFloat64(param);
       // Fallthrough
       case MachineRepresentation::kFloat64:
-        __ StoreObjectFieldNoWriteBarrier(
-            __ LoadFixedArrayElement(result_array, i), HeapNumber::kValueOffset,
-            param, MachineRepresentation::kFloat64);
+        param = __ AllocateHeapNumberWithValue(param);
         break;
-      case MachineRepresentation::kSimd128: {
-        Node* vector = __ LoadFixedArrayElement(result_array, i);
-        for (int lane = 0; lane < 4; lane++) {
-          Node* lane_value =
-              __ SmiFromWord32(tester.raw_assembler_for_testing()->AddNode(
-                  tester.raw_assembler_for_testing()
-                      ->machine()
-                      ->I32x4ExtractLane(lane),
-                  param));
-          __ StoreFixedArrayElement(vector, lane, lane_value,
-                                    SKIP_WRITE_BARRIER);
-        }
-        break;
-      }
       default:
         UNREACHABLE();
         break;
     }
+    __ StoreFixedArrayElement(result_array, i, param);
   }
   __ Return(result_array);
   return tester.GenerateCodeCloseAndEscape();
@@ -234,7 +159,7 @@ Handle<Code> BuildTeardownFunction(Isolate* isolate, CallDescriptor* descriptor,
 
 // Print the content of `value`, representing the register or stack slot
 // described by `operand`.
-void PrintStateValue(std::ostream& os, Isolate* isolate, Handle<Object> value,
+void PrintStateValue(std::ostream& os, Handle<Object> value,
                      AllocatedOperand operand) {
   switch (operand.representation()) {
     case MachineRepresentation::kTagged:
@@ -248,18 +173,6 @@ void PrintStateValue(std::ostream& os, Isolate* isolate, Handle<Object> value,
     case MachineRepresentation::kFloat64:
       os << value->Number();
       break;
-    case MachineRepresentation::kSimd128: {
-      FixedArray* vector = FixedArray::cast(*value);
-      os << "[";
-      for (int lane = 0; lane < 4; lane++) {
-        os << Smi::cast(*vector->GetValueChecked<Smi>(isolate, lane))->value();
-        if (lane < 3) {
-          os << ", ";
-        }
-      }
-      os << "]";
-      break;
-    }
     default:
       UNREACHABLE();
       break;
@@ -274,16 +187,6 @@ void PrintStateValue(std::ostream& os, Isolate* isolate, Handle<Object> value,
   os << ")";
 }
 
-bool TestSimd128Moves() {
-#if defined(V8_TARGET_ARCH_MIPS) || defined(V8_TARGET_ARCH_MIPS64)
-  // TODO(mips): Implement support for the kSimd128 representation in
-  // AssembleMove and AssembleSwap on MIPS.
-  return false;
-#else
-  return CpuFeatures::SupportsWasmSimd128();
-#endif
-}
-
 }  // namespace
 
 #undef __
@@ -293,11 +196,11 @@ bool TestSimd128Moves() {
 // with. It has the ability to randomly generate lists of moves and run the code
 // generated by the CodeGeneratorTester.
 //
-// The following representations are tested:
+// At the moment, only the following representations are tested:
 //   - kTagged
 //   - kFloat32
 //   - kFloat64
-//   - kSimd128 (if supported)
+//   - TODO(planglois): Add support for kSimd128.
 // There is no need to test using Word32 or Word64 as they are the same as
 // Tagged as far as the code generator is concerned.
 //
@@ -312,49 +215,43 @@ bool TestSimd128Moves() {
 //
 //   - The `setup` function receives a FixedArray as the initial state. It
 //     unpacks it and passes each element as arguments to the generated code
-//     `test`. We also pass the `teardown` function as a first argument as well
-//     as a newly allocated FixedArray as a second argument which will hold the
-//     final results. Thanks to the custom CallDescriptor, registers and stack
-//     slots get initialised according to the content of the initial FixedArray.
+//     `test`. We also pass the `teardown` function as a first argument. Thanks
+//     to the custom CallDescriptor, registers and stack slots get initialised
+//     according to the content of the FixedArray.
 //
 //   - The `test` function performs the list of moves on its parameters and
 //     eventually tail-calls to its first parameter, which is the `teardown`
 //     function.
 //
-//   - The `teardown` function receives the final results as a FixedArray, fills
-//     it with the rest of its arguments and returns it. Thanks to the
-//     tail-call, this is as if the `setup` function called `teardown` directly,
-//     except now moves were performed!
+//   - The `teardown` function allocates a new FixedArray and fills it with all
+//     its parameters. Thanks to the tail-call, this is as if the `setup`
+//     function called `teardown` directly, except now moves were performed!
 //
 // .----------------setup--------------------------.
 // | Take a FixedArray as parameters with          |
 // | all the initial values of registers           |
 // | and stack slots.                              | <- CodeStubAssembler
 // |                                               |
-// | Allocate a new FixedArray `result` with       |
-// | initial values.                               |
-// |                                               |
-// | Call test(teardown, result, state[0],         |
-// |           state[1], state[2], ...);           |
+// | Call test(teardown, state[0], state[1], ...); |
 // '-----------------------------------------------'
 //   |
 //   V
-// .----------------test-------------------------------.
-// | - Move(param3, param42);                          |
-// | - Swap(param64, param4);                          |
-// | - Move(param2, param6);                           | <- CodeGeneratorTester
-// | ...                                               |
-// |                                                   |
-// | // "teardown" is the first parameter as well as   |
-// | // the callee.                                    |
-// | TailCall teardown(teardown, result, param2, ...); |
-// '---------------------------------------------------'
+// .----------------test-----------------------------.
+// | - Move(param3, param42);                        |
+// | - Swap(param64, param1);                        |
+// | - Move(param2, param6);                         | <- CodeGeneratorTester
+// | ...                                             |
+// |                                                 |
+// | // "teardown" is the first parameter as well as |
+// | // the callee.                                  |
+// | TailCall param0(param0, param1, param2, ...);   |
+// '-------------------------------------------------'
 //   |
 //   V
-// .----------------teardown---------------------------.
-// | Fill in the incoming `result` FixedArray with all |
-// | parameters and return it.                         | <- CodeStubAssembler
-// '---------------------------------------------------'
+// .----------------teardown--------------.
+// | Create a FixedArray with all         |
+// | parameters and return it.            | <- CodeStubAssembler
+// '--------------------------------------'
 
 class TestEnvironment : public HandleAndZoneScope {
  public:
@@ -366,7 +263,8 @@ class TestEnvironment : public HandleAndZoneScope {
   static constexpr int kTaggedSlotCount = 64;
   static constexpr int kFloat32SlotCount = 64;
   static constexpr int kFloat64SlotCount = 64;
-  static constexpr int kSimd128SlotCount = 16;
+  static constexpr int kStackParameterCount =
+      kTaggedSlotCount + kFloat32SlotCount + kFloat64SlotCount;
 
   // TODO(all): Test all types of constants (e.g. ExternalReference and
   // HeapObject).
@@ -378,6 +276,7 @@ class TestEnvironment : public HandleAndZoneScope {
       : blocks_(1, main_zone()),
         code_(main_isolate(), main_zone(), &blocks_),
         rng_(CcTest::random_number_generator()),
+        // TODO(planglois): Support kSimd128.
         supported_reps_({MachineRepresentation::kTagged,
                          MachineRepresentation::kFloat32,
                          MachineRepresentation::kFloat64}) {
@@ -388,52 +287,28 @@ class TestEnvironment : public HandleAndZoneScope {
     block->set_ao_number(RpoNumber::FromInt(0));
     blocks_[0] = block;
 
-    int stack_slot_count =
-        kTaggedSlotCount + kFloat32SlotCount + kFloat64SlotCount;
-    if (TestSimd128Moves()) {
-      stack_slot_count += kSimd128SlotCount;
-      supported_reps_.push_back(MachineRepresentation::kSimd128);
-    }
     // The "teardown" and "test" functions share the same descriptor with the
     // following signature:
     // ~~~
-    // FixedArray f(CodeObject* teardown, FixedArray preallocated_result,
+    // FixedArray f(CodeObject* teardown,
     //              // Tagged registers.
     //              Object*, Object*, ...,
     //              // FP registers.
-    //              Float32, Float64, Simd128, ...,
+    //              Float32, Float64, ...,
     //              // Mixed stack slots.
-    //              Float64, Object*, Float32, Simd128, ...);
+    //              Float64, Object*, Float32, ...);
     // ~~~
-    LocationSignature::Builder test_signature(
-        main_zone(), 1,
-        2 + kGeneralRegisterCount + kDoubleRegisterCount + stack_slot_count);
+    LocationSignature::Builder test_signature(main_zone(), 1,
+                                              1 + kGeneralRegisterCount +
+                                                  kDoubleRegisterCount +
+                                                  kStackParameterCount);
 
     // The first parameter will be the code object of the "teardown"
     // function. This way, the "test" function can tail-call to it.
     test_signature.AddParam(LinkageLocation::ForRegister(
         kReturnRegister0.code(), MachineType::AnyTagged()));
 
-    // The second parameter will be a pre-allocated FixedArray that the
-    // "teardown" function will fill with result and then return. We place this
-    // parameter on the first stack argument slot which is always -1. And
-    // therefore slots to perform moves on start at -2.
-    test_signature.AddParam(
-        LinkageLocation::ForCallerFrameSlot(-1, MachineType::AnyTagged()));
-    int slot_parameter_n = -2;
-    const int kTotalStackParameterCount = stack_slot_count + 1;
-
     // Initialise registers.
-
-    // Make sure that the target has enough general purpose registers to
-    // generate a call to a CodeObject using this descriptor. We have reserved
-    // kReturnRegister0 as the first parameter, and the call will need a
-    // register to hold the CodeObject address. So the maximum number of
-    // registers left to test with is the number of available registers minus 2.
-    DCHECK_LE(
-        kGeneralRegisterCount,
-        RegisterConfiguration::Default()->num_allocatable_general_registers() -
-            2);
 
     int32_t general_mask =
         RegisterConfiguration::Default()->allocatable_general_codes_mask();
@@ -441,72 +316,43 @@ class TestEnvironment : public HandleAndZoneScope {
     // generate moves using it.
     std::unique_ptr<const RegisterConfiguration> registers(
         RegisterConfiguration::RestrictGeneralRegisters(
-            general_mask & ~kReturnRegister0.bit()));
+            general_mask & ~(1 << kReturnRegister0.code())));
 
     for (int i = 0; i < kGeneralRegisterCount; i++) {
       int code = registers->GetAllocatableGeneralCode(i);
       AddRegister(&test_signature, MachineRepresentation::kTagged, code);
     }
-    // We assume that Double, Float and Simd128 registers alias, depending on
-    // kSimpleFPAliasing. For this reason, we allocate a Float, Double and
-    // Simd128 together, hence the reason why `kDoubleRegisterCount` should be a
-    // multiple of 3 and 2 in case Simd128 is not supported.
-    static_assert(
-        ((kDoubleRegisterCount % 2) == 0) && ((kDoubleRegisterCount % 3) == 0),
-        "kDoubleRegisterCount should be a multiple of two and three.");
+    // We assume that Double and Float registers alias, depending on
+    // kSimpleFPAliasing. For this reason, we allocate a Float and a Double in
+    // pairs.
+    static_assert((kDoubleRegisterCount % 2) == 0,
+                  "kDoubleRegisterCount should be a multiple of two.");
     for (int i = 0; i < kDoubleRegisterCount; i += 2) {
-      if (kSimpleFPAliasing) {
-        // Allocate three registers at once if kSimd128 is supported, else
-        // allocate in pairs.
-        AddRegister(&test_signature, MachineRepresentation::kFloat32,
-                    registers->GetAllocatableFloatCode(i));
-        AddRegister(&test_signature, MachineRepresentation::kFloat64,
-                    registers->GetAllocatableDoubleCode(i + 1));
-        if (TestSimd128Moves()) {
-          AddRegister(&test_signature, MachineRepresentation::kSimd128,
-                      registers->GetAllocatableSimd128Code(i + 2));
-          i++;
-        }
-      } else {
-        // Make sure we do not allocate FP registers which alias. To do this, we
-        // allocate three 128-bit registers and then convert two of them to a
-        // float and a double. With this aliasing scheme, a Simd128 register
-        // aliases two Double registers and four Float registers, so we need to
-        // scale indexes accordingly:
-        //
-        //   Simd128 register: q0, q1, q2, q3,  q4, q5
-        //                      |   |       |    |
-        //                      V   V       V    V
-        //   Aliases:          s0, d2, q2, s12, d8, q5
-        //
-        // This isn't space efficient at all but suits our need.
-        static_assert(
-            kDoubleRegisterCount < 8,
-            "Arm has a q8 and a d16 register but no overlapping s32 register.");
-        int first_simd128 = registers->GetAllocatableSimd128Code(i);
-        int second_simd128 = registers->GetAllocatableSimd128Code(i + 1);
-        AddRegister(&test_signature, MachineRepresentation::kFloat32,
-                    first_simd128 * 4);
-        AddRegister(&test_signature, MachineRepresentation::kFloat64,
-                    second_simd128 * 2);
-        if (TestSimd128Moves()) {
-          int third_simd128 = registers->GetAllocatableSimd128Code(i + 2);
-          AddRegister(&test_signature, MachineRepresentation::kSimd128,
-                      third_simd128);
-          i++;
-        }
-      }
+      // Make sure we do not allocate FP registers which alias. We double the
+      // index for Float registers if the aliasing is not "Simple":
+      //   Simple      -> s0, d1, s2, d3, s4, d5, ...
+      //   Arm32-style -> s0, d1, s4, d3, s8, d5, ...
+      // This isn't space-efficient at all but suits our need.
+      static_assert(kDoubleRegisterCount < 16,
+                    "Arm has a d16 register but no overlapping s32 register.");
+      int float_code =
+          registers->GetAllocatableFloatCode(kSimpleFPAliasing ? i : i * 2);
+      int double_code = registers->GetAllocatableDoubleCode(i + 1);
+      AddRegister(&test_signature, MachineRepresentation::kFloat32, float_code);
+      AddRegister(&test_signature, MachineRepresentation::kFloat64,
+                  double_code);
     }
 
     // Initialise stack slots.
 
+    // Stack parameters start at -1.
+    int slot_parameter_n = -1;
+
+    // TODO(planglois): Support kSimd128 stack slots.
     std::map<MachineRepresentation, int> slots = {
         {MachineRepresentation::kTagged, kTaggedSlotCount},
         {MachineRepresentation::kFloat32, kFloat32SlotCount},
         {MachineRepresentation::kFloat64, kFloat64SlotCount}};
-    if (TestSimd128Moves()) {
-      slots.emplace(MachineRepresentation::kSimd128, kSimd128SlotCount);
-    }
 
     // Allocate new slots until we run out of them.
     while (std::any_of(slots.cbegin(), slots.cend(),
@@ -569,7 +415,7 @@ class TestEnvironment : public HandleAndZoneScope {
                        LinkageLocation::ForAnyRegister(
                            MachineType::AnyTagged()),  // target location
                        test_signature.Build(),         // location_sig
-                       kTotalStackParameterCount,      // stack_parameter_count
+                       kStackParameterCount,           // stack_parameter_count
                        Operator::kNoProperties,        // properties
                        kNoCalleeSaved,                 // callee-saved registers
                        kNoCalleeSaved,                 // callee-saved fp
@@ -650,15 +496,6 @@ class TestEnvironment : public HandleAndZoneScope {
           state->set(
               i, *main_isolate()->factory()->NewHeapNumber(rng_->NextDouble()));
           break;
-        case MachineRepresentation::kSimd128: {
-          Handle<FixedArray> vector =
-              main_isolate()->factory()->NewFixedArray(4);
-          for (int lane = 0; lane < 4; lane++) {
-            vector->set(lane, Smi::FromInt(rng_->NextInt(Smi::kMaxValue)));
-          }
-          state->set(i, *vector);
-          break;
-        }
         default:
           UNREACHABLE();
           break;
@@ -781,42 +618,14 @@ class TestEnvironment : public HandleAndZoneScope {
           actual->GetValueChecked<Object>(main_isolate(), i);
       Handle<Object> expected_value =
           expected->GetValueChecked<Object>(main_isolate(), i);
-      if (!CompareValues(actual_value, expected_value,
-                         layout_[i].representation())) {
+      if (!actual_value->StrictEquals(*expected_value)) {
         std::ostringstream expected_str;
-        PrintStateValue(expected_str, main_isolate(), expected_value,
-                        layout_[i]);
+        PrintStateValue(expected_str, expected_value, layout_[i]);
         std::ostringstream actual_str;
-        PrintStateValue(actual_str, main_isolate(), actual_value, layout_[i]);
+        PrintStateValue(actual_str, actual_value, layout_[i]);
         V8_Fatal(__FILE__, __LINE__, "Expected: '%s' but got '%s'",
                  expected_str.str().c_str(), actual_str.str().c_str());
       }
-    }
-  }
-
-  bool CompareValues(Handle<Object> actual, Handle<Object> expected,
-                     MachineRepresentation rep) {
-    switch (rep) {
-      case MachineRepresentation::kTagged:
-      case MachineRepresentation::kFloat32:
-      case MachineRepresentation::kFloat64:
-        return actual->StrictEquals(*expected);
-      case MachineRepresentation::kSimd128:
-        for (int lane = 0; lane < 4; lane++) {
-          Handle<Smi> actual_lane =
-              FixedArray::cast(*actual)->GetValueChecked<Smi>(main_isolate(),
-                                                              lane);
-          Handle<Smi> expected_lane =
-              FixedArray::cast(*expected)->GetValueChecked<Smi>(main_isolate(),
-                                                                lane);
-          if (!actual_lane->StrictEquals(*expected_lane)) {
-            return false;
-          }
-        }
-        return true;
-      default:
-        UNREACHABLE();
-        break;
     }
   }
 
@@ -939,7 +748,7 @@ constexpr int TestEnvironment::kDoubleRegisterCount;
 constexpr int TestEnvironment::kTaggedSlotCount;
 constexpr int TestEnvironment::kFloat32SlotCount;
 constexpr int TestEnvironment::kFloat64SlotCount;
-constexpr int TestEnvironment::kSimd128SlotCount;
+constexpr int TestEnvironment::kStackParameterCount;
 constexpr int TestEnvironment::kSmiConstantCount;
 constexpr int TestEnvironment::kFloatConstantCount;
 constexpr int TestEnvironment::kDoubleConstantCount;

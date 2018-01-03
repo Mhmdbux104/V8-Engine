@@ -42,7 +42,7 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    return OutProc(self.expected_outcomes, self.suite.expected_path)
+    return OutProc(self._expected_outcomes, self.suite.expected_path)
 
 
 class OutProc(outproc.OutProc):

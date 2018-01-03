@@ -188,9 +188,7 @@
       "tests": [
         {"name": "StringFunctions"},
         {"name": "StringIndexOfConstant"},
-        {"name": "StringIndexOfNonConstant"},
-        {"name": "StringCharCodeAtConstant"},
-        {"name": "StringCharCodeAtNonConstant"}
+        {"name": "StringIndexOfNonConstant"}
       ]
     },
     {

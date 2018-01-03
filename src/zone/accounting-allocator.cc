@@ -10,8 +10,6 @@
 #include <malloc.h>  // NOLINT
 #endif
 
-#include "src/allocation.h"
-
 namespace v8 {
 namespace internal {
 
@@ -84,7 +82,11 @@ Segment* AccountingAllocator::GetSegment(size_t bytes) {
 }
 
 Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
-  void* memory = AllocWithRetry(bytes);
+  void* memory = malloc(bytes);
+  if (memory == nullptr) {
+    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    memory = malloc(bytes);
+  }
   if (memory != nullptr) {
     base::AtomicWord current =
         base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);

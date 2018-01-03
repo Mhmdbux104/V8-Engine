@@ -60,23 +60,25 @@ static base::LazyInstance<v8::PageAllocator*, InitializePageAllocator>::type
 
 v8::PageAllocator* GetPageAllocator() { return page_allocator.Get(); }
 
-// We will attempt allocation this many times. After each failure, we call
-// OnCriticalMemoryPressure to try to free some memory.
-const int kAllocationTries = 2;
-
 }  // namespace
 
 void* Malloced::New(size_t size) {
-  void* result = AllocWithRetry(size);
+  void* result = malloc(size);
   if (result == nullptr) {
-    V8::FatalProcessOutOfMemory("Malloced operator new");
+    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    result = malloc(size);
+    if (result == nullptr) {
+      V8::FatalProcessOutOfMemory("Malloced operator new");
+    }
   }
   return result;
 }
 
+
 void Malloced::Delete(void* p) {
   free(p);
 }
+
 
 char* StrDup(const char* str) {
   int length = StrLength(str);
@@ -85,6 +87,7 @@ char* StrDup(const char* str) {
   result[length] = '\0';
   return result;
 }
+
 
 char* StrNDup(const char* str, int n) {
   int length = StrLength(str);
@@ -95,30 +98,21 @@ char* StrNDup(const char* str, int n) {
   return result;
 }
 
-void* AllocWithRetry(size_t size) {
-  void* result = nullptr;
-  for (int i = 0; i < kAllocationTries; ++i) {
-    result = malloc(size);
-    if (result != nullptr) break;
-    if (!OnCriticalMemoryPressure(size)) break;
-  }
-  return result;
-}
 
 void* AlignedAlloc(size_t size, size_t alignment) {
   DCHECK_LE(V8_ALIGNOF(void*), alignment);
   DCHECK(base::bits::IsPowerOfTwo(alignment));
-  void* result = nullptr;
-  for (int i = 0; i < kAllocationTries; ++i) {
-    result = AlignedAllocInternal(size, alignment);
-    if (result != nullptr) break;
-    if (!OnCriticalMemoryPressure(size + alignment)) break;
+  void* ptr = AlignedAllocInternal(size, alignment);
+  if (ptr == nullptr) {
+    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    ptr = AlignedAllocInternal(size, alignment);
+    if (ptr == nullptr) {
+      V8::FatalProcessOutOfMemory("AlignedAlloc");
+    }
   }
-  if (result == nullptr) {
-    V8::FatalProcessOutOfMemory("AlignedAlloc");
-  }
-  return result;
+  return ptr;
 }
+
 
 void AlignedFree(void *ptr) {
 #if V8_OS_WIN
@@ -143,14 +137,8 @@ void* GetRandomMmapAddr() { return GetPageAllocator()->GetRandomMmapAddr(); }
 
 void* AllocatePages(void* address, size_t size, size_t alignment,
                     PageAllocator::Permission access) {
-  void* result = nullptr;
-  for (int i = 0; i < kAllocationTries; ++i) {
-    result =
-        GetPageAllocator()->AllocatePages(address, size, alignment, access);
-    if (result != nullptr) break;
-    size_t request_size = size + alignment - AllocatePageSize();
-    if (!OnCriticalMemoryPressure(request_size)) break;
-  }
+  void* result =
+      GetPageAllocator()->AllocatePages(address, size, alignment, access);
 #if defined(LEAK_SANITIZER)
   if (result != nullptr) {
     __lsan_register_root_region(result, size);
@@ -192,15 +180,6 @@ byte* AllocatePage(void* address, size_t* allocated) {
       AllocatePages(address, page_size, page_size, PageAllocator::kReadWrite);
   if (result != nullptr) *allocated = page_size;
   return static_cast<byte*>(result);
-}
-
-bool OnCriticalMemoryPressure(size_t length) {
-  // TODO(bbudge) Rework retry logic once embedders implement the more
-  // informative overload.
-  if (!V8::GetCurrentPlatform()->OnCriticalMemoryPressure(length)) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-  }
-  return true;
 }
 
 VirtualMemory::VirtualMemory() : address_(nullptr), size_(0) {}
@@ -271,22 +250,30 @@ void VirtualMemory::TakeControl(VirtualMemory* from) {
 }
 
 bool AllocVirtualMemory(size_t size, void* hint, VirtualMemory* result) {
-  VirtualMemory vm(size, hint);
-  if (vm.IsReserved()) {
-    result->TakeControl(&vm);
+  VirtualMemory first_try(size, hint);
+  if (first_try.IsReserved()) {
+    result->TakeControl(&first_try);
     return true;
   }
-  return false;
+
+  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+  VirtualMemory second_try(size, hint);
+  result->TakeControl(&second_try);
+  return result->IsReserved();
 }
 
 bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
                                VirtualMemory* result) {
-  VirtualMemory vm(size, hint, alignment);
-  if (vm.IsReserved()) {
-    result->TakeControl(&vm);
+  VirtualMemory first_try(size, hint, alignment);
+  if (first_try.IsReserved()) {
+    result->TakeControl(&first_try);
     return true;
   }
-  return false;
+
+  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+  VirtualMemory second_try(size, hint, alignment);
+  result->TakeControl(&second_try);
+  return result->IsReserved();
 }
 
 }  // namespace internal
