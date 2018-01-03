@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f16703a_d131b155",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "Should this be removed now?",
+      "range": {
+        "startLine": 840,
+        "startChar": 2,
+        "endLine": 847,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d87c481a_37c95994",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "Can we just ensure that the iterator record is always valid now?",
+      "range": {
+        "startLine": 857,
+        "startChar": 32,
+        "endLine": 857,
+        "endChar": 78
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfd3425_9f54d2eb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on having these two IteratorClose methods which do different things. Could we have a single one and move some of the logic into the callee for this second version?",
+      "range": {
+        "startLine": 869,
+        "startChar": 18,
+        "endLine": 869,
+        "endChar": 31
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7df0091_c174e4db",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "Can we move these to the bytecode generator directly (like BuildIteratorNext)",
+      "range": {
+        "startLine": 859,
+        "startChar": 2,
+        "endLine": 881,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc234642_b5a98308",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "Could you pass both if_called and if_not_called labels to both this and BuildIteratorClose - I think this would make it clearer from callee code making the control flow ends explicit for both cases rather than falling-through on an failure to call.",
+      "range": {
+        "startLine": 3130,
+        "startChar": 46,
+        "endLine": 3130,
+        "endChar": 64
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae02c5f0_826c4317",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4166,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "Can we have this method take Reglist args as the argument list and setup that register list in the callees",
+      "range": {
+        "startLine": 4160,
+        "startChar": 0,
+        "endLine": 4166,
+        "endChar": 3
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892e5385_fc1f6713",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4190,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-03T16:10:04Z",
+      "side": 1,
+      "message": "Please move the Bind to a new line (with a new builder()-\u003e call).",
+      "range": {
+        "startLine": 4190,
+        "startChar": 30,
+        "endLine": 4190,
+        "endChar": 34
+      },
+      "revId": "2f3b162c31980a427168756b6dbf9c1763cc808d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
