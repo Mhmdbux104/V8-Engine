@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b19bbe7_5e0c5f26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-04T13:56:10Z",
+      "side": 1,
+      "message": "Can you please give this a more descriptive name, like\n[wasm] Use static_assert instead of assert",
+      "revId": "e2ac50c09ff12e94604b42043bc60f7345159927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f98cc34_ff711d83",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-04T13:56:10Z",
+      "side": 1,
+      "message": "I don\u0027t get what this is supposed to mean.",
+      "range": {
+        "startLine": 2883,
+        "startChar": 17,
+        "endLine": 2883,
+        "endChar": 54
+      },
+      "revId": "e2ac50c09ff12e94604b42043bc60f7345159927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88686360_5c8800cb",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-04T13:56:10Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2886,
+        "startChar": 7,
+        "endLine": 2886,
+        "endChar": 45
+      },
+      "revId": "e2ac50c09ff12e94604b42043bc60f7345159927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
