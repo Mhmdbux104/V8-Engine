@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42fa9823_39d1761a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T22:21:10Z",
+      "side": 1,
+      "message": "update to new naming",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b909a65_8775cb4b",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8017,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T22:21:10Z",
+      "side": 1,
+      "message": "update to new naming",
+      "range": {
+        "startLine": 8017,
+        "startChar": 0,
+        "endLine": 8017,
+        "endChar": 78
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942afaef_2e8596dd",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8240,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T22:21:10Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 8240,
+        "startChar": 0,
+        "endLine": 8240,
+        "endChar": 78
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b67147_75f3dac8",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T22:21:10Z",
+      "side": 1,
+      "message": "Perhaps Reserve and Release could be sufficient given restricted context of Allocation tracker.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
