@@ -18945,6 +18945,11 @@ void JSArrayBuffer::FreeBackingStore() {
   using AllocationMode = ArrayBuffer::Allocator::AllocationMode;
   const size_t length = allocation_length();
   const AllocationMode mode = allocation_mode();
+  if (GetIsolate()->wasm_engine()->memory_manager()->IsWasmBuffer(
+          backing_store())) {
+    GetIsolate()->wasm_engine()->memory_manager()->ReleaseAllocation(
+        backing_store());
+  }
   FreeBackingStore(GetIsolate(), {allocation_base(), length, mode});
 
   // Zero out the backing store and allocation base to avoid dangling
@@ -18959,13 +18964,6 @@ void JSArrayBuffer::FreeBackingStore() {
 
 // static
 void JSArrayBuffer::FreeBackingStore(Isolate* isolate, Allocation allocation) {
-  if (allocation.mode == ArrayBuffer::Allocator::AllocationMode::kReservation) {
-    // TODO(eholk): check with WasmMemoryManager to make sure this is actually a
-    // buffer we are tracking.
-    isolate->wasm_engine()->memory_manager()->ReleaseAddressSpace(
-        allocation.length);
-  }
-
   isolate->array_buffer_allocator()->Free(allocation.allocation_base,
                                           allocation.length, allocation.mode);
 }

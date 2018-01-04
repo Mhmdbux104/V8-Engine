@@ -8013,13 +8013,14 @@ v8::ArrayBuffer::Contents v8::ArrayBuffer::Externalize() {
   Utils::ApiCheck(!self->is_external(), "v8_ArrayBuffer_Externalize",
                   "ArrayBuffer already externalized");
   self->set_is_external(true);
-  if (self->has_guard_region()) {
+  if (isolate->wasm_engine()->memory_manager()->IsWasmBuffer(
+          self->backing_store())) {
     // Since this is being externalized, the Wasm Memory Manager can no longer
     // track it.
     //
     // TODO(eholk): Find a way to track this across externalization
-    isolate->wasm_engine()->memory_manager()->ReleaseAddressSpace(
-        self->allocation_length());
+    isolate->wasm_engine()->memory_manager()->ReleaseAllocation(
+        self->backing_store());
   }
   isolate->heap()->UnregisterArrayBuffer(*self);
 
@@ -8236,13 +8237,14 @@ v8::SharedArrayBuffer::Contents v8::SharedArrayBuffer::Externalize() {
   Utils::ApiCheck(!self->is_external(), "v8_SharedArrayBuffer_Externalize",
                   "SharedArrayBuffer already externalized");
   self->set_is_external(true);
-  if (self->has_guard_region()) {
+  if (isolate->wasm_engine()->memory_manager()->IsWasmBuffer(
+          self->backing_store())) {
     // Since this is being externalized, the Wasm Memory Manager can no longer
     // track it.
     //
     // TODO(eholk): Find a way to track this across externalization
-    isolate->wasm_engine()->memory_manager()->ReleaseAddressSpace(
-        self->allocation_length());
+    isolate->wasm_engine()->memory_manager()->ReleaseAllocation(
+        self->backing_store());
   }
   isolate->heap()->UnregisterArrayBuffer(*self);
   return GetContents();
