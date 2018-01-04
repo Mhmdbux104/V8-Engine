@@ -16,6 +16,24 @@
       "revId": "35ef7e4efad9f08c659ca7a56dac9373e229b3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f864f1_061f5dae",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-04T10:12:57Z",
+      "side": 1,
+      "message": "We could do the same also for calls. I considered that option and discussed it with Andreas. The issues are:\n- it\u0027s more code than just converting (you would have to collect candidates first, then select one of them)\n- it lowers the chance of actually producing the get_local/set_local/call.",
+      "parentUuid": "27d55b62_dbec3811",
+      "revId": "35ef7e4efad9f08c659ca7a56dac9373e229b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
