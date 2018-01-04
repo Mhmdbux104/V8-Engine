@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c2a6804_0b1cc1bb",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115914
+      },
+      "writtenOn": "2018-01-04T19:51:05Z",
+      "side": 1,
+      "message": "Have you considered overloading/default args?",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c44ad2_17686305",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115914
+      },
+      "writtenOn": "2018-01-04T19:51:05Z",
+      "side": 1,
+      "message": "nit: remove end_ or add it in both args for consistency.",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ecb651_beadabbd",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115914
+      },
+      "writtenOn": "2018-01-04T19:51:05Z",
+      "side": 1,
+      "message": "Why virtual instead of static? You are currently implementing it in TracingController, do you plan to have other implementations?",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
