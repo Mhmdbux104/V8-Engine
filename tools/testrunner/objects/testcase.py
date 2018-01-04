@@ -53,10 +53,22 @@ class TestCase(object):
     self.run = 1  # The nth time this test is executed.
     self.cmd = None
 
+    # Fields used by the test processors.
+    self.origin = None # Test that this test is subtest of.
+    self.owner = None # Processor that created this subtest.
+    self.procid = name # Id that contains processor names.
+
     self._statusfile_outcomes = None
     self._expected_outcomes = None # optimization: None == [statusfile.PASS]
     self._statusfile_flags = None
     self._prepare_outcomes()
+
+  def create_subtest(self, owner, subtest_id):
+    subtest = self.create_variant(self.variant, [])
+    subtest.origin = self
+    subtest.owner = owner
+    subtest.procid = '%s.%s' % (self.procid, subtest_id)
+    return subtest
 
   def create_variant(self, variant, flags):
     """Makes a shallow copy of the object and updates variant, variant_flags and
