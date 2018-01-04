@@ -5,6 +5,8 @@
 #ifndef V8_WASM_MEMORY_H_
 #define V8_WASM_MEMORY_H_
 
+#include <unordered_map>
+
 #include "src/flags.h"
 #include "src/handles.h"
 #include "src/objects/js-array.h"
@@ -24,8 +26,42 @@ class MemoryManager {
   // counter unchanged.
   bool ReserveAddressSpace(size_t num_bytes);
 
-  // Reduces the address space counter so that the space can be reused.
-  void ReleaseAddressSpace(size_t num_bytes);
+  void RegisterAllocation(const void* allocation_base, size_t allocation_length,
+                          const void* buffer_start, size_t buffer_length);
+
+  struct AllocationData {
+    const void* allocation_base = nullptr;
+    size_t const allocation_length = 0;
+    const void* buffer_start = nullptr;
+    size_t buffer_length = 0;
+
+   private:
+    AllocationData(const void* allocation_base, size_t allocation_length,
+                   const void* buffer_start, size_t buffer_length)
+        : allocation_base(allocation_base),
+          allocation_length(allocation_length),
+          buffer_start(buffer_start),
+          buffer_length(buffer_length) {
+      DCHECK_LE(reinterpret_cast<uintptr_t>(allocation_base),
+                reinterpret_cast<uintptr_t>(buffer_start));
+      DCHECK_GE(
+          reinterpret_cast<uintptr_t>(allocation_base) + allocation_length,
+          reinterpret_cast<uintptr_t>(buffer_start));
+      DCHECK_GE(
+          reinterpret_cast<uintptr_t>(allocation_base) + allocation_length,
+          reinterpret_cast<uintptr_t>(buffer_start) + buffer_length);
+    }
+
+    friend MemoryManager;
+  };
+
+  // Decreases the amount of reserved address space
+  void ReleaseReservation(size_t num_bytes);
+
+  // Removes an allocation from the tracker
+  AllocationData ReleaseAllocation(const void* buffer_start);
+
+  bool IsWasmBuffer(const void* buffer_start) const;
 
  private:
 #if V8_TARGET_ARCH_64_BIT
@@ -36,7 +72,12 @@ class MemoryManager {
   // set the limit to 0 to force always falling back on bounds checks.
   static constexpr size_t kAddressSpaceLimit = 0;
 #endif
+  size_t reserved_address_space_ = 0;
   size_t allocated_address_space_ = 0;
+
+  // Track Wasm memory allocation information. This is keyed by the start of the
+  // buffer, rather than by the start of the allocation.
+  std::unordered_map<const void*, AllocationData> allocations_;
 
   DISALLOW_COPY_AND_ASSIGN(MemoryManager);
 };
