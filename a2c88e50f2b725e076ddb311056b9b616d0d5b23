@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24573d79_133d4974",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-04T10:49:57Z",
+      "side": 0,
+      "message": "Unfortunately pickle doesn\u0027t work with classes not defined in the global scope. Quick fix would be to override __reduce__ and return name of the new class, but then all classes created with negative() would have to be defined in the same module as negative().",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "a2c88e50f2b725e076ddb311056b9b616d0d5b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
