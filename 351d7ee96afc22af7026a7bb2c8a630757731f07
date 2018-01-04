@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e84f9bc_859af8c3",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-04T22:18:46Z",
+      "side": 1,
+      "message": "Why not just kind \u003d\u003d kClassFieldsInitializerFunction?",
+      "revId": "351d7ee96afc22af7026a7bb2c8a630757731f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ca82fd_63dcbff5",
+        "filename": "src/messages.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-04T22:18:46Z",
+      "side": 1,
+      "message": "Please quite arguments (i.e., \u0027arguments\u0027), and \"field\" instead of \"fields\".",
+      "revId": "351d7ee96afc22af7026a7bb2c8a630757731f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
