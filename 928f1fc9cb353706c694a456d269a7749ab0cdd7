@@ -70,6 +70,30 @@
       "revId": "928f1fc9cb353706c694a456d269a7749ab0cdd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcce3ec7_ca22c27d",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-04T22:09:02Z",
+      "side": 1,
+      "message": "Actually, now I think this makes more sense to keep it as a separate class, but maybe we\u0027ll call it something like WasmAllocationTracker. The reason is that the existing fields in WasmEngine are just other managers (CompilationManager, WasmCodeManager), so it seems more logical to keep related concerns in separate classes.",
+      "parentUuid": "41cc96d9_0a22053c",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "928f1fc9cb353706c694a456d269a7749ab0cdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
