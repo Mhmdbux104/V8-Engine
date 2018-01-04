@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b18624bb_f02233b0",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T23:11:06Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f864ddcb_a0165dae",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T23:11:06Z",
+      "side": 1,
+      "message": "Chromium coding style is to use * for \"out\" params. Could you change it while you\u0027re here?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86760465_b2bf5111",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T23:11:06Z",
+      "side": 1,
+      "message": "Comment has a lot of implementation detail, which seems like it will change anyway when you start tracking the base address too.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec05f53_89eb31c1",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T23:11:06Z",
+      "side": 1,
+      "message": "This seems like an implementation detail. Is it necessary for clients to know this? If not, could it be moved into the .cc class, or even into the ReserveAddressSpace method?\n\nAlso, I\u0027m wondering if you\u0027ve seen this code dealing with large allocations on OSX:\n\nhttps://cs.chromium.org/chromium/src/v8/src/heap/heap.h?rcl\u003de5cf9fb52b28a8222324c7cdaad65c867bf80e9d\u0026l\u003d1614",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0b08a2_5bbbefb4",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T23:11:06Z",
+      "side": 1,
+      "message": "Comment is slightly different from implementation, since this limit also applies to Arm64, and others.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 79
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce3c2da_f4cb7b87",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T23:11:06Z",
+      "side": 1,
+      "message": "Could you be more direct, and just have ReserveAddressSpace return false on 32 bit systems?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
