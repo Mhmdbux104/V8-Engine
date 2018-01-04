@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73ffd768_065329e2",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-04T21:29:59Z",
+      "side": 1,
+      "message": "Will there be more to this MemoryManager class? If not, could we add these methods to WasmEngine? There are already lots of memory manager concepts in V8.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "928f1fc9cb353706c694a456d269a7749ab0cdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
