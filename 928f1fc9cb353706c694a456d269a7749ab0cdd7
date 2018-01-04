@@ -22,6 +22,30 @@
       "revId": "928f1fc9cb353706c694a456d269a7749ab0cdd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d65343_39729d75",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-04T21:41:56Z",
+      "side": 1,
+      "message": "I\u0027m working on adding more at https://crrev.com/c/850550/3/src/wasm/wasm-memory.h, although I think it\u0027s reasonable to fold that into WasmEngine as well.\n\nTyping isolate-\u003ewasm_engine()-\u003ememory_manager() everywhere gets kind of old, so I\u0027ll fold this back into WasmEngine.",
+      "parentUuid": "73ffd768_065329e2",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "928f1fc9cb353706c694a456d269a7749ab0cdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
