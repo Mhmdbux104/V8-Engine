@@ -26,6 +26,7 @@ from testrunner.local import verbose
 from testrunner.local.variants import ALL_VARIANTS
 from testrunner.objects import context
 from testrunner.objects import predictable
+from testrunner.testproc import progress as proc_progress
 
 
 TIMEOUT_DEFAULT = 60
@@ -380,7 +381,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
                             options.rerun_failures_max,
                             options.no_harness,
                             use_perf_data=not options.swarming,
-                            sancov_dir=self.sancov_dir)
+                            sancov_dir=self.sancov_dir,
+                            infra_staging=options.infra_staging)
 
       # TODO(all): Combine "simulator" and "simulator_run".
       # TODO(machenbach): In GN we can derive simulator run from
@@ -478,6 +480,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         verbose.PrintReport(all_tests)
 
       # Run the tests.
+      testproc_indicators = []
+
       start_time = time.time()
       progress_indicator = progress.IndicatorNotifier()
       progress_indicator.Register(
@@ -487,6 +491,11 @@ class StandardTestRunner(base_runner.BaseTestRunner):
             options.junitout, options.junittestsuite))
       if options.json_test_results:
         progress_indicator.Register(progress.JsonTestProgressIndicator(
+          options.json_test_results,
+          self.build_config.arch,
+          self.mode_options.execution_mode,
+          ctx.random_seed))
+        testproc_indicators.append(proc_progress.JsonTestProgressIndicator(
           options.json_test_results,
           self.build_config.arch,
           self.mode_options.execution_mode,
@@ -501,7 +510,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         outproc_factory = None
       runner = execution.Runner(suites, progress_indicator, ctx,
                                 outproc_factory)
-      exit_code = runner.Run(options.j)
+      exit_code = runner.Run(options.j, testproc_indicators)
       overall_duration = time.time() - start_time
 
       if options.time:

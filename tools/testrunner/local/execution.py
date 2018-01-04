@@ -37,7 +37,12 @@ from . import command
 from . import perfdata
 from . import statusfile
 from . import utils
-from pool import Pool
+from . pool import Pool
+from ..objects import predictable
+from ..testproc.execution import ExecutionProc
+from ..testproc.loader import LoadProc
+from ..testproc.progress import VerboseProgressIndicator, ResultsTracker
+from ..testproc.rerun import RerunProc
 
 
 # Base dir of the v8 checkout.
@@ -209,13 +214,56 @@ class Runner(object):
     # Update the perf database if the test succeeded.
     return not has_unexpected_output
 
-  def Run(self, jobs):
+  def Run(self, jobs, testproc_indicators=None):
+    if self.context.infra_staging:
+      return self._RunTestProc(jobs, testproc_indicators)
+
     self.indicator.Starting()
     self._RunInternal(jobs)
     self.indicator.Done()
     if self.failed:
       return 1
     elif self.remaining:
+      return 2
+    return 0
+
+  def _RunTestProc(self, jobs, indicators):
+    print '>>> Running with test processors'
+    procs = []
+    indicators = indicators or []
+    # TODO(majeski): More indicators.
+    indicators.append(VerboseProgressIndicator())
+
+    loader = LoadProc()
+    procs.append(loader)
+
+    results = ResultsTracker(count_subtests=False)
+    procs.append(results)
+
+    procs += indicators
+
+    if self.context.rerun_failures_count:
+      procs.append(RerunProc(
+          self.context.rerun_failures_count,
+          self.context.rerun_failures_max
+      ))
+
+    execproc = ExecutionProc(jobs, self.context)
+    procs.append(execproc)
+
+    for i in xrange(0, len(procs) - 1):
+      procs[i].connect_to(procs[i + 1])
+
+    loader.load_tests(self.tests)
+    for indicator in indicators:
+      indicator.starting()
+    execproc.start()
+    for indicator in indicators:
+      indicator.finished()
+
+    if results.failed:
+      return 1
+    if results.remaining:
       return 2
     return 0
 
