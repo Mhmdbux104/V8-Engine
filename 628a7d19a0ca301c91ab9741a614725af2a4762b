@@ -22,6 +22,30 @@
       "revId": "628a7d19a0ca301c91ab9741a614725af2a4762b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8295ff9e_f238c0f0",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-01-04T00:51:23Z",
+      "side": 1,
+      "message": "The bug also mentions an enum. But, I left it with a bool for now since it is quite possible that we might want to pick multiple features. Enum would be a bad choice in that case. I am expecting either a flag or multiple bools when they do show up. Should be easy to change then. What do you think?",
+      "parentUuid": "1cd63be3_47b79190",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "628a7d19a0ca301c91ab9741a614725af2a4762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
