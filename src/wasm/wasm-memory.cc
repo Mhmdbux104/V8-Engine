@@ -15,22 +15,63 @@ namespace wasm {
 MemoryManager::~MemoryManager() {
   // All reserved address space should be released before the memory manager is
   // destroyed.
+  DCHECK_EQ(reserved_address_space_, 0);
   DCHECK_EQ(allocated_address_space_, 0);
 }
 
 bool MemoryManager::ReserveAddressSpace(size_t num_bytes) {
-  size_t const new_count = allocated_address_space_ + num_bytes;
-  DCHECK_GE(new_count, allocated_address_space_);
+  size_t const new_count = reserved_address_space_ + num_bytes;
+  DCHECK_GE(new_count, reserved_address_space_);
   if (new_count <= kAddressSpaceLimit) {
-    allocated_address_space_ = new_count;
+    reserved_address_space_ = new_count;
     return true;
   }
   return false;
 }
 
-void MemoryManager::ReleaseAddressSpace(size_t num_bytes) {
-  DCHECK_LE(num_bytes, allocated_address_space_);
-  allocated_address_space_ -= num_bytes;
+void MemoryManager::ReleaseReservation(size_t num_bytes) {
+  DCHECK_LE(num_bytes, reserved_address_space_);
+  DCHECK_GE(reserved_address_space_ - num_bytes, allocated_address_space_);
+  reserved_address_space_ -= num_bytes;
+}
+
+void MemoryManager::RegisterAllocation(const void* allocation_base,
+                                       size_t allocation_length,
+                                       const void* buffer_start,
+                                       size_t buffer_length) {
+  // Make sure the caller has reserved the address space before registering the
+  // allocation.
+  DCHECK_LE(allocated_address_space_ + allocation_length,
+            reserved_address_space_);
+
+  allocated_address_space_ += allocation_length;
+
+  allocations_.emplace(buffer_start,
+                       AllocationData{allocation_base, allocation_length,
+                                      buffer_start, buffer_length});
+}
+
+MemoryManager::AllocationData MemoryManager::ReleaseAllocation(
+    const void* buffer_start) {
+  auto find_result = allocations_.find(buffer_start);
+  CHECK_NE(find_result, allocations_.end());
+
+  if (find_result != allocations_.end()) {
+    size_t num_bytes = find_result->second.allocation_length;
+    DCHECK_LE(num_bytes, reserved_address_space_);
+    DCHECK_LE(num_bytes, allocated_address_space_);
+    reserved_address_space_ -= num_bytes;
+    allocated_address_space_ -= num_bytes;
+
+    AllocationData allocation_data = find_result->second;
+    allocations_.erase(find_result);
+    return allocation_data;
+  }
+  UNREACHABLE();
+}
+
+bool MemoryManager::IsWasmBuffer(const void* buffer_start) const {
+  return allocations_.find(buffer_start) != allocations_.end();
 }
 
 void* TryAllocateBackingStore(Isolate* isolate, size_t size,
@@ -64,7 +105,7 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
     allocation_base =
         isolate->array_buffer_allocator()->Reserve(allocation_length);
     if (allocation_base == nullptr) {
-      memory_manager->ReleaseAddressSpace(allocation_length);
+      memory_manager->ReleaseReservation(allocation_length);
       return nullptr;
     }
 
@@ -76,6 +117,9 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     reinterpret_cast<v8::Isolate*>(isolate)
         ->AdjustAmountOfExternalAllocatedMemory(size);
+
+    memory_manager->RegisterAllocation(allocation_base, allocation_length,
+                                       memory, size);
 
     return memory;
   } else {
