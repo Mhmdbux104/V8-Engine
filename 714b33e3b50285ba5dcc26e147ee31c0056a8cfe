@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71084588_69109278",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-04T20:29:31Z",
+      "side": 1,
+      "message": "nit: Maybe call this \"processor\"? The name isn\u0027t taken yet and it would be more descriptive.",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab13224a_54c7692f",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-04T20:29:31Z",
+      "side": 1,
+      "message": "Unique in which context? Is name containing the suite name as well? If not, it\u0027s not unique across suites.",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0274e5fd_2edc6ed9",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-04T20:29:31Z",
+      "side": 1,
+      "message": "Does the id really need a list of all variant flags? Is it because test262\u0027s sloppy thing? If that\u0027s the only thing, then maybe we should turn that into real named variants first.\n\nNote also that create_variant is called by create_subtest which also appends a subtest_id. Isn\u0027t that redundant somehow?",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5457b9c_39edb9ec",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-04T20:29:31Z",
+      "side": 1,
+      "message": "nit: Maybe add a TODO to convert all progress indicators? You can ignore the FlakinessTestProgressIndicator for now, since it\u0027s dead code.\n\nSome conversion like progress2proc_progress(progress_indicator) that simply returns an equivalent of all the used progress indicators in the test processor world? E.g. just map all the classes to the corresponding new classes.\n\nSuch code could also live deeper down in execution and be guarded behind options.infra_staging, while this code here is not.",
+      "range": {
+        "startLine": 498,
+        "startChar": 8,
+        "endLine": 502,
+        "endChar": 27
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d68049_dbde6dd0",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-04T20:29:31Z",
+      "side": 1,
+      "message": "nit: Those are meant as hook methods to be overwritten, right? Maybe name them Java-style on_next_test or similar?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9598a292_e713a76b",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-04T20:29:31Z",
+      "side": 1,
+      "message": "I see this warning a few times in the output.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
