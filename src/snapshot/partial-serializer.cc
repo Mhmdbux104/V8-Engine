@@ -25,7 +25,7 @@ PartialSerializer::~PartialSerializer() {
   OutputStatistics("PartialSerializer");
 }
 
-void PartialSerializer::Serialize(Object** o, bool include_global_proxy) {
+void PartialSerializer::Serialize(Context** o, bool include_global_proxy) {
   DCHECK((*o)->IsNativeContext());
 
   Context* context = Context::cast(*o);
@@ -42,7 +42,7 @@ void PartialSerializer::Serialize(Object** o, bool include_global_proxy) {
   context->set_math_random_index(Smi::kZero);
   context->set_math_random_cache(isolate()->heap()->undefined_value());
 
-  VisitRootPointer(Root::kPartialSnapshotCache, o);
+  VisitRootPointer(Root::kPartialSnapshotCache, reinterpret_cast<Object**>(o));
   SerializeDeferredObjects();
   SerializeEmbedderFields();
   Pad();
