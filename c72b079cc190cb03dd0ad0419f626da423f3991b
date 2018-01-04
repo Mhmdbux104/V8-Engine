@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "695cd7a1_a2b94232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-04T22:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42fa9823_39d1761a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b909a65_8775cb4b",
         "filename": "src/api.cc",
         "patchSetId": 13
@@ -45,6 +69,54 @@
       "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb983a6_4f4ca7eb",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8017,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-04T22:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b909a65_8775cb4b",
+      "range": {
+        "startLine": 8017,
+        "startChar": 0,
+        "endLine": 8017,
+        "endChar": 78
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bb22dd1_3be1fe1c",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8017,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-04T22:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b909a65_8775cb4b",
+      "range": {
+        "startLine": 8017,
+        "startChar": 0,
+        "endLine": 8017,
+        "endChar": 78
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +154,30 @@
       "writtenOn": "2018-01-04T22:21:10Z",
       "side": 1,
       "message": "Perhaps Reserve and Release could be sufficient given restricted context of Allocation tracker.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "c72b079cc190cb03dd0ad0419f626da423f3991b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be74c309_be37576b",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-04T22:26:29Z",
+      "side": 1,
+      "message": "I think I\u0027d rather keep it as address space to make it clear we\u0027re tracking reserved address space and not committed pages.",
+      "parentUuid": "a5b67147_75f3dac8",
       "range": {
         "startLine": 25,
         "startChar": 0,
