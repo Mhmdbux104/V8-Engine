@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "e56df253_4b401dff",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T13:36:18Z",
+      "side": 1,
+      "message": "No, name is used for identifying test in the status file, so without suite name.",
+      "parentUuid": "d5572168_8e6b1f37",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0274e5fd_2edc6ed9",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 8
@@ -164,6 +188,30 @@
       "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f40f2387_e231cba6",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T13:36:18Z",
+      "side": 1,
+      "message": "No warnings about duplicated names, so it seems to work, but I will leave warnings for a while.",
+      "parentUuid": "26eddbf6_a7483db6",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
