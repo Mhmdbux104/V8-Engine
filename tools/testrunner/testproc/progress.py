@@ -151,10 +151,14 @@ class CompactProgressIndicator(ProgressIndicator):
     self._templates = templates
     self._last_status_length = 0
     self._start_time = time.time()
+    self._last_title = ''
 
     self._total = 0
     self._passed = 0
     self._failed = 0
+
+  def starting(self):
+    self._print_progress('Starting...')
 
   def _on_next_test(self, test):
     self._total += 1
@@ -188,6 +192,9 @@ class CompactProgressIndicator(ProgressIndicator):
       if output.HasTimedOut():
         print "--- TIMEOUT ---"
 
+  def _on_heartbeat(self):
+    self._print_progress(self._last_title)
+
   def finished(self):
     self._print_progress('Done')
     print
@@ -209,6 +216,7 @@ class CompactProgressIndicator(ProgressIndicator):
     }
     status = self._truncate(status, 78)
     self._last_status_length = len(status)
+    self._last_title = name
     print status,
     sys.stdout.flush()
 

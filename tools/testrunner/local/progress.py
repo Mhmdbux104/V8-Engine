@@ -189,6 +189,10 @@ class CompactProgressIndicator(ProgressIndicator):
     self.templates = templates
     self.last_status_length = 0
     self.start_time = time.time()
+    self.last_title = ''
+
+  def Starting(self):
+    self.PrintProgress('Starting...')
 
   def Done(self):
     self.PrintProgress('Done')
@@ -212,6 +216,9 @@ class CompactProgressIndicator(ProgressIndicator):
       if output.HasTimedOut():
         print "--- TIMEOUT ---"
 
+  def Heartbeat(self):
+    self.PrintProgress(self.last_title)
+
   def Truncate(self, string, length):
     if length and (len(string) > (length - 3)):
       return string[:(length - 3)] + "..."
@@ -234,6 +241,7 @@ class CompactProgressIndicator(ProgressIndicator):
     }
     status = self.Truncate(status, 78)
     self.last_status_length = len(status)
+    self.last_title = name
     print status,
     sys.stdout.flush()
 
