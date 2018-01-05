@@ -467,7 +467,12 @@ DEFINE_BOOL(turbo_rewrite_far_jumps, true,
             "rewrite far to near jumps (ia32,x64)")
 // TODO(rmcilroy): Remove extra_masking once the finch experiment is removed.
 DEFINE_BOOL(extra_masking, false, "obsolete - has no effect")
-DEFINE_BOOL(untrusted_code_mitigations, true,
+DEFINE_BOOL(untrusted_code_mitigations,
+#ifdef DISABLE_UNTRUSTED_CODE_MITIGATIONS
+            false,
+#else
+            true,
+#endif
             "Enable mitigations for executing untrusted code")
 
 // Flags to help platform porters
