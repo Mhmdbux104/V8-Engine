@@ -140,6 +140,30 @@
       "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6e1024_e43fd322",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-05T07:23:09Z",
+      "side": 1,
+      "message": "So if Node will simply override the implementation of these, why do we need to also pass the timestamps as arguments?\n\nIiuc, we either need these virtual methods that we call inside of Initialize and UpdateDuration to get the timestamps. Or we pass timestamps as arguments with default args being HighResolution::Now to Initialize and UpdateDuration.\n\nI don\u0027t get why we need both, and I prefer the latter because it doesn\u0027t need virtual dispatch.",
+      "parentUuid": "7c6203e6_2f2359b3",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
