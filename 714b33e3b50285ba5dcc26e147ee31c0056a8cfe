@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3b2f2b9_10c3a341",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T11:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71084588_69109278",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab13224a_54c7692f",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0674eb5f_afc8115e",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T11:50:04Z",
+      "side": 1,
+      "message": "Should be globally unique, I\u0027ve added suite name to it.",
+      "parentUuid": "ab13224a_54c7692f",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0274e5fd_2edc6ed9",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-01-04T20:29:31Z",
       "side": 1,
       "message": "Does the id really need a list of all variant flags? Is it because test262\u0027s sloppy thing? If that\u0027s the only thing, then maybe we should turn that into real named variants first.\n\nNote also that create_variant is called by create_subtest which also appends a subtest_id. Isn\u0027t that redundant somehow?",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26eddbf6_a7483db6",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T11:50:04Z",
+      "side": 1,
+      "message": "I will double check if variant name is enough to distinguish between subtests/variants. If not, I will try to fix it.\n\nAs for create_subtest, I changed it to simple shallow copy instead of create_variant.",
+      "parentUuid": "0274e5fd_2edc6ed9",
       "range": {
         "startLine": 83,
         "startChar": 10,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4dda267c_ad44fd30",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T11:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5457b9c_39edb9ec",
+      "range": {
+        "startLine": 498,
+        "startChar": 8,
+        "endLine": 502,
+        "endChar": 27
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64d68049_dbde6dd0",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 8
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9832d65b_c2b6dcac",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T11:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d68049_dbde6dd0",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9598a292_e713a76b",
         "filename": "tools/testrunner/testproc/loader.py",
         "patchSetId": 8
@@ -128,6 +248,30 @@
       "writtenOn": "2018-01-04T20:29:31Z",
       "side": 1,
       "message": "I see this warning a few times in the output.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ec6ba5_1679a962",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-05T11:50:04Z",
+      "side": 1,
+      "message": "I\u0027m still working on making procid unique.",
+      "parentUuid": "9598a292_e713a76b",
       "range": {
         "startLine": 13,
         "startChar": 14,
