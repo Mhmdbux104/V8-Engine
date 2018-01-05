@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8297ca72_4c82277e",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "This file, all classes and all methods should get a bunch of documentation.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "aa0c44b770326ba712f48bf73fdeb6da461f02fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73fdafc2_db9114d1",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "Didn\u0027t review this file in detail yet.",
+      "revId": "aa0c44b770326ba712f48bf73fdeb6da461f02fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9504359c_d05cb324",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "Will this be called after all calls to _on_next_test?",
+      "range": {
+        "startLine": 71,
+        "startChar": 31,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "aa0c44b770326ba712f48bf73fdeb6da461f02fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365ba84e_f4d1c799",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "Used here: https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/api.py?l\u003d1110\n\nWe\u0027ll need to redesign how the infra-side presents failures (both persistent, retried failures and flakes)",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 52
+      },
+      "revId": "aa0c44b770326ba712f48bf73fdeb6da461f02fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32ff19f_767dfe40",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "yea, that\u0027s not so useful, though we never use the stress-mode on the bots. Ideally we\u0027d pass the used --random-seed parameter from the cmd here. Fine as TODO for now.",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 73
+      },
+      "revId": "aa0c44b770326ba712f48bf73fdeb6da461f02fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057e796d_8ac52c9a",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "Do we have another simple way to ensure that the test ran 3 times? Also the json output now doesn\u0027t give away that information. Could you add a TODO that this feature needs fixing? I.e. the infra-side needs a way to know if a failure was a flake or not, e.g. had 2 outcomes FAIL, PASS, etc.",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 75
+      },
+      "revId": "aa0c44b770326ba712f48bf73fdeb6da461f02fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

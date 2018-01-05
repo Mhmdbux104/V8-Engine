@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d5572168_8e6b1f37",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T13:03:14Z",
+      "side": 1,
+      "message": "Just to make sure: It didn\u0027t already contain the suite name? Would like to avoid having it double.",
+      "parentUuid": "0674eb5f_afc8115e",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "714b33e3b50285ba5dcc26e147ee31c0056a8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0274e5fd_2edc6ed9",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 8
