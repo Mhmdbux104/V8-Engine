@@ -97,3 +97,38 @@
   f([0.1]);
   assertOptimized(f);
 })();
+
+
+(function multipleDifferentlyPackedReliableReceiverMaps(){
+  function f(a) {
+    a.push(2);
+  }
+  let b = [1]
+  b[100] = 3;
+
+  f([1]);
+  f(b);
+  f([1]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([1]);
+  assertOptimized(f);
+})();
+
+(function multipleDifferentlyPackedReliableReceiverMapsDeopt(){
+  function f(a) {
+    a.push(2);
+  }
+  let b = [1]
+  b[100] = 3;
+
+  f([1]);
+  f(b);
+  f([1]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([0.1]);
+  %OptimizeFunctionOnNextCall(f);
+  f([0.1]);
+  assertOptimized(f);
+})();
