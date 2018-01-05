@@ -3271,20 +3271,6 @@ void WasmGraphBuilder::InitContextCache(WasmContextCacheNodes* context_cache) {
       *effect_, *control_);
   *effect_ = mem_size;
   context_cache->mem_size = mem_size;
-
-  if (untrusted_code_mitigations_) {
-    // Load the memory mask.
-    Node* mem_mask = graph()->NewNode(
-        jsgraph()->machine()->Load(MachineType::Uint32()), wasm_context_.get(),
-        jsgraph()->Int32Constant(
-            static_cast<int32_t>(offsetof(WasmContext, mem_mask))),
-        *effect_, *control_);
-    *effect_ = mem_mask;
-    context_cache->mem_mask = mem_mask;
-  } else {
-    // Explicitly set to nullptr to ensure a SEGV when we try to use it.
-    context_cache->mem_mask = nullptr;
-  }
 }
 
 void WasmGraphBuilder::PrepareContextCacheForLoop(
@@ -3294,9 +3280,6 @@ void WasmGraphBuilder::PrepareContextCacheForLoop(
 
   INTRODUCE_PHI(mem_start, MachineType::PointerRepresentation());
   INTRODUCE_PHI(mem_size, MachineRepresentation::kWord32);
-  if (untrusted_code_mitigations_) {
-    INTRODUCE_PHI(mem_mask, MachineRepresentation::kWord32);
-  }
 
 #undef INTRODUCE_PHI
 }
@@ -3312,9 +3295,6 @@ void WasmGraphBuilder::NewContextCacheMerge(WasmContextCacheNodes* to,
 
   INTRODUCE_PHI(mem_start, MachineType::PointerRepresentation());
   INTRODUCE_PHI(mem_size, MachineRepresentation::kWord32);
-  if (untrusted_code_mitigations_) {
-    INTRODUCE_PHI(mem_mask, MachineRepresentation::kWord32);
-  }
 
 #undef INTRODUCE_PHI
 }
@@ -3326,10 +3306,6 @@ void WasmGraphBuilder::MergeContextCacheInto(WasmContextCacheNodes* to,
                                       to->mem_size, from->mem_size);
   to->mem_start = CreateOrMergeIntoPhi(MachineType::PointerRepresentation(),
                                        merge, to->mem_start, from->mem_start);
-  if (untrusted_code_mitigations_) {
-    to->mem_mask = CreateOrMergeIntoPhi(MachineRepresentation::kWord32, merge,
-                                        to->mem_mask, from->mem_mask);
-  }
 }
 
 Node* WasmGraphBuilder::CreateOrMergeIntoPhi(wasm::ValueType type, Node* merge,
@@ -3606,13 +3582,32 @@ Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
   Node* cond = graph()->NewNode(m->Uint32LessThan(), index, effective_size);
   TrapIfFalse(wasm::kTrapMemOutOfBounds, cond, position);
 
+  // In the fallthrough case, condition the index with a memory mask.
   if (untrusted_code_mitigations_) {
-    // In the fallthrough case, condition the index with the memory mask.
-    Node* mem_mask = context_cache_->mem_mask;
-    DCHECK_NOT_NULL(mem_mask);
-    index = graph()->NewNode(m->Word32And(), index, mem_mask);
+    // Condition with the mask for {index < mem_size}.
+    index = ConditionMemoryIndex(index, index, effective_size);
+    if (end_offset > min_size) {
+      // If the effective size computation might have underflown, mask a second
+      // time with the condition {end_offset < mem_size}.
+      index = ConditionMemoryIndex(index, end_offset_node, mem_size);
+    }
   }
+
   return Uint32ToUintptr(index);
+}
+
+Node* WasmGraphBuilder::ConditionMemoryIndex(Node* index, Node* a, Node* b) {
+  // If no mitigations for executing untrusted code are needed, just return the
+  // original index.
+  if (untrusted_code_mitigations_) return index;
+  // Compute the mask as (a - b) >> 31.
+  // This mask is 0xffffffff if a < b, 0 otherwise.
+  Graph* graph = jsgraph()->graph();
+  MachineOperatorBuilder* machine = jsgraph()->machine();
+  Node* mask = graph->NewNode(machine->Word32Sar(),
+                              graph->NewNode(machine->Int32Sub(), a, b),
+                              Int32Constant(31));
+  return graph->NewNode(machine->Word32And(), index, mask);
 }
 
 const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
@@ -3796,13 +3791,8 @@ Node* WasmGraphBuilder::BuildAsmjsLoadMem(MachineType type, Node* index) {
       BranchHint::kTrue);
   bounds_check.Chain(*control_);
 
-  if (untrusted_code_mitigations_) {
-    // Condition the index with the memory mask.
-    Node* mem_mask = context_cache_->mem_mask;
-    DCHECK_NOT_NULL(mem_mask);
-    index =
-        graph()->NewNode(jsgraph()->machine()->Word32And(), index, mem_mask);
-  }
+  // Condition the index with the mask for {index < mem_size}.
+  index = ConditionMemoryIndex(index, index, mem_size);
 
   index = Uint32ToUintptr(index);
   Node* load = graph()->NewNode(jsgraph()->machine()->Load(type), mem_start,
@@ -3840,13 +3830,8 @@ Node* WasmGraphBuilder::BuildAsmjsStoreMem(MachineType type, Node* index,
       BranchHint::kTrue);
   bounds_check.Chain(*control_);
 
-  if (untrusted_code_mitigations_) {
-    // Condition the index with the memory mask.
-    Node* mem_mask = context_cache_->mem_mask;
-    DCHECK_NOT_NULL(mem_mask);
-    index =
-        graph()->NewNode(jsgraph()->machine()->Word32And(), index, mem_mask);
-  }
+  // Condition the index with the mask for {index < mem_size}.
+  index = ConditionMemoryIndex(index, index, mem_size);
 
   index = Uint32ToUintptr(index);
   const Operator* store_op = jsgraph()->machine()->Store(StoreRepresentation(
