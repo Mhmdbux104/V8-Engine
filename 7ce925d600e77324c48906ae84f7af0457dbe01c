@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b088cc12_63026943",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-05T01:21:30Z",
+      "side": 1,
+      "message": "Default args are ABI incompatible anyway, so, IMO, they aren\u0027t substantially better than an API change. Overloading could be used, but I opted for simplicity here.\n\nI don\u0027t think too many users will be affected by the API change and nor is the migration difficult.",
+      "parentUuid": "5c2a6804_0b1cc1bb",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4c44ad2_17686305",
         "filename": "include/libplatform/v8-tracing.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a4bf5a4_600dcee9",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-05T01:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4c44ad2_17686305",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ecb651_beadabbd",
         "filename": "include/libplatform/v8-tracing.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6203e6_2f2359b3",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-05T01:21:30Z",
+      "side": 1,
+      "message": "We do want polymorphism here. V8 provides an implementation, and Node will provide its own implementation as an override. A static dispatch won\u0027t do. In this particular class we seem be to doing dynamic polymorphism (virtual functions) rather than static polymorphism (templates). I am continuing to use the existing design principle.\n\nI do think it would have been better to use static polymorphism in this class given the performance sensitivity of this code when this class was first written. However, that is out of scope for this CL.",
+      "parentUuid": "75ecb651_beadabbd",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
