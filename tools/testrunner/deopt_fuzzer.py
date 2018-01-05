@@ -308,7 +308,8 @@ class DeoptFuzzer(base_runner.BaseTestRunner):
       test_backup[s] = s.tests
       analysis_flags = ["--deopt-every-n-times", "%d" % MAX_DEOPT,
                         "--print-deopt-stress"]
-      s.tests = [t.create_variant(t.variant, analysis_flags) for t in s.tests]
+      s.tests = [t.create_variant('%s-analysis' % t.variant, analysis_flags)
+                 for t in s.tests]
       num_tests += len(s.tests)
       for t in s.tests:
         t.id = test_id
@@ -357,7 +358,8 @@ class DeoptFuzzer(base_runner.BaseTestRunner):
           print "%s %s" % (t.path, distribution)
         for i in distribution:
           fuzzing_flags = ["--deopt-every-n-times", "%d" % i]
-          s.tests.append(t.create_variant(t.variant, fuzzing_flags))
+          s.tests.append(t.create_variant('%s-%d' % (t.variant, i),
+                                          fuzzing_flags))
       num_tests += len(s.tests)
       for t in s.tests:
         t.id = test_id
