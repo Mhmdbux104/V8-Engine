@@ -1494,10 +1494,7 @@ class ThreadImpl {
     if (sizeof(mtype) > mem_size) return nullptr;
     if (offset > (mem_size - sizeof(mtype))) return nullptr;
     if (index > (mem_size - sizeof(mtype) - offset)) return nullptr;
-    // Compute the effective address of the access, making sure to condition
-    // the index even in the in-bounds case.
-    return wasm_context_->mem_start + offset +
-           (index & wasm_context_->mem_mask);
+    return wasm_context_->mem_start + offset + index;
   }
 
   template <typename ctype, typename mtype>
