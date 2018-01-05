@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67d2da06_ab63a687",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-05T01:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18624bb_f02233b0",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f864ddcb_a0165dae",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1f8d9b09_20de9dd8",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-05T01:29:36Z",
+      "side": 1,
+      "message": "I feel like I\u0027ve fixed this in three or four CLs, but I guess none of them have stuck yet :)\n\nFixed, hopefully for good this time.",
+      "parentUuid": "f864ddcb_a0165dae",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86760465_b2bf5111",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 15
@@ -59,6 +107,30 @@
       "writtenOn": "2018-01-04T23:11:06Z",
       "side": 1,
       "message": "Comment has a lot of implementation detail, which seems like it will change anyway when you start tracking the base address too.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da065de_a389520b",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-05T01:29:36Z",
+      "side": 1,
+      "message": "I reworded this. Is the new one better?",
+      "parentUuid": "86760465_b2bf5111",
       "range": {
         "startLine": 21,
         "startChar": 5,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9dcfb3e2_611deec8",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-05T01:29:36Z",
+      "side": 1,
+      "message": "I moved it into ReserveAddressSpace.\n\nThanks for the heads up about OSX. That\u0027s concerning, but it\u0027s not obvious what we can or should do about it now. Let\u0027s talk more in person!",
+      "parentUuid": "0ec05f53_89eb31c1",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f0b08a2_5bbbefb4",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 15
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2422c860_6af77854",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-05T01:29:36Z",
+      "side": 1,
+      "message": "Ah, I forgot to update the comment. I originally only enabled this on x64, but it looks like we may start using guard regions on more 64-bit platforms even when not using trap handlers.\n\nFixed.",
+      "parentUuid": "8f0b08a2_5bbbefb4",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 79
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ce3c2da_f4cb7b87",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 15
@@ -137,6 +257,30 @@
       "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbf145c_f95c16f7",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-01-05T01:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce3c2da_f4cb7b87",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "462e823c1b8813c5ef2b72cb69abd08c7079c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
