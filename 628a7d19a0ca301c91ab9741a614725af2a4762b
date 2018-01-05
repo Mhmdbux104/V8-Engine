@@ -94,6 +94,30 @@
       "revId": "628a7d19a0ca301c91ab9741a614725af2a4762b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ef191f5_81455c95",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-05T09:14:53Z",
+      "side": 1,
+      "message": "Thanks, much nicer now!",
+      "parentUuid": "20ffaf0e_5c7a1ce9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "628a7d19a0ca301c91ab9741a614725af2a4762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
