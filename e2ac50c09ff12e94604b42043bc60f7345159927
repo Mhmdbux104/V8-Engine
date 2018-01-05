@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18fbf646_5fc2c4d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2018-01-05T15:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b19bbe7_5e0c5f26",
+      "revId": "e2ac50c09ff12e94604b42043bc60f7345159927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f98cc34_ff711d83",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e578a43a_647f1d78",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2018-01-05T15:36:05Z",
+      "side": 1,
+      "message": "It is referring to the test on line 2889. To make this more clear, I moved the static asserts to just before the bounds test.",
+      "parentUuid": "1f98cc34_ff711d83",
+      "range": {
+        "startLine": 2883,
+        "startChar": 17,
+        "endLine": 2883,
+        "endChar": 54
+      },
+      "revId": "e2ac50c09ff12e94604b42043bc60f7345159927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88686360_5c8800cb",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2018-01-04T13:56:10Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 2886,
+        "startChar": 7,
+        "endLine": 2886,
+        "endChar": 45
+      },
+      "revId": "e2ac50c09ff12e94604b42043bc60f7345159927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3cbcec_430ceb6a",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2018-01-05T15:36:05Z",
+      "side": 1,
+      "message": "Moved this as well.",
+      "parentUuid": "88686360_5c8800cb",
       "range": {
         "startLine": 2886,
         "startChar": 7,
