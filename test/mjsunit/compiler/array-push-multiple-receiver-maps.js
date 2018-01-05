@@ -97,3 +97,87 @@
   f([0.1]);
   assertOptimized(f);
 })();
+
+(function multipleDifferentlyPackedReliableSmiMaps(){
+  function f(a) {
+    a.push(2);
+  }
+  let b = [1]
+  b[100] = 3;
+
+  f([1]);
+  f(b);
+  f([1]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([1]);
+  assertOptimized(f);
+})();
+
+(function multipleDifferentlyPackedReliableSmiMapsDeopt(){
+  function f(a) {
+    a.push(2);
+  }
+  let b = [1]
+  b[100] = 3;
+
+  f([1]);
+  f(b);
+  f([1]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([0.1]);
+  %OptimizeFunctionOnNextCall(f);
+  f([0.1]);
+  assertOptimized(f);
+})();
+
+(function multipleDifferentlyPackedReliableElementsMaps(){
+  function f(a) {
+    a.push(2);
+  }
+  let b = [{}]
+  b[100] = {};
+
+  f([{}]);
+  f(b);
+  f([() => {}]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([{}]);
+  assertOptimized(f);
+})();
+
+(function multipleDifferentlyPackedReliableDoubleMaps(){
+  function f(a) {
+    a.push(2);
+  }
+  let b = [1]
+  b[100] = 3;
+
+  f([1]);
+  f(b);
+  f([1]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([1]);
+  assertOptimized(f);
+})();
+
+(function multipleDifferentlyPackedReliableDoubleMapsDeopt(){
+  function f(a) {
+    a.push(0.2);
+  }
+  let b = [0.1]
+  b[100] = 0.3;
+
+  f([0.1]);
+  f(b);
+  f([0.1]);
+  f(b);
+  %OptimizeFunctionOnNextCall(f);
+  f([{}]);
+  %OptimizeFunctionOnNextCall(f);
+  f([{}]);
+  assertOptimized(f);
+})();
