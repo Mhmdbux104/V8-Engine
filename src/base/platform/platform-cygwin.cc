@@ -66,7 +66,7 @@ uint8_t* RandomizedVirtualAlloc(size_t size, DWORD flags, DWORD protect,
 class CygwinTimezoneCache : public PosixTimezoneCache {
   const char* LocalTimezone(double time) override;
 
-  double LocalTimeOffset() override;
+  double LocalTimeOffset(double time_ms, bool is_utc) override;
 
   ~CygwinTimezoneCache() override {}
 };
@@ -80,16 +80,14 @@ const char* CygwinTimezoneCache::LocalTimezone(double time) {
   return tzname[0];  // The location of the timezone string on Cygwin.
 }
 
-double CygwinTimezoneCache::LocalTimeOffset() {
+double CygwinTimezoneCache::LocalTimeOffset(double time_ms, bool is_utc) {
   // On Cygwin, struct tm does not contain a tm_gmtoff field.
-  time_t utc = time(nullptr);
-  DCHECK_NE(utc, -1);
+  if (std::isnan(time_ms)) return 0;
+  time_t tv = static_cast<time_t>(std::floor(time_ms / msPerSecond));
   struct tm tm;
-  struct tm* loc = localtime_r(&utc, &tm);
+  struct tm* loc = localtime_r(&tv, &tm);
   DCHECK_NOT_NULL(loc);
-  // time - localtime includes any daylight savings offset, so subtract it.
-  return static_cast<double>((mktime(loc) - utc) * msPerSecond -
-                             (loc->tm_isdst > 0 ? 3600 * msPerSecond : 0));
+  return static_cast<double>((mktime(loc) - tv) * msPerSecond);
 }
 
 // static
