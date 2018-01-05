@@ -212,7 +212,7 @@ void TestInvalidateExclusiveAccess(TestData initial_data, MemoryAccess access1,
   Simulator::CallArgument args[] = {
       Simulator::CallArgument(reinterpret_cast<uintptr_t>(&t)),
       Simulator::CallArgument::End()};
-  Simulator::current(isolate)->CallVoid(code->entry(), args);
+  Simulator::current(isolate)->Call<void>(code->entry(), args);
   int res = Simulator::current(isolate)->wreg(0);
 
   CHECK_EQ(expected_res, res);
@@ -286,7 +286,7 @@ int ExecuteMemoryAccess(Isolate* isolate, TestData* test_data,
   Simulator::CallArgument args[] = {
       Simulator::CallArgument(reinterpret_cast<uintptr_t>(test_data)),
       Simulator::CallArgument::End()};
-  Simulator::current(isolate)->CallVoid(code->entry(), args);
+  Simulator::current(isolate)->Call<void>(code->entry(), args);
   return Simulator::current(isolate)->wreg(0);
 }
 
