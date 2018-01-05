@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa90f450_29c9dbb3",
+        "filename": "tools/testrunner/local/progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-05T22:10:58Z",
+      "side": 1,
+      "message": "Why this change? I remember folks like the compact indicator as laconic as possible.",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 37
+      },
+      "revId": "ac4a67f3dcf791b5d5b9fc65f72b559729cc42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
