@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b387127a_59adc453",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-06T01:58:41Z",
+      "side": 1,
+      "message": "this check should be in PRESUBMIT.py of infra/config dir, so it does not run unless a file in infra/config is changed",
+      "range": {
+        "startLine": 286,
+        "startChar": 3,
+        "endLine": 287,
+        "endChar": 27
+      },
+      "revId": "113e71a38bbfa2a10bc6e84d48d71836590cfcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
