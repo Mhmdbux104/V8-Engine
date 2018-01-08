@@ -3479,6 +3479,13 @@ void ValueDeserializer::TransferSharedArrayBuffer(
       transfer_id, Utils::OpenHandle(*shared_array_buffer));
 }
 
+void ValueDeserializer::CloneSharedArrayBuffer(
+    uint32_t clone_id, Local<SharedArrayBuffer> shared_array_buffer) {
+  CHECK(!private_->has_aborted);
+  private_->deserializer.CloneSharedArrayBuffer(
+      clone_id, Utils::OpenHandle(*shared_array_buffer));
+}
+
 bool ValueDeserializer::ReadUint32(uint32_t* value) {
   return private_->deserializer.ReadUint32(value);
 }

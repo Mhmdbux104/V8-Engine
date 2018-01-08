@@ -1960,6 +1960,8 @@ class V8_EXPORT ValueSerializer {
                         uint32_t transfer_id,
                         Local<SharedArrayBuffer> shared_array_buffer));
 
+  void CloneSharedArrayBuffer(uint32_t clone_id,
+                              Local<SharedArrayBuffer> shared_array_buffer);
   /**
    * Indicate whether to treat ArrayBufferView objects as host objects,
    * i.e. pass them to Delegate::WriteHostObject. This should not be
@@ -2046,6 +2048,8 @@ class V8_EXPORT ValueDeserializer {
    */
   void TransferSharedArrayBuffer(uint32_t id,
                                  Local<SharedArrayBuffer> shared_array_buffer);
+  void CloneSharedArrayBuffer(uint32_t id,
+                              Local<SharedArrayBuffer> shared_array_buffer);
 
   /**
    * Must be called before ReadHeader to enable support for reading the legacy
