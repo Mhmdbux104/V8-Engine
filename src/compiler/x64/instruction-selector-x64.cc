@@ -1922,8 +1922,22 @@ void VisitWordCompareZero(InstructionSelector* selector, Node* user,
 
 void InstructionSelector::VisitBranch(Node* branch, BasicBlock* tbranch,
                                       BasicBlock* fbranch) {
+  Node* node = branch->InputAt(0);
+  if (branch->InputCount() == 1 && node->opcode() == IrOpcode::kInt32Sub) {
+    // Make sure Branch is followed by Int32Sub
+    DCHECK(branch->id() == node->id() + 1);
+
+    X64OperandGenerator g(this);
+    FlagsContinuation cont(kEqual, tbranch, fbranch);
+    InstructionCode opcode = cont.Encode(kArchNop);
+    this->Emit(opcode, g.NoOutput(), g.Use(node), g.Label(cont.true_block()),
+               g.Label(cont.false_block()));
+
+    return;
+  }
+
   FlagsContinuation cont(kNotEqual, tbranch, fbranch);
-  VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
+  VisitWordCompareZero(this, branch, node, &cont);
 }
 
 void InstructionSelector::VisitDeoptimizeIf(Node* node) {

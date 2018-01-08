@@ -201,6 +201,12 @@
 #define V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK 0
 #endif
 
+#if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+#define V8_TARGET_ARCH_SUBSTRACT_SET_ZERO_FLAG 1
+#else
+#define V8_TARGET_ARCH_SUBSTRACT_SET_ZERO_FLAG 0
+#endif
+
 // Number of bits to represent the page size for paged spaces. The value of 19
 // gives 512Kb bytes per page.
 const int kPageSizeBits = 19;

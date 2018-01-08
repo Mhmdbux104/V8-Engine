@@ -1357,6 +1357,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return WordEqual(WordAnd(word, IntPtrConstant(mask)), IntPtrConstant(0));
   }
 
+  Node* IsInt32SubToZero(Node* sub) {
+    return V8_TARGET_ARCH_SUBSTRACT_SET_ZERO_FLAG
+               ? sub
+               : Word32Equal(sub, Int32Constant(0));
+  }
+
   void SetCounter(StatsCounter* counter, int value);
   void IncrementCounter(StatsCounter* counter, int delta);
   void DecrementCounter(StatsCounter* counter, int delta);
