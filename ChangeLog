@@ -34789,7 +34789,7 @@
         Correctly resolve forcibly context allocated parameters in debug-
         evaluate (Chromium issue 325676).
 
-        Introduce Function::GetBoundFunction. 
+        Introduce Function::GetBoundFunction.
 
         Performance and stability improvements on all platforms.
 
