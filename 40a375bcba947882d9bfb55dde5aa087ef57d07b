@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1eaccc47_64295609",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-08T12:21:21Z",
+      "side": 1,
+      "message": "{GetUnusedRegister} ensures that. I will add a comment to that method.",
+      "parentUuid": "ceacab1e_e099e2e9",
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "356229a0_2939d56c",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ca795884_3f90af6a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-08T12:21:21Z",
+      "side": 1,
+      "message": "Liftoff does not support f64 yet. Added a TODO here.",
+      "parentUuid": "356229a0_2939d56c",
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dbbd1d3_ae72f67c",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2018-01-08T10:51:51Z",
       "side": 1,
       "message": "Can you add a comment that src can never be a double? (Is this true?)",
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25809ba4_9eb368e2",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-08T12:21:21Z",
+      "side": 1,
+      "message": "That\u0027s a general design decision in Liftoff. I don\u0027t want to add a comment everywhere where this is used. We could discuss renaming \"kConstant\" to \"kI32Constant\". Would you prefer that?",
+      "parentUuid": "6dbbd1d3_ae72f67c",
       "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +127,30 @@
       "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a095afb2_7c1b6dd8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-08T12:21:21Z",
+      "side": 1,
+      "message": "Unfortunately, this seems to happen in test code. In production, we don\u0027t even set {env_-\u003efunction_code}, so we will just always use the default function code (which is the ILLEGAL builtin).\nWe should eventually fix this, but last time I tried, I got push back from Mircea IIRC.",
+      "parentUuid": "1becf3fb_badc993b",
+      "range": {
+        "startLine": 727,
+        "startChar": 28,
+        "endLine": 727,
+        "endChar": 70
+      },
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
