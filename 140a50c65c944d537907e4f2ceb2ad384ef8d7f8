@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f501854_0ddf956e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-08T13:14:46Z",
+      "side": 1,
+      "message": "Unused, please remove",
+      "range": {
+        "startLine": 849,
+        "startChar": 2,
+        "endLine": 849,
+        "endChar": 79
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa5cb42_5f8608be",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-08T13:14:46Z",
+      "side": 1,
+      "message": "Please remove this (it is never set to the value of iterator.next anyway so it\u0027s wrong).",
+      "range": {
+        "startLine": 3043,
+        "startChar": 13,
+        "endLine": 3043,
+        "endChar": 26
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941114e8_c8bf692d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-08T13:14:46Z",
+      "side": 1,
+      "message": "no_return_method",
+      "range": {
+        "startLine": 3090,
+        "startChar": 25,
+        "endLine": 3090,
+        "endChar": 42
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dfaae2b_8381f50f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3109,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-08T13:14:46Z",
+      "side": 1,
+      "message": "no_throw_method",
+      "range": {
+        "startLine": 3109,
+        "startChar": 25,
+        "endLine": 3109,
+        "endChar": 42
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7395fced_a93eaaff",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 4110,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-08T13:14:46Z",
+      "side": 1,
+      "message": "Please remove this logic and either make next / object always passed in or always allocated here. The pattern of using invalid registers as a signaling method to allocate registers internally something I\u0027d like to be used.\n\nWould it be worth having IteratorRecord have an (optional?) input() register as well, then you could just pass all three from here and do the allocation externally to ensure iterator and input are allocated in a Reglist for args?",
+      "range": {
+        "startLine": 4108,
+        "startChar": 0,
+        "endLine": 4110,
+        "endChar": 71
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
