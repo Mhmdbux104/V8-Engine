@@ -22,6 +22,30 @@
       "revId": "55d0d78499cb220921bb23b2a00d1d5053d0dfbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d232ec7_599178bd",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-08T11:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c824597_8b68cad5",
+      "range": {
+        "startLine": 564,
+        "startChar": 6,
+        "endLine": 564,
+        "endChar": 21
+      },
+      "revId": "55d0d78499cb220921bb23b2a00d1d5053d0dfbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
