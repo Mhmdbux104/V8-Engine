@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "31854b01_b82bd157",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-01-08T15:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa5cb42_5f8608be",
+      "range": {
+        "startLine": 3043,
+        "startChar": 13,
+        "endLine": 3043,
+        "endChar": 26
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "941114e8_c8bf692d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 37
@@ -68,6 +92,30 @@
       "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651de58e_482effa4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-01-08T15:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "941114e8_c8bf692d",
+      "range": {
+        "startLine": 3090,
+        "startChar": 25,
+        "endLine": 3090,
+        "endChar": 42
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c9e9e461_bcf78962",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3109,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-01-08T15:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dfaae2b_8381f50f",
+      "range": {
+        "startLine": 3109,
+        "startChar": 25,
+        "endLine": 3109,
+        "endChar": 42
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7395fced_a93eaaff",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 37
@@ -114,6 +186,30 @@
       "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ac4a6b_fd2ba946",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 4110,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-01-08T15:59:07Z",
+      "side": 1,
+      "message": "I\u0027ve removed the logic.\n\nMaybe something that would make sense is having a subclass, YieldStarIteratorRecord, does a slightly different allocation strategy --- but it just seems like more code than is needed for what should be a really simple abstraction to keep track of a few registers.",
+      "parentUuid": "7395fced_a93eaaff",
+      "range": {
+        "startLine": 4108,
+        "startChar": 0,
+        "endLine": 4110,
+        "endChar": 71
+      },
+      "revId": "140a50c65c944d537907e4f2ceb2ad384ef8d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
