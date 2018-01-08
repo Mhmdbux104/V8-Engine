@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfa7de41_ec4272ff",
+        "filename": "src/lookup.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-08T12:59:12Z",
+      "side": 1,
+      "message": "IIUC these are not contexts, but context slots. Please rename.",
+      "range": {
+        "startLine": 242,
+        "startChar": 18,
+        "endLine": 242,
+        "endChar": 26
+      },
+      "revId": "0cc97ea6c7bffe79906ccc8fac7c52992967d4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
