@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee768421_2187c1b7",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:10:03Z",
+      "side": 1,
+      "message": "nit: \"observing\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "b30729b4162b1ffd6abea369d96066d4dbb14ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b03e98_01d97d0f",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:10:03Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "b30729b4162b1ffd6abea369d96066d4dbb14ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df9a2c7_ab368257",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:10:03Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "b30729b4162b1ffd6abea369d96066d4dbb14ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3175b2e6_5247fc9f",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:10:03Z",
+      "side": 1,
+      "message": "Either document all arguments, i.e. add result and is_last, or only document new arguments and mention that \u0027rest of the arguments are documented in the result_for method in the TestProc class\u0027.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "b30729b4162b1ffd6abea369d96066d4dbb14ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
