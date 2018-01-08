@@ -1648,8 +1648,8 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
   Handle<FixedArray> elems = factory->NewFixedArrayWithHoles(kInitialArraySize);
   uint32_t num_elems = 0;
 
-  uint32_t string_index = 0;
-  uint32_t prev_string_index = 0;
+  uint64_t string_index = 0;
+  uint64_t prev_string_index = 0;
   while (string_index < length) {
     RETURN_FAILURE_ON_EXCEPTION(
         isolate, RegExpUtils::SetLastIndex(isolate, splitter, string_index));
@@ -1672,8 +1672,8 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, last_index_obj, Object::ToLength(isolate, last_index_obj));
 
-    const uint32_t end =
-        std::min(PositiveNumberToUint32(*last_index_obj), length);
+    const uint64_t end = std::min(PositiveNumberToUint64(*last_index_obj),
+                                  static_cast<uint64_t>(length));
     if (end == prev_string_index) {
       string_index = RegExpUtils::AdvanceStringIndex(isolate, string,
                                                      string_index, unicode);
@@ -1681,8 +1681,9 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
     }
 
     {
-      Handle<String> substr =
-          factory->NewSubString(string, prev_string_index, string_index);
+      Handle<String> substr = factory->NewSubString(
+          string, static_cast<uint32_t>(prev_string_index),
+          static_cast<uint32_t>(string_index));
       elems = FixedArray::SetAndGrow(elems, num_elems++, substr);
       if (num_elems == limit) {
         return *NewJSArrayWithElements(isolate, elems, num_elems);
@@ -1715,7 +1716,8 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
 
   {
     Handle<String> substr =
-        factory->NewSubString(string, prev_string_index, length);
+        factory->NewSubString(string, static_cast<uint32_t>(prev_string_index),
+                              static_cast<uint32_t>(length));
     elems = FixedArray::SetAndGrow(elems, num_elems++, substr);
   }
 
