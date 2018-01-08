@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e42a432a_666f45fb",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:24:33Z",
+      "side": 1,
+      "message": "nit: change to `flags` or replace `_` with ` `",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 76
+      },
+      "revId": "fe8cbec84fd26f20faa3065287025fdf0c843bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de4de63_b9a27f42",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:24:33Z",
+      "side": 1,
+      "message": "Please document variant and flags args too.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "fe8cbec84fd26f20faa3065287025fdf0c843bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09469846_3a436e73",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-08T16:24:33Z",
+      "side": 1,
+      "message": "nit: that might appear as if `%d` is the actual seed used for the test, whereas it\u0027s just there to disambiguate tests... perhaps `seed-stress-%d` would be less ambiguous",
+      "range": {
+        "startLine": 458,
+        "startChar": 48,
+        "endLine": 458,
+        "endChar": 62
+      },
+      "revId": "fe8cbec84fd26f20faa3065287025fdf0c843bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
