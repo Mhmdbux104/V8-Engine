@@ -93,6 +93,30 @@
       "revId": "fc932d7c618a41aab779e7ab8d94237422e7f315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15902adc_bcf24f22",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7150,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-08T15:24:01Z",
+      "side": 1,
+      "message": "I replaced it to IsString.",
+      "parentUuid": "3d35b9f5_66ab3e03",
+      "range": {
+        "startLine": 7150,
+        "startChar": 8,
+        "endLine": 7150,
+        "endChar": 37
+      },
+      "revId": "fc932d7c618a41aab779e7ab8d94237422e7f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
