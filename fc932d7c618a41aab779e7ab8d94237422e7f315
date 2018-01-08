@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1931f687_164fbae3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-08T13:48:25Z",
+      "side": 1,
+      "message": "Instead of materializing a BoolT return value, this function should take two labels directly, i.e. have a signature like:\n\nvoid BranchIfMaybeSpecialIndex(TNode\u003cHeapObject\u003e name_obj,\n                               Label* if_maybe_special_index,\n                               Label* if_not_special_index);",
+      "range": {
+        "startLine": 7050,
+        "startChar": 32,
+        "endLine": 7050,
+        "endChar": 76
+      },
+      "revId": "fc932d7c618a41aab779e7ab8d94237422e7f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5cb0315_40d8eed0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-08T13:48:25Z",
+      "side": 1,
+      "message": "Let\u0027s move the key type checking into the helper function.",
+      "range": {
+        "startLine": 7150,
+        "startChar": 8,
+        "endLine": 7150,
+        "endChar": 37
+      },
+      "revId": "fc932d7c618a41aab779e7ab8d94237422e7f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
