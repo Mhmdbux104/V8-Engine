@@ -16,6 +16,24 @@
       "revId": "ff488b63835f095c506296b677b25313d90a1646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7681d6_8e195b1b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-08T13:45:43Z",
+      "side": 1,
+      "message": "Oh, I did not know about the popcnt instruction. I am using this now, if available.\n\nI also thought about offloading this to C, but then calling to C seemed to be at least as hard as just generating this assembly. We need to spill all registers, move the input to the right register, emit a call, and move the output back.\nI will implement this and see how complex that is.",
+      "parentUuid": "bb95dfc1_bccc41da",
+      "revId": "ff488b63835f095c506296b677b25313d90a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
