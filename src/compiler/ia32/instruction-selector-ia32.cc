@@ -760,6 +760,7 @@ void InstructionSelector::VisitWord32Ror(Node* node) {
     VisitRO(this, node, opcode);                      \
   }
 RO_OP_LIST(RO_VISITOR)
+#undef RO_OP_LIST
 #undef RO_VISITOR
 
 #define RR_VISITOR(Name, opcode)                      \
@@ -768,12 +769,14 @@ RO_OP_LIST(RO_VISITOR)
   }
 RR_OP_LIST(RR_VISITOR)
 #undef RR_VISITOR
+#undef RR_OP_LIST
 
 #define RRO_FLOAT_VISITOR(Name, avx, sse)             \
   void InstructionSelector::Visit##Name(Node* node) { \
     VisitRROFloat(this, node, avx, sse);              \
   }
 RRO_FLOAT_OP_LIST(RRO_FLOAT_VISITOR)
+#undef RRO_FLOAT_OP_LIST
 #undef RRO_FLOAT_VISITOR
 
 #define FLOAT_UNOP_VISITOR(Name, avx, sse)                  \
@@ -781,6 +784,7 @@ RRO_FLOAT_OP_LIST(RRO_FLOAT_VISITOR)
     VisitFloatUnop(this, node, node->InputAt(0), avx, sse); \
   }
 FLOAT_UNOP_LIST(FLOAT_UNOP_VISITOR)
+#undef FLOAT_UNOP_LIST
 #undef FLOAT_UNOP_VISITOR
 
 void InstructionSelector::VisitWord32ReverseBits(Node* node) { UNREACHABLE(); }
@@ -1877,6 +1881,53 @@ void InstructionSelector::VisitF32x4ExtractLane(Node* node) {
   }
 }
 
+#define SIMD_I8X16_SHIFT_OPCODES(V) \
+  V(I8x16Shl)                       \
+  V(I8x16ShrS)                      \
+  V(I8x16ShrU)
+
+#define VISIT_SIMD_I8X16_SHIFT(Op)                          \
+  void InstructionSelector::Visit##Op(Node* node) {         \
+    IA32OperandGenerator g(this);                           \
+    InstructionOperand outputs[1];                          \
+    InstructionOperand inputs[2];                           \
+    InstructionOperand temp[1];                             \
+    inputs[0] = g.UseRegister(node->InputAt(0));            \
+    inputs[1] = g.UseImmediate(OpParameter<int32_t>(node)); \
+    temp[0] = g.TempSimd128Register();                      \
+    if (IsSupported(AVX)) {                                 \
+      outputs[0] = g.DefineAsRegister(node);                \
+      Emit(kAVX##Op, 1, outputs, 2, inputs, 1, temp);       \
+    } else {                                                \
+      outputs[0] = g.DefineSameAsFirst(node);               \
+      Emit(kSSE##Op, 1, outputs, 2, inputs, 1, temp);       \
+    }                                                       \
+  }
+
+SIMD_I8X16_SHIFT_OPCODES(VISIT_SIMD_I8X16_SHIFT)
+#undef SIMD_I8X16_SHIFT_OPCODES
+#undef VISIT_SIMD_I8X16_SHIFT
+
+void InstructionSelector::VisitI8x16Mul(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand outputs[1];
+  InstructionOperand inputs[2];
+  InstructionOperand temp[2];
+
+  inputs[0] = g.UseRegister(node->InputAt(0));
+  inputs[1] = g.UseRegister(node->InputAt(1));
+  temp[0] = g.TempSimd128Register();
+  temp[1] = g.TempSimd128Register();
+
+  if (IsSupported(AVX)) {
+    outputs[0] = g.DefineAsRegister(node);
+    Emit(kAVXI8x16Mul, 1, outputs, 2, inputs, 2, temp);
+  } else {
+    outputs[0] = g.DefineSameAsFirst(node);
+    Emit(kSSEI8x16Mul, 1, outputs, 2, inputs, 2, temp);
+  }
+}
+
 void InstructionSelector::VisitS128Zero(Node* node) {
   IA32OperandGenerator g(this);
   Emit(kIA32S128Zero, g.DefineAsRegister(node));
@@ -1921,6 +1972,7 @@ SIMD_INT_TYPES(VISIT_SIMD_EXTRACT_LANE)
   }
 SIMD_INT_TYPES(VISIT_SIMD_REPLACE_LANE)
 VISIT_SIMD_REPLACE_LANE(F32x4)
+#undef SIMD_INT_TYPES
 #undef VISIT_SIMD_REPLACE_LANE
 
 #define VISIT_SIMD_SHIFT(Opcode)                                              \
@@ -1935,6 +1987,7 @@ VISIT_SIMD_REPLACE_LANE(F32x4)
     }                                                                         \
   }
 SIMD_SHIFT_OPCODES(VISIT_SIMD_SHIFT)
+#undef SIMD_SHIFT_OPCODES
 #undef VISIT_SIMD_SHIFT
 
 #define VISIT_SIMD_UNOP(Opcode)                                             \
@@ -1943,6 +1996,7 @@ SIMD_SHIFT_OPCODES(VISIT_SIMD_SHIFT)
     Emit(kIA32##Opcode, g.DefineAsRegister(node), g.Use(node->InputAt(0))); \
   }
 SIMD_UNOP_LIST(VISIT_SIMD_UNOP)
+#undef SIMD_UNOP_LIST
 #undef VISIT_SIMD_UNOP
 
 #define VISIT_SIMD_BINOP(Opcode)                           \
@@ -1950,6 +2004,7 @@ SIMD_UNOP_LIST(VISIT_SIMD_UNOP)
     VisitRROFloat(this, node, kAVX##Opcode, kSSE##Opcode); \
   }
 SIMD_BINOP_LIST(VISIT_SIMD_BINOP)
+#undef SIMD_BINOP_LIST
 #undef VISIT_SIMD_BINOP
 
 void InstructionSelector::VisitInt32AbsWithOverflow(Node* node) {
