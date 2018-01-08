@@ -164,6 +164,30 @@
       "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58d858e4_1aa7b9db",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-08T13:47:29Z",
+      "side": 1,
+      "message": "Today, Node doesn\u0027t have any implementation of these. Node is simply using V8\u0027s TracingController and TraceObject classes.\n\nAfter this change, I am going to add a single function subclass in Node that only overrides this virtual function.\n\nI too would prefer if there was no virtual dispatch; but the current implementation of Tracing in V8 is designed with virtual dispatch in mind. See virtual AddTraceEvent in TraceBuffer and TraceWriter which are on the critical path.",
+      "parentUuid": "fa6e1024_e43fd322",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
