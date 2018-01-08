@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76c3eb7e_0c5aae92",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-08T10:24:43Z",
+      "side": 1,
+      "message": "Out of curiousity, why is this commented?",
+      "revId": "ddfbbc5537046d1dab880ba1fc0de10d43b1de4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
