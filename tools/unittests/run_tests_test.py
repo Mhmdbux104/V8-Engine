@@ -550,18 +550,18 @@ class SystemTest(unittest.TestCase):
       self.assertEqual(1, result.returncode, result)
 
   def testMonoProgressProc(self):
-    self._testCompactProgress('mono', True)
+    self.compactProgress('mono', True)
 
   def testMonoProgress(self):
-    self._testCompactProgress('mono', False)
+    self.compactProgress('mono', False)
 
   def testColorProgressProc(self):
-    self._testCompactProgress('color', True)
+    self.compactProgress('color', True)
 
   def testColorProgress(self):
-    self._testCompactProgress('color', False)
+    self.compactProgress('color', False)
 
-  def _testCompactProgress(self, name, infra_staging):
+  def compactProgress(self, name, infra_staging):
     with temp_base() as basedir:
       result = run_tests(
           basedir,
