@@ -16,6 +16,24 @@
       "revId": "8410626aa047a0570f0edd7d93a87fdc25fb00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb44901_1f5bc752",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-08T12:41:11Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the intention. The output only makes sense if it is interleaved with the decoder tracing.\nIf only --trace-liftoff is passed, it will only print the bailout reasons.",
+      "parentUuid": "8f11a3dd_735681f6",
+      "revId": "8410626aa047a0570f0edd7d93a87fdc25fb00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
