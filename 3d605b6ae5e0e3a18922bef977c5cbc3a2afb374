@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e310de9_4ff3747d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-08T13:53:35Z",
+      "side": 1,
+      "message": "Let\u0027s reassert IsFastJSArray(initial_entries) here, just to be safe.",
+      "revId": "3d605b6ae5e0e3a18922bef977c5cbc3a2afb374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "148a6121_20d95e5b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-08T13:53:35Z",
+      "side": 1,
+      "message": "There\u0027s the implicit assumption here that AddConstructorEntriesFromFastJSArray cannot call user code, even though it contains both GetProperty (when fetching the `add`/`set` function) and CallJS (when calling it).\n\nAFAICT that currently holds - the collection is unmodified thus GetProperty will just fetch a data property, and the adder function will be our add/set builtins.\n\nCan we make these assumptions a bit more explicit? At least an explanatory comment in AddConstructorEntriesFromFastJSArray and CSA_ASSERTs.\n\nAnother idea would be to store the relevant adder functions on the context and call them directly.",
+      "revId": "3d605b6ae5e0e3a18922bef977c5cbc3a2afb374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
