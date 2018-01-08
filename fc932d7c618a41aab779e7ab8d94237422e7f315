@@ -117,6 +117,30 @@
       "revId": "fc932d7c618a41aab779e7ab8d94237422e7f315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45c8e75d_ecc9c17e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-08T16:09:24Z",
+      "side": 1,
+      "message": "I meant moving it into \"BranchIfMaybeSpecialIndex\", but simplifying to \"IsString\" is fine too. You can keep what you have now.",
+      "parentUuid": "15902adc_bcf24f22",
+      "range": {
+        "startLine": 7150,
+        "startChar": 8,
+        "endLine": 7150,
+        "endChar": 37
+      },
+      "revId": "fc932d7c618a41aab779e7ab8d94237422e7f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
