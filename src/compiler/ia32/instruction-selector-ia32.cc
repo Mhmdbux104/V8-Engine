@@ -1877,6 +1877,53 @@ void InstructionSelector::VisitF32x4ExtractLane(Node* node) {
   }
 }
 
+#define SIMD_I8X16_SHIFT_OPCODES(V) \
+  V(I8x16Shl)                       \
+  V(I8x16ShrS)                      \
+  V(I8x16ShrU)
+
+#define VISIT_SIMD_I8X16_SHIFT(Op)                          \
+  void InstructionSelector::Visit##Op(Node* node) {         \
+    IA32OperandGenerator g(this);                           \
+    InstructionOperand outputs[1];                          \
+    InstructionOperand inputs[2];                           \
+    InstructionOperand temp[1];                             \
+    inputs[0] = g.UseRegister(node->InputAt(0));            \
+    inputs[1] = g.UseImmediate(OpParameter<int32_t>(node)); \
+    temp[0] = g.TempDoubleRegister();                       \
+    if (IsSupported(AVX)) {                                 \
+      outputs[0] = g.DefineAsRegister(node);                \
+      Emit(kAVX##Op, 1, outputs, 2, inputs, 1, temp);       \
+    } else {                                                \
+      outputs[0] = g.DefineSameAsFirst(node);               \
+      Emit(kSSE##Op, 1, outputs, 2, inputs, 1, temp);       \
+    }                                                       \
+  }
+
+SIMD_I8X16_SHIFT_OPCODES(VISIT_SIMD_I8X16_SHIFT)
+#undef SIMD_I8X16_SHIFT_OPCODES
+#undef VISIT_SIMD_I8X16_SHIFT
+
+void InstructionSelector::VisitI8x16Mul(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand outputs[1];
+  InstructionOperand inputs[2];
+  InstructionOperand temp[2];
+
+  inputs[0] = g.UseRegister(node->InputAt(0));
+  inputs[1] = g.UseRegister(node->InputAt(1));
+  temp[0] = g.TempDoubleRegister();
+  temp[1] = g.TempDoubleRegister();
+
+  if (IsSupported(AVX)) {
+    outputs[0] = g.DefineAsRegister(node);
+    Emit(kAVXI8x16Mul, 1, outputs, 2, inputs, 2, temp);
+  } else {
+    outputs[0] = g.DefineSameAsFirst(node);
+    Emit(kSSEI8x16Mul, 1, outputs, 2, inputs, 2, temp);
+  }
+}
+
 void InstructionSelector::VisitS128Zero(Node* node) {
   IA32OperandGenerator g(this);
   Emit(kIA32S128Zero, g.DefineAsRegister(node));
