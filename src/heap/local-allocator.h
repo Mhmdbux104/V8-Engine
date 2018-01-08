@@ -28,9 +28,10 @@ class LocalAllocator {
 
   // Needs to be called from the main thread to finalize this LocalAllocator.
   void Finalize() {
-    heap_->old_space()->MergeCompactionSpace(compaction_spaces_.Get(OLD_SPACE));
+    heap_->old_space()->MergeCompactionSpace(
+        static_cast<PagedSpace*>(compaction_spaces_.GetOldSpace()));
     heap_->code_space()->MergeCompactionSpace(
-        compaction_spaces_.Get(CODE_SPACE));
+        static_cast<PagedSpace*>(compaction_spaces_.GetCodeSpace()));
     // Give back remaining LAB space if this LocalAllocator's new space LAB
     // sits right next to new space allocation top.
     const AllocationInfo info = new_space_lab_.Close();
@@ -47,11 +48,11 @@ class LocalAllocator {
       case NEW_SPACE:
         return AllocateInNewSpace(object_size, alignment);
       case OLD_SPACE:
-        return compaction_spaces_.Get(OLD_SPACE)->AllocateRaw(object_size,
-                                                              alignment);
+        return compaction_spaces_.GetOldSpace()->AllocateRaw(object_size,
+                                                             alignment);
       case CODE_SPACE:
-        return compaction_spaces_.Get(CODE_SPACE)
-            ->AllocateRaw(object_size, alignment);
+        return compaction_spaces_.GetCodeSpace()->AllocateRaw(object_size,
+                                                              alignment);
       default:
         UNREACHABLE();
         break;
@@ -124,7 +125,7 @@ class LocalAllocator {
   }
 
   void FreeLastInOldSpace(HeapObject* object, int object_size) {
-    if (!compaction_spaces_.Get(OLD_SPACE)->TryFreeLast(object, object_size)) {
+    if (!compaction_spaces_.GetOldSpace()->TryFreeLast(object, object_size)) {
       // We couldn't free the last object so we have to write a proper filler.
       heap_->CreateFillerObjectAt(object->address(), object_size,
                                   ClearRecordedSlots::kNo);

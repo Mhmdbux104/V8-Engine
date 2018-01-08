@@ -1434,7 +1434,7 @@ void PagedSpace::RefillFreeList() {
   }
 }
 
-void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
+void PagedSpace::MergeCompactionSpace(PagedSpace* other) {
   base::LockGuard<base::Mutex> guard(mutex());
 
   DCHECK(identity() == other->identity());
@@ -3113,6 +3113,10 @@ bool CompactionSpace::SweepAndRetryAllocation(int size_in_bytes) {
   return false;
 }
 
+bool CodeCompactionSpace::SweepAndRetryAllocation(int size_in_bytes) {
+  return false;
+}
+
 bool PagedSpace::SlowAllocateRaw(int size_in_bytes) {
   VMState<GC> state(heap()->isolate());
   RuntimeCallTimerScope runtime_timer(
@@ -3121,6 +3125,10 @@ bool PagedSpace::SlowAllocateRaw(int size_in_bytes) {
 }
 
 bool CompactionSpace::SlowAllocateRaw(int size_in_bytes) {
+  return RawSlowAllocateRaw(size_in_bytes);
+}
+
+bool CodeCompactionSpace::SlowAllocateRaw(int size_in_bytes) {
   return RawSlowAllocateRaw(size_in_bytes);
 }
 

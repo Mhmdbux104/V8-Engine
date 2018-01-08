@@ -2096,13 +2096,10 @@ class V8_EXPORT_PRIVATE PagedSpace
   // due to being too small to use for allocation.
   virtual size_t Waste() { return free_list_.wasted_bytes(); }
 
-  enum UpdateSkipList { UPDATE_SKIP_LIST, IGNORE_SKIP_LIST };
-
   // Allocate the requested number of bytes in the space if possible, return a
-  // failure object if not. Only use IGNORE_SKIP_LIST if the skip list is going
-  // to be manually updated later.
+  // failure object if not.
   MUST_USE_RESULT inline AllocationResult AllocateRawUnaligned(
-      int size_in_bytes, UpdateSkipList update_skip_list = UPDATE_SKIP_LIST);
+      int size_in_bytes);
 
   // Allocate the requested number of bytes in the space double aligned if
   // possible, return a failure object if not.
@@ -2213,7 +2210,7 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   // Merges {other} into the current space. Note that this modifies {other},
   // e.g., removes its bump pointer area and resets statistics.
-  void MergeCompactionSpace(CompactionSpace* other);
+  void MergeCompactionSpace(PagedSpace* other);
 
   // Refills the free list from the corresponding free list filled by the
   // sweeper.
@@ -2316,6 +2313,46 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   // Used in cctest.
   friend class heap::HeapTester;
+};
+
+class CodeSpace : public PagedSpace {
+ public:
+  CodeSpace(Heap* heap, AllocationSpace id, Executability executable)
+      : PagedSpace(heap, id, executable) {}
+
+  enum UpdateSkipList { UPDATE_SKIP_LIST, IGNORE_SKIP_LIST };
+
+  // Allocate the requested number of bytes in the space if possible, return a
+  // failure object if not. Only use IGNORE_SKIP_LIST if the skip list is going
+  // to be manually updated later.
+  MUST_USE_RESULT inline AllocationResult AllocateRawUnaligned(
+      int size_in_bytes, UpdateSkipList update_skip_list = UPDATE_SKIP_LIST);
+
+ private:
+  // Slow path of AllocateRaw. This function is space-dependent. Returns false
+  // if there is not enough space and the caller has to retry after
+  // collecting garbage.
+  // MUST_USE_RESULT virtual bool SlowAllocateRaw(int size_in_bytes);
+
+  // Implementation of SlowAllocateRaw. Returns false if there is not enough
+  // space and the caller has to retry after collecting garbage.
+  // MUST_USE_RESULT bool RawSlowAllocateRaw(int size_in_bytes);
+};
+
+class V8_EXPORT_PRIVATE CodeCompactionSpace : public CodeSpace {
+ public:
+  CodeCompactionSpace(Heap* heap, AllocationSpace id, Executability executable)
+      : CodeSpace(heap, id, executable) {}
+
+  bool is_local() override { return true; }
+
+ protected:
+  // The space is temporary and not included in any snapshots.
+  bool snapshotable() override { return false; }
+
+  MUST_USE_RESULT bool SweepAndRetryAllocation(int size_in_bytes) override;
+
+  MUST_USE_RESULT bool SlowAllocateRaw(int size_in_bytes) override;
 };
 
 enum SemiSpaceId { kFromSpace = 0, kToSpace = 1 };
@@ -2815,21 +2852,13 @@ class CompactionSpaceCollection : public Malloced {
       : old_space_(heap, OLD_SPACE, Executability::NOT_EXECUTABLE),
         code_space_(heap, CODE_SPACE, Executability::EXECUTABLE) {}
 
-  CompactionSpace* Get(AllocationSpace space) {
-    switch (space) {
-      case OLD_SPACE:
-        return &old_space_;
-      case CODE_SPACE:
-        return &code_space_;
-      default:
-        UNREACHABLE();
-    }
-    UNREACHABLE();
-  }
+  CodeCompactionSpace* GetCodeSpace() { return &code_space_; }
+
+  CompactionSpace* GetOldSpace() { return &old_space_; }
 
  private:
   CompactionSpace old_space_;
-  CompactionSpace code_space_;
+  CodeCompactionSpace code_space_;
 };
 
 
