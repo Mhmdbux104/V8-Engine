@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ce9e14_23f958b0",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-08T16:02:49Z",
+      "side": 1,
+      "message": "These instruction sequences seem unnecessarily long. How about:\n\n1) Form a masking constant for the lanes at compile time, 0xff \u003c\u003c shift, and splat into a temp register (3 instructions).\n2) Logical And with source to clear out bits that we don\u0027t want shifted into adjacent lane (1-2 instructions depending on register arrangement).\n3) Shift words to put remaining bits into position (1 instruction).",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2311,
+        "endChar": 23
+      },
+      "revId": "3e8df7fc9dda42d0b866789c95330db47a17f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10793255_cb630f1a",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-08T16:02:49Z",
+      "side": 1,
+      "message": "I think you can use a similar technique for arithmetic and logical shifts right.",
+      "range": {
+        "startLine": 2383,
+        "startChar": 0,
+        "endLine": 2383,
+        "endChar": 23
+      },
+      "revId": "3e8df7fc9dda42d0b866789c95330db47a17f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
