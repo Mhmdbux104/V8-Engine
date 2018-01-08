@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceacab1e_e099e2e9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-08T10:51:51Z",
+      "side": 1,
+      "message": "How is it guaranteed that there exists an unused register?",
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "356229a0_2939d56c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-08T10:51:51Z",
+      "side": 1,
+      "message": "What if this parameter is of type double?",
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbbd1d3_ae72f67c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-08T10:51:51Z",
+      "side": 1,
+      "message": "Can you add a comment that src can never be a double? (Is this true?)",
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1becf3fb_badc993b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-08T10:51:51Z",
+      "side": 1,
+      "message": "Can this condition ever be false? Shouldn\u0027t https://cs.chromium.org/chromium/src/v8/src/wasm/function-body-decoder-impl.h?sq\u003dpackage:chromium\u0026dr\u0026l\u003d773 guarantee that it is always true? Could you add a comment which describes this code?",
+      "range": {
+        "startLine": 727,
+        "startChar": 28,
+        "endLine": 727,
+        "endChar": 70
+      },
+      "revId": "40a375bcba947882d9bfb55dde5aa087ef57d07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
