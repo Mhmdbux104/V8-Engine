@@ -144,6 +144,29 @@
     },
     {
       "key": {
+        "uuid": "423affe6_3f69aa97",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2018-01-08T21:24:58Z",
+      "side": 1,
+      "message": "As discussed in comment on line #81, I\u0027m still thinking that something like \"\u003c 32\" would work better, a local test has demonstrated better results compared to \"\u003d\u003d 0\" version.",
+      "range": {
+        "startLine": 407,
+        "startChar": 11,
+        "endLine": 407,
+        "endChar": 15
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11dea5c3_2a297e14",
         "filename": "test/fuzzer/regexp_builtins/mjsunit.js.h",
         "patchSetId": 9
