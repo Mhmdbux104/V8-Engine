@@ -19,7 +19,7 @@ enum ExecutionEngine { kWasmCompiled, kWasmInterpreted };
 // Triggered by --wasm-trace-memory.
 void TraceMemoryOperation(ExecutionEngine, bool is_store, MachineRepresentation,
                           uint32_t addr, int func_index, int position,
-                          uint8_t* mem_start);
+                          const uint8_t* mem_start);
 
 }  // namespace tracing
 }  // namespace internal

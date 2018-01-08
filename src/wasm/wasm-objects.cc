@@ -370,7 +370,7 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
     return Handle<JSArrayBuffer>::null();
   }
   const bool enable_guard_regions =
-      old_buffer.is_null() ? use_trap_handler : old_buffer->has_guard_region();
+      old_buffer.is_null() ? use_trap_handler : old_buffer->IsWasmBuffer();
   size_t new_size =
       static_cast<size_t>(old_pages + pages) * WasmModule::kPageSize;
   if (new_size > FLAG_wasm_max_mem_pages * WasmModule::kPageSize ||
@@ -389,10 +389,10 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
     }
     // NOTE: We must allocate a new array buffer here because the spec
     // assumes that ArrayBuffers do not change size.
-    void* allocation_base = old_buffer->allocation_base();
+    const void* allocation_base = old_buffer->allocation_base();
     size_t allocation_length = old_buffer->allocation_length();
     void* backing_store = old_buffer->backing_store();
-    bool has_guard_region = old_buffer->has_guard_region();
+    bool has_guard_region = old_buffer->IsWasmBuffer();
     bool is_external = old_buffer->is_external();
     // Disconnect buffer early so GC won't free it.
     i::wasm::ExternalizeMemoryBuffer(isolate, old_buffer, false);
@@ -407,7 +407,7 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
     Address new_mem_start = static_cast<Address>(new_buffer->backing_store());
     memcpy(new_mem_start, old_mem_start, old_size);
     DCHECK(old_buffer.is_null() || !old_buffer->is_shared());
-    DCHECK(old_buffer.is_null() || !old_buffer->has_guard_region());
+    DCHECK(old_buffer.is_null() || !old_buffer->IsWasmBuffer());
     bool free_memory = pages != 0;
     i::wasm::ExternalizeMemoryBuffer(isolate, old_buffer, free_memory);
     return new_buffer;

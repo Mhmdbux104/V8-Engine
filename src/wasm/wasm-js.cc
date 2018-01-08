@@ -810,7 +810,7 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
   if (!old_buffer->is_shared()) {
-    bool free_memory = delta_size != 0 && !old_buffer->has_guard_region();
+    bool free_memory = delta_size != 0 && !old_buffer->IsWasmBuffer();
     i::wasm::DetachMemoryBuffer(i_isolate, old_buffer, free_memory);
   }
   v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();

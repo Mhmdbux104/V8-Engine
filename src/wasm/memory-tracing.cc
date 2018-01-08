@@ -12,7 +12,8 @@ namespace tracing {
 
 void TraceMemoryOperation(ExecutionEngine engine, bool is_store,
                           MachineRepresentation rep, uint32_t addr,
-                          int func_index, int position, uint8_t* mem_start) {
+                          int func_index, int position,
+                          const uint8_t* mem_start) {
   EmbeddedVector<char, 64> value;
   switch (rep) {
 #define TRACE_TYPE(rep, str, format, ctype1, ctype2)           \
