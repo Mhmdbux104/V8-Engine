@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fa30753_4015ee6e",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4020,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-08T22:09:53Z",
+      "side": 1,
+      "message": "This will break callers that currently expect a Local\u003cObject\u003e; I see you\u0027ve fixed the caller in the inspector, but if there are any other callers in the wild they\u0027d need to be fixed as well. Our usual approach to such issues is to introduce a new method with the correct return type, but that\u0027s unfortunately cumbersome when it\u0027s only return type that\u0027s changing.\n\nGiven that this is rather a niche API, though, it might be OK to make this change as part of a version rev for the API (it\u0027s a rather trivial fix). I\u0027d be interested in Yang\u0027s opinion on this question.",
+      "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
