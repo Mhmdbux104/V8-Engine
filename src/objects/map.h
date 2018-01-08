@@ -180,6 +180,8 @@ class Map : public HeapObject {
   inline void SetInObjectPropertiesStartInWords(int value);
   // Count of properties allocated in the object (JSObject only).
   inline int GetInObjectProperties() const;
+  // Get the number of properties allocated outside the object (JSObject only).
+  inline int GetExternalProperties() const;
   // Index of the constructor function in the native context (primitives only),
   // or the special sentinel value to indicate that there is no object wrapper
   // for the primitive (i.e. in case of null or undefined).
