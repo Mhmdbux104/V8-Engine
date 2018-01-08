@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6a124ad_ef555ee4",
+        "filename": "src/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-08T15:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8640a69d_6998eece",
+      "revId": "fcfc00f8a2ab34522082ab38fb8f79aee5114842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee10b129_ae1757aa",
         "filename": "src/elements.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-08T12:48:42Z",
       "side": 1,
       "message": "We shouldn\u0027t alloc on the JS heap at all when called directly from CSA. Same thing while we have raw pointers to heap objects (e.g. destination_elements), which might be invalidated by GC.",
+      "revId": "fcfc00f8a2ab34522082ab38fb8f79aee5114842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4818cf7_a5480d35",
+        "filename": "src/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3262,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-08T15:25:24Z",
+      "side": 1,
+      "message": "Latest PS, uses zone allocation for the FixedTypedArrayBase (now both the backing store and fixed typed array are zone allocated).  Is this what you were thinking?",
+      "parentUuid": "ee10b129_ae1757aa",
       "revId": "fcfc00f8a2ab34522082ab38fb8f79aee5114842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

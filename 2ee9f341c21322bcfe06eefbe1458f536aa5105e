@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "453e960a_f23ef015",
+        "filename": "src/elements.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3277,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-08T15:25:24Z",
+      "side": 1,
+      "message": "This was necessary as `::cast()` has a dcheck to verify `source_elements` is from the heap, which in the overlap case (`is_source_temp \u003d\u003d true`) is zone allocated.  Is there a better way?",
+      "revId": "2ee9f341c21322bcfe06eefbe1458f536aa5105e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
