@@ -9,6 +9,7 @@
 #include "include/v8-value-serializer-version.h"
 #include "src/api.h"
 #include "src/base/logging.h"
+#include "src/base/platform/platform.h"
 #include "src/conversions.h"
 #include "src/factory.h"
 #include "src/flags.h"
@@ -176,8 +177,9 @@ ValueSerializer::ValueSerializer(Isolate* isolate,
       delegate_(delegate),
       zone_(isolate->allocator(), ZONE_NAME),
       id_map_(isolate->heap(), ZoneAllocationPolicy(&zone_)),
-      array_buffer_transfer_map_(isolate->heap(),
-                                 ZoneAllocationPolicy(&zone_)) {}
+      array_buffer_transfer_map_(isolate->heap(), ZoneAllocationPolicy(&zone_)),
+      shared_array_buffer_clone_map_(isolate->heap(),
+                                     ZoneAllocationPolicy(&zone_)) {}
 
 ValueSerializer::~ValueSerializer() {
   if (buffer_) {
@@ -1108,6 +1110,23 @@ void ValueDeserializer::TransferArrayBuffer(
   }
 }
 
+void ValueDeserializer::CloneSharedArrayBuffer(
+    uint32_t clone_id, Handle<JSArrayBuffer> shared_array_buffer) {
+  if (shared_array_buffer_clone_map_.is_null()) {
+    shared_array_buffer_clone_map_ =
+        isolate_->global_handles()->Create(*NumberDictionary::New(isolate_, 0));
+  }
+  Handle<NumberDictionary> dictionary =
+      shared_array_buffer_clone_map_.ToHandleChecked();
+  Handle<NumberDictionary> new_dictionary =
+      NumberDictionary::Set(dictionary, clone_id, shared_array_buffer);
+  if (!new_dictionary.is_identical_to(dictionary)) {
+    GlobalHandles::Destroy(Handle<Object>::cast(dictionary).location());
+    shared_array_buffer_clone_map_ =
+        isolate_->global_handles()->Create(*new_dictionary);
+  }
+}
+
 MaybeHandle<Object> ValueDeserializer::ReadObject() {
   MaybeHandle<Object> result = ReadObjectInternal();
 
@@ -1192,15 +1211,17 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return ReadJSMap();
     case SerializationTag::kBeginJSSet:
       return ReadJSSet();
-    case SerializationTag::kArrayBuffer:
-      return ReadJSArrayBuffer();
+    case SerializationTag::kArrayBuffer: {
+      const bool is_shared = false;
+      return ReadJSArrayBuffer(is_shared);
+    }
     case SerializationTag::kArrayBufferTransfer: {
       const bool is_shared = false;
       return ReadTransferredJSArrayBuffer(is_shared);
     }
     case SerializationTag::kSharedArrayBuffer: {
       const bool is_shared = true;
-      return ReadTransferredJSArrayBuffer(is_shared);
+      return ReadJSArrayBuffer(is_shared);
     }
     case SerializationTag::kWasmModule:
       return ReadWasmModule();
@@ -1582,8 +1603,26 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
   return scope.CloseAndEscape(set);
 }
 
-MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer() {
+MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
+    bool is_shared) {
   uint32_t id = next_id_++;
+  if (is_shared) {
+    uint32_t clone_id;
+    Handle<NumberDictionary> clone_map;
+    if (!ReadVarint<uint32_t>().To(&clone_id) ||
+        !shared_array_buffer_clone_map_.ToHandle(&clone_map)) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    int index = clone_map->FindEntry(isolate_, clone_id);
+    if (index == NumberDictionary::kNotFound) {
+      return MaybeHandle<JSArrayBuffer>();
+    }
+    Handle<JSArrayBuffer> array_buffer(
+        JSArrayBuffer::cast(clone_map->ValueAt(index)), isolate_);
+    DCHECK_EQ(is_shared, array_buffer->is_shared());
+    AddObjectWithID(id, array_buffer);
+    return array_buffer;
+  }
   uint32_t byte_length;
   if (!ReadVarint<uint32_t>().To(&byte_length) ||
       byte_length > static_cast<size_t>(end_ - position_)) {
@@ -1766,7 +1805,7 @@ MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
 
   const bool is_shared = true;
   Handle<JSArrayBuffer> buffer;
-  if (!ReadTransferredJSArrayBuffer(is_shared).ToHandle(&buffer)) {
+  if (!ReadJSArrayBuffer(is_shared).ToHandle(&buffer)) {
     return MaybeHandle<WasmMemoryObject>();
   }
 

@@ -167,6 +167,7 @@ class ValueSerializer {
 
   // A similar map, for transferred array buffers.
   IdentityMap<uint32_t, ZoneAllocationPolicy> array_buffer_transfer_map_;
+  IdentityMap<uint32_t, ZoneAllocationPolicy> shared_array_buffer_clone_map_;
 
   DISALLOW_COPY_AND_ASSIGN(ValueSerializer);
 };
@@ -214,6 +215,8 @@ class ValueDeserializer {
    */
   void TransferArrayBuffer(uint32_t transfer_id,
                            Handle<JSArrayBuffer> array_buffer);
+  void CloneSharedArrayBuffer(uint32_t clone_id,
+                              Handle<JSArrayBuffer> array_buffer);
 
   /*
    * Publicly exposed wire format writing methods.
@@ -266,7 +269,8 @@ class ValueDeserializer {
   MaybeHandle<JSRegExp> ReadJSRegExp() WARN_UNUSED_RESULT;
   MaybeHandle<JSMap> ReadJSMap() WARN_UNUSED_RESULT;
   MaybeHandle<JSSet> ReadJSSet() WARN_UNUSED_RESULT;
-  MaybeHandle<JSArrayBuffer> ReadJSArrayBuffer() WARN_UNUSED_RESULT;
+  MaybeHandle<JSArrayBuffer> ReadJSArrayBuffer(bool is_shared)
+      WARN_UNUSED_RESULT;
   MaybeHandle<JSArrayBuffer> ReadTransferredJSArrayBuffer(bool is_shared)
       WARN_UNUSED_RESULT;
   MaybeHandle<JSArrayBufferView> ReadJSArrayBufferView(
@@ -301,6 +305,7 @@ class ValueDeserializer {
   // Always global handles.
   Handle<FixedArray> id_map_;
   MaybeHandle<NumberDictionary> array_buffer_transfer_map_;
+  MaybeHandle<NumberDictionary> shared_array_buffer_clone_map_;
 
   DISALLOW_COPY_AND_ASSIGN(ValueDeserializer);
 };
