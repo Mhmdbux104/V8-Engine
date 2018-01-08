@@ -5963,6 +5963,65 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
   object->synchronized_set_map(*map);
 }
 
+void JSObject::InitializeProperties(Handle<JSObject> object,
+                                    Vector<const Handle<Object>> properties,
+                                    WriteBarrierMode write_barrier_mode,
+                                    PretenureFlag pretenure) {
+  Heap* heap = object->GetHeap();
+  Factory* factory = heap->isolate()->factory();
+
+  std::vector<std::pair<FieldIndex, uint64_t>> boxed_doubles;
+  {
+    DisallowHeapAllocation no_gc;
+    JSObject* obj = *object;
+    Map* map = obj->map();
+    int inobject = map->GetInObjectProperties();
+    int first_inobject_offset = map->GetInObjectPropertyOffset(0);
+    DescriptorArray* descriptors = map->instance_descriptors();
+
+    for (int i = 0; i < properties.length(); i++) {
+      Object* value = *properties[i];
+      PropertyDetails details = descriptors->GetDetails(i);
+      DCHECK_EQ(details.location(), kField);
+      if (details.representation().IsDouble()) {
+        FieldIndex index = FieldIndex::ForPropertyIndex(
+            map, details.field_index(), Representation::Double());
+        uint64_t bits;
+        if (value->IsSmi()) {
+          bits = bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
+        } else {
+          DCHECK(value->IsHeapNumber());
+          bits = HeapNumber::cast(value)->value_as_bits();
+        }
+        if (map->IsUnboxedDoubleField(index)) {
+          obj->RawFastDoublePropertyAsBitsAtPut(index, bits);
+        } else {
+          boxed_doubles.emplace_back(index, bits);
+        }
+      } else {
+        // This is an inlined version of RawFastPropertyAtPut, with the
+        // field index computation manually extracted.
+        int property_index = details.field_index();
+        if (property_index < inobject) {
+          obj->InObjectPropertyAtOffsetPut(
+              first_inobject_offset + property_index * kPointerSize, value,
+              heap, write_barrier_mode);
+        } else {
+          obj->property_array()->set(property_index - inobject, value,
+                                     write_barrier_mode);
+        }
+      }
+    }
+  }
+
+  // These require allocation, so they cannot be done in the no-GC loop above.
+  for (const auto& boxed_double : boxed_doubles) {
+    const FieldIndex& index = boxed_double.first;
+    uint64_t bits = boxed_double.second;
+    object->RawFastPropertyAtPut(
+        index, *factory->NewHeapNumberFromBits(bits, MUTABLE, pretenure));
+  }
+}
 
 void JSObject::MigrateInstance(Handle<JSObject> object) {
   Handle<Map> original_map(object->map());

@@ -1593,6 +1593,14 @@ Object* JSObject::InObjectPropertyAtPut(int index,
   return value;
 }
 
+Object* JSObject::InObjectPropertyAtOffsetPut(int offset, Object* value,
+                                              Heap* heap,
+                                              WriteBarrierMode mode) {
+  DCHECK_EQ(heap, GetHeap());
+  WRITE_FIELD(this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(heap, this, offset, value, mode);
+  return value;
+}
 
 void JSObject::InitializeBody(Map* map, int start_offset,
                               Object* pre_allocated_value,

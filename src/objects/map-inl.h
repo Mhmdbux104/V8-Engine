@@ -247,6 +247,12 @@ int Map::GetInObjectProperties() const {
   return instance_size_in_words() - GetInObjectPropertiesStartInWords();
 }
 
+int Map::GetExternalProperties() const {
+  DCHECK(IsJSObjectMap());
+  return NumberOfOwnDescriptors() + UnusedPropertyFields() -
+         GetInObjectProperties();
+}
+
 int Map::GetConstructorFunctionIndex() const {
   DCHECK(IsPrimitiveMap());
   return inobject_properties_start_or_constructor_function_index();
