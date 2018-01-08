@@ -1717,6 +1717,89 @@ TEST(Arguments) {
   CHECK_EQ(*isolate->factory()->undefined_value(), *result);
 }
 
+TEST(Arguments_SmiIndices) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  const int kNumParams = 4;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeStubAssembler m(asm_tester.state());
+
+  CodeStubArguments arguments(&m, m.BitcastTaggedToWord(m.SmiConstant(3)),
+                              nullptr, CodeStubAssembler::SMI_PARAMETERS);
+
+  CSA_ASSERT(&m,
+             m.WordEqual(arguments.AtIndex(m.SmiConstant(0),
+                                           CodeStubAssembler::SMI_PARAMETERS),
+                         m.SmiConstant(Smi::FromInt(12))));
+  CSA_ASSERT(&m,
+             m.WordEqual(arguments.AtIndex(m.SmiConstant(1),
+                                           CodeStubAssembler::SMI_PARAMETERS),
+                         m.SmiConstant(Smi::FromInt(13))));
+  CSA_ASSERT(&m,
+             m.WordEqual(arguments.AtIndex(m.SmiConstant(2),
+                                           CodeStubAssembler::SMI_PARAMETERS),
+                         m.SmiConstant(Smi::FromInt(14))));
+
+  m.Return(arguments.GetReceiver());
+
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+  Handle<Object> result = ft.Call(isolate->factory()->undefined_value(),
+                                  Handle<Smi>(Smi::FromInt(12), isolate),
+                                  Handle<Smi>(Smi::FromInt(13), isolate),
+                                  Handle<Smi>(Smi::FromInt(14), isolate))
+                              .ToHandleChecked();
+  CHECK_EQ(*isolate->factory()->undefined_value(), *result);
+}
+
+TEST(Arguments_SmiNonConstantIndices) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  const int kNumParams = 4;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeStubAssembler m(asm_tester.state());
+
+  CodeStubArguments arguments(&m, m.BitcastTaggedToWord(m.SmiConstant(3)),
+                              nullptr, CodeStubAssembler::SMI_PARAMETERS);
+
+  // To test non-constant arguments, generate a Smi with value 0 that goes
+  // through a Phi so it can't be inferred to be constant even though it always
+  // is.
+  Variable dummy_zero(&m, MachineRepresentation::kTagged, m.SmiConstant(0));
+  Label dummy_done(&m);
+  m.GotoIf(m.IsDebugActive(), &dummy_done);
+  dummy_zero.Bind(m.SmiConstant(0));
+  m.Goto(&dummy_done);
+  m.BIND(&dummy_done);
+
+  Smi* smi_constant;
+  // Ensure that the above hackery actually created a non-constant SMI.
+  CHECK(!m.ToSmiConstant(dummy_zero.value(), smi_constant));
+
+  // Add the "non-constant" 0 to each index to test indexing by a non-constant.
+  CSA_ASSERT(&m, m.WordEqual(arguments.AtIndex(
+                                 m.SmiAdd(m.SmiConstant(0), dummy_zero.value()),
+                                 CodeStubAssembler::SMI_PARAMETERS),
+                             m.SmiConstant(Smi::FromInt(12))));
+  CSA_ASSERT(&m, m.WordEqual(arguments.AtIndex(
+                                 m.SmiAdd(m.SmiConstant(1), dummy_zero.value()),
+                                 CodeStubAssembler::SMI_PARAMETERS),
+                             m.SmiConstant(Smi::FromInt(13))));
+  CSA_ASSERT(&m, m.WordEqual(arguments.AtIndex(
+                                 m.SmiAdd(m.SmiConstant(2), dummy_zero.value()),
+                                 CodeStubAssembler::SMI_PARAMETERS),
+                             m.SmiConstant(Smi::FromInt(14))));
+
+  m.Return(arguments.GetReceiver());
+
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+  Handle<Object> result = ft.Call(isolate->factory()->undefined_value(),
+                                  Handle<Smi>(Smi::FromInt(12), isolate),
+                                  Handle<Smi>(Smi::FromInt(13), isolate),
+                                  Handle<Smi>(Smi::FromInt(14), isolate))
+                              .ToHandleChecked();
+  CHECK_EQ(*isolate->factory()->undefined_value(), *result);
+}
+
 TEST(ArgumentsForEach) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
