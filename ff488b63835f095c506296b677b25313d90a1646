@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb95dfc1_bccc41da",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-08T12:47:16Z",
+      "side": 1,
+      "message": "I am a little uncomfortable with this much inline assembly here. On ia32/x64, there is an optional popcnt instruction. I think it\u0027d be better if we use the CPU features to detect whether popcnt is supported, and if so, emit the machine instruction, otherwise falling back to a C call.",
+      "revId": "ff488b63835f095c506296b677b25313d90a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
