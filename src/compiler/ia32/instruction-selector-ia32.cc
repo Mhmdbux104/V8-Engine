@@ -1888,6 +1888,67 @@ void InstructionSelector::VisitS128Not(Node* node) {
   Emit(opcode, g.DefineAsRegister(node), g.Use(node->InputAt(0)));
 }
 
+void InstructionSelector::VisitI8x16Shl(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand outputs[1];
+  InstructionOperand inputs[2];
+  InstructionOperand temp[1];
+
+  outputs[0] = g.DefineAsRegister(node);
+  inputs[0] = g.Use(node->InputAt(0));
+  inputs[1] = g.UseImmediate(OpParameter<int32_t>(node));
+  temp[0] = g.TempDoubleRegister();
+
+  InstructionCode opcode = IsSupported(AVX) ? kAVXI8x16Shl : kSSEI8x16Shl;
+  Emit(opcode, 1, outputs, 2, inputs, 1, temp);
+}
+
+void InstructionSelector::VisitI8x16ShrS(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand outputs[1];
+  InstructionOperand inputs[2];
+  InstructionOperand temp[1];
+
+  outputs[0] = g.DefineAsRegister(node);
+  inputs[0] = g.Use(node->InputAt(0));
+  inputs[1] = g.UseImmediate(OpParameter<int32_t>(node));
+  temp[0] = g.TempDoubleRegister();
+
+  InstructionCode opcode = IsSupported(AVX) ? kAVXI8x16ShrS : kSSEI8x16ShrS;
+  Emit(opcode, 1, outputs, 2, inputs, 1, temp);
+}
+
+void InstructionSelector::VisitI8x16ShrU(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand outputs[1];
+  InstructionOperand inputs[2];
+  InstructionOperand temp[1];
+
+  outputs[0] = g.DefineAsRegister(node);
+  inputs[0] = g.Use(node->InputAt(0));
+  inputs[1] = g.UseImmediate(OpParameter<int32_t>(node));
+  temp[0] = g.TempDoubleRegister();
+
+  InstructionCode opcode = IsSupported(AVX) ? kAVXI8x16ShrU : kSSEI8x16ShrU;
+  Emit(opcode, 1, outputs, 2, inputs, 1, temp);
+}
+
+void InstructionSelector::VisitI8x16Mul(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand outputs[1];
+  InstructionOperand inputs[2];
+  InstructionOperand temp[2];
+
+  outputs[0] = g.DefineAsRegister(node);
+  inputs[0] = g.Use(node->InputAt(0));
+  inputs[1] = g.Use(node->InputAt(1));
+  temp[0] = g.TempDoubleRegister();
+  temp[1] = g.TempDoubleRegister();
+
+  InstructionCode opcode = IsSupported(AVX) ? kAVXI8x16Mul : kSSEI8x16Mul;
+  Emit(opcode, 1, outputs, 2, inputs, 2, temp);
+}
+
 #define VISIT_SIMD_SPLAT(Type)                               \
   void InstructionSelector::Visit##Type##Splat(Node* node) { \
     VisitRO(this, node, kIA32##Type##Splat);                 \
