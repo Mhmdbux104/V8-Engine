@@ -34,6 +34,24 @@
       "revId": "ff488b63835f095c506296b677b25313d90a1646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d52f1c_cf392592",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-08T14:56:10Z",
+      "side": 1,
+      "message": "Acknowledged. We\u0027re going to need this functionality in the long run (e.g. this is probably our best bet for implementing 64-bit integer ops on 32-bit), so worth looking into now. Thanks.",
+      "parentUuid": "2b7681d6_8e195b1b",
+      "revId": "ff488b63835f095c506296b677b25313d90a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
