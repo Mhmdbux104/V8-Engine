@@ -188,6 +188,30 @@
       "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ed6ae1f_2115ea32",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-08T19:19:37Z",
+      "side": 1,
+      "message": "Here\u0027s a link to the TracingController superclass: https://cs.chromium.org/chromium/src/v8/include/v8-platform.h?q\u003dv8-plat\u0026sq\u003dpackage:chromium\u0026l\u003d105\n\nNote that the interface is primarily virtual.",
+      "parentUuid": "58d858e4_1aa7b9db",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "7ce925d600e77324c48906ae84f7af0457dbe01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
