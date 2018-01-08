@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c53a0b49_e0425335",
+        "filename": "src/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 16693,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-08T15:41:43Z",
+      "side": 1,
+      "message": "constructor is accessed twice due to this DCHECK. jgruber@ why don\u0027t we remove this DCHECK?",
+      "revId": "9a7f1cf6fdf0a23efa43975e204be8824c6aea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
