@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ace51df_a759dc19",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 40
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-08T16:32:50Z",
+      "side": 1,
+      "message": "Since we frequently have `JumpIfUndefined` and `JumpIfNull` packed together like this, would it make sense to replace them with a single `JumpIfNotCoercible` bytecode or something? It seems like a reasonably common pattern so it might make some sense.\n\nnot in this CL though.",
+      "revId": "97c62a12ccbf9fa3f79910a4d209f8542cb4fcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
