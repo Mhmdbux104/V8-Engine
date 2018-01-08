@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "f4b9d6ee_e524c3a1",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-08T11:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf229aaa_6a3bd943",
+      "range": {
+        "startLine": 441,
+        "startChar": 8,
+        "endLine": 441,
+        "endChar": 12
+      },
+      "revId": "cbbd947eae2c5cfe50f80903dfd2f0d395488e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaf6d6a5_ddfadd39",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-08T11:41:02Z",
+      "side": 1,
+      "message": "You\u0027re right, it will. Instead of keeping `n` inside variant name I will pass it as a separate parameter and use it only for creating procid since this is the only place where we need variants to be distinguishable.",
+      "parentUuid": "f40b6272_333e4414",
+      "range": {
+        "startLine": 441,
+        "startChar": 47,
+        "endLine": 441,
+        "endChar": 53
+      },
+      "revId": "cbbd947eae2c5cfe50f80903dfd2f0d395488e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca9179c3_ef8c5b0d",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-01-05T22:24:43Z",
       "side": 1,
       "message": "The only place where this ever get \u003e0 is the test262 extra variants, right? I\u0027d suggest we pull this out of test262 and automatically add named variants to the set of variants. Then instruct test262 to use those as well.\n\nE.g. for a variant named foo with flags --bar and --baz, we\u0027d add foo_strict with flags --bar, --baz, --use-strict\n\nThen we\u0027d need to teach test262 how to use this, instead of adding those variants on the fly. Then we can also drop the list of lists for variant flags, and have only one.",
+      "range": {
+        "startLine": 444,
+        "startChar": 16,
+        "endLine": 444,
+        "endChar": 17
+      },
+      "revId": "cbbd947eae2c5cfe50f80903dfd2f0d395488e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e42d2b8_36587200",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-08T11:41:02Z",
+      "side": 1,
+      "message": "For normal testing yes, only test262, but we also have multiple tests with the same name and variant in fuzzers and random seed stress mode.\n\nI will leave making it unique as simple as possible for now since it will be easily fixed when I move creating variants to the test processors.",
+      "parentUuid": "ca9179c3_ef8c5b0d",
       "range": {
         "startLine": 444,
         "startChar": 16,
