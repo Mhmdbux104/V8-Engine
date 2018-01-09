@@ -16,6 +16,24 @@
       "revId": "ddfbbc5537046d1dab880ba1fc0de10d43b1de4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268107ca_d752513a",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002108
+      },
+      "writtenOn": "2018-01-09T00:21:04Z",
+      "side": 1,
+      "message": "Because it needs some more changes to the codebase, which is included here: https://chromium-review.googlesource.com/c/v8/v8/+/854676 :)",
+      "parentUuid": "76c3eb7e_0c5aae92",
+      "revId": "ddfbbc5537046d1dab880ba1fc0de10d43b1de4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
