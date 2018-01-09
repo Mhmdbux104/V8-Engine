@@ -124,6 +124,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cd46348_bcbeea5a",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-09T17:34:40Z",
+      "side": 1,
+      "message": "Uploaded https://crrev.com/c/857508.",
+      "parentUuid": "232f6cc3_e8188e2b",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
