@@ -385,7 +385,8 @@ Reduction JSBuiltinReducer::ReduceFastArrayIteratorNext(InstanceType type,
           // TODO(6587): avoid deopt if not all uses of value are truncated.
           CheckFloat64HoleMode mode = CheckFloat64HoleMode::kAllowReturnHole;
           value = etrue1 = graph()->NewNode(
-              simplified()->CheckFloat64Hole(mode), value, etrue1, if_true1);
+              simplified()->CheckFloat64Hole(mode, VectorSlotPair()), value,
+              etrue1, if_true1);
         }
 
         if (kind == IterationKind::kEntries) {

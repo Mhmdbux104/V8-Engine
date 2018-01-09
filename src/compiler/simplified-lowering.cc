@@ -2834,8 +2834,9 @@ class RepresentationSelector {
         if (input_type->Is(Type::Number())) {
           VisitNoop(node, truncation);
         } else {
-          CheckFloat64HoleMode mode = CheckFloat64HoleModeOf(node->op());
-          switch (mode) {
+          const CheckFloat64HoleParameters& params =
+              CheckFloat64HoleParametersOf(node->op());
+          switch (params.mode()) {
             case CheckFloat64HoleMode::kAllowReturnHole:
               if (truncation.IsUnused()) return VisitUnused(node);
               if (truncation.IsUsedAsFloat64()) {
