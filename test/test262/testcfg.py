@@ -39,6 +39,7 @@ from testrunner.local import utils
 from testrunner.objects import testcase
 from testrunner.outproc import base as outproc
 from testrunner.outproc import test262
+from testrunner.testproc import variant as variantproc
 
 
 # TODO(littledan): move the flag mapping into the status file
@@ -195,6 +196,9 @@ class TestSuite(testsuite.TestSuite):
   def _VariantGeneratorFactory(self):
     return VariantGenerator
 
+  def _variant_proc_class(self):
+    return VariantProc
+
 
 class TestCase(testcase.TestCase):
   def __init__(self, *args, **kwargs):
@@ -255,6 +259,24 @@ class TestCase(testcase.TestCase):
     return test262.NoExceptionOutProc(self.expected_outcomes)
 
 
+class VariantProc(variantproc.VariantProc):
+  def _variants_gen(self, test):
+    flags_set = self._get_flags_set(test)
+    test_record = test.test_record
+    for n, variant in enumerate(self._get_variants(test)):
+      flags = flags_set[variant][0]
+      if 'noStrict' in test_record:
+        yield (variant, flags, n)
+      elif 'onlyStrict' in test_record:
+        yield (variant, flags + ['--use-strict'], 'strict-%d' % n)
+      else:
+        yield (variant, flags, n)
+        yield (variant, flags + ['--use-strict'], 'strict-%d' % n)
+
+  def _get_flags_set(self, test):
+    if test.only_fast_variants:
+      return testsuite.FAST_VARIANTS_FLAGS
+    return testsuite.ALL_VARIANT_FLAGS
 
 
 def GetSuite(name, root):
