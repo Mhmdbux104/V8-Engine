@@ -6,9 +6,9 @@
 // Environment Variables: TZ=Europe/Madrid LC_ALL=de
 
 assertEquals(
-   "Sun Dec 31 1989 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+   "Sun Dec 31 1989 00:00:00 GMT+0100 (CET)",
    new Date(1990, 0, 0).toString());
 
 assertEquals(
-   "Sat Jun 30 1990 00:00:00 GMT+0200 (Mitteleuropäische Sommerzeit)",
+   "Sat Jun 30 1990 00:00:00 GMT+0200 (CEST)",
    new Date(1990, 6, 0).toString());
