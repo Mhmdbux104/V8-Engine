@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74d41a1f_5d83535a",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-09T08:50:56Z",
+      "side": 1,
+      "message": "nit: No \"Raw\" suffix needed anymore.",
+      "range": {
+        "startLine": 2293,
+        "startChar": 23,
+        "endLine": 2293,
+        "endChar": 59
+      },
+      "revId": "769fbc5dda38409ec53534bf6ea5d97f38a85847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
