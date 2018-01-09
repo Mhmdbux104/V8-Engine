@@ -52,6 +52,24 @@
       "revId": "ff488b63835f095c506296b677b25313d90a1646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7877ce9_60231fcd",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-09T08:44:39Z",
+      "side": 1,
+      "message": "As this turns out to be a bigger change, I just remove i32.popcnt from this CL for now, and will add it later with a callback to C.\nThe most important instruction in this CL is i32.eqz anyway.",
+      "parentUuid": "e6d52f1c_cf392592",
+      "revId": "ff488b63835f095c506296b677b25313d90a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
