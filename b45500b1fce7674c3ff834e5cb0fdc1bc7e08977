@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bf68c747_a79aa765",
+        "filename": "src/date.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-09T09:44:10Z",
+      "side": 1,
+      "message": "For ICU implementation, I left it alone (no caching). For non-ICU implementation, I cached local_offset_ms_ (fixed offset based on the current timezone offset; no historical offset support). With that, the old behavior (no historical offset support, but correct behavior for the current timezone) is obtained without perf degradation ( localtime_r is only called once via sandbox ).",
+      "parentUuid": "3f459b55_ba6d1670",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea279cb4_02036857",
         "filename": "src/intl.cc",
         "patchSetId": 7
