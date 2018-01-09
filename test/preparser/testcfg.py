@@ -30,6 +30,7 @@ import os
 
 from testrunner.local import testsuite
 from testrunner.objects import testcase
+from testrunner.testproc import variant
 
 
 class TestSuite(testsuite.TestSuite):
@@ -75,6 +76,9 @@ class TestSuite(testsuite.TestSuite):
   def _VariantGeneratorFactory(self):
     return testsuite.StandardVariantGenerator
 
+  def _variant_proc_class(self):
+    return VariantProc
+
 
 class TestCase(testcase.TestCase):
   def __init__(self, suite, path, name, source, template_flags):
@@ -103,6 +107,11 @@ class TestCase(testcase.TestCase):
 
   def get_source(self):
     return self._source
+
+
+class VariantProc(variant.VariantProc):
+  def _get_variants(self, test):
+    return self._standard_variant
 
 
 def GetSuite(name, root):
