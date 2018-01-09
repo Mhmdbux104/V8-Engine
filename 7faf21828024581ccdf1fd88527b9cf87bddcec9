@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a0ee2ae_308ab87a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002108
+      },
+      "writtenOn": "2018-01-09T15:22:42Z",
+      "side": 1,
+      "message": "From a technical standpoint, yes using a MaybeLocal can convey the same information. In fact, returning an empty Local\u003cObject\u003e handle would work for the same reason, with the additional benefit of keeping MaybeLocal localized to exception handling as it currently is. However, these approaches have two disadvantages:\n\n1. semantic difference between GetHandler() (which already returns null when the Proxy is revoked) and this new empty handle-returning GetTarget()\n2. divorce from the spec, which was the original problem I intend to rectify through this CL",
+      "parentUuid": "0dbdffa0_6ce6efe5",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fa30753_4015ee6e",
         "filename": "include/v8.h",
         "patchSetId": 3
