@@ -34,6 +34,24 @@
       "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d604dad6_955aa8c7",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-01-09T17:00:54Z",
+      "side": 1,
+      "message": "Normally the alignment of the frame is dealt with in Frame::AlignFrame(), which aligns the frame by adding the necessary number of slots.\n\nI think just taking one extra slot from the total slots when needed for the returns is not correct in the general case. In the ReturnLastValueFloat32 test for example, we have saves.Count() \u003d\u003d 8, saves_fp.Count() \u003d\u003d 12, and the fixed frame is 2 slots. When we have one return slot, the total number of slots is not aligned so AlignFrame will add one extra slot to the total number of slots of the frame. This is later claimed as part of Claim(returns) which is ok because nothing else actually uses it (it was just a padding slot).\n\nIf the frame had 3 spill slots in addition to the 1 return and the 2 slots of the fixed frame, the total frame size would already be even so no additional slots are required. However, here you take one extra slot from the shrink_slots (which only exclude the fixed frame slots) in order to align the returns. This will keep the total number of slots even however there will be one spill slot missing and I think the addressing of spill slots will go wrong (they\u0027ll overlap with the saved registers). This is because we push the saved registers *between* the spill slots and the returns, and the stack has to be aligned for all of these parts.\n\nI think you can try changing AlignFrame so first you add to frame_slot_count_ a number of padding slots to pad the return_slot_count_, then align the total number of slots as previously, after this adjustment for the return slots has already been made. This means that sometimes you might end up adding 2 alignment slots (for arm64) to the frame even though it is already a multiple of two slots, in order to make the returns aligned too. I think this would work and be correct with respect to spill slots as well.\n\nDoes this make sense?",
+      "parentUuid": "31c31cc7_d3fcf5cf",
+      "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
