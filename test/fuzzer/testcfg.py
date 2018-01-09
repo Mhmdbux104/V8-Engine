@@ -18,11 +18,11 @@ class VariantGenerator(testsuite.VariantGenerator):
 
 
 class TestSuite(testsuite.TestSuite):
-  SUB_TESTS = ( 'json', 'parser', 'regexp', 'wasm', 'wasm_async',
-          'wasm_call', 'wasm_code', 'wasm_compile', 'wasm_data_section',
-          'wasm_function_sigs_section', 'wasm_globals_section',
-          'wasm_imports_section', 'wasm_memory_section', 'wasm_names_section',
-          'wasm_types_section' )
+  SUB_TESTS = ( 'json', 'parser', 'regexp_builtins', 'regexp', 'wasm',
+          'wasm_async', 'wasm_call', 'wasm_code', 'wasm_compile',
+          'wasm_data_section', 'wasm_function_sigs_section',
+          'wasm_globals_section', 'wasm_imports_section', 'wasm_memory_section',
+          'wasm_names_section', 'wasm_types_section' )
 
   def ListTests(self, context):
     tests = []
