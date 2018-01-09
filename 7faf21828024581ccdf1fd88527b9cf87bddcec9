@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0dbdffa0_6ce6efe5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-09T12:16:10Z",
+      "side": 1,
+      "message": "I\u0027m not all that familiar with that part of the spec, but if that\u0027s not observable, isn\u0027t the fact that it\u0027s set to null just an implementation detail, and the only non-v8::Object return value that we could get is null?\n\nIn that case, would it be at least an equally good option to return a MaybeLocal, which is empty after revocation?\n\nI don\u0027t have strong feelings either way though.",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fa30753_4015ee6e",
         "filename": "include/v8.h",
         "patchSetId": 3
@@ -31,6 +54,24 @@
       "side": 1,
       "message": "Agreed. I did make sure Chromium is not using this API through through cs.chromium.org\u0027s cross-references.",
       "parentUuid": "4fa30753_4015ee6e",
+      "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a82962_d49538f2",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4020,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-09T12:16:10Z",
+      "side": 1,
+      "message": "I think this might be fine. Going through the pain of renaming and deprecation is probably not worthwhile.",
+      "parentUuid": "eee2f55e_b8920191",
       "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
