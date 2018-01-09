@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95ff05e1_e356d7de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-09T12:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993e799b_43f3bdc5",
+      "range": {
+        "startLine": 7,
+        "startChar": 64,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "578a8efe02d2ad1795955c7d7751a48ac71efbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1be2b769_ee1ab37e",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "94f8e0e8_d6a164e9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-09T12:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be2b769_ee1ab37e",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 6
+      },
+      "revId": "578a8efe02d2ad1795955c7d7751a48ac71efbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e538df94_427dd02d",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "3a8bb0fb_71c90a66",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-09T12:35:34Z",
+      "side": 1,
+      "message": "I added a copy in the fallback-synchronous case within the implementation (that way the copies are both in that function, and the ownership handoff is the same as before).",
+      "parentUuid": "e538df94_427dd02d",
+      "revId": "578a8efe02d2ad1795955c7d7751a48ac71efbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2995e871_5582c7d3",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2018-01-09T10:51:58Z",
       "side": 1,
       "message": "You can use {Boolean::New(isolate, validated)} here.",
+      "revId": "578a8efe02d2ad1795955c7d7751a48ac71efbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c9b999_7d83ec8e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-09T12:35:34Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "2995e871_5582c7d3",
       "revId": "578a8efe02d2ad1795955c7d7751a48ac71efbc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
