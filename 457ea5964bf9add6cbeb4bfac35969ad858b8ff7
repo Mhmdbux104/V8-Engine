@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e7dfc187_2f05fbac",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-09T10:48:23Z",
+      "side": 1,
+      "message": "Thanks for the investigation! I tried three combinations locally, and for some reason I get the best coverage with the original \u0027size !\u003d 0\u0027 condition:\n\n  !\u003d 0: #8275296\tDONE   cov: 15752 ft: 35212 corp: 5408/2014Kb exec/s: 4594 rss: 319Mb\n  \u003e 32: #8051051\tDONE   cov: 14837 ft: 32696 corp: 4709/2303Kb exec/s: 4470 rss: 403Mb\n  \u003e 64: #9607237\tDONE   cov: 14861 ft: 33179 corp: 4964/2653Kb exec/s: 5334 rss: 300Mb\n\nI ran all of these with:\n\n  rm -rf c2/ \u0026\u0026 mkdir c2 \u0026\u0026 out/release/v8_regexp_builtins_fuzzer -max_total_time\u003d1800 -seed\u003d3569051848 ./c2/\n\nOne more question since we\u0027re here. At the end of the fuzzer run, I get:\n\n  ###### Recommended dictionary. ######\n  \"\\xff\\xff\" # Uses: 96187\n  \"\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\" # Uses: 96046\n  \"\\x01\\x00\" # Uses: 96360\n  \"\\x01\\x00\\x00\\x00\" # Uses: 96423\n  \"\\x00\\x00\\x00\\x00\" # Uses: 96262\n  \"\\x00\\x00\" # Uses: 96358\n  \"\\xff\\xff\\xff\\xff\\xff\\xff\\xff\\xff\" # Uses: 96524\n  \"\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\" # Uses: 96158\n  \"\\xff\\xff\\xff\\xff\" # Uses: 96382\n\nI\u0027m not sure if that kind of \u0027recommended dictionary\u0027 is expected or not. Any ideas?",
+      "parentUuid": "5ba00500_594e9f24",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64573903_f6f766a8",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 9
@@ -144,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "d662eca0_2a43c374",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-09T10:48:23Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "d9bbc820_a7e59b7f",
+      "range": {
+        "startLine": 354,
+        "startChar": 8,
+        "endLine": 354,
+        "endChar": 15
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "423affe6_3f69aa97",
         "filename": "test/fuzzer/regexp-builtins.cc",
         "patchSetId": 9
@@ -164,6 +212,30 @@
       "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4330902_f1248762",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-09T10:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423affe6_3f69aa97",
+      "range": {
+        "startLine": 407,
+        "startChar": 11,
+        "endLine": 407,
+        "endChar": 15
+      },
+      "revId": "457ea5964bf9add6cbeb4bfac35969ad858b8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
