@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24403fac_7f27c939",
+        "filename": "tools/testrunner/deopt_fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T07:51:09Z",
+      "side": 1,
+      "message": "Does this method guarantee unique result values? I\u0027d be desired also for fuzzing, but now it\u0027s a hard requirement for the infrastructure.",
+      "range": {
+        "startLine": 356,
+        "startChar": 23,
+        "endLine": 356,
+        "endChar": 58
+      },
+      "revId": "abb458f82a61126e25265fa4b15eee11f9f433cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad351c33_685fba52",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T07:51:09Z",
+      "side": 1,
+      "message": "What properties does the procid need to have? Just uniqueness or does it need to be predetermined and human readable? If the latter two are not required and since all this is in the same process, maybe use a global counter incrementing an int?",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "abb458f82a61126e25265fa4b15eee11f9f433cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
