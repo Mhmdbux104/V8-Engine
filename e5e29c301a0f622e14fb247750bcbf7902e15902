@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "85aa1e35_2a5f7dad",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T16:16:48Z",
+      "side": 1,
+      "message": "It doesn\u0027t return anything. I will remove returns from wrapper methods.",
+      "parentUuid": "4cc09252_f2cc534e",
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22caf616_ee7aab60",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad44140_be95644f",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T16:16:48Z",
+      "side": 1,
+      "message": "Unnecessary return, removed.",
+      "parentUuid": "22caf616_ee7aab60",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 11
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "92c2aa84_3b71cd4d",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T16:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ff28a0_bdd112a1",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10557c76_4687b597",
         "filename": "tools/testrunner/testproc/progress.py",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3465a717_95ed9a7c",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T16:16:48Z",
+      "side": 1,
+      "message": "You\u0027re right, it should be before the filter.",
+      "parentUuid": "10557c76_4687b597",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
