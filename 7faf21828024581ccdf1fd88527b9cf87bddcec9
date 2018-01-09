@@ -16,6 +16,24 @@
       "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee2f55e_b8920191",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4020,
+      "author": {
+        "id": 1002108
+      },
+      "writtenOn": "2018-01-09T01:02:51Z",
+      "side": 1,
+      "message": "Agreed. I did make sure Chromium is not using this API through through cs.chromium.org\u0027s cross-references.",
+      "parentUuid": "4fa30753_4015ee6e",
+      "revId": "7faf21828024581ccdf1fd88527b9cf87bddcec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
