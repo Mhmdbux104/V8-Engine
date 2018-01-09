@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cea4ed9_c6a600ae",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-09T12:05:45Z",
+      "side": 1,
+      "message": "Does it make sense to have the stack check in the call stub?",
+      "range": {
+        "startLine": 1673,
+        "startChar": 21,
+        "endLine": 1673,
+        "endChar": 37
+      },
+      "revId": "200a8b2cbd5fc365ee118011342f66cb8273f731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
