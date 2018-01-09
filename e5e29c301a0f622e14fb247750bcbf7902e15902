@@ -199,6 +199,30 @@
       "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "029eff45_37bbbbc0",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T16:56:59Z",
+      "side": 1,
+      "message": "Information whether we ignore the test or not is useful for variant processors that I\u0027m currently working on, but yes, for progress indicators it\u0027s not needed.\n\nIf we put progress indicators after all filters then ignored will be always False, but maybe I should keep this condition to not introduce hidden constraints. To make it simpler I can move check for ignored test to the next_test and just don\u0027t call _on_next_test for ignored tests.",
+      "parentUuid": "bd130ed6_ba8629d9",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
