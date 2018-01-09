@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f04b055f_5343dda0",
+        "filename": "tools/testrunner/deopt_fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T10:37:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure, so I\u0027m changing create_variant to use normal counter.",
+      "parentUuid": "24403fac_7f27c939",
+      "range": {
+        "startLine": 356,
+        "startChar": 23,
+        "endLine": 356,
+        "endChar": 58
+      },
+      "revId": "abb458f82a61126e25265fa4b15eee11f9f433cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad351c33_685fba52",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-09T07:51:09Z",
       "side": 1,
       "message": "What properties does the procid need to have? Just uniqueness or does it need to be predetermined and human readable? If the latter two are not required and since all this is in the same process, maybe use a global counter incrementing an int?",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "abb458f82a61126e25265fa4b15eee11f9f433cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37879f39_6bcdc752",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T10:37:27Z",
+      "side": 1,
+      "message": "Uniqueness, but it\u0027s much easier to debug test processors if it\u0027s human readable. And I wanted to avoid sharing any state between processors.",
+      "parentUuid": "ad351c33_685fba52",
       "range": {
         "startLine": 88,
         "startChar": 12,
