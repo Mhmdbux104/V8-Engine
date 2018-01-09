@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1eea351a_d869f7c2",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T12:52:21Z",
+      "side": 1,
+      "message": "nit: Maybe put all this into a \"\"\" \"\"\" section?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "b30729b4162b1ffd6abea369d96066d4dbb14ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee768421_2187c1b7",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 1
