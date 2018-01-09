@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bcc276e_b50dab93",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-01-09T11:32:37Z",
+      "side": 1,
+      "message": "This can claim an odd number of slots, which breaks 16-byte stack alignment. It looks like the multiple return tests only test 0 and 2 stack return slots - the random test seems to only test register returns because there\u0027s more registers available for returns in the random descriptor than the test tries to use. Claim will assert with an odd number of slots when the stack pointer is CSP (which seems to be the case for this test, and will soon be true always since we\u0027re removing JSSP).\n\nPerhaps Frame::AlignFrame needs to also align the return slots?",
+      "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
