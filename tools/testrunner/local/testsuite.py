@@ -34,6 +34,7 @@ from . import command
 from . import statusfile
 from . import utils
 from ..objects.testcase import TestCase
+from ..testproc.variant import VariantProc
 from variants import ALL_VARIANTS, ALL_VARIANT_FLAGS, FAST_VARIANT_FLAGS
 
 
@@ -101,6 +102,12 @@ class TestSuite(object):
     Returns: An object of type VariantGenerator.
     """
     return self._VariantGeneratorFactory()(self, set(variants))
+
+  def create_variant_proc(self, variants):
+    return self._variant_proc_class()(variants)
+
+  def _variant_proc_class(self):
+    return VariantProc
 
   def ReadStatusFile(self, variables):
     self.statusfile = statusfile.StatusFile(self.status_file(), variables)
