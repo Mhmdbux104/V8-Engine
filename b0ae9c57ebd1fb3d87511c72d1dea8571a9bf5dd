@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ebbfeb5_f2d346e3",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-09T09:10:43Z",
+      "side": 1,
+      "message": "index should be \u003c\u003d String::kMaxLength (which is probably Smi::kMax);",
+      "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccc2a06_19e0121f",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-09T09:10:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be 64bit wide, prev_string_index is always compared against the string length and used to construct a new sub-string which is limited to Smi::kMax.",
+      "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26705e9_6b794a21",
+        "filename": "test/mjsunit/regress/regress-799813.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-09T09:10:43Z",
+      "side": 1,
+      "message": "What happens with: \n  \n  testAdvanceLastIndex(2**53, ??);",
+      "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
