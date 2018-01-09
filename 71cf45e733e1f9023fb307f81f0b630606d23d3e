@@ -16,6 +16,24 @@
       "revId": "71cf45e733e1f9023fb307f81f0b630606d23d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73001a00_06b49df4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-09T13:22:14Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "52531a6b_201acd44",
+      "revId": "71cf45e733e1f9023fb307f81f0b630606d23d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
