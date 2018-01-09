@@ -63,11 +63,19 @@ class TestCase(object):
     self._statusfile_flags = None
     self._prepare_outcomes()
 
-  def create_subtest(self, processor, subtest_id):
+  def create_subtest(self, processor, subtest_id, variant=None, flags=None):
     subtest = copy.copy(self)
     subtest.origin = self
     subtest.processor = processor
     subtest.procid += '.%s' % subtest_id
+    if variant is not None:
+      flags = flags or []
+      if not self.variant_flags:
+        subtest.variant_flags = flags
+      else:
+        subtest.variant_flags = self.variant_flags + flags
+      subtest.variant = variant
+      subtest._prepare_outcomes(subtest.variant != self.variant)
     return subtest
 
   def create_variant(self, variant, flags):

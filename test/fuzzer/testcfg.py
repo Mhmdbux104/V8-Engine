@@ -6,6 +6,7 @@ import os
 
 from testrunner.local import testsuite
 from testrunner.objects import testcase
+from testrunner.testproc import variant
 
 
 class VariantGenerator(testsuite.VariantGenerator):
@@ -59,6 +60,14 @@ class TestCase(testcase.TestCase):
   def get_shell(self):
     group, _ = self.path.split('/', 1)
     return 'v8_simple_%s_fuzzer' % group
+
+
+class VariantProc(variant.VariantProc):
+  def _get_flags_set(self, test):
+    return self._standard_variant
+
+  def _get_variants(self, test):
+    return testsuite.FAST_VARIANT_FLAGS
 
 
 def GetSuite(name, root):

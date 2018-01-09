@@ -32,6 +32,7 @@ import shutil
 from testrunner.local import statusfile
 from testrunner.local import testsuite
 from testrunner.objects import testcase
+from testrunner.testproc import variant
 
 
 class VariantGenerator(testsuite.VariantGenerator):
@@ -117,6 +118,9 @@ class TestSuite(testsuite.TestSuite):
   def _test_class(self):
     return TestCase
 
+  def _variant_proc_class(self):
+    return VariantProc
+
   def _VariantGeneratorFactory(self):
     return VariantGenerator
 
@@ -147,6 +151,16 @@ class TestCase(testcase.TestCase):
 
   def _get_source_path(self):
     return os.path.join(self.suite.testroot, self.path + self._get_suffix())
+
+
+class VariantProc(variant.VariantProc):
+  def _get_flags_set(self, test):
+    return testsuite.FAST_VARIANT_FLAGS
+
+  def _get_variants(self, test):
+    if test.only_standard_variant:
+      return self._standard_variant
+    return self._fast_variants
 
 
 def GetSuite(name, root):
