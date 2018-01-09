@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b63ebf5_94990510",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-09T01:24:50Z",
+      "side": 1,
+      "message": "I reverted this function to the old version. As I wrote in my previous comment, I thought gmtime_r() might work for is_utc \u003d true, but it does not.   \n\nSo, I gave up making non-icu-imple work correctly for the past/future time with diffferent offset from the current (e.g. Europe/Moscow).",
+      "parentUuid": "12fdf64c_88a44b26",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05611871_c481eebe",
         "filename": "src/date.h",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3f459b55_ba6d1670",
+        "filename": "src/date.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-09T01:24:50Z",
+      "side": 1,
+      "message": "This one I need to think about. \n\nIt\u0027d be great to benchmark this using Chrome\u0027s perf infra (instead of running microbenchmark \nlocally) to see the perf impact.",
+      "parentUuid": "05611871_c481eebe",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea279cb4_02036857",
         "filename": "src/intl.cc",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2017-07-18T19:47:39Z",
       "side": 1,
       "message": "The ICU API sounds like a good idea as you explain in the bug, but would it be so bad to keep two Calendar instances around in the cache? Is it OK land ICU APIs for use locally--I imagine this could complicate the roll if the icu-design process changes how the surface looks.",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49d5eeb_d99ae060",
+        "filename": "src/intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-09T01:24:50Z",
+      "side": 1,
+      "message": "Certainly, I\u0027d not use one more instance of icu::Calendar here. \nI have a proposed CL to ICU (https://chromium-review.googlesource.com/c/chromium/deps/icu/+/851265 ). \n\nHowever, for v8\u0027s immediate need, I don\u0027t need that CL. I can just downcast TimeZone to\nBasicTimeZone and call getOffsetFromLocal which allows me to specify the transition behavior that I want to comply to the new spec.",
+      "parentUuid": "ea279cb4_02036857",
       "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
