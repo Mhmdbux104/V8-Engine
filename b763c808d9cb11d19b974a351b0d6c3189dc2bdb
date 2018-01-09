@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6472daac_56ce70b6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-09T17:42:02Z",
+      "side": 1,
+      "message": "Is there a way we could encode the control bytecodes (like return) in order to do this with a single compare? Might not be worth much perf-wise, but might be easier to maintain?",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

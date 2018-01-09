@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee3fa77_450647dd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-09T17:42:02Z",
+      "side": 0,
+      "message": "... not sure it’s necessary because we seem to be marking the return position with kNoSourcePosition (but it looks like there was a statement pos anyways?) I admit I don’t totally know whats going on there :)",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58747196_4cb52597",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-09T17:42:02Z",
+      "side": 0,
+      "message": "Better ask the inspector people, but should we record the statement position at the Suspend point, to match the old return position? I’m not sure if it’s necessary.",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
