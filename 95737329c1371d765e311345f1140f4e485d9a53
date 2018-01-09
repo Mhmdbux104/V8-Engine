@@ -106,6 +106,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "232f6cc3_e8188e2b",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T17:23:32Z",
+      "side": 1,
+      "message": "I might, but with very low prio. Actually, for trybots I don\u0027t really care. Maybe here, alphabetically would be best to be able to quickly find a builder in the list. On CI, I\u0027d for a start just preserve the existing order.",
+      "parentUuid": "9bb950b2_da632dbc",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
