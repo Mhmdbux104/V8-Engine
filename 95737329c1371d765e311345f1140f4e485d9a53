@@ -70,6 +70,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "085c089f_ce45013a",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-09T17:16:56Z",
+      "side": 1,
+      "message": "This does not actually create a console, but only a list of builders. When trying to open console view it\u0027s redirected to the list of builders.",
+      "parentUuid": "0f635e33_9a950df8",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
