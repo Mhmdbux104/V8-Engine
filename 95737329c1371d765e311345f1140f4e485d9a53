@@ -16,6 +16,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f83946_3874a389",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-09T16:29:06Z",
+      "side": 1,
+      "message": "It\u0027s ordered in the same way as in cr-buildbucket.cfg file. There it\u0027s grouped by type: normal, triggering, triggered etc. IMHO we should order in both places alphabetically, but I\u0027ll do that in a follow up CL.",
+      "parentUuid": "81fe1126_e06e766c",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
