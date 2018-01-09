@@ -175,6 +175,30 @@
       "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd130ed6_ba8629d9",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T16:41:59Z",
+      "side": 1,
+      "message": "But should it? If it is after the filter, we don\u0027t need the \"ignored\" field. Wouldn\u0027t that make things easier?",
+      "parentUuid": "3465a717_95ed9a7c",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
