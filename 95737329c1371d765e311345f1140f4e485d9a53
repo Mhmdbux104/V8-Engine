@@ -88,6 +88,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb950b2_da632dbc",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-09T17:17:56Z",
+      "side": 1,
+      "message": "Michael, would you mind creating a CL yourself to order these builders in a way that you think is most reasonable?",
+      "parentUuid": "085c089f_ce45013a",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
