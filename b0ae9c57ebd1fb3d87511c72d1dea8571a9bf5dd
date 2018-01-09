@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4f35c0dc_075ae2d6",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-09T09:35:21Z",
+      "side": 1,
+      "message": "Yep, that\u0027s already guaranteed by the `index \u003c string_length` condition above. This DCHECK is just intended to clarify that `index + 1` doesn\u0027t overflow.",
+      "parentUuid": "1ebbfeb5_f2d346e3",
+      "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ccc2a06_19e0121f",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "253eb457_964f0e98",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-09T09:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccc2a06_19e0121f",
+      "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c26705e9_6b794a21",
         "filename": "test/mjsunit/regress/regress-799813.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a93918_971c46e9",
+        "filename": "test/mjsunit/regress/regress-799813.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-09T09:35:21Z",
+      "side": 1,
+      "message": "That\u0027s where it gets interesting due to floating point inaccuracies:\n\nd8\u003e 2**53 - 1\n9007199254740991\nd8\u003e 2**53 - 0\n9007199254740992\nd8\u003e 2**53 + 1\n9007199254740992\n\nSo both of the following are true:\n\ntestAdvanceLastIndex(2**53, 2**53 - 0);\ntestAdvanceLastIndex(2**53, 2**53 + 1);",
+      "parentUuid": "c26705e9_6b794a21",
+      "revId": "b0ae9c57ebd1fb3d87511c72d1dea8571a9bf5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
