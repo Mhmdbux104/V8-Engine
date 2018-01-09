@@ -34,6 +34,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee54f454_8d669123",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-09T16:35:12Z",
+      "side": 1,
+      "message": "order in this file defines the order on the console / builder group page. It does not have to be alphabetical.",
+      "parentUuid": "c1f83946_3874a389",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
