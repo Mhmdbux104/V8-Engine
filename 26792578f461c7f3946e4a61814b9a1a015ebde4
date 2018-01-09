@@ -16,6 +16,24 @@
       "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c31cc7_d3fcf5cf",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-09T14:00:26Z",
+      "side": 1,
+      "message": "Thanks for noticing this issue.\n\nI was able to reproduce the problem you mentioned, and I was able to fix it adjusting the number of returns to be always even. \n\nI am not familiar with the stack alignment code on arm64. I do not know what you mean by \"Perhaps Frame::AlignFrame needs to also align the return slots?\". If my changes with the latest patch set are not sufficient, could you give me more concrete guidance on how to do it properly?",
+      "parentUuid": "8bcc276e_b50dab93",
+      "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
