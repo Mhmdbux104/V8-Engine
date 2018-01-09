@@ -193,8 +193,8 @@ RUNTIME_FUNCTION(Runtime_WasmExceptionGetElement) {
         CHECK_EQ(values->type(), kExternalUint16Array);
         CONVERT_SMI_ARG_CHECKED(index, 0);
         CHECK_LT(index, Smi::ToInt(values->length()));
-        auto* vals =
-            reinterpret_cast<uint16_t*>(values->GetBuffer()->allocation_base());
+        auto* vals = reinterpret_cast<const uint16_t*>(
+            values->GetBuffer()->allocation_base());
         return Smi::FromInt(vals[index]);
       }
     }
@@ -223,7 +223,7 @@ RUNTIME_FUNCTION(Runtime_WasmExceptionSetElement) {
         CHECK_LT(index, Smi::ToInt(values->length()));
         CONVERT_SMI_ARG_CHECKED(value, 1);
         auto* vals =
-            reinterpret_cast<uint16_t*>(values->GetBuffer()->allocation_base());
+            reinterpret_cast<uint16_t*>(values->GetBuffer()->backing_store());
         vals[index] = static_cast<uint16_t>(value);
       }
     }
