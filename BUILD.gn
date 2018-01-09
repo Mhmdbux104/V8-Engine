@@ -1466,6 +1466,8 @@ v8_source_set("v8_base") {
     "src/compiler/machine-operator-reducer.h",
     "src/compiler/machine-operator.cc",
     "src/compiler/machine-operator.h",
+    "src/compiler/masking-reducer.cc",
+    "src/compiler/masking-reducer.h",
     "src/compiler/memory-optimizer.cc",
     "src/compiler/memory-optimizer.h",
     "src/compiler/move-optimizer.cc",

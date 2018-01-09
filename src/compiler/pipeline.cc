@@ -49,6 +49,7 @@
 #include "src/compiler/loop-variable-optimizer.h"
 #include "src/compiler/machine-graph-verifier.h"
 #include "src/compiler/machine-operator-reducer.h"
+#include "src/compiler/masking-reducer.h"
 #include "src/compiler/memory-optimizer.h"
 #include "src/compiler/move-optimizer.h"
 #include "src/compiler/osr.h"
@@ -1479,6 +1480,18 @@ struct LateOptimizationPhase {
   }
 };
 
+struct MaskingPhase {
+  static const char* phase_name() { return "masking"; }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    JSGraphReducer graph_reducer(data->jsgraph(), temp_zone);
+    MaskingReducer masking(&graph_reducer, data->jsgraph(),
+                           data->info()->shared_info(), temp_zone);
+    AddReducer(data, &graph_reducer, &masking);
+    graph_reducer.ReduceGraph();
+  }
+};
+
 struct EarlyGraphTrimmingPhase {
   static const char* phase_name() { return "early graph trimming"; }
   void Run(PipelineData* data, Zone* temp_zone) {
@@ -1939,6 +1952,11 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   Run<LateOptimizationPhase>();
   // TODO(jarin, rossberg): Remove UNTYPED once machine typing works.
   RunPrintAndVerify("Late optimized", true);
+
+  if (FLAG_branch_masking) {
+    Run<MaskingPhase>();
+    RunPrintAndVerify("Masked", true);
+  }
 
   data->source_positions()->RemoveDecorator();
 

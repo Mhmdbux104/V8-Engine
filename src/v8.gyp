@@ -798,6 +798,8 @@
         'compiler/machine-operator.h',
         'compiler/machine-graph-verifier.cc',
         'compiler/machine-graph-verifier.h',
+        'compiler/masking-reducer.cc',
+        'compiler/masking-reducer.h',
         'compiler/memory-optimizer.cc',
         'compiler/memory-optimizer.h',
         'compiler/move-optimizer.cc',
