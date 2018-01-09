@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "69b8e357_2d1cd100",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-09T14:24:14Z",
+      "side": 1,
+      "message": "Not necessary (LoadNamedProperty below will check this)",
+      "range": {
+        "startLine": 4145,
+        "startChar": 2,
+        "endLine": 4145,
+        "endChar": 29
+      },
+      "revId": "97c62a12ccbf9fa3f79910a4d209f8542cb4fcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c151c9e1_be7d16ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-09T14:24:14Z",
+      "side": 1,
+      "message": "ditto - the Jump will check this",
+      "revId": "97c62a12ccbf9fa3f79910a4d209f8542cb4fcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ace51df_a759dc19",
         "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
         "patchSetId": 40
@@ -13,6 +53,24 @@
       "writtenOn": "2018-01-08T16:32:50Z",
       "side": 1,
       "message": "Since we frequently have `JumpIfUndefined` and `JumpIfNull` packed together like this, would it make sense to replace them with a single `JumpIfNotCoercible` bytecode or something? It seems like a reasonably common pattern so it might make some sense.\n\nnot in this CL though.",
+      "revId": "97c62a12ccbf9fa3f79910a4d209f8542cb4fcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7517083_b8200a77",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 40
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-09T14:24:14Z",
+      "side": 1,
+      "message": "Yes I like this idea (I think we talked about it on a previous CL but at that point it wasn\u0027t clear how often the pattern would happen, now it seems common enough to be worth it).  Not sure about JumpIfNotCoercible since can\u0027t undefined / null be coerced to boolean / numbers for operations? JumpIfNullOrUndefined would work for me if we can\u0027t find a more appropriate name.\n\nAgreed, not in this CL.",
+      "parentUuid": "2ace51df_a759dc19",
       "revId": "97c62a12ccbf9fa3f79910a4d209f8542cb4fcd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
