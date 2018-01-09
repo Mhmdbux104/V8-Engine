@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d077f38c_4a016b94",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-09T14:12:30Z",
+      "side": 1,
+      "message": "Nit: add a comment stating that these asserts are to protect the std::max(a, b) call below.",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 15
+      },
+      "revId": "783980dd04078115184ac3c17faa11333c2c2b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
