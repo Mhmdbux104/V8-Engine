@@ -22,6 +22,30 @@
       "revId": "401b4984d98ef376ff4bcfe9eb5449fc63a74e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bf26e1_31a11b14",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-09T13:50:55Z",
+      "side": 1,
+      "message": "That sounds like a good refactoring. Feel free to do so!\nOh, and yes, this is to catch overflows.",
+      "parentUuid": "357b756e_824eab88",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 43
+      },
+      "revId": "401b4984d98ef376ff4bcfe9eb5449fc63a74e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
