@@ -52,6 +52,24 @@
       "revId": "95737329c1371d765e311345f1140f4e485d9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f635e33_9a950df8",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T16:47:42Z",
+      "side": 1,
+      "message": "I\u0027d make a mixed order. If in doubt, alphabetical makes sense, but there are a few other conversions by now, which might overrule it. E.g. release before debug. 32 bit builders before 64 bit builders, also if the number is not in the builder name. Most important builders first, e.g. the two main release debug builders, and then all other configurations like asan, tsan, etc. It might also make sense to have certain subgroups together, like all the sanitizers.\n\nDoes the console view for tryservers make much sense anyways? In buildbot it never did...",
+      "parentUuid": "ee54f454_8d669123",
+      "revId": "95737329c1371d765e311345f1140f4e485d9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
