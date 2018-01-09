@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcbb66f6_402a4fc0",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-09T11:28:42Z",
+      "side": 1,
+      "message": "Did you consider using the IsOnlyUserInSameBlock() predicate here? If we know that the comparison input of the Branch is the only user of the Int32Sub in this block, then it doesn\u0027t matter what comes in between, since we can just safely emit the Int32Sub as part of the Branch?",
+      "revId": "0c191de1d7b856a1b98bd66ca5b22d3bc7857c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8443e4_d8b2c50d",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-09T11:28:42Z",
+      "side": 1,
+      "message": "These changes are unrelated, please move them to a separate CL.",
+      "revId": "0c191de1d7b856a1b98bd66ca5b22d3bc7857c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
