@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cc09252_f2cc534e",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-09T14:49:31Z",
+      "side": 1,
+      "message": "Document that this method returns a value and what this value is.",
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ff28a0_bdd112a1",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-09T14:49:31Z",
+      "side": 1,
+      "message": "nit: is_pass_fail (for consistency with is_slow above)",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
