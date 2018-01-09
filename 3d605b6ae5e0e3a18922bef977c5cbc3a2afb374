@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc4c571c_d641dbe1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-09T14:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e310de9_4ff3747d",
+      "revId": "3d605b6ae5e0e3a18922bef977c5cbc3a2afb374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "148a6121_20d95e5b",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3d605b6ae5e0e3a18922bef977c5cbc3a2afb374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2def50e9_430e9556",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-09T14:23:09Z",
+      "side": 1,
+      "message": "Done, I like the idea of storing the add function on the context.  The latest PS does this and adds some comments about the assumptions made by the fast path.",
+      "parentUuid": "148a6121_20d95e5b",
+      "revId": "3d605b6ae5e0e3a18922bef977c5cbc3a2afb374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
