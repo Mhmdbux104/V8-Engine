@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "357b756e_824eab88",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-09T13:47:21Z",
+      "side": 1,
+      "message": "I assume this DCHECK is here to catch accidental overflows in the above cast, correct? I think we should change the signature of {WasmFunctionBuilder::AddAsmWasmOffset} to take size_t instead and move this check into there. WDYT? I\u0027ll do that in a follow-up CL if you agree.",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 43
+      },
+      "revId": "401b4984d98ef376ff4bcfe9eb5449fc63a74e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
