@@ -9,6 +9,10 @@
 #ifndef V8_INTL_H_
 #define V8_INTL_H_
 
+#ifdef V8_OS_POSIX
+#include <memory>
+#endif
+
 #include "src/base/timezone-cache.h"
 #include "src/objects.h"
 #include "src/objects/string.h"
@@ -16,6 +20,9 @@
 
 namespace U_ICU_NAMESPACE {
 class TimeZone;
+#ifdef V8_OS_POSIX
+class TimeZoneNames;
+#endif
 }
 
 namespace v8 {
@@ -62,6 +69,9 @@ class ICUTimezoneCache : public base::TimezoneCache {
   static const int32_t kMaxTimezoneChars = 100;
   char timezone_name_[kMaxTimezoneChars];
   char dst_timezone_name_[kMaxTimezoneChars];
+#ifdef V8_OS_POSIX
+  std::unique_ptr<icu::TimeZoneNames> timezone_short_names_;
+#endif
 };
 
 }  // namespace internal
