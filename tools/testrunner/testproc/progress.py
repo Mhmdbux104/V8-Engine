@@ -30,11 +30,13 @@ class ResultsTracker(base.TestProcObserver):
     self.total = 0
     self.count_subtests = count_subtests
 
-  def _on_next_test(self, test):
+  def _on_next_test(self, test, ignored):
+    if ignored:
+      # TODO(majeski): Count skipped tests.
+      return
+
     self.total += 1
     self.remaining += 1
-    # TODO(majeski): If count_subtests is set get number of subtests from the
-    # next proc.
 
   def _on_result_for(self, test, result, is_last):
     if not is_last and not self.count_subtests:
@@ -60,9 +62,10 @@ class SimpleProgressIndicator(ProgressIndicator):
     self._failed = []
     self._total = 0
 
-  def _on_next_test(self, test):
-    # TODO(majeski): Collect information about subtests, e.g. for each test
-    # we create multiple variants.
+  def _on_next_test(self, test, ignored):
+    if ignored:
+      return
+
     self._total += 1
 
   def _on_result_for(self, test, result, is_last):
@@ -156,7 +159,10 @@ class CompactProgressIndicator(ProgressIndicator):
     self._passed = 0
     self._failed = 0
 
-  def _on_next_test(self, test):
+  def _on_next_test(self, test, ignored):
+    if ignored:
+      return
+
     self._total += 1
 
   def _on_result_for(self, test, result, is_last):
