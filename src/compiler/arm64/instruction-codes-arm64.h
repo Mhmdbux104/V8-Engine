@@ -84,6 +84,7 @@ namespace compiler {
   V(Arm64PokeCSP)                  \
   V(Arm64PokeJSSP)                 \
   V(Arm64PokePair)                 \
+  V(Arm64Peek)                     \
   V(Arm64Float32Cmp)               \
   V(Arm64Float32Add)               \
   V(Arm64Float32Sub)               \
