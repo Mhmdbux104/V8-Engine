@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d813cf7_dc5e22bd",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T13:58:14Z",
+      "side": 1,
+      "message": "Yes, when we implement single result_for for each next_test I will drop is_last.",
+      "parentUuid": "2af8ca64_5703779a",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddf5dd6b_a5fcaf91",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-09T12:52:21Z",
       "side": 1,
       "message": "future suggestion: I assume the next processor only knows the subtest, so it needs to get the test from subtest-\u003eorigin, right? I\u0027d make the API simpler and only pass subtest, and it\u0027s up to the implementation here to retrieve the test from origin if needed.",
+      "range": {
+        "startLine": 117,
+        "startChar": 24,
+        "endLine": 117,
+        "endChar": 37
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7dd188_07aee640",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T13:58:14Z",
+      "side": 1,
+      "message": "Yes, but next processor doesn\u0027t get the test from subtest.origin. It\u0027s only available in the TestProcProducer (so it\u0027s up to implementation) that when we receive result_for(test) we say that test is a subtest, we find origin test and call _result_for(subtest, test).\n\nMore thoughts in the next comment.",
+      "parentUuid": "ddf5dd6b_a5fcaf91",
       "range": {
         "startLine": 117,
         "startChar": 24,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d6365156_b63d999b",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T13:58:14Z",
+      "side": 1,
+      "message": "Let\u0027s say we have chain like this: LoadProc \u003c-\u003e StressMarkingProc \u003c-\u003e StressCompactionProc \u003c-\u003e ExecProc and for each test Stress*Proc creates 2 tests, so:\n\ntest -\u003e LoadProc -\u003e test -\u003e StressMarkingProc -\u003e [test.1, test.2] -\u003e StressCompactionProc -\u003e [test.1.1, test.1.2, test.2.1, test.2.2] -\u003e ExecProc -\u003e [out.1.1, out.1.2, out.2.1, out.2.2] -\u003e StressCompactionProc -\u003e [out.1.1, out.1.2, out.2.1, out.2.2] -\u003e StressMarkingProc -\u003e ...\nand here StressMarkingProc created these tests based on test, but origins are test.1 and test.2 instead of test.\n\nIt all depends on:\n- whether we want to return single result for each test or results for all subtests that we\u0027ve created\n- is information about real test (the most inner subtest) necessary anywhere or should we just pass origin to the previous processor",
+      "parentUuid": "8713cc79_8f2b61e5",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4659021b_3a0362c0",
         "filename": "tools/testrunner/testproc/execution.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e5dfb3_3b7c4bd3",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T13:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4659021b_3a0362c0",
+      "range": {
+        "startLine": 33,
+        "startChar": 67,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c1f55a78_ca004265",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T13:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80c61dd7_3e2fb5c8",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d94b8bd0_6ccddc32",
         "filename": "tools/testrunner/testproc/loader.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2018-01-09T12:52:21Z",
       "side": 1,
       "message": "nit: passes.\n\nMaybe describe that it loads tests from disc.",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf4f5a54_513901e6",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-09T13:58:14Z",
+      "side": 1,
+      "message": "For now it doesn\u0027t, the whole logic about test suites and reading tests from the disc happens before calling this processor.",
+      "parentUuid": "d94b8bd0_6ccddc32",
       "range": {
         "startLine": 9,
         "startChar": 39,
