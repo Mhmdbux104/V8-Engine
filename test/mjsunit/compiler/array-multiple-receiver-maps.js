@@ -56,7 +56,7 @@ function runTest(f, message, mkICTraining, deoptArg) {
 let checks = {
   smiReceiver:
     { mkTrainingArguments : () => [{arr:[1], el:3}],
-      deoptingArguments   : [{arr:[1], el:true}, {arr:[0.1], el:1}, {arr:[{}], el:1}]
+      deoptingArguments   : [{arr:[0.1], el:1}, {arr:[{}], el:1}]
     },
   objectReceiver:
     { mkTrainingArguments : () => [{arr:[{}], el:0.1}],
@@ -64,19 +64,19 @@ let checks = {
     },
   multipleSmiReceivers:
     { mkTrainingArguments : () => { let b = [1]; b.x=3; return [{arr:[1], el:3}, {arr:b, el:3}] },
-      deoptingArguments : [{arr:[1], el:true}, {arr:[0.1], el:1}, {arr:[{}], el:1}]
+      deoptingArguments : [{arr:[0.1], el:1}, {arr:[{}], el:1}]
     },
   multipleSmiReceiversPackedUnpacked:
     { mkTrainingArguments : () => { let b = [1]; b[100] = 3; return [{arr:[1], el:3}, {arr:b, el:3}] },
-      deoptingArguments : [ {arr:[1], el:true} ]
+      deoptingArguments : [{arr:[0.1], el:1}, {arr:[{}], el:1}]
     },
   multipleDoubleReceivers:
     { mkTrainingArguments : () => { let b = [0.1]; b.x=0.3; return [{arr:[0.1], el:0.3}, {arr:b, el:0.3}] },
-      deoptingArguments : [{arr:[{}], el:true}, {arr:[0.1], el:true}]
+      deoptingArguments : [{arr:[{}], el:true}, {arr:[1], el:true}]
     },
   multipleDoubleReceiversPackedUnpacked:
     { mkTrainingArguments : () => { let b = [0.1]; b[100] = 0.3; return [{arr:[0.1], el:0.3}, {arr:b, el:0.3}] },
-      deoptingArguments : [{arr:[{}], el:true}, {arr:[0.1], el:true}]
+      deoptingArguments : [{arr:[{}], el:true}, {arr:[1], el:true}]
     },
   multipleMixedReceivers:
     { mkTrainingArguments : () => { let b = [0.1]; b.x=0.3; return [{arr:[1], el:0.3}, {arr:[{}], el:true}, {arr:b, el:0.3}] },
@@ -88,22 +88,25 @@ let checks = {
     },
 };
 
-function push_reliable(a,g) { let b = g(); a.push(2, b); }
-function push_unreliable(a,g) { a.push(2, g()); }
+const functions = {
+  push_reliable: (a,g) => { let b = g(); a.push(2, b); },
+  push_unreliable: (a,g) => { a.push(2, g()); },
+  pop_reliable: (a,g) => { let b = g(); a.pop(2, b); },
+  pop_unreliable: (a,g) => { a.pop(2, g()); },
+  shift_reliable: (a,g) => { let b = g(); a.shift(2, b); },
+  shift_unreliable: (a,g) => { a.shift(2, g()); }
+}
 
 Object.keys(checks).forEach(
   key => {
     let check = checks[key];
-    // Run test with reliable map.
-    runTest(test, push_reliable, "test-reliable-" + key, check.mkTrainingArguments);
-    // Test each deopting arg separately.
-    for (let deoptArg of check.deoptingArguments) {
-      runTest(test, push_reliable, "testDeopt-reliable-" + key, check.mkTrainingArguments, deoptArg);
-    }
-    // Run test with unreliable map.
-    runTest(test, push_unreliable, "test-unreliable-" + key, check.mkTrainingArguments);
-    for (let deoptArg of check.deoptingArguments) {
-     runTest(test, push_unreliable, "testDeopt-unreliable-" + key, check.mkTrainingArguments, deoptArg);
+
+    for (fnc in functions) {
+      runTest(test, functions[fnc], "test-reliable-" + key, check.mkTrainingArguments);
+      // Test each deopting arg separately.
+      for (let deoptArg of check.deoptingArguments) {
+        runTest(test, functions[fnc], "testDeopt-reliable-" + key, check.mkTrainingArguments, deoptArg);
+      }
     }
   }
 );
