@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c02282d2_5a1d3f7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-09T13:53:44Z",
+      "side": 1,
+      "message": "nit: no dot in the subject",
+      "range": {
+        "startLine": 7,
+        "startChar": 56,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "65ef9b0b19c2bee44ea4d9c876cf08627f44c941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbd6501_e0d56b88",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-09T13:53:44Z",
+      "side": 1,
+      "message": "I was already thinking about this when fixing the DCHECK a few days ago: should we move {kPageSize} from WasmModule to here? It\u0027s not really a limit, but it is often needed together with these limits.",
+      "range": {
+        "startLine": 48,
+        "startChar": 65,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "65ef9b0b19c2bee44ea4d9c876cf08627f44c941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffb06b3_2c1649fa",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-09T13:53:44Z",
+      "side": 1,
+      "message": "Can you add a comment why this is needed? It was not there before, and it\u0027s also not in the code path above.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 40
+      },
+      "revId": "65ef9b0b19c2bee44ea4d9c876cf08627f44c941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
