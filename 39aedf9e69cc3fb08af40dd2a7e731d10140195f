@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "103fd7d4_3ca08bb3",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-09T15:13:29Z",
+      "side": 1,
+      "message": "Here is where I thought it different: I thought StressCompactionProc would return [out.1, out.2] which correspond to the [test.1, test.2] that it received. And out.1 might contain or point to out.1.1. out.1.2. But maybe that\u0027s an orthogonal problem.\n\nI\u0027d always ask the question, who is actually using this data and what parts of the data. Lets talk offline a bit more tomorrow... until then, please just proceed.",
+      "parentUuid": "d6365156_b63d999b",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "39aedf9e69cc3fb08af40dd2a7e731d10140195f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4659021b_3a0362c0",
         "filename": "tools/testrunner/testproc/execution.py",
         "patchSetId": 4
