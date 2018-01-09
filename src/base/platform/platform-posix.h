@@ -14,6 +14,10 @@ namespace base {
 class PosixTimezoneCache : public TimezoneCache {
  public:
   double DaylightSavingsOffset(double time_ms) override;
+#if 0
+  const char* LocalTimezone(double time_ms) override;
+  double LocalTimeOffset(double time_ms, bool is_utc) override;
+#endif
   void Clear() override {}
   ~PosixTimezoneCache() override {}
 
