@@ -74,16 +74,16 @@ void DoubleToIStub::Generate(MacroAssembler* masm) {
     __ shrl(rcx, Immediate(HeapNumber::kExponentShift));
     __ leal(result_reg, MemOperand(rcx, -HeapNumber::kExponentBias));
     __ cmpl(result_reg, Immediate(HeapNumber::kMantissaBits));
-    __ j(below, &process_64_bits);
+    __ j(below, &process_64_bits, Label::kNear);
 
     // Result is entirely in lower 32-bits of mantissa
     int delta = HeapNumber::kExponentBias + Double::kPhysicalSignificandSize;
     __ subl(rcx, Immediate(delta));
     __ xorl(result_reg, result_reg);
     __ cmpl(rcx, Immediate(31));
-    __ j(above, &done);
+    __ j(above, &done, Label::kNear);
     __ shll_cl(scratch1);
-    __ jmp(&check_negative);
+    __ jmp(&check_negative, Label::kNear);
 
     __ bind(&process_64_bits);
     __ Cvttsd2siq(result_reg, kScratchDoubleReg);
