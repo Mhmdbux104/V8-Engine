@@ -16,6 +16,24 @@
       "revId": "9a7f1ed7f35ac25283e7a30d9f4570a88042f3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be933fb0_e91d5146",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4581,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-01-10T23:31:33Z",
+      "side": 1,
+      "message": "Yeah, I think that\u0027s a little nicer.",
+      "parentUuid": "2928e005_2fbe148b",
+      "revId": "9a7f1ed7f35ac25283e7a30d9f4570a88042f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
