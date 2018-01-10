@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba0ae580_12a932aa",
+        "filename": "src/libplatform/tracing/trace-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-10T22:34:56Z",
+      "side": 1,
+      "message": "TraceObject doesn\u0027t have a reference to the TracingController that has the virtual functions.",
+      "parentUuid": "2309c64a_fe4634c4",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "dff3338ac97cf6c257a1f76f00d4252283fc87b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84f3c633_2e0ff848",
         "filename": "src/libplatform/tracing/trace-object.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-10T19:06:28Z",
       "side": 1,
       "message": "... and here?\n\nI guess your answer is that if you implement a subclass of the TracingController that directly calls these methods, you can avoid the virtual method calls?",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "dff3338ac97cf6c257a1f76f00d4252283fc87b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26dfade0_24ada9d0",
+        "filename": "src/libplatform/tracing/trace-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2018-01-10T22:34:56Z",
+      "side": 1,
+      "message": "Not really. I don\u0027t want to duplicate the TracingController::AddTraceEvent method in a subclass. This method is the one that calls the virtual timestamp functions.\n\nAll functions the TracingController superclass are virtual anyway – a virtual dispatch for the timestamp is the least of the problems. I would much rather see this solved using templates rather than virtual functions. In a given embedder of V8, which is the right function to call is a compile time (static) decision. However, the V8 TracingController API seems to have been designed with dynamic polymorphism in mind (virtual functions).",
+      "parentUuid": "84f3c633_2e0ff848",
       "range": {
         "startLine": 107,
         "startChar": 14,
