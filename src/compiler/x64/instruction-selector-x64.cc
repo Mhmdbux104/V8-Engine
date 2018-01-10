@@ -1914,6 +1914,17 @@ void VisitWordCompareZero(InstructionSelector* selector, Node* user,
     }
   }
 
+  if (cont->IsBranch() &&
+      (value->opcode() == IrOpcode::kWord32Shr ||
+       value->opcode() == IrOpcode::kInt32Sub) &&
+      selector->IsSameBlockAndOnlyConstantBetween(user, value)) {
+    X64OperandGenerator g(selector);
+    InstructionCode opcode = cont->Encode(kArchNop);
+    selector->Emit(opcode, g.NoOutput(), g.Use(value),
+                   g.Label(cont->true_block()), g.Label(cont->false_block()));
+    return;
+  }
+
   // Branch could not be combined with a compare, emit compare against 0.
   VisitCompareZero(selector, value, kX64Cmp32, cont);
 }

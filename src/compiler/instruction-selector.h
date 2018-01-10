@@ -193,6 +193,10 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   // the add before we have defined it.
   bool IsOnlyUserOfNodeInSameBlock(Node* user, Node* node) const;
 
+  // Checks if {a} and {b} are in the same basic block, and there is no other
+  // nodes between {a} and {b}, except for Constant node.
+  bool IsSameBlockAndOnlyConstantBetween(Node* a, Node* b) const;
+
   // Checks if {node} was already defined, and therefore code was already
   // generated for it.
   bool IsDefined(Node* node) const;
