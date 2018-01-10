@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4487e0_98e2e83d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-10T15:29:56Z",
+      "side": 1,
+      "message": "These two lines should also fit in 70 chars.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 93
+      },
+      "revId": "490521aab4ddfc3af851c5791aeb504f095731cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
