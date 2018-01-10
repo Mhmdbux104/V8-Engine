@@ -108,7 +108,8 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
   for (Address* current = start_[index]; current < lazy_top_[index];
        current++) {
     Address addr = *current;
-    Page* page = Page::FromAnyPointerAddress(heap_, addr);
+    MemoryChunk* chunk =
+        MemoryChunk::FromAnyPointerAddressThreadSafe(heap_, addr);
     if (IsDeletionAddress(addr)) {
       last_inserted_addr = nullptr;
       current++;
@@ -116,15 +117,15 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
       DCHECK(!IsDeletionAddress(end));
       addr = UnmarkDeletionAddress(addr);
       if (end) {
-        RememberedSet<OLD_TO_NEW>::RemoveRange(page, addr, end,
+        RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, addr, end,
                                                SlotSet::PREFREE_EMPTY_BUCKETS);
       } else {
-        RememberedSet<OLD_TO_NEW>::Remove(page, addr);
+        RememberedSet<OLD_TO_NEW>::Remove(chunk, addr);
       }
     } else {
       DCHECK(!IsDeletionAddress(addr));
       if (addr != last_inserted_addr) {
-        RememberedSet<OLD_TO_NEW>::Insert(page, addr);
+        RememberedSet<OLD_TO_NEW>::Insert(chunk, addr);
         last_inserted_addr = addr;
       }
     }

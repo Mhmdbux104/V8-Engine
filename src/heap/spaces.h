@@ -408,6 +408,8 @@ class MemoryChunk {
   }
 
   static inline MemoryChunk* FromAnyPointerAddress(Heap* heap, Address addr);
+  static inline MemoryChunk* FromAnyPointerAddressThreadSafe(Heap* heap,
+                                                             Address addr);
 
   static inline void UpdateHighWaterMark(Address mark) {
     if (mark == nullptr) return;
@@ -791,8 +793,6 @@ class Page : public MemoryChunk {
   }
 
   static Page* ConvertNewToOld(Page* old_page);
-
-  inline static Page* FromAnyPointerAddress(Heap* heap, Address addr);
 
   // Create a Page object that is only used as anchor for the doubly-linked
   // list of real pages.
