@@ -39,13 +39,14 @@ v8_source_set("cctest_sources") {
     "$target_gen_dir/resources.cc",
 
     ### gcmole(all) ###
+    "../../test/common/compiler/c-signature.h",
+    "../../test/common/compiler/call-tester.h",
+    "../../test/common/compiler/raw-machine-assembler-tester.h",
     "../../test/common/wasm/flag-utils.h",
     "../../test/common/wasm/test-signatures.h",
     "../../test/common/wasm/wasm-macro-gen.h",
     "cctest.cc",
     "cctest.h",
-    "compiler/c-signature.h",
-    "compiler/call-tester.h",
     "compiler/code-assembler-tester.h",
     "compiler/codegen-tester.cc",
     "compiler/codegen-tester.h",

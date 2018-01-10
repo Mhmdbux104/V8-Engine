@@ -8,7 +8,7 @@
 #include "src/handles.h"
 #include "src/objects/code.h"
 #include "src/simulator.h"
-#include "test/cctest/compiler/c-signature.h"
+#include "test/common/compiler/c-signature.h"
 
 namespace v8 {
 namespace internal {
@@ -53,7 +53,6 @@ class CodeRunner : public CallHelper<T> {
  private:
   Handle<Code> code_;
 };
-
 
 }  // namespace compiler
 }  // namespace internal
