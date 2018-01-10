@@ -16,6 +16,40 @@
       "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d6eb50_019794ac",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-10T08:36:35Z",
+      "side": 1,
+      "message": "I\u0027d prefer to call VisitReturn here instead of duplicating this code. (Maybe introduce a BuildReturn function if you don\u0027t want to call a VisitFoo inside a VisitBar.)",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5c24ed_b2723dbc",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-10T08:36:35Z",
+      "side": 1,
+      "message": "I agree that this should be refactored.",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
