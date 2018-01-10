@@ -392,7 +392,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
         .SuspendGenerator(reg, reg_list, 0)
         .Bind(&after_suspend)
         .RestoreGeneratorState(reg)
-        .RestoreGeneratorRegisters(reg, reg_list);
+        .ResumeGenerator(reg, reg, reg_list);
   }
 
   // Intrinsics handled by the interpreter.

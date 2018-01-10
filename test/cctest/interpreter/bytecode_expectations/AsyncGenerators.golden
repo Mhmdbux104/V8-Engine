@@ -14,7 +14,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 1
-bytecode array length: 228
+bytecode array length: 214
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -35,10 +35,7 @@ bytecodes: [
                 B(Mov), R(context), R(5),
                 B(Ldar), R(0),
   /*   17 E> */ B(SuspendGenerator), R(0), R(0), U8(6), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -47,16 +44,13 @@ bytecodes: [
                 B(LdaZero),
                 B(Star), R(2),
                 B(Mov), R(6), R(3),
-                B(Jump), U8(106),
+                B(Jump), U8(99),
                 B(LdaUndefined),
                 B(Star), R(7),
                 B(Mov), R(0), R(6),
                 B(CallJSRuntime), U8(%async_generator_await_uncaught), R(6), U8(2),
                 B(SuspendGenerator), R(0), R(0), U8(6), U8(1),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(Star), R(7),
@@ -118,7 +112,7 @@ bytecodes: [
 ]
 constant pool: [
   Smi [36],
-  Smi [84],
+  Smi [77],
   Smi [15],
   Smi [7],
   ONE_BYTE_INTERNALIZED_STRING_TYPE [".catch"],
@@ -128,8 +122,8 @@ constant pool: [
   Smi [23],
 ]
 handlers: [
-  [40, 173, 181],
-  [43, 134, 136],
+  [40, 159, 167],
+  [43, 120, 122],
 ]
 
 ---
@@ -139,7 +133,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 1
-bytecode array length: 280
+bytecode array length: 259
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -160,10 +154,7 @@ bytecodes: [
                 B(Mov), R(context), R(5),
                 B(Ldar), R(0),
   /*   17 E> */ B(SuspendGenerator), R(0), R(0), U8(6), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(3), U8(2), I8(0),
@@ -172,7 +163,7 @@ bytecodes: [
                 B(LdaZero),
                 B(Star), R(2),
                 B(Mov), R(6), R(3),
-                B(Jump), U8(158),
+                B(Jump), U8(144),
   /*   22 S> */ B(LdaSmi), I8(42),
                 B(Star), R(7),
                 B(LdaFalse),
@@ -180,10 +171,7 @@ bytecodes: [
                 B(Mov), R(0), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_AsyncGeneratorYield), R(6), U8(3),
                 B(SuspendGenerator), R(0), R(0), U8(6), U8(1),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(5), U8(2), I8(0),
@@ -192,16 +180,13 @@ bytecodes: [
                 B(LdaZero),
                 B(Star), R(2),
                 B(Mov), R(6), R(3),
-                B(Jump), U8(106),
+                B(Jump), U8(99),
                 B(LdaUndefined),
                 B(Star), R(7),
                 B(Mov), R(0), R(6),
                 B(CallJSRuntime), U8(%async_generator_await_uncaught), R(6), U8(2),
                 B(SuspendGenerator), R(0), R(0), U8(6), U8(2),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(Star), R(7),
@@ -263,8 +248,8 @@ bytecodes: [
 ]
 constant pool: [
   Smi [36],
-  Smi [88],
-  Smi [136],
+  Smi [81],
+  Smi [122],
   Smi [15],
   Smi [7],
   Smi [15],
@@ -276,8 +261,8 @@ constant pool: [
   Smi [23],
 ]
 handlers: [
-  [40, 225, 233],
-  [43, 186, 188],
+  [40, 204, 212],
+  [43, 165, 167],
 ]
 
 ---
@@ -287,7 +272,7 @@ snippet: "
 "
 frame size: 22
 parameter count: 1
-bytecode array length: 554
+bytecode array length: 533
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -308,10 +293,7 @@ bytecodes: [
                 B(Mov), R(context), R(14),
                 B(Ldar), R(2),
   /*   17 E> */ B(SuspendGenerator), R(2), R(0), U8(15), U8(0),
-                B(RestoreGeneratorRegisters), R(2), R(0), U8(15),
-                B(LdaSmi), I8(-2),
-                B(Star), R(10),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(2), U8(1),
+                B(ResumeGenerator), R(2), R(10), R(0), U8(15),
                 B(Star), R(15),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(2), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(3), U8(2), I8(0),
@@ -348,7 +330,7 @@ bytecodes: [
                 B(JumpIfFalse), U8(7),
                 B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(5), U8(1),
                 B(LdaNamedProperty), R(5), U8(9), U8(9),
-                B(JumpIfToBooleanTrue), U8(76),
+                B(JumpIfToBooleanTrue), U8(69),
                 B(LdaNamedProperty), R(5), U8(10), U8(11),
                 B(Star), R(7),
                 B(LdaSmi), I8(2),
@@ -362,10 +344,7 @@ bytecodes: [
                 B(Mov), R(0), R(20),
                 B(InvokeIntrinsic), U8(Runtime::k_AsyncGeneratorYield), R(19), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(19), U8(1),
-                B(RestoreGeneratorRegisters), R(2), R(0), U8(19),
-                B(LdaSmi), I8(-2),
-                B(Star), R(10),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(2), U8(1),
+                B(ResumeGenerator), R(2), R(10), R(0), U8(19),
                 B(Star), R(19),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(2), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(11), U8(2), I8(0),
@@ -377,7 +356,7 @@ bytecodes: [
                 B(Jump), U8(62),
                 B(LdaZero),
                 B(Star), R(6),
-                B(JumpLoop), U8(115), I8(0),
+                B(JumpLoop), U8(108), I8(0),
                 B(Jump), U8(40),
                 B(Star), R(19),
                 B(Ldar), R(closure),
@@ -452,7 +431,7 @@ bytecodes: [
                 B(LdaZero),
                 B(Star), R(11),
                 B(Mov), R(16), R(12),
-                B(Jump), U8(109),
+                B(Jump), U8(102),
                 B(Ldar), R(16),
                 B(ReThrow),
                 B(LdaUndefined),
@@ -460,10 +439,7 @@ bytecodes: [
                 B(Mov), R(2), R(15),
                 B(CallJSRuntime), U8(%async_generator_await_uncaught), R(15), U8(2),
                 B(SuspendGenerator), R(2), R(0), U8(15), U8(2),
-                B(RestoreGeneratorRegisters), R(2), R(0), U8(15),
-                B(LdaSmi), I8(-2),
-                B(Star), R(10),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(2), U8(1),
+                B(ResumeGenerator), R(2), R(10), R(0), U8(15),
                 B(Star), R(15),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(2), U8(1),
                 B(Star), R(16),
@@ -525,8 +501,8 @@ bytecodes: [
 ]
 constant pool: [
   Smi [36],
-  Smi [103],
-  Smi [410],
+  Smi [96],
+  Smi [396],
   Smi [15],
   Smi [7],
   TUPLE2_TYPE,
@@ -544,17 +520,17 @@ constant pool: [
   Smi [6],
   Smi [14],
   FIXED_ARRAY_TYPE,
-  Smi [432],
+  Smi [418],
   Smi [6],
   Smi [20],
   Smi [23],
 ]
 handlers: [
-  [40, 499, 507],
-  [43, 460, 462],
-  [89, 275, 283],
-  [92, 235, 237],
-  [344, 354, 356],
+  [40, 478, 486],
+  [43, 439, 441],
+  [82, 261, 269],
+  [85, 221, 223],
+  [330, 340, 342],
 ]
 
 ---
@@ -565,7 +541,7 @@ snippet: "
 "
 frame size: 17
 parameter count: 1
-bytecode array length: 555
+bytecode array length: 520
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -586,10 +562,7 @@ bytecodes: [
                 B(Mov), R(context), R(5),
                 B(Ldar), R(0),
   /*   44 E> */ B(SuspendGenerator), R(0), R(0), U8(6), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(5), U8(2), I8(0),
@@ -631,13 +604,13 @@ bytecodes: [
                 B(LdaNamedProperty), R(8), U8(15), U8(12),
                 B(Star), R(12),
                 B(CallProperty1), R(12), R(8), R(9), U8(14),
-                B(Jump), U8(117),
+                B(Jump), U8(110),
                 B(LdaNamedProperty), R(8), U8(16), U8(16),
                 B(JumpIfUndefined), U8(13),
                 B(JumpIfNull), U8(11),
                 B(Star), R(12),
                 B(CallProperty1), R(12), R(8), R(9), U8(18),
-                B(Jump), U8(100),
+                B(Jump), U8(93),
                 B(LdaZero),
                 B(Star), R(2),
                 B(Mov), R(9), R(3),
@@ -647,20 +620,17 @@ bytecodes: [
                 B(JumpIfNull), U8(11),
                 B(Star), R(12),
                 B(CallProperty1), R(12), R(8), R(9), U8(22),
-                B(Jump), U8(75),
+                B(Jump), U8(68),
                 B(LdaNamedProperty), R(8), U8(16), U8(24),
                 B(Star), R(12),
-                B(JumpIfUndefined), U8(62),
-                B(JumpIfNull), U8(60),
+                B(JumpIfUndefined), U8(55),
+                B(JumpIfNull), U8(53),
                 B(CallProperty0), R(12), R(8), U8(26),
                 B(Star), R(14),
                 B(Mov), R(0), R(13),
                 B(CallJSRuntime), U8(%async_generator_await_uncaught), R(13), U8(2),
                 B(SuspendGenerator), R(0), R(0), U8(13), U8(2),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(13),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(13),
                 B(Star), R(13),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(Star), R(14),
@@ -678,10 +648,7 @@ bytecodes: [
                 B(Mov), R(0), R(12),
                 B(CallJSRuntime), U8(%async_generator_await_uncaught), R(12), U8(2),
                 B(SuspendGenerator), R(0), R(0), U8(12), U8(3),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(12),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(12),
                 B(Star), R(12),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(Star), R(13),
@@ -695,7 +662,7 @@ bytecodes: [
                 B(JumpIfJSReceiver), U8(7),
                 B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(6), U8(1),
                 B(LdaNamedProperty), R(6), U8(18), U8(28),
-                B(JumpIfToBooleanTrue), U8(46),
+                B(JumpIfToBooleanTrue), U8(39),
                 B(LdaNamedProperty), R(6), U8(19), U8(30),
                 B(Star), R(15),
                 B(LdaFalse),
@@ -703,14 +670,11 @@ bytecodes: [
                 B(Mov), R(0), R(14),
                 B(InvokeIntrinsic), U8(Runtime::k_AsyncGeneratorYield), R(14), U8(3),
                 B(SuspendGenerator), R(0), R(0), U8(14), U8(1),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(14),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(14),
                 B(Star), R(9),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(Star), R(7),
-                B(JumpLoop), U8(249), I8(0),
+                B(JumpLoop), U8(228), I8(0),
                 B(LdaNamedProperty), R(6), U8(19), U8(32),
                 B(Star), R(8),
                 B(LdaSmi), I8(1),
@@ -719,16 +683,13 @@ bytecodes: [
                 B(LdaZero),
                 B(Star), R(2),
                 B(Mov), R(8), R(3),
-                B(Jump), U8(106),
+                B(Jump), U8(99),
                 B(LdaUndefined),
                 B(Star), R(7),
                 B(Mov), R(0), R(6),
                 B(CallJSRuntime), U8(%async_generator_await_uncaught), R(6), U8(2),
                 B(SuspendGenerator), R(0), R(0), U8(6), U8(4),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(6),
-                B(LdaSmi), I8(-2),
-                B(Star), R(1),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(1), R(0), U8(6),
                 B(Star), R(6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(Star), R(7),
@@ -790,18 +751,18 @@ bytecodes: [
 ]
 constant pool: [
   Smi [36],
-  Smi [124],
-  Smi [124],
-  Smi [124],
-  Smi [411],
+  Smi [117],
+  Smi [117],
+  Smi [117],
+  Smi [383],
   Smi [15],
   Smi [7],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["g"],
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [227],
+  Smi [213],
   Smi [101],
-  Smi [160],
+  Smi [153],
   Smi [17],
   Smi [42],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
@@ -811,14 +772,14 @@ constant pool: [
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE [".catch"],
   FIXED_ARRAY_TYPE,
-  Smi [433],
-  Smi [320],
+  Smi [405],
+  Smi [292],
   Smi [6],
   Smi [20],
   Smi [23],
 ]
 handlers: [
-  [40, 500, 508],
-  [43, 461, 463],
+  [40, 465, 473],
+  [43, 426, 428],
 ]
 

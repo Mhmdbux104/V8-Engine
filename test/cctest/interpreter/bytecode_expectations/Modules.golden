@@ -13,7 +13,7 @@ snippet: "
 "
 frame size: 6
 parameter count: 2
-bytecode array length: 90
+bytecode array length: 83
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -36,10 +36,7 @@ bytecodes: [
                 B(Star), R(0),
   /*    0 E> */ B(StackCheck),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(4), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(4),
-                B(LdaSmi), I8(-2),
-                B(Star), R(2),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(2), R(0), U8(4),
                 B(Star), R(4),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -66,7 +63,7 @@ snippet: "
 "
 frame size: 6
 parameter count: 2
-bytecode array length: 90
+bytecode array length: 83
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -89,10 +86,7 @@ bytecodes: [
                 B(Star), R(0),
   /*    0 E> */ B(StackCheck),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(4), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(4),
-                B(LdaSmi), I8(-2),
-                B(Star), R(2),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(2), R(0), U8(4),
                 B(Star), R(4),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -121,7 +115,7 @@ snippet: "
 "
 frame size: 7
 parameter count: 2
-bytecode array length: 120
+bytecode array length: 113
 bytecodes: [
                 B(Ldar), R(1),
                 B(JumpIfUndefined), U8(18),
@@ -144,10 +138,7 @@ bytecodes: [
                 B(Star), R(1),
   /*    0 E> */ B(StackCheck),
   /*    0 E> */ B(SuspendGenerator), R(1), R(0), U8(5), U8(0),
-                B(RestoreGeneratorRegisters), R(1), R(0), U8(5),
-                B(LdaSmi), I8(-2),
-                B(Star), R(3),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(1), U8(1),
+                B(ResumeGenerator), R(1), R(3), R(0), U8(5),
                 B(Star), R(5),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(1), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -190,7 +181,7 @@ snippet: "
 "
 frame size: 7
 parameter count: 2
-bytecode array length: 118
+bytecode array length: 111
 bytecodes: [
                 B(Ldar), R(1),
                 B(JumpIfUndefined), U8(18),
@@ -213,10 +204,7 @@ bytecodes: [
                 B(Star), R(1),
   /*    0 E> */ B(StackCheck),
   /*    0 E> */ B(SuspendGenerator), R(1), R(0), U8(5), U8(0),
-                B(RestoreGeneratorRegisters), R(1), R(0), U8(5),
-                B(LdaSmi), I8(-2),
-                B(Star), R(3),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(1), U8(1),
+                B(ResumeGenerator), R(1), R(3), R(0), U8(5),
                 B(Star), R(5),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(1), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -257,7 +245,7 @@ snippet: "
 "
 frame size: 7
 parameter count: 2
-bytecode array length: 124
+bytecode array length: 117
 bytecodes: [
                 B(Ldar), R(1),
                 B(JumpIfUndefined), U8(18),
@@ -283,10 +271,7 @@ bytecodes: [
   /*    0 E> */ B(StackCheck),
                 B(Ldar), R(1),
   /*    0 E> */ B(SuspendGenerator), R(1), R(0), U8(5), U8(0),
-                B(RestoreGeneratorRegisters), R(1), R(0), U8(5),
-                B(LdaSmi), I8(-2),
-                B(Star), R(3),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(1), U8(1),
+                B(ResumeGenerator), R(1), R(3), R(0), U8(5),
                 B(Star), R(5),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(1), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -327,7 +312,7 @@ snippet: "
 "
 frame size: 7
 parameter count: 2
-bytecode array length: 128
+bytecode array length: 121
 bytecodes: [
                 B(Ldar), R(1),
                 B(JumpIfUndefined), U8(18),
@@ -353,10 +338,7 @@ bytecodes: [
   /*    0 E> */ B(StackCheck),
                 B(Ldar), R(1),
   /*    0 E> */ B(SuspendGenerator), R(1), R(0), U8(5), U8(0),
-                B(RestoreGeneratorRegisters), R(1), R(0), U8(5),
-                B(LdaSmi), I8(-2),
-                B(Star), R(3),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(1), U8(1),
+                B(ResumeGenerator), R(1), R(3), R(0), U8(5),
                 B(Star), R(5),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(1), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -395,7 +377,7 @@ snippet: "
 "
 frame size: 6
 parameter count: 2
-bytecode array length: 103
+bytecode array length: 96
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -421,10 +403,7 @@ bytecodes: [
   /*    0 E> */ B(StackCheck),
                 B(Ldar), R(0),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(4), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(4),
-                B(LdaSmi), I8(-2),
-                B(Star), R(2),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(2), R(0), U8(4),
                 B(Star), R(4),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -454,7 +433,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 2
-bytecode array length: 124
+bytecode array length: 117
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -480,10 +459,7 @@ bytecodes: [
   /*    0 E> */ B(StackCheck),
                 B(Ldar), R(0),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(4), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(4),
-                B(LdaSmi), I8(-2),
-                B(Star), R(2),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(2), R(0), U8(4),
                 B(Star), R(4),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -523,7 +499,7 @@ snippet: "
 "
 frame size: 6
 parameter count: 2
-bytecode array length: 90
+bytecode array length: 83
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -546,10 +522,7 @@ bytecodes: [
                 B(Star), R(0),
   /*    0 E> */ B(StackCheck),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(4), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(4),
-                B(LdaSmi), I8(-2),
-                B(Star), R(2),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(2), R(0), U8(4),
                 B(Star), R(4),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -576,7 +549,7 @@ snippet: "
 "
 frame size: 6
 parameter count: 2
-bytecode array length: 90
+bytecode array length: 83
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -599,10 +572,7 @@ bytecodes: [
                 B(Star), R(0),
   /*    0 E> */ B(StackCheck),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(4), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(4),
-                B(LdaSmi), I8(-2),
-                B(Star), R(2),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(2), R(0), U8(4),
                 B(Star), R(4),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
@@ -630,7 +600,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 117
+bytecode array length: 110
 bytecodes: [
                 B(Ldar), R(0),
                 B(JumpIfUndefined), U8(18),
@@ -658,10 +628,7 @@ bytecodes: [
   /*    0 E> */ B(StackCheck),
                 B(Ldar), R(0),
   /*    0 E> */ B(SuspendGenerator), R(0), R(0), U8(5), U8(0),
-                B(RestoreGeneratorRegisters), R(0), R(0), U8(5),
-                B(LdaSmi), I8(-2),
-                B(Star), R(3),
-                B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetInputOrDebugPos), R(0), U8(1),
+                B(ResumeGenerator), R(0), R(3), R(0), U8(5),
                 B(Star), R(5),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorGetResumeMode), R(0), U8(1),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(2), I8(0),
