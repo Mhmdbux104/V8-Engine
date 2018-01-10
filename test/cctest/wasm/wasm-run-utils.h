@@ -37,8 +37,8 @@
 #include "src/zone/zone.h"
 
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/call-tester.h"
 #include "test/cctest/compiler/graph-builder-tester.h"
+#include "test/common/compiler/call-tester.h"
 #include "test/common/wasm/flag-utils.h"
 
 namespace v8 {

@@ -14,8 +14,8 @@
 #include "src/objects-inl.h"
 #include "src/ostreams.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/c-signature.h"
-#include "test/cctest/compiler/call-tester.h"
+#include "test/common/compiler/c-signature.h"
+#include "test/common/compiler/call-tester.h"
 
 namespace v8 {
 namespace internal {
