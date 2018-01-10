@@ -270,6 +270,24 @@ bool InstructionSelector::IsOnlyUserOfNodeInSameBlock(Node* user,
   return true;
 }
 
+bool InstructionSelector::IsSameBlockAndOnlyConstantBetween(Node* a,
+                                                            Node* b) const {
+  BasicBlock* bb = schedule()->block(a);
+  if (bb != schedule()->block(b)) {
+    return false;
+  }
+  // linear scan
+  NodeId begin = a->id();
+  NodeId end = a->id();
+  if (begin > end) std::swap(begin, end);
+  for (auto n : *bb) {
+    if (n->id() > begin && n->id() < end &&
+        !IrOpcode::IsConstantOpcode(n->opcode()))
+      return false;
+  }
+  return true;
+}
+
 void InstructionSelector::UpdateRenames(Instruction* instruction) {
   for (size_t i = 0; i < instruction->InputCount(); i++) {
     TryRename(instruction->InputAt(i));
