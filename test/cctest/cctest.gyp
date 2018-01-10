@@ -32,8 +32,6 @@
     'v8_code': 1,
     'generated_file': '<(SHARED_INTERMEDIATE_DIR)/resources.cc',
     'cctest_sources': [  ### gcmole(all) ###
-      'compiler/c-signature.h',
-      'compiler/call-tester.h',
       'compiler/codegen-tester.cc',
       'compiler/codegen-tester.h',
       'compiler/code-assembler-tester.h',
@@ -331,6 +329,9 @@
         '../..',
       ],
       'sources': [
+        '../common/compiler/c-signature.h',
+        '../common/compiler/call-tester.h',
+        '../common/compiler/raw-machine-assembler-tester.h',
         '../common/wasm/flag-utils.h',
         '../common/wasm/test-signatures.h',
         '../common/wasm/wasm-macro-gen.h',

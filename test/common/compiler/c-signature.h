@@ -106,7 +106,6 @@ class CSignature : public MachineSignature {
   }
 };
 
-
 template <typename Ret, uint16_t kParamCount>
 class CSignatureOf : public CSignature {
  protected:
