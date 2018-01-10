@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e05d7ea_62c62e54",
+        "filename": "src/heap/store-buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-10T14:09:47Z",
+      "side": 1,
+      "message": "Instead of using the thread safe version here we could take the mutex at the beginning of this function and hold it until it finishes. More efficient and should not be too bad. WDYT?",
+      "range": {
+        "startLine": 112,
+        "startChar": 21,
+        "endLine": 112,
+        "endChar": 52
+      },
+      "revId": "0f8608cc35cc5698392a54f091124a77f01e6172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
