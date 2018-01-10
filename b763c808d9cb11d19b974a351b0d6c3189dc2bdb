@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b3beb549_0d3a94a4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-10T11:32:07Z",
+      "side": 1,
+      "message": "We could encode the two returns as bytecodes 0 and 1, and mask away all but the bottom bit. Up to you if that or two cmps is cleaner.",
+      "parentUuid": "325fb68a_d70b27b5",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8d6eb50_019794ac",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 2

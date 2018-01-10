@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "efa0d0bf_3558cf38",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-10T11:32:07Z",
+      "side": 0,
+      "message": "This used to emit the function literal\u0027s (end) return position, afaik just to give this return a fake statement position so that we could break on it. Now it\u0027s not necessary I think, which is a-ok with me.",
+      "parentUuid": "ce9f0da9_760db9b9",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58747196_4cb52597",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2018-01-09T17:42:02Z",
       "side": 0,
       "message": "Better ask the inspector people, but should we record the statement position at the Suspend point, to match the old return position? I’m not sure if it’s necessary.",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba3f481_2ff06fb2",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-10T11:32:07Z",
+      "side": 0,
+      "message": "I don\u0027t *think* it\u0027s necessary, since we still have the yield/async\u0027s position -- especially given that this was a fake position anyway. +kozyatinskiy just in case though.",
+      "parentUuid": "58747196_4cb52597",
       "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
