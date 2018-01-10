@@ -328,7 +328,7 @@
       'include_dirs': [
         '../..',
       ],
-      'sources': [  ### gcmole(all) ###
+      'sources': [
         '../common/compiler/c-signature.h',
         '../common/compiler/call-tester.h',
         '../common/compiler/raw-machine-assembler-tester.h',
