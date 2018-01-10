@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0685bb8_e8e959a1",
+        "filename": "src/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3359,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-01-10T20:14:09Z",
+      "side": 1,
+      "message": "I suppose we\u0027ll want to remove this too, when possible.",
+      "revId": "3dd108b06b6f0db16765cc2a7b5aabb1459fd8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e154bf50_dfa89c50",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-01-10T20:14:09Z",
+      "side": 1,
+      "message": "Remove `is_shared` param since it is always false now?",
+      "revId": "3dd108b06b6f0db16765cc2a7b5aabb1459fd8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
