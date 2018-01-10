@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ed4e4d0_4d1af1bf",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "It might be fast enough to compare the collection\u0027s map against the default one on the current context and load the default add function on success.",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21bbbb88_b8a81c1d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "I\u0027d drop the default case to get proper warnings when you miss an enum\u0027s case.",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20b7eee2_d4dd0d96",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eedfc0d_bac95d38",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "How about renaming this to HasInitialCollectionPrototype (and inverting the condition).",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4732cc8c_5a857f68",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "Can you test the original behavior again once you restored it.",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc46036_f5040920",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "While we\u0027re at it: run the tests 3 times + 1 time optimized, just to be sure.",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5414553c_dea290d2",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-10T09:35:33Z",
+      "side": 1,
+      "message": "same here: add original behavior test",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
