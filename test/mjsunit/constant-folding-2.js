@@ -28,13 +28,15 @@
 
 // Flags: --allow-natives-syntax --nostress-opt --opt
 
-function test(f) {
+function test(f, checkOptimized) {
   f();
   f();
   %OptimizeFunctionOnNextCall(f);
   f();
   // Assert that there has been no deopt.
-  assertOptimized(f);
+  if (checkOptimized !== false) {
+    assertOptimized(f);
+  }
 }
 
 test(function add() {
@@ -228,21 +230,33 @@ test(function stringLength() {
   assertEquals(-5, { length: -5 }.length);
 });
 
-test(function stringCharCodeAt() {
-  assertEquals(99, "abc".charCodeAt(2));
-  assertEquals("NaN", String("abc".charCodeAt(-1)));
-  assertEquals("NaN", String("abc".charCodeAt(4)));
-  assertEquals(98, "abc".charCodeAt(1.1));
-  assertEquals("NaN", String("abc".charCodeAt(4.1)));
-});
-
+// Don't check for deopt, because charAt
+// deopts on non-Smi indices.
 test(function stringCharAt() {
   assertEquals("c", "abc".charAt(2));
   assertEquals("", "abc".charAt(-1));
   assertEquals("", "abc".charAt(4));
   assertEquals("b", "abc".charAt(1.1));
   assertEquals("", "abc".charAt(4.1));
-});
+  assertEquals("", String("abc".charAt(Infinity)));
+  assertEquals("", String("abc".charAt(-Infinity)));
+  assertEquals("a", String("abc".charAt(-0)));
+  assertEquals("a", String("abc".charAt(+0)));
+}, false);
+
+// Don't check deopt, because charCodeAt
+// deopts on non-Smi indices.
+test(function stringCharCodeAt() {
+  assertEquals(99, "abc".charCodeAt(2));
+  assertEquals("NaN", String("abc".charCodeAt(-1)));
+  assertEquals("NaN", String("abc".charCodeAt(4)));
+  assertEquals(98, "abc".charCodeAt(1.1));
+  assertEquals("NaN", String("abc".charCodeAt(4.1)));
+  assertEquals("NaN", String("abc".charCodeAt(Infinity)));
+  assertEquals("NaN", String("abc".charCodeAt(-Infinity)));
+  assertEquals(97, "abc".charCodeAt(-0));
+  assertEquals(97, "abc".charCodeAt(+0));
+}, false);
 
 
 test(function int32Mod() {
