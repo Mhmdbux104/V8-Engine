@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "508f9bd2_278d3486",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-10T16:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21bbbb88_b8a81c1d",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20b7eee2_d4dd0d96",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4749cabb_43c28b5e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-10T16:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b7eee2_d4dd0d96",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "bd9ad468_1d9d0459",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-10T16:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eedfc0d_bac95d38",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86cdbb6a_ff66254a",
         "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
         "patchSetId": 4
@@ -101,6 +155,24 @@
       "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1b8fe3_5734713f",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-10T16:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86cdbb6a_ff66254a",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "3f493458_d32cb3dc",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-10T16:51:32Z",
+      "side": 1,
+      "message": "Right, like Jakob said, adding back the original set/add method continues to use the slow path.",
+      "parentUuid": "7791bb70_d2ecdbe7",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc46036_f5040920",
         "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
         "patchSetId": 4
@@ -153,6 +243,24 @@
       "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6adaf5_851d4889",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-10T16:51:32Z",
+      "side": 1,
+      "message": "Done, is this what you had in mind? https://chromium-review.googlesource.com/c/v8/v8/+/853698/6..7/test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+      "parentUuid": "bfc46036_f5040920",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
