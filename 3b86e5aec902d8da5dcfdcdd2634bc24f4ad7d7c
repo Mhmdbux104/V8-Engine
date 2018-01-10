@@ -22,6 +22,30 @@
       "revId": "3b86e5aec902d8da5dcfdcdd2634bc24f4ad7d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d75b2d_fbdab5ea",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-10T15:28:19Z",
+      "side": 1,
+      "message": "I was actually thinking that it\u0027s something we could do in SuspendGenerator (now that I think about it, it should already be set to executing in SuspendGenerator?)\n\nKind of moot since my plan is to remove that register entirely, so I\u0027m happy to remove the TODO.",
+      "parentUuid": "5209dfe7_843c52d4",
+      "range": {
+        "startLine": 3167,
+        "startChar": 2,
+        "endLine": 3168,
+        "endChar": 19
+      },
+      "revId": "3b86e5aec902d8da5dcfdcdd2634bc24f4ad7d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
