@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb52a29c_d99ea46c",
+        "filename": "test/mjsunit/compiler/array-multiple-receiver-maps.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-10T09:09:52Z",
+      "side": 1,
+      "message": "Hint: You can use Object.entries(checks) to iterate [key,value] pairs here. :-)",
+      "revId": "3572e1cbd2033c03a73048d9494f5af7e2cbac15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
