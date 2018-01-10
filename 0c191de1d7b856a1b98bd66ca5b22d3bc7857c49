@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78b37912_cc5ca74b",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-01-10T02:31:54Z",
+      "side": 1,
+      "message": "As Georgia mentioned, IsOnlyUserInSameBlock() isn\u0027t works here.\nI feel that we must make sure there is no flag-setting instructions be emitted, this is why I introduce IsSameBlockAndOnlyConstantBetween().",
+      "parentUuid": "fcbb66f6_402a4fc0",
+      "revId": "0c191de1d7b856a1b98bd66ca5b22d3bc7857c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d8443e4_d8b2c50d",
         "filename": "src/x64/code-stubs-x64.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "0c191de1d7b856a1b98bd66ca5b22d3bc7857c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84435873_a261283f",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2018-01-10T02:31:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d8443e4_d8b2c50d",
+      "revId": "0c191de1d7b856a1b98bd66ca5b22d3bc7857c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
