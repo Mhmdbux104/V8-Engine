@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5209dfe7_843c52d4",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-10T15:26:28Z",
+      "side": 1,
+      "message": "I\u0027m assuming you mean do this in the runtime when resuming the generator? If so we would need some way of knowing which register is the resume state register and the runtime would need to have knowledge of the stored register file (at the moment I think it\u0027s a black-box to the C++ runtime). This seems more complicated than what you have here to be honest.",
+      "range": {
+        "startLine": 3167,
+        "startChar": 2,
+        "endLine": 3168,
+        "endChar": 19
+      },
+      "revId": "3b86e5aec902d8da5dcfdcdd2634bc24f4ad7d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
