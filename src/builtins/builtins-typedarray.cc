@@ -46,9 +46,9 @@ MaybeHandle<JSTypedArray> TypedArraySpeciesCreateByLength(
     Isolate* isolate, Handle<JSTypedArray> exemplar, const char* method_name,
     int64_t length) {
   const int argc = 1;
-  ScopedVector<Handle<Object>> argv(argc);
+  Handle<Object> argv[argc];
   argv[0] = isolate->factory()->NewNumberFromInt64(length);
-  return JSTypedArray::SpeciesCreate(isolate, exemplar, argc, argv.start(),
+  return JSTypedArray::SpeciesCreate(isolate, exemplar, argc, argv,
                                      method_name);
 }
 
