@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2928e005_2fbe148b",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4581,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-10T23:19:33Z",
+      "side": 1,
+      "message": "If you used a switch you wouldn\u0027t need this DCHECK (not sure it\u0027d actually be more readable, but it did jump to mind).",
+      "revId": "9a7f1ed7f35ac25283e7a30d9f4570a88042f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
