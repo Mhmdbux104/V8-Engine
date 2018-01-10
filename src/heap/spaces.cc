@@ -3360,7 +3360,7 @@ void LargeObjectSpace::Verify() {
           object->IsFixedArray() || object->IsFixedDoubleArray() ||
           object->IsPropertyArray() || object->IsByteArray() ||
           object->IsFeedbackVector() || object->IsBigInt() ||
-          object->IsFreeSpace());
+          object->IsFixedTypedArrayBase() || object->IsFreeSpace());
 
     // The object itself should look OK.
     object->ObjectVerify();
