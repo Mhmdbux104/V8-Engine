@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce9f0da9_760db9b9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-10T10:33:46Z",
+      "side": 0,
+      "message": "Yeah, this shouldn\u0027t have been here since no source position would be emitted with kNoSourcePosition.",
+      "parentUuid": "bee3fa77_450647dd",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58747196_4cb52597",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 2

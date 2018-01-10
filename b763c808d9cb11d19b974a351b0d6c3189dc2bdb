@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "325fb68a_d70b27b5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-10T10:33:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure there is a good encoding we could use, but if there is that might be nice. I do agree with Caitlin that it would be nicer to have something easier to maintain here. If no encoding is possible, maybe listing returning bytecodes in bytecode.h and some dchecks here to ensure we catch them all here?",
+      "parentUuid": "6472daac_56ce70b6",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8d6eb50_019794ac",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 2
