@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2641022e_e851bbe4",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "does this not need to overwrite _variant_proc_class to use the new class below?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd38a7e6_11573497",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "nit: Maybe return str(n) to avoid varying return types",
+      "range": {
+        "startLine": 269,
+        "startChar": 31,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82013ff_57a460a5",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "I assume this is dead code (or should be?). Maybe rather\nassert not self.variant_flags\n\nIf we already have some variant flags, we should also already have a variant, but we\u0027d overwrite the variant here.\nWe should maintain that there\u0027s only one variant of a test. Otherwise we\u0027d need the concept of sub-variants somehow.\n\nMaybe also assert that self.variant was not set?\n\nI assume the \"force update\" of prepare outcomes below is when we create a variant. E.g. the transition from None to some variant name. I assume there won\u0027t be a transition from one variant name to another variant name, right?",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88681eba_318874ce",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "Regarding order of variants: We (attempted to) order variants by slowest to fastest. This order should still be maintained if possible for maximum throughput. But after looking a bit more through the old code I got a head ache, seeing that we never maintained the order as it seems, due to the set operations everywhere.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bdc7dc_61fabe38",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "Lol, IC now that we have a quite significant bug in the old code (tracked now as https://crbug.com/v8/7262). The order of variants was never really deterministic based on the set representations, so we might skip some variants on some shards regularly (and run others twice). Unless I\u0027m getting it wrong. In your new code it\u0027s done before the variants split, which fixes the bug.\n\nBut the whole architecture might get a performance penalty in suites with very few very slow tests that also run several variants. Before, the different variants might have been distributed to different shards. Now all variants will end up in the same shard.\n\nNot sure if there\u0027s a good alternative to this in the current design, so just move forward - and if it becomes a problem I\u0027ll deal with the slow tests.",
+      "range": {
+        "startLine": 481,
+        "startChar": 8,
+        "endLine": 481,
+        "endChar": 53
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed95760_d9820713",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "Please add the docu in the CL where new classes and methods are added. E.g. here.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df45bb3_c0e79f22",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "So this rewires the variant procs on demand. But once this setup completes, it doesn\u0027t change right? Could this not be done once during setting up all the processors? E.g. by passing the suites to the constructor of the dispatcher?\n\nThis wiring also violates this property: self.next.previous \u003d\u003d self. Not sure if this property is ever needed for anything. If I got it right the wiring will look like this, right?\n\nPrev -- Dispatcher -- Next\n  \\  \\       |       /   /\n        VariantProc1\n    \\                  /\n        VariantProc2\n\n            etc",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e8fcd57_8f89f15c",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T10:37:52Z",
+      "side": 1,
+      "message": "Does this need to inherit TestProcProducer? Like that every test suite hooks in with a testproc.\n\nHow about letting VariantProcDispatcher inherit from TestProcProducer instead and maintaining a map of VariantGenerators or similar for each suite. But these things could be much simpler and just define the variants for a certain test, like the old generators (e.g. only the functionality that\u0027s actually overwritten per test suite).\n\nThen also the _next_test_iter map would exist only once in the dispatcher.",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
