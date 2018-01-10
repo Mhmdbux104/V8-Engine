@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c93ee413_e5fcad0d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-10T10:01:35Z",
+      "side": 1,
+      "message": "Can this TODO be removed?",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ed4e4d0_4d1af1bf",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -70,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "86cdbb6a_ff66254a",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-10T10:01:35Z",
+      "side": 1,
+      "message": "Happy new year ;)",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4732cc8c_5a857f68",
         "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
         "patchSetId": 4
@@ -81,6 +115,24 @@
       "writtenOn": "2018-01-10T09:35:33Z",
       "side": 1,
       "message": "Can you test the original behavior again once you restored it.",
+      "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7791bb70_d2ecdbe7",
+        "filename": "test/mjsunit/es6/collections-constructor-with-modified-protoype.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-10T10:01:35Z",
+      "side": 1,
+      "message": "AFAIK we can never get back to the initial prototype once it\u0027s been modified, if that\u0027s what you meant. Everything after the initial modification will be on the slow path.",
+      "parentUuid": "4732cc8c_5a857f68",
       "revId": "3d75e1e1850e402577c22d51d951714b30346e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
