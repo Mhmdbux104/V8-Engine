@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2309c64a_fe4634c4",
+        "filename": "src/libplatform/tracing/trace-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-10T19:06:28Z",
+      "side": 1,
+      "message": "What I actually meant is why do we need to receive timestamp and cpu_timetamp as arguments, instead of calling the new virtual methods directly from here...",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "dff3338ac97cf6c257a1f76f00d4252283fc87b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f3c633_2e0ff848",
+        "filename": "src/libplatform/tracing/trace-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-10T19:06:28Z",
+      "side": 1,
+      "message": "... and here?\n\nI guess your answer is that if you implement a subclass of the TracingController that directly calls these methods, you can avoid the virtual method calls?",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "dff3338ac97cf6c257a1f76f00d4252283fc87b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
