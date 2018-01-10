@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61501c56_ef6b2bbd",
+        "filename": "src/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3359,
+      "author": {
+        "id": 1236784
+      },
+      "writtenOn": "2018-01-10T21:20:33Z",
+      "side": 1,
+      "message": "Agreed -- possibly in a follow-up CL after removing the call from V8ScriptValueDeserializer?",
+      "parentUuid": "e0685bb8_e8e959a1",
+      "revId": "3dd108b06b6f0db16765cc2a7b5aabb1459fd8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e154bf50_dfa89c50",
         "filename": "src/value-serializer.cc",
         "patchSetId": 18
@@ -33,6 +51,24 @@
       "revId": "3dd108b06b6f0db16765cc2a7b5aabb1459fd8d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d179dc_53046093",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1236784
+      },
+      "writtenOn": "2018-01-10T21:20:33Z",
+      "side": 1,
+      "message": "Good call, done.",
+      "parentUuid": "e154bf50_dfa89c50",
+      "revId": "3dd108b06b6f0db16765cc2a7b5aabb1459fd8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
