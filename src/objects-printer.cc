@@ -1954,7 +1954,16 @@ extern void _v8_internal_Print_Code(void* object) {
     wasm_code->Print(isolate);
     return;
   }
-  isolate->FindCodeObject(reinterpret_cast<i::Address>(object))->Print();
+
+  v8::internal::OFStream os(stdout);
+  os << "\n";
+#ifdef ENABLE_DISASSEMBLER
+  if (v8::internal::FLAG_use_verbose_printer) {
+    v8::internal::Address address = reinterpret_cast<i::Address>(object);
+    reinterpret_cast<v8::internal::Code*>(isolate->FindCodeObject(address))
+        ->Disassemble(nullptr, os, address);
+  }
+#endif
 }
 
 extern void _v8_internal_Print_FeedbackMetadata(void* object) {
