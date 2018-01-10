@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e5dee74_927a64dc",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-01-10T11:28:20Z",
+      "side": 1,
+      "message": "This function does not do what you intend it to do. Currently, it will always return true because you have used a-\u003eid() for both begin and end. More importantly, Node::id() doesn\u0027t seem to be placement of the node in the schedule. As far as I can tell, it is assigned when the node is created in Graph::NewNodeUnchecked.\n\nEven if id was the place of the node in the block, you shouldn\u0027t need to swap begin and end, since the user should always be scheduled after the node (the only users of a node in the same block are, as far as I know, phi nodes).",
+      "revId": "992fe5e29eec10609f5ccec565d3e40e62a54b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512e3dce_1c7b5723",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-01-10T11:28:20Z",
+      "side": 1,
+      "message": "Do you really want to emit a kArchNop here?",
+      "revId": "992fe5e29eec10609f5ccec565d3e40e62a54b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
