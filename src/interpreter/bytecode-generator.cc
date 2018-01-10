@@ -2876,11 +2876,9 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
 void BytecodeGenerator::BuildSuspendPoint(int suspend_id) {
   RegisterList registers = register_allocator()->AllLiveRegisters();
 
-  // Save context, registers, and state. Then return.
+  // Save context, registers, and state. This bytecode then returns the value
+  // in the accumulator.
   builder()->SuspendGenerator(generator_object(), registers, suspend_id);
-
-  builder()->SetReturnPosition(kNoSourcePosition, info()->literal());
-  builder()->Return();  // Hard return (ignore any finally blocks).
 
   // Upon resume, we continue here.
   builder()->Bind(generator_jump_table_, suspend_id);

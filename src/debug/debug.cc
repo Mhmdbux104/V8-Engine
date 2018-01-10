@@ -1185,7 +1185,58 @@ bool Debug::GetPossibleBreakpoints(Handle<Script> script, int start_position,
 }
 
 void Debug::RecordGenerator(Handle<JSGeneratorObject> generator_object) {
-  if (last_step_action() <= StepOut) return;
+  if (last_step_action() == StepNone) {
+    return;
+  }
+
+  if (last_step_action() == StepOut) {
+    // TODO(leszeks): Unify this with PrepareStep. We can't call PrepareStep
+    // directly because this location is probably not the SuspendGenerator
+    // bytecode itself, but all the other stuff around a yield.
+
+    DebugScope scope(this);
+
+    DCHECK(thread_local_.fast_forward_to_return_);
+
+    // Clear stepping info since we're manually stepping out
+    ClearStepping();
+
+    thread_local_.last_step_action_ = StepIn;
+
+    int current_frame_count = CurrentFrameCount();
+
+    StackTraceFrameIterator frames_it(isolate_, break_frame_id());
+
+    // Skip the current frame, find the first frame we want to step out to
+    // and deoptimize every frame along the way.
+    bool in_current_frame = true;
+    for (; !frames_it.done(); frames_it.Advance()) {
+      // TODO(clemensh): Implement stepping out from JS to wasm.
+      if (frames_it.frame()->is_wasm()) continue;
+      JavaScriptFrame* frame = JavaScriptFrame::cast(frames_it.frame());
+      if (last_step_action() == StepIn) {
+        // Deoptimize frame to ensure calls are checked for step-in.
+        Deoptimizer::DeoptimizeFunction(frame->function());
+      }
+      HandleScope scope(isolate_);
+      std::vector<Handle<SharedFunctionInfo>> infos;
+      frame->GetFunctions(&infos);
+      for (; !infos.empty(); current_frame_count--) {
+        Handle<SharedFunctionInfo> info = infos.back();
+        infos.pop_back();
+        if (in_current_frame) {
+          // We want to skip out, so skip the current frame.
+          in_current_frame = false;
+          continue;
+        }
+        if (IsBlackboxed(info)) continue;
+        FloodWithOneShot(info);
+        thread_local_.target_frame_count_ = current_frame_count;
+        return;
+      }
+    }
+    return;
+  }
 
   if (last_step_action() == StepNext) {
     // Only consider this generator a step-next target if not stepping in.

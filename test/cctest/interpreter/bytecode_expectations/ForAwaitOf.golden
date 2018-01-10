@@ -16,7 +16,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 575
+bytecode array length: 572
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -70,7 +70,6 @@ bytecodes: [
                 B(Mov), R(10), R(22),
                 B(CallJSRuntime), U8(%async_function_await_uncaught), R(20), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(20), U8(0),
-  /*   57 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(20),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -99,7 +98,7 @@ bytecodes: [
                 B(Mov), R(3), R(0),
                 B(LdaZero),
                 B(Star), R(6),
-                B(JumpLoop), U8(111), I8(0),
+                B(JumpLoop), U8(110), I8(0),
                 B(Jump), U8(40),
                 B(Star), R(20),
                 B(Ldar), R(closure),
@@ -130,15 +129,15 @@ bytecodes: [
                 B(Star), R(18),
                 B(LdaZero),
                 B(TestEqualStrict), R(6), U8(18),
-                B(JumpIfTrue), U8(185),
+                B(JumpIfTrue), U8(183),
                 B(LdaNamedProperty), R(4), U8(12), U8(19),
                 B(Star), R(8),
                 B(TestUndetectable),
                 B(JumpIfFalse), U8(4),
-                B(Jump), U8(174),
+                B(Jump), U8(172),
                 B(LdaSmi), I8(1),
                 B(TestEqualStrict), R(6), U8(21),
-                B(JumpIfFalse), U8(95),
+                B(JumpIfFalse), U8(94),
                 B(Ldar), R(8),
                 B(TestTypeOf), U8(6),
                 B(JumpIfFalse), U8(4),
@@ -158,7 +157,6 @@ bytecodes: [
                 B(Mov), R(10), R(22),
                 B(CallJSRuntime), U8(%async_function_await_caught), R(20), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(20), U8(1),
-  /*   57 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(20),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -176,7 +174,7 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Ldar), R(19),
-                B(Jump), U8(74),
+                B(Jump), U8(73),
                 B(Mov), R(8), R(19),
                 B(Mov), R(4), R(20),
                 B(InvokeIntrinsic), U8(Runtime::k_Call), R(19), U8(2),
@@ -185,7 +183,6 @@ bytecodes: [
                 B(Mov), R(10), R(21),
                 B(CallJSRuntime), U8(%async_function_await_uncaught), R(19), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(19), U8(2),
-  /*   57 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(19),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -263,12 +260,12 @@ bytecodes: [
 ]
 constant pool: [
   Smi [89],
-  Smi [339],
-  Smi [405],
+  Smi [337],
+  Smi [402],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [40],
+  Smi [39],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -281,11 +278,11 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [46, 534, 542],
-  [49, 492, 494],
-  [55, 257, 265],
-  [58, 217, 219],
-  [325, 383, 385],
+  [46, 531, 539],
+  [49, 489, 491],
+  [55, 256, 264],
+  [58, 216, 218],
+  [324, 381, 383],
 ]
 
 ---
@@ -297,7 +294,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 604
+bytecode array length: 601
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -351,7 +348,6 @@ bytecodes: [
                 B(Mov), R(10), R(22),
                 B(CallJSRuntime), U8(%async_function_await_uncaught), R(20), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(20), U8(0),
-  /*   68 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(20),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -412,15 +408,15 @@ bytecodes: [
                 B(Star), R(18),
                 B(LdaZero),
                 B(TestEqualStrict), R(6), U8(18),
-                B(JumpIfTrue), U8(185),
+                B(JumpIfTrue), U8(183),
                 B(LdaNamedProperty), R(4), U8(12), U8(19),
                 B(Star), R(8),
                 B(TestUndetectable),
                 B(JumpIfFalse), U8(4),
-                B(Jump), U8(174),
+                B(Jump), U8(172),
                 B(LdaSmi), I8(1),
                 B(TestEqualStrict), R(6), U8(21),
-                B(JumpIfFalse), U8(95),
+                B(JumpIfFalse), U8(94),
                 B(Ldar), R(8),
                 B(TestTypeOf), U8(6),
                 B(JumpIfFalse), U8(4),
@@ -440,7 +436,6 @@ bytecodes: [
                 B(Mov), R(10), R(22),
                 B(CallJSRuntime), U8(%async_function_await_caught), R(20), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(20), U8(1),
-  /*   68 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(20),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -458,7 +453,7 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Ldar), R(19),
-                B(Jump), U8(74),
+                B(Jump), U8(73),
                 B(Mov), R(8), R(19),
                 B(Mov), R(4), R(20),
                 B(InvokeIntrinsic), U8(Runtime::k_Call), R(19), U8(2),
@@ -467,7 +462,6 @@ bytecodes: [
                 B(Mov), R(10), R(21),
                 B(CallJSRuntime), U8(%async_function_await_uncaught), R(19), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(19), U8(2),
-  /*   68 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(19),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -554,12 +548,12 @@ bytecodes: [
 ]
 constant pool: [
   Smi [89],
-  Smi [342],
-  Smi [408],
+  Smi [340],
+  Smi [405],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [40],
+  Smi [39],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -575,11 +569,11 @@ constant pool: [
   Smi [22],
 ]
 handlers: [
-  [46, 550, 558],
-  [49, 507, 509],
-  [55, 259, 267],
-  [58, 219, 221],
-  [328, 386, 388],
+  [46, 547, 555],
+  [49, 504, 506],
+  [55, 258, 266],
+  [58, 218, 220],
+  [327, 384, 386],
 ]
 
 ---
@@ -594,7 +588,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 593
+bytecode array length: 590
 bytecodes: [
                 B(Ldar), R(2),
                 B(JumpIfUndefined), U8(18),
@@ -648,7 +642,6 @@ bytecodes: [
                 B(Mov), R(10), R(22),
                 B(CallJSRuntime), U8(%async_function_await_uncaught), R(20), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(20), U8(0),
-  /*  114 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(20),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -685,7 +678,7 @@ bytecodes: [
   /*  103 S> */ B(Jump), U8(8),
                 B(LdaZero),
                 B(Star), R(6),
-                B(JumpLoop), U8(129), I8(0),
+                B(JumpLoop), U8(128), I8(0),
                 B(Jump), U8(40),
                 B(Star), R(20),
                 B(Ldar), R(closure),
@@ -716,15 +709,15 @@ bytecodes: [
                 B(Star), R(18),
                 B(LdaZero),
                 B(TestEqualStrict), R(6), U8(20),
-                B(JumpIfTrue), U8(185),
+                B(JumpIfTrue), U8(183),
                 B(LdaNamedProperty), R(4), U8(12), U8(21),
                 B(Star), R(8),
                 B(TestUndetectable),
                 B(JumpIfFalse), U8(4),
-                B(Jump), U8(174),
+                B(Jump), U8(172),
                 B(LdaSmi), I8(1),
                 B(TestEqualStrict), R(6), U8(23),
-                B(JumpIfFalse), U8(95),
+                B(JumpIfFalse), U8(94),
                 B(Ldar), R(8),
                 B(TestTypeOf), U8(6),
                 B(JumpIfFalse), U8(4),
@@ -744,7 +737,6 @@ bytecodes: [
                 B(Mov), R(10), R(22),
                 B(CallJSRuntime), U8(%async_function_await_caught), R(20), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(20), U8(1),
-  /*  114 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(20),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -762,7 +754,7 @@ bytecodes: [
                 B(LdaTheHole),
                 B(SetPendingMessage),
                 B(Ldar), R(19),
-                B(Jump), U8(74),
+                B(Jump), U8(73),
                 B(Mov), R(8), R(19),
                 B(Mov), R(4), R(20),
                 B(InvokeIntrinsic), U8(Runtime::k_Call), R(19), U8(2),
@@ -771,7 +763,6 @@ bytecodes: [
                 B(Mov), R(10), R(21),
                 B(CallJSRuntime), U8(%async_function_await_uncaught), R(19), U8(3),
                 B(SuspendGenerator), R(2), R(0), U8(19), U8(2),
-  /*  114 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(2), R(0), U8(19),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -849,12 +840,12 @@ bytecodes: [
 ]
 constant pool: [
   Smi [89],
-  Smi [357],
-  Smi [423],
+  Smi [355],
+  Smi [420],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [40],
+  Smi [39],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -867,11 +858,11 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [46, 552, 560],
-  [49, 510, 512],
-  [55, 275, 283],
-  [58, 235, 237],
-  [343, 401, 403],
+  [46, 549, 557],
+  [49, 507, 509],
+  [55, 274, 282],
+  [58, 234, 236],
+  [342, 399, 401],
 ]
 
 ---

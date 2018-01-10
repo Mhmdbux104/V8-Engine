@@ -3078,7 +3078,7 @@ IGNITION_HANDLER(Illegal, InterpreterAssembler) {
 //
 // Exports the register file and stores it into the generator.  Also stores the
 // current context, |suspend_id|, and the current bytecode offset (for debugging
-// purposes) into the generator.
+// purposes) into the generator. Then, returns the value in the accumulator.
 IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* generator_reg = BytecodeOperandReg(0);
 
@@ -3088,10 +3088,9 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* step_action_address = ExternalConstant(
       ExternalReference::debug_last_step_action_address(isolate()));
   Node* step_action = Load(MachineType::Int8(), step_action_address);
-  STATIC_ASSERT(StepIn > StepNext);
-  STATIC_ASSERT(LastStepAction == StepIn);
-  Node* step_next = Int32Constant(StepNext);
-  Branch(Int32LessThanOrEqual(step_next, step_action), &if_stepping, &ok);
+  STATIC_ASSERT(StepNone < 0);
+  Branch(Int32LessThanOrEqual(Int32Constant(0), step_action), &if_stepping,
+         &ok);
   BIND(&ok);
 
   Node* array =
@@ -3115,7 +3114,7 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* offset = SmiTag(BytecodeOffset());
   StoreObjectField(generator, JSGeneratorObject::kInputOrDebugPosOffset,
                    offset);
-  Dispatch();
+  Return(GetAccumulator());
 
   BIND(&if_stepping);
   {
