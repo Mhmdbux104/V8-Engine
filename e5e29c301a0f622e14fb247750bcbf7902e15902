@@ -223,6 +223,30 @@
       "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77610024_af530e71",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-10T14:52:19Z",
+      "side": 1,
+      "message": "How is the information useful for variants processors? I thought if it\u0027s filtered, it\u0027s just not there. Then after the variants processor we can filter again, and just not pass those tests further. Nor their results.\n\nThough the filter after the variants processor would probably need to return a dummy result back to the variants processor.\n\nIn any way, +1 to let this move forward. Maybe we can move the processors around later.",
+      "parentUuid": "029eff45_37bbbbc0",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "e5e29c301a0f622e14fb247750bcbf7902e15902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
