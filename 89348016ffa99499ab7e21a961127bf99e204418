@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9e9cf55_78cb62a6",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3069,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T09:49:26Z",
+      "side": 0,
+      "message": "nit: maybe keep this line",
+      "revId": "89348016ffa99499ab7e21a961127bf99e204418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
