@@ -2568,6 +2568,10 @@ Isolate::Isolate(bool enable_serializer)
 void Isolate::TearDown() {
   TRACE_ISOLATE(tear_down);
 
+  if (FLAG_stress_sampling_allocation_profiler) {
+    heap_profiler()->StopSamplingHeapProfiler();
+  }
+
   // Temporarily set this isolate as current so that various parts of
   // the isolate can access it in their destructors without having a
   // direct pointer. We don't use Enter/Exit here to avoid
@@ -3034,6 +3038,11 @@ bool Isolate::Init(StartupDeserializer* des) {
 
   if (!FLAG_inline_new) heap_.DisableInlineAllocation();
 
+  if (FLAG_stress_sampling_allocation_profiler) {
+    heap_profiler()->StartSamplingHeapProfiler(
+        1 << 15, 128, v8::HeapProfiler::SamplingFlags::kSamplingForceGC);
+  }
+
   return true;
 }
 
@@ -3066,7 +3075,6 @@ void Isolate::Enter() {
   entry_stack_ = item;
 
   SetIsolateThreadLocals(this, data);
-
   // In case it's the first time some thread enters the isolate.
   set_thread_id(data->thread_id());
 }
