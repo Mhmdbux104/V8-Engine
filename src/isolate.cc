@@ -2028,6 +2028,13 @@ bool PromiseHandlerCheck(Isolate* isolate, Handle<JSReceiver> handler,
   Handle<Symbol> key = isolate->factory()->promise_forwarding_handler_symbol();
   Handle<Object> forwarding_handler = JSReceiver::GetDataProperty(handler, key);
   if (forwarding_handler->IsUndefined(isolate)) {
+    if (handler->IsJSFunction()) {
+      // AsyncGeneratorAwaitRejectClosure is not a user defined reject handler.
+      Handle<Code> code(Handle<JSFunction>::cast(handler)->code());
+      if (*code == *BUILTIN_CODE(isolate, AsyncGeneratorAwaitRejectClosure)) {
+        return false;
+      }
+    }
     return true;
   }
 
