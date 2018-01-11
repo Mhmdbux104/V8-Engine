@@ -65,16 +65,25 @@ IGNORE_SOURCES = {
   ],
 }
 
-# Ignore by test case pattern. Map from bug->regexp.
+# Ignore by test case pattern. Map from config->bug->regexp. Config '' is used
+# to match all configurations. Otherwise use either a compiler configuration,
+# e.g. ignition or validate_asm or an architecture, e.g. x64 or ia32.
+# Bug is preferred to be a crbug.com/XYZ, but can be any short distinguishable
+# label.
 # Regular expressions are assumed to be compiled. We use regexp.search.
 IGNORE_TEST_CASES = {
+  'slow_path': {
+    'crbug.com/800651':
+        re.compile(r'async', re.S),
+  },
+  'slow_path_opt': {
+    'crbug.com/800651':
+        re.compile(r'async', re.S),
+  },
 }
 
-# Ignore by output pattern. Map from config->bug->regexp. Config '' is used
-# to match all configurations. Otherwise use either a compiler configuration,
-# e.g. fullcode or validate_asm or an architecture, e.g. x64 or ia32 or a
-# comma-separated combination, e.g. x64,fullcode, for more specific
-# suppressions.
+# Ignore by output pattern. Map from config->bug->regexp. See IGNORE_TEST_CASES
+# on how to specify config keys.
 # Bug is preferred to be a crbug.com/XYZ, but can be any short distinguishable
 # label.
 # Regular expressions are assumed to be compiled. We use regexp.search.
@@ -283,10 +292,11 @@ class V8Suppression(Suppression):
       # Search the whole test case if preamble can't be found. E.g. older
       # already minimized test cases might have dropped the delimiter line.
       content = testcase
-    for bug, exp in IGNORE_TEST_CASES.iteritems():
-      if exp.search(content):
-        return bug
-    return False
+    for key in ['', self.arch1, self.arch2, self.config1, self.config2]:
+      for bug, exp in IGNORE_TEST_CASES.get(key, {}).iteritems():
+        if exp.search(content):
+          return bug
+    return None
 
   def ignore_by_metadata(self, metadata):
     for bug, sources in IGNORE_SOURCES.iteritems():
@@ -307,16 +317,8 @@ class V8Suppression(Suppression):
         if exp.search(output):
           return bug
       return None
-    bug = check(IGNORE_OUTPUT.get('', {}))
-    if bug:
-      return bug
-    bug = check(IGNORE_OUTPUT.get(arch, {}))
-    if bug:
-      return bug
-    bug = check(IGNORE_OUTPUT.get(config, {}))
-    if bug:
-      return bug
-    bug = check(IGNORE_OUTPUT.get('%s,%s' % (arch, config), {}))
-    if bug:
-      return bug
+    for key in ['', arch, config]:
+      bug = check(IGNORE_OUTPUT.get(key, {}))
+      if bug:
+        return bug
     return None
