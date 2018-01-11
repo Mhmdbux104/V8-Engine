@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7622d57a_0e4522d2",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-11T09:59:53Z",
+      "side": 1,
+      "message": "Could you please use named local constants to improve readability?",
+      "range": {
+        "startLine": 3043,
+        "startChar": 8,
+        "endLine": 3043,
+        "endChar": 15
+      },
+      "revId": "545f97aba5b082c6656ac110c48479905dc3b8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
