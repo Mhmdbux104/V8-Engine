@@ -123,6 +123,24 @@
       "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6ca0a3_d1424df9",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-11T00:18:57Z",
+      "side": 0,
+      "message": "This sounds like behaviour that makes sense for yield, but I’m not sure about await — because after the first await in an async function, the outer code is not user JS anyways. Do we do something special there for StepOut in async functions?",
+      "parentUuid": "7f9d6f6d_79de90b5",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
