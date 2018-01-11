@@ -105,6 +105,24 @@
       "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9d6f6d_79de90b5",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-01-11T00:13:51Z",
+      "side": 0,
+      "message": "As I mentioned we need this position for StepOut. When debugger is executing StepOut it flood all return positions of function with breakpoints, resume execution and on break makes one more step. So SuspendGenerator should have position and this debugger should think about this bytecode as about return bytecode.",
+      "parentUuid": "fba3f481_2ff06fb2",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
