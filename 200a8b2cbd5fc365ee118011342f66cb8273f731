@@ -22,6 +22,30 @@
       "revId": "200a8b2cbd5fc365ee118011342f66cb8273f731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6d278e_9c3c3d0e",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-11T15:08:32Z",
+      "side": 1,
+      "message": "Hmm, wouldn\u0027t that StackCheck twice if passed a real JS function?\n\nAnother option would be to add the stack check for all TFJ builtins in the TF_BUILTIN macro.",
+      "parentUuid": "8cea4ed9_c6a600ae",
+      "range": {
+        "startLine": 1673,
+        "startChar": 21,
+        "endLine": 1673,
+        "endChar": 37
+      },
+      "revId": "200a8b2cbd5fc365ee118011342f66cb8273f731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
