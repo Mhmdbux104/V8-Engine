@@ -222,6 +222,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
                         " simulator.",
                         default=False, action="store_true",
                         dest="dont_skip_simulator_slow_tests")
+      parser.add_option("--stress-sampling", default=False, action="store_true",
+                        help="Enables --stress-sampling-allocation-profiler "
+                             "flag for all tests")
       parser.add_option("--swarming",
                         help="Indicates running test driver on swarming.",
                         default=False, action="store_true")
@@ -312,6 +315,10 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       if options.variants == "infra_staging":
         options.variants = "exhaustive"
         options.infra_staging = True
+
+      if options.variants == "stress_sampling":
+        options.variants = "exhaustive"
+        options.stress_sampling = True
 
       # Resolve variant aliases and dedupe.
       # TODO(machenbach): Don't mutate global variable. Rather pass mutated
@@ -478,6 +485,12 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         s.tests = self._shard_tests(s.tests, options)
 
         for t in s.tests:
+          if options.stress_sampling:
+            flag = '--stress-sampling-allocation-profiler'
+            # variant_flags can be shared among several tests, so do not add
+            # the flag twice
+            if flag not in t.variant_flags:
+              t.variant_flags.append(flag)
           t.cmd = t.get_command(ctx)
 
         num_tests += len(s.tests)
