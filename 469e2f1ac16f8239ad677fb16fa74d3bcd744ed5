@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2adc175_63a4f414",
+        "filename": "tools/testrunner/gc_fuzzer_multi.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T10:34:26Z",
+      "side": 1,
+      "message": "If I inherit I would have to ignore parts of options and features that I\u0027m not using here.\nI think it would be better to move some common code to the base runner (like creating context and loading tests) and reuse it not only here and in the gc fuzzer but also in the standard runner and deopt fuzzer. I can do it in a separate CL.",
+      "parentUuid": "35dd8de0_8f49ef90",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee869864_fadaaca6",
         "filename": "tools/testrunner/testrunner.isolate",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3841a447_9d41d85f",
+        "filename": "tools/testrunner/testrunner.isolate",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T10:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee869864_fadaaca6",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faeacba8_0fe0f9bf",
         "filename": "tools/testrunner/trycatch_loader.js",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a8e86a_162db570",
+        "filename": "tools/testrunner/trycatch_loader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T10:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faeacba8_0fe0f9bf",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
