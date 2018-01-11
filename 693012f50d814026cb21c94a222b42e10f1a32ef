@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df67c562_7a7e2f56",
+        "filename": "infra/testing/tryserver.v8.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T14:48:05Z",
+      "side": 1,
+      "message": "Is it possible to run cctests with this flag? If not, you could only use mjsunit here. And maybe webkit separately.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "693012f50d814026cb21c94a222b42e10f1a32ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e194deb_acc8fe97",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T14:48:05Z",
+      "side": 1,
+      "message": "nit: please update this comment and maybe move this variant up, side-by-side with other stress... variants.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "693012f50d814026cb21c94a222b42e10f1a32ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
