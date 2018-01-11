@@ -1,0 +1,69 @@
+Test for break on uncaught exception in async function
+Run async function with uncaught exception..
+{
+    method : Debugger.paused
+    params : {
+        callFrames : [
+            [0] : {
+                callFrameId : <callFrameId>
+                functionLocation : {
+                    columnNumber : 26
+                    lineNumber : 1
+                    scriptId : <scriptId>
+                }
+                functionName : thrower
+                location : {
+                    columnNumber : 6
+                    lineNumber : 3
+                    scriptId : <scriptId>
+                }
+                scopeChain : [
+                    [0] : {
+                        endLocation : {
+                            columnNumber : 5
+                            lineNumber : 4
+                            scriptId : <scriptId>
+                        }
+                        name : thrower
+                        object : {
+                            className : Object
+                            description : Object
+                            objectId : <objectId>
+                            type : object
+                        }
+                        startLocation : {
+                            columnNumber : 26
+                            lineNumber : 1
+                            scriptId : <scriptId>
+                        }
+                        type : local
+                    }
+                    [1] : {
+                        object : {
+                            className : global
+                            description : global
+                            objectId : <objectId>
+                            type : object
+                        }
+                        type : global
+                    }
+                ]
+                this : {
+                    className : global
+                    description : global
+                    objectId : <objectId>
+                    type : object
+                }
+                url : 
+            }
+        ]
+        data : {
+            type : string
+            uncaught : true
+            value : !
+        }
+        hitBreakpoints : [
+        ]
+        reason : promiseRejection
+    }
+}
