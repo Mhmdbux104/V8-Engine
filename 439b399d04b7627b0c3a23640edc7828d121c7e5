@@ -69,6 +69,24 @@
       "revId": "439b399d04b7627b0c3a23640edc7828d121c7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1189204_cccbb293",
+        "filename": "src/elements.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-11T03:19:25Z",
+      "side": 1,
+      "message": "I should note, this is still 7-8% slower than using zone allocation (PS7): https://gist.github.com/peterwmwong/587eed4480c9261d75eafe1f1e8f5636",
+      "parentUuid": "9db1b504_ec1ceda9",
+      "revId": "439b399d04b7627b0c3a23640edc7828d121c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
