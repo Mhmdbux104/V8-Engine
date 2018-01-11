@@ -100,11 +100,11 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
          Function::New(support->GetContext(), &InstantiateCallback,
                        Undefined(isolate)));
 
-  ASSIGN(Promise, result,
+  ASSIGN(v8::Object, result,
          promise->Then(support->GetContext(), instantiate_impl));
 
   // Wait for the promise to resolve.
-  while (result->State() == Promise::kPending) {
+  while (Local<Promise>::Cast(result)->State() == Promise::kPending) {
     support->PumpMessageLoop(platform::MessageLoopBehavior::kWaitForWork);
     isolate->RunMicrotasks();
   }

@@ -3907,11 +3907,11 @@ class V8_EXPORT Promise : public Object {
    * an argument. If the promise is already resolved/rejected, the handler is
    * invoked at the end of turn.
    */
-  V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Catch(Local<Context> context,
-                                                  Local<Function> handler);
-
-  V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Then(Local<Context> context,
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Catch(Local<Context> context,
                                                  Local<Function> handler);
+
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Then(Local<Context> context,
+                                                Local<Function> handler);
 
   /**
    * Returns true if the promise has at least one derived promise, and

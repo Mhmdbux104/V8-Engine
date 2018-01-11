@@ -7402,32 +7402,30 @@ void Promise::Resolver::Reject(Local<Value> value) {
   USE(Reject(context, value));
 }
 
-
-MaybeLocal<Promise> Promise::Catch(Local<Context> context,
-                                   Local<Function> handler) {
-  PREPARE_FOR_EXECUTION(context, Promise, Catch, Promise);
+MaybeLocal<Object> Promise::Catch(Local<Context> context,
+                                  Local<Function> handler) {
+  PREPARE_FOR_EXECUTION(context, Promise, Catch, Object);
   auto self = Utils::OpenHandle(this);
   i::Handle<i::Object> argv[] = { Utils::OpenHandle(*handler) };
   i::Handle<i::Object> result;
   has_pending_exception = !i::Execution::Call(isolate, isolate->promise_catch(),
                                               self, arraysize(argv), argv)
                                .ToHandle(&result);
-  RETURN_ON_FAILED_EXECUTION(Promise);
-  RETURN_ESCAPED(Local<Promise>::Cast(Utils::ToLocal(result)));
+  RETURN_ON_FAILED_EXECUTION(Object);
+  RETURN_ESCAPED(Local<Object>::Cast(Utils::ToLocal(result)));
 }
 
-
-MaybeLocal<Promise> Promise::Then(Local<Context> context,
-                                  Local<Function> handler) {
-  PREPARE_FOR_EXECUTION(context, Promise, Then, Promise);
+MaybeLocal<Object> Promise::Then(Local<Context> context,
+                                 Local<Function> handler) {
+  PREPARE_FOR_EXECUTION(context, Promise, Then, Object);
   auto self = Utils::OpenHandle(this);
   i::Handle<i::Object> argv[] = { Utils::OpenHandle(*handler) };
   i::Handle<i::Object> result;
   has_pending_exception = !i::Execution::Call(isolate, isolate->promise_then(),
                                               self, arraysize(argv), argv)
                                .ToHandle(&result);
-  RETURN_ON_FAILED_EXECUTION(Promise);
-  RETURN_ESCAPED(Local<Promise>::Cast(Utils::ToLocal(result)));
+  RETURN_ON_FAILED_EXECUTION(Object);
+  RETURN_ESCAPED(Local<Object>::Cast(Utils::ToLocal(result)));
 }
 
 

@@ -432,7 +432,7 @@ void WebAssemblyInstantiateStreaming(
   Local<Value> data = args[1];
   ASSIGN(Function, instantiate_impl,
          Function::New(context, WebAssemblyInstantiateToPairCallback, data));
-  ASSIGN(Promise, result, module_promise->Then(context, instantiate_impl));
+  ASSIGN(Object, result, module_promise->Then(context, instantiate_impl));
   args.GetReturnValue().Set(result);
 }
 
@@ -487,7 +487,7 @@ void WebAssemblyInstantiate(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Local<Value> data = args[1];
   ASSIGN(Function, instantiate_impl,
          Function::New(context, instantiator, data));
-  ASSIGN(Promise, result, module_promise->Then(context, instantiate_impl));
+  ASSIGN(Object, result, module_promise->Then(context, instantiate_impl));
   args.GetReturnValue().Set(result);
 }
 
