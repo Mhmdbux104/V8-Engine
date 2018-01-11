@@ -35,9 +35,13 @@ assertEquals(Object.assign.length, 2);
   var b = { bProp: 1 };
   var aSymbol = Symbol("aSymbol");
   b[aSymbol] = 2;
+  var cSymbol = Symbol("cSymbol");
+  b[cSymbol] = 3;
+  Object.defineProperty(b, cSymbol, {enumerable: false});
   Object.assign(a, b);
   assertEquals(1, a.bProp);
   assertEquals(2, a[aSymbol]);
+  assertEquals(undefined, a[cSymbol]);
 })();
 
 // Dies if target is null or undefined
@@ -153,6 +157,17 @@ assertSame(Object.assign(o, {}), o);
   var target = {set k1(v) {
     Object.defineProperty(source, "k2", {value: 20, enumerable: true});
   }};
+  var source = {k1:10};
+  Object.defineProperty(source, "k2",
+      {value: 20, enumerable: false, configurable: true});
+  Object.assign(target, source);
+  assertEquals(20, target.k2);
+
+  target = {};
+  Object.defineProperty(target, 'k1',
+      {set: function(v) {
+              Object.defineProperty(source, "k2", {value: 20, enumerable: true});
+            }, enumerable: false});
   var source = {k1:10};
   Object.defineProperty(source, "k2",
       {value: 20, enumerable: false, configurable: true});

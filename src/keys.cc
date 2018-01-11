@@ -380,6 +380,9 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
       return keys;
     }
     if (isolate_->has_pending_exception()) return MaybeHandle<FixedArray>();
+  } else if (filter_ == SKIP_STRINGS && receiver_->map()->has_bit_field4() &&
+             !receiver_->map()->may_have_own_symbols()) {
+    return isolate_->factory()->empty_fixed_array();
   }
 
   return GetKeysSlow(keys_conversion);
@@ -679,6 +682,8 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
       if (first_symbol != -1) {
         CollectOwnPropertyNamesInternal<false>(object, this, descs,
                                                first_symbol, limit);
+      } else if (object->map()->instance_type() == JS_OBJECT_TYPE) {
+        object->map()->set_may_have_own_symbols(false);
       }
     } else if (object->IsJSGlobalObject()) {
       GlobalDictionary::CollectKeysTo(

@@ -612,6 +612,56 @@ RUNTIME_FUNCTION(Runtime_HasProperty) {
   return isolate->heap()->ToBoolean(maybe.FromJust());
 }
 
+RUNTIME_FUNCTION(Runtime_MayHaveOwnSymbols) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+
+  Handle<JSObject> js_object = Handle<JSObject>::cast(object);
+  if (!js_object->map()->has_bit_field4()) {
+    return isolate->heap()->ToBoolean(true);
+  }
+  return isolate->heap()->ToBoolean(js_object->map()->may_have_own_symbols());
+}
+
+RUNTIME_FUNCTION(Runtime_MayHavePropertySetters) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+
+  Handle<JSObject> js_object = Handle<JSObject>::cast(object);
+  if (js_object->map()->has_bit_field4() &&
+      !js_object->map()->may_have_property_setters()) {
+    return isolate->heap()->ToBoolean(false);
+  }
+
+  Handle<JSReceiver> receiver;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
+                                     Object::ToObject(isolate, object));
+
+  Handle<FixedArray> keys;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, keys,
+      KeyAccumulator::GetKeys(receiver, KeyCollectionMode::kOwnOnly,
+                              ALL_PROPERTIES,
+                              GetKeysConversion::kConvertToString));
+
+  for (int i = 0; i < keys->length(); ++i) {
+    Handle<Name> key = Handle<Name>::cast(FixedArray::get(*keys, i, isolate));
+    PropertyDescriptor descriptor;
+    Maybe<bool> did_get_descriptor = JSReceiver::GetOwnPropertyDescriptor(
+        isolate, receiver, key, &descriptor);
+    MAYBE_RETURN(did_get_descriptor, isolate->heap()->exception());
+
+    if (!did_get_descriptor.FromJust()) continue;
+    if (descriptor.has_set()) {
+      return isolate->heap()->ToBoolean(true);
+    }
+  }
+
+  js_object->map()->set_may_have_property_setters(false);
+  return isolate->heap()->ToBoolean(false);
+}
 
 RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
   HandleScope scope(isolate);

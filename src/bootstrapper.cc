@@ -1421,8 +1421,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     JSObject::AddProperty(global_object, object_name, object_function,
                           DONT_ENUM);
 
-    SimpleInstallFunction(object_function, factory->assign_string(),
-                          Builtins::kObjectAssign, 2, false);
     SimpleInstallFunction(object_function, "getOwnPropertyDescriptor",
                           Builtins::kObjectGetOwnPropertyDescriptor, 2, false);
     SimpleInstallFunction(object_function,

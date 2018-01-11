@@ -27,6 +27,49 @@ DEFINE_METHOD(
   }
 );
 
+DEFINE_METHOD(
+  GlobalObject,
+  // ES6 19.1.2.1 Object.assign
+  assign(target, sources) {
+    "use strict";
+    var to = TO_OBJECT(target);
+    var argsLen = arguments.length;
+    if (argsLen < 2) return to;
+
+    var has_setter = %MayHavePropertySetters(to);
+    for (var i = 1; i < argsLen; ++i) {
+      var nextSource = arguments[i];
+      if (IS_NULL_OR_UNDEFINED(nextSource)) {
+        continue;
+      }
+
+      var from = TO_OBJECT(nextSource);
+      var keys = has_setter ? %GetOwnPropertyKeys(from, 0) : Object.keys(from);
+      for (var j = 0; j < keys.length; ++j) {
+        var key = keys[j];
+        if (has_setter && !from.propertyIsEnumerable(key)) {
+          continue;
+        }
+        var propValue = from[key];
+        to[key] = propValue;
+      }
+
+      if (!has_setter && %MayHaveOwnSymbols(from)) {
+        var syms = Object.getOwnPropertySymbols(from);
+
+        for (var j = 0; j < syms.length; ++j) {
+          var sym = syms[j];
+          if(from.propertyIsEnumerable(sym)) {
+            var propValue = from[sym];
+            to[sym] = propValue;
+          }
+        }
+      }
+    }
+    return to;
+  }
+);
+
 // ES6 7.3.9
 function GetMethod(obj, p) {
   var func = obj[p];

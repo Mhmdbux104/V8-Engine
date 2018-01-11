@@ -9068,6 +9068,12 @@ Handle<Map> Map::RawCopy(Handle<Map> map, int instance_size,
     new_bit_field3 = IsUnstable::update(new_bit_field3, false);
   }
   result->set_bit_field3(new_bit_field3);
+  if (map->has_bit_field4()) {
+    int new_bit_field4 = map->bit_field4();
+    new_bit_field4 = MayHaveOwnSymbols::update(new_bit_field4, true);
+    new_bit_field4 = MayHavePropertySetters::update(new_bit_field4, true);
+    result->set_bit_field4(new_bit_field4);
+  }
   return result;
 }
 

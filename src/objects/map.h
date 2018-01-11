@@ -226,6 +226,11 @@ class Map : public HeapObject {
   inline uint32_t bit_field3() const;
   inline void set_bit_field3(uint32_t bits);
 
+  // Bit field 4 is only valid on systems with 64bit pointer types.
+  inline bool has_bit_field4() const { return kPointerSize != kUInt32Size; }
+  inline uint32_t bit_field4() const;
+  inline void set_bit_field4(uint32_t bits);
+
   class EnumLengthBits : public BitField<int, 0, kDescriptorIndexBitCount> {
   };  // NOLINT
   class NumberOfOwnDescriptorsBits
@@ -241,6 +246,9 @@ class Map : public HeapObject {
   class ImmutablePrototype : public BitField<bool, 26, 1> {};
   class NewTargetIsBase : public BitField<bool, 27, 1> {};
   class MayHaveInterestingSymbols : public BitField<bool, 28, 1> {};
+
+  class MayHaveOwnSymbols : public BitField<bool, 0, 1> {};
+  class MayHavePropertySetters : public BitField<bool, 1, 1> {};
 
   // Keep this bit field at the very end for better code in
   // Builtins::kJSConstructStubGeneric stub.
@@ -320,6 +328,10 @@ class Map : public HeapObject {
   // An "interesting symbol" is one for which Name::IsInterestingSymbol()
   // returns true, i.e. a well-known symbol like @@toStringTag.
   DECL_BOOLEAN_ACCESSORS(may_have_interesting_symbols)
+
+  DECL_BOOLEAN_ACCESSORS(may_have_own_symbols)
+
+  DECL_BOOLEAN_ACCESSORS(may_have_property_setters)
 
   DECL_BOOLEAN_ACCESSORS(has_prototype_slot)
 

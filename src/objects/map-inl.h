@@ -567,6 +567,22 @@ bool Map::may_have_interesting_symbols() const {
   return MayHaveInterestingSymbols::decode(bit_field3());
 }
 
+void Map::set_may_have_own_symbols(bool value) {
+  set_bit_field4(MayHaveOwnSymbols::update(bit_field4(), value));
+}
+
+bool Map::may_have_own_symbols() const {
+  return MayHaveOwnSymbols::decode(bit_field4());
+}
+
+void Map::set_may_have_property_setters(bool value) {
+  set_bit_field4(MayHavePropertySetters::update(bit_field4(), value));
+}
+
+bool Map::may_have_property_setters() const {
+  return MayHavePropertySetters::decode(bit_field4());
+}
+
 void Map::set_construction_counter(int value) {
   set_bit_field3(ConstructionCounter::update(bit_field3(), value));
 }
@@ -703,14 +719,25 @@ void Map::InitializeDescriptors(DescriptorArray* descriptors,
 }
 
 void Map::set_bit_field3(uint32_t bits) {
-  if (kInt32Size != kPointerSize) {
-    WRITE_UINT32_FIELD(this, kBitField3Offset + kInt32Size, 0);
-  }
   WRITE_UINT32_FIELD(this, kBitField3Offset, bits);
 }
 
 uint32_t Map::bit_field3() const {
   return READ_UINT32_FIELD(this, kBitField3Offset);
+}
+
+void Map::set_bit_field4(uint32_t bits) {
+  if (has_bit_field4()) {
+    WRITE_UINT32_FIELD(this, k64BitArchPaddingOffset, bits);
+  }
+}
+
+uint32_t Map::bit_field4() const {
+  if (has_bit_field4()) {
+    return READ_UINT32_FIELD(this, k64BitArchPaddingOffset);
+  } else {
+    return 0;
+  }
 }
 
 LayoutDescriptor* Map::GetLayoutDescriptor() const {

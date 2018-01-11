@@ -711,7 +711,6 @@ namespace internal {
   TFJ(ObjectConstructor, SharedFunctionInfo::kDontAdaptArgumentsSentinel)      \
   TFJ(ObjectConstructor_ConstructStub,                                         \
       SharedFunctionInfo::kDontAdaptArgumentsSentinel)                         \
-  CPP(ObjectAssign)                                                            \
   /* ES #sec-object.create */                                                  \
   TFJ(ObjectCreate, SharedFunctionInfo::kDontAdaptArgumentsSentinel)           \
   CPP(ObjectDefineGetter)                                                      \

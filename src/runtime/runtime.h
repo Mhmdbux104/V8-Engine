@@ -400,6 +400,8 @@ namespace internal {
   F(DeleteProperty, 3, 1)                                       \
   F(ShrinkPropertyDictionary, 1, 1)                             \
   F(HasProperty, 2, 1)                                          \
+  F(MayHaveOwnSymbols, 1, 1)                                    \
+  F(MayHavePropertySetters, 1, 1)                               \
   F(GetOwnPropertyKeys, 2, 1)                                   \
   F(GetInterceptorInfo, 1, 1)                                   \
   F(ToFastProperties, 1, 1)                                     \

@@ -2413,6 +2413,12 @@ AllocationResult Heap::AllocatePartialMap(InstanceType instance_type,
   map->set_bit_field3(bit_field3);
   map->set_weak_cell_cache(Smi::kZero);
   map->set_elements_kind(TERMINAL_FAST_ELEMENTS_KIND);
+
+  if (map->has_bit_field4()) {
+    int bit_field4 = Map::MayHaveOwnSymbols::encode(true) |
+                     Map::MayHavePropertySetters::encode(true);
+    map->set_bit_field4(bit_field4);
+  }
   return map;
 }
 
@@ -2464,6 +2470,12 @@ AllocationResult Heap::AllocateMap(InstanceType instance_type,
   map->set_bit_field3(bit_field3);
   map->set_elements_kind(elements_kind);
   map->set_new_target_is_base(true);
+
+  if (map->has_bit_field4()) {
+    int bit_field4 = Map::MayHaveOwnSymbols::encode(true) |
+                     Map::MayHavePropertySetters::encode(true);
+    map->set_bit_field4(bit_field4);
+  }
 
   return map;
 }

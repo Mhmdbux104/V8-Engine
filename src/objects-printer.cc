@@ -596,6 +596,10 @@ void Map::MapPrint(std::ostream& os) {  // NOLINT
   if (has_named_interceptor()) os << "\n - named_interceptor";
   if (has_indexed_interceptor()) os << "\n - indexed_interceptor";
   if (may_have_interesting_symbols()) os << "\n - may_have_interesting_symbols";
+  if (has_bit_field4() && may_have_own_symbols())
+    os << "\n - may_have_own_symbols";
+  if (has_bit_field4() && may_have_property_setters())
+    os << "\n - may_have_property_setters";
   if (is_undetectable()) os << "\n - undetectable";
   if (is_callable()) os << "\n - callable";
   if (is_constructor()) os << "\n - constructor";
