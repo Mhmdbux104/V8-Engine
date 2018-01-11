@@ -545,9 +545,8 @@ void DumpParticipatingSource(CompilationInfo* info, Isolate* isolate) {
 
 // Print the code after compiling it.
 void PrintCode(Handle<Code> code, CompilationInfo* info) {
-  Isolate* isolate = code->GetIsolate();
   if (FLAG_print_opt_source && info->IsOptimizing()) {
-    DumpParticipatingSource(info, isolate);
+    DumpParticipatingSource(info, code->GetIsolate());
   }
 
 #ifdef ENABLE_DISASSEMBLER
@@ -2205,6 +2204,8 @@ Handle<Code> PipelineImpl::FinalizeCode() {
   Run<FinalizeCodePhase>();
 
   Handle<Code> code = data->code();
+  if (code.is_null()) return code;
+
   if (data->profiler_data()) {
 #if ENABLE_DISASSEMBLER
     std::ostringstream os;
