@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d059434d_06be2952",
+        "filename": "tools/turbolizer/graph-view.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-01-11T09:20:31Z",
+      "side": 1,
+      "message": "Please add back the missing ;",
+      "revId": "dbc99ce03d808991cf08a8c0340e8ba17b82df64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de18375_c96567b7",
+        "filename": "tools/turbolizer/turbo-visualizer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-01-11T09:20:31Z",
+      "side": 1,
+      "message": "Please create a constant for this and a comment associating it with the CSS equivalent",
+      "revId": "dbc99ce03d808991cf08a8c0340e8ba17b82df64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56103615_f9c3b715",
+        "filename": "tools/turbolizer/turbo-visualizer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-01-11T09:20:31Z",
+      "side": 1,
+      "message": "Could you perhaps unify the naming of sep_right/left_sep?",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 18
+      },
+      "revId": "dbc99ce03d808991cf08a8c0340e8ba17b82df64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
