@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f0808e_7c8ac8ed",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-11T19:48:50Z",
+      "side": 1,
+      "message": "This seems brittle to me. What do you think about using SetForwardingHandlerIfTrue in builtins-async-gen to set this symbol to true? This is similar to how we handle Promise.all and Promise.race, right?",
+      "revId": "bb69955f91adc13aa8b5e3b07c975b227e548052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
