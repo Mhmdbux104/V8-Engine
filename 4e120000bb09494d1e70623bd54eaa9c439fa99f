@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e15992e_19fc685e",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-11T15:31:12Z",
+      "side": 1,
+      "message": "The only user of the counters is the v8 StatisticsExtension. If we are sure nobody uses them we can remove the counters and also the dance of merging back virtual instance types to regular ones.",
+      "range": {
+        "startLine": 176,
+        "startChar": 18,
+        "endLine": 176,
+        "endChar": 39
+      },
+      "revId": "4e120000bb09494d1e70623bd54eaa9c439fa99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
