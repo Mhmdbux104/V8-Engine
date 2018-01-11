@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35dd8de0_8f49ef90",
+        "filename": "tools/testrunner/gc_fuzzer_multi.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T08:26:43Z",
+      "side": 1,
+      "message": "Could this not subclass from the normal gc fuzzer to inherit parts of the functionality?",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee869864_fadaaca6",
+        "filename": "tools/testrunner/testrunner.isolate",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T08:26:43Z",
+      "side": 1,
+      "message": "It\u0027s currently named gc_fuzzer_multi.py\n\nCould you fix just that first, then I can play with some trybots.",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faeacba8_0fe0f9bf",
+        "filename": "tools/testrunner/trycatch_loader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T08:26:43Z",
+      "side": 1,
+      "message": "nit: Please add docu.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "469e2f1ac16f8239ad677fb16fa74d3bcd744ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
