@@ -324,9 +324,8 @@ Node* ConstructorBuiltinsAssembler::EmitCreateRegExpLiteral(
   {
     Node* boilerplate = literal_site;
     CSA_ASSERT(this, IsJSRegExp(boilerplate));
-    int size = JSRegExp::kSize + JSRegExp::kInObjectFieldCount * kPointerSize;
-    Node* copy = Allocate(size);
-    for (int offset = 0; offset < size; offset += kPointerSize) {
+    Node* copy = Allocate(JSRegExp::kSize);
+    for (int offset = 0; offset < JSRegExp::kSize; offset += kPointerSize) {
       Node* value = LoadObjectField(boilerplate, offset);
       StoreObjectFieldNoWriteBarrier(copy, offset, value);
     }

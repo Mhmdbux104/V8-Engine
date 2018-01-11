@@ -88,10 +88,7 @@ Node* RegExpBuiltinsAssembler::AllocateRegExpResult(Node* context, Node* length,
 }
 
 Node* RegExpBuiltinsAssembler::FastLoadLastIndex(Node* regexp) {
-  // Load the in-object field.
-  static const int field_offset =
-      JSRegExp::kSize + JSRegExp::kLastIndexFieldIndex * kPointerSize;
-  return LoadObjectField(regexp, field_offset);
+  return LoadObjectField(regexp, JSRegExp::kLastIndexOffset);
 }
 
 Node* RegExpBuiltinsAssembler::SlowLoadLastIndex(Node* context, Node* regexp) {
@@ -108,10 +105,7 @@ Node* RegExpBuiltinsAssembler::LoadLastIndex(Node* context, Node* regexp,
 // The fast-path of StoreLastIndex when regexp is guaranteed to be an unmodified
 // JSRegExp instance.
 void RegExpBuiltinsAssembler::FastStoreLastIndex(Node* regexp, Node* value) {
-  // Store the in-object field.
-  static const int field_offset =
-      JSRegExp::kSize + JSRegExp::kLastIndexFieldIndex * kPointerSize;
-  StoreObjectField(regexp, field_offset, value);
+  StoreObjectField(regexp, JSRegExp::kLastIndexOffset, value);
 }
 
 void RegExpBuiltinsAssembler::SlowStoreLastIndex(Node* context, Node* regexp,

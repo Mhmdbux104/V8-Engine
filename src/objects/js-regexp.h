@@ -92,8 +92,8 @@ class JSRegExp : public JSObject {
   static const int kDataOffset = JSObject::kHeaderSize;
   static const int kSourceOffset = kDataOffset + kPointerSize;
   static const int kFlagsOffset = kSourceOffset + kPointerSize;
-  static const int kSize = kFlagsOffset + kPointerSize;
-  static const int kLastIndexOffset = kSize;  // In-object field.
+  static const int kLastIndexOffset = kFlagsOffset + kPointerSize;
+  static const int kSize = kLastIndexOffset + kPointerSize;
 
   // Indices in the data array.
   static const int kTagIndex = 0;
@@ -125,10 +125,6 @@ class JSRegExp : public JSObject {
   static const int kIrregexpCaptureNameMapIndex = kDataIndex + 4;
 
   static const int kIrregexpDataSize = kIrregexpCaptureNameMapIndex + 1;
-
-  // In-object fields.
-  static const int kLastIndexFieldIndex = 0;
-  static const int kInObjectFieldCount = 1;
 
   // The uninitialized value for a regexp code object.
   static const int kUninitializedValue = -1;

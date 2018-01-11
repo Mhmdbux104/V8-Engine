@@ -33,6 +33,7 @@ class JavaScriptFrame;
   V(function_name, FunctionName)                                    \
   V(function_length, FunctionLength)                                \
   V(function_prototype, FunctionPrototype)                          \
+  V(regexp_lastIndex, RegExpLastIndex)                              \
   V(script_column_offset, ScriptColumnOffset)                       \
   V(script_compilation_type, ScriptCompilationType)                 \
   V(script_context_data, ScriptContextData)                         \
@@ -53,7 +54,8 @@ class JavaScriptFrame;
   V(ErrorStackSetter)           \
   V(FunctionPrototypeSetter)    \
   V(ModuleNamespaceEntrySetter) \
-  V(ReconfigureToDataProperty)
+  V(ReconfigureToDataProperty)  \
+  V(RegExpLastIndexSetter)
 
 // Accessors contains all predefined proxy accessors.
 

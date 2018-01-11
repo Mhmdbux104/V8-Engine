@@ -222,6 +222,44 @@ Handle<AccessorInfo> Accessors::MakeArrayLengthInfo(Isolate* isolate) {
 }
 
 //
+// Accessor::RegExpLastIndex
+//
+
+void Accessors::RegExpLastIndexGetter(
+    v8::Local<v8::Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  RuntimeCallTimerScope timer(isolate,
+                              RuntimeCallCounterId::kArrayLengthGetter);
+  DisallowHeapAllocation no_allocation;
+  HandleScope scope(isolate);
+  JSRegExp* holder = JSRegExp::cast(*Utils::OpenHandle(*info.Holder()));
+  Object* result = holder->last_index();
+  info.GetReturnValue().Set(Utils::ToLocal(Handle<Object>(result, isolate)));
+}
+
+void Accessors::RegExpLastIndexSetter(
+    v8::Local<v8::Name> name, v8::Local<v8::Value> val,
+    const v8::PropertyCallbackInfo<v8::Boolean>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  HandleScope scope(isolate);
+
+  DCHECK(
+      Utils::OpenHandle(*name)->SameValue(isolate->heap()->lastIndex_string()));
+
+  JSRegExp* holder = JSRegExp::cast(*Utils::OpenHandle(*info.Holder()));
+  Handle<Object> last_index_obj = Utils::OpenHandle(*val);
+  holder->set_last_index(*last_index_obj);
+
+  info.GetReturnValue().Set(true);
+}
+
+// JSRegExp::lastIndex
+Handle<AccessorInfo> Accessors::MakeRegExpLastIndexInfo(Isolate* isolate) {
+  return MakeAccessor(isolate, isolate->factory()->length_string(),
+                      &RegExpLastIndexGetter, &RegExpLastIndexSetter);
+}
+
+//
 // Accessors::ModuleNamespaceEntry
 //
 
