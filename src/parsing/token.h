@@ -51,6 +51,7 @@ namespace internal {
   T(INC, "++", 0)                                                  \
   T(DEC, "--", 0)                                                  \
   T(ARROW, "=>", 0)                                                \
+  T(HASHTAG, "#", 0)                                               \
                                                                    \
   /* Assignment operators. */                                      \
   /* IsAssignmentOp() relies on this block of enum values being */ \

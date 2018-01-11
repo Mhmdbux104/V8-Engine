@@ -860,6 +860,10 @@ void Scanner::Scan() {
         token = ScanTemplateStart();
         break;
 
+      case '#':
+        token = Select(Token::HASHTAG);
+        break;
+
       default:
         if (c0_ == kEndOfInput) {
           token = Token::EOS;

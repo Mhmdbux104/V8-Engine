@@ -283,7 +283,8 @@ class ParserBase {
         allow_harmony_dynamic_import_(false),
         allow_harmony_import_meta_(false),
         allow_harmony_async_iteration_(false),
-        allow_harmony_optional_catch_binding_(false) {}
+        allow_harmony_optional_catch_binding_(false),
+        allow_harmony_private_fields_(false) {}
 
 #define ALLOW_ACCESSORS(name)                           \
   bool allow_##name() const { return allow_##name##_; } \
@@ -298,6 +299,7 @@ class ParserBase {
   ALLOW_ACCESSORS(harmony_import_meta);
   ALLOW_ACCESSORS(harmony_async_iteration);
   ALLOW_ACCESSORS(harmony_optional_catch_binding);
+  ALLOW_ACCESSORS(harmony_private_fields);
 
 #undef ALLOW_ACCESSORS
 
@@ -1538,6 +1540,7 @@ class ParserBase {
   bool allow_harmony_import_meta_;
   bool allow_harmony_async_iteration_;
   bool allow_harmony_optional_catch_binding_;
+  bool allow_harmony_private_fields_;
 
   friend class DiscardableZoneScope;
 };
@@ -2259,10 +2262,16 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
   bool is_set = false;
   bool is_generator = false;
   bool is_async = false;
+  bool is_private_field = false;
   *is_static = false;
   *property_kind = ClassLiteralProperty::METHOD;
   PropertyKind kind = PropertyKind::kNotSet;
 
+  Token::Value next = peek();
+  if (next == Token::HASHTAG && allow_harmony_private_fields()) {
+    is_private_field = true;
+    Consume(Token::HASHTAG);
+  }
   Token::Value name_token = peek();
 
   int name_token_position = scanner()->peek_location().beg_pos;
@@ -2308,12 +2317,22 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
     case PropertyKind::kValueProperty:
       if (allow_harmony_public_fields()) {
         *property_kind = ClassLiteralProperty::FIELD;
-        if (*is_static && !allow_harmony_static_fields()) {
+        // TODO(gsathya): Make a better error message for this.
+        if (*is_static &&
+            (!allow_harmony_static_fields() || is_private_field)) {
           ReportUnexpectedToken(Next());
           *ok = false;
           return impl()->NullLiteralProperty();
         }
-        if (!*is_computed_name) {
+        if (*is_computed_name) {
+          // TODO(gsathya): Make a better error message for this.
+          if (is_private_field) {
+            DCHECK(allow_harmony_private_fields());
+            ReportUnexpectedToken(Next());
+            *ok = false;
+            return impl()->NullLiteralProperty();
+          }
+        } else {
           checker->CheckClassFieldName(*is_static,
                                        CHECK_OK_CUSTOM(NullLiteralProperty));
         }
@@ -3673,6 +3692,9 @@ ParserBase<Impl>::ParseMemberExpressionContinuation(ExpressionT expression,
         ArrowFormalParametersUnexpectedToken();
 
         Consume(Token::PERIOD);
+        if (peek() == Token::HASHTAG && allow_harmony_private_fields()) {
+          Consume(Token::HASHTAG);
+        }
         int pos = peek_position();
         IdentifierT name = ParseIdentifierName(CHECK_OK);
         expression = factory()->NewProperty(
