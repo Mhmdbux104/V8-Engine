@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5967941_ed3392a1",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2641022e_e851bbe4",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd38a7e6_11573497",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a71c15a1_452d5292",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd38a7e6_11573497",
+      "range": {
+        "startLine": 269,
+        "startChar": 31,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a82013ff_57a460a5",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2018-01-10T10:37:52Z",
       "side": 1,
       "message": "I assume this is dead code (or should be?). Maybe rather\nassert not self.variant_flags\n\nIf we already have some variant flags, we should also already have a variant, but we\u0027d overwrite the variant here.\nWe should maintain that there\u0027s only one variant of a test. Otherwise we\u0027d need the concept of sub-variants somehow.\n\nMaybe also assert that self.variant was not set?\n\nI assume the \"force update\" of prepare outcomes below is when we create a variant. E.g. the transition from None to some variant name. I assume there won\u0027t be a transition from one variant name to another variant name, right?",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35ae79c_a646c328",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Right, for test processors this is dead code.\nDone.",
+      "parentUuid": "a82013ff_57a460a5",
       "range": {
         "startLine": 76,
         "startChar": 8,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9a8a7acf_fb53bddc",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "In the new code I will keep the order received from the standard runner, but we still need to fix how we\u0027re modifying VARIANTS (OrderedDict?).",
+      "parentUuid": "88681eba_318874ce",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4bdc7dc_61fabe38",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2018-01-10T10:37:52Z",
       "side": 1,
       "message": "Lol, IC now that we have a quite significant bug in the old code (tracked now as https://crbug.com/v8/7262). The order of variants was never really deterministic based on the set representations, so we might skip some variants on some shards regularly (and run others twice). Unless I\u0027m getting it wrong. In your new code it\u0027s done before the variants split, which fixes the bug.\n\nBut the whole architecture might get a performance penalty in suites with very few very slow tests that also run several variants. Before, the different variants might have been distributed to different shards. Now all variants will end up in the same shard.\n\nNot sure if there\u0027s a good alternative to this in the current design, so just move forward - and if it becomes a problem I\u0027ll deal with the slow tests.",
+      "range": {
+        "startLine": 481,
+        "startChar": 8,
+        "endLine": 481,
+        "endChar": 53
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf75a329_e2f5d0cc",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Yes, I\u0027m distributing tests before creating variants. If it\u0027s a problem we can create sharding processor just after the variant processor that will process every x test.",
+      "parentUuid": "b4bdc7dc_61fabe38",
       "range": {
         "startLine": 481,
         "startChar": 8,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "8bbed361_29985b11",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed95760_d9820713",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0df45bb3_c0e79f22",
         "filename": "tools/testrunner/testproc/variant.py",
         "patchSetId": 7
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8d0071d6_de5f5022",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Yes, it was exactly like that. I dropped the whole dispatcher and move all of it to just one processor.",
+      "parentUuid": "0df45bb3_c0e79f22",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e8fcd57_8f89f15c",
         "filename": "tools/testrunner/testproc/variant.py",
         "patchSetId": 7
@@ -174,6 +342,30 @@
       "writtenOn": "2018-01-10T10:37:52Z",
       "side": 1,
       "message": "Does this need to inherit TestProcProducer? Like that every test suite hooks in with a testproc.\n\nHow about letting VariantProcDispatcher inherit from TestProcProducer instead and maintaining a map of VariantGenerators or similar for each suite. But these things could be much simpler and just define the variants for a certain test, like the old generators (e.g. only the functionality that\u0027s actually overwritten per test suite).\n\nThen also the _next_test_iter map would exist only once in the dispatcher.",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "489ca802e9ae00445ad37d240558c1379072da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442e25ea_4c6780d5",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T18:44:44Z",
+      "side": 1,
+      "message": "Nice idea, it simplifies a lot!",
+      "parentUuid": "2e8fcd57_8f89f15c",
       "range": {
         "startLine": 37,
         "startChar": 27,
