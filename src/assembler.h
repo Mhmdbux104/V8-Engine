@@ -75,14 +75,18 @@ class JumpOptimizationInfo {
   bool is_optimizing() const { return stage_ == kOptimization; }
   void set_optimizing() { stage_ = kOptimization; }
 
-  bool is_optimizable() const { return optimizable_; }
+  bool is_optimizable() const { return optimizable_ || !has_frame_; }
   void set_optimizable() { optimizable_ = true; }
+
+  bool has_frame() const { return has_frame_; }
+  void set_has_frame() { has_frame_ = true; }
 
   std::vector<uint32_t>& farjmp_bitmap() { return farjmp_bitmap_; }
 
  private:
   enum { kCollection, kOptimization } stage_ = kCollection;
   bool optimizable_ = false;
+  bool has_frame_ = false;
   std::vector<uint32_t> farjmp_bitmap_;
 };
 

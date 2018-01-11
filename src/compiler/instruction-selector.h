@@ -56,6 +56,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
       Zone* zone, size_t node_count, Linkage* linkage,
       InstructionSequence* sequence, Schedule* schedule,
       SourcePositionTable* source_positions, Frame* frame,
+      JumpOptimizationInfo* jump_opt,
       SourcePositionMode source_position_mode = kCallSourcePositions,
       Features features = SupportedFeatures(),
       EnableScheduling enable_scheduling = FLAG_turbo_instruction_scheduling
@@ -443,6 +444,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   IntVector virtual_registers_;
   IntVector virtual_register_rename_;
   InstructionScheduler* scheduler_;
+  JumpOptimizationInfo* jump_optimization_info_;
   EnableScheduling enable_scheduling_;
   EnableSerialization enable_serialization_;
   Frame* frame_;
