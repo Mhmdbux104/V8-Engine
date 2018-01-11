@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e08301e9_634f5c9e",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2364,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-01-11T04:54:29Z",
+      "side": 1,
+      "message": "If dst \u003d\u003d src here, src will be overwritten. You may check here to use temp register when necessary.\nSame concern for kAVXI8x16ShrU.",
+      "revId": "d07bee43184172b0205aab2cf0037b14ce9bb688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
