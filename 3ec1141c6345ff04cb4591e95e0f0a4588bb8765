@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "d7670eff_e07f136c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-11T10:33:30Z",
+      "side": 0,
+      "message": "Yes, at this moment I\u0027m manually performing the StepOut from SuspendGenerator, but I\u0027m not a big fan of that implementation. I\u0027m trying an alternative approach, where we introduce a new type of \"suspend\" debug break.",
+      "parentUuid": "cc215057_297cd293",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58747196_4cb52597",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 2
@@ -156,6 +174,24 @@
       "side": 0,
       "message": "We are not doing something special for StepOut in async functions yet but we should. In sunnier future when user makes StepOut from async function call and this call is awaited by another async function we should go to resumed generator of that function. Our current some kind of contract for now that StepOut from stack trace with one frame go to next JavaScript.",
       "parentUuid": "ee6ca0a3_d1424df9",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b256d352_47ea8776",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-11T10:33:30Z",
+      "side": 0,
+      "message": "Ack, for now I want to preserve current behaviour but we can discuss how to implement a smarter step out.",
+      "parentUuid": "6d149e76_8d0fdf18",
       "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
