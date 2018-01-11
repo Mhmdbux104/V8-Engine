@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6492cc_f2861b1b",
+        "filename": "tools/foozzie/v8_suppressions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-11T15:06:51Z",
+      "side": 1,
+      "message": "For some ignore_by_* functions we return None, for some False. Is there any difference? Maybe we could make them consistent and always return None instead of False. The same for Suppression base class.",
+      "range": {
+        "startLine": 299,
+        "startChar": 11,
+        "endLine": 299,
+        "endChar": 15
+      },
+      "revId": "24cb35d44d2e1c401b77098bbf08504b271d927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
