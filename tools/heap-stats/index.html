@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Copyright 2017 the V8 project authors. All rights reserved.
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file. -->
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>V8 Heap Statistics</title>
+  <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+
+  <link rel="import" href="trace-file-reader.html">
+<style type="text/css">
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+</style>
+
+<script type="text/javascript"> 
+
+function fileChanged(e) {
+  console.log(e.detail);
+}
+</script>
+
+</head>
+
+<body>
+  <trace-file-reader onchange="fileChanged(event)"></trace-file-reader>
+  <h1>V8 Heap Statistics</h1>
+  <p>
+  	Visualize object stats gathered using <code>--trace-gc-object-stats</code>.
+    Needs to be run on a webserver (e.g. <code>python -m SimpleHTTPServer</code>) due to HTML imports requiring CORS.
+  </p>
+</body>
+
+</html>
