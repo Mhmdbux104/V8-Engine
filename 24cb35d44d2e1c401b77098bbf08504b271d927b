@@ -22,6 +22,30 @@
       "revId": "24cb35d44d2e1c401b77098bbf08504b271d927b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde4b8ac_9fd3c9ca",
+        "filename": "tools/foozzie/v8_suppressions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-11T15:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6492cc_f2861b1b",
+      "range": {
+        "startLine": 299,
+        "startChar": 11,
+        "endLine": 299,
+        "endChar": 15
+      },
+      "revId": "24cb35d44d2e1c401b77098bbf08504b271d927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
