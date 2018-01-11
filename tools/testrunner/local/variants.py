@@ -23,6 +23,10 @@ ALL_VARIANT_FLAGS = {
 
   # Alias of exhaustive variants, but triggering new test framework features.
   "infra_staging": [[]],
+
+  # Alias of exhaustive variants, but triggering stress sampling allocation
+  # profiler.
+  "stress_sampling": [[]],
 }
 
 # FAST_VARIANTS implies no --always-opt.
