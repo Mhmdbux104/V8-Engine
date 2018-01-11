@@ -14,7 +14,7 @@
 #include "src/compiler/pipeline.h"
 #include "src/compiler/simplified-operator.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/call-tester.h"
+#include "test/common/compiler/call-tester.h"
 
 namespace v8 {
 namespace internal {

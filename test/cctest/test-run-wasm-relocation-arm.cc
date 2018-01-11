@@ -12,8 +12,8 @@
 #include "src/disassembler.h"
 #include "src/factory.h"
 #include "src/ostreams.h"
-#include "test/cctest/compiler/c-signature.h"
-#include "test/cctest/compiler/call-tester.h"
+#include "test/common/compiler/c-signature.h"
+#include "test/common/compiler/call-tester.h"
 
 namespace v8 {
 namespace internal {

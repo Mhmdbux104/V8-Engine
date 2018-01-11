@@ -11,16 +11,16 @@
 #include "src/compiler/raw-machine-assembler.h"
 #include "src/simulator.h"
 #include "test/cctest/cctest.h"
-#include "test/cctest/compiler/call-tester.h"
+#include "test/common/compiler/raw-machine-assembler-tester.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
 
 template <typename ReturnType>
-class RawMachineAssemblerTester : public HandleAndZoneScope,
-                                  public CallHelper<ReturnType>,
-                                  public RawMachineAssembler {
+class RawMachineAssemblerTester
+    : public HandleAndZoneScope,
+      public RawMachineAssemblerTesterBase<ReturnType> {
  public:
   RawMachineAssemblerTester(MachineType p0 = MachineType::None(),
                             MachineType p1 = MachineType::None(),
@@ -28,55 +28,8 @@ class RawMachineAssemblerTester : public HandleAndZoneScope,
                             MachineType p3 = MachineType::None(),
                             MachineType p4 = MachineType::None())
       : HandleAndZoneScope(),
-        CallHelper<ReturnType>(
-            main_isolate(),
-            CSignature::New(main_zone(), MachineTypeForC<ReturnType>(), p0, p1,
-                            p2, p3, p4)),
-        RawMachineAssembler(
-            main_isolate(), new (main_zone()) Graph(main_zone()),
-            Linkage::GetSimplifiedCDescriptor(
-                main_zone(),
-                CSignature::New(main_zone(), MachineTypeForC<ReturnType>(), p0,
-                                p1, p2, p3, p4),
-                true),
-            MachineType::PointerRepresentation(),
-            InstructionSelector::SupportedMachineOperatorFlags(),
-            InstructionSelector::AlignmentRequirements()) {}
-
-  virtual ~RawMachineAssemblerTester() {}
-
-  void CheckNumber(double expected, Object* number) {
-    CHECK(this->isolate()->factory()->NewNumber(expected)->SameValue(number));
-  }
-
-  void CheckString(const char* expected, Object* string) {
-    CHECK(
-        this->isolate()->factory()->InternalizeUtf8String(expected)->SameValue(
-            string));
-  }
-
-  void GenerateCode() { Generate(); }
-
-  Handle<Code> GetCode() {
-    Generate();
-    return code_.ToHandleChecked();
-  }
-
- protected:
-  virtual byte* Generate() {
-    if (code_.is_null()) {
-      Schedule* schedule = this->Export();
-      CallDescriptor* call_descriptor = this->call_descriptor();
-      Graph* graph = this->graph();
-      CompilationInfo info(ArrayVector("testing"), main_zone(), Code::STUB);
-      code_ = Pipeline::GenerateCodeForTesting(
-          &info, main_isolate(), call_descriptor, graph, schedule);
-    }
-    return this->code_.ToHandleChecked()->entry();
-  }
-
- private:
-  MaybeHandle<Code> code_;
+        RawMachineAssemblerTesterBase<ReturnType>(main_isolate(), main_zone(),
+                                                  p0, p1, p2, p3, p4) {}
 };
 
 
