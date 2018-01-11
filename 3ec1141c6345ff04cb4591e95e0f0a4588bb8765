@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cc215057_297cd293",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-01-11T00:10:42Z",
+      "side": 0,
+      "message": "Yes, we set end of function literal as return position here for return.\nI believe that to not break debugger assumptions you need to assign return position to suspend generator bytecode which emitted in previous line. It sounds like a hack but it probably will work fine for debugger. Without this location StepOut will be broken.",
+      "parentUuid": "efa0d0bf_3558cf38",
+      "revId": "3ec1141c6345ff04cb4591e95e0f0a4588bb8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58747196_4cb52597",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 2
