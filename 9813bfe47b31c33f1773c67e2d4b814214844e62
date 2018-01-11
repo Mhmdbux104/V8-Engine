@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e99dc6a2_1d7a1f6e",
+        "filename": "test/common/compiler/raw-machine-assembler-tester.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-11T10:13:20Z",
+      "side": 1,
+      "message": "It seems weird that raw-machine-assembler-tester.h defines only the RawMachineAssemblerTesterBase, and the RawMachineAssemblerTester is then just the base combined with a HandleAndZoneScope.\nWhat about making this class the RawMachineAssemblerTester, and renaming the current RawMachineAssemblerTester to something else?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "9813bfe47b31c33f1773c67e2d4b814214844e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
