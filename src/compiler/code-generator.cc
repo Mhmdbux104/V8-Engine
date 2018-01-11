@@ -180,8 +180,13 @@ void CodeGenerator::AssembleCode() {
         continue;
       }
 
+      auto jump_opt = tasm()->jump_optimization_info();
+      if (block->needs_frame() && jump_opt && jump_opt->is_collecting()) {
+        jump_opt->set_has_frame();
+      }
+
       // Align loop headers on 16-byte boundaries.
-      if (block->IsLoopHeader() && !tasm()->jump_optimization_info()) {
+      if (block->IsLoopHeader() && !jump_opt) {
         tasm()->Align(16);
       }
       // Bind a label for a block.
