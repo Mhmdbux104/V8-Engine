@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68dc8683_4f9773c4",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-11T18:26:23Z",
+      "side": 1,
+      "message": "Could you make this a function literal setup in the top-level code, and also capital case the name and rename - i.e.:\n\nfunction ArrayLike() {}\nArrayLike.prototype.of \u003d Array.of;",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5487767_41e5d66e",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-11T18:26:23Z",
+      "side": 1,
+      "message": "I\u0027d call this SmallTransplantedArrayOf or similar (maybe there is a better word)",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f61ed05_d179caf1",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-11T18:26:23Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a0f25d_eca74b5d",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-11T18:26:23Z",
+      "side": 1,
+      "message": "Could you create tests for arrays with double, string and mixed arguments (just a Small test of each is probably fine).",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
