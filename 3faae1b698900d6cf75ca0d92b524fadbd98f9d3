@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c3ffb9_1488de3a",
+        "filename": "tools/heap-stats/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-11T08:58:25Z",
+      "side": 1,
+      "message": "Object.create(null) or new Map() ?",
+      "revId": "3faae1b698900d6cf75ca0d92b524fadbd98f9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
