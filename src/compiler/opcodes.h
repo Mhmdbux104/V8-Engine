@@ -338,6 +338,7 @@
   V(StringLength)                       \
   V(StringToLowerCaseIntl)              \
   V(StringToUpperCaseIntl)              \
+  V(CheckBigInt)                        \
   V(CheckBounds)                        \
   V(CheckIf)                            \
   V(CheckMaps)                          \

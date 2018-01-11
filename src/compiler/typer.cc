@@ -1964,6 +1964,11 @@ Type* Typer::Visitor::TypeMaskIndexWithBound(Node* node) {
   return Type::Union(Operand(node, 0), typer_->cache_.kSingletonZero, zone());
 }
 
+Type* Typer::Visitor::TypeCheckBigInt(Node* node) {
+  Type* arg = Operand(node, 0);
+  return Type::Intersect(arg, Type::BigInt(), zone());
+}
+
 Type* Typer::Visitor::TypeCheckBounds(Node* node) {
   Type* index = Operand(node, 0);
   Type* length = Operand(node, 1);

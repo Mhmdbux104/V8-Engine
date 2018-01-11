@@ -565,6 +565,7 @@ bool NodeProperties::CanBePrimitive(Node* receiver, Node* effect) {
 bool NodeProperties::CanBeNullOrUndefined(Node* receiver, Node* effect) {
   if (CanBePrimitive(receiver, effect)) {
     switch (receiver->opcode()) {
+      case IrOpcode::kCheckBigInt:
       case IrOpcode::kCheckInternalizedString:
       case IrOpcode::kCheckNumber:
       case IrOpcode::kCheckSeqString:

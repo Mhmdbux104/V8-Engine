@@ -714,6 +714,7 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   V(SpeculativeNumberLessThanOrEqual)
 
 #define CHECKED_OP_LIST(V)               \
+  V(CheckBigInt, 1, 1)                   \
   V(CheckEqualsInternalizedString, 2, 0) \
   V(CheckEqualsSymbol, 2, 0)             \
   V(CheckHeapObject, 1, 1)               \

@@ -654,6 +654,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kTruncateTaggedToFloat64:
       result = LowerTruncateTaggedToFloat64(node);
       break;
+    case IrOpcode::kCheckBigInt:
+      result = LowerCheckBigInt(node, frame_state);
+      break;
     case IrOpcode::kCheckBounds:
       result = LowerCheckBounds(node, frame_state);
       break;
@@ -2045,6 +2048,18 @@ Node* EffectControlLinearizer::LowerObjectIsArrayBufferView(Node* node) {
 
   __ Bind(&done);
   return done.PhiAt(0);
+}
+
+Node* EffectControlLinearizer::LowerCheckBigInt(Node* node, Node* frame_state) {
+  Node* value = node->InputAt(0);
+  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* value_instance_type =
+      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+  Node* check =
+      __ Word32Equal(value_instance_type, __ Uint32Constant(BIGINT_TYPE));
+  __ DeoptimizeIfNot(DeoptimizeReason::kNotABigInt, VectorSlotPair(), check,
+                     frame_state);
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerObjectIsBigInt(Node* node) {
