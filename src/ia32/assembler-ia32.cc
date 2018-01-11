@@ -1605,6 +1605,8 @@ bool Assembler::is_optimizable_farjmp(int idx) {
   CHECK(jump_opt->is_optimizing());
 
   auto& bitmap = jump_opt->farjmp_bitmap();
+  if (bitmap.empty()) return false;
+
   CHECK(idx < static_cast<int>(bitmap.size() * 32));
   return !!(bitmap[idx / 32] & (1 << (idx & 31)));
 }

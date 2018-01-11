@@ -1519,6 +1519,7 @@ struct InstructionSelectionPhase {
     InstructionSelector selector(
         temp_zone, data->graph()->NodeCount(), linkage, data->sequence(),
         data->schedule(), data->source_positions(), data->frame(),
+        data->jump_optimization_info(),
         data->info()->is_source_positions_enabled()
             ? InstructionSelector::kAllSourcePositions
             : InstructionSelector::kCallSourcePositions,
@@ -2214,7 +2215,11 @@ Handle<Code> PipelineImpl::FinalizeCode() {
   }
 
   info()->SetCode(code);
-  PrintCode(code, info());
+
+  auto jump_opt = data->jump_optimization_info();
+  if (!jump_opt || jump_opt->is_optimizing() || !jump_opt->is_optimizable()) {
+    PrintCode(code, info());
+  }
 
   if (FLAG_trace_turbo) {
     TurboJsonFile json_of(info(), std::ios_base::app);
