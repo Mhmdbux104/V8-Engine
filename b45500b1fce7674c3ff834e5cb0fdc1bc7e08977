@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "fff2af48_c11b5041",
+        "filename": "src/date.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-11T17:53:02Z",
+      "side": 1,
+      "message": "I compared the perf (with icu-timezone-data ON) of the trunk and this CL. They\u0027re\nvirtually tied (sunspider/date-format-tofte). So, I guess not caching the zone offset is ok.",
+      "parentUuid": "bf68c747_a79aa765",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea279cb4_02036857",
         "filename": "src/intl.cc",
         "patchSetId": 7
