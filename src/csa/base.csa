@@ -1,0 +1,181 @@
+type verbatim;
+type branch;
+type Arguments;
+type void;
+type never;
+
+type Object generates "TNode<Object>";
+type int31 generates "TNode<Int32T>";
+type intptr generates "TNode<IntPtrT>";
+type float64 generates "TNode<Float64T>";
+type bit generates "TNode<BoolT>";
+
+type int32 extends int31 generates "TNode<Int32T>";
+type number extends Object generates "TNode<Number>";
+type smi extends number generates "TNode<Smi>";
+type tagged extends Object;
+type Context extends tagged generates "TNode<Context>";
+type String extends tagged generates "TNode<String>";
+type Oddball extends tagged generates "TNode<Oddball>";
+type Boolean extends Oddball generates "TNode<Boolean>";
+
+type const_int31 generates "int32_t";
+type const_int32 extends const_int31 generates "int32_t";
+type const_float64 generates "double";
+
+const kOperationLessThan: verbatim            = "Operation::kLessThan";
+const kOperationLessThanEqual: verbatim       = "Operation::kLessThanEqual";
+const kOperationGreaterThan: verbatim         = "Operation::kGreaterThan";
+const kOperationGreaterThanEqual: verbatim    = "Operation::kGreaterThanEqual";
+const kInvalidArrayLengthMessage: verbatim    = "MessageTemplate::kInvalidArrayLength";
+const kHasProperty: verbatim                  = "kHasProperty";
+
+const null: Oddball        = "NullConstant()";
+const undefined: Oddball   = "UndefinedConstant()";
+const true: Boolean        = "TrueConstant()";
+const false: Boolean       = "FalseConstant()";
+
+const arguments: Arguments = "args";
+const receiver: Object     = "receiver";
+
+extern macro Print(Object);
+extern macro GenerateStringRelationalComparison(Context, Object, Object, verbatim);
+extern macro GenerateStringEqual(Context, Object, Object);
+extern macro TaggedIsSmi(Object) : bit;
+extern builtin ToObject(Context, Object): Object;
+extern macro ToInteger_Inline(Context, Object): number;
+extern macro ToLength_Inline(Context, Object): number;
+extern macro ToString_Inline(Context, Object): String;
+extern macro GetProperty(Context, Object, Object): Object;
+extern runtime ArraySpeciesConstructor(Context, Object, number): Object;
+extern macro HasProperty(Object, Object, Context, verbatim) : Oddball;
+
+extern macro ThrowRangeError(Context, verbatim): never;
+
+extern operator "==" macro Word32Equal(int32, int32): bit;
+extern operator "!=" macro Word32NotEqual(int32, int32): bit;
+extern operator "<" macro Int32LessThan(int32, int32): bit;
+extern operator ">" macro Int32GreaterThan(int32, int32): bit;
+extern operator "<=" macro Int32LessThanOrEqual(int32, int32): bit;
+extern operator ">=" macro Int32GreaterThanOrEqual(int32, int32): bit;
+
+extern operator "<" macro BranchIfNumberLessThan(number, number): branch;
+extern operator "<=" macro BranchIfNumberLessThanOrEqual(number, number): branch;
+extern operator ">" macro BranchIfNumberGreaterThan(number, number): branch;
+extern operator ">=" macro BranchIfNumberGreaterThanOrEqual(number, number): branch;
+
+extern operator "==" macro WordEqual(Object, Object): bit;
+extern operator "!=" macro WordNotEqual(Object, Object): bit;
+
+extern operator "==" macro WordEqual(intptr, intptr): bit;
+extern operator "!=" macro WordNotEqual(intptr, intptr): bit;
+
+extern operator "+" macro IntPtrAdd(intptr, intptr): intptr;
+extern operator "-" macro IntPtrSub(intptr, intptr): intptr;
+
+extern operator "+" macro SubAdd(smi, smi): smi;
+extern operator "-" macro SmiSub(smi, smi): smi;
+
+extern operator "+" macro NumberAdd(number, number): number;
+extern operator "-" macro NumberSub(number, number): number;
+extern operator "min" macro NumberMin(number, number): number;
+extern operator "max" macro NumberMax(number, number): number;
+
+extern operator ".length" macro GetArgumentsLength(Arguments): intptr;
+extern operator "[]" macro GetArgumentValue(Arguments, intptr): Object;
+
+extern implicit operator "cast<>" macro AllocateHeapNumberWithValue(const_float64): number;
+extern implicit operator "cast<>" macro IntPtrConstant(const_int32): intptr;
+extern implicit operator "cast<>" macro SmiConstant(const_int32): smi;
+extern implicit operator "cast<>" macro NumberConstant(const_int32): number;
+extern implicit operator "cast<>" macro SmiToNumber(smi): number;
+
+extern operator "cast<>" macro SmiTag(intptr): smi;
+
+module string {
+
+builtin StringEqual(context: Context, left: Object, right: Object): Oddball {
+  GenerateStringEqual(context, left, right);
+}
+
+javascript builtin ArraySpliceIDL(context: Context, ...): Object {
+  // 1. Let O be ToObject(this value).
+  // 2. ReturnIfAbrupt(O).
+  o : Object = ToObject(context, receiver);
+
+  // 3. Let len be ToLength(Get(O, "length")).
+  // 4. ReturnIfAbrupt(len).
+  len : number = ToLength_Inline(context, GetProperty(context, o, "length"));
+
+  // 5. Let relativeStart be ToInteger(start).
+  // 6. ReturnIfAbrupt(relativeStart).
+  i : intptr = 0;
+  start : Object = arguments[i];
+  relativeStart : number = ToInteger_Inline(context, start);
+
+  // 7. If relativeStart < 0, let actualStart be max((len + relativeStart),0);
+  //    else let actualStart be min(relativeStart, len).
+  actualStart : number = relativeStart < 0 ? max((len + relativeStart), 0) :
+                                             min(relativeStart, len);
+
+  insertCount : number;
+  actualDeleteCount : number;
+  // 8. If the number of actual arguments is 0, then
+  if (arguments.length == 0) {
+    // a. Let insertCount be 0.
+    insertCount = 0;
+    // b. Let actualDeleteCount be 0.
+    actualDeleteCount = 0;
+  // 9. Else if the number of actual arguments is 1, then
+  } else if (arguments.length == 1) {
+    // a. Let insertCount be 0.
+    insertCount = 0;
+    // b. Let actualDeleteCount be len – actualStart.
+    actualDeleteCount = len - actualStart;
+  // 10. Else,
+  } else {
+    // a. Let insertCount be the number of actual arguments minus 2.
+    insertCount = cast<smi>(arguments.length) - 2;
+    // b. Let dc be ToInteger(deleteCount).
+    // c. ReturnIfAbrupt(dc).
+    deleteCount: Object = arguments[1];
+    dc : number = ToInteger_Inline(context, deleteCount);
+    // d. Let actualDeleteCount be min(max(dc,0), len – actualStart).
+    actualDeleteCount = min(max(dc, 0), len - actualStart);
+  }
+
+  // 11. If len+insertCount−actualDeleteCount > 2^53-1, throw a TypeError exception.
+  if (len + insertCount + actualDeleteCount > 9007199254740991) {
+    ThrowRangeError(context, kInvalidArrayLengthMessage);
+  }
+
+  // 12. Let A be ArraySpeciesCreate(O, actualDeleteCount).
+  // 13. ReturnIfAbrupt(A).
+  a: Object = ArraySpeciesConstructor(context, o, actualDeleteCount);
+
+  // 14. Let k be 0.
+  k: number = 0;
+
+  // 15. Repeat, while k < actualDeleteCount
+  while (k < actualDeleteCount) {
+    // a. Let from be ToString(actualStart+k).
+    from: String = ToString_Inline(context, actualStart + k);
+
+    // b. Let fromPresent be HasProperty(O, from).
+    // c. ReturnIfAbrupt(fromPresent).
+    fromPresent: Oddball = HasProperty(o, from, context, kHasProperty);
+
+    // d. If fromPresent is true, then
+    if (fromPresent == true) {
+        
+    }
+        
+    // e. Increment k by 1
+    k = k + 1;
+  }
+              
+  return actualStart;
+}
+
+}
+
