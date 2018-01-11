@@ -24251,11 +24251,9 @@ TEST(PromiseThen) {
   qr = v8::Promise::Resolver::New(context.local()).ToLocalChecked();
 
   qr->Resolve(context.local(), pr).FromJust();
-  qr->GetPromise()
-      ->Then(context.local(), f1)
-      .ToLocalChecked()
-      ->Then(context.local(), f2)
-      .ToLocalChecked();
+  Local<Object> p0 = qr->GetPromise(), p1, p2;
+  CHECK(Local<v8::Promise>::Cast(p0)->Then(context.local(), f1).ToLocal(&p1));
+  CHECK(Local<v8::Promise>::Cast(p1)->Then(context.local(), f2).ToLocal(&p2));
 
   CHECK_EQ(0, global->Get(context.local(), v8_str("x1"))
                   .ToLocalChecked()
