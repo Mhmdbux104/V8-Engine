@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "824f8052_fafc2ac8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-12T19:57:39Z",
+      "side": 1,
+      "message": "I think you probably want to do this as part of the if-else below, so as to disallow methods and accessors. See suggested test cases in test-parsing.cc",
+      "revId": "f94fd6aefcd39e2224f02468863980b5237785e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc60965a_7b45c92c",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-12T19:57:39Z",
+      "side": 1,
+      "message": "I was thinking that this code should actually scan the entire token, thus following the spec\u0027s lexical grammar. I think the logic in ScanIdentifierOrKeyword() may do the job, though you may have to refactor a bit to get it right.\n\nOtherwise your patch relies on the parser to do part of the tokenization via ParsePropertyName, which includes a bunch of logic you don\u0027t want.",
+      "revId": "f94fd6aefcd39e2224f02468863980b5237785e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0967ddd_b4d315a6",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5123,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-12T19:57:39Z",
+      "side": 1,
+      "message": "More negative cases:\n\n# a \u003d 0\n#a() { }\nget #a() { }\n#get a() { }\nset #a() { }\n#set a() { }\n*#a() { }\n#*a() { }\nasync #a() { }\nasync *#a() { }\nasync #*a() { }\n\nas well as static versions of all the above.",
+      "revId": "f94fd6aefcd39e2224f02468863980b5237785e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
