@@ -16,6 +16,24 @@
       "revId": "d1024c8565822d4f5ed04f509b38a6466b60d178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730b068a_d1b3d118",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-01-12T08:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179e27c5_be2c7616",
+      "revId": "d1024c8565822d4f5ed04f509b38a6466b60d178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
