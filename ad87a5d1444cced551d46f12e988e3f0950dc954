@@ -22,6 +22,30 @@
       "revId": "ad87a5d1444cced551d46f12e988e3f0950dc954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0beb0c0e_ab9ada65",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-12T11:28:05Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s an unfortunate side-effect of doing multiple things in the loop above (in practice, it might not actually matter since there are no assignments or loops, but I don\u0027t want to risk it).\n\nThat said, I\u0027ve got a pending CL to remove the Return between the Suspend and Resume, and a longer term plan to remove the Resume (and merge it into the state switch), so after that I could probably re-write this as specializing UpdateOutLiveness/UpdateInLiveness rather than specializing the loop.",
+      "parentUuid": "595089ab_34eb7f59",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 7
+      },
+      "revId": "ad87a5d1444cced551d46f12e988e3f0950dc954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
