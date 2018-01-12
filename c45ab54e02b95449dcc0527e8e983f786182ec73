@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c925c1_5347176d",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T10:58:24Z",
+      "side": 1,
+      "message": "So, I assume if we loop more than once, the first ones will always be failures right? Maybe this could be asserted/rewritten somehow now? TODO only is fine.",
+      "range": {
+        "startLine": 312,
+        "startChar": 8,
+        "endLine": 312,
+        "endChar": 14
+      },
+      "revId": "c45ab54e02b95449dcc0527e8e983f786182ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbdf2ebc_993bc8f8",
+        "filename": "tools/testrunner/testproc/rerun.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T10:58:24Z",
+      "side": 1,
+      "message": "The standard case is that we don\u0027t rerun and everything passes. Maybe optimize for that case? E.g. Don\u0027t append the result to the list and make this map lookup when this is a pass on the first run.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "c45ab54e02b95449dcc0527e8e983f786182ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb39d7f8_b70236b5",
+        "filename": "tools/testrunner/testproc/rerun.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T10:58:24Z",
+      "side": 1,
+      "message": "nit: defaultdict(list)",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "c45ab54e02b95449dcc0527e8e983f786182ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80289653_9ee45169",
+        "filename": "tools/testrunner/testproc/result.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T10:58:24Z",
+      "side": 1,
+      "message": "nit: Has",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "c45ab54e02b95449dcc0527e8e983f786182ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
