@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79929654_a347d43c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-12T11:50:03Z",
+      "side": 1,
+      "message": "I\u0027d prefer:\n\nif (allow_harmony_... \u0026\u0026 peek() \u003d\u003d ...) { ... }",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b969638f_a77bdd38",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-12T11:50:03Z",
+      "side": 1,
+      "message": "Is it intended that these errors for private fields only happen when public fields are allowed? (see outer conditional)",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f40c99be_460d0010",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3695,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-12T11:50:03Z",
+      "side": 1,
+      "message": "Nit: swap",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
