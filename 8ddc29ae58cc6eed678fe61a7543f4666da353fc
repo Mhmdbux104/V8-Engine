@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "500d22a5_e51dd447",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-12T16:03:06Z",
+      "side": 1,
+      "message": "Ahh, what I meant is ArrayLike.__proto__.of \u003d Array.of, which should work (you\u0027ve now answered my question about the difference between prototype and __proto__), but this ArrayLike.of works for me.",
+      "parentUuid": "7dc14b2b_12ec7685",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5487767_41e5d66e",
         "filename": "test/js-perf-test/Array/of.js",
         "patchSetId": 1
