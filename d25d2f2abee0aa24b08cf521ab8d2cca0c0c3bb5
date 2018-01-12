@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bb41edc_2832d87a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-12T08:21:56Z",
+      "side": 1,
+      "message": "You probably do not want to do this, since the isolate is used on line 555.",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 54
+      },
+      "revId": "d25d2f2abee0aa24b08cf521ab8d2cca0c0c3bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
