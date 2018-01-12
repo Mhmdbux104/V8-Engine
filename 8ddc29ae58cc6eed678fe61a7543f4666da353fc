@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e866f51e_517bef91",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-12T16:21:03Z",
+      "side": 1,
+      "message": "If I do ArrayLike.__proto__.of \u003d Array.of, then I add \"of\" to Object, which seems a little broad:\n\n\u003e Object.of\nundefined\n\u003e function ArrayLike() {}\nundefined\n\u003e ArrayLike.__proto__.of \u003d Array.of\nƒ of() { [native code] }\n\u003e Object.of\nƒ of() { [native code] }",
+      "parentUuid": "500d22a5_e51dd447",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5487767_41e5d66e",
         "filename": "test/js-perf-test/Array/of.js",
         "patchSetId": 1
