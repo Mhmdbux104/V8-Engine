@@ -22,6 +22,30 @@
       "revId": "6dbbd281f79648cca736b993c12859d61145fb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ef6e26_7992c794",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13649,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-12T10:46:21Z",
+      "side": 1,
+      "message": "Done, nice catch.",
+      "parentUuid": "3ac0e2f1_589fb30e",
+      "range": {
+        "startLine": 13649,
+        "startChar": 33,
+        "endLine": 13649,
+        "endChar": 77
+      },
+      "revId": "6dbbd281f79648cca736b993c12859d61145fb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
