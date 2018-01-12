@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2bdc70e_fd84daf2",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-12T13:56:51Z",
+      "side": 1,
+      "message": "I wonder whether it would be easier to understand if named ..._AT_YIELD.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "9c5849e10e5cb472b18fee258b7d874ba44e2a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
