@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f70bfbd9_7e51cd99",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-12T14:46:49Z",
+      "side": 1,
+      "message": "Should this not be interpreter::Bytecode::##Name (and same with every platform except x64) ?",
+      "range": {
+        "startLine": 1033,
+        "startChar": 38,
+        "endLine": 1033,
+        "endChar": 68
+      },
+      "revId": "9e6337456a9183467fc4d278f0439848501a46d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ccc831_182d1c5c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-12T14:46:49Z",
+      "side": 1,
+      "message": "Can we just do this at the call site rather than having to pass suspend_expr into BuildSuspendPoint?",
+      "range": {
+        "startLine": 2875,
+        "startChar": 2,
+        "endLine": 2875,
+        "endChar": 34
+      },
+      "revId": "9e6337456a9183467fc4d278f0439848501a46d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
