@@ -951,7 +951,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ movzx_b(ebx, Operand(kInterpreterBytecodeArrayRegister,
                           kInterpreterBytecodeOffsetRegister, times_1, 0));
 #define JUMP_IF_EQUAL(NAME)                                                  \
-  __ cmpb(ebx, Immediate(static_cast<int>(interpreter::Bytecode::k##NAME))); \
+  __ cmpb(ebx, Immediate(static_cast<int>(interpreter::Bytecode::kReturn))); \
   __ j(equal, &do_return, Label::kNear);
   RETURN_BYTECODE_LIST(JUMP_IF_EQUAL)
 #undef JUMP_IF_EQUAL
