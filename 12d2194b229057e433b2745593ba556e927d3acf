@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82e215d1_860b59ec",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-12T19:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79929654_a347d43c",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b969638f_a77bdd38",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "12d2194b229057e433b2745593ba556e927d3acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d13622bf_c3b477a6",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-12T19:31:23Z",
+      "side": 1,
+      "message": "public fields get turned on when you turn on private fields. I don\u0027t think we\u0027d ship them separately so I think this is fine",
+      "parentUuid": "b969638f_a77bdd38",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "295bdecd_a67afb25",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3695,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-12T19:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40c99be_460d0010",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bca30ba_473fc9af",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "12d2194b229057e433b2745593ba556e927d3acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107fd7fc_d39a1e57",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-12T19:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bca30ba_473fc9af",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
