@@ -16,6 +16,24 @@
       "revId": "f1c4e4ede25e07978b81e2691b8d9d024df7461a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aeaea13_94b742e1",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-12T10:48:45Z",
+      "side": 1,
+      "message": "This should be fine, in all other cases we don\u0027t know anything about inobject_properties I think...",
+      "parentUuid": "0e0e2fb3_c4f7cdcb",
+      "revId": "f1c4e4ede25e07978b81e2691b8d9d024df7461a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
