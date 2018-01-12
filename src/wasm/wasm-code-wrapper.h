@@ -26,6 +26,8 @@ class WasmCodeWrapper {
   bool is_null() const { return code_ptr_.wasm_code_ == nullptr; }
   bool IsCodeObject() const;
 
+  void Disassemble(const char* name, Isolate* isolate, std::ostream& os) const;
+
  private:
   union {
     const wasm::WasmCode* wasm_code_;
