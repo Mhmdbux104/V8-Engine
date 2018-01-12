@@ -3,12 +3,14 @@
 # found in the LICENSE file.
 
 from . import base
+from .result import RerunResult
 
 
 class RerunProc(base.TestProcProducer):
   def __init__(self, rerun_max, rerun_max_total=None):
     super(RerunProc, self).__init__('Rerun')
-    self._rerun = dict()
+    self._rerun = {}
+    self._results = {}
     self._rerun_max = rerun_max
     self._rerun_total_left = rerun_max_total
 
@@ -17,17 +19,21 @@ class RerunProc(base.TestProcProducer):
     self._send_next_subtest(test)
 
   def _result_for(self, test, subtest, result):
+    self._results[test.procid].append(result)
+
     if self._needs_rerun(test, result):
       self._rerun[test.procid] += 1
       if self._rerun_total_left is not None:
         self._rerun_total_left -= 1
       self._send_next_subtest(test)
     else:
+      result = RerunResult.create(self._results[test.procid])
       self._finalize_test(test)
       self._send_result(test, result)
 
   def _init_test(self, test):
     self._rerun[test.procid] = 0
+    self._results[test.procid] = []
 
   def _needs_rerun(self, test, result):
     # TODO(majeski): Limit reruns count for slow tests.
@@ -42,3 +48,4 @@ class RerunProc(base.TestProcProducer):
 
   def _finalize_test(self, test):
     del self._rerun[test.procid]
+    del self._results[test.procid]
