@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "2c4c858f_7364c8ff",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-12T14:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d6eb50_019794ac",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05a7b648_2799bafa",
         "filename": "src/debug/debug.cc",
         "patchSetId": 2
@@ -131,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "5be1b21e_8510dee8",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-12T14:02:52Z",
+      "side": 1,
+      "message": "Done by removing RecordGenerator entirely",
+      "parentUuid": "05a7b648_2799bafa",
+      "range": {
+        "startLine": 1193,
+        "startChar": 38,
+        "endLine": 1193,
+        "endChar": 49
+      },
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff5c24ed_b2723dbc",
         "filename": "src/debug/debug.cc",
         "patchSetId": 2
@@ -145,6 +187,24 @@
       "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c406569_4db7c009",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-12T14:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5c24ed_b2723dbc",
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +228,30 @@
       "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e87730c8_27485cae",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-12T14:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff426f5_79db48a4",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "b763c808d9cb11d19b974a351b0d6c3189dc2bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
