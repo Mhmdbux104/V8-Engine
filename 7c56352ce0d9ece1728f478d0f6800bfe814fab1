@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "439f84e8_fc7757e6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3985,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-12T08:27:15Z",
+      "side": 1,
+      "message": "Nit: the variable name does not make sense now. Perhaps something like string_access_operator?",
+      "range": {
+        "startLine": 3985,
+        "startChar": 20,
+        "endLine": 3985,
+        "endChar": 37
+      },
+      "revId": "7c56352ce0d9ece1728f478d0f6800bfe814fab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
