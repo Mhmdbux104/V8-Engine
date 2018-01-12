@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "595089ab_34eb7f59",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-12T11:01:04Z",
+      "side": 1,
+      "message": "It is a bit unfortunate that this code does pretty much what the code above is doing, only in slightly different form. What is the reason for not using the same code above? Is it that we need to call UpdateAssignments?",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 7
+      },
+      "revId": "ad87a5d1444cced551d46f12e988e3f0950dc954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
