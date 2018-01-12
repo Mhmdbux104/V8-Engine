@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac0e2f1_589fb30e",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13649,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-12T09:03:15Z",
+      "side": 1,
+      "message": "I\u0027m surprised GC mole is not flagging this (does it run in CQ?). The compiler may choose to dereference info first, and then perform the call to evaluate the argument, then come back to the dereferend info, which may no longer valid due to GC.\n\nPlease put the result of FunctionHasNoSideEffect onto a separate line.",
+      "range": {
+        "startLine": 13649,
+        "startChar": 33,
+        "endLine": 13649,
+        "endChar": 77
+      },
+      "revId": "6dbbd281f79648cca736b993c12859d61145fb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
