@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "978c9404_92163163",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: now we have VariantsGenerator and VariantGenerator. Could you rename the old one into LegacyVariantsGenerator and move the code either of the new or the old, so that the two are side-by-side in each file?",
+      "range": {
+        "startLine": 155,
+        "startChar": 13,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e23a353_6968212c",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "This turned around because the previous version had a bug, but was also not used, right?",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fd2ba6_139dcafd",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: that,",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05edcbbb_ecc4fdcb",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: Rather inline here, since it\u0027s a one-liner only called once.",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1563a30_81bc4b29",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: are",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab0deb6_1a9293e7",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: Pull this outside the loop",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 71
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a53db30_68bce24b",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: None is the default",
+      "range": {
+        "startLine": 69,
+        "startChar": 47,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cdc556_473bfae4",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-12T09:11:36Z",
+      "side": 1,
+      "message": "nit: not variants_gen\n\nI\u0027d use explicit None comparisons only if we want to distinguish them from empty strings, lists, etc.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "04ad4a378cdde65d132a52468e79e0a2e161897b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
