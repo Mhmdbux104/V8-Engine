@@ -1030,7 +1030,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ ldrb(r1, MemOperand(kInterpreterBytecodeArrayRegister,
                          kInterpreterBytecodeOffsetRegister));
 #define JUMP_IF_EQUAL(NAME)                                              \
-  __ cmp(r1, Operand(static_cast<int>(interpreter::Bytecode::k##Name))); \
+  __ cmp(r1, Operand(static_cast<int>(interpreter::Bytecode::kReturn))); \
   __ b(&do_return, eq);
   RETURN_BYTECODE_LIST(JUMP_IF_EQUAL)
 #undef JUMP_IF_EQUAL
