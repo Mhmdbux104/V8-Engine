@@ -10656,6 +10656,13 @@ Node* CodeStubAssembler::IsElementsKindGreaterThan(
   return Int32GreaterThan(target_kind, Int32Constant(reference_kind));
 }
 
+Node* CodeStubAssembler::IsRuntimeCallStatsEnabled() {
+  Node* flag_ptr =
+      ExternalConstant(ExternalReference::address_of_runtime_stats_flag());
+  Node* const flag_value = Load(MachineType::IntPtr(), flag_ptr);
+  return WordNotEqual(flag_value, IntPtrConstant(0));
+}
+
 Node* CodeStubAssembler::IsDebugActive() {
   Node* is_debug_active = Load(
       MachineType::Uint8(),

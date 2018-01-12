@@ -1034,6 +1034,9 @@ class ExternalReference BASE_EMBEDDED {
   // Used to store the frame pointer to drop to when restarting a frame.
   static ExternalReference debug_restart_fp_address(Isolate* isolate);
 
+  // Used to check whether runtime call stats are enabled.
+  static ExternalReference address_of_runtime_stats_flag();
+
 #ifndef V8_INTERPRETED_REGEXP
   // C functions called from RegExp generated code.
 
