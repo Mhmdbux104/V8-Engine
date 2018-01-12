@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "115bd7e2_64883ac6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5230,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-12T14:59:39Z",
+      "side": 1,
+      "message": "nit: The TODO is outdated, since disassembly is taken care of now.",
+      "range": {
+        "startLine": 5230,
+        "startChar": 52,
+        "endLine": 5230,
+        "endChar": 70
+      },
+      "revId": "0f18be18019c3c759deb3bebec0c36d30ac06f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
