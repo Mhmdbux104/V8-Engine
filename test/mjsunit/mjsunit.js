@@ -311,15 +311,20 @@ var failWithMessage;
 
 
   function deepObjectEquals(a, b) {
+    print("deepObjectEquals");
     var aProps = Object.keys(a);
     aProps.sort();
     var bProps = Object.keys(b);
     bProps.sort();
+    print(aProps);
+    print(bProps);
     if (!deepEquals(aProps, bProps)) {
+      print("props not equal");
       return false;
     }
     for (var i = 0; i < aProps.length; i++) {
       if (!deepEquals(a[aProps[i]], b[aProps[i]])) {
+	print("prop " + aProps[i] + " not equal");
         return false;
       }
     }
@@ -328,6 +333,7 @@ var failWithMessage;
 
 
   function deepEquals(a, b) {
+    print("deepEquals " + a + " " + b);
     if (a === b) {
       // Check for -0.
       if (a === 0) return (1 / a) === (1 / b);

@@ -278,6 +278,9 @@ class HandleScope {
   template <typename T>
   Handle<T> CloseAndEscape(Handle<T> handle_value);
 
+  template <typename T, typename S>
+  void CloseAndEscape(Handle<T>* handle_value1, Handle<S>* handle_value2);
+
   Isolate* isolate() { return isolate_; }
 
   // Limit for number of handles with --check-handle-count. This is
