@@ -1024,6 +1024,9 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
                           kInterpreterBytecodeOffsetRegister, times_1, 0));
   __ cmpb(rbx, Immediate(static_cast<int>(interpreter::Bytecode::kReturn)));
   __ j(equal, &do_return, Label::kNear);
+  __ cmpb(rbx, Immediate(
+                   static_cast<int>(interpreter::Bytecode::kSuspendGenerator)));
+  __ j(equal, &do_return, Label::kNear);
 
   // Advance to the next bytecode and dispatch.
   AdvanceBytecodeOffset(masm, kInterpreterBytecodeArrayRegister,

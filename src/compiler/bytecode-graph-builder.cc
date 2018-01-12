@@ -2725,6 +2725,13 @@ void BytecodeGraphBuilder::VisitSuspendGenerator() {
 
   MakeNode(javascript()->GeneratorStore(register_count), value_input_count,
            value_inputs, false);
+
+  BuildLoopExitsForFunctionExit(bytecode_analysis()->GetInLivenessFor(
+      bytecode_iterator().current_offset()));
+  Node* pop_node = jsgraph()->ZeroConstant();
+  Node* control =
+      NewNode(common()->Return(), pop_node, environment()->LookupAccumulator());
+  MergeControlToLeaveFunction(control);
 }
 
 void BytecodeGraphBuilder::VisitRestoreGeneratorState() {
