@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79fc9412_2da8a6a9",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-12T14:46:33Z",
+      "side": 1,
+      "message": "Will be fixed in a follow-ups: https://crrev.com/i/542419 and https://crrev.com/c/854274.",
+      "parentUuid": "dc473d3a_42367451",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "207bccf6b51cf5c95b4ab75ff216d4df1d454461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ffc3394_18424d82",
         "filename": "infra/config/cq.cfg",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "207bccf6b51cf5c95b4ab75ff216d4df1d454461",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24206d23_aeab8227",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-12T14:46:33Z",
+      "side": 1,
+      "message": "Removed in a follow-up: https://crrev.com/c/864326.",
+      "parentUuid": "4ffc3394_18424d82",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "207bccf6b51cf5c95b4ab75ff216d4df1d454461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
