@@ -860,6 +860,16 @@ void Scanner::Scan() {
         token = ScanTemplateStart();
         break;
 
+      case '#':
+        token = Select(Token::HASHTAG);
+        if (!unicode_cache_->IsIdentifierStart(c0_)) {
+          PushBack(c0_);
+          ReportScannerError(source_pos(),
+                             MessageTemplate::kInvalidOrUnexpectedToken);
+          token = Token::ILLEGAL;
+        }
+        break;
+
       default:
         if (c0_ == kEndOfInput) {
           token = Token::EOS;
