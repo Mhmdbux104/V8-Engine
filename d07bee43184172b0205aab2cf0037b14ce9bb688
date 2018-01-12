@@ -52,6 +52,98 @@
       "revId": "d07bee43184172b0205aab2cf0037b14ce9bb688",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f320d738_41318884",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-12T00:07:59Z",
+      "side": 1,
+      "message": "Using the macro here prevents you from scheduling the instructions better. You could interleave the splat with the moves/shifts above.",
+      "range": {
+        "startLine": 2391,
+        "startChar": 0,
+        "endLine": 2391,
+        "endChar": 45
+      },
+      "revId": "d07bee43184172b0205aab2cf0037b14ce9bb688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5cdf06_5e5ac4f5",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-12T00:07:59Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 2427,
+        "startChar": 0,
+        "endLine": 2427,
+        "endChar": 45
+      },
+      "revId": "d07bee43184172b0205aab2cf0037b14ce9bb688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff4c80cc_3920d70a",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-12T00:07:59Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 2511,
+        "startChar": 0,
+        "endLine": 2511,
+        "endChar": 45
+      },
+      "revId": "d07bee43184172b0205aab2cf0037b14ce9bb688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1900880c_ec450e00",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-12T00:07:59Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 2551,
+        "startChar": 0,
+        "endLine": 2551,
+        "endChar": 45
+      },
+      "revId": "d07bee43184172b0205aab2cf0037b14ce9bb688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
