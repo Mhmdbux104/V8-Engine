@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7dc14b2b_12ec7685",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-12T15:34:13Z",
+      "side": 1,
+      "message": "Assuming you meant ArrayLike.of since Array.of is static, then yes.",
+      "parentUuid": "68dc8683_4f9773c4",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5487767_41e5d66e",
         "filename": "test/js-perf-test/Array/of.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d23f3e2_0adaa7bc",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-12T15:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5487767_41e5d66e",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f24194f6_a6901706",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-12T15:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f61ed05_d179caf1",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a0f25d_eca74b5d",
         "filename": "test/js-perf-test/Array/of.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c122cd99_63a9fdd1",
+        "filename": "test/js-perf-test/Array/of.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-12T15:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a0f25d_eca74b5d",
+      "revId": "8ddc29ae58cc6eed678fe61a7543f4666da353fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
