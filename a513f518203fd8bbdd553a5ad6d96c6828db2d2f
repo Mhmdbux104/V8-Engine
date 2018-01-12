@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d79a161b_59ef04ed",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-01-12T10:39:16Z",
+      "side": 1,
+      "message": "Perhaps we should also type this argument with SloppyTNode\u003cInt32T\u003e.",
+      "range": {
+        "startLine": 1159,
+        "startChar": 35,
+        "endLine": 1159,
+        "endChar": 39
+      },
+      "revId": "a513f518203fd8bbdd553a5ad6d96c6828db2d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
