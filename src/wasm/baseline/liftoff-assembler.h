@@ -340,6 +340,8 @@ class LiftoffAssembler : public TurboAssembler {
 
   inline void DropStackSlotsAndRet(uint32_t num_stack_slots);
 
+  inline void CallNativeWasmCode(Address addr);
+
   ////////////////////////////////////
   // End of platform-specific part. //
   ////////////////////////////////////

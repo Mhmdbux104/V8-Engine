@@ -517,6 +517,10 @@ void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   ret(static_cast<int>(num_stack_slots * kPointerSize));
 }
 
+void LiftoffAssembler::CallNativeWasmCode(Address addr) {
+  wasm_call(addr, RelocInfo::WASM_CALL);
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
