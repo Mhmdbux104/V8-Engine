@@ -1028,7 +1028,8 @@ void InstructionSelector::EmitPrepareResults(ZoneVector<PushParameter>* results,
         MarkAsFloat64(output.node);
       }
       InstructionOperand result = g.DefineAsRegister(output.node);
-      Emit(kIA32Peek | MiscField::encode(reverse_slot), result);
+      InstructionOperand slot = g.UseImmediate(reverse_slot);
+      Emit(kIA32Peek, 1, &result, 1, &slot);
     }
     if (output.location.GetType() == MachineType::Float64()) {
       // Float64 require an implicit second slot.
