@@ -181,6 +181,10 @@ CallDescriptor* CreateRandomCallDescriptor(Zone* zone, size_t return_count,
   input->NextInt8(1);
 
   int stack_params = stack_slots;
+#if V8_TARGET_ARCH_ARM64
+  bool align_stack_slots = (stack_slots % 2 == 1);
+  if (align_stack_slots) ++stack_slots;
+#endif
   int int_returns = 0;
   int float_returns = 0;
   for (size_t i = 0; i < return_count; i++) {
@@ -190,6 +194,9 @@ CallDescriptor* CreateRandomCallDescriptor(Zone* zone, size_t return_count,
     locations.AddReturn(location);
   }
   int stack_returns = stack_slots - stack_params;
+#if V8_TARGET_ARCH_ARM64
+  if (align_stack_slots) --stack_returns;
+#endif
 
   MachineType target_type = MachineType::AnyTagged();
   LinkageLocation target_loc = LinkageLocation::ForAnyRegister(target_type);
