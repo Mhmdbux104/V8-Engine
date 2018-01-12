@@ -7,8 +7,7 @@
       '../tools/run-tests.py',
     ],
   },
-  'includes': [
-    'cctest/cctest.isolate',
+  'includes': [z
     'debugger/debugger.isolate',
     'fuzzer/fuzzer.isolate',
     'inspector/inspector.isolate',

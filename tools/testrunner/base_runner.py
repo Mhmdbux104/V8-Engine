@@ -62,6 +62,15 @@ TEST_MAP = {
     "intl",
     "unittests",
   ],
+  # This needs to stay in sync with test/d8_default.isolate.
+  "d8_default": [
+    "debugger",
+    "mjsunit",
+    "webkit",
+    "message",
+    "preparser",
+    "intl",
+  ],
   # This needs to stay in sync with test/optimize_for_size.isolate.
   "optimize_for_size": [
     "debugger",
