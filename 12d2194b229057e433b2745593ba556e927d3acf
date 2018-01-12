@@ -50,6 +50,23 @@
       "revId": "12d2194b229057e433b2745593ba556e927d3acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bca30ba_473fc9af",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-12T18:01:41Z",
+      "side": 1,
+      "message": "As discussed offline, I think you need to scan the \u0027#\u0027 and the following identifier as a single token.",
+      "revId": "12d2194b229057e433b2745593ba556e927d3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
