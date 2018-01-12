@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "179e27c5_be2c7616",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-12T07:46:22Z",
+      "side": 1,
+      "message": "Could you add a comment here explaining that this is used for StringCharAt,StringCharCodeAt and StringCodePointAt as they all have the same interface?\n\nJust makes it quicker to read and understand exactly why this exists.",
+      "revId": "d1024c8565822d4f5ed04f509b38a6466b60d178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
