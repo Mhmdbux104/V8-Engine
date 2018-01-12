@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a76871e9_14249bdf",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-12T12:11:40Z",
+      "side": 1,
+      "message": "nit: This no longer shows in which order and nesting these methods are intended do be called. Would it help to add numbering to the steps and put them in order? WDYT? I am thinking along the lines of ...\n\n// Step A: Run the graph creation.\nbool CreateGraph();\n\n// Step B: Run the concurrent optimization passes.\nbool OptimizeGraph(...);\n\n// Step B.1 (part of B above): Produce a scheduled graph.\nvoid ComputeScheduledGraph();\n\n// Step B.2 (part of B above): Select instructions from a scheduled graph.\nbool SelectInstructions();\n\n// Step C: Run the code assembly pass.\nvoid AssembleCode();\n\n// Step D: Run the code finalization pass.\nHandle\u003cCode\u003e FinalizeCode();",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 44
+      },
+      "revId": "fab2803909778247826c23ea1bf1e50657ad8e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
