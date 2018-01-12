@@ -2857,13 +2857,25 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
   Label out(this), loop(this, 2, vars), loop_end(this),
       if_nofurthermatches(this);
 
+  TNode<Smi> const replace_length = LoadStringLengthAsSmi(replace_string);
+
   // Is {regexp} global?
   Node* const is_global = FastFlagGetter(regexp, JSRegExp::kGlobal);
   GotoIfNot(is_global, &loop);
 
   var_is_unicode.Bind(FastFlagGetter(regexp, JSRegExp::kUnicode));
   FastStoreLastIndex(regexp, smi_zero);
-  Goto(&loop);
+  GotoIf(SmiNotEqual(replace_length, smi_zero), &loop);
+
+  // Global regexp with a replace length of zero is faster through the runtime.
+  Node* const native_context = LoadNativeContext(context);
+  Node* const last_match_info =
+      LoadContextElement(native_context, Context::REGEXP_LAST_MATCH_INFO_INDEX);
+  Node* const result =
+      CallRuntime(Runtime::kStringReplaceGlobalRegExpWithString, context,
+                  string, regexp, replace_string, last_match_info);
+  var_result.Bind(result);
+  Goto(&out);
 
   BIND(&loop);
   {
@@ -2878,7 +2890,6 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
           var_match_indices.value(), RegExpMatchInfo::kFirstCaptureIndex + 1);
 
       Label if_replaceisempty(this), if_replaceisnotempty(this);
-      TNode<Smi> const replace_length = LoadStringLengthAsSmi(replace_string);
       Branch(SmiEqual(replace_length, smi_zero), &if_replaceisempty,
              &if_replaceisnotempty);
 
