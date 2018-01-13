@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15dedbc0_f165ff91",
+        "filename": "src/base/platform/platform-posix-time.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-01-13T11:04:00Z",
+      "side": 1,
+      "message": "What\u0027s the motivation for preferring the old behavior here? Is it not possible to implement the new specification using POSIX APIs?",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359ce04a_e1f42e19",
+        "filename": "src/base/platform/platform-posix.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-01-13T11:04:00Z",
+      "side": 1,
+      "message": "Probably no need to check this in.",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef145fa1_a3daf89f",
+        "filename": "src/date.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-01-13T11:04:00Z",
+      "side": 1,
+      "message": "I was trying to avoid this sort of check for the flag after initially creating the timezone cache (with the whole object oriented refactoring). However, it looks like you do a good job here avoiding the potential performance penalty of calling into the OS too many times, so this seems reasonable.",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e32249_646a3b81",
+        "filename": "src/date.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-01-13T11:04:00Z",
+      "side": 1,
+      "message": "Nit: Rather than updating this to a number, refer to an anchor in the text as follows:\n\nES#sec-local-time-zone-adjustment",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb56552e_125a25cb",
+        "filename": "src/intl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-01-13T11:04:00Z",
+      "side": 1,
+      "message": "This seems OK if we\u0027re careful about checking that this property is maintained as ICU upgrades happen, but personally I was picturing that this would be implemented using a Calendar instance. We don\u0027t need the overhead of creating a new Calendar instance on each call to this function, since we could store the Calendar in the ICUTimezoneCache object, so we can pass in the appropriate setting. Did you consider this sort of implementation?",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

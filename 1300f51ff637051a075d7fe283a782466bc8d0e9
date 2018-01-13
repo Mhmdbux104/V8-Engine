@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d810ec6_c99e539b",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-01-13T11:04:00Z",
+      "side": 0,
+      "message": "Seems like this is some nice, unrelated cleanup. Could you mention that in the commit message?",
+      "revId": "1300f51ff637051a075d7fe283a782466bc8d0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
