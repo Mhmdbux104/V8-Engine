@@ -2786,6 +2786,7 @@ class V8_EXPORT String : public Name {
     V8_DEPRECATE_SOON("Use Isolate version",
                       explicit Utf8Value(Local<v8::Value> obj));
     Utf8Value(Isolate* isolate, Local<v8::Value> obj);
+    explicit Utf8Value(Local<String> str);
     ~Utf8Value();
     char* operator*() { return str_; }
     const char* operator*() const { return str_; }
@@ -2796,6 +2797,8 @@ class V8_EXPORT String : public Name {
     void operator=(const Utf8Value&) = delete;
 
    private:
+    void Init(Local<String> str);
+
     char* str_;
     int length_;
   };
@@ -2808,9 +2811,9 @@ class V8_EXPORT String : public Name {
    */
   class V8_EXPORT Value {
    public:
-    V8_DEPRECATE_SOON("Use Isolate version",
-                      explicit Value(Local<v8::Value> obj));
+    V8_DEPRECATED("Use Isolate version", explicit Value(Local<v8::Value> obj));
     Value(Isolate* isolate, Local<v8::Value> obj);
+    explicit Value(Local<String> str);
     ~Value();
     uint16_t* operator*() { return str_; }
     const uint16_t* operator*() const { return str_; }
@@ -2821,6 +2824,8 @@ class V8_EXPORT String : public Name {
     void operator=(const Value&) = delete;
 
    private:
+    void Init(Local<String> str);
+
     uint16_t* str_;
     int length_;
   };
