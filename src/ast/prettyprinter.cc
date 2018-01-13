@@ -326,6 +326,10 @@ void CallPrinter::VisitProperty(Property* node) {
   }
 }
 
+void CallPrinter::VisitPrivateName(PrivateName* node) {
+  Find(node->name(), true);
+}
+
 void CallPrinter::VisitResolvedProperty(ResolvedProperty* node) {}
 
 void CallPrinter::VisitCall(Call* node) {
@@ -1053,8 +1057,11 @@ void AstPrinter::PrintClassProperties(
       case ClassLiteral::Property::SETTER:
         prop_kind = "SETTER";
         break;
-      case ClassLiteral::Property::FIELD:
-        prop_kind = "FIELD";
+      case ClassLiteral::Property::PUBLIC_FIELD:
+        prop_kind = "PUBLIC FIELD";
+        break;
+      case ClassLiteral::Property::PRIVATE_FIELD:
+        prop_kind = "PRIVATE FIELD";
         break;
     }
     EmbeddedVector<char, 128> buf;
@@ -1232,6 +1239,7 @@ void AstPrinter::VisitThrow(Throw* node) {
   Visit(node->exception());
 }
 
+void AstPrinter::VisitPrivateName(PrivateName* node) { Visit(node->name()); }
 
 void AstPrinter::VisitProperty(Property* node) {
   EmbeddedVector<char, 128> buf;
@@ -1240,8 +1248,10 @@ void AstPrinter::VisitProperty(Property* node) {
 
   Visit(node->obj());
   LhsKind property_kind = Property::GetAssignType(node);
-  if (property_kind == NAMED_PROPERTY ||
-      property_kind == NAMED_SUPER_PROPERTY) {
+  if (property_kind == PRIVATE_PROPERTY) {
+    Visit(node->key());
+  } else if (property_kind == NAMED_PROPERTY ||
+             property_kind == NAMED_SUPER_PROPERTY) {
     PrintLiteralIndented("NAME", node->key()->AsLiteral(), false);
   } else {
     DCHECK(property_kind == KEYED_PROPERTY ||

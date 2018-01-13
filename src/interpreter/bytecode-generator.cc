@@ -1596,6 +1596,23 @@ void BytecodeGenerator::VisitForInAssignment(Expression* expr) {
       builder()->LoadAccumulatorWithRegister(value);
       break;
     }
+    case PRIVATE_PROPERTY: {
+      RegisterAllocationScope register_scope(this);
+      Register value = register_allocator()->NewRegister();
+      builder()->StoreAccumulatorInRegister(value);
+      Register object = VisitForRegisterValue(property->obj());
+      Register key = register_allocator()->NewRegister();
+      VariableProxy* private_name_var =
+          property->key()->AsPrivateName()->name()->AsVariableProxy();
+      BuildVariableLoad(private_name_var->var(), HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(key).LoadAccumulatorWithRegister(
+          value);
+      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
+      builder()->StoreKeyedProperty(object, key, feedback_index(slot),
+                                    language_mode());
+      builder()->LoadAccumulatorWithRegister(value);
+      break;
+    }
     case KEYED_PROPERTY: {
       RegisterAllocationScope register_scope(this);
       Register value = register_allocator()->NewRegister();
@@ -1884,7 +1901,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
               .Bind(&done);
         }
 
-        if (property->kind() == ClassLiteral::Property::FIELD) {
+        if (property->kind() == ClassLiteral::Property::PUBLIC_FIELD) {
           // Initialize field's name variable with the computed name.
           DCHECK_NOT_NULL(property->computed_name_var());
           builder()->LoadAccumulatorWithRegister(key);
@@ -1892,11 +1909,28 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
                                   HoleCheckMode::kElided);
         }
       }
-      if (property->kind() == ClassLiteral::Property::FIELD) {
+      if (property->kind() == ClassLiteral::Property::PUBLIC_FIELD) {
         // We don't compute field's value here, but instead do it in the
         // initializer function.
         continue;
       }
+
+      if (property->kind() == ClassLiteral::Property::PRIVATE_FIELD) {
+        RegisterList runtime_call_args =
+            register_allocator()->NewRegisterList(1);
+        // TODO(gsathya): Change Runtime::kCreatePrivateSymbol to
+        // accept variable args so that we don't have to pass
+        // undefined as an argument.
+        builder()->LoadUndefined().StoreAccumulatorInRegister(
+            runtime_call_args[0]);
+        builder()->CallRuntime(Runtime::kCreatePrivateSymbol,
+                               runtime_call_args);
+        DCHECK_NOT_NULL(property->private_field_name_var());
+        BuildVariableAssignment(property->private_field_name_var(), Token::INIT,
+                                HoleCheckMode::kElided);
+        continue;
+      }
+
       Register value = register_allocator()->GrowRegisterList(&args);
       VisitForRegisterValue(property->value(), value);
     }
@@ -1976,11 +2010,17 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
     ClassLiteral::Property* property = expr->fields()->at(i);
 
     if (property->is_computed_name()) {
+      DCHECK_EQ(property->kind(), ClassLiteral::Property::PUBLIC_FIELD);
       Variable* var = property->computed_name_var();
       DCHECK_NOT_NULL(var);
       // The computed name is already evaluated and stored in a
       // variable at class definition time.
       BuildVariableLoad(var, HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(key);
+    } else if (property->kind() == ClassLiteral::Property::PRIVATE_FIELD) {
+      Variable* private_field_name_var = property->private_field_name_var();
+      DCHECK_NOT_NULL(private_field_name_var);
+      BuildVariableLoad(private_field_name_var, HoleCheckMode::kElided);
       builder()->StoreAccumulatorInRegister(key);
     } else {
       BuildLoadPropertyKey(property, key);
@@ -2754,6 +2794,8 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
       VisitForRegisterValue(property->key(), super_property_args[2]);
       break;
     }
+    case PRIVATE_PROPERTY:
+      UNREACHABLE();
   }
 
   // Evaluate the value and potentially handle compound assignments by loading
@@ -2787,6 +2829,8 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
                                super_property_args.Truncate(3));
         break;
       }
+      case PRIVATE_PROPERTY:
+        UNREACHABLE();
     }
     BinaryOperation* binop = expr->AsCompoundAssignment()->binary_operation();
     FeedbackSlot slot = feedback_spec()->AddBinaryOpICSlot();
@@ -2856,6 +2900,8 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
           .CallRuntime(StoreKeyedToSuperRuntimeId(), super_property_args);
       break;
     }
+    case PRIVATE_PROPERTY:
+      UNREACHABLE();
   }
 }
 
@@ -3291,6 +3337,15 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
           feedback_index(feedback_spec()->AddLoadICSlot()));
       break;
     }
+    case PRIVATE_PROPERTY: {
+      VariableProxy* private_name_var =
+          property->key()->AsPrivateName()->name()->AsVariableProxy();
+      BuildVariableLoad(private_name_var->var(), HoleCheckMode::kElided);
+      builder()->SetExpressionPosition(property);
+      builder()->LoadKeyedProperty(
+          obj, feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+      break;
+    }
     case KEYED_PROPERTY: {
       VisitForAccumulatorValue(property->key());
       builder()->SetExpressionPosition(property);
@@ -3362,6 +3417,11 @@ void BytecodeGenerator::VisitProperty(Property* expr) {
   } else {
     VisitPropertyLoad(Register::invalid_value(), expr);
   }
+}
+
+void BytecodeGenerator::VisitPrivateName(PrivateName* expr) {
+  // Handled by VisitProperty().
+  UNREACHABLE();
 }
 
 void BytecodeGenerator::VisitResolvedProperty(ResolvedProperty* expr) {
@@ -3806,6 +3866,8 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       builder()->CallRuntime(Runtime::kLoadKeyedFromSuper, load_super_args);
       break;
     }
+    case PRIVATE_PROPERTY:
+      UNREACHABLE();
   }
 
   // Save result for postfix expressions.
@@ -3872,6 +3934,8 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
           .CallRuntime(StoreKeyedToSuperRuntimeId(), super_property_args);
       break;
     }
+    case PRIVATE_PROPERTY:
+      UNREACHABLE();
   }
 
   // Restore old value for postfix expressions.

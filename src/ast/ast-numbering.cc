@@ -195,6 +195,10 @@ void AstNumberingVisitor::VisitProperty(Property* node) {
   Visit(node->obj());
 }
 
+void AstNumberingVisitor::VisitPrivateName(PrivateName* node) {
+  Visit(node->name());
+}
+
 void AstNumberingVisitor::VisitResolvedProperty(ResolvedProperty* node) {
   Visit(node->object());
   Visit(node->property());

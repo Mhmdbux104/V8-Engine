@@ -393,6 +393,12 @@ void AstTraversalVisitor<Subclass>::VisitProperty(Property* expr) {
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitPrivateName(PrivateName* expr) {
+  PROCESS_EXPRESSION(expr);
+  RECURSE_EXPRESSION(Visit(expr->name()));
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitResolvedProperty(
     ResolvedProperty* expr) {
   PROCESS_EXPRESSION(expr);

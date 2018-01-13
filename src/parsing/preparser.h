@@ -587,6 +587,9 @@ class PreParserFactory {
     }
     return PreParserExpression::Property();
   }
+  PreParserExpression NewPrivateName(const PreParserExpression& name, int pos) {
+    return PreParserExpression::Default();
+  }
   PreParserExpression NewUnaryOperation(Token::Value op,
                                         const PreParserExpression& expression,
                                         int pos) {
@@ -1146,7 +1149,7 @@ class PreParser : public ParserBase<PreParser> {
                                       bool is_static, bool is_constructor,
                                       bool is_computed_name,
                                       ClassInfo* class_info, bool* ok) {
-    if (kind == ClassLiteralProperty::FIELD && is_computed_name) {
+    if (kind == ClassLiteralProperty::PUBLIC_FIELD && is_computed_name) {
       scope()->DeclareVariableName(
           ClassFieldVariableName(ast_value_factory(),
                                  class_info->computed_field_count),
