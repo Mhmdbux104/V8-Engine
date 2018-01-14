@@ -22,6 +22,30 @@
       "revId": "fab2803909778247826c23ea1bf1e50657ad8e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adcd1809_b43d62af",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-14T08:42:43Z",
+      "side": 1,
+      "message": "Done, although I think this should be refactored so that B.1 and B.2 are not part of B anymore. The split point between SelectInstructions and AssembleCode seems to be rather arbitrary. WDYT?",
+      "parentUuid": "a76871e9_14249bdf",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 44
+      },
+      "revId": "fab2803909778247826c23ea1bf1e50657ad8e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
