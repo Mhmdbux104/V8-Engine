@@ -16,6 +16,24 @@
       "revId": "a637117374ffd566feffdb0bc90e1e87388817d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a7ced3_7d6353b5",
+        "filename": "test/fuzzer/multi-return.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-15T12:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2ad1f6_fd4098bb",
+      "revId": "a637117374ffd566feffdb0bc90e1e87388817d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
