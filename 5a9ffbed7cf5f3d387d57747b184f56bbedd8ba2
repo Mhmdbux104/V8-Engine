@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b1cc575_4f7849b8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-15T09:17:54Z",
+      "side": 1,
+      "message": "nit: PRIVATE_NAME",
+      "range": {
+        "startLine": 1598,
+        "startChar": 16,
+        "endLine": 1598,
+        "endChar": 27
+      },
+      "revId": "5a9ffbed7cf5f3d387d57747b184f56bbedd8ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f05aa48_82a2a5e0",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5015,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-15T09:17:54Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 5015,
+        "startChar": 46,
+        "endLine": 5015,
+        "endChar": 71
+      },
+      "revId": "5a9ffbed7cf5f3d387d57747b184f56bbedd8ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
