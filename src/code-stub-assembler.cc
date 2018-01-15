@@ -10467,6 +10467,14 @@ void CodeStubArguments::PopAndReturn(Node* value) {
   } else {
     pop_count = argc_;
   }
+
+  // Ensure that pop_count is either a non-constant IntPtrT or constant Int32.
+  pop_count = assembler_->ParameterToWord(pop_count, argc_mode_);
+  intptr_t const_value;
+  if (assembler_->ToIntPtrConstant(pop_count, const_value)) {
+    pop_count = assembler_->TruncateInt64ToInt32(pop_count);
+  }
+
   assembler_->PopAndReturn(pop_count, value);
 }
 
