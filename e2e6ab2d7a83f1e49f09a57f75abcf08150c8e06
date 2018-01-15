@@ -16,6 +16,24 @@
       "revId": "e2e6ab2d7a83f1e49f09a57f75abcf08150c8e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a07736f_52de40e3",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-15T09:41:24Z",
+      "side": 1,
+      "message": "Yes, I am working on a CL which adds a {is_liftoff} method to WasmCodeWrapper. Will upload once it\u0027s finished.",
+      "parentUuid": "df028d7f_5e7abb0b",
+      "revId": "e2e6ab2d7a83f1e49f09a57f75abcf08150c8e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
