@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1e7475_90b553b9",
+        "filename": "infra/testing/client.v8.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T13:53:14Z",
+      "side": 1,
+      "message": "For decent runtime, you need 2 shards for release and 3 shards for debug.",
+      "range": {
+        "startLine": 32,
+        "startChar": 62,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "31bbc332dab340053bc2e11691fd9bc12bc744ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b5e52db_a7618a67",
+        "filename": "infra/testing/client.v8.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T13:53:14Z",
+      "side": 1,
+      "message": "See: https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/testing.py?q\u003d/testing.py\u0026sq\u003dpackage:chromium\u0026l\u003d126\n\nI think you might need test262_variants as test262 will try to pass --variants\u003ddefault.",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "31bbc332dab340053bc2e11691fd9bc12bc744ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
