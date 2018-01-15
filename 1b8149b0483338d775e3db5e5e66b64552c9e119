@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fab49706_ae03aa4c",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T21:20:14Z",
+      "side": 1,
+      "message": "Do we need to distinguish these two? I wouldn\u0027t optimize for the junit indicator.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "1b8149b0483338d775e3db5e5e66b64552c9e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbbb342_741b04d1",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T21:20:14Z",
+      "side": 1,
+      "message": "nit: maybe direct return",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "1b8149b0483338d775e3db5e5e66b64552c9e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a72109_190ba1d0",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T21:20:14Z",
+      "side": 1,
+      "message": "I need to think more about this. I\u0027d find it more OO if this was baked into the implementation of _send_result in the superclass. Subclasses then need to decide for the value of _reduce_result.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 59
+      },
+      "revId": "1b8149b0483338d775e3db5e5e66b64552c9e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1441811f_d6cf0195",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T21:20:14Z",
+      "side": 1,
+      "message": "We could revive this and pass the self._prev_requirement only once to each worker instead of to each job, since it doesn\u0027t vary per job.",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "1b8149b0483338d775e3db5e5e66b64552c9e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb4bf03_a030c684",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T21:20:14Z",
+      "side": 1,
+      "message": "Since this is used per default on all infrastructure, we wouldn\u0027t win much. This indicator doesn\u0027t need stdout/stderr on PASS. Only the duration.",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 43
+      },
+      "revId": "1b8149b0483338d775e3db5e5e66b64552c9e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22050d55_4b2ed642",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-15T21:20:14Z",
+      "side": 1,
+      "message": "How about this: Maybe only implement the case that currently exists (no result) and assert that the other isn\u0027t used. I\u0027d assert during setup and hard-code the implementation for the supported case only.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "1b8149b0483338d775e3db5e5e66b64552c9e119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
