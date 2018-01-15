@@ -385,6 +385,9 @@ class BytecodeGraphBuilder {
   // values from all predecessors of the merge in question.
   ZoneMap<int, Environment*> merge_environments_;
 
+  // Another one
+  ZoneMap<int, Environment*> generator_merge_environments_;
+
   // Exception handlers currently entered by the iteration.
   ZoneStack<ExceptionHandler> exception_handlers_;
   int current_exception_handler_;

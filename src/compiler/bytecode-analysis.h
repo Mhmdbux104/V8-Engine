@@ -39,6 +39,13 @@ class V8_EXPORT_PRIVATE BytecodeLoopAssignments {
   BitVector* bit_vector_;
 };
 
+struct V8_EXPORT_PRIVATE SuspendPointTarget {
+  int suspend_id;
+  int target_offset;
+  int final_target_offset;
+  bool is_leaf;
+};
+
 struct V8_EXPORT_PRIVATE LoopInfo {
  public:
   LoopInfo(int parent_offset, int parameter_count, int register_count,
@@ -48,6 +55,15 @@ struct V8_EXPORT_PRIVATE LoopInfo {
 
   int parent_offset() const { return parent_offset_; }
 
+  const std::vector<SuspendPointTarget>& suspend_point_targets() const {
+    return suspend_point_targets_;
+  }
+  void AddSuspendTarget(int id, int target_offset, int final_target_offset,
+                        bool is_leaf) {
+    suspend_point_targets_.push_back(
+        SuspendPointTarget{id, target_offset, final_target_offset, is_leaf});
+  }
+
   BytecodeLoopAssignments& assignments() { return assignments_; }
   const BytecodeLoopAssignments& assignments() const { return assignments_; }
 
@@ -55,6 +71,7 @@ struct V8_EXPORT_PRIVATE LoopInfo {
   // The offset to the parent loop, or -1 if there is no parent.
   int parent_offset_;
   BytecodeLoopAssignments assignments_;
+  std::vector<SuspendPointTarget> suspend_point_targets_;
 };
 
 class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
@@ -78,10 +95,15 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
   // Get the loop info of the loop header at {header_offset}.
   const LoopInfo& GetLoopInfoFor(int header_offset) const;
 
+  const std::vector<SuspendPointTarget>& suspend_point_targets() const {
+    return suspend_point_targets_;
+  }
+
   // True if the current analysis has an OSR entry point.
   bool HasOsrEntryPoint() const { return osr_entry_point_ != -1; }
 
   int osr_entry_point() const { return osr_entry_point_; }
+
   // Gets the in-liveness for the bytecode at {offset}.
   const BytecodeLivenessState* GetInLivenessFor(int offset) const;
 
@@ -112,6 +134,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
 
   ZoneStack<LoopStackEntry> loop_stack_;
   ZoneVector<int> loop_end_index_queue_;
+  std::vector<SuspendPointTarget> suspend_point_targets_;
 
   ZoneMap<int, int> end_to_header_;
   ZoneMap<int, LoopInfo> header_to_info_;
