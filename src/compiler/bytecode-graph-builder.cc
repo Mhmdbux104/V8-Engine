@@ -2806,35 +2806,53 @@ void BytecodeGraphBuilder::VisitSwitchOnGeneratorState() {
   // interpreter::JumpTableTargetOffsets offsets =
   //     bytecode_iterator().GetJumpTableTargetOffsets();
 
-  Node* generator_state =
-      NewNode(javascript()->GeneratorRestoreContinuation(), generator);
-  Node* generator_state_smi = generator_state;
+  Node* generator_is_undefined =
+      NewNode(simplified()->ReferenceEqual(), generator,
+              jsgraph()->UndefinedConstant());
 
-  environment()->BindGeneratorState(generator_state_smi);
+  NewBranch(generator_is_undefined);
+  {
+    SubEnvironment resume_env(this);
+    NewIfFalse();
 
-  const auto& suspend_targets = bytecode_analysis()->suspend_point_targets();
+    Node* generator_state =
+        NewNode(javascript()->GeneratorRestoreContinuation(), generator);
+    Node* generator_state_smi = generator_state;
 
-  NewSwitch(generator_state_smi, static_cast<int>(suspend_targets.size() + 1));
-  for (const auto& entry : suspend_targets) {
-    SubEnvironment sub_environment(this);
-    NewIfValue(entry.suspend_id);
-    if (entry.is_leaf) {
-      // PrintF("Last jump for suspend %d : %d\n", entry.suspend_id,
-      //       entry.target_offset);
-      environment()->BindGeneratorState(
-          jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
-      MergeIntoSuccessorEnvironment(entry.target_offset);
-    } else {
-      // PrintF("Jump to next header for suspend %d : %d\n", entry.suspend_id,
-      //        entry.target_offset);
-      generator_merge_environments_[entry.suspend_id] = environment();
+    environment()->BindGeneratorState(generator_state_smi);
+
+    Node* generator_context =
+        NewNode(javascript()->GeneratorRestoreContext(), generator);
+    environment()->SetContext(generator_context);
+
+    const auto& suspend_targets = bytecode_analysis()->suspend_point_targets();
+
+    NewSwitch(generator_state_smi,
+              static_cast<int>(suspend_targets.size() + 1));
+    for (const auto& entry : suspend_targets) {
+      SubEnvironment sub_environment(this);
+      NewIfValue(entry.suspend_id);
+      if (entry.is_leaf) {
+        // PrintF("Last jump for suspend %d : %d\n", entry.suspend_id,
+        //       entry.target_offset);
+        environment()->BindGeneratorState(
+            jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
+        MergeIntoSuccessorEnvironment(entry.target_offset);
+      } else {
+        // PrintF("Jump to next header for suspend %d : %d\n", entry.suspend_id,
+        //        entry.target_offset);
+        generator_merge_environments_[entry.suspend_id] = environment();
+      }
     }
+
+    NewIfDefault();
+    NewNode(simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
+    Node* control = NewNode(common()->Throw());
+    MergeControlToLeaveFunction(control);
   }
 
-  NewIfDefault();
-  NewNode(simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
-  Node* control = NewNode(common()->Throw());
-  MergeControlToLeaveFunction(control);
+  // Fallthrough for the first-call case.
+  NewIfTrue();
 }
 
 void BytecodeGraphBuilder::VisitResumeGenerator() {
