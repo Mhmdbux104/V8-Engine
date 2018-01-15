@@ -1700,7 +1700,8 @@ void InstructionSelector::EmitPrepareResults(ZoneVector<PushParameter>* results,
         MarkAsFloat64(output.node);
       }
       InstructionOperand result = g.DefineAsRegister(output.node);
-      Emit(kMips64Peek | MiscField::encode(reverse_slot), result);
+      InstructionOperand slot = g.UseImmediate(reverse_slot);
+      Emit(kMips64Peek, 1, &result, 1, &slot);
     }
     reverse_slot += output.location.GetSizeInPointers();
   }
