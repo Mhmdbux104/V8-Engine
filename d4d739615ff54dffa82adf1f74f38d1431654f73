@@ -16,6 +16,24 @@
       "revId": "d4d739615ff54dffa82adf1f74f38d1431654f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d4231b_504c6a64",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10471,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-15T16:52:03Z",
+      "side": 1,
+      "message": "It DCHECKs here:\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/x64/code-generator-x64.cc?q\u003dassemblereturn\u0026sq\u003dpackage:chromium\u0026l\u003d3051\n\nI\u0027m worried that changing this code to allow int64 immediates will have implications I don\u0027t really understand. For instance hiding real bugs introduced by others who never intended to use an int64 to shift the stack pointer.\n\nWhile we could change that code to do the int64-\u003eint32 conversion, it seems that whoever wrote the Assembler::PopAndReturn test also expects it to take a Int32:\n\nhttps://cs.chromium.org/chromium/src/v8/test/cctest/test-code-stub-assembler.cc?q\u003dtest-code-stub\u0026sq\u003dpackage:chromium\u0026l\u003d1528\n\nWDYT?",
+      "parentUuid": "f3a3492b_a5883715",
+      "revId": "d4d739615ff54dffa82adf1f74f38d1431654f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
