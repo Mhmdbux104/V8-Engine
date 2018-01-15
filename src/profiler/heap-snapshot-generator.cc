@@ -616,12 +616,28 @@ HeapEntry* V8HeapExplorer::AddEntry(HeapObject* object) {
   } else if (object->IsJSObject()) {
     const char* name = names_->GetName(
         GetConstructorName(JSObject::cast(object)));
+    if (!strncmp(name, "Window", 6)) {
+      PrintF("found a window object %p (%d)\n", object, object->Size());
+      object->ShortPrint();
+      object->map()->Print();
+      PrintF("\n");
+    }
     if (object->IsJSGlobalObject()) {
       const char* tag = objects_tags_.GetTag(object);
       if (tag != nullptr) {
         name = names_->GetFormatted("%s / %s", name, tag);
       }
     }
+    if (object->IsJSGlobalProxy()) {
+      name = names_->GetFormatted("%s (PROXY)", name);
+    }
+    if (object->map()->instance_type() == JS_API_OBJECT_TYPE) {
+      name = names_->GetFormatted("%s (API)", name);
+    }
+    if (object->map()->instance_type() == JS_SPECIAL_API_OBJECT_TYPE) {
+      name = names_->GetFormatted("%s (SPECIAL API)", name);
+    }
+
     return AddEntry(object, HeapEntry::kObject, name);
   } else if (object->IsString()) {
     String* string = String::cast(object);
@@ -2036,6 +2052,40 @@ HeapEntry* BasicHeapEntriesAllocator::AllocateEntry(HeapThing ptr) {
       0);
 }
 
+class EmbedderEntriesAllocator : public HeapEntriesAllocator {
+ public:
+  EmbedderEntriesAllocator(HeapSnapshot* snapshot, HeapEntry::Type entries_type)
+      : snapshot_(snapshot),
+        names_(snapshot_->profiler()->names()),
+        heap_object_map_(snapshot_->profiler()->heap_object_map()),
+        entries_type_(entries_type) {}
+  virtual HeapEntry* AllocateEntry(HeapThing ptr);
+
+ private:
+  HeapSnapshot* snapshot_;
+  StringsStorage* names_;
+  HeapObjectsMap* heap_object_map_;
+  HeapEntry::Type entries_type_;
+};
+
+HeapEntry* EmbedderEntriesAllocator::AllocateEntry(HeapThing ptr) {
+  printf("1 EmbedderEntriesAllocator::AllocateEntry\n");
+  v8::HeapProfiler::EmbedderNode* node =
+      reinterpret_cast<v8::HeapProfiler::EmbedderNode*>(ptr);
+  printf("2 EmbedderEntriesAllocator::AllocateEntry\n");
+  intptr_t size = node->Size();
+  printf("3 EmbedderEntriesAllocator::AllocateEntry\n");
+  const char* initial = node->Label();
+  printf("EmbedderEntriesAllocator before %s\n", initial);
+  const char* name = names_->GetCopy(initial);
+  printf("4 EmbedderEntriesAllocator::AllocateEntry\n");
+  printf("EmbedderEntriesAllocator converted name %s\n", name);
+  return snapshot_->AddEntry(
+      entries_type_, name,
+      static_cast<SnapshotObjectId>(reinterpret_cast<uintptr_t>(node) << 1),
+      size != -1 ? static_cast<int>(size) : 0, 0);
+}
+
 NativeObjectsExplorer::NativeObjectsExplorer(
     HeapSnapshot* snapshot, SnapshottingProgressReportingInterface* progress)
     : isolate_(snapshot->profiler()->heap_object_map()->heap()->isolate()),
@@ -2049,6 +2099,8 @@ NativeObjectsExplorer::NativeObjectsExplorer(
       new BasicHeapEntriesAllocator(snapshot, HeapEntry::kSynthetic);
   native_entries_allocator_ =
       new BasicHeapEntriesAllocator(snapshot, HeapEntry::kNative);
+  embedder_entries_allocator_ =
+      new EmbedderEntriesAllocator(snapshot, HeapEntry::kNative);
 }
 
 
@@ -2141,25 +2193,58 @@ std::vector<HeapObject*>* NativeObjectsExplorer::GetVectorMaybeDisposeInfo(
   return reinterpret_cast<std::vector<HeapObject*>*>(entry->value);
 }
 
+HeapEntry* NativeObjectsExplorer::EntryForEmbedderGraphNode(
+    v8::HeapProfiler::Node* node) {
+  if (node->Type() == v8::HeapProfiler::NodeType::kV8) {
+    v8::HeapProfiler::V8Node* v8_node =
+        static_cast<v8::HeapProfiler::V8Node*>(node);
+    Handle<Object> object = v8::Utils::OpenHandle(
+        *v8_node->Object()->Get(reinterpret_cast<v8::Isolate*>(isolate_)));
+    DCHECK(!object.is_null());
+    if (object->IsSmi()) return nullptr;
+    HeapEntry* entry = filler_->FindEntry(HeapObject::cast(*object));
+    if (!entry) {
+      PrintF("failed to find entry for %p\n", *object);
+    }
+    return entry;
+  } else {
+    v8::HeapProfiler::EmbedderNode* embedder_node =
+        static_cast<v8::HeapProfiler::EmbedderNode*>(node);
+    return filler_->FindOrAddEntry(embedder_node, embedder_entries_allocator_);
+  }
+}
 
 bool NativeObjectsExplorer::IterateAndExtractReferences(
     SnapshotFiller* filler) {
   filler_ = filler;
-  FillRetainedObjects();
-  FillEdges();
-  if (EstimateObjectsCount() > 0) {
-    for (base::HashMap::Entry* p = objects_by_info_.Start(); p != nullptr;
-         p = objects_by_info_.Next(p)) {
-      v8::RetainedObjectInfo* info =
-          reinterpret_cast<v8::RetainedObjectInfo*>(p->key);
-      SetNativeRootReference(info);
-      std::vector<HeapObject*>* objects =
-          reinterpret_cast<std::vector<HeapObject*>*>(p->value);
-      for (HeapObject* object : *objects) {
-        SetWrapperNativeReferences(object, info);
+  v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(isolate_));
+  auto graph = snapshot_->profiler()->GetEmbedderGraph(isolate_);
+  if (graph) {
+    for (auto edge : graph->edges()) {
+      HeapEntry* from = EntryForEmbedderGraphNode(edge.from);
+      HeapEntry* to = EntryForEmbedderGraphNode(edge.to);
+      if (from && to) {
+        filler_->SetIndexedAutoIndexReference(HeapGraphEdge::kElement,
+                                              from->index(), to);
       }
     }
-    SetRootNativeRootsReference();
+  } else {
+    FillRetainedObjects();
+    FillEdges();
+    if (EstimateObjectsCount() > 0) {
+      for (base::HashMap::Entry* p = objects_by_info_.Start(); p != nullptr;
+           p = objects_by_info_.Next(p)) {
+        v8::RetainedObjectInfo* info =
+            reinterpret_cast<v8::RetainedObjectInfo*>(p->key);
+        SetNativeRootReference(info);
+        std::vector<HeapObject*>* objects =
+            reinterpret_cast<std::vector<HeapObject*>*>(p->value);
+        for (HeapObject* object : *objects) {
+          SetWrapperNativeReferences(object, info);
+        }
+      }
+      SetRootNativeRootsReference();
+    }
   }
   filler_ = nullptr;
   return true;
@@ -2235,10 +2320,8 @@ void NativeObjectsExplorer::SetWrapperNativeReferences(
   HeapEntry* info_entry =
       filler_->FindOrAddEntry(info, native_entries_allocator_);
   DCHECK_NOT_NULL(info_entry);
-  filler_->SetNamedReference(HeapGraphEdge::kInternal,
-                             wrapper_entry->index(),
-                             "native",
-                             info_entry);
+  filler_->SetNamedReference(HeapGraphEdge::kInternal, wrapper_entry->index(),
+                             "wrapper_reference", info_entry);
   filler_->SetIndexedAutoIndexReference(HeapGraphEdge::kElement,
                                         info_entry->index(),
                                         wrapper_entry);

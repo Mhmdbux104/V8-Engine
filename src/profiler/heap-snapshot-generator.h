@@ -498,6 +498,7 @@ class NativeObjectsExplorer {
   void SetWrapperNativeReferences(HeapObject* wrapper,
                                       v8::RetainedObjectInfo* info);
   void VisitSubtreeWrapper(Object** p, uint16_t class_id);
+  HeapEntry* EntryForEmbedderGraphNode(v8::HeapProfiler::Node* node);
 
   static uint32_t InfoHash(v8::RetainedObjectInfo* info) {
     return ComputeIntegerHash(static_cast<uint32_t>(info->GetHash()));
@@ -524,6 +525,7 @@ class NativeObjectsExplorer {
   base::CustomMatcherHashMap native_groups_;
   HeapEntriesAllocator* synthetic_entries_allocator_;
   HeapEntriesAllocator* native_entries_allocator_;
+  HeapEntriesAllocator* embedder_entries_allocator_;
   // Used during references extraction.
   SnapshotFiller* filler_;
   v8::HeapProfiler::RetainerEdges edges_;

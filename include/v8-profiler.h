@@ -651,6 +651,96 @@ class V8_EXPORT HeapProfiler {
     RetainerEdges edges;
   };
 
+  enum class NodeType { kV8, kEmbedder };
+
+  class V8_EXPORT Node {  // NOLINT
+   public:
+    virtual NodeType Type() = 0;
+
+    virtual ~Node() {}
+
+   protected:
+    Node() {}
+
+   private:
+    Node(const Node&);
+    Node& operator=(const Node&);
+  };
+
+  class V8_EXPORT EmbedderNode : public Node {  // NOLINT
+   public:
+    NodeType Type() override { return NodeType::kEmbedder; }
+
+    /** Nodes with the same Identifier are considered equal. */
+    virtual intptr_t Identifier() = 0;
+
+    /**
+     * Returns human-readable label. It must be a null-terminated UTF-8
+     * encoded string. V8 copies its contents during a call to Label.
+     */
+    virtual const char* Label() = 0;
+
+    /** Returns object size in bytes. */
+    virtual intptr_t Size() { return -1; }
+
+   protected:
+    EmbedderNode() {}
+    virtual ~EmbedderNode() {}
+
+   private:
+    EmbedderNode(const EmbedderNode&);
+    EmbedderNode& operator=(const EmbedderNode&);
+  };
+
+  class V8_EXPORT V8Node : public Node {  // NOLINT
+   public:
+    V8Node(const v8::PersistentBase<v8::Value>* object) : object_(object) {}
+
+    NodeType Type() override { return NodeType::kV8; }
+
+    const v8::PersistentBase<v8::Value>* Object() { return object_; }
+
+   private:
+    const v8::PersistentBase<v8::Value>* object_;
+    V8Node(const V8Node&);
+    V8Node& operator=(const V8Node&);
+  };
+
+  struct Edge {
+    Node* from;
+    Node* to;
+  };
+
+  class V8_EXPORT EmbedderGraph {
+   public:
+    void AddEdge(Node* from, Node* to) {
+      nodes_.insert(from);
+      nodes_.insert(to);
+      edges_.push_back({from, to});
+    }
+
+    std::vector<Node*> nodes() {
+      std::vector<Node*> result;
+      for (auto node : nodes_) {
+        result.push_back(node);
+      }
+      return result;
+    }
+    const std::vector<Edge>& edges() { return edges_; }
+
+    ~EmbedderGraph() {
+      for (auto node : nodes_) {
+        delete node;
+      }
+    }
+
+   private:
+    std::unordered_set<Node*> nodes_;
+    std::vector<Edge> edges_;
+  };
+  typedef std::unique_ptr<EmbedderGraph> (*GetEmbedderGraphCallback)(
+      v8::Isolate* isolate);
+
   /**
    * Callback function invoked to retrieve all RetainerInfos from the embedder.
    */
@@ -808,6 +898,7 @@ class V8_EXPORT HeapProfiler {
       uint16_t class_id,
       WrapperInfoCallback callback);
 
+  void SetGetEmbedderGraphCallback(GetEmbedderGraphCallback callback);
   void SetGetRetainerInfosCallback(GetRetainerInfosCallback callback);
 
   /**
@@ -896,7 +987,6 @@ class V8_EXPORT RetainedObjectInfo {  // NOLINT
   RetainedObjectInfo(const RetainedObjectInfo&);
   RetainedObjectInfo& operator=(const RetainedObjectInfo&);
 };
-
 
 /**
  * A struct for exporting HeapStats data from V8, using "push" model.

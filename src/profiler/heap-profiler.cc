@@ -18,7 +18,8 @@ HeapProfiler::HeapProfiler(Heap* heap)
     : ids_(new HeapObjectsMap(heap)),
       names_(new StringsStorage(heap)),
       is_tracking_object_moves_(false),
-      get_retainer_infos_callback_(nullptr) {}
+      get_retainer_infos_callback_(nullptr),
+      get_embedder_graph_callback_(nullptr) {}
 
 static void DeleteHeapSnapshot(HeapSnapshot* snapshot_ptr) {
   delete snapshot_ptr;
@@ -61,9 +62,23 @@ v8::RetainedObjectInfo* HeapProfiler::ExecuteWrapperClassCallback(
       class_id, Utils::ToLocal(Handle<Object>(wrapper)));
 }
 
+void HeapProfiler::SetGetEmbedderGraphCallback(
+    v8::HeapProfiler::GetEmbedderGraphCallback callback) {
+  get_embedder_graph_callback_ = callback;
+}
+
 void HeapProfiler::SetGetRetainerInfosCallback(
     v8::HeapProfiler::GetRetainerInfosCallback callback) {
   get_retainer_infos_callback_ = callback;
+}
+
+std::unique_ptr<v8::HeapProfiler::EmbedderGraph> HeapProfiler::GetEmbedderGraph(
+    Isolate* isolate) {
+  std::unique_ptr<v8::HeapProfiler::EmbedderGraph> result;
+  if (get_embedder_graph_callback_ != nullptr)
+    result =
+        get_embedder_graph_callback_(reinterpret_cast<v8::Isolate*>(isolate));
+  return result;
 }
 
 v8::HeapProfiler::RetainerInfos HeapProfiler::GetRetainerInfos(
