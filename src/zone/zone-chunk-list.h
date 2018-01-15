@@ -20,6 +20,8 @@ template <typename T>
 class ForwardZoneChunkListIterator;
 template <typename T>
 class ReverseZoneChunkListIterator;
+template <typename T>
+class ForwardZoneChunkListConstIterator;
 
 // A zone-backed hybrid of a vector and a linked list. Use it if you need a
 // collection that
@@ -89,15 +91,16 @@ class ZoneChunkList : public ZoneObject {
   ForwardZoneChunkListIterator<T> end();
   ReverseZoneChunkListIterator<T> rbegin();
   ReverseZoneChunkListIterator<T> rend();
-  ForwardZoneChunkListIterator<const T> begin() const;
-  ForwardZoneChunkListIterator<const T> end() const;
-  ReverseZoneChunkListIterator<const T> rbegin() const;
-  ReverseZoneChunkListIterator<const T> rend() const;
+
+  ForwardZoneChunkListConstIterator<T> begin() const;
+  ForwardZoneChunkListConstIterator<T> end() const;
+  // TODO(all): Add reverse const iteration if it's needed.
 
  private:
   friend class ZoneChunkListIterator<T>;
   friend class ForwardZoneChunkListIterator<T>;
   friend class ReverseZoneChunkListIterator<T>;
+  friend class ForwardZoneChunkListConstIterator<T>;
   static const uint32_t kMaxChunkCapacity = 256u;
 
   STATIC_ASSERT(kMaxChunkCapacity == static_cast<uint32_t>(StartMode::kBig));
@@ -138,7 +141,6 @@ class ZoneChunkList : public ZoneObject {
 template <typename T>
 class ZoneChunkListIterator {
  public:
-  T& operator*() { return current_->items()[position_]; }
   bool operator==(const ZoneChunkListIterator& other) {
     return other.current_ == current_ && other.position_ == position_;
   }
@@ -183,6 +185,8 @@ class ForwardZoneChunkListIterator : public ZoneChunkListIterator<T> {
   ForwardZoneChunkListIterator(typename ZoneChunkList<T>::Chunk* current,
                                size_t position)
       : ZoneChunkListIterator<T>(current, position) {}
+
+  T& operator*() const { return current_->items()[position_]; }
 
   ForwardZoneChunkListIterator& operator++() {
     MoveNext();
@@ -235,6 +239,8 @@ class ReverseZoneChunkListIterator : public ZoneChunkListIterator<T> {
                                size_t position)
       : ZoneChunkListIterator<T>(current, position) {}
 
+  T& operator*() const { return current_->items()[position_]; }
+
   ReverseZoneChunkListIterator& operator++() {
     MoveRNext();
     return *this;
@@ -274,6 +280,62 @@ class ReverseZoneChunkListIterator : public ZoneChunkListIterator<T> {
   }
   static ReverseZoneChunkListIterator<T> End(ZoneChunkList<T>* list) {
     return ReverseZoneChunkListIterator<T>(nullptr, 0);
+  }
+};
+
+template <typename T>
+class ForwardZoneChunkListConstIterator : public ZoneChunkListIterator<T> {
+  using ZoneChunkListIterator<T>::current_;
+  using ZoneChunkListIterator<T>::position_;
+  using ZoneChunkListIterator<T>::MoveNext;
+  using ZoneChunkListIterator<T>::MoveRNext;
+
+ public:
+  ForwardZoneChunkListConstIterator(typename ZoneChunkList<T>::Chunk* current,
+                                    size_t position)
+      : ZoneChunkListIterator<T>(current, position) {}
+
+  const T& operator*() const { return current_->items()[position_]; }
+
+  ForwardZoneChunkListConstIterator& operator++() {
+    MoveNext();
+    return *this;
+  }
+
+  ForwardZoneChunkListConstIterator operator++(int) {
+    ForwardZoneChunkListIterator<T> clone(*this);
+    MoveNext();
+    return clone;
+  }
+
+  ForwardZoneChunkListConstIterator& operator--() {
+    MoveRNext();
+    return *this;
+  }
+
+  ForwardZoneChunkListConstIterator operator--(int) {
+    ForwardZoneChunkListIterator<T> clone(*this);
+    MoveRNext();
+    return clone;
+  }
+
+ private:
+  friend class ZoneChunkList<T>;
+  static ForwardZoneChunkListConstIterator<T> Begin(
+      const ZoneChunkList<T>* list) {
+    return ForwardZoneChunkListConstIterator<T>(list->front_, 0);
+  }
+  static ForwardZoneChunkListConstIterator<T> End(
+      const ZoneChunkList<T>* list) {
+    if (list->back_ == nullptr) return Begin(list);
+
+    DCHECK_LE(list->back_->position_, list->back_->capacity_);
+    if (list->back_->position_ == list->back_->capacity_) {
+      return ForwardZoneChunkListConstIterator<T>(nullptr, 0);
+    }
+
+    return ForwardZoneChunkListConstIterator<T>(list->back_,
+                                                list->back_->position_);
   }
 };
 
@@ -428,23 +490,13 @@ ReverseZoneChunkListIterator<T> ZoneChunkList<T>::rend() {
 }
 
 template <typename T>
-ForwardZoneChunkListIterator<const T> ZoneChunkList<T>::begin() const {
-  return ForwardZoneChunkListIterator<const T>::Begin(this);
+ForwardZoneChunkListConstIterator<T> ZoneChunkList<T>::begin() const {
+  return ForwardZoneChunkListConstIterator<T>::Begin(this);
 }
 
 template <typename T>
-ForwardZoneChunkListIterator<const T> ZoneChunkList<T>::end() const {
-  return ForwardZoneChunkListIterator<const T>::End(this);
-}
-
-template <typename T>
-ReverseZoneChunkListIterator<const T> ZoneChunkList<T>::rbegin() const {
-  return ReverseZoneChunkListIterator<const T>::Begin(this);
-}
-
-template <typename T>
-ReverseZoneChunkListIterator<const T> ZoneChunkList<T>::rend() const {
-  return ReverseZoneChunkListIterator<const T>::End(this);
+ForwardZoneChunkListConstIterator<T> ZoneChunkList<T>::end() const {
+  return ForwardZoneChunkListConstIterator<T>::End(this);
 }
 
 }  // namespace internal
