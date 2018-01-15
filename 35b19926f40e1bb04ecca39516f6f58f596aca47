@@ -22,6 +22,30 @@
       "revId": "35b19926f40e1bb04ecca39516f6f58f596aca47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dde65e7_2f28e1d9",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-15T17:05:08Z",
+      "side": 1,
+      "message": "Not yet, it\u0027s still used for finally continuation tokens, and the generator resume mode (throw/return/next). The latter we could switch (haha) to another new bytecode, the former is technically unbounded in size afair, so we can\u0027t.",
+      "parentUuid": "1edf5fae_9f6511d6",
+      "range": {
+        "startLine": 289,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 25
+      },
+      "revId": "35b19926f40e1bb04ecca39516f6f58f596aca47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
