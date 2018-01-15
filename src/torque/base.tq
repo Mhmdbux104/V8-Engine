@@ -1,0 +1,112 @@
+type branch;
+type Arguments;
+type void;
+type never;
+
+type CompareOperator;
+type MessageTemplate;
+type HasPropertyFlag;
+
+type Object generates "TNode<Object>";
+type int31 generates "TNode<Int32T>";
+type intptr generates "TNode<IntPtrT>";
+type float64 generates "TNode<Float64T>";
+type bit generates "TNode<BoolT>";
+
+type int32 extends int31 generates "TNode<Int32T>";
+type number extends Object generates "TNode<Number>";
+type smi extends number generates "TNode<Smi>";
+type tagged extends Object;
+type Context extends tagged generates "TNode<Context>";
+type String extends tagged generates "TNode<String>";
+type Oddball extends tagged generates "TNode<Oddball>";
+type Boolean extends Oddball generates "TNode<Boolean>";
+type LanguageMode extends smi;
+
+type const_int31 generates "int32_t";
+type const_int32 extends const_int31 generates "int32_t";
+type const_float64 generates "double";
+
+const kOperationLessThan: CompareOperator         = "Operation::kLessThan";
+const kOperationLessThanEqual: CompareOperator    = "Operation::kLessThanEqual";
+const kOperationGreaterThan: CompareOperator      = "Operation::kGreaterThan";
+const kOperationGreaterThanEqual: CompareOperator = "Operation::kGreaterThanEqual";
+
+const kInvalidArrayLengthMessage: MessageTemplate = "MessageTemplate::kInvalidArrayLength";
+
+const kHasProperty: HasPropertyFlag               = "kHasProperty";
+
+const null: Oddball        = "NullConstant()";
+const undefined: Oddball   = "UndefinedConstant()";
+const true: Boolean        = "TrueConstant()";
+const false: Boolean       = "FalseConstant()";
+
+const arguments: Arguments = "args_ptr";
+const receiver: Object     = "receiver";
+
+const strict: LanguageMode = "SmiConstant(static_cast<int>(LanguageMode::kStrict))";
+const sloppy: LanguageMode = "SmiConstant(static_cast<int>(LanguageMode::kSloppy))";
+
+extern macro Print(Object);
+extern macro GenerateStringRelationalComparison(Context, Object, Object, CompareOperator);
+extern macro GenerateStringEqual(Context, Object, Object);
+extern macro TaggedIsSmi(Object) : bit;
+extern macro ToInteger_Inline(Context, Object): number;
+extern macro ToLength_Inline(Context, Object): number;
+extern macro ToString_Inline(Context, Object): String;
+extern macro GetProperty(Context, Object, Object): Object;
+extern macro HasProperty(Object, Object, Context, HasPropertyFlag) : Oddball;
+extern macro ThrowRangeError(Context, MessageTemplate): never;
+extern macro ArraySpeciesCreate(Context, Object, number): Object;
+
+extern builtin ToObject(Context, Object): Object;
+
+extern runtime CreateDataProperty(Context, Object, Object, Object);
+extern runtime SetProperty(Context, Object, Object, Object, LanguageMode);
+extern runtime DeleteProperty(Context, Object, Object, LanguageMode);
+
+extern operator "==" macro Word32Equal(int32, int32): bit;
+extern operator "!=" macro Word32NotEqual(int32, int32): bit;
+extern operator "<" macro Int32LessThan(int32, int32): bit;
+extern operator ">" macro Int32GreaterThan(int32, int32): bit;
+extern operator "<=" macro Int32LessThanOrEqual(int32, int32): bit;
+extern operator ">=" macro Int32GreaterThanOrEqual(int32, int32): bit;
+
+extern operator "==" macro WordEqual(intptr, intptr): bit;
+extern operator "!=" macro WordNotEqual(intptr, intptr): bit;
+extern operator "<" macro IntPtrLessThan(intptr, intptr): bit;
+extern operator ">" macro IntPtrGreaterThan(intptr, intptr): bit;
+extern operator "<=" macro IntPtrLessThanOrEqual(intptr, intptr): bit;
+extern operator ">=" macro IntPtrGreaterThanOrEqual(intptr, intptr): bit;
+
+extern operator "<" macro BranchIfNumberLessThan(number, number): branch;
+extern operator "<=" macro BranchIfNumberLessThanOrEqual(number, number): branch;
+extern operator ">" macro BranchIfNumberGreaterThan(number, number): branch;
+extern operator ">=" macro BranchIfNumberGreaterThanOrEqual(number, number): branch;
+
+extern operator "==" macro WordEqual(Object, Object): bit;
+extern operator "!=" macro WordNotEqual(Object, Object): bit;
+
+extern operator "+" macro IntPtrAdd(intptr, intptr): intptr;
+extern operator "-" macro IntPtrSub(intptr, intptr): intptr;
+
+extern operator "+" macro SubAdd(smi, smi): smi;
+extern operator "-" macro SmiSub(smi, smi): smi;
+
+extern operator "+" macro NumberAdd(number, number): number;
+extern operator "-" macro NumberSub(number, number): number;
+extern operator "min" macro NumberMin(number, number): number;
+extern operator "max" macro NumberMax(number, number): number;
+
+extern operator ".length" macro GetArgumentsLength(Arguments): intptr;
+extern operator "[]" macro GetArgumentValue(Arguments, intptr): Object;
+
+extern implicit operator "cast<>" macro AllocateHeapNumberWithValue(const_float64): number;
+extern implicit operator "cast<>" macro IntPtrConstant(const_int32): intptr;
+extern implicit operator "cast<>" macro SmiConstant(const_int32): smi;
+extern implicit operator "cast<>" macro NumberConstant(const_int32): number;
+extern implicit operator "cast<>" macro SmiToNumber(smi): number;
+extern implicit operator "cast<>" macro TruncateWordToWord32(intptr): int32;
+extern implicit operator "cast<>" macro ChangeInt32ToTagged(int32): number;
+
+extern operator "cast<>" macro SmiTag(intptr): smi;
