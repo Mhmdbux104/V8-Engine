@@ -723,6 +723,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (frame_access_state()->has_frame()) {
         __ mov(i.OutputRegister(), Operand(ebp, 0));
       } else {
+        auto jump_opt = __ jump_optimization_info();
+        if (jump_opt && jump_opt->is_collecting()) {
+          jump_opt->set_has_load_fp();
+        }
         __ mov(i.OutputRegister(), ebp);
       }
       break;
