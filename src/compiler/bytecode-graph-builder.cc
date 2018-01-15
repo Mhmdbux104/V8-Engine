@@ -40,6 +40,7 @@ class BytecodeGraphBuilder::Environment : public ZoneObject {
 
   Node* LookupAccumulator() const;
   Node* LookupRegister(interpreter::Register the_register) const;
+  Node* LookupGeneratorState() const;
 
   void BindAccumulator(Node* node,
                        FrameStateAttachmentMode mode = kDontAttachFrameState);
@@ -48,6 +49,7 @@ class BytecodeGraphBuilder::Environment : public ZoneObject {
   void BindRegistersToProjections(
       interpreter::Register first_reg, Node* node,
       FrameStateAttachmentMode mode = kDontAttachFrameState);
+  void BindGeneratorState(Node* node);
   void RecordAfterState(Node* node,
                         FrameStateAttachmentMode mode = kDontAttachFrameState);
 
@@ -108,6 +110,7 @@ class BytecodeGraphBuilder::Environment : public ZoneObject {
   Node* effect_dependency_;
   NodeVector values_;
   Node* parameters_state_values_;
+  Node* generator_state_;
   int register_base_;
   int accumulator_base_;
 };
@@ -138,7 +141,8 @@ BytecodeGraphBuilder::Environment::Environment(
       control_dependency_(control_dependency),
       effect_dependency_(control_dependency),
       values_(builder->local_zone()),
-      parameters_state_values_(nullptr) {
+      parameters_state_values_(nullptr),
+      generator_state_(nullptr) {
   // The layout of values_ is:
   //
   // [receiver] [parameters] [registers] [accumulator]
@@ -191,6 +195,7 @@ BytecodeGraphBuilder::Environment::Environment(
       effect_dependency_(other->effect_dependency_),
       values_(other->zone()),
       parameters_state_values_(other->parameters_state_values_),
+      generator_state_(other->generator_state_),
       register_base_(other->register_base_),
       accumulator_base_(other->accumulator_base_) {
   values_ = other->values_;
@@ -210,6 +215,10 @@ Node* BytecodeGraphBuilder::Environment::LookupAccumulator() const {
   return values()->at(accumulator_base_);
 }
 
+Node* BytecodeGraphBuilder::Environment::LookupGeneratorState() const {
+  DCHECK_NOT_NULL(generator_state_);
+  return generator_state_;
+}
 
 Node* BytecodeGraphBuilder::Environment::LookupRegister(
     interpreter::Register the_register) const {
@@ -229,6 +238,10 @@ void BytecodeGraphBuilder::Environment::BindAccumulator(
     builder()->PrepareFrameState(node, OutputFrameStateCombine::PokeAt(0));
   }
   values()->at(accumulator_base_) = node;
+}
+
+void BytecodeGraphBuilder::Environment::BindGeneratorState(Node* node) {
+  generator_state_ = node;
 }
 
 void BytecodeGraphBuilder::Environment::BindRegister(
@@ -291,9 +304,20 @@ void BytecodeGraphBuilder::Environment::Merge(
   for (int i = 0; i < register_count(); i++) {
     int index = register_base() + i;
     if (liveness == nullptr || liveness->RegisterIsLive(i)) {
-      DCHECK_NE(values_[index], builder()->jsgraph()->OptimizedOutConstant());
-      DCHECK_NE(other->values_[index],
-                builder()->jsgraph()->OptimizedOutConstant());
+      if (liveness != nullptr) {
+        // We only do these DCHECKs when liveness is not nullptr. This is
+        // because we only expect liveness to be nullptr in two cases:
+        //
+        //  1. Liveness analysis is disabled, and we have no optimized out
+        //     constants at all
+        //  2. Liveness analysis is enabled, but we are merging the resume and
+        //     non-resume paths of a loop header in a generator (where
+        //     calculating liveness is pointless because we restore the
+        //     environment after the merge).
+        DCHECK_NE(values_[index], builder()->jsgraph()->OptimizedOutConstant());
+        DCHECK_NE(other->values_[index],
+                  builder()->jsgraph()->OptimizedOutConstant());
+      }
 
       values_[index] =
           builder()->MergeValue(values_[index], other->values_[index], control);
@@ -314,6 +338,12 @@ void BytecodeGraphBuilder::Environment::Merge(
                               other->values_[accumulator_base()], control);
   } else {
     values_[accumulator_base()] = builder()->jsgraph()->OptimizedOutConstant();
+  }
+
+  if (generator_state_ != nullptr) {
+    DCHECK_NOT_NULL(other->generator_state_);
+    generator_state_ = builder()->MergeValue(generator_state_,
+                                             other->generator_state_, control);
   }
 }
 
@@ -344,6 +374,10 @@ void BytecodeGraphBuilder::Environment::PrepareForLoop(
   }
   // The accumulator should not be live on entry.
   DCHECK_IMPLIES(liveness != nullptr, !liveness->AccumulatorIsLive());
+
+  if (generator_state_ != nullptr) {
+    generator_state_ = builder()->NewPhi(1, generator_state_, control);
+  }
 
   // Connect to the loop end.
   Node* terminate = builder()->graph()->NewNode(
@@ -423,6 +457,11 @@ void BytecodeGraphBuilder::Environment::PrepareForLoopExit(
                                     values_[accumulator_base()], loop_exit);
     values_[accumulator_base()] = rename;
   }
+
+  if (generator_state_ != nullptr) {
+    generator_state_ = graph()->NewNode(common()->LoopExitValue(),
+                                        generator_state_, loop_exit);
+  }
 }
 
 void BytecodeGraphBuilder::Environment::UpdateStateValues(Node** state_values,
@@ -498,6 +537,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       currently_peeled_loop_offset_(-1),
       stack_check_(stack_check),
       merge_environments_(local_zone),
+      generator_merge_environments_(local_zone),
       exception_handlers_(local_zone),
       current_exception_handler_(0),
       input_buffer_size_(0),
@@ -826,6 +866,25 @@ void BytecodeGraphBuilder::VisitSingleBytecode(
     break;
       BYTECODE_LIST(BYTECODE_CASE)
 #undef BYTECODE_CODE
+    }
+  } else {
+    if (bytecode_analysis()->IsLoopHeader(current_offset)) {
+      const LoopInfo& loop_info =
+          bytecode_analysis()->GetLoopInfoFor(current_offset);
+      const auto& suspend_targets = loop_info.suspend_point_targets();
+
+      for (const auto& target : suspend_targets) {
+        Environment* generator_merge_environment =
+            generator_merge_environments_[target.suspend_id];
+        if (generator_merge_environment != nullptr) {
+          set_environment(generator_merge_environment);
+          NewNode(
+              simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
+          Node* control = NewNode(common()->Throw());
+          MergeControlToLeaveFunction(control);
+        }
+        generator_merge_environments_[target.suspend_id] = nullptr;
+      }
     }
   }
 }
@@ -2736,26 +2795,51 @@ void BytecodeGraphBuilder::VisitSuspendGenerator() {
       bytecode_iterator().current_offset()));
 }
 
-void BytecodeGraphBuilder::VisitRestoreGeneratorState() {
-  Node* generator = environment()->LookupRegister(
-      bytecode_iterator().GetRegisterOperand(0));
+void BytecodeGraphBuilder::VisitSwitchOnGeneratorState() {
+  Node* generator =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  // interpreter::JumpTableTargetOffsets offsets =
+  //     bytecode_iterator().GetJumpTableTargetOffsets();
 
-  Node* state =
+  Node* generator_state =
       NewNode(javascript()->GeneratorRestoreContinuation(), generator);
+  Node* generator_state_smi = generator_state;
 
-  environment()->BindAccumulator(state, Environment::kAttachFrameState);
+  environment()->BindGeneratorState(generator_state_smi);
+
+  const auto& suspend_targets = bytecode_analysis()->suspend_point_targets();
+
+  NewSwitch(generator_state_smi, static_cast<int>(suspend_targets.size() + 1));
+  for (const auto& entry : suspend_targets) {
+    SubEnvironment sub_environment(this);
+    NewIfValue(entry.suspend_id);
+    if (entry.is_leaf) {
+      // PrintF("Last jump for suspend %d : %d\n", entry.suspend_id,
+      //       entry.target_offset);
+      environment()->BindGeneratorState(
+          jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
+      MergeIntoSuccessorEnvironment(entry.target_offset);
+    } else {
+      // PrintF("Jump to next header for suspend %d : %d\n", entry.suspend_id,
+      //        entry.target_offset);
+      generator_merge_environments_[entry.suspend_id] = environment();
+    }
+  }
+
+  NewIfDefault();
+  NewNode(simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
+  Node* control = NewNode(common()->Throw());
+  MergeControlToLeaveFunction(control);
 }
 
 void BytecodeGraphBuilder::VisitResumeGenerator() {
   Node* generator =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  interpreter::Register generator_state_reg =
-      bytecode_iterator().GetRegisterOperand(1);
-  interpreter::Register first_reg = bytecode_iterator().GetRegisterOperand(2);
+  interpreter::Register first_reg = bytecode_iterator().GetRegisterOperand(1);
   // We assume we are restoring registers starting fromm index 0.
   CHECK_EQ(0, first_reg.index());
   int register_count =
-      static_cast<int>(bytecode_iterator().GetRegisterCountOperand(3));
+      static_cast<int>(bytecode_iterator().GetRegisterCountOperand(2));
 
   // Bijection between registers and array indices must match that used in
   // InterpreterAssembler::ExportRegisterFile.
@@ -2763,11 +2847,6 @@ void BytecodeGraphBuilder::VisitResumeGenerator() {
     Node* value = NewNode(javascript()->GeneratorRestoreRegister(i), generator);
     environment()->BindRegister(interpreter::Register(i), value);
   }
-
-  // We're no longer resuming, so update the state register.
-  environment()->BindRegister(
-      generator_state_reg,
-      jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
 
   // Update the accumulator with the generator's input_or_debug_pos.
   Node* input_or_debug_pos =
@@ -2810,12 +2889,53 @@ void BytecodeGraphBuilder::BuildLoopHeaderEnvironment(int current_offset) {
     const BytecodeLivenessState* liveness =
         bytecode_analysis()->GetInLivenessFor(current_offset);
 
+    const auto& suspend_targets = loop_info.suspend_point_targets();
+    bool generate_suspend_switch = !suspend_targets.empty();
+
+    if (generate_suspend_switch) {
+      NewMerge();
+
+      for (const auto& entry : suspend_targets) {
+        Environment* id_environment =
+            generator_merge_environments_[entry.suspend_id];
+        DCHECK_NOT_NULL(id_environment);
+
+        environment()->Merge(id_environment, nullptr);
+      }
+    }
+
     // Add loop header.
     environment()->PrepareForLoop(loop_info.assignments(), liveness);
 
     // Store a copy of the environment so we can connect merged back edge inputs
     // to the loop header.
     merge_environments_[current_offset] = environment()->Copy();
+
+    if (generate_suspend_switch) {
+      Node* generator_state = environment()->LookupGeneratorState();
+
+      NewSwitch(generator_state, static_cast<int>(suspend_targets.size() + 2));
+      for (const auto& entry : suspend_targets) {
+        SubEnvironment sub_environment(this);
+        NewIfValue(entry.suspend_id);
+        if (entry.is_leaf) {
+          environment()->BindGeneratorState(
+              jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
+          MergeIntoSuccessorEnvironment(entry.target_offset);
+        } else {
+          generator_merge_environments_[entry.suspend_id] = environment();
+        }
+      }
+      {
+        SubEnvironment sub_environment(this);
+        NewIfDefault();
+        NewNode(
+            simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
+        Node* control = NewNode(common()->Throw());
+        MergeControlToLeaveFunction(control);
+      }
+      NewIfValue(JSGeneratorObject::kGeneratorExecuting);
+    }
   }
 }
 

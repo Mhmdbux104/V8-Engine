@@ -82,12 +82,16 @@ void UpdateInLiveness(Bytecode bytecode, BytecodeLivenessState& in_liveness,
 
   // Special case Suspend and Resume to just pass through liveness.
   if (bytecode == Bytecode::kSuspendGenerator) {
+    // The generator object has to be live.
+    in_liveness.MarkRegisterLive(accessor.GetRegisterOperand(0).index());
     // Suspend additionally reads and returns the accumulator
     DCHECK(Bytecodes::ReadsAccumulator(bytecode));
     in_liveness.MarkAccumulatorDead();
     return;
   }
   if (bytecode == Bytecode::kResumeGenerator) {
+    // The generator object has to be live.
+    in_liveness.MarkRegisterLive(accessor.GetRegisterOperand(0).index());
     return;
   }
 
@@ -278,13 +282,20 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
 
   BytecodeLivenessState* next_bytecode_in_liveness = nullptr;
 
-  int osr_loop_end_offset =
-      osr_bailout_id.IsNone() ? -1 : osr_bailout_id.ToInt();
+  bool is_osr = osr_bailout_id.IsNone();
+  int osr_loop_end_offset = is_osr ? -1 : osr_bailout_id.ToInt();
+
+  int generator_switch_index = -1;
 
   interpreter::BytecodeArrayRandomIterator iterator(bytecode_array(), zone());
   for (iterator.GoToEnd(); iterator.IsValid(); --iterator) {
     Bytecode bytecode = iterator.current_bytecode();
     int current_offset = iterator.current_offset();
+
+    if (bytecode == Bytecode::kSwitchOnGeneratorState) {
+      DCHECK_EQ(generator_switch_index, -1);
+      generator_switch_index = iterator.current_index();
+    }
 
     if (bytecode == Bytecode::kJumpLoop) {
       // Every byte up to and including the last byte within the backwards jump
@@ -316,14 +327,45 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
       // information we currently have.
       UpdateAssignments(bytecode, current_loop_info->assignments(), iterator);
 
+      // Update suspend counts for this loop, but only if not OSR.
+      if (is_osr && bytecode == Bytecode::kSuspendGenerator) {
+        // WIP(leszeks): This is the worst.
+        current_loop_info->AddSuspendTarget(
+            iterator.GetUnsignedImmediateOperand(3),
+            current_offset + iterator.current_bytecode_size(),
+            current_offset + iterator.current_bytecode_size(), true);
+      }
+
+      // If we've reached the header of the loop, pop it off the stack.
       if (current_offset == current_loop.header_offset) {
         loop_stack_.pop();
         if (loop_stack_.size() > 1) {
-          // Propagate inner loop assignments to outer loop.
-          loop_stack_.top().loop_info->assignments().Union(
+          LoopInfo* parent_loop_info = loop_stack_.top().loop_info;
+          // Propagate inner loop assignments and suspends to outer loop.
+          parent_loop_info->assignments().Union(
               current_loop_info->assignments());
+          if (is_osr) {
+            for (const auto& suspend_target :
+                 current_loop_info->suspend_point_targets()) {
+              parent_loop_info->AddSuspendTarget(
+                  suspend_target.suspend_id, current_offset,
+                  suspend_target.final_target_offset, false);
+            }
+          }
+        } else if (is_osr) {
+          for (const auto& suspend_target :
+               current_loop_info->suspend_point_targets()) {
+            suspend_point_targets_.push_back(
+                SuspendPointTarget{suspend_target.suspend_id, current_offset,
+                                   suspend_target.final_target_offset, false});
+          }
         }
       }
+    } else if (is_osr && bytecode == Bytecode::kSuspendGenerator) {
+      suspend_point_targets_.push_back(SuspendPointTarget{
+          static_cast<int>(iterator.GetUnsignedImmediateOperand(3)),
+          current_offset + iterator.current_bytecode_size(),
+          current_offset + iterator.current_bytecode_size(), true});
     }
 
     if (do_liveness_analysis_) {
@@ -406,6 +448,46 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
     // can't change, we need only to update the out-liveness.
     UpdateOutLiveness(iterator.current_bytecode(), *header_liveness.out,
                       next_bytecode_in_liveness, iterator, liveness_map_);
+  }
+
+  // Process generator switch statements separately, once the remaining
+  if (generator_switch_index != -1) {
+    iterator.GoToIndex(generator_switch_index);
+    DCHECK_EQ(iterator.current_bytecode(), Bytecode::kSwitchOnGeneratorState);
+
+    int current_offset = iterator.current_offset();
+    BytecodeLiveness& switch_liveness =
+        liveness_map_.GetLiveness(current_offset);
+
+    bool any_changed = false;
+    for (const auto& entry : iterator.GetJumpTableTargetOffsets()) {
+      any_changed |= switch_liveness.out->UnionIsChanged(
+          *liveness_map_.GetInLiveness(entry.target_offset));
+    }
+
+    // If the switch liveness changed, we have to propagate it up the remaining
+    // bytecodes before it.
+    if (any_changed) {
+      switch_liveness.in->CopyFrom(*switch_liveness.out);
+      UpdateInLiveness(Bytecode::kSwitchOnGeneratorState, *switch_liveness.in,
+                       iterator);
+      next_bytecode_in_liveness = switch_liveness.in;
+      for (--iterator; iterator.IsValid(); --iterator) {
+        Bytecode bytecode = iterator.current_bytecode();
+        BytecodeLiveness& liveness =
+            liveness_map_.GetLiveness(iterator.current_offset());
+
+        // There shouldn't be any more loops.
+        DCHECK_NE(bytecode, Bytecode::kJumpLoop);
+
+        UpdateOutLiveness(bytecode, *liveness.out, next_bytecode_in_liveness,
+                          iterator, liveness_map_);
+        liveness.in->CopyFrom(*liveness.out);
+        UpdateInLiveness(bytecode, *liveness.in, iterator);
+
+        next_bytecode_in_liveness = liveness.in;
+      }
+    }
   }
 
   DCHECK(LivenessIsValid());
