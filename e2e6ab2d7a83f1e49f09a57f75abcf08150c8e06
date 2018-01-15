@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df028d7f_5e7abb0b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-15T09:37:00Z",
+      "side": 1,
+      "message": "Is it enough to check the is_liftoff() from the code object?\n\nAlso, we should probably get the code object from the frame, not from the module, because with tiering, they could differ (i.e my TODO from above).",
+      "revId": "e2e6ab2d7a83f1e49f09a57f75abcf08150c8e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
