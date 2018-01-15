@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea6efdd6_28b259aa",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-01-15T14:31:44Z",
+      "side": 1,
+      "message": "nit: you can use RoundUp here instead.",
+      "revId": "ad09cdf3453281df1b0bc76c419bfd316a4872dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcea69b_e5e1ab83",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-01-15T14:31:44Z",
+      "side": 1,
+      "message": "nit: Is it possible to use Emit(kArm64Peek, g.DefineAsRegister(output.node), g.UseImmediate(reverse_slot)) directly here?",
+      "revId": "ad09cdf3453281df1b0bc76c419bfd316a4872dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
