@@ -63,8 +63,13 @@ class HeapProfiler {
   v8::RetainedObjectInfo* ExecuteWrapperClassCallback(uint16_t class_id,
                                                       Object** wrapper);
 
+  void SetGetEmbedderGraphCallback(
+      v8::HeapProfiler::GetEmbedderGraphCallback callback);
   void SetGetRetainerInfosCallback(
       v8::HeapProfiler::GetRetainerInfosCallback callback);
+
+  std::unique_ptr<v8::HeapProfiler::EmbedderGraph> GetEmbedderGraph(
+      Isolate* isolate);
 
   v8::HeapProfiler::RetainerInfos GetRetainerInfos(Isolate* isolate);
 
@@ -93,6 +98,7 @@ class HeapProfiler {
   base::Mutex profiler_mutex_;
   std::unique_ptr<SamplingHeapProfiler> sampling_heap_profiler_;
   v8::HeapProfiler::GetRetainerInfosCallback get_retainer_infos_callback_;
+  v8::HeapProfiler::GetEmbedderGraphCallback get_embedder_graph_callback_;
 
   DISALLOW_COPY_AND_ASSIGN(HeapProfiler);
 };
