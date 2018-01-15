@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be46ba53_491c7c25",
+        "filename": "test/cctest/compiler/c-signature.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-15T13:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed05b8ad_d90b6050",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "a5c979b37b05335887e0c92790d3a12fa7717b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43f7d147_18a7efcc",
         "filename": "test/cctest/compiler/c-signature.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a5c979b37b05335887e0c92790d3a12fa7717b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38182c3a_ddcd6df8",
+        "filename": "test/cctest/compiler/c-signature.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-15T13:51:43Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "43f7d147_18a7efcc",
+      "range": {
+        "startLine": 108,
+        "startChar": 23,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "a5c979b37b05335887e0c92790d3a12fa7717b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
