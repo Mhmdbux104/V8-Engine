@@ -52,6 +52,24 @@
       "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788236cc_8231c4ce",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-15T10:51:51Z",
+      "side": 1,
+      "message": "Thanks for this detailed explanation. I found a test which triggered the problem you described, and I made changes to AlignFrame which fixed the problem. PTAL.",
+      "parentUuid": "d604dad6_955aa8c7",
+      "revId": "26792578f461c7f3946e4a61814b9a1a015ebde4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
