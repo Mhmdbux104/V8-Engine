@@ -5418,6 +5418,32 @@ void Genesis::TransferObject(Handle<JSObject> from, Handle<JSObject> to) {
   JSObject::ForceSetPrototype(to, proto);
 }
 
+#if DEBUG
+namespace {
+
+// Check that the script context table is empty except for the 'this' binding,
+// [and the context of embedded script added in mksnapshot].
+// We do not need script contexts for native scripts.
+bool CheckScriptContextTable(Handle<Context> native_context) {
+  Handle<ScriptContextTable> script_context_table(
+      native_context->script_context_table());
+  int used = script_context_table->used();
+
+  if (used == 1) {
+    return true;
+  } else if (used != 2) {
+    return false;
+  } else {
+    Handle<Context> script_context =
+        ScriptContextTable::GetContext(script_context_table, 1);
+    DCHECK(script_context->IsScriptContext());
+    DCHECK_EQ(native_context->closure(), script_context->closure());
+    return true;
+  }
+}
+
+}  // namespace
+#endif
 
 Genesis::Genesis(
     Isolate* isolate, MaybeHandle<JSGlobalProxy> maybe_global_proxy,
@@ -5555,9 +5581,7 @@ Genesis::Genesis(
 
   ConfigureUtilsObject(context_type);
 
-  // Check that the script context table is empty except for the 'this' binding.
-  // We do not need script contexts for native scripts.
-  DCHECK_EQ(1, native_context()->script_context_table()->used());
+  DCHECK(CheckScriptContextTable(native_context()));
 
   native_context()->ResetErrorsThrown();
   result_ = native_context();
