@@ -1086,3 +1086,58 @@ function testClassRestrictedProperties(C) {
   assertEquals(42, usingYieldInExtends());
 
 })();
+
+
+(function testLargeClasses() {
+  let evalString = "(function(i) { " +
+      "let clazz = class { " +
+      "   constructor(i) { this.value = i; } ";
+  for (let i = 0; i < 2000; i++) {
+    evalString  += "property"+i+"() { return 0 }; "
+  }
+  evalString += "};" +
+      " return (new clazz(i)).value; })";
+
+  let fn = eval(evalString);
+  assertEquals(fn(1), 1);
+  assertEquals(fn(2), 2);
+  assertEquals(fn(3), 3);
+  %OptimizeFunctionOnNextCall(fn);
+  assertEquals(fn(4), 4);
+})();
+
+(function testLargeClassesStaticMethods() {
+  let evalString = "(function(i) { " +
+      "let clazz = class { " +
+      "   constructor(i) { this.value = i; } ";
+  for (let i = 0; i < 2000; i++) {
+    evalString  += "static property"+i+"() { return 0 }; "
+  }
+  evalString += "};" +
+      " return (new clazz(i)).value; })";
+
+  let fn = eval(evalString);
+  assertEquals(fn(1), 1);
+  assertEquals(fn(2), 2);
+  assertEquals(fn(3), 3);
+  %OptimizeFunctionOnNextCall(fn);
+  assertEquals(fn(4), 4);
+})();
+
+(function testLargeClassesStaticProperties(){
+  let evalString = "(function(i) { " +
+      "let clazz = class { " +
+      "   constructor(i) { this.value = i;";
+  for (let i = 0; i < 2000; i++) {
+    evalString  += "this.property"+i +" = 0; "
+  }
+  evalString += "}};" +
+      " return (new clazz(i)).value; })";
+
+  let fn = eval(evalString);
+  assertEquals(fn(1), 1);
+  assertEquals(fn(2), 2);
+  assertEquals(fn(3), 3);
+  %OptimizeFunctionOnNextCall(fn);
+  assertEquals(fn(4), 4);
+})();
