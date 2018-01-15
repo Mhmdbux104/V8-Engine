@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4fd3115_93baf643",
+        "filename": "tools/heap-stats/details-selection.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "return this.$(...)",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f67934_38330b29",
+        "filename": "tools/heap-stats/details-selection.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "for (let [key, value] of CATEGORIES.entries()) {",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7471e1c8_4c25d647",
+        "filename": "tools/heap-stats/details-selection.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "How about an ugly global helper?",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e703e08_054bf6df",
+        "filename": "tools/heap-stats/details-selection.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "innerText is faster :P",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6740b63_70991008",
+        "filename": "tools/heap-stats/global-timeline.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "So much better ;):\n\n  categories \u003d Object.keys(this.selection.categories)).map(k \u003d\u003e\n      this.selection.category_names.get(k));",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "817e6ad2_a33821d0",
+        "filename": "tools/heap-stats/trace-file-reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "maybe add a this.$ here as well?",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d9d418_15006757",
+        "filename": "tools/heap-stats/trace-file-reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "Ima sucker for early returns:\nif (!file) {\n  ...\n  return;\n}\n\n...",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22cf215c_1b434cb3",
+        "filename": "tools/heap-stats/trace-file-reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "Arrow function don\u0027t need to be explicitly bound!\n \n  result.onload \u003d (e) \u003d\u003e { ...",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306fcb94_1a118b51",
+        "filename": "tools/heap-stats/trace-file-reader.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-15T13:41:50Z",
+      "side": 1,
+      "message": "Again, rili important:\nconsole.warning(...)",
+      "revId": "f62317a170e5fd0447f029d518e2a7cd8e7aa61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
