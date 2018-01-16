@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ba2d919_2530c775",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-16T14:43:46Z",
+      "side": 0,
+      "message": "This refactor is OK to include in this CL because it doesn\u0027t change the code, except for the minor change to e.g. isolate-\u003efactory()-\u003econstructor_string() which are cosmetic.",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 50
+      },
+      "revId": "473d747dbe385f522fb585aa46f03fa67146eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9499df5_7ba33352",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-16T14:43:46Z",
+      "side": 0,
+      "message": "Can you split this refactoring out into a separate CL please? If you were just moving the helper to code-stub-assembler it would be OK, but because the code is changing and there are also larger changes to this file I think it would be better as a separate CL.\n\nAlso, is the name of this helper good? \u0027BoundsCheck\u0027 isn\u0027t really true, because if {start} is a smi that is greater than {string_length}, it just returns {start}... there is no \u0027bounds check\u0027 really?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "473d747dbe385f522fb585aa46f03fa67146eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
