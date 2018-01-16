@@ -102,12 +102,18 @@ test(function() {
 }, "String.prototype.trim called on null or undefined", TypeError);
 
 test(function() {
+  String.prototype.trimStart.call(null);
+}, "String.prototype.trimStart called on null or undefined", TypeError);
+test(function() {
   String.prototype.trimLeft.call(null);
-}, "String.prototype.trimLeft called on null or undefined", TypeError);
+}, "String.prototype.trimStart called on null or undefined", TypeError);
 
 test(function() {
+  String.prototype.trimEnd.call(null);
+}, "String.prototype.trimEnd called on null or undefined", TypeError);
+test(function() {
   String.prototype.trimRight.call(null);
-}, "String.prototype.trimRight called on null or undefined", TypeError);
+}, "String.prototype.trimEnd called on null or undefined", TypeError);
 
 // kCannotFreezeArrayBufferView
 test(function() {
