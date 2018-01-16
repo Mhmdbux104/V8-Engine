@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cc2d47e_cd85bfe1",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T19:01:38Z",
+      "side": 1,
+      "message": "This should be in the is_not_constructor scope above.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a9b4cb_8130b584",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T19:01:38Z",
+      "side": 1,
+      "message": "Since this is a common codepath (both branches goto here), we can avoid the \"{}\" scope for array_allocated label (which should fix the VARIABLE initialization issue you were having.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a55d4944_7e4d4b73",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T19:01:38Z",
+      "side": 1,
+      "message": "For future reference, typically this would have been nested (however since your avoiding the scope for array_allocated above this shouldn\u0027t apply any longer).",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f029531_5d4a8167",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T19:01:38Z",
+      "side": 1,
+      "message": "You can avoid the scope for loop_end",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eca25bc_78dccee9",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T19:01:38Z",
+      "side": 1,
+      "message": "You can avoid the scope for done too.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
