@@ -32,6 +32,63 @@ class JsonParseInternalizer BASE_EMBEDDED {
   Handle<JSReceiver> reviver_;
 };
 
+  class ElementKindLattice {
+   private:
+    enum {
+      SMI_ELEMENTS,
+      NUMBER_ELEMENTS,
+      OBJECT_ELEMENTS,
+    };
+
+   public:
+    ElementKindLattice() : value_(SMI_ELEMENTS) {}
+    ElementKindLattice(int value) : value_(value) {}
+    ~ElementKindLattice() {}
+
+    void Update(Handle<Object> o) {
+      if (o->IsSmi()) {
+        return;
+      } else if (o->IsHeapNumber()) {
+        if (value_ < NUMBER_ELEMENTS) value_ = NUMBER_ELEMENTS;
+      } else {
+        DCHECK(!o->IsNumber());
+        value_ = OBJECT_ELEMENTS;
+      }
+    }
+
+    static int Update(int value, Handle<Object> o) {
+      if (o->IsSmi()) {
+        return value;
+      } else if (o->IsHeapNumber()) {
+        if (value < NUMBER_ELEMENTS) value = NUMBER_ELEMENTS;
+      } else {
+        DCHECK(!o->IsNumber());
+        value = OBJECT_ELEMENTS;
+      }
+      return value;
+    }
+
+    ElementsKind GetElementsKind() const {
+      switch (value_) {
+        case SMI_ELEMENTS:
+          return PACKED_SMI_ELEMENTS;
+        case NUMBER_ELEMENTS:
+          return PACKED_DOUBLE_ELEMENTS;
+        case OBJECT_ELEMENTS:
+          return PACKED_ELEMENTS;
+        default:
+          UNREACHABLE();
+          return PACKED_ELEMENTS;
+      }
+    }
+
+    int value() const { return value_; }
+
+   private:
+    int value_;
+  };
+
+
 // A simple json parser.
 template <bool seq_one_byte>
 class JsonParser BASE_EMBEDDED {
@@ -52,6 +109,49 @@ class JsonParser BASE_EMBEDDED {
   static const int kEndOfString = -1;
 
  private:
+  enum ParseStackItem {
+    // Parsing top level
+    ParsingTop,
+    // Parsing inside an object
+    ParsingObject,
+    // Parsing inside an object, just seen a key
+    ParsingObjectKey,
+    // Parsing inside an object, just seen an array index
+    ParsingObjectIndex,
+    // Parsing inside an array
+    ParsingArray
+  };
+
+  void StartParsingObject(ZoneVector<int>* parse_stack, int properties_start_ix) {
+    // FIXME: use offsets
+    parse_stack->push_back(properties_start_ix);
+    parse_stack->push_back(0); // descriptor
+    parse_stack->push_back(false); // transitioning
+    parse_stack->push_back(false); // saw_one_property
+    parse_stack->push_back(false); // saw_comma
+    parse_stack->push_back(ParseStackItem::ParsingObject);
+  }
+
+  void StartParsingObjectIndex(ZoneVector<int>* parse_stack, int object_index) {
+    // FIXME: use offsets
+    parse_stack->push_back(object_index);
+    parse_stack->push_back(ParseStackItem::ParsingObjectIndex);
+  }
+
+  void StartParsingObjectKey(ZoneVector<int>* parse_stack) {
+    // FIXME: use offsets
+    parse_stack->push_back(ParseStackItem::ParsingObjectKey);
+  }
+
+  void StartParsingArray(ZoneVector<int>* parse_stack, int elements_start_ix) {
+    // FIXME: use offsets
+    parse_stack->push_back(elements_start_ix);
+    parse_stack->push_back(ElementKindLattice().value()); // lattice
+    parse_stack->push_back(false); // saw_one_element
+    parse_stack->push_back(false); // saw_comma
+    parse_stack->push_back(ParseStackItem::ParsingArray);
+  }
+
   JsonParser(Isolate* isolate, Handle<String> source);
 
   // Parse a string containing a single JSON value.
@@ -83,7 +183,9 @@ class JsonParser BASE_EMBEDDED {
 
   Handle<String> ParseJsonInternalizedString() {
     Handle<String> result = ScanJsonString<true>();
-    if (result.is_null()) return result;
+    if (result.is_null()) {
+      return result;
+    }
     return factory()->InternalizeString(result);
   }
 
@@ -107,6 +209,13 @@ class JsonParser BASE_EMBEDDED {
   // A JSON value is either a (double-quoted) string literal, a number literal,
   // one of "true", "false", or "null", or an object or array literal.
   Handle<Object> ParseJsonValue();
+
+  Handle<Object> ParseJsonValue2();
+  void ParseKey(Handle<JSObject> object, Handle<Map> map, Handle<Map>* target, Handle<String>* key, int* transitioning, Handle<FixedArray> properties, int properties_start_ix, int properties_ix, bool* unexpected_character);
+  bool ParseArrayIndex(uint32_t* index);
+  void AddKeyValuePairToObject(Handle<JSObject> json_object, Handle<Map>* map, Handle<Map> target, Handle<String> key, Handle<Object> value, Handle<FixedArray>* properties, int* properties_ix, ZoneVector<int>* parse_stack);
+
+  void CompleteValue(Handle<Object> last_value, Handle<FixedArray> object_stack, int* object_stack_ix, Handle<FixedArray>* properties, int* properties_ix, Handle<FixedArray>* elements, int* elements_ix, ZoneVector<int>* parse_stack);
 
   // Parse a JSON object literal (grammar production JSONObject).
   // An object literal is a squiggly-braced and comma separated sequence
@@ -146,6 +255,9 @@ class JsonParser BASE_EMBEDDED {
 
   void CommitStateToJsonObject(Handle<JSObject> json_object, Handle<Map> map,
                                Vector<const Handle<Object>> properties);
+  void CommitStateToJsonObject2(
+    Handle<JSObject> json_object, Handle<Map> map,
+    Handle<FixedArray> properties, int start_ix, int end_ix);
 
   Handle<String> source_;
   int source_length_;
@@ -159,6 +271,7 @@ class JsonParser BASE_EMBEDDED {
   int position_;
 
   // Property handles are stored here inside ParseJsonObject.
+  // FIXME: prob remove this
   ZoneVector<Handle<Object>> properties_;
 };
 
