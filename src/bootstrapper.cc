@@ -2101,10 +2101,20 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           Builtins::kStringPrototypeToString, 0, true);
     SimpleInstallFunction(prototype, "trim", Builtins::kStringPrototypeTrim, 0,
                           false);
-    SimpleInstallFunction(prototype, "trimLeft",
-                          Builtins::kStringPrototypeTrimLeft, 0, false);
-    SimpleInstallFunction(prototype, "trimRight",
-                          Builtins::kStringPrototypeTrimRight, 0, false);
+
+    // Install `String.prototype.trimStart` with `trimLeft` alias and
+    // `String.prototype.trimEnd` with `trimRight` alias.
+    Handle<JSFunction> trim_left_fun = SimpleInstallFunction(
+        prototype, "trimStart", Builtins::kStringPrototypeTrimStart, 0, false);
+    JSObject::AddProperty(prototype,
+                          factory->NewStringFromAsciiChecked("trimLeft"),
+                          trim_left_fun, DONT_ENUM);
+    Handle<JSFunction> trim_right_fun = SimpleInstallFunction(
+        prototype, "trimEnd", Builtins::kStringPrototypeTrimEnd, 0, false);
+    JSObject::AddProperty(prototype,
+                          factory->NewStringFromAsciiChecked("trimRight"),
+                          trim_right_fun, DONT_ENUM);
+
 #ifdef V8_INTL_SUPPORT
     SimpleInstallFunction(prototype, "toLowerCase",
                           Builtins::kStringPrototypeToLowerCaseIntl, 0, true);
