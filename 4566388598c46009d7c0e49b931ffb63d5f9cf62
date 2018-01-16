@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96371b9c_44bb758e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-16T23:03:21Z",
+      "side": 1,
+      "message": "Could we use a single field here, since no field can be both computed and private?",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831dc349_1825a831",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-16T23:03:21Z",
+      "side": 1,
+      "message": "What\u0027s the plan for meeting this TODO? Is it parser code, or is scope analysis? Seems like this is yet-to-be-addressed in the design doc?\n\nI\u0027d feel more comfortable with this if I knew what was coming next.",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd306b7_7a3a32fc",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-16T23:03:21Z",
+      "side": 1,
+      "message": "Probably want to pass InferName::kNo to avoid function name inference? Don\u0027t know what function name we actually want for these things (does the spec say?).",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4febf263_094ac727",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-16T23:03:21Z",
+      "side": 1,
+      "message": "What\u0027s the --print-scopes output of this? Does it just look like a variable with the name \"#whatever\"?",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f93b1d_1fd51696",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-16T23:03:21Z",
+      "side": 1,
+      "message": "Is this called somewhere? I\u0027m not seeing it.",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546a6672_4da79c40",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-16T23:03:21Z",
+      "side": 1,
+      "message": "Can you add a few tests that access #a as a property of something other than \"this\"?",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
