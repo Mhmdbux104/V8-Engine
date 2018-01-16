@@ -24,8 +24,8 @@ InstructionSelector::InstructionSelector(
     Zone* zone, size_t node_count, Linkage* linkage,
     InstructionSequence* sequence, Schedule* schedule,
     SourcePositionTable* source_positions, Frame* frame,
-    SourcePositionMode source_position_mode, Features features,
-    EnableScheduling enable_scheduling,
+    JumpOptimizationInfo* jump_opt, SourcePositionMode source_position_mode,
+    Features features, EnableScheduling enable_scheduling,
     EnableSerialization enable_serialization)
     : zone_(zone),
       linkage_(linkage),
@@ -43,6 +43,7 @@ InstructionSelector::InstructionSelector(
                          InstructionOperand::kInvalidVirtualRegister, zone),
       virtual_register_rename_(zone),
       scheduler_(nullptr),
+      jump_optimization_info_(jump_opt),
       enable_scheduling_(enable_scheduling),
       enable_serialization_(enable_serialization),
       frame_(frame),
@@ -1792,6 +1793,11 @@ void InstructionSelector::VisitLoadFramePointer(Node* node) {
 
 void InstructionSelector::VisitLoadParentFramePointer(Node* node) {
   OperandGenerator g(this);
+  auto jump_opt = jump_optimization_info_;
+  if (jump_opt && jump_opt->is_optimizing() && !jump_opt->has_frame()) {
+    Emit(kArchNop, g.DefineAsFixed(node, JavaScriptFrame::fp_register()));
+    return;
+  }
   Emit(kArchParentFramePointer, g.DefineAsRegister(node));
 }
 

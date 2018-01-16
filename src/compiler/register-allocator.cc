@@ -1603,7 +1603,8 @@ InstructionOperand* ConstraintBuilder::AllocateFixed(
   } else if (operand->HasFixedRegisterPolicy()) {
     DCHECK(!IsFloatingPoint(rep));
     DCHECK(data()->config()->IsAllocatableGeneralCode(
-        operand->fixed_register_index()));
+               operand->fixed_register_index()) ||
+           code()->InstructionAt(pos)->arch_opcode() == kArchNop);
     allocated = AllocatedOperand(AllocatedOperand::REGISTER, rep,
                                  operand->fixed_register_index());
   } else if (operand->HasFixedFPRegisterPolicy()) {
