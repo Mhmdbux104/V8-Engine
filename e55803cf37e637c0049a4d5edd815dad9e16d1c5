@@ -16,6 +16,24 @@
       "revId": "e55803cf37e637c0049a4d5edd815dad9e16d1c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178a2d38_94fb386e",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3192,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-01-16T18:56:42Z",
+      "side": 1,
+      "message": "To the level of detail of Template::SetNativeDataProperty, or to what level of detail? Object::SetNativeDataProperty and Template::SetLazyDataProperty are both pretty brief.",
+      "parentUuid": "95dd2db9_dad06f72",
+      "revId": "e55803cf37e637c0049a4d5edd815dad9e16d1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
