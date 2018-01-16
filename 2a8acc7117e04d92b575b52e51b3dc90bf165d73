@@ -22,6 +22,30 @@
       "revId": "2a8acc7117e04d92b575b52e51b3dc90bf165d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5bcf893_230d5fae",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5584,
+      "author": {
+        "id": 1258267
+      },
+      "writtenOn": "2018-01-16T09:48:28Z",
+      "side": 1,
+      "message": "Is there any chance that a script context is miss-added to script_context_table while the embedded script doesn\u0027t need a script context? script_context_table-\u003eused equals to 2.\nI thought this is why check script_context_table-\u003eused() against 1.",
+      "parentUuid": "ace1e679_69b3d2e8",
+      "range": {
+        "startLine": 5584,
+        "startChar": 9,
+        "endLine": 5584,
+        "endChar": 32
+      },
+      "revId": "2a8acc7117e04d92b575b52e51b3dc90bf165d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
