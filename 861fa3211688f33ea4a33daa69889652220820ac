@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c7f4ac2_ff8c29ea",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-16T19:36:33Z",
+      "side": 1,
+      "message": "nit: When overwriting gen, is _get_flags_set necessary to be overwritten at all? Also below method is like the default I think.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "861fa3211688f33ea4a33daa69889652220820ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

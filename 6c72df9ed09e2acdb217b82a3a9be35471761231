@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42399985_56711d04",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-16T19:36:33Z",
+      "side": 0,
+      "message": "So, did you evaluate? Could we add something to the output with procs so that the test looks better? Or we just delete the asserts and rely on the json file.",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 80
+      },
+      "revId": "6c72df9ed09e2acdb217b82a3a9be35471761231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
