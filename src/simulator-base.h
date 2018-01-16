@@ -62,6 +62,15 @@ class SimulatorBase {
     return static_cast<intptr_t>(arg);
   }
 
+#if V8_TARGET_ARCH_MIPS64
+  // Additional template specialization required for mips64 to sign-extend
+  // parameters defined by calling convetion.
+  static intptr_t ConvertArg(uint32_t arg) {
+    return static_cast<intptr_t>(
+        static_cast<int64_t>(static_cast<int32_t>(arg)));
+  }
+#endif
+
   // Convert pointer-typed argument to intptr_t.
   template <typename T>
   static typename std::enable_if<std::is_pointer<T>::value, intptr_t>::type
