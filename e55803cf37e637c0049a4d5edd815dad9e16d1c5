@@ -52,6 +52,24 @@
       "revId": "e55803cf37e637c0049a4d5edd815dad9e16d1c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7770273_3345bf48",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3192,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-01-16T19:01:49Z",
+      "side": 1,
+      "message": "Added a couple sentences after writing previous reply. LMK whether this is better or you\u0027d prefer going to more or less detail. :)",
+      "parentUuid": "81162277_b390759e",
+      "revId": "e55803cf37e637c0049a4d5edd815dad9e16d1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
