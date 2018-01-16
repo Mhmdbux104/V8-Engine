@@ -1840,6 +1840,88 @@ TF_BUILTIN(ArrayPrototypeFindIndex, ArrayBuiltinCodeStubAssembler) {
       MissingPropertyMode::kUseUndefined, ForEachDirection::kForward);
 }
 
+// ES #sec-array.of
+TF_BUILTIN(ArrayOf, ArrayBuiltinCodeStubAssembler) {
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(BuiltinDescriptor::kArgumentsCount));
+  TNode<Smi> length = SmiFromWord32(argc);
+
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+
+  CodeStubArguments args(this, length, nullptr, ParameterMode::SMI_PARAMETERS,
+                         CodeStubArguments::ReceiverMode::kHasReceiver);
+
+  Label is_constructor(this), is_not_constructor(this);
+  Node* receiver = args.GetReceiver();
+  GotoIf(TaggedIsSmi(receiver), &is_not_constructor);
+  Branch(IsConstructor(receiver), &is_constructor, &is_not_constructor);
+
+  VARIABLE(array, MachineRepresentation::kTagged);
+  Label array_allocated(this);
+
+  BIND(&is_constructor);
+  {
+    array.Bind(ConstructJS(CodeFactory::Construct(isolate()), context, receiver,
+                           length));
+    Goto(&array_allocated);
+  }
+
+  BIND(&is_not_constructor);
+  {
+    TNode<Map> array_map = CAST(LoadContextElement(
+        context, Context::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX));
+    array.Bind(AllocateJSArray(PACKED_ELEMENTS, array_map, length, length,
+                               nullptr, ParameterMode::SMI_PARAMETERS));
+  }
+  Goto(&array_allocated);
+
+  VARIABLE(index, MachineRepresentation::kTagged);
+  Label loop_start(this, &index);
+  BIND(&array_allocated);
+  {
+    index.Bind(SmiConstant(0));
+    Goto(&loop_start);
+  }
+
+  Label loop_end(this);
+  BIND(&loop_start);
+  {
+    GotoIf(SmiEqual(index.value(), length), &loop_end);
+
+    CallRuntime(Runtime::kCreateDataProperty, context, array.value(),
+                index.value(),
+                args.AtIndex(index.value(), ParameterMode::SMI_PARAMETERS));
+
+    index.Bind(SmiAdd(index.value(), SmiConstant(1)));
+    Goto(&loop_start);
+  }
+
+  Label done(this), is_js_array(this), is_not_js_array(this);
+  BIND(&loop_end);
+  {
+    // TODO(delphick): Consider changing this since it does an an unnecessary
+    // check for SMIs.
+    BranchIfFastJSArray(array.value(), context, &is_js_array, &is_not_js_array);
+  }
+
+  BIND(&is_js_array);
+  {
+    StoreObjectField(array.value(), JSArray::kLengthOffset, length);
+    Goto(&done);
+  }
+
+  BIND(&is_not_js_array);
+  {
+    CallRuntime(Runtime::kSetProperty, context, array.value(),
+                StringConstant("length"), length,
+                SmiConstant(LanguageMode::kStrict));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  { args.PopAndReturn(array.value()); }
+}
+
 // ES #sec-get-%typedarray%.prototype.find
 TF_BUILTIN(TypedArrayPrototypeFind, ArrayBuiltinCodeStubAssembler) {
   Node* argc =
