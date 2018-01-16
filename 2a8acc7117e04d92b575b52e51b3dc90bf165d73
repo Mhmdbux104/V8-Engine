@@ -46,6 +46,30 @@
       "revId": "2a8acc7117e04d92b575b52e51b3dc90bf165d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb0cc8f_889a95eb",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5584,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-16T10:33:54Z",
+      "side": 1,
+      "message": "I added that assertion back when we refactored JS builtins here: https://codereview.chromium.org/1301533002\n\nThis is to guard that we are not accidentally creating script contexts in our JS builtins code.\n\nI don\u0027t think we have to worry about this, especially since we are not introducing new JS builtins anymore. If it actually happens, your proposed check would probably not catch it.\n\nActually, let\u0027s remove this check here and instead add to Factory::NewScriptContext this line:\n\n  // Only add one script context (for the this-binding) during bootstrapping.\n  DCHECK_IMPLIES(isolate()-\u003ebootstrapper()-\u003eIsActive(),\n                 isolate()-\u003econtext()-\u003escript_context_table()-\u003eused() \u003d\u003d 0);",
+      "parentUuid": "e5bcf893_230d5fae",
+      "range": {
+        "startLine": 5584,
+        "startChar": 9,
+        "endLine": 5584,
+        "endChar": 32
+      },
+      "revId": "2a8acc7117e04d92b575b52e51b3dc90bf165d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
