@@ -98,6 +98,25 @@ Handle<T> HandleScope::CloseAndEscape(Handle<T> handle_value) {
   return result;
 }
 
+template <typename T, typename S>
+void HandleScope::CloseAndEscape(Handle<T>* handle_value1, Handle<S>* handle_value2) {
+  HandleScopeData* current = isolate_->handle_scope_data();
+
+  T* value1 = **handle_value1;
+  T* value2 = **handle_value2;
+  // Throw away all handles in the current scope.
+  CloseScope(isolate_, prev_next_, prev_limit_);
+  // Allocate one handle in the parent scope.
+  DCHECK(current->level > current->sealed_level);
+  *handle_value1 = Handle<T>(value1, isolate_);
+  *handle_value2 = Handle<T>(value2, isolate_);
+  // Reinitialize the current scope (so that it's ready
+  // to be used or closed again).
+  prev_next_ = current->next;
+  prev_limit_ = current->limit;
+  current->level++;
+}
+
 Object** HandleScope::CreateHandle(Isolate* isolate, Object* value) {
   DCHECK(AllowHandleAllocation::IsAllowed());
   HandleScopeData* data = isolate->handle_scope_data();
