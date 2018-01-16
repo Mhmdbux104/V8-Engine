@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60c4d65a_c9ff0111",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-16T14:24:41Z",
+      "side": 1,
+      "message": "This sounds semantically wrong; it gets a const List and then manages to construct a non-const iterator based on it. (Which is correct C++-wise, because it just extracts the raw pointer, but it\u0027s semantically wrong.)\n\n-\u003e try if maybe_const works here.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "015f93253aa951220d52faa86575c66d40035747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
