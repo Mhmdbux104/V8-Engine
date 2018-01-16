@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6773b501_ee09fcef",
+        "filename": "infra/testing/client.v8.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-16T07:46:20Z",
+      "side": 1,
+      "message": "This duplicates the infra configs:\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/builders.py?q\u003dv8/builders.py\u0026sq\u003dpackage:chromium\u0026l\u003d260\n\nI\u0027ll delete those in a follow up. After that, the configs can be easily changed on V8 side.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "2b75e0de78a3c7a5a94267fe08aa77ad41a57caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
