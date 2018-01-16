@@ -22,6 +22,30 @@
       "revId": "432e443c8d968a5952900a3436ea384f4e90eeb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc261ab5_9e65dbce",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-16T09:07:08Z",
+      "side": 1,
+      "message": "Thanks, that does improve the readability. Done.",
+      "parentUuid": "487c550d_c96f6f3f",
+      "range": {
+        "startLine": 1676,
+        "startChar": 0,
+        "endLine": 1690,
+        "endChar": 31
+      },
+      "revId": "432e443c8d968a5952900a3436ea384f4e90eeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
