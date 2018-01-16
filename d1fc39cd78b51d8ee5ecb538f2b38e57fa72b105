@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "217b59f2_6a55bbde",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-16T16:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394cc366_af1edb51",
+      "range": {
+        "startLine": 618,
+        "startChar": 12,
+        "endLine": 618,
+        "endChar": 13
+      },
+      "revId": "d1fc39cd78b51d8ee5ecb538f2b38e57fa72b105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3660182_057b92bc",
         "filename": "tools/unittests/run_tests_test.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-16T13:40:44Z",
       "side": 1,
       "message": "Checking for this message isn\u0027t really asserting this test. Can we check for how many tests ran after the fact?",
+      "range": {
+        "startLine": 332,
+        "startChar": 22,
+        "endLine": 332,
+        "endChar": 44
+      },
+      "revId": "d1fc39cd78b51d8ee5ecb538f2b38e57fa72b105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0bcebf0_a9ff5dbe",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-16T16:29:37Z",
+      "side": 1,
+      "message": "I will add the second line of output saying how many tests we\u0027ve actually run. I think it might be useful in general, not only for system testing.",
+      "parentUuid": "f3660182_057b92bc",
       "range": {
         "startLine": 332,
         "startChar": 22,
