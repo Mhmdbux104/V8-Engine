@@ -165,9 +165,14 @@ function TestInvalid(str) {
   assertThrows(function () { JSON.parse(str); }, SyntaxError);
 }
 
+TestInvalid('');
 TestInvalid('abcdef');
 TestInvalid('isNaN()');
 TestInvalid('{"x": [1, 2, deepObject]}');
+TestInvalid('{"x": nonsense}');
+TestInvalid('{"y": 0, "x": nonsense}');
+TestInvalid('{nonsense: 0}');
+TestInvalid('{"y": 0, nonsense: 0}');
 TestInvalid('[1, [2, [deepObject], 3], 4]');
 TestInvalid('function () { return 0; }');
 
