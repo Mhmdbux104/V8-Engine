@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "832229aa_66d0a5f1",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "Nit - pull out:\nNode* receiver \u003d args.GetReceiver();\n\nand use receiver instead of args.GetReceiver() throughout.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 21,
+        "endLine": 1855,
+        "endChar": 39
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35921d9d_3216d414",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "Typically we use \"fake scopes\" for bound labels to make control flow more obvious i.e.:\n\nBIND(\u0026is_constructor);\n{\n   ...\n   Goto(\u0026if_done);\n}\n...",
+      "range": {
+        "startLine": 1860,
+        "startChar": 2,
+        "endLine": 1860,
+        "endChar": 6
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7856b3d_954e48c1",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "Looking at other code, I think you want the following here:\n array.Bind(ConstructJS(CodeFactory::Construct(isolate())), context, receiver, length)); \n\n(which basically does the same as you\u0027ve done here under the hood, but is a bit clearer)",
+      "range": {
+        "startLine": 1861,
+        "startChar": 2,
+        "endLine": 1865,
+        "endChar": 31
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a271d1_2d1a1a7f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "Similarly with other BINDs",
+      "range": {
+        "startLine": 1868,
+        "startChar": 2,
+        "endLine": 1868,
+        "endChar": 6
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb9fb41_56e864a0",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "nit - I would avoid the newline here (since the array_map is related to this AllocateJSArray)",
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd83b82b_1921bbec",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "nit - array_allocated",
+      "range": {
+        "startLine": 1876,
+        "startChar": 8,
+        "endLine": 1876,
+        "endChar": 15
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2871f9f_fae1dcb0",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "nit - index",
+      "range": {
+        "startLine": 1877,
+        "startChar": 11,
+        "endLine": 1877,
+        "endChar": 23
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f953bf_d238ea62",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 1893,
+        "startChar": 8,
+        "endLine": 1893,
+        "endChar": 20
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f2fbd8_0e7677cc",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "is_js_array",
+      "range": {
+        "startLine": 1893,
+        "startChar": 28,
+        "endLine": 1893,
+        "endChar": 40
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a097ab63_7c0a6d17",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "is_not_js_array",
+      "range": {
+        "startLine": 1893,
+        "startChar": 48,
+        "endLine": 1893,
+        "endChar": 56
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2cd942_08683329",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "Move above the Label definitions above",
+      "range": {
+        "startLine": 1894,
+        "startChar": 2,
+        "endLine": 1894,
+        "endChar": 18
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6650e3be_3ad84ef3",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-16T15:46:03Z",
+      "side": 1,
+      "message": "nit - I would have a single PopAndReturn (and Goto(\u0026done) from both branches).",
+      "range": {
+        "startLine": 1901,
+        "startChar": 2,
+        "endLine": 1901,
+        "endChar": 35
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
