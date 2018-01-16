@@ -34,6 +34,24 @@
       "revId": "d4d739615ff54dffa82adf1f74f38d1431654f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9744902_63108a98",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10471,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-16T15:27:30Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve changed the Assembler::PopAndReturn to do the conversion (although only for the 64-bit architectures).",
+      "parentUuid": "53d4231b_504c6a64",
+      "revId": "d4d739615ff54dffa82adf1f74f38d1431654f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
