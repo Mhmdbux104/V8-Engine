@@ -89,6 +89,7 @@ def FetchDeps(v8_path):
     if os.path.isfile(gclient_entries):
       os.remove(gclient_entries)
 
+def V8WithGnIsEnabled()
   # TODO(v8:6105):
   # The return value gates whether Node's configure script actually
   # uses GN. Change this to true once everything is ready so that
