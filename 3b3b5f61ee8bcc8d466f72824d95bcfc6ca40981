@@ -22,6 +22,30 @@
       "revId": "3b3b5f61ee8bcc8d466f72824d95bcfc6ca40981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6435d8_e82fc22a",
+        "filename": "tools/testrunner/testproc/shard.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-16T10:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a3caf5_c8dd35a6",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "3b3b5f61ee8bcc8d466f72824d95bcfc6ca40981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
