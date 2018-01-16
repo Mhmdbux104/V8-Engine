@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb0734fc_54f1f477",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-16T14:59:14Z",
+      "side": 1,
+      "message": "FYI Michal: This fails with running 0 tests. Similar to the other problem showing up on the bots. Maybe you can uncomment this when the fix is ready.\n\nIt seems to have started very recently, since it didn\u0027t happen in my first version of this CL from this morning. Actually I don\u0027t know how it could have sneaked in at all. Presubmit should always rerun when submitting, and then be very close to ToT. But the failure got first detected post-commit.",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 55
+      },
+      "revId": "7c3db5c990d7c4999c6d466f83017a2b8a525779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
