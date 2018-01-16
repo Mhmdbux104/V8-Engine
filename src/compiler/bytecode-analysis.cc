@@ -61,22 +61,6 @@ bool BytecodeLoopAssignments::ContainsLocal(int index) const {
   return bit_vector_->Contains(parameter_count_ + index);
 }
 
-ResumeJumpTarget::ResumeJumpTarget(int suspend_id, int target_offset,
-                                   int final_target_offset)
-    : suspend_id_(suspend_id),
-      target_offset_(target_offset),
-      final_target_offset_(final_target_offset) {}
-
-ResumeJumpTarget ResumeJumpTarget::Leaf(int suspend_id, int target_offset) {
-  return ResumeJumpTarget(suspend_id, target_offset, target_offset);
-}
-
-ResumeJumpTarget ResumeJumpTarget::AtLoopHeader(int loop_header_offset,
-                                                const ResumeJumpTarget& next) {
-  return ResumeJumpTarget(next.suspend_id(), loop_header_offset,
-                          next.target_offset());
-}
-
 BytecodeAnalysis::BytecodeAnalysis(Handle<BytecodeArray> bytecode_array,
                                    Zone* zone, bool do_liveness_analysis)
     : bytecode_array_(bytecode_array),
@@ -84,7 +68,6 @@ BytecodeAnalysis::BytecodeAnalysis(Handle<BytecodeArray> bytecode_array,
       zone_(zone),
       loop_stack_(zone),
       loop_end_index_queue_(zone),
-      resume_jump_targets_(zone),
       end_to_header_(zone),
       header_to_info_(zone),
       osr_entry_point_(-1),
@@ -299,8 +282,8 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
 
   BytecodeLivenessState* next_bytecode_in_liveness = nullptr;
 
-  bool is_osr = !osr_bailout_id.IsNone();
-  int osr_loop_end_offset = is_osr ? osr_bailout_id.ToInt() : -1;
+  bool is_osr = osr_bailout_id.IsNone();
+  int osr_loop_end_offset = is_osr ? -1 : osr_bailout_id.ToInt();
 
   int generator_switch_index = -1;
 
@@ -345,45 +328,44 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
       UpdateAssignments(bytecode, current_loop_info->assignments(), iterator);
 
       // Update suspend counts for this loop, but only if not OSR.
-      if (!is_osr && bytecode == Bytecode::kSuspendGenerator) {
-        int suspend_id = iterator.GetUnsignedImmediateOperand(3);
-        int resume_offset = current_offset + iterator.current_bytecode_size();
-        current_loop_info->AddResumeTarget(
-            ResumeJumpTarget::Leaf(suspend_id, resume_offset));
+      if (is_osr && bytecode == Bytecode::kSuspendGenerator) {
+        // WIP(leszeks): This is the worst.
+        current_loop_info->AddSuspendTarget(
+            iterator.GetUnsignedImmediateOperand(3),
+            current_offset + iterator.current_bytecode_size(),
+            current_offset + iterator.current_bytecode_size(), true);
       }
 
       // If we've reached the header of the loop, pop it off the stack.
       if (current_offset == current_loop.header_offset) {
         loop_stack_.pop();
         if (loop_stack_.size() > 1) {
-          // If there is still an outer loop, propagate  inner loop assignments
-          // and suspends to it loop
           LoopInfo* parent_loop_info = loop_stack_.top().loop_info;
-
+          // Propagate inner loop assignments and suspends to outer loop.
           parent_loop_info->assignments().Union(
               current_loop_info->assignments());
-
-          for (const auto& target : current_loop_info->resume_jump_targets()) {
-            parent_loop_info->AddResumeTarget(
-                ResumeJumpTarget::AtLoopHeader(current_offset, target));
+          if (is_osr) {
+            for (const auto& suspend_target :
+                 current_loop_info->suspend_point_targets()) {
+              parent_loop_info->AddSuspendTarget(
+                  suspend_target.suspend_id, current_offset,
+                  suspend_target.final_target_offset, false);
+            }
           }
-
-        } else {
-          // Otherwise, just propagate inner loop suspends to top-level.
-          for (const auto& target : current_loop_info->resume_jump_targets()) {
-            resume_jump_targets_.push_back(
-                ResumeJumpTarget::AtLoopHeader(current_offset, target));
+        } else if (is_osr) {
+          for (const auto& suspend_target :
+               current_loop_info->suspend_point_targets()) {
+            suspend_point_targets_.push_back(
+                SuspendPointTarget{suspend_target.suspend_id, current_offset,
+                                   suspend_target.final_target_offset, false});
           }
         }
       }
-    } else if (!is_osr && bytecode == Bytecode::kSuspendGenerator) {
-      // If we're not in a loop, we still need to look for suspends.
-      // TODO(leszeks): It would be nice to de-duplicate this with the in-loop
-      // case
-      int suspend_id = iterator.GetUnsignedImmediateOperand(3);
-      int resume_offset = current_offset + iterator.current_bytecode_size();
-      resume_jump_targets_.push_back(
-          ResumeJumpTarget::Leaf(suspend_id, resume_offset));
+    } else if (is_osr && bytecode == Bytecode::kSuspendGenerator) {
+      suspend_point_targets_.push_back(SuspendPointTarget{
+          static_cast<int>(iterator.GetUnsignedImmediateOperand(3)),
+          current_offset + iterator.current_bytecode_size(),
+          current_offset + iterator.current_bytecode_size(), true});
     }
 
     if (do_liveness_analysis_) {
@@ -400,8 +382,6 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
 
   DCHECK_EQ(loop_stack_.size(), 1u);
   DCHECK_EQ(loop_stack_.top().header_offset, -1);
-
-  DCHECK(ResumeJumpTargetsAreValid());
 
   if (!do_liveness_analysis_) return;
 
@@ -470,10 +450,7 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
                       next_bytecode_in_liveness, iterator, liveness_map_);
   }
 
-  // Process the generator switch statement separately, once the loops are done.
-  // This has to be a separate pass because the generator switch can jump into
-  // the middle of loops (and is the only kind of jump that can jump across a
-  // loop header).
+  // Process generator switch statements separately, once the remaining
   if (generator_switch_index != -1) {
     iterator.GoToIndex(generator_switch_index);
     DCHECK_EQ(iterator.current_bytecode(), Bytecode::kSwitchOnGeneratorState);
@@ -619,149 +596,6 @@ std::ostream& BytecodeAnalysis::PrintLivenessTo(std::ostream& os) const {
 }
 
 #if DEBUG
-bool BytecodeAnalysis::ResumeJumpTargetsAreValid() {
-  bool valid = true;
-
-  // Find the generator switch.
-  interpreter::BytecodeArrayRandomIterator iterator(bytecode_array(), zone());
-  for (iterator.GoToStart(); iterator.IsValid(); ++iterator) {
-    if (iterator.current_bytecode() == Bytecode::kSwitchOnGeneratorState) {
-      break;
-    }
-  }
-
-  // If the iterator is invalid, we've reached the end without finding the
-  // generator switch. Ensure there are no jump targets and exit.
-  if (!iterator.IsValid()) {
-    // Check top-level.
-    if (!resume_jump_targets().empty()) {
-      PrintF(stderr,
-             "Found %zu top-level resume targets but no resume switch\n",
-             resume_jump_targets().size());
-      valid = false;
-    }
-    // Check loops.
-    for (const std::pair<int, LoopInfo>& loop_info : header_to_info_) {
-      if (!loop_info.second.resume_jump_targets().empty()) {
-        PrintF(stderr,
-               "Found %zu resume targets at loop at offset %d, but no resume "
-               "switch\n",
-               loop_info.second.resume_jump_targets().size(), loop_info.first);
-        valid = false;
-      }
-    }
-
-    return valid;
-  }
-
-  // Otherwise, we've found the resume switch. Check that the top level jumps
-  // only to leaves and loop headers, then check that each loop header handles
-  // all the unresolved jumps, also jumping only to leaves and inner loop
-  // headers.
-
-  // First collect all required suspend ids.
-  std::map<int, int> unresolved_suspend_ids;
-  for (const interpreter::JumpTableTargetOffset& offset :
-       iterator.GetJumpTableTargetOffsets()) {
-    int suspend_id = offset.case_value;
-    int resume_offset = offset.target_offset;
-
-    unresolved_suspend_ids[suspend_id] = resume_offset;
-  }
-
-  // Check top-level.
-  valid &= ResumeJumpTargetLeavesResolveSuspendIds(-1, resume_jump_targets(),
-                                                   &unresolved_suspend_ids);
-  // Check loops.
-  for (const std::pair<int, LoopInfo>& loop_info : header_to_info_) {
-    valid &= ResumeJumpTargetLeavesResolveSuspendIds(
-        loop_info.first, loop_info.second.resume_jump_targets(),
-        &unresolved_suspend_ids);
-  }
-
-  // Check that everything is resolved.
-  if (!unresolved_suspend_ids.empty()) {
-    PrintF(stderr,
-           "Found suspend ids that are not resolved by a final leaf resume "
-           "jump:\n");
-
-    for (const std::pair<int, int>& target : unresolved_suspend_ids) {
-      PrintF(stderr, "  %d -> %d\n", target.first, target.second);
-    }
-    valid = false;
-  }
-
-  return valid;
-}
-
-bool BytecodeAnalysis::ResumeJumpTargetLeavesResolveSuspendIds(
-    int parent_offset, const ZoneVector<ResumeJumpTarget>& resume_jump_targets,
-    std::map<int, int>* unresolved_suspend_ids) {
-  bool valid = true;
-  for (const ResumeJumpTarget& target : resume_jump_targets) {
-    std::map<int, int>::iterator it =
-        unresolved_suspend_ids->find(target.suspend_id());
-    if (it == unresolved_suspend_ids->end()) {
-      PrintF(
-          stderr,
-          "No unresolved suspend found for resume target with suspend id %d\n",
-          target.suspend_id());
-      valid = false;
-      continue;
-    }
-    int expected_target = it->second;
-
-    if (target.is_leaf()) {
-      // Leaves should have the expected target as their target.
-      if (target.target_offset() != expected_target) {
-        PrintF(
-            stderr,
-            "Expected leaf resume target for id %d to have target offset %d, "
-            "but had %d\n",
-            target.suspend_id(), expected_target, target.target_offset());
-        valid = false;
-      } else {
-        // Make sure we're resuming to a Resume bytecode
-        interpreter::BytecodeArrayAccessor assessor(bytecode_array(),
-                                                    target.target_offset());
-        if (assessor.current_bytecode() != Bytecode::kResumeGenerator) {
-          PrintF(stderr,
-                 "Expected resume target for id %d, offset %d, to be "
-                 "ResumeGenerator, but found %s\n",
-                 target.suspend_id(), target.target_offset(),
-                 Bytecodes::ToString(assessor.current_bytecode()));
-
-          valid = false;
-        }
-      }
-      // We've resolved this suspend id, so erase it to make sure we don't
-      // resolve it twice.
-      unresolved_suspend_ids->erase(it);
-    } else {
-      // Non-leaves should have a direct inner loop header as their target.
-      if (!IsLoopHeader(target.target_offset())) {
-        PrintF(stderr,
-               "Expected non-leaf resume target for id %d to have a loop "
-               "header at target offset %d\n",
-               target.suspend_id(), target.target_offset());
-        valid = false;
-      } else {
-        LoopInfo loop_info = GetLoopInfoFor(target.target_offset());
-        if (loop_info.parent_offset() != parent_offset) {
-          PrintF(stderr,
-                 "Expected non-leaf resume target for id %d to have a direct "
-                 "inner loop at target offset %d\n",
-                 target.suspend_id(), target.target_offset());
-          valid = false;
-        }
-        // If the target loop is a valid inner loop, we'll check its validity
-        // when we analyze its resume targets.
-      }
-    }
-  }
-  return valid;
-}
-
 bool BytecodeAnalysis::LivenessIsValid() {
   interpreter::BytecodeArrayRandomIterator iterator(bytecode_array(), zone());
 

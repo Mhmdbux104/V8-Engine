@@ -9,7 +9,6 @@
 #include "src/compiler/access-builder.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/linkage.h"
-#include "src/compiler/node-matchers.h"
 #include "src/compiler/operator-properties.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/interpreter/bytecodes.h"
@@ -305,18 +304,20 @@ void BytecodeGraphBuilder::Environment::Merge(
   for (int i = 0; i < register_count(); i++) {
     int index = register_base() + i;
     if (liveness == nullptr || liveness->RegisterIsLive(i)) {
-#if DEBUG
-      // We only do these DCHECKs when we are not in the resume path of a
-      // generator -- this is, when either there is no generator state at all,
-      // or the generator state is not the constant "executing" value.
-      if (generator_state_ == nullptr ||
-          NumberMatcher(generator_state_)
-              .Is(JSGeneratorObject::kGeneratorExecuting)) {
+      if (liveness != nullptr) {
+        // We only do these DCHECKs when liveness is not nullptr. This is
+        // because we only expect liveness to be nullptr in two cases:
+        //
+        //  1. Liveness analysis is disabled, and we have no optimized out
+        //     constants at all
+        //  2. Liveness analysis is enabled, but we are merging the resume and
+        //     non-resume paths of a loop header in a generator (where
+        //     calculating liveness is pointless because we restore the
+        //     environment after the merge).
         DCHECK_NE(values_[index], builder()->jsgraph()->OptimizedOutConstant());
         DCHECK_NE(other->values_[index],
                   builder()->jsgraph()->OptimizedOutConstant());
       }
-#endif
 
       values_[index] =
           builder()->MergeValue(values_[index], other->values_[index], control);
@@ -866,6 +867,25 @@ void BytecodeGraphBuilder::VisitSingleBytecode(
       BYTECODE_LIST(BYTECODE_CASE)
 #undef BYTECODE_CODE
     }
+  } else {
+    if (bytecode_analysis()->IsLoopHeader(current_offset)) {
+      const LoopInfo& loop_info =
+          bytecode_analysis()->GetLoopInfoFor(current_offset);
+      const auto& suspend_targets = loop_info.suspend_point_targets();
+
+      for (const auto& target : suspend_targets) {
+        Environment* generator_merge_environment =
+            generator_merge_environments_[target.suspend_id];
+        if (generator_merge_environment != nullptr) {
+          set_environment(generator_merge_environment);
+          NewNode(
+              simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
+          Node* control = NewNode(common()->Throw());
+          MergeControlToLeaveFunction(control);
+        }
+        generator_merge_environments_[target.suspend_id] = nullptr;
+      }
+    }
   }
 }
 
@@ -886,7 +906,7 @@ void BytecodeGraphBuilder::VisitBytecodes() {
     bytecode_analysis.PrintLivenessTo(of);
   }
 
-  if (!bytecode_analysis.resume_jump_targets().empty()) {
+  if (!bytecode_analysis.suspend_point_targets().empty()) {
     environment()->BindGeneratorState(
         jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
   }
@@ -2780,59 +2800,59 @@ void BytecodeGraphBuilder::VisitSuspendGenerator() {
       bytecode_iterator().current_offset()));
 }
 
-void BytecodeGraphBuilder::BuildSwitchOnGeneratorState(
-    const ZoneVector<ResumeJumpTarget>& resume_jump_targets,
-    bool allow_fallthrough_on_executing) {
-  Node* generator_state = environment()->LookupGeneratorState();
+void BytecodeGraphBuilder::VisitSwitchOnGeneratorState() {
+  Node* generator =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  // interpreter::JumpTableTargetOffsets offsets =
+  //     bytecode_iterator().GetJumpTableTargetOffsets();
 
-  int extra_cases = allow_fallthrough_on_executing ? 2 : 1;
-  NewSwitch(generator_state,
-            static_cast<int>(resume_jump_targets.size() + extra_cases));
-  for (const ResumeJumpTarget& target : resume_jump_targets) {
-    SubEnvironment sub_environment(this);
-    NewIfValue(target.suspend_id());
-    if (target.is_leaf()) {
-      // Mark that we are resuming executing.
-      environment()->BindGeneratorState(
-          jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
-    }
-    // Jump to the target offset, whether it's a loop header or the resume.
-    MergeIntoSuccessorEnvironment(target.target_offset());
-  }
+  Node* generator_is_undefined =
+      NewNode(simplified()->ReferenceEqual(), generator,
+              jsgraph()->UndefinedConstant());
 
+  NewBranch(generator_is_undefined);
   {
-    SubEnvironment sub_environment(this);
-    // We should never hit the default case (assuming generator state cannot be
-    // corrupted), so abort if we do.
-    // TODO(leszeks): Maybe only check this in debug mode, and otherwise use
-    // the default to represent one of the cases above/fallthrough below?
+    SubEnvironment resume_env(this);
+    NewIfFalse();
+
+    Node* generator_state =
+        NewNode(javascript()->GeneratorRestoreContinuation(), generator);
+    Node* generator_state_smi = generator_state;
+
+    environment()->BindGeneratorState(generator_state_smi);
+
+    Node* generator_context =
+        NewNode(javascript()->GeneratorRestoreContext(), generator);
+    environment()->SetContext(generator_context);
+
+    const auto& suspend_targets = bytecode_analysis()->suspend_point_targets();
+
+    NewSwitch(generator_state_smi,
+              static_cast<int>(suspend_targets.size() + 1));
+    for (const auto& entry : suspend_targets) {
+      SubEnvironment sub_environment(this);
+      NewIfValue(entry.suspend_id);
+      if (entry.is_leaf) {
+        // PrintF("Last jump for suspend %d : %d\n", entry.suspend_id,
+        //       entry.target_offset);
+        environment()->BindGeneratorState(
+            jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
+        MergeIntoSuccessorEnvironment(entry.target_offset);
+      } else {
+        // PrintF("Jump to next header for suspend %d : %d\n", entry.suspend_id,
+        //        entry.target_offset);
+        generator_merge_environments_[entry.suspend_id] = environment();
+      }
+    }
+
     NewIfDefault();
     NewNode(simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
     Node* control = NewNode(common()->Throw());
     MergeControlToLeaveFunction(control);
   }
 
-  if (allow_fallthrough_on_executing) {
-    // If we are executing (rather than resuming), and we allow it, just fall
-    // through to the actual loop body.
-    NewIfValue(JSGeneratorObject::kGeneratorExecuting);
-  } else {
-    // Otherwise, this environment is dead.
-    set_environment(nullptr);
-  }
-}
-
-void BytecodeGraphBuilder::VisitSwitchOnGeneratorState() {
-  Node* generator =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-
-  Node* generator_state =
-      NewNode(javascript()->GeneratorRestoreContinuation(), generator);
-
-  environment()->BindGeneratorState(generator_state);
-
-  BuildSwitchOnGeneratorState(bytecode_analysis()->resume_jump_targets(),
-                              false);
+  // Fallthrough for the first-call case.
+  NewIfTrue();
 }
 
 void BytecodeGraphBuilder::VisitResumeGenerator() {
@@ -2892,8 +2912,20 @@ void BytecodeGraphBuilder::BuildLoopHeaderEnvironment(int current_offset) {
     const BytecodeLivenessState* liveness =
         bytecode_analysis()->GetInLivenessFor(current_offset);
 
-    const auto& resume_jump_targets = loop_info.resume_jump_targets();
-    bool generate_suspend_switch = !resume_jump_targets.empty();
+    const auto& suspend_targets = loop_info.suspend_point_targets();
+    bool generate_suspend_switch = !suspend_targets.empty();
+
+    if (generate_suspend_switch) {
+      NewMerge();
+
+      for (const auto& entry : suspend_targets) {
+        Environment* id_environment =
+            generator_merge_environments_[entry.suspend_id];
+        DCHECK_NOT_NULL(id_environment);
+
+        environment()->Merge(id_environment, nullptr);
+      }
+    }
 
     // Add loop header.
     environment()->PrepareForLoop(loop_info.assignments(), liveness);
@@ -2902,18 +2934,30 @@ void BytecodeGraphBuilder::BuildLoopHeaderEnvironment(int current_offset) {
     // to the loop header.
     merge_environments_[current_offset] = environment()->Copy();
 
-    // If this loop contains resumes, create a new switch just after the loop
-    // for those resumes.
     if (generate_suspend_switch) {
-      BuildSwitchOnGeneratorState(loop_info.resume_jump_targets(), true);
+      Node* generator_state = environment()->LookupGeneratorState();
 
-      // TODO(leszeks): At this point we know we are executing rather than
-      // resuming, so we should be able to prune off the phis in the environment
-      // related to the resume path.
-
-      // Set the generator state to a known constant.
-      environment()->BindGeneratorState(
-          jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
+      NewSwitch(generator_state, static_cast<int>(suspend_targets.size() + 2));
+      for (const auto& entry : suspend_targets) {
+        SubEnvironment sub_environment(this);
+        NewIfValue(entry.suspend_id);
+        if (entry.is_leaf) {
+          environment()->BindGeneratorState(
+              jsgraph()->SmiConstant(JSGeneratorObject::kGeneratorExecuting));
+          MergeIntoSuccessorEnvironment(entry.target_offset);
+        } else {
+          generator_merge_environments_[entry.suspend_id] = environment();
+        }
+      }
+      {
+        SubEnvironment sub_environment(this);
+        NewIfDefault();
+        NewNode(
+            simplified()->RuntimeAbort(AbortReason::kInvalidJumpTableIndex));
+        Node* control = NewNode(common()->Throw());
+        MergeControlToLeaveFunction(control);
+      }
+      NewIfValue(JSGeneratorObject::kGeneratorExecuting);
     }
   }
 }

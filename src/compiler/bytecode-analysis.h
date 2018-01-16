@@ -39,30 +39,11 @@ class V8_EXPORT_PRIVATE BytecodeLoopAssignments {
   BitVector* bit_vector_;
 };
 
-// Jump targets for resuming a suspended generator.
-class V8_EXPORT_PRIVATE ResumeJumpTarget {
- public:
-  // Create a resume jump target representing an actual resume.
-  static ResumeJumpTarget Leaf(int suspend_id, int target_offset);
-
-  // Create a resume jump target at a loop header, which will have another
-  // resume jump after the loop header is crossed.
-  static ResumeJumpTarget AtLoopHeader(int loop_header_offset,
-                                       const ResumeJumpTarget& next);
-
-  int suspend_id() const { return suspend_id_; }
-  int target_offset() const { return target_offset_; }
-  bool is_leaf() const { return target_offset_ == final_target_offset_; }
-
- private:
-  // The suspend id of the resume.
-  int suspend_id_;
-  // The target offset of this resume jump.
-  int target_offset_;
-  // The final offset of this resume, which may be across multiple jumps.
-  int final_target_offset_;
-
-  ResumeJumpTarget(int suspend_id, int target_offset, int final_target_offset);
+struct V8_EXPORT_PRIVATE SuspendPointTarget {
+  int suspend_id;
+  int target_offset;
+  int final_target_offset;
+  bool is_leaf;
 };
 
 struct V8_EXPORT_PRIVATE LoopInfo {
@@ -70,16 +51,17 @@ struct V8_EXPORT_PRIVATE LoopInfo {
   LoopInfo(int parent_offset, int parameter_count, int register_count,
            Zone* zone)
       : parent_offset_(parent_offset),
-        assignments_(parameter_count, register_count, zone),
-        resume_jump_targets_(zone) {}
+        assignments_(parameter_count, register_count, zone) {}
 
   int parent_offset() const { return parent_offset_; }
 
-  const ZoneVector<ResumeJumpTarget>& resume_jump_targets() const {
-    return resume_jump_targets_;
+  const std::vector<SuspendPointTarget>& suspend_point_targets() const {
+    return suspend_point_targets_;
   }
-  void AddResumeTarget(const ResumeJumpTarget& target) {
-    resume_jump_targets_.push_back(target);
+  void AddSuspendTarget(int id, int target_offset, int final_target_offset,
+                        bool is_leaf) {
+    suspend_point_targets_.push_back(
+        SuspendPointTarget{id, target_offset, final_target_offset, is_leaf});
   }
 
   BytecodeLoopAssignments& assignments() { return assignments_; }
@@ -89,7 +71,7 @@ struct V8_EXPORT_PRIVATE LoopInfo {
   // The offset to the parent loop, or -1 if there is no parent.
   int parent_offset_;
   BytecodeLoopAssignments assignments_;
-  ZoneVector<ResumeJumpTarget> resume_jump_targets_;
+  std::vector<SuspendPointTarget> suspend_point_targets_;
 };
 
 class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
@@ -113,9 +95,8 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
   // Get the loop info of the loop header at {header_offset}.
   const LoopInfo& GetLoopInfoFor(int header_offset) const;
 
-  // Get the top-level resume jump targets.
-  const ZoneVector<ResumeJumpTarget>& resume_jump_targets() const {
-    return resume_jump_targets_;
+  const std::vector<SuspendPointTarget>& suspend_point_targets() const {
+    return suspend_point_targets_;
   }
 
   // True if the current analysis has an OSR entry point.
@@ -140,12 +121,6 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
   void PushLoop(int loop_header, int loop_end);
 
 #if DEBUG
-  bool ResumeJumpTargetsAreValid();
-  bool ResumeJumpTargetLeavesResolveSuspendIds(
-      int parent_offset,
-      const ZoneVector<ResumeJumpTarget>& resume_jump_targets,
-      std::map<int, int>* unresolved_suspend_ids);
-
   bool LivenessIsValid();
 #endif
 
@@ -159,7 +134,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
 
   ZoneStack<LoopStackEntry> loop_stack_;
   ZoneVector<int> loop_end_index_queue_;
-  ZoneVector<ResumeJumpTarget> resume_jump_targets_;
+  std::vector<SuspendPointTarget> suspend_point_targets_;
 
   ZoneMap<int, int> end_to_header_;
   ZoneMap<int, LoopInfo> header_to_info_;
