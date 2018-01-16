@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace1e679_69b3d2e8",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5584,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-16T09:20:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be this complicated. Let\u0027s simply check that\n\nDCHECK_LE(native_context()-\u003escript_context_table()-\u003eused(), 2)\n\nand add an appropriate comment.",
+      "range": {
+        "startLine": 5584,
+        "startChar": 9,
+        "endLine": 5584,
+        "endChar": 32
+      },
+      "revId": "2a8acc7117e04d92b575b52e51b3dc90bf165d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
