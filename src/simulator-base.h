@@ -54,12 +54,14 @@ class SimulatorBase {
   // Helper methods to convert arbitrary integer or pointer arguments to the
   // needed generic argument type intptr_t.
 
-  // Convert integral argument to intptr_t.
+  // Zero-extend integral argument to intptr_t. Some architectures rely on the
+  // upper bits being zero.
   template <typename T>
   static typename std::enable_if<std::is_integral<T>::value, intptr_t>::type
   ConvertArg(T arg) {
     static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
-    return static_cast<intptr_t>(arg);
+    using unsigned_t = typename std::make_unsigned<T>::type;
+    return static_cast<intptr_t>(static_cast<unsigned_t>(arg));
   }
 
   // Convert pointer-typed argument to intptr_t.
@@ -69,7 +71,7 @@ class SimulatorBase {
     return reinterpret_cast<intptr_t>(arg);
   }
 
-  // Convert back integral return types.
+  // Convert back integral return types. This is always a narrowing conversion.
   template <typename T>
   static typename std::enable_if<std::is_integral<T>::value, T>::type
   ConvertReturn(intptr_t ret) {
