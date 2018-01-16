@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2cab122_c79566da",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-16T14:33:58Z",
+      "side": 1,
+      "message": "Rather than excluding HOLEY_DOUBLE_ELEMENTS, you can do the same approach as in the other builtins...using NumberIsFloat64Hole() rather than a comparison against TheHoleConstant() in your initial loop below (and elsewhere in the function).\n\nBut that change might be best modeled as a follow-up CL...",
+      "revId": "2bd67a1e395d1ac0ff993b864295a72cf4f699b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a00aa10_222d0daa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-16T14:33:58Z",
+      "side": 1,
+      "message": "Like here (per the comment above regarding double holey arrays).",
+      "range": {
+        "startLine": 1100,
+        "startChar": 50,
+        "endLine": 1100,
+        "endChar": 65
+      },
+      "revId": "2bd67a1e395d1ac0ff993b864295a72cf4f699b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
