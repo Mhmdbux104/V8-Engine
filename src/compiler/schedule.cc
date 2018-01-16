@@ -55,6 +55,9 @@ void BasicBlock::AddPredecessor(BasicBlock* predecessor) {
 
 void BasicBlock::AddNode(Node* node) { nodes_.push_back(node); }
 
+void BasicBlock::InsertNode(size_t position, Node* node) {
+  nodes_.insert(nodes_.begin() + position, node);
+}
 
 void BasicBlock::set_control(Control control) {
   control_ = control;
@@ -214,6 +217,10 @@ void Schedule::AddNode(BasicBlock* block, Node* node) {
   SetBlockForNode(block, node);
 }
 
+void Schedule::InsertNode(BasicBlock* block, size_t position, Node* node) {
+  block->InsertNode(position, node);
+  SetBlockForNode(block, node);
+}
 
 void Schedule::AddGoto(BasicBlock* block, BasicBlock* succ) {
   DCHECK_EQ(BasicBlock::kNone, block->control());
