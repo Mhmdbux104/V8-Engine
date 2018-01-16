@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c22995d_72504217",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-16T23:18:18Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "5ba2d919_2530c775",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 50
+      },
+      "revId": "473d747dbe385f522fb585aa46f03fa67146eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9499df5_7ba33352",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "473d747dbe385f522fb585aa46f03fa67146eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010265d2_1c17d750",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-16T23:18:18Z",
+      "side": 0,
+      "message": "Changed the name to \"ConvertToRelativeIndex\", and I\u0027ll do a refactoring in a separate CL.",
+      "parentUuid": "d9499df5_7ba33352",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "473d747dbe385f522fb585aa46f03fa67146eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
