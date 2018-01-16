@@ -1,0 +1,911 @@
+// Copyright 2017 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_TORQUE_IMPLEMENTATION_VISITOR_H_
+#define V8_TORQUE_IMPLEMENTATION_VISITOR_H_
+
+#include <string>
+
+#include "src/torque/file-visitor.h"
+#include "src/torque/global-context.h"
+#include "src/torque/types.h"
+#include "src/torque/utils.h"
+
+namespace v8 {
+namespace internal {
+namespace torque {
+
+class VisitResult {
+ public:
+  VisitResult() {}
+  VisitResult(Type type, const std::string& variable)
+      : type_(type), variable_(variable) {}
+  Type type() const { return type_; }
+  const std::string& variable() const { return variable_; }
+
+ private:
+  Type type_;
+  std::string variable_;
+};
+
+typedef std::pair<VisitResult, VisitResult> VisitResultPair;
+
+class ImplementationVisitor : public FileVisitor {
+ public:
+  explicit ImplementationVisitor(GlobalContext& global_context)
+      : FileVisitor(global_context), indent_(0), next_temp_(0) {
+    current_out_ = nullptr;
+  }
+
+  antlrcpp::Any visitBuiltinDeclaration(
+      CodeStubAssemblerParser::BuiltinDeclarationContext* context) override;
+
+  antlrcpp::Any visitModuleDeclaration(
+      CodeStubAssemblerParser::ModuleDeclarationContext* context) override {
+    std::string module_name = context->IDENTIFIER()->getSymbol()->getText();
+    Module* module = global_context_.GetModule(module_name);
+
+    std::ostream& o = module->implementation_stream();
+
+    o << "#include \"src/builtins/builtins-" << module_name << "-gen.h\""
+      << std::endl;
+    o << "#include \"src/builtins/builtins-utils-gen.h\"" << std::endl;
+    o << "#include \"src/builtins/builtins.h\"" << std::endl;
+    o << "#include \"src/code-factory.h\"" << std::endl;
+    o << "#include \"src/factory-inl.h\"" << std::endl;
+    o << "#include \"src/objects.h\"" << std::endl << std::endl;
+
+    o << "namespace v8 {" << std::endl
+      << "namespace internal {" << std::endl
+      << std::endl;
+
+    FileVisitor::visitModuleDeclaration(context);
+
+    o << "}  // namepsace internal" << std::endl
+      << "}  // namespace v8" << std::endl
+      << std::endl;
+
+    return defaultResult();
+  }
+
+  antlrcpp::Any visitParameter(
+      CodeStubAssemblerParser::ParameterContext* context) override {
+    antlrcpp::Any result = visitChildren(context);
+    std::string parameter_name = context->IDENTIFIER()->getSymbol()->getText();
+    const Value* val = LookupValue(context, parameter_name);
+    std::string var = val->value();
+    if (global_context_.verbose()) {
+      std::cout << "generating code for parameter " << val << " at "
+                << global_context_.sourceFileAndLineNumber(context)
+                << std::endl;
+    }
+    if (val->type().Is(CONTEXT_TYPE_STRING)) {
+      GenerateIndent();
+      out() << "TNode<Context> " << var << " = UncheckedCast<Context>(";
+      const char* parameter_selector =
+          (global_context_.GetCurrentCall()->IsBuiltin() &&
+           Builtin::cast(global_context_.GetCurrentCall())->IsJavaScript())
+              ? "BuiltinDescriptor::kContext"
+              : "Descriptor::kContext";
+      out() << "Parameter(" << parameter_selector << "));" << std::endl;
+    } else if (val->type() == GetTypeOracle().GetObjectType()) {
+      GenerateIndent();
+      out() << "TNode<Object> " << var
+            << " = UncheckedCast<Object>(Parameter(Descriptor::k"
+            << CamelifyString(parameter_name) << "));" << std::endl;
+    } else {
+      GenerateIndent();
+      out() << "Node* " << var << " = Parameter(Descriptor::k"
+            << CamelifyString(parameter_name) << ");" << std::endl;
+    }
+    GenerateIndent();
+    out() << "USE(" << var << ");" << std::endl;
+    if (global_context_.verbose()) {
+      std::cout << "done generating code for parameter " << val << " at "
+                << global_context_.sourceFileAndLineNumber(context)
+                << std::endl;
+    }
+    return VisitResult(val->type(), var);
+  }
+
+  antlrcpp::Any visitVariableDeclarationWithInitialization(
+      CodeStubAssemblerParser::VariableDeclarationWithInitializationContext*
+          context) override {
+    VisitResult variable_result = context->variableDeclaration()->accept(this);
+    if (context->expression()) {
+      VisitResult expression_result = context->expression()->accept(this);
+      GenerateVariableDeclaration(context, variable_result, &expression_result);
+    } else {
+      GenerateVariableDeclaration(context, variable_result, nullptr);
+    }
+    return GetTypeOracle().GetVoidType();
+  }
+
+  void GenerateVariableDeclaration(antlr4::ParserRuleContext* context,
+                                   VisitResult variable,
+                                   VisitResult* initialization) {
+    GenerateIndent();
+    out() << "TVARIABLE(";
+    out() << variable.type().GetGeneratedTNodeTypeName();
+    out() << ", " << variable.variable() << ");" << std::endl;
+    if (initialization != nullptr) {
+      VisitResult result = GenerateTypedAssignment(context, variable.type(),
+                                                   initialization->type(),
+                                                   initialization->variable());
+      GenerateIndent();
+      out() << variable.variable() << " = " << result.variable() << ";"
+            << std::endl;
+    }
+    GenerateIndent();
+    out() << "auto " << variable.variable() << "_ptr = &" << variable.variable()
+          << ";" << std::endl;
+    GenerateIndent();
+    out() << "USE(" << variable.variable() << "_ptr);" << std::endl;
+  }
+
+  antlrcpp::Any visitHelperCallStatement(
+      CodeStubAssemblerParser::HelperCallStatementContext* context) override {
+    return FileVisitor::visitHelperCallStatement(context)
+        .as<VisitResult>()
+        .type();
+  }
+
+  VisitResult GenerateCall(antlr4::ParserRuleContext* context,
+                           const std::string& callable_name,
+                           const std::vector<VisitResult>& parameters) {
+    TypeList signature_type_list;
+    signature_type_list.types = new TypeVector();
+    for (auto param : parameters) {
+      signature_type_list.types->push_back(param.type());
+    }
+
+    Callable* callable =
+        LookupCall(context, callable_name, signature_type_list);
+    Type result_type = callable->signature().return_type;
+
+    size_t caller_size = parameters.size();
+    size_t callee_size = callable->signature().parameter_types.types->size();
+    if (caller_size != callee_size) {
+      std::stringstream stream;
+      stream << "parameter count mismatch calling " << *callable
+             << ": expected " << std::to_string(callee_size) << ", found "
+             << std::to_string(caller_size);
+      ReportError(stream.str());
+    }
+
+    std::vector<std::string> variables;
+    for (size_t current = 0; current < parameters.size(); ++current) {
+      VisitResult result = GenerateTypedAssignment(
+          context, (*callable->signature().parameter_types.types)[current],
+          parameters[current].type(), parameters[current].variable());
+      variables.push_back(result.variable());
+    }
+
+    std::string result_variable_name;
+    if (result_type == GetTypeOracle().GetBranchType() ||
+        result_type == GetTypeOracle().GetVoidType() ||
+        result_type == GetTypeOracle().GetNeverType()) {
+      GenerateIndent();
+    } else {
+      result_variable_name = GenerateNewTempVariable(result_type);
+      out() << "UncheckedCast<";
+      out() << result_type.GetGeneratedTNodeTypeName();
+      out() << ">(";
+    }
+    if (callable->IsBuiltin()) {
+      out() << "CallBuiltin(Builtins::k" << callable->name() << ", ";
+    } else if (callable->IsMacro()) {
+      out() << callable->name() << "(";
+    } else if (callable->IsRuntime()) {
+      out() << "CallRuntime(Runtime::k" << callable->name() << ", ";
+    } else {
+      UNREACHABLE();
+    }
+    if (global_context_.verbose()) {
+      std::cout << "generating code for call to " << callable_name << " at "
+                << global_context_.sourceFileAndLineNumber(context)
+                << std::endl;
+    }
+
+    for (size_t current = 0; current < parameters.size(); ++current) {
+      if (current != 0) {
+        out() << ", ";
+      }
+      out() << variables[current];
+    }
+    if (global_context_.verbose()) {
+      std::cout << "finished generating code for call to " << callable_name
+                << " at " << global_context_.sourceFileAndLineNumber(context)
+                << std::endl;
+    }
+    if (result_type != GetTypeOracle().GetBranchType()) {
+      if (result_type != GetTypeOracle().GetVoidType() &&
+          result_type != GetTypeOracle().GetNeverType()) {
+        out() << ")";
+      }
+      out() << ");" << std::endl;
+    }
+    return VisitResult(result_type, result_variable_name);
+  }
+
+  antlrcpp::Any visitHelperCall(
+      CodeStubAssemblerParser::HelperCallContext* context) override {
+    if (context->MIN() != nullptr || context->MAX()) {
+      std::string op = context->MIN() != nullptr
+                           ? context->MIN()->getSymbol()->getText()
+                           : context->MAX()->getSymbol()->getText();
+      if (context->argumentList()->argument().size() != 2) {
+        std::stringstream s;
+        s << "min and max operators must have exactly 2 parameter at "
+          << global_context_.sourceFileAndLineNumber(context);
+        ReportError(s.str());
+      }
+      VisitResult left = context->argumentList()->argument()[0]->accept(this);
+      VisitResult right = context->argumentList()->argument()[1]->accept(this);
+      std::vector<VisitResult> parameters({left, right});
+      return GenerateOperation(context, op, parameters);
+    } else {
+      std::string callable_name = context->IDENTIFIER()->getSymbol()->getText();
+      std::vector<VisitResult> param_results;
+      for (auto arg : context->argumentList()->argument()) {
+        VisitResult arg_result = arg->accept(this);
+        param_results.push_back(arg_result);
+      }
+      return GenerateCall(context, callable_name, param_results);
+    }
+  }
+
+  antlrcpp::Any visitAssignmentExpression(
+      CodeStubAssemblerParser::AssignmentExpressionContext* context) override {
+    return context->conditionalExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitConditionalExpression(
+      CodeStubAssemblerParser::ConditionalExpressionContext* context) override {
+    if (context->assignmentExpression().size() != 0) {
+      int label_number = global_context_.GetNextLabelNumber();
+      std::string label_true("label_true");
+      label_true += std::to_string(label_number);
+      std::string label_false("label_false");
+      label_false += std::to_string(label_number);
+      std::string label_done("label_done");
+      label_done += std::to_string(label_number);
+
+      std::string merge_variable = NewTempVariable();
+      std::string f1 = NewTempVariable();
+      std::string f2 = NewTempVariable();
+
+      VisitResult left, right;
+
+      GenerateIndent();
+      out() << "auto " << f1 << " = [=]() ";
+      {
+        ScopedIndent indent(*this, false);
+        out() << std::endl;
+        left = context->assignmentExpression()[0]->accept(this);
+        GenerateIndent();
+        out() << "return " << left.variable() << ";" << std::endl;
+      }
+      out() << ";" << std::endl;
+      GenerateIndent();
+      out() << "auto " << f2 << " = [=]() ";
+      {
+        ScopedIndent indent(*this, false);
+        right = context->assignmentExpression()[1]->accept(this);
+        GenerateIndent();
+        out() << "return " << right.variable() << ";" << std::endl;
+      }
+      out() << ";" << std::endl;
+
+      Type common_type = GetCommonType(context, left.type(), right.type());
+      GenerateIndent();
+      out() << "TVARIABLE(";
+      out() << common_type.GetGeneratedTNodeTypeName();
+      out() << ", " << merge_variable << ");" << std::endl;
+      GenerateIndent();
+      out() << "auto " << merge_variable << "_ptr = &" << merge_variable << ";"
+            << std::endl;
+      GenerateIndent();
+      out() << "USE(" << merge_variable << "_ptr);" << std::endl;
+
+      GenerateIndent();
+      out() << "Label " << label_true << "(this);" << std::endl;
+      GenerateIndent();
+      out() << "Label " << label_false << "(this);" << std::endl;
+      GenerateIndent();
+      out() << "Label " << label_done << "(this";
+
+      out() << ");" << std::endl;
+
+      VisitResult expression_result =
+          context->logicalORExpression()->accept(this);
+      if (expression_result.type() == GetTypeOracle().GetBranchType()) {
+        out() << ", &" << label_true << ", &" << label_false << ");"
+              << std::endl;
+      } else {
+        GenerateIndent();
+        out() << "Branch(" << expression_result.variable();
+        out() << ", &" << label_true << ", &" << label_false << ");"
+              << std::endl;
+      }
+
+      GenerateIndent();
+      out() << "BIND(&" << label_true << ");" << std::endl;
+      GenerateIndent();
+      out() << merge_variable << " = " << f1 << "();" << std::endl;
+      GenerateIndent();
+      out() << "Goto(&" << label_done << ");" << std::endl;
+
+      GenerateIndent();
+      out() << "BIND(&" << label_false << ");" << std::endl;
+      GenerateIndent();
+      out() << merge_variable << " = " << f2 << "();" << std::endl;
+      GenerateIndent();
+      out() << "Goto(&" << label_done << ");" << std::endl;
+      GenerateIndent();
+      out() << "BIND(&" << label_done << ");" << std::endl;
+
+      return VisitResult(common_type, merge_variable + "_ptr->value()");
+    } else {
+      return context->logicalORExpression()->accept(this);
+    }
+  }
+
+  antlrcpp::Any visitLogicalORExpression(
+      CodeStubAssemblerParser::LogicalORExpressionContext* context) override {
+    return context->logicalANDExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitLogicalANDExpression(
+      CodeStubAssemblerParser::LogicalANDExpressionContext* context) override {
+    return context->bitwiseORExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitBitwiseORExpression(
+      CodeStubAssemblerParser::BitwiseORExpressionContext* context) override {
+    return context->bitwiseXORExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitBitwiseXORExpression(
+      CodeStubAssemblerParser::BitwiseXORExpressionContext* context) override {
+    return context->bitwiseANDExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitBitwiseANDExpression(
+      CodeStubAssemblerParser::BitwiseANDExpressionContext* context) override {
+    return context->equalityExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitEqualityExpression(
+      CodeStubAssemblerParser::EqualityExpressionContext* context) override {
+    if (context->op != nullptr) {
+      VisitResult left = context->equalityExpression()->accept(this);
+      VisitResult right = context->relationalExpression()->accept(this);
+      std::vector<VisitResult> parameters({left, right});
+      return GenerateOperation(context, context->op->getText(), parameters);
+    } else {
+      return context->relationalExpression()->accept(this);
+    }
+  }
+
+  antlrcpp::Any visitRelationalExpression(
+      CodeStubAssemblerParser::RelationalExpressionContext* context) override {
+    if (context->op != nullptr) {
+      VisitResult left = context->relationalExpression()->accept(this);
+      VisitResult right = context->shiftExpression()->accept(this);
+      std::vector<VisitResult> parameters({left, right});
+      return GenerateOperation(context, context->op->getText(), parameters);
+    } else {
+      return context->shiftExpression()->accept(this);
+    }
+  }
+
+  antlrcpp::Any visitShiftExpression(
+      CodeStubAssemblerParser::ShiftExpressionContext* context) override {
+    return context->additiveExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitAdditiveExpression(
+      CodeStubAssemblerParser::AdditiveExpressionContext* context) override {
+    if (context->op != nullptr) {
+      VisitResult left = context->additiveExpression()->accept(this);
+      VisitResult right = context->multiplicativeExpression()->accept(this);
+      std::vector<VisitResult> parameters({left, right});
+      return GenerateOperation(context, context->op->getText(), parameters);
+    } else {
+      return context->multiplicativeExpression()->accept(this);
+    }
+  }
+
+  antlrcpp::Any visitMultiplicativeExpression(
+      CodeStubAssemblerParser::MultiplicativeExpressionContext* context)
+      override {
+    return context->unaryExpression()->accept(this);
+  }
+
+  antlrcpp::Any visitUnaryExpression(
+      CodeStubAssemblerParser::UnaryExpressionContext* context) override {
+    return context->arrayAccess()->accept(this);
+  }
+
+  antlrcpp::Any visitArrayAccess(
+      CodeStubAssemblerParser::ArrayAccessContext* context) override {
+    if (context->arrayAccess() != nullptr) {
+      VisitResult array = context->arrayAccess()->accept(this);
+      VisitResult index = context->fieldAccess()->accept(this);
+      std::vector<VisitResult> parameters({array, index});
+      return GenerateOperation(context, "[]", parameters);
+    } else {
+      return context->fieldAccess()->accept(this);
+    }
+  }
+
+  antlrcpp::Any visitFieldAccess(
+      CodeStubAssemblerParser::FieldAccessContext* context) override {
+    if (context->IDENTIFIER() != nullptr) {
+      VisitResult object = context->primaryExpression()->accept(this);
+      std::vector<VisitResult> parameters({object});
+      return GenerateOperation(
+          context, "." + context->IDENTIFIER()->getSymbol()->getText(),
+          parameters);
+    } else {
+      return context->primaryExpression()->accept(this);
+    }
+  }
+
+  antlrcpp::Any visitPrimaryExpression(
+      CodeStubAssemblerParser::PrimaryExpressionContext* context) override {
+    if (context->IDENTIFIER() != nullptr) {
+      std::string value_name = context->IDENTIFIER()->getSymbol()->getText();
+      const Value* value = LookupValue(context, value_name);
+      std::string value_string = value->value();
+      if (value->IsVariable()) {
+        value_string += "_ptr->value()";
+      }
+      return VisitResult(value->type(), value_string);
+    } else if (context->CAST_KEYWORD() != nullptr) {
+      VisitResult expression_result = context->expression()->accept(this);
+      Type casted_type = context->type()->accept(this);
+      std::vector<VisitResult> parameters({expression_result});
+      return GenerateOperation(context, "cast<>", parameters, &casted_type);
+    } else if (context->expression() != nullptr) {
+      return context->expression()->accept(this);
+    } else if (context->helperCall() != nullptr) {
+      return context->helperCall()->accept(this);
+    } else if (context->DECIMAL_LITERAL() != nullptr) {
+      const std::string& decimal_string =
+          context->DECIMAL_LITERAL()->getSymbol()->getText();
+      double d = std::stod(decimal_string.c_str());
+      int32_t i = static_cast<int32_t>(d);
+      Type result_type = GetTypeOracle().GetType(CONST_FLOAT64_TYPE_STRING);
+      if (i == d) {
+        if (Internals::IsValidSmi(i)) {
+          if (sizeof(void*) == sizeof(double)) {
+            result_type = GetTypeOracle().GetType(CONST_INT32_TYPE_STRING);
+          } else {
+            result_type = GetTypeOracle().GetType(CONST_INT31_TYPE_STRING);
+          }
+        }
+      }
+      std::string temp = GenerateNewTempVariable(result_type);
+      out() << decimal_string << ";" << std::endl;
+      return VisitResult(result_type, temp);
+    } else if (context->STRING_LITERAL() != nullptr) {
+      std::string temp =
+          GenerateNewTempVariable(GetTypeOracle().GetStringType());
+      out() << "HeapConstant(isolate()->factory()->NewStringFromAsciiChecked(";
+      out() << context->STRING_LITERAL()->getSymbol()->getText();
+      out() << "));" << std::endl;
+      return VisitResult(GetTypeOracle().GetStringType(), temp);
+    } else {
+      assert(false);
+    }
+    return VisitResult(GetTypeOracle().GetVoidType(), "<<unknown>>");
+  }
+
+  antlrcpp::Any visitAssignment(
+      CodeStubAssemblerParser::AssignmentContext* context) override {
+    std::string value_name = context->IDENTIFIER()->getSymbol()->getText();
+    const Value* value = LookupValue(context, value_name);
+    if (!value->IsVariable()) {
+      std::stringstream s;
+      s << "left hand side of assignment (" << value_name
+        << ") must be variable at "
+        << global_context_.sourceFileAndLineNumber(context);
+      ReportError(s.str());
+    }
+    const Variable* variable = Variable::cast(value);
+    VisitResult expression_result = context->expression()->accept(this);
+    Type variable_type = variable->type();
+    VisitResult assignment_result = GenerateTypedAssignment(
+        context, variable_type, expression_result.type(),
+        expression_result.variable());
+    GenerateIndent();
+    out() << "*" << variable->value()
+          << "_ptr = " << assignment_result.variable();
+    out() << ";" << std::endl;
+    return GetTypeOracle().GetVoidType();
+  }
+
+  antlrcpp::Any visitStatementList(
+      CodeStubAssemblerParser::StatementListContext* context) override {
+    Type result = GetTypeOracle().GetVoidType();
+    for (auto s : context->statement()) {
+      if (result == GetTypeOracle().GetNeverType()) {
+        std::stringstream stream;
+        stream << "statement after control has left block "
+               << global_context_.sourceFileAndLineNumber(s);
+        ReportError(stream.str());
+      }
+      auto statement_result = s->accept(this);
+      assert(statement_result.is<Type>());
+      Type type = statement_result;
+      if (type == GetTypeOracle().GetNeverType()) {
+        result = GetTypeOracle().GetNeverType();
+      }
+    }
+    return result;
+  }
+
+  antlrcpp::Any visitReturnStatement(
+      CodeStubAssemblerParser::ReturnStatementContext* context) override {
+    VisitResult expression_result = context->expression()->accept(this);
+    GenerateIndent();
+    out() << "Return(" << expression_result.variable() << ");" << std::endl;
+    return GetTypeOracle().GetNeverType();
+  }
+
+  antlrcpp::Any visitIfStatement(
+      CodeStubAssemblerParser::IfStatementContext* context) override {
+    int label_number = global_context_.GetNextLabelNumber();
+    std::string label_true("label_true");
+    label_true += std::to_string(label_number);
+    std::string label_false("label_false");
+    label_false += std::to_string(label_number);
+    std::string label_done("label_done");
+    label_done += std::to_string(label_number);
+
+    bool has_else = context->statementBlock().size() == 2;
+    GenerateIndent();
+    out() << "Label " << label_true << "(this);" << std::endl;
+    if (has_else) {
+      GenerateIndent();
+      out() << "Label " << label_false << "(this);" << std::endl;
+    }
+    GenerateIndent();
+    out() << "Label " << label_done << "(this, ";
+    OutputChangedVarsFromControlSplit(context);
+    out() << ");" << std::endl;
+    VisitResult expression_result = context->expression()->accept(this);
+    if (expression_result.type() != GetTypeOracle().GetBranchType() &&
+        expression_result.type() != GetTypeOracle().GetBitType()) {
+      std::stringstream s;
+      s << "illegal expresion type " << expression_result.type()
+        << " used for if expression at "
+        << global_context_.sourceFileAndLineNumber(context);
+      ReportError(s.str());
+    }
+    if (expression_result.type() == GetTypeOracle().GetBranchType()) {
+      std::string branch_false_label = has_else ? label_false : label_done;
+      out() << ", &" << label_true << ", &" << branch_false_label << ");"
+            << std::endl;
+    } else {
+      GenerateIndent();
+      out() << "Branch(" << expression_result.variable();
+      out() << ", &" << label_true << ", &"
+            << (has_else ? label_false : label_done) << ");" << std::endl;
+    }
+
+    Type left_live = GetTypeOracle().GetVoidType();
+    Type right_live = GetTypeOracle().GetVoidType();
+    {
+      ScopedIndent indent(*this);
+      GenerateIndent();
+      out() << "BIND(&" << label_true << ");" << std::endl;
+      left_live = context->statementBlock()[0]->accept(this);
+      if (left_live == GetTypeOracle().GetVoidType()) {
+        GenerateIndent();
+        out() << "Goto(&" << label_done << ");" << std::endl;
+      }
+    }
+
+    if (has_else) {
+      ScopedIndent indent(*this);
+      GenerateIndent();
+      out() << "BIND(&" << label_false << ");" << std::endl;
+      right_live = context->statementBlock()[1]->accept(this);
+      if (right_live == GetTypeOracle().GetVoidType()) {
+        GenerateIndent();
+        out() << "Goto(&" << label_done << ");" << std::endl;
+      }
+    }
+    bool done_reachable = (left_live == GetTypeOracle().GetVoidType() ||
+                           right_live == GetTypeOracle().GetVoidType());
+
+    if (done_reachable) {
+      GenerateIndent();
+      out() << "BIND(&" << label_done << ");" << std::endl;
+    }
+
+    return done_reachable ? GetTypeOracle().GetVoidType()
+                          : GetTypeOracle().GetNeverType();
+  }
+
+  antlrcpp::Any visitWhileLoop(
+      CodeStubAssemblerParser::WhileLoopContext* context) override {
+    int label_number = global_context_.GetNextLabelNumber();
+    std::string label_header("label_header");
+    label_header += std::to_string(label_number);
+    std::string label_body("label_body");
+    label_body += std::to_string(label_number);
+    std::string label_exit("label_exit");
+    label_exit += std::to_string(label_number);
+    GenerateIndent();
+    out() << "Label " << label_header << "(this, ";
+    OutputChangedVarsFromControlSplit(context);
+    out() << ");" << std::endl;
+    GenerateIndent();
+    out() << "Label " << label_body << "(this);" << std::endl;
+    GenerateIndent();
+    out() << "Label " << label_exit << "(this);" << std::endl;
+
+    GenerateIndent();
+    out() << "Goto(&" << label_header << ");" << std::endl;
+    GenerateIndent();
+    out() << "BIND(&" << label_header << ");" << std::endl;
+    VisitResult expression_result = context->expression()->accept(this);
+    if (expression_result.type() == GetTypeOracle().GetBranchType()) {
+      out() << ", &" << label_body << ", &" << label_exit << ");" << std::endl;
+    } else {
+      UNIMPLEMENTED();
+    }
+    {
+      ScopedIndent indent(*this);
+      GenerateIndent();
+      out() << "BIND(&" << label_body << ");" << std::endl;
+      context->statementBlock()->accept(this);
+      GenerateIndent();
+      out() << "Goto(&" << label_header << ");" << std::endl;
+    }
+    GenerateIndent();
+    out() << "BIND(&" << label_exit << ");" << std::endl;
+    return GetTypeOracle().GetVoidType();
+  }
+
+  antlrcpp::Any visitForOfRange(
+      CodeStubAssemblerParser::ForOfRangeContext* context) override {
+    VisitResult begin(GetTypeOracle().GetVoidType(), "");
+    VisitResult end(GetTypeOracle().GetVoidType(), "");
+    if (context->rangeSpecifier() != nullptr) {
+      if (context->rangeSpecifier()->begin != nullptr) {
+        begin = context->rangeSpecifier()->begin->accept(this);
+        begin =
+            GenerateTypedAssignment(context, GetTypeOracle().GetIntPtrType(),
+                                    begin.type(), begin.variable());
+      }
+      if (context->rangeSpecifier()->end != nullptr) {
+        end = context->rangeSpecifier()->end->accept(this);
+        end = GenerateTypedAssignment(context, GetTypeOracle().GetIntPtrType(),
+                                      end.type(), end.variable());
+      }
+    }
+    return VisitResultPair(begin, end);
+  }
+
+  antlrcpp::Any visitVariableDeclaration(
+      CodeStubAssemblerParser::VariableDeclarationContext* context) override {
+    std::string variable_name = context->IDENTIFIER()->getSymbol()->getText();
+    const Value* value = LookupValue(context, variable_name);
+    return VisitResult(value->type(), value->value());
+  }
+
+  antlrcpp::Any visitForOfLoop(
+      CodeStubAssemblerParser::ForOfLoopContext* context) override {
+    Scope* scope = global_context_.GetParserRuleContextScope(context);
+    Scope::Activator activator(scope);
+    VisitResult variable_result = context->variableDeclaration()->accept(this);
+    VisitResult expression_result = context->expression()->accept(this);
+    VisitResultPair range = context->forOfRange()->accept(this);
+    if (range.first.type().IsVoid()) {
+      range.first =
+          VisitResult(GetTypeOracle().GetIntPtrType(), "IntPtrConstant(0)");
+    }
+    if (range.second.type().IsVoid()) {
+      std::vector<VisitResult> parameters({expression_result});
+      range.second = GenerateOperation(context, ".length", parameters);
+    }
+    std::string temp_var_list = NewTempVariable();
+    GenerateIndent();
+    out() << "VariableList " << temp_var_list << "(";
+    OutputChangedVarsFromControlSplit(context);
+    out() << ", zone());" << std::endl;
+
+    GenerateIndent();
+    out() << "BuildFastLoop(" << temp_var_list << ", " << range.first.variable()
+          << ", " << range.second.variable() << "," << std::endl;
+    GenerateIndent();
+    out() << "[=](Node* index) {" << std::endl;
+
+    GenerateIndent();
+    out() << "TNode<IntPtrT> cast_index = UncheckedCast<IntPtrT>(index);"
+          << std::endl;
+
+    std::vector<VisitResult> parameters(
+        {expression_result,
+         VisitResult(GetTypeOracle().GetIntPtrType(), "cast_index")});
+    VisitResult element_result = GenerateOperation(context, "[]", parameters);
+    GenerateVariableDeclaration(
+        context,
+        VisitResult(variable_result.type(), variable_result.variable()),
+        &element_result);
+
+    context->statementBlock()->accept(this);
+
+    GenerateIndent();
+    out() << "}," << std::endl;
+    GenerateIndent();
+    out() << "1, CodeStubAssembler::INTPTR_PARAMETERS, "
+             "IndexAdvanceMode::kPost);"
+          << std::endl;
+    return GetTypeOracle().GetVoidType();
+  }
+
+  void GenerateImplementation(const std::string& dir, Module* module) {
+    std::string new_contents(module->implementation());
+    std::string file_name =
+        dir + "/builtins-" + module->name() + "-from-idl-gen.cc";
+    ReplaceFileContentsIfDifferent(file_name, new_contents);
+  }
+
+ private:
+  void GenerateIndent() {
+    for (size_t i = 0; i <= indent_; ++i) {
+      out() << "  ";
+    }
+  }
+
+  class ScopedIndent {
+   public:
+    ScopedIndent(ImplementationVisitor& visitor, bool new_lines = true)
+        : new_lines_(new_lines), visitor_(visitor) {
+      if (new_lines) visitor.GenerateIndent();
+      visitor.out() << "{";
+      if (new_lines) visitor.out() << std::endl;
+      visitor.indent_++;
+    }
+    ~ScopedIndent() {
+      visitor_.indent_--;
+      visitor_.GenerateIndent();
+      visitor_.out() << "}";
+      if (new_lines_) visitor_.out() << std::endl;
+    }
+
+   private:
+    bool new_lines_;
+    ImplementationVisitor& visitor_;
+  };
+
+  void OutputChangedVarsFromControlSplit(antlr4::ParserRuleContext* context) {
+    const std::set<const Variable*>& changed_vars =
+        global_context_.GetControlSplitChangedVariables(context);
+    out() << "{";
+    bool first = true;
+    for (auto v : changed_vars) {
+      if (first) {
+        first = false;
+      } else {
+        out() << ", ";
+      }
+      out() << "&" << v->value();
+    }
+    out() << "}";
+  }
+
+  Type GetCommonType(antlr4::ParserRuleContext* context, Type left,
+                     Type right) {
+    Type common_type = GetTypeOracle().GetVoidType();
+    if (GetTypeOracle().IsAssignableFrom(left, right)) {
+      common_type = left;
+    } else if (GetTypeOracle().IsAssignableFrom(right, left)) {
+      common_type = right;
+    } else {
+      std::stringstream s;
+      s << "illegal combination of types " << left << " and " << right << " at "
+        << global_context_.sourceFileAndLineNumber(context);
+      ReportError(s.str());
+    }
+    return common_type;
+  }
+
+  VisitResult GenerateOperation(antlr4::ParserRuleContext* context,
+                                const std::string& operation,
+                                const std::vector<VisitResult>& parameters,
+                                Type* return_type = nullptr) {
+    TypeList parameter_types;
+    parameter_types.types = new TypeVector();
+    for (auto p : parameters) {
+      parameter_types.types->push_back(p.type());
+    }
+
+    auto i = global_context_.op_handlers_.find(operation);
+    if (i != global_context_.op_handlers_.end()) {
+      for (auto handler : i->second) {
+        if (GetTypeOracle().IsCompatableSignature(handler.parameter_types,
+                                                  parameter_types)) {
+          if (return_type == nullptr ||
+              (return_type->IsSubclass(handler.result_type))) {
+            return GenerateCall(context, handler.macro_name, parameters);
+          }
+        }
+      }
+    }
+    std::stringstream s;
+    s << "cannot find implementation of operation \"" << operation
+      << "\" with types " << parameter_types << " at "
+      << global_context_.sourceFileAndLineNumber(context);
+    ReportError(s.str());
+    return VisitResult(GetTypeOracle().GetVoidType(), "");
+  }
+
+  VisitResult GenerateTypedAssignment(antlr4::ParserRuleContext* context,
+                                      Type destination_type, Type source_type,
+                                      const std::string& source) {
+    if (GetTypeOracle().IsImplicitlyConverableFrom(destination_type,
+                                                   source_type)) {
+      VisitResult result(source_type, source);
+      std::vector<VisitResult> parameters({result});
+      return GenerateOperation(context, "cast<>", parameters,
+                               &destination_type);
+    } else if (GetTypeOracle().IsAssignableFrom(destination_type,
+                                                source_type)) {
+      return VisitResult(destination_type, source);
+    } else {
+      std::stringstream s;
+      s << "cannot use expression of type " << source_type
+        << " as a value of type " << destination_type << " at "
+        << global_context_.sourceFileAndLineNumber(context);
+      ReportError(s.str());
+    }
+    return VisitResult(GetTypeOracle().GetVoidType(), "");
+  }
+
+  std::string NewTempVariable() {
+    std::string name("t");
+    name += std::to_string(next_temp_++);
+    return name;
+  }
+
+  std::string GenerateNewTempVariable(Type type) {
+    std::string temp = NewTempVariable();
+    GenerateIndent();
+    out() << "" << type.GetGeneratedTypeName() << " " << temp << " = ";
+    return temp;
+  }
+
+  std::string GenerateNewTempVariableFromExpression(
+      antlr4::ParserRuleContext* context, Type type) {
+    VisitResult result = context->accept(this);
+    std::string temp = GenerateNewTempVariable(type);
+    out() << result.variable() << ";";
+    return temp;
+  }
+
+  std::ostream& out() {
+    if (current_out_ == nullptr) {
+      return module_->implementation_stream();
+    } else {
+      return *current_out_;
+    }
+  }
+
+  size_t indent_;
+  int32_t next_temp_;
+  std::ostream* current_out_;
+};
+
+}  // namespace torque
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_TORQUE_IMPLEMENTATION_VISITOR_H_
