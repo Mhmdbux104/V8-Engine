@@ -25,6 +25,8 @@ def print_failure_header(test):
 class ResultsTracker(base.TestProcObserver):
   def __init__(self, count_subtests):
     super(ResultsTracker, self).__init__()
+    self._requirement = base.REQ_NO_OUTPUT
+
     self.failed = 0
     self.remaining = 0
     self.total = 0
@@ -53,6 +55,7 @@ class ProgressIndicator(base.TestProcObserver):
 class SimpleProgressIndicator(ProgressIndicator):
   def __init__(self):
     super(SimpleProgressIndicator, self).__init__()
+    self._requirement = base.REQ_FAIL_OUTPUT
 
     self._failed = []
     self._total = 0
@@ -146,6 +149,8 @@ class DotsProgressIndicator(SimpleProgressIndicator):
 class CompactProgressIndicator(ProgressIndicator):
   def __init__(self, templates):
     super(CompactProgressIndicator, self).__init__()
+    self._requirement = base.REQ_FAIL_OUTPUT
+
     self._templates = templates
     self._last_status_length = 0
     self._start_time = time.time()
@@ -250,6 +255,8 @@ class MonochromeProgressIndicator(CompactProgressIndicator):
 class JUnitTestProgressIndicator(ProgressIndicator):
   def __init__(self, junitout, junittestsuite):
     super(JUnitTestProgressIndicator, self).__init__()
+    self._requirement = base.REQ_FAIL_STDOUT
+
     self.outputter = junit_output.JUnitTestOutput(junittestsuite)
     if junitout:
       self.outfile = open(junitout, "w")
@@ -287,6 +294,12 @@ class JUnitTestProgressIndicator(ProgressIndicator):
 class JsonTestProgressIndicator(ProgressIndicator):
   def __init__(self, json_test_results, arch, mode, random_seed):
     super(JsonTestProgressIndicator, self).__init__()
+    # We want to drop stdout/err for all passed tests on the first try, but we
+    # need to get outputs for all runs after the first one. To accommodate that
+    # reruns are set to keep the result no matter what requirement says, i.e.
+    # keep_output set to True in the RerunProc.
+    self._requirement = base.REQ_FAIL_STDOUT
+
     self.json_test_results = json_test_results
     self.arch = arch
     self.mode = mode
@@ -295,35 +308,42 @@ class JsonTestProgressIndicator(ProgressIndicator):
     self.tests = []
 
   def _on_result_for(self, test, result):
-    # TODO(majeski): Support for dummy/grouped results
-    output = result.output
-    # Buffer all tests for sorting the durations in the end.
-    self.tests.append((test, output.duration))
+    if result.is_rerun:
+      self.process_results(test, result.results)
+    else:
+      self.process_results(test, [result])
 
-    # TODO(majeski): Previously we included reruns here. If we still want this
-    # json progress indicator should be placed just before execution.
-    if not result.has_unexpected_output:
-      # Omit tests that run as expected.
-      return
+  def process_results(self, test, results):
+    for run, result in enumerate(results):
+      # TODO(majeski): Support for dummy/grouped results
+      output = result.output
+      # Buffer all tests for sorting the durations in the end.
+      self.tests.append((test, output.duration))
 
-    self.results.append({
-      "name": str(test),
-      "flags": test.cmd.args,
-      "command": test.cmd.to_string(relative=True),
-      "run": -100, # TODO(majeski): do we need this?
-      "stdout": output.stdout,
-      "stderr": output.stderr,
-      "exit_code": output.exit_code,
-      "result": test.output_proc.get_outcome(output),
-      "expected": test.expected_outcomes,
-      "duration": output.duration,
+      # Omit tests that run as expected on the first try.
+      # Everything that happens after the first run is included in the output
+      # even if it flakily passes.
+      if not result.has_unexpected_output and run == 0:
+        continue
 
-      # TODO(machenbach): This stores only the global random seed from the
-      # context and not possible overrides when using random-seed stress.
-      "random_seed": self.random_seed,
-      "target_name": test.get_shell(),
-      "variant": test.variant,
-    })
+      self.results.append({
+        "name": str(test),
+        "flags": test.cmd.args,
+        "command": test.cmd.to_string(relative=True),
+        "run": run + 1,
+        "stdout": output.stdout,
+        "stderr": output.stderr,
+        "exit_code": output.exit_code,
+        "result": test.output_proc.get_outcome(output),
+        "expected": test.expected_outcomes,
+        "duration": output.duration,
+
+        # TODO(machenbach): This stores only the global random seed from the
+        # context and not possible overrides when using random-seed stress.
+        "random_seed": self.random_seed,
+        "target_name": test.get_shell(),
+        "variant": test.variant,
+      })
 
   def finished(self):
     complete_results = []
