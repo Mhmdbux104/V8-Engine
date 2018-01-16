@@ -400,16 +400,6 @@ Node* IntrinsicsGenerator::GeneratorGetContext(Node* args_reg, Node* arg_count,
   return value;
 }
 
-Node* IntrinsicsGenerator::GeneratorGetInputOrDebugPos(Node* args_reg,
-                                                       Node* arg_count,
-                                                       Node* context) {
-  Node* generator = __ LoadRegister(args_reg);
-  Node* const value =
-      __ LoadObjectField(generator, JSGeneratorObject::kInputOrDebugPosOffset);
-
-  return value;
-}
-
 Node* IntrinsicsGenerator::GeneratorGetResumeMode(Node* args_reg,
                                                   Node* arg_count,
                                                   Node* context) {
