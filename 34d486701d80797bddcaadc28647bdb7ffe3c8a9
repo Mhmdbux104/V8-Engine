@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d28bc29c_19683448",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-16T14:45:41Z",
+      "side": 1,
+      "message": "You can use the field directly here, since the surrounding code is already written in that style. (here and elsewhere in this CL)",
+      "revId": "34d486701d80797bddcaadc28647bdb7ffe3c8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
