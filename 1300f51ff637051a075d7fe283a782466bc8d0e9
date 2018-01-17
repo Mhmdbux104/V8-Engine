@@ -16,6 +16,24 @@
       "revId": "1300f51ff637051a075d7fe283a782466bc8d0e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46be20d_9a4de395",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T22:59:43Z",
+      "side": 0,
+      "message": "Actually, it needs to be reverted (to preserve the old behavior). I simply overlooked reverting cygwin case (while doing so for posix/windows).",
+      "parentUuid": "4d810ec6_c99e539b",
+      "revId": "1300f51ff637051a075d7fe283a782466bc8d0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

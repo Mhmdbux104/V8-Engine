@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a1c4fd9_7e7b9688",
+        "filename": "src/base/platform/platform-posix-time.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T22:59:43Z",
+      "side": 1,
+      "message": "I have to replicate a bulk of ICU logic here and for Windows along with other changes, I\u0027m afraid.",
+      "parentUuid": "15dedbc0_f165ff91",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "359ce04a_e1f42e19",
         "filename": "src/base/platform/platform-posix.h",
         "patchSetId": 30
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-13T11:04:00Z",
       "side": 1,
       "message": "Probably no need to check this in.",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11ef9c3_574779cf",
+        "filename": "src/base/platform/platform-posix.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T22:59:43Z",
+      "side": 1,
+      "message": "Thanks for catching that. It\u0027s kept by mistake.",
+      "parentUuid": "359ce04a_e1f42e19",
       "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c250fed8_74f339e7",
+        "filename": "src/date.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T22:59:43Z",
+      "side": 1,
+      "message": "Yeah... I tried to avoid that. I can avoid branching based on FLAG_icu_timezone_data if I sub-class DateCache or add a new intermediary sub-class of TimezoneCache for non-ICU implementation to share the logic in else-block. \n\nAs you said, this seems to be good enough, though. So, I didn\u0027t bother to.",
+      "parentUuid": "ef145fa1_a3daf89f",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45e32249_646a3b81",
         "filename": "src/date.h",
         "patchSetId": 30
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5dab4a7b_897840c9",
+        "filename": "src/date.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T22:59:43Z",
+      "side": 1,
+      "message": "Thank you. I keep forgetting that.",
+      "parentUuid": "45e32249_646a3b81",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb56552e_125a25cb",
         "filename": "src/intl.cc",
         "patchSetId": 30
@@ -81,6 +153,24 @@
       "writtenOn": "2018-01-13T11:04:00Z",
       "side": 1,
       "message": "This seems OK if we\u0027re careful about checking that this property is maintained as ICU upgrades happen, but personally I was picturing that this would be implemented using a Calendar instance. We don\u0027t need the overhead of creating a new Calendar instance on each call to this function, since we could store the Calendar in the ICUTimezoneCache object, so we can pass in the appropriate setting. Did you consider this sort of implementation?",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07e9bbc_28d01fac",
+        "filename": "src/intl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T22:59:43Z",
+      "side": 1,
+      "message": "I thought about that, but even now icu-timezone-data has a larger initial overhead compared with no-icu-timezone-data. Caching (after creating one) may add a bit more to that (although it\u0027d not be much).",
+      "parentUuid": "cb56552e_125a25cb",
       "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
