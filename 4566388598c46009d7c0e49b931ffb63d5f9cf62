@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8848ca0a_92dd618d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-17T00:41:12Z",
+      "side": 1,
+      "message": "So the advantage there is that scope analysis doesn\u0027t have to treat these names specially? I think I buy that...would be good to see a sketch of this in the design doc.\n\nAnyway, that\u0027s enough for me to feel ok with this TODO.",
+      "parentUuid": "8610fb92_132fdc69",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cd306b7_7a3a32fc",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5

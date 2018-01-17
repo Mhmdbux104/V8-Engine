@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7310f2b0_c535d05f",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-17T00:41:12Z",
+      "side": 1,
+      "message": "I think this name fooled me. This is an instance, not a class.",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb6ccfa_d8d352b9",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-17T00:41:12Z",
+      "side": 1,
+      "message": "This should be tighter, asserting that it throws a TypeError. As you\u0027ve written it, I think it just throws a ReferenceError since you didn\u0027t define |b| anywhere.",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
