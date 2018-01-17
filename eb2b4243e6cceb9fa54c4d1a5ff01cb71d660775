@@ -507,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "fb69b8b6_4cba5748",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-17T17:08:55Z",
+      "side": 1,
+      "message": "I\u0027ve moved it now I\u0027ve removed the scope.",
+      "parentUuid": "e10ecbbf_c29d8fc1",
+      "range": {
+        "startLine": 1894,
+        "startChar": 2,
+        "endLine": 1894,
+        "endChar": 18
+      },
+      "revId": "eb2b4243e6cceb9fa54c4d1a5ff01cb71d660775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6650e3be_3ad84ef3",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 6
