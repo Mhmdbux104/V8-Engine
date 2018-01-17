@@ -117,6 +117,30 @@
       "revId": "b3843323e435681087e9a788e6335950ab6c7938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d9e6f81_ff444f6b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T13:16:42Z",
+      "side": 1,
+      "message": "I moved it, but it seems this led to a compile error:\n../../src/heap/heap.cc:186:7: error: field \u0027allocation_timeout_\u0027 will be initialized after field \u0027old_generation_allocation_limit_\u0027 [-Werror,-Wreorder]\n      allocation_timeout_(0),\n      ^\n\nShould I just keep it were it was?",
+      "parentUuid": "f09dfb63_66213058",
+      "range": {
+        "startLine": 2424,
+        "startChar": 6,
+        "endLine": 2424,
+        "endChar": 25
+      },
+      "revId": "b3843323e435681087e9a788e6335950ab6c7938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
