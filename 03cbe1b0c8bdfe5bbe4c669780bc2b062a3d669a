@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b9581a7c_2d81d1e8",
+        "filename": "src/base/platform/platform-posix-time.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-01-17T23:01:23Z",
+      "side": 1,
+      "message": "Note that with this CL, we have the following:\n\nWithout icu-timezone-data, I settled on implementing the new spec ( https://github.com/tc39/ecma262/pull/778 ) correctly for timezones whose\nstandard zone offset is the same as the current standard zone offset (e.g.\nmost North American zones).  \n\nWith icu-timezone-data, all the historical changes (e.g. Europe/Moscow, Europe/Minsk, Pacific/Apia) are correctly supported.",
+      "parentUuid": "6a1c4fd9_7e7b9688",
+      "revId": "03cbe1b0c8bdfe5bbe4c669780bc2b062a3d669a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "359ce04a_e1f42e19",
         "filename": "src/base/platform/platform-posix.h",
         "patchSetId": 30
