@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa92d537_3a3da022",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T10:36:19Z",
+      "side": 1,
+      "message": "Is it fine to always pass both flags? You don\u0027t want separate testing for one flag each? Like this they will only run combined.",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "73b7b92bb6ea9f5a013eefe229d90c63b9e2d28e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
