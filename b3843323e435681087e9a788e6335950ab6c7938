@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7434cca9_b8302b21",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T11:46:57Z",
+      "side": 1,
+      "message": "We could also shrink this to ifdef V8_ENABLE_ALLOCATION_TIMEOUT, since it defaults to DEBUG in gn.",
+      "range": {
+        "startLine": 1603,
+        "startChar": 0,
+        "endLine": 1603,
+        "endChar": 59
+      },
+      "revId": "b3843323e435681087e9a788e6335950ab6c7938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
