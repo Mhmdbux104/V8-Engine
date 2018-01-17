@@ -22,6 +22,30 @@
       "revId": "6c72df9ed09e2acdb217b82a3a9be35471761231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8bf83c_57b3e865",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-17T09:50:46Z",
+      "side": 0,
+      "message": "Let\u0027s rely on the json file for now. Later we can move all progress indicators after rerun processor.",
+      "parentUuid": "42399985_56711d04",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 80
+      },
+      "revId": "6c72df9ed09e2acdb217b82a3a9be35471761231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
