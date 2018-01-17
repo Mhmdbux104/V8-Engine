@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "8929caf1_32232814",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-17T05:51:45Z",
+      "side": 1,
+      "message": "I guess this could be hoisted up, and in case the receiver is the array constructor and the Array prototype chain is ok, we could just allocate a JSArray with the appropriate size and copy the args (essentially like the Array constructor does). Can you leave a TODO here?",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0eca25bc_78dccee9",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 7
