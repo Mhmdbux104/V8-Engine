@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "6eb00080_43df251a",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-17T12:20:06Z",
+      "side": 1,
+      "message": "Happy new year!",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3764fb3a_94bd10be",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-17T12:20:06Z",
+      "side": 1,
+      "message": "Please add a test or two where the order is reversed.",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7310f2b0_c535d05f",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
@@ -36,6 +76,23 @@
       "writtenOn": "2018-01-17T00:41:12Z",
       "side": 1,
       "message": "This should be tighter, asserting that it throws a TypeError. As you\u0027ve written it, I think it just throws a ReferenceError since you didn\u0027t define |b| anywhere.",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc5c7535_90aa7d1a",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-17T12:20:06Z",
+      "side": 1,
+      "message": "Please add some tests where class A and its subclass B define \"the same\" private name.\n\nPlease add more tests where the constructor accesses a private field, also in subclass constructors before/after the super call.\n\nGenerally, please add more tests where private fields are written.\n\nPlease add tests involving private field accesses on proxies (ensuring that we never pass the private symbol to a trap).\n\nPlease add tests where a function defines and returns a class with a private field, demonstrating that a fresh private symbol is generated each time.",
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
