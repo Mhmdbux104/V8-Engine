@@ -34,6 +34,24 @@
       "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06df8182_5bcf03e8",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-01-17T15:46:42Z",
+      "side": 1,
+      "message": "In test-run-wasm-simd.cc there are some tests which is executed only on ARM and MIPS architectures. Reason for this is because all the other architectures don\u0027t have implementations of some of InstructionsSelector methods (starting from InstructionSelector::VisitF32x4RecipSqrtApprox(Node* node) in instruction-selector.cc). These methods are implemented using SIMD instructions.\n\nThis CL moves decision of whether to execute these tests to cctest.status. For MIPS architecture it additionally specializes that these tests are executed only if revision is 6 and mips_use_msa flag is set to true. So, for MIPS architectures that don\u0027t support SIMD, wasm-simd tests won\u0027t be executed, and therefore simd-scalar-lowering mechanism won\u0027t be triggered because currently it doesn\u0027t work properly.",
+      "parentUuid": "a7bec3a0_03587c77",
+      "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
