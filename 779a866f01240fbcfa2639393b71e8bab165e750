@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12fd8438_f73f3574",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-17T11:51:35Z",
+      "side": 1,
+      "message": "That\u0027s the wrong name. I\u0027d just inline it below.",
+      "range": {
+        "startLine": 2072,
+        "startChar": 14,
+        "endLine": 2072,
+        "endChar": 38
+      },
+      "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a9f2ff_acda195d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-17T11:51:35Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be mentioned here anymore. But you could mention that the generator being undefined means this is a resume.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 40,
+        "endLine": 1133,
+        "endChar": 68
+      },
+      "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a3eb018_c36afb1c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-17T11:51:35Z",
+      "side": 1,
+      "message": "Please say that it restores the context. The part about the accumulator is also out-of-date.",
+      "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
