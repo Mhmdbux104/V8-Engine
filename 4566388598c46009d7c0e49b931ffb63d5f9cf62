@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f10c5a9e_a618ea70",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-17T00:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96371b9c_44bb758e",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "831dc349_1825a831",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-16T23:03:21Z",
       "side": 1,
       "message": "What\u0027s the plan for meeting this TODO? Is it parser code, or is scope analysis? Seems like this is yet-to-be-addressed in the design doc?\n\nI\u0027d feel more comfortable with this if I knew what was coming next.",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8610fb92_132fdc69",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-17T00:34:32Z",
+      "side": 1,
+      "message": "I was going to add a ParserBase#ClassState (similar to FunctionState/BlockState) that held a ZoneUnorderedSet of private names. We\u0027d just check against this for a valid private name and error out if we don\u0027t find one.",
+      "parentUuid": "831dc349_1825a831",
       "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5dca47a6_1972ba10",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-17T00:34:32Z",
+      "side": 1,
+      "message": "I do have to infer the function name, but you\u0027re right that I do need to pass InferName::kNo because the inference is down below in PushLiteralName(...). Spec says to use \u0027#foo\u0027.\n\nd8\u003e class T { #c \u003d function() { throw new Error(); }; err() { this.#c(); } }\nundefined\nd8\u003e c \u003d new T\n{}\nd8\u003e c.err();\n(d8):1: Error\nclass T { #c \u003d function() { throw new Error(); }; err() { this.#c(); } }\n                            ^\nError\n    at T.#c ((d8):1:35)\n    at T.err ((d8):1:66)\n    at (d8):1:3\n\nd8\u003e class X { #c; constructor(){ this.#c \u003d function() { throw new Error(); } } err() { this.#c(); } }\nundefined\nd8\u003e x \u003d new X\n{}\nd8\u003e x.err();\n(d8):1: Error\nclass X { #c; constructor(){ this.#c \u003d function() { throw new Error(); } } err() { this.#c(); } }\n                                                    ^\nError\n    at X.#c ((d8):1:59)\n    at X.err ((d8):1:91)\n    at (d8):1:3",
+      "parentUuid": "3cd306b7_7a3a32fc",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4febf263_094ac727",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d399ac7_5a4c41aa",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-17T00:34:32Z",
+      "side": 1,
+      "message": "Yeah\n\n➜  v8 (implement-private-field-decl) ✗ ./out.gn/x64.optdebug/d8 --harmony-private-fields --print-scopes -e \u0027class A { #foo \u003d1 }\u0027\nGlobal scope:\nglobal { // (0x560650118508) (0, 19)\n  // will be compiled\n  // 2 stack slots\n  // 5 heap slots\n  // temporary vars:\n  TEMPORARY .result;  // (0x5606501197f8) local[1]\n  // local vars:\n  LET A;  // (0x560650119708) context[4]\n\n  block A { // (0x5606501189a8) (7, 19)\n    // strict mode scope\n    // 5 heap slots\n    // local vars:\n    CONST A;  // (0x560650118bb0) local[0], never assigned, hole initialization elided\n    CONST #foo;  // (0x5606501190e0) context[4], forced context allocation, never assigned\n\n    function () { // (0x560650119110) (0, 0)\n      // strict mode scope\n    }\n\n    function () { // (0x560650118c18) (14, 17)\n      // strict mode scope\n      // will be compiled\n    }\n  }\n}",
+      "parentUuid": "4febf263_094ac727",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "792477cd_41ea91c3",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-17T00:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f93b1d_1fd51696",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "546a6672_4da79c40",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96dc9675_8a16bbe6",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-17T00:34:32Z",
+      "side": 1,
+      "message": "There\u0027s a test below in line 141 that does this. Is there anything else that should be tested?",
+      "parentUuid": "546a6672_4da79c40",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
