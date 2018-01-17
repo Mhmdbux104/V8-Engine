@@ -52,6 +52,24 @@
       "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611e590c_d22e80bc",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-01-17T18:36:25Z",
+      "side": 0,
+      "message": "Spent some more time experimenting. I haven\u0027t been able to get more than 30-40% of the performance gain without doing approximately this (basically because the function body is hard to inline automatically and when it is, there\u0027s enough complexity in FieldIndex that the compiler doesn\u0027t spot the redundant logic to eliminate it).\n\nI can somewhat refactor it so it\u0027s closer to the other logic that depends on object representation, by exposing this on JSObject and Map; WDYT?",
+      "parentUuid": "479335a4_3380cd45",
+      "revId": "f404d9faf256fa32a0acc1653e82feaf6379029e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
