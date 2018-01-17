@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3853d4ff_c0642c4a",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T12:10:09Z",
+      "side": 1,
+      "message": "nit: Is it possible to inline result.cmd here? Maybe also leave an explaining comment here why we set the command here.",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "c29c3327eee7a0fa03860cdc1d672f03191c6bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e468bb8_bde0850b",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T12:10:09Z",
+      "side": 1,
+      "message": "nit: inline result.cmd. Maybe also result.output unless you find triple dots too ugly :)",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "c29c3327eee7a0fa03860cdc1d672f03191c6bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b06b6d_8e73ec1e",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T12:10:09Z",
+      "side": 1,
+      "message": "I wonder if we at some point could drop buffering all. We could calculate a running average and only keep the slowest 20. Could you maybe add a TODO for me for this?",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 323,
+        "endChar": 60
+      },
+      "revId": "c29c3327eee7a0fa03860cdc1d672f03191c6bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
