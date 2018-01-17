@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d272fbda_07119873",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:00:47Z",
+      "side": 1,
+      "message": "Note: when this is refactored in a follow-up, length has to be TNode\u003cSmi\u003e.",
+      "revId": "41e1bbd67efb9562fb0dd77203b4ff6e2727cf52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f034d811_8b100267",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 22
