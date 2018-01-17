@@ -22,6 +22,53 @@
       "revId": "b3843323e435681087e9a788e6335950ab6c7938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5882c6e_49d2c2e4",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-17T11:55:51Z",
+      "side": 1,
+      "message": "Yeah, lets use as few defines here as possible.",
+      "parentUuid": "7434cca9_b8302b21",
+      "range": {
+        "startLine": 1603,
+        "startChar": 0,
+        "endLine": 1603,
+        "endChar": 59
+      },
+      "revId": "b3843323e435681087e9a788e6335950ab6c7938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74493c5f_4bd778b0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-17T11:55:51Z",
+      "side": 1,
+      "message": "I realize this was already there. Could you move it after the last field (retaining_path_target_option_) though to preserve addresses across build configurations as much as possible.",
+      "range": {
+        "startLine": 2424,
+        "startChar": 6,
+        "endLine": 2424,
+        "endChar": 25
+      },
+      "revId": "b3843323e435681087e9a788e6335950ab6c7938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
