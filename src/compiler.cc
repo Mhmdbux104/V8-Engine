@@ -406,6 +406,20 @@ std::unique_ptr<CompilationJob> PrepareAndExecuteUnoptimizedCompileJob(
   return std::unique_ptr<CompilationJob>();  // Compilation failed, return null.
 }
 
+static bool ShouldEagerCompile(Scope* scope, Scope* outermost_scope) {
+  if (scope->is_declaration_scope() &&
+      !scope->AsDeclarationScope()->ShouldEagerCompile()) {
+    return false;
+  }
+
+  Scope* outer_scope = scope->outer_scope();
+  DCHECK_NOT_NULL(outer_scope);
+
+  if (outer_scope == outermost_scope) return true;
+
+  return ShouldEagerCompile(outer_scope, outermost_scope);
+}
+
 std::unique_ptr<CompilationJob> GenerateUnoptimizedCode(
     ParseInfo* parse_info, AccountingAllocator* allocator,
     CompilationJobList* inner_function_jobs) {
@@ -426,8 +440,16 @@ std::unique_ptr<CompilationJob> GenerateUnoptimizedCode(
   if (!outer_function_job) return std::unique_ptr<CompilationJob>();
 
   // Prepare and execute compilation jobs for eager inner functions.
-  for (auto it : inner_literals) {
-    FunctionLiteral* inner_literal = it->value();
+  for (FunctionLiteral* inner_literal : *parse_info->eager_inner_literals()) {
+    // If the "inner" literal is actually the main literal, skip it.
+    if (inner_literal == parse_info->literal()) continue;
+    // Recursively check the outer scopes of the inner literal to see if they
+    // all should eagerly compile.
+    if (!ShouldEagerCompile(inner_literal->scope(),
+                            parse_info->literal()->scope())) {
+      continue;
+    }
+
     std::unique_ptr<CompilationJob> inner_job(
         PrepareAndExecuteUnoptimizedCompileJob(parse_info, inner_literal,
                                                allocator));

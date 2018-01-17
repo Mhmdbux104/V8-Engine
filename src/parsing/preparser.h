@@ -667,18 +667,6 @@ class PreParserFactory {
       int continuation_pos = kNoSourcePosition) {
     return PreParserStatement::Jump();
   }
-  PreParserExpression NewFunctionLiteral(
-      const PreParserIdentifier& name, Scope* scope,
-      PreParserStatementList body, int expected_property_count,
-      int parameter_count, int function_length,
-      FunctionLiteral::ParameterFlag has_duplicate_parameters,
-      FunctionLiteral::FunctionType function_type,
-      FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
-      bool has_braces, int function_literal_id,
-      ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr) {
-    DCHECK_NULL(produced_preparsed_scope_data);
-    return PreParserExpression::Default();
-  }
 
   PreParserExpression NewSpread(const PreParserExpression& expression, int pos,
                                 int expr_pos) {
@@ -1086,6 +1074,19 @@ class PreParser : public ParserBase<PreParser> {
       DeclarationScope* function_scope) {
     DeclareFunctionNameVar(function_name.string_, function_type,
                            function_scope);
+  }
+
+  PreParserExpression NewFunctionLiteral(
+      const PreParserIdentifier& name, FunctionNameInference infer_name,
+      Scope* scope, PreParserStatementList body, int expected_property_count,
+      int parameter_count, int function_length,
+      FunctionLiteral::ParameterFlag has_duplicate_parameters,
+      FunctionLiteral::FunctionType function_type,
+      FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
+      bool has_braces, int function_literal_id,
+      ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr) {
+    DCHECK_NULL(produced_preparsed_scope_data);
+    return PreParserExpression::Default();
   }
 
   V8_INLINE PreParserExpression RewriteDoExpression(PreParserStatement body,

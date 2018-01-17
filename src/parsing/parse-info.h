@@ -136,7 +136,16 @@ class V8_EXPORT_PRIVATE ParseInfo {
   }
 
   FunctionLiteral* literal() const { return literal_; }
-  void set_literal(FunctionLiteral* literal) { literal_ = literal; }
+  const ZoneList<FunctionLiteral*>* eager_inner_literals() const {
+    return eager_inner_literals_;
+  }
+
+  void set_literal_and_inner_literals(
+      FunctionLiteral* literal,
+      const ZoneList<FunctionLiteral*>* eager_inner_literals) {
+    literal_ = literal;
+    eager_inner_literals_ = eager_inner_literals;
+  }
 
   DeclarationScope* scope() const;
 
@@ -298,6 +307,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   //----------- Output of parsing and scope analysis ------------------------
   FunctionLiteral* literal_;
+  const ZoneList<FunctionLiteral*>* eager_inner_literals_;
   std::shared_ptr<DeferredHandles> deferred_handles_;
   PendingCompilationErrorHandler pending_error_handler_;
 

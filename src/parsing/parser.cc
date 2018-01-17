@@ -207,9 +207,10 @@ FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
     expected_property_count = function_state.expected_property_count();
   }
 
-  FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
-      name, function_scope, body, expected_property_count, parameter_count,
-      parameter_count, FunctionLiteral::kNoDuplicateParameters,
+  FunctionLiteral* function_literal = NewFunctionLiteral(
+      name, FunctionNameInference::kDoNotInfer, function_scope, body,
+      expected_property_count, parameter_count, parameter_count,
+      FunctionLiteral::kNoDuplicateParameters,
       FunctionLiteral::kAnonymousExpression, default_eager_compile_hint(), pos,
       true, GetNextFunctionLiteralId());
   return function_literal;
@@ -517,6 +518,8 @@ Parser::Parser(ParseInfo* info)
       temp_zoned_(false),
       log_(nullptr),
       consumed_preparsed_scope_data_(info->consumed_preparsed_scope_data()),
+      eager_inner_literals_(new (info->zone())
+                                ZoneList<FunctionLiteral*>(4, info->zone())),
       parameters_end_pos_(info->parameters_end_pos()) {
   // Even though we were passed ParseInfo, we should not store it in
   // Parser - this makes sure that Isolate is not accidentally accessed via
@@ -2566,6 +2569,33 @@ void Parser::PrepareGeneratorVariables() {
       ast_value_factory()->dot_generator_object_string());
 }
 
+FunctionLiteral* Parser::NewFunctionLiteral(
+    const AstRawString* name, FunctionNameInference infer_name,
+    DeclarationScope* scope, ZoneList<Statement*>* body,
+    int expected_property_count, int parameter_count, int function_length,
+    FunctionLiteral::ParameterFlag has_duplicate_parameters,
+    FunctionLiteral::FunctionType function_type,
+    FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
+    bool has_braces, int function_literal_id,
+    ProducedPreParsedScopeData* produced_preparsed_scope_data) {
+  FunctionLiteral* literal = factory()->NewFunctionLiteral(
+      name, scope, body, expected_property_count, parameter_count,
+      function_length, has_duplicate_parameters, function_type,
+      eager_compile_hint, position, has_braces, function_literal_id,
+      produced_preparsed_scope_data);
+
+  if (eager_compile_hint == FunctionLiteral::kShouldEagerCompile) {
+    eager_inner_literals_->Add(literal, zone());
+  }
+
+  if (infer_name == FunctionNameInference::kInfer) {
+    DCHECK_NOT_NULL(fni_);
+    fni_->AddFunction(literal);
+  }
+
+  return literal;
+}
+
 FunctionLiteral* Parser::ParseFunctionLiteral(
     const AstRawString* function_name, Scanner::Location function_name_location,
     FunctionNameValidity function_name_validity, FunctionKind kind,
@@ -2591,11 +2621,13 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   // Anonymous functions were passed either the empty symbol or a null
   // handle as the function name.  Remember if we were passed a non-empty
   // handle to decide whether to invoke function name inference.
-  bool should_infer_name = function_name == nullptr;
+  FunctionNameInference should_infer_name =
+      function_name == nullptr ? FunctionNameInference::kInfer
+                               : FunctionNameInference::kDoNotInfer;
 
   // We want a non-null handle as the function name by default. We will handle
   // the "function does not have a shared name" case later.
-  if (should_infer_name) {
+  if (should_infer_name == FunctionNameInference::kInfer) {
     function_name = ast_value_factory()->empty_string();
   }
 
@@ -2807,17 +2839,14 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
                                : FunctionLiteral::kNoDuplicateParameters;
 
   // Note that the FunctionLiteral needs to be created in the main Zone again.
-  FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
-      function_name, scope, body, expected_property_count, num_parameters,
-      function_length, duplicate_parameters, function_type, eager_compile_hint,
-      pos, true, function_literal_id, produced_preparsed_scope_data);
+  FunctionLiteral* function_literal = NewFunctionLiteral(
+      function_name, should_infer_name, scope, body, expected_property_count,
+      num_parameters, function_length, duplicate_parameters, function_type,
+      eager_compile_hint, pos, true, function_literal_id,
+      produced_preparsed_scope_data);
   function_literal->set_function_token_position(function_token_pos);
   function_literal->set_suspend_count(suspend_count);
 
-  if (should_infer_name) {
-    DCHECK_NOT_NULL(fni_);
-    fni_->AddFunction(function_literal);
-  }
   return function_literal;
 }
 
@@ -3365,9 +3394,9 @@ FunctionLiteral* Parser::CreateInitializerFunction(
   InitializeClassFieldsStatement* static_fields =
       factory()->NewInitializeClassFieldsStatement(fields, kNoSourcePosition);
   statements->Add(static_fields, zone());
-  return factory()->NewFunctionLiteral(
-      ast_value_factory()->empty_string(), scope, statements, 0, 0, 0,
-      FunctionLiteral::kNoDuplicateParameters,
+  return NewFunctionLiteral(
+      ast_value_factory()->empty_string(), FunctionNameInference::kDoNotInfer,
+      scope, statements, 0, 0, 0, FunctionLiteral::kNoDuplicateParameters,
       FunctionLiteral::kAnonymousExpression,
       FunctionLiteral::kShouldEagerCompile, scope->start_position(), true,
       GetNextFunctionLiteralId());
@@ -3586,7 +3615,7 @@ void Parser::ParseOnBackground(ParseInfo* info) {
   }
   MaybeResetCharacterStream(info, result);
 
-  info->set_literal(result);
+  info->set_literal_and_inner_literals(result, eager_inner_literals_);
 
   // We cannot internalize on a background thread; a foreground task will take
   // care of calling AstValueFactory::Internalize just before compilation.

@@ -38,7 +38,7 @@ bool ParseProgram(ParseInfo* info, Isolate* isolate) {
 
   parser.SetCachedData(info);
   result = parser.ParseProgram(isolate, info);
-  info->set_literal(result);
+  info->set_literal_and_inner_literals(result, parser.eager_inner_literals());
   if (result == nullptr) {
     info->pending_error_handler()->ReportErrors(isolate, info->script(),
                                                 info->ast_value_factory());
@@ -73,7 +73,7 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
   DCHECK(parser.parsing_on_main_thread_);
 
   result = parser.ParseFunction(isolate, info, shared_info);
-  info->set_literal(result);
+  info->set_literal_and_inner_literals(result, parser.eager_inner_literals());
   if (result == nullptr) {
     info->pending_error_handler()->ReportErrors(isolate, info->script(),
                                                 info->ast_value_factory());

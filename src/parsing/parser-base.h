@@ -42,6 +42,8 @@ enum class ParseFunctionFlags {
   kIsDefault = 4
 };
 
+enum class FunctionNameInference { kDoNotInfer, kInfer };
+
 static inline ParseFunctionFlags operator|(ParseFunctionFlags lhs,
                                            ParseFunctionFlags rhs) {
   typedef unsigned char T;
@@ -4424,10 +4426,10 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     suspend_count = function_state.suspend_count();
   }
 
-  FunctionLiteralT function_literal = factory()->NewFunctionLiteral(
-      impl()->EmptyIdentifierString(), formal_parameters.scope, body,
-      expected_property_count, formal_parameters.num_parameters(),
-      formal_parameters.function_length,
+  FunctionLiteralT function_literal = impl()->NewFunctionLiteral(
+      impl()->EmptyIdentifierString(), FunctionNameInference::kInfer,
+      formal_parameters.scope, body, expected_property_count,
+      formal_parameters.num_parameters(), formal_parameters.function_length,
       FunctionLiteral::kNoDuplicateParameters,
       FunctionLiteral::kAnonymousExpression, eager_compile_hint,
       formal_parameters.scope->start_position(), has_braces,
@@ -4436,8 +4438,6 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
   function_literal->set_suspend_count(suspend_count);
   function_literal->set_function_token_position(
       formal_parameters.scope->start_position());
-
-  impl()->AddFunctionForNameInference(function_literal);
 
   if (V8_UNLIKELY((FLAG_log_function_events))) {
     Scope* scope = formal_parameters.scope;
