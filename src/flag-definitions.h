@@ -200,13 +200,14 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_public_fields)
 DEFINE_IMPLICATION(harmony_class_fields, harmony_static_fields)
 
 // Features that are still work in progress (behind individual flags).
-#define HARMONY_INPROGRESS(V)                                         \
-  V(harmony_import_meta, "harmony import.meta property")              \
-  V(harmony_array_prototype_values, "harmony Array.prototype.values") \
-  V(harmony_function_sent, "harmony function.sent")                   \
-  V(harmony_do_expressions, "harmony do-expressions")                 \
-  V(harmony_class_fields, "harmony fields in class literals")         \
-  V(harmony_static_fields, "harmony static fields in class literals") \
+#define HARMONY_INPROGRESS(V)                                          \
+  V(harmony_string_trimming, "harmony String.prototype.trimStart/End") \
+  V(harmony_import_meta, "harmony import.meta property")               \
+  V(harmony_array_prototype_values, "harmony Array.prototype.values")  \
+  V(harmony_function_sent, "harmony function.sent")                    \
+  V(harmony_do_expressions, "harmony do-expressions")                  \
+  V(harmony_class_fields, "harmony fields in class literals")          \
+  V(harmony_static_fields, "harmony static fields in class literals")  \
   V(harmony_bigint, "harmony arbitrary precision integers")
 
 // Features that are complete (but still behind --harmony/es-staging flag).
