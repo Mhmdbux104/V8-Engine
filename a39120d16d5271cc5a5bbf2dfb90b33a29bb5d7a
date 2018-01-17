@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "8c7d618c_1ab716af",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: TNode\u003cObject\u003e",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431c8355_297ffcdf",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: TVARIABLE",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b97044_24e0f8c5",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Were PACKED_ELEMENTS chosen deliberately? I think the default elements kind for an empty array literal are PACKED_SMI_ELEMENTS.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c74a935_787851e9",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "There\u0027s another potential follow-up optimization here: I don\u0027t think the new array needs to be initialized (filled with the hole value) since we do that immediately afterwards anyway (and there\u0027s no GC or user code execution in-between).",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc2d47e_cd85bfe1",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 7
@@ -13,6 +81,23 @@
       "writtenOn": "2018-01-16T19:01:38Z",
       "side": 1,
       "message": "This should be in the is_not_constructor scope above.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26290b1_5a0b51e3",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: TVARIABLE, and provide SmiConstant(0) as the initial value?",
       "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "57d15341_6aa396de",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "The way I usually do this is\n\n {\n   Label next(this), then_label(this), else_label(this);\n   Branch(cond, \u0026then_label, \u0026else_label);\n\n   BIND(\u0026then_label);\n   {\n     ...\n     Goto(\u0026next);\n   }\n\n\n   BIND(\u0026else_label);\n   {\n     ...\n     Goto(\u0026next);\n   }\n\n   BIND(\u0026next);\n }\n\nThat way the `next` label doesn\u0027t pollute the outer scope and one doesn\u0027t have to cook up a good name for the continuation label each time. No strong opinion though.",
+      "parentUuid": "61a9b4cb_8130b584",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a55d4944_7e4d4b73",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 7
@@ -47,6 +150,40 @@
       "writtenOn": "2018-01-16T19:01:38Z",
       "side": 1,
       "message": "For future reference, typically this would have been nested (however since your avoiding the scope for array_allocated above this shouldn\u0027t apply any longer).",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8683ca22_42956110",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Two comments:\n\n1. Did you see CSA::BuildFastLoop? In this simple case it might be simpler than a manual loop.\n2. A possible follow-up optimization. Calling into runtime in each iteration is *expensive*. We could avoid that in the common case of `array` being a fast JSArray and just set the elements directly. I\u0027d expect significant speed-ups from that.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c7fb73_4b6887a1",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: See CSA::Increment (not needed if you use BuildFastLoop as suggested above).",
       "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +224,40 @@
     },
     {
       "key": {
+        "uuid": "a621a138_f147ffbc",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: StoreObjectFieldNoWriteBarrier since length is a Smi.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809f0f2d_9bd1af34",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: CSA::LengthStringConstant()",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0eca25bc_78dccee9",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 7
@@ -98,6 +269,23 @@
       "writtenOn": "2018-01-16T19:01:38Z",
       "side": 1,
       "message": "You can avoid the scope for done too.",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a9f770_b1138996",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T09:54:14Z",
+      "side": 1,
+      "message": "Nit: Please alpha-sort.",
       "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
