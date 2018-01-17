@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fc13d5f_d92e68be",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-17T11:33:35Z",
+      "side": 1,
+      "message": "let\u0027s use \"hexdump\" here. In the context of V8, \"snapshot\" can easily be confused with something else.",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "6a2be9f9e2e5864df32a45b58f9cb891d09acafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3812b1f_cf6352f1",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-17T11:33:35Z",
+      "side": 1,
+      "message": "can we rename this to kVerbose?",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "6a2be9f9e2e5864df32a45b58f9cb891d09acafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9dd2c4d_b7e5f132",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-17T11:33:35Z",
+      "side": 1,
+      "message": "I guess you are using assertEquals because you don\u0027t want to reimplement deep compare in C++?",
+      "range": {
+        "startLine": 330,
+        "startChar": 7,
+        "endLine": 330,
+        "endChar": 19
+      },
+      "revId": "6a2be9f9e2e5864df32a45b58f9cb891d09acafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
