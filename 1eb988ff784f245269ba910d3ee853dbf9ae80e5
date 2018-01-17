@@ -16,6 +16,24 @@
       "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7bec3a0_03587c77",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-01-17T11:28:01Z",
+      "side": 1,
+      "message": "Oh, I missed the comment in cctest.status that says\n\n~~~\n# For now skip wasm SIMD tests that fail when MSA instr. extension is not\n# available (currently simd-scalar-lowering mechanism doesn\u0027t work properly\n# for all SIMD operations)\n~~~\n\nIn that case, maybe it would be good to rename the option to something more specific than \"simd\"? Maybe something like \"simd_scalar_lowering_supported\"?",
+      "parentUuid": "2bbe1724_22b55096",
+      "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
