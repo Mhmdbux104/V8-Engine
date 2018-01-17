@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee54813d_aa6e1c45",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-17T12:33:28Z",
+      "side": 1,
+      "message": "If I understand correctly, there can\u0027t be private fields here. Can we add a DCHECK for that?",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3694e06_a37985ae",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-17T12:33:28Z",
+      "side": 1,
+      "message": "How about a switch on property-\u003ekind()?",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1271a34d_f6269c50",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-17T12:33:28Z",
+      "side": 1,
+      "message": "Does the same comment as public field apply here, i.e. we don\u0027t compute field\u0027s value?",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c89d55_37876127",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-17T12:33:28Z",
+      "side": 1,
+      "message": "I know this is an intended fall through, but add a comment or just add a continue.",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a48061_141ef609",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-17T12:33:28Z",
+      "side": 1,
+      "message": "May be also a DCHECK here that it cannot be a computed_name",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6eb00080_43df251a",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
