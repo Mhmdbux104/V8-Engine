@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e39a09c_1b7228b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "Please add \"Bug: chromium:798964\".",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a1ccd0_9dc09ec9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "Nit: Missing dot.",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a658f0_881ebc03",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "I think the subtraction can overflow if the MSB of {key} is set. We would have to combine this with another mask for that case, like we also do for JS: https://cs.chromium.org/chromium/src/v8/src/compiler/effect-control-linearizer.cc?type\u003dcs\u0026q\u003dkMaskArrayIndex\u0026sq\u003dpackage:chromium\u0026l\u003d1309",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e400878b_a5d8c29d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "Nit: Missing dot.",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a40611_c8f3f9b3",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "Same thing with underflow into positive range (MSB not set) can happen here (and below).",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73033f86_191116c1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "Nit: Missing dot.",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92be2c12_47c8bc1a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-17T08:43:17Z",
+      "side": 1,
+      "message": "Nit: Missing dot.",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
