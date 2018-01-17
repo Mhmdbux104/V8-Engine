@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b4b4a7_74100bd9",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-17T11:50:29Z",
+      "side": 1,
+      "message": "Are you also interested in activating the new variant? You can do so here:\nhttps://cs.chromium.org/chromium/src/v8/infra/testing/client.v8.pyl?q\u003dclient.v8.py\u0026sq\u003dpackage:chromium\u0026l\u003d14\n\nYou could copy the steps and exchange code_serializer with code_serializer_full_code_cache.",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 67
+      },
+      "revId": "f7542816bebaceec3fc27cbfbab6aba40bd0951e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
