@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb2204c1_3b80074f",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-01-17T20:17:16Z",
+      "side": 1,
+      "message": "Hello, the above variable and the following 3 vars are causing gcc to complain as unused variables after this CL.\n\nFAILED: obj/v8_base/context-slot-cache.o \ng++ -MMD -MF obj/v8_base/context-slot-cache.o.d -DV8_DEPRECATION_WARNINGS -DUSE_UDEV -DUSE_AURA\u003d1 -DUSE_GLIB\u003d1 -DUSE_NSS_CERTS\u003d1 -DUSE_X11\u003d1 -DFULL_SAFE_BROWSING -DSAFE_BROWSING_CSD -DSAFE_BROWSING_DB_LOCAL -DCHROMIUM_BUILD -DFIELDTRIAL_TESTING_ENABLED -D_FILE_OFFSET_BITS\u003d64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -D_LIBCXXABI_DISABLE_VISIBILITY_ANNOTATIONS -DNDEBUG -DNVALGRIND -DDYNAMIC_ANNOTATIONS_ENABLED\u003d0 -DENABLE_DISASSEMBLER -DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP\u003d64 -DOBJECT_PRINT -DVERIFY_HEAP -DV8_INTL_SUPPORT -DENABLE_HANDLE_ZAPPING -DV8_USE_SNAPSHOT -DV8_USE_EXTERNAL_STARTUP_DATA -DV8_CONCURRENT_MARKING -DV8_TARGET_ARCH_S390 -DV8_TARGET_ARCH_S390X -DU_USING_ICU_NAMESPACE\u003d0 -DU_ENABLE_DYLOAD\u003d0 -DU_STATIC_IMPLEMENTATION -DICU_UTIL_DATA_IMPL\u003dICU_UTIL_DATA_FILE -DUCHAR_TYPE\u003duint16_t -I../.. -Igen -I../.. -I../../third_party/icu/source/common -I../../third_party/icu/source/i18n -I../../include -fno-strict-aliasing --param\u003dssp-buffer-size\u003d4 -fstack-protector -Wno-builtin-macro-redefined -D__DATE__\u003d -D__TIME__\u003d -D__TIMESTAMP__\u003d -funwind-tables -fPIC -pipe -pthread -m64 -Wall -Werror -Wno-unused-local-typedefs -Wno-maybe-uninitialized -Wno-deprecated-declarations -fno-delete-null-pointer-checks -Wno-missing-field-initializers -Wno-unused-parameter -fno-omit-frame-pointer -g0 -fno-builtin-abs -march\u003dz196 -Wno-strict-overflow -O3 -fno-ident -fdata-sections -ffunction-sections -fvisibility\u003ddefault -std\u003dgnu++14 -Wno-narrowing -fno-exceptions -fno-rtti -nostdinc++ -isystem../../buildtools/third_party/libc++/trunk/include -isystem../../buildtools/third_party/libc++abi/trunk/include -c ../../src/ast/context-slot-cache.cc -o obj/v8_base/context-slot-cache.o\nIn file included from ../../src/allocation.h:11:0,\n                 from ../../src/ast/context-slot-cache.h:8,\n                 from ../../src/ast/context-slot-cache.cc:5:\n../../src/globals.h:424:15: error: \u0027v8::internal::kZapValue\u0027 defined but not used [-Werror\u003dunused-variable]\n const Address kZapValue \u003d\n               ^\n../../src/globals.h:426:15: error: \u0027v8::internal::kHandleZapValue\u0027 defined but not used [-Werror\u003dunused-variable]\n const Address kHandleZapValue \u003d\n               ^\n../../src/globals.h:428:15: error: \u0027v8::internal::kGlobalHandleZapValue\u0027 defined but not used [-Werror\u003dunused-variable]\n const Address kGlobalHandleZapValue \u003d\n               ^\n../../src/globals.h:430:15: error: \u0027v8::internal::kFromSpaceZapValue\u0027 defined but not used [-Werror\u003dunused-variable]\n const Address kFromSpaceZapValue \u003d\n               ^\ncc1plus: all warnings being treated as errors\n\nAny advice for fixing these?\n\nThanks,\nJohn",
+      "range": {
+        "startLine": 430,
+        "startChar": 21,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
