@@ -182,9 +182,9 @@ Heap::Heap()
       gc_count_(0),
       mmap_region_base_(0),
       remembered_unmapped_pages_index_(0),
-#ifdef DEBUG
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
       allocation_timeout_(0),
-#endif  // DEBUG
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
       old_generation_allocation_limit_(initial_old_generation_size_),
       inline_allocation_disabled_(false),
       tracer_(nullptr),
@@ -1214,7 +1214,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
 
-#ifdef DEBUG
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   // Reset the allocation timeout, but make sure to allow at least a few
   // allocations after a collection. The reason for this is that we have a lot
   // of allocation sequences and we assume that a garbage collection will allow
@@ -5513,7 +5513,7 @@ void Heap::DisableInlineAllocation() {
 }
 
 bool Heap::SetUp() {
-#ifdef DEBUG
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   allocation_timeout_ = NextAllocationTimeout();
 #endif
 
