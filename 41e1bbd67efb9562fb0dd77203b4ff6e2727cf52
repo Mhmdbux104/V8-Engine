@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1191c9a1_2a2325a3",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T08:59:17Z",
+      "side": 1,
+      "message": "Nit: Why not just store IntPtrConstant(Context::TYPE##....) in a variable and do LoadContextElement outside the switch case?",
+      "revId": "41e1bbd67efb9562fb0dd77203b4ff6e2727cf52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f034d811_8b100267",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-17T08:59:17Z",
+      "side": 1,
+      "message": "Please use the new typed CSA dialect for new code.",
+      "revId": "41e1bbd67efb9562fb0dd77203b4ff6e2727cf52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
