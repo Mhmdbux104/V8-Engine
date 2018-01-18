@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34df9936_017dcdeb",
+        "filename": "tools/heap-stats/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-18T11:13:20Z",
+      "side": 0,
+      "message": "There were no type-details :)",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "b68cdf259416778c55a26fe1619eb178b13c0675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
