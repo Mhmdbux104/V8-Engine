@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea54867c_a8b603e1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "You\u0027re right, but the if check here does the same as the DCHECK -- kind() can never be PRIVATE if it\u0027s PUBLIC. I\u0027m not sure if a DCHECK would be useful here, but happy to add if you think it makes sense.",
+      "parentUuid": "ee54813d_aa6e1c45",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3694e06_a37985ae",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-17T12:33:28Z",
       "side": 1,
       "message": "How about a switch on property-\u003ekind()?",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f39b99f_c647597b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "I\u0027d have to enumerate all the other property kind() s and fall through. Do you think that\u0027s better? What if I change the double if to an if-else?",
+      "parentUuid": "d3694e06_a37985ae",
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ae84ac1b_5ec3841d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Yep!",
+      "parentUuid": "1271a34d_f6269c50",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3c89d55_37876127",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9f17c5d1_127769e6",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c89d55_37876127",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a48061_141ef609",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70987d78_3887f106",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59a48061_141ef609",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "8ea66c86_3fede4c9",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb00080_43df251a",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3764fb3a_94bd10be",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
@@ -124,6 +238,24 @@
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76f434e_7d7f9762",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Do you mean something like \nclass C {\n  #b \u003d this.#a;\n  #a \u003d 1; \n}\n\nThis would throw a SyntaxError.. once I implement the error checking. Added a todo for now",
+      "parentUuid": "3764fb3a_94bd10be",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "f37d778f_78c6bf36",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7310f2b0_c535d05f",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bb6ccfa_d8d352b9",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "8811a006_d48a0202",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "THanks. This is still a ReferenceError because I don\u0027t have the correct error checking in place",
+      "parentUuid": "8bb6ccfa_d8d352b9",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc5c7535_90aa7d1a",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
@@ -181,6 +355,24 @@
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67480bc_bdeb78b3",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "\u003e Please add some tests where class A and its subclass B define \"the same\" private name.\n\nDone.\n\n\u003e Please add more tests where the constructor accesses a private field, also in subclass constructors before/after the super call.\n\nDone. Can\u0027t access \u0027this\u0027 or \u0027super\u0027 before super call though.\n \n\u003e Generally, please add more tests where private fields are written.\n\nI\u0027ve added a big todo at the top. Let me know if you think I\u0027ve missed any.\n\n\u003e Please add tests involving private field accesses on proxies (ensuring that we never pass the private symbol to a trap).\n\nAdded todo  for now.\n\n\u003e Please add tests where a function defines and returns a class with a private field, demonstrating that a fresh private symbol is generated each time.\n\nDone.",
+      "parentUuid": "cc5c7535_90aa7d1a",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

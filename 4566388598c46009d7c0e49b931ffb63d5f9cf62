@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "0cbc8f17_3be93636",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-18T23:26:06Z",
+      "side": 1,
+      "message": "Here\u0027s the updated section of the design doc: https://docs.google.com/document/d/13t8Cc-rADGlwN6Mb64kwGayupAhZ8PYXUP4FNoR5DoE/edit?ts\u003d5a5db951#heading\u003dh.alncblensmyc",
+      "parentUuid": "8848ca0a_92dd618d",
+      "revId": "4566388598c46009d7c0e49b931ffb63d5f9cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cd306b7_7a3a32fc",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5
