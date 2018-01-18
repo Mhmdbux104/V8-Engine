@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "0ed226d2_f7e6c626",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-18T08:00:03Z",
+      "side": 1,
+      "message": "We could also use the AllocateJSArray* methods if receiver is a fast JSArray (BranchIfFastJSArrayForCopy). Anyway, just ideas for later :)",
+      "parentUuid": "78e5ba09_716a1b59",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cc2d47e_cd85bfe1",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 7
@@ -434,6 +452,24 @@
       "side": 1,
       "message": "I\u0027ve added a TODO. Hopefully I\u0027ve captured your suggestion",
       "parentUuid": "8929caf1_32232814",
+      "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "977982e3_a29ca797",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-18T08:00:03Z",
+      "side": 1,
+      "message": "We could check for fast JSArrays even earlier, before allocation: if the receiver is a fast JSArray, use the fast raw JSArray creation from CSA. Then we can fill the elements directly (without Runtime::kCreateDataProperty) and later jump directly to is_js_array.",
+      "parentUuid": "49c43c66_de1abb57",
       "revId": "a39120d16d5271cc5a5bbf2dfb90b33a29bb5d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
