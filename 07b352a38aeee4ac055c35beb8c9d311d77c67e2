@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d4c019_ac41df80",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T13:42:07Z",
+      "side": 1,
+      "message": "Maybe move this down to right before the CallBuiltin (our reg allocator has always a hard time :P)",
+      "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b914c98e_557367a3",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T13:42:07Z",
+      "side": 1,
+      "message": "you might want to mark invalid_length as kDeferred (again, real important here).",
+      "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdac19ef_5798c120",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T13:42:07Z",
+      "side": 1,
+      "message": "Are you sure that this can be a assertion? I don\u0027t remember exactly where\nReflect.construct(Uint8Array, [], undefined) and friends bail out.",
+      "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
