@@ -21,6 +21,22 @@ namespace internal {
 
 static base::LazyMutex object_stats_mutex = LAZY_MUTEX_INITIALIZER;
 
+namespace {
+
+bool CanRecordFixedArray(Heap* heap, FixedArrayBase* array) {
+  return array->map()->instance_type() == FIXED_ARRAY_TYPE &&
+         array != heap->empty_fixed_array() &&
+         array != heap->empty_sloppy_arguments_elements() &&
+         array != heap->empty_slow_element_dictionary() &&
+         array != heap->empty_property_dictionary();
+}
+
+bool IsCowArray(Heap* heap, FixedArrayBase* array) {
+  return array->map() == heap->fixed_cow_array_map();
+}
+
+}  // namespace
+
 void ObjectStats::ClearObjectStats(bool clear_last_time_stats) {
   memset(object_counts_, 0, sizeof(object_counts_));
   memset(object_sizes_, 0, sizeof(object_sizes_));
@@ -202,11 +218,14 @@ void ObjectStats::RecordObjectStats(InstanceType type, size_t size) {
 }
 
 void ObjectStats::RecordVirtualObjectStats(VirtualInstanceType type,
-                                           size_t size) {
+                                           size_t size, size_t over_allocated) {
   DCHECK_LE(type, LAST_VIRTUAL_TYPE);
   object_counts_[FIRST_VIRTUAL_TYPE + type]++;
   object_sizes_[FIRST_VIRTUAL_TYPE + type] += size;
   size_histogram_[FIRST_VIRTUAL_TYPE + type][HistogramIndexFromSize(size)]++;
+  over_allocated_[FIRST_VIRTUAL_TYPE + type] += over_allocated;
+  over_allocated_histogram_[FIRST_VIRTUAL_TYPE + type]
+                           [HistogramIndexFromSize(size)]++;
 }
 
 void ObjectStats::RecordCodeSubTypeStats(int code_sub_type, size_t size) {
@@ -265,7 +284,6 @@ class ObjectStatsCollectorImpl {
   void RecordJSCollectionDetails(JSObject* obj);
   void RecordJSObjectDetails(JSObject* object);
   void RecordJSWeakCollectionDetails(JSWeakCollection* obj);
-  void RecordMapDetails(Map* map);
   void RecordScriptDetails(Script* obj);
   void RecordTemplateInfoDetails(TemplateInfo* obj);
   void RecordSharedFunctionInfoDetails(SharedFunctionInfo* sfi);
@@ -278,11 +296,12 @@ class ObjectStatsCollectorImpl {
   void RecordHashTableHelper(HeapObject* parent, HashTable* array, int subtype);
   bool SameLiveness(HeapObject* obj1, HeapObject* obj2);
 
-  void RecordVirtualObjectStats(HeapObject* obj,
+  void RecordVirtualObjectStats(HeapObject* parent, HeapObject* obj,
                                 ObjectStats::VirtualInstanceType type,
-                                size_t size);
+                                size_t size, size_t over_allocated);
   void RecordVirtualAllocationSiteDetails(AllocationSite* site);
-  void RecordVirtualFeedbackVectorDetails(FeedbackVector* site);
+  void RecordVirtualFeedbackVectorDetails(FeedbackVector* vector);
+  void RecordVirtualMapDetails(Map* map);
 
   Heap* heap_;
   ObjectStats* stats_;
@@ -306,11 +325,22 @@ void ObjectStatsCollectorImpl::CollectVirtualStatistics(HeapObject* obj) {
     RecordVirtualAllocationSiteDetails(AllocationSite::cast(obj));
   } else if (obj->IsFeedbackVector()) {
     RecordVirtualFeedbackVectorDetails(FeedbackVector::cast(obj));
+  } else if (obj->IsMap()) {
+    RecordVirtualMapDetails(Map::cast(obj));
   }
 }
 
 void ObjectStatsCollectorImpl::RecordVirtualObjectStats(
-    HeapObject* obj, ObjectStats::VirtualInstanceType type, size_t size) {
+    HeapObject* parent, HeapObject* obj, ObjectStats::VirtualInstanceType type,
+    size_t size, size_t over_allocated) {
+  if (!SameLiveness(parent, obj)) return;
+
+  if (obj->IsFixedArray() &&
+      ((!CanRecordFixedArray(heap_, FixedArray::cast(obj)) ||
+        IsCowArray(heap_, FixedArray::cast(obj))))) {
+    return;
+  }
+
 #if DEBUG
   if (virtual_objects_.find(obj) != virtual_objects_.end()) {
     std::stringstream description;
@@ -321,7 +351,7 @@ void ObjectStatsCollectorImpl::RecordVirtualObjectStats(
   }
 #endif
   virtual_objects_.insert(obj);
-  stats_->RecordVirtualObjectStats(type, size);
+  stats_->RecordVirtualObjectStats(type, size, over_allocated);
 }
 
 void ObjectStatsCollectorImpl::RecordVirtualAllocationSiteDetails(
@@ -329,34 +359,35 @@ void ObjectStatsCollectorImpl::RecordVirtualAllocationSiteDetails(
   if (!site->PointsToLiteral()) return;
   JSObject* boilerplate = site->boilerplate();
   if (boilerplate->IsJSArray()) {
-    RecordVirtualObjectStats(boilerplate,
-                             ObjectStats::JS_ARRAY_BOILERPLATE_TYPE,
-                             boilerplate->Size());
+    RecordVirtualObjectStats(
+        site, boilerplate, ObjectStats::JS_ARRAY_BOILERPLATE_TYPE,
+        boilerplate->Size(), ObjectStats::kNoOverAllocation);
     // Array boilerplates cannot have properties.
   } else {
-    RecordVirtualObjectStats(boilerplate,
-                             ObjectStats::JS_OBJECT_BOILERPLATE_TYPE,
-                             boilerplate->Size());
+    RecordVirtualObjectStats(
+        site, boilerplate, ObjectStats::JS_OBJECT_BOILERPLATE_TYPE,
+        boilerplate->Size(), ObjectStats::kNoOverAllocation);
     if (boilerplate->HasFastProperties()) {
       // We'll misclassify the empty_proeprty_array here. Given that there is a
       // single instance, this is neglible.
       PropertyArray* properties = boilerplate->property_array();
-      RecordVirtualObjectStats(properties,
-                               ObjectStats::BOILERPLATE_PROPERTY_ARRAY_TYPE,
-                               properties->Size());
+      RecordVirtualObjectStats(
+          site, properties, ObjectStats::BOILERPLATE_PROPERTY_ARRAY_TYPE,
+          properties->Size(), ObjectStats::kNoOverAllocation);
     } else {
       NameDictionary* properties = boilerplate->property_dictionary();
-      RecordVirtualObjectStats(properties,
-                               ObjectStats::BOILERPLATE_NAME_DICTIONARY_TYPE,
-                               properties->Size());
+      RecordVirtualObjectStats(
+          site, properties, ObjectStats::BOILERPLATE_NAME_DICTIONARY_TYPE,
+          properties->Size(), ObjectStats::kNoOverAllocation);
     }
   }
   FixedArrayBase* elements = boilerplate->elements();
   // We skip COW elements since they are shared, and we are sure that if the
   // boilerplate exists there must have been at least one instantiation.
   if (!elements->IsCowArray()) {
-    RecordVirtualObjectStats(elements, ObjectStats::BOILERPLATE_ELEMENTS_TYPE,
-                             elements->Size());
+    RecordVirtualObjectStats(site, elements,
+                             ObjectStats::BOILERPLATE_ELEMENTS_TYPE,
+                             elements->Size(), ObjectStats::kNoOverAllocation);
   }
 }
 
@@ -368,8 +399,9 @@ void ObjectStatsCollectorImpl::RecordVirtualFeedbackVectorDetails(
     if (!raw_object->IsHeapObject()) continue;
     HeapObject* object = HeapObject::cast(raw_object);
     if (object->IsCell() || object->IsFixedArray()) {
-      RecordVirtualObjectStats(object, ObjectStats::FEEDBACK_VECTOR_ENTRY_TYPE,
-                               object->Size());
+      RecordVirtualObjectStats(vector, object,
+                               ObjectStats::FEEDBACK_VECTOR_ENTRY_TYPE,
+                               object->Size(), ObjectStats::kNoOverAllocation);
     }
   }
 }
@@ -382,7 +414,6 @@ void ObjectStatsCollectorImpl::CollectStatistics(HeapObject* obj) {
   RecordObjectStats(obj, map->instance_type(), object_size);
 
   // Record specific sub types where possible.
-  if (obj->IsMap()) RecordMapDetails(Map::cast(obj));
   if (obj->IsObjectTemplateInfo() || obj->IsFunctionTemplateInfo()) {
     RecordTemplateInfoDetails(TemplateInfo::cast(obj));
   }
@@ -467,18 +498,6 @@ void ObjectStatsCollectorImpl::RecordObjectStats(HeapObject* obj,
   if (virtual_objects_.find(obj) == virtual_objects_.end()) {
     stats_->RecordObjectStats(type, size);
   }
-}
-
-static bool CanRecordFixedArray(Heap* heap, FixedArrayBase* array) {
-  return array->map()->instance_type() == FIXED_ARRAY_TYPE &&
-         array != heap->empty_fixed_array() &&
-         array != heap->empty_sloppy_arguments_elements() &&
-         array != heap->empty_slow_element_dictionary() &&
-         array != heap->empty_property_dictionary();
-}
-
-static bool IsCowArray(Heap* heap, FixedArrayBase* array) {
-  return array->map() == heap->fixed_cow_array_map();
 }
 
 bool ObjectStatsCollectorImpl::SameLiveness(HeapObject* obj1,
@@ -587,32 +606,37 @@ void ObjectStatsCollectorImpl::RecordScriptDetails(Script* obj) {
   RecordFixedArrayHelper(obj, infos, SHARED_FUNCTION_INFOS_SUB_TYPE, 0);
 }
 
-void ObjectStatsCollectorImpl::RecordMapDetails(Map* map_obj) {
-  DescriptorArray* array = map_obj->instance_descriptors();
-  if (map_obj->owns_descriptors() && array != heap_->empty_descriptor_array() &&
-      SameLiveness(map_obj, array)) {
-    RecordFixedArrayHelper(map_obj, array, DESCRIPTOR_ARRAY_SUB_TYPE, 0);
+void ObjectStatsCollectorImpl::RecordVirtualMapDetails(Map* map) {
+  DescriptorArray* array = map->instance_descriptors();
+  if (map->owns_descriptors() && array != heap_->empty_descriptor_array()) {
+    // DescriptorArray has its own instance type.
     EnumCache* enum_cache = array->GetEnumCache();
-    RecordFixedArrayHelper(array, enum_cache->keys(), ENUM_CACHE_SUB_TYPE, 0);
-    RecordFixedArrayHelper(array, enum_cache->indices(),
-                           ENUM_INDICES_CACHE_SUB_TYPE, 0);
+    RecordVirtualObjectStats(array, enum_cache->keys(),
+                             ObjectStats::ENUM_CACHE_TYPE, enum_cache->Size(),
+                             ObjectStats::kNoOverAllocation);
+    RecordVirtualObjectStats(
+        array, enum_cache->indices(), ObjectStats::ENUM_INDICES_CACHE_TYPE,
+        enum_cache->Size(), ObjectStats::kNoOverAllocation);
   }
 
-  for (DependentCode* cur_dependent_code = map_obj->dependent_code();
+  for (DependentCode* cur_dependent_code = map->dependent_code();
        cur_dependent_code != heap_->empty_fixed_array();
        cur_dependent_code = DependentCode::cast(
            cur_dependent_code->get(DependentCode::kNextLinkIndex))) {
-    RecordFixedArrayHelper(map_obj, cur_dependent_code, DEPENDENT_CODE_SUB_TYPE,
-                           0);
+    RecordVirtualObjectStats(
+        map, cur_dependent_code, ObjectStats::DEPENDENT_CODE_TYPE,
+        cur_dependent_code->Size(), ObjectStats::kNoOverAllocation);
   }
 
-  if (map_obj->is_prototype_map()) {
-    if (map_obj->prototype_info()->IsPrototypeInfo()) {
-      PrototypeInfo* info = PrototypeInfo::cast(map_obj->prototype_info());
+  if (map->is_prototype_map()) {
+    if (map->prototype_info()->IsPrototypeInfo()) {
+      PrototypeInfo* info = PrototypeInfo::cast(map->prototype_info());
       Object* users = info->prototype_users();
       if (users->IsWeakFixedArray()) {
-        RecordFixedArrayHelper(map_obj, WeakFixedArray::cast(users),
-                               PROTOTYPE_USERS_SUB_TYPE, 0);
+        RecordVirtualObjectStats(map, WeakFixedArray::cast(users),
+                                 ObjectStats::PROTOTYPE_USERS_TYPE,
+                                 WeakFixedArray::cast(users)->Size(),
+                                 ObjectStats::kNoOverAllocation);
       }
     }
   }
