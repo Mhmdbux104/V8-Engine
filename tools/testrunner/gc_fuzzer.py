@@ -71,10 +71,14 @@ class GCFuzzer(base_runner.BaseTestRunner):
     parser.add_option("--fuzzer-random-seed", default=0,
                       help="Default seed for initializing fuzzer random "
                       "generator")
+    parser.add_option("--stress-compaction", default=False, action="store_true",
+                      help="Enable stress_compaction_random flag")
+    parser.add_option("--stress-gc", default=False, action="store_true",
+                      help="Enable stress-gc-interval flag")
     parser.add_option("--stress-marking", default=False, action="store_true",
                       help="Enable stress-marking flag")
-    parser.add_option("--stress-compaction", default=False, action="store_true",
-                      help="Enable stress_compaction_percentage flag")
+    parser.add_option("--stress-scavenge", default=False, action="store_true",
+                      help="Enable stress-scavenge flag")
 
     parser.add_option("--distribution-factor1", help="DEPRECATED")
     parser.add_option("--distribution-factor2", help="DEPRECATED")
@@ -168,9 +172,9 @@ class GCFuzzer(base_runner.BaseTestRunner):
         if t.output_proc.has_unexpected_output(runner.outputs[t]):
           print '%s failed, skipping' % t.path
           continue
-        max_limit = self._get_max_limit_reached(runner.outputs[t])
-        if max_limit:
-          test_results[t.path] = max_limit
+        max_limits = self._get_max_limits_reached(runner.outputs[t])
+        if max_limits:
+          test_results[t.path] = max_limits
 
     runner = None
 
@@ -183,24 +187,33 @@ class GCFuzzer(base_runner.BaseTestRunner):
     for s in suites:
       s.tests = []
       for t in test_backup[s]:
-        max_percent = test_results.get(t.path, 0)
-        if not max_percent or max_percent < 1.0:
+        results = test_results.get(t.path)
+        if not results:
           continue
-        max_percent = int(max_percent)
+        max_marking, max_new_space, max_allocations = results
 
-        subtests_count = self._calculate_n_tests(max_percent, options)
+        subtests_count = 1
+        base_flags = []
+        if options.stress_marking:
+          subtests_count = max(
+              subtests_count, self._calculate_n_tests(max_marking, options))
+          base_flags += ['--stress_marking', str(max_marking)]
+        if options.stress_scavenge:
+          subtests_count = max(
+              subtests_count, self._calculate_n_tests(max_new_space, options))
+          base_flags += ['--stress_scavenge=', str(max_new_space)]
+        if options.stress_gc:
+          subtests_count = max(
+              subtests_count, self._calculate_n_tests(
+                  max_allocations / 20, options))
+          base_flags += ['--random-gc-interval', str(max_allocations)]
+        if options.stress_compaction:
+          base_flags.append('--stress_compaction_random')
 
-        if options.verbose:
-          print ('%s [x%d] (max marking limit=%.02f)' %
-                 (t.path, subtests_count, max_percent))
         for i in xrange(0, subtests_count):
-          fuzzer_seed = self._next_fuzzer_seed()
           fuzzing_flags = [
-            '--stress_marking', str(max_percent),
-            '--fuzzer_random_seed', str(fuzzer_seed),
-          ]
-          if options.stress_compaction:
-            fuzzing_flags.append('--stress_compaction_random')
+            '--fuzzer_random_seed', str(self._next_fuzzer_seed()),
+          ] + base_flags
           s.tests.append(t.create_variant(t.variant, fuzzing_flags, i))
       for t in s.tests:
         t.cmd = t.get_command(ctx)
@@ -259,16 +272,31 @@ class GCFuzzer(base_runner.BaseTestRunner):
     return num_tests
 
   # Parses test stdout and returns what was the highest reached percent of the
-  # incremental marking limit (0-100).
+  # incremental marking limit (1-100), new space size (1-100) and allocations
+  # (6-2000).
   @staticmethod
-  def _get_max_limit_reached(output):
+  def _get_max_limits_reached(output):
+    """Returns: list [max marking, max new space, allocations]"""
     if not output.stdout:
       return None
 
+    results = [0, 0, 0]
     for l in reversed(output.stdout.splitlines()):
       if l.startswith('### Maximum marking limit reached ='):
-        return float(l.split()[6])
+        results[0] = int(l.split()[6])
+      elif l.startswith('### Maximum new space size reached ='):
+        results[1] = int(l.split()[7])
+      elif l.startswith('### Allocations ='):
+        results[2] = int(l.split()[3])
+      if all(results):
+        break
 
+    if any(results):
+      return (
+          min(100, max(1, results[0])),
+          min(100, max(1, results[1])),
+          min(2000, max(6, results[2])),
+      )
     return None
 
   def _next_fuzzer_seed(self):
