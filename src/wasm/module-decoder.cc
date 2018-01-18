@@ -497,7 +497,7 @@ class ModuleDecoderImpl : public Decoder {
           consume_resizable_limits(
               "memory", "pages", FLAG_wasm_max_mem_pages,
               &module_->initial_pages, &module_->has_maximum_pages,
-              kSpecMaxWasmMemoryPages, &module_->maximum_pages,
+              kV8MaxWasmMemoryPages, &module_->maximum_pages,
               &module_->has_shared_memory);
           break;
         }
@@ -565,7 +565,7 @@ class ModuleDecoderImpl : public Decoder {
       if (!AddMemory(module_.get())) break;
       consume_resizable_limits(
           "memory", "pages", FLAG_wasm_max_mem_pages, &module_->initial_pages,
-          &module_->has_maximum_pages, kSpecMaxWasmMemoryPages,
+          &module_->has_maximum_pages, kV8MaxWasmMemoryPages,
           &module_->maximum_pages, &module_->has_shared_memory);
     }
   }

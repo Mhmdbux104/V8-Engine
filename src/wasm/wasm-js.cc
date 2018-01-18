@@ -605,7 +605,7 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (!has_maximum.IsNothing() && has_maximum.FromJust()) {
     if (!GetIntegerProperty(isolate, &thrower, context, descriptor, maximum_key,
                             &maximum, initial,
-                            i::wasm::kSpecMaxWasmMemoryPages)) {
+                            i::wasm::kV8MaxWasmMemoryPages)) {
       return;
     }
   }
