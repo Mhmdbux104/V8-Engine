@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eae4672e_bbc5bf26",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-18T12:10:42Z",
+      "side": 1,
+      "message": "Also add a comment here explaining what this is doing.",
+      "range": {
+        "startLine": 366,
+        "startChar": 10,
+        "endLine": 369,
+        "endChar": 11
+      },
+      "revId": "bf9d0c21963c3ffaaea77465e9cf577145baccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b69a09b_357fc68e",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-18T12:10:42Z",
+      "side": 1,
+      "message": "Do not use bitwise operation on bools, please.\n\nif (switch_liveness.out-\u003eUnionIsChanged(...)) { any_changed \u003d true; }\n\nOr if you must\n\nany_changed \u003d switch_liveness.out-\u003eUnionIsChanged(...) || any_changed;",
+      "range": {
+        "startLine": 487,
+        "startChar": 6,
+        "endLine": 487,
+        "endChar": 20
+      },
+      "revId": "bf9d0c21963c3ffaaea77465e9cf577145baccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
