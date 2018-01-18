@@ -14,6 +14,19 @@ namespace internal {
 
 void IncrementalMarking::RecordWrite(HeapObject* obj, Object** slot,
                                      Object* value) {
+  RecordWrite(obj, reinterpret_cast<MaybeObject**>(slot), value);
+}
+
+void IncrementalMarking::RecordWrite(HeapObject* obj, MaybeObject** slot,
+                                     MaybeObject* value) {
+  // FIXME
+  // if (IsMarking() && value->IsHeapObject()) {
+  //   RecordWriteSlow(obj, slot, value);
+  // }
+}
+
+void IncrementalMarking::RecordWrite(HeapObject* obj, MaybeObject** slot,
+                                     Object* value) {
   if (IsMarking() && value->IsHeapObject()) {
     RecordWriteSlow(obj, slot, value);
   }

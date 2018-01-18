@@ -100,6 +100,15 @@ void IncrementalMarking::RecordWriteSlow(HeapObject* obj, Object** slot,
   }
 }
 
+void IncrementalMarking::RecordWriteSlow(HeapObject* obj, MaybeObject** slot,
+                                         MaybeObject* value) {
+  // FIXME
+  // if (BaseRecordWrite(obj, value) && slot != nullptr) {
+  //   // Object is not going to be rescanned we need to record the slot.
+  //   heap_->mark_compact_collector()->RecordSlot(obj, slot, value);
+  // }
+}
+
 int IncrementalMarking::RecordWriteFromCode(HeapObject* obj, Object** slot,
                                             Isolate* isolate) {
   DCHECK(obj->IsHeapObject());

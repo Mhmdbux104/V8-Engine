@@ -63,12 +63,17 @@ class MarkingVerifier : public ObjectVisitor, public RootVisitor {
   virtual Bitmap* bitmap(const MemoryChunk* chunk) = 0;
 
   virtual void VerifyPointers(Object** start, Object** end) = 0;
+  virtual void VerifyPointers(MaybeObject** start, MaybeObject** end) = 0;
 
   virtual bool IsMarked(HeapObject* object) = 0;
 
   virtual bool IsBlackOrGrey(HeapObject* object) = 0;
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
+    VerifyPointers(start, end);
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
     VerifyPointers(start, end);
   }
 
@@ -182,6 +187,16 @@ class FullMarkingVerifier : public MarkingVerifier {
     }
   }
 
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
+    // for (Object** current = start; current < end; current++) {
+    //   if ((*current)->IsHeapObject()) {
+    //     HeapObject* object = HeapObject::cast(*current);
+    //     CHECK(marking_state_->IsBlackOrGrey(object));
+    //   }
+    // }
+  }
+
   void VisitEmbeddedPointer(Code* host, RelocInfo* rinfo) override {
     DCHECK(rinfo->rmode() == RelocInfo::EMBEDDED_OBJECT);
     if (!host->IsWeakObject(rinfo->target_object())) {
@@ -228,6 +243,10 @@ class YoungGenerationMarkingVerifier : public MarkingVerifier {
     }
   }
 
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
+  }
+
  private:
   MinorMarkCompactCollector::NonAtomicMarkingState* marking_state_;
 };
@@ -237,6 +256,10 @@ class EvacuationVerifier : public ObjectVisitor, public RootVisitor {
   virtual void Run() = 0;
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
+    VerifyPointers(start, end);
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
     VerifyPointers(start, end);
   }
 
@@ -250,6 +273,7 @@ class EvacuationVerifier : public ObjectVisitor, public RootVisitor {
   inline Heap* heap() { return heap_; }
 
   virtual void VerifyPointers(Object** start, Object** end) = 0;
+  virtual void VerifyPointers(MaybeObject** start, MaybeObject** end) = 0;
 
   void VerifyRoots(VisitMode mode);
   void VerifyEvacuationOnPage(Address start, Address end);
@@ -319,6 +343,18 @@ class FullEvacuationVerifier : public EvacuationVerifier {
       }
     }
   }
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
+    // for (Object** current = start; current < end; current++) {
+    //   if ((*current)->IsHeapObject()) {
+    //     HeapObject* object = HeapObject::cast(*current);
+    //     if (heap()->InNewSpace(object)) {
+    //       CHECK(heap()->InToSpace(object));
+    //     }
+    //     CHECK(!MarkCompactCollector::IsOnEvacuationCandidate(object));
+    //   }
+    // }
+  }
 };
 
 class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
@@ -342,6 +378,9 @@ class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
         CHECK_IMPLIES(heap()->InNewSpace(object), heap()->InToSpace(object));
       }
     }
+  }
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
   }
 };
 
@@ -1003,7 +1042,22 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
   }
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) final {
-    for (Object** p = start; p < end; p++) MarkObject(host, *p);
+    for (Object** p = start; p < end; p++) {
+      if (reinterpret_cast<intptr_t>(*p) & kWeakHeapObjectBit) {
+        fprintf(stderr, "CustomRootBodyMarkingVisitor saw weak!!!!\n");
+      }
+      MarkObject(host, *p);
+    }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
+    // for (Object** p = start; p < end; p++) {
+    //   if (reinterpret_cast<intptr_t>(*p) & kWeakHeapObjectBit) {
+    //     fprintf(stderr, "CustomRootBodyMarkingVisitor saw weak!!!!\n");
+    //   }
+    //   MarkObject(host, *p);
+    // }
   }
 
   // VisitEmbedderPointer is defined by ObjectVisitor to call VisitPointers.
@@ -1042,6 +1096,10 @@ class InternalizedStringTableCleaner : public ObjectVisitor {
         }
       }
     }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
   }
 
   int PointersRemoved() {
@@ -1185,12 +1243,21 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
     RecordMigratedSlot(host, *p, reinterpret_cast<Address>(p));
   }
 
+  inline void VisitPointer(HeapObject* host, MaybeObject** p) final {
+    UNREACHABLE();
+    // RecordMigratedSlot(host, *p, reinterpret_cast<Address>(p));
+  }
+
   inline void VisitPointers(HeapObject* host, Object** start,
                             Object** end) final {
     while (start < end) {
       RecordMigratedSlot(host, *start, reinterpret_cast<Address>(start));
       ++start;
     }
+  }
+
+  inline void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
   }
 
   inline void VisitCodeTarget(Code* host, RelocInfo* rinfo) override {
@@ -1731,12 +1798,28 @@ class YoungGenerationMarkingVisitor final
     }
   }
 
+  V8_INLINE void VisitPointers(HeapObject* host, MaybeObject** start,
+                               MaybeObject** end) final {
+    for (MaybeObject** p = start; p < end; p++) {
+      VisitPointer(host, p);
+    }
+  }
+
   V8_INLINE void VisitPointer(HeapObject* host, Object** slot) final {
     Object* target = *slot;
     if (heap_->InNewSpace(target)) {
       HeapObject* target_object = HeapObject::cast(target);
       MarkObjectViaMarkingWorklist(target_object);
     }
+  }
+
+  V8_INLINE void VisitPointer(HeapObject* host, MaybeObject** slot) final {
+    UNREACHABLE();
+    // Object* target = *slot;
+    // if (heap_->InNewSpace(target)) {
+    //   HeapObject* target_object = HeapObject::cast(target);
+    //   MarkObjectViaMarkingWorklist(target_object);
+    // }
   }
 
  private:
@@ -2845,8 +2928,19 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
     UpdateSlotInternal(p);
   }
 
+  void VisitPointer(HeapObject* host, MaybeObject** p) override {
+    UNREACHABLE();
+    //UpdateSlotInternal(p);
+  }
+
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
-    for (Object** p = start; p < end; p++) UpdateSlotInternal(p);
+    for (Object** p = start; p < end; p++) {
+      UpdateSlotInternal(p);
+    }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
   }
 
   void VisitRootPointer(Root root, Object** p) override {

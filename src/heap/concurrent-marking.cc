@@ -99,6 +99,23 @@ class ConcurrentMarkingVisitor final
     }
   }
 
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
+    for (MaybeObject** slot = start; slot < end; slot++) {
+      Object* object_slot;
+      if ((*slot)->IsObject(&object_slot)) {
+        Object* object = base::AsAtomicPointer::Relaxed_Load(&object_slot);
+        if (!object->IsHeapObject()) continue;
+        MarkObject(HeapObject::cast(object));
+        MarkCompactCollector::RecordSlot(host, &object_slot, object);
+      } else {
+        WeakHeapObject* weak_heap_object = (*slot)->ToWeakHeapObject();
+        fprintf(stderr, "Concurrent marking saw weak %p\n", weak_heap_object);
+        // MarkCompactCollector::RecordWeakSlot(host, &object_slot, object);
+        // FIXME
+      }
+    }
+  }
+
   void VisitPointersInSnapshot(HeapObject* host, const SlotSnapshot& snapshot) {
     for (int i = 0; i < snapshot.number_of_slots(); i++) {
       Object** slot = snapshot.slot(i);
@@ -336,6 +353,17 @@ class ConcurrentMarkingVisitor final
             base::Relaxed_Load(reinterpret_cast<const base::AtomicWord*>(p)));
         slot_snapshot_->add(p, object);
       }
+    }
+
+    void VisitPointers(HeapObject* host, MaybeObject** start,
+                       MaybeObject** end) override {
+      // FIXME: is this ever called?
+      UNREACHABLE();
+      // for (Object** p = start; p < end; p++) {
+      //   Object* object = reinterpret_cast<Object*>(
+      //       base::Relaxed_Load(reinterpret_cast<const base::AtomicWord*>(p)));
+      //   slot_snapshot_->add(p, object);
+      // }
     }
 
    private:

@@ -280,6 +280,17 @@ void ScavengeVisitor::VisitPointers(HeapObject* host, Object** start,
   }
 }
 
+void ScavengeVisitor::VisitPointers(HeapObject* host, MaybeObject** start,
+                                    MaybeObject** end) {
+  UNREACHABLE();
+  // for (Object** p = start; p < end; p++) {
+  //   Object* object = *p;
+  //   if (!heap_->InNewSpace(object)) continue;
+  //   scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(p),
+  //                              reinterpret_cast<HeapObject*>(object));
+  // }
+}
+
 }  // namespace internal
 }  // namespace v8
 

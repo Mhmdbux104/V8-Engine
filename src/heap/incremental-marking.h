@@ -205,11 +205,14 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   // the incremental cycle (stays white).
   V8_INLINE bool BaseRecordWrite(HeapObject* obj, Object* value);
   V8_INLINE void RecordWrite(HeapObject* obj, Object** slot, Object* value);
+  V8_INLINE void RecordWrite(HeapObject* obj, MaybeObject** slot, Object* value); // FIXME: do we need this
+  V8_INLINE void RecordWrite(HeapObject* obj, MaybeObject** slot, MaybeObject* value);
   V8_INLINE void RecordWriteIntoCode(Code* host, RelocInfo* rinfo,
                                      Object* value);
   V8_INLINE void RecordWrites(HeapObject* obj);
 
   void RecordWriteSlow(HeapObject* obj, Object** slot, Object* value);
+  void RecordWriteSlow(HeapObject* obj, MaybeObject** slot, MaybeObject* value);
   void RecordWriteIntoCodeSlow(Code* host, RelocInfo* rinfo, Object* value);
 
   // Returns true if the function succeeds in transitioning the object

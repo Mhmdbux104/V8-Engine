@@ -233,7 +233,7 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
   DCHECK_EQ(vector->length(), slot_count);
 
   DCHECK_EQ(vector->shared_function_info(), *shared);
-  DCHECK_EQ(vector->optimized_code_cell(),
+  DCHECK_EQ(vector->optimized_code_weak_or_smi(),
             Smi::FromEnum(FLAG_log_function_events
                               ? OptimizationMarker::kLogFirstExecution
                               : OptimizationMarker::kNone));
@@ -337,10 +337,9 @@ void FeedbackVector::AddToVectorsForProfilingTools(
 // static
 void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
                                       Handle<Code> code) {
+  fprintf(stderr, "Setting optimized code to %p\n", *code);
   DCHECK_EQ(code->kind(), Code::OPTIMIZED_FUNCTION);
-  Factory* factory = vector->GetIsolate()->factory();
-  Handle<WeakCell> cell = factory->NewWeakCell(code);
-  vector->set_optimized_code_cell(*cell);
+  vector->set_optimized_code_weak_or_smi(WeakHeapObject::FromHeapObject(*code));
 }
 
 void FeedbackVector::ClearOptimizedCode() {
@@ -354,22 +353,30 @@ void FeedbackVector::ClearOptimizationMarker() {
 }
 
 void FeedbackVector::SetOptimizationMarker(OptimizationMarker marker) {
-  set_optimized_code_cell(Smi::FromEnum(marker));
+  fprintf(stderr, "Setting optimized code to %d\n", marker);
+  set_optimized_code_weak_or_smi(Smi::FromEnum(marker));
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     SharedFunctionInfo* shared, const char* reason) {
-  Object* slot = optimized_code_cell();
-  if (slot->IsSmi()) return;
+  MaybeObject* slot = optimized_code_weak_or_smi();
+  fprintf(stderr, "EvictOptimized %p %p %s\n", this, slot, reason);
+  if (slot->IsSmi()) {
+    fprintf(stderr, "Smi\n");
+    return;
+  }
 
-  WeakCell* cell = WeakCell::cast(slot);
-  if (cell->cleared()) {
+  WeakHeapObject* weak_object = slot->ToWeakHeapObject();
+  if (weak_object->IsCleared()) {
+    fprintf(stderr, "Cleared\n");
     ClearOptimizationMarker();
     return;
   }
 
-  Code* code = Code::cast(cell->value());
+  Code* code = Code::cast(weak_object->ToHeapObject());
+  fprintf(stderr, "Was pointing to %p\n", code);
   if (code->marked_for_deoptimization()) {
+    fprintf(stderr, "marked for deoptimization\n");
     if (FLAG_trace_deopt) {
       PrintF("[evicting optimizing code marked for deoptimization (%s) for ",
              reason);
