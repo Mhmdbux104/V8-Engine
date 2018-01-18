@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a1198fa_b60b26c7",
+        "filename": "src/v8.gyp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-18T12:28:54Z",
+      "side": 1,
+      "message": "static_library targets are created on mac using libtool. We don\u0027t want that since build_gn.py already creates the resulting .so file.",
+      "range": {
+        "startLine": 2594,
+        "startChar": 15,
+        "endLine": 2594,
+        "endChar": 19
+      },
+      "revId": "245630a9c25ce83076e1cecc405d1b01e8948f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a36ea3f_16f97c0d",
+        "filename": "src/v8.gyp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-18T12:28:54Z",
+      "side": 1,
+      "message": "the path has been wrong",
+      "range": {
+        "startLine": 2607,
+        "startChar": 33,
+        "endLine": 2607,
+        "endChar": 35
+      },
+      "revId": "245630a9c25ce83076e1cecc405d1b01e8948f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
