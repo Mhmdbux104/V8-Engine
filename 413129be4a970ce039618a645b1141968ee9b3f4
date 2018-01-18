@@ -46,6 +46,30 @@
       "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d999aeac_bdec3dff",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-01-18T17:39:16Z",
+      "side": 1,
+      "message": "Hello, the compiler is gcc-5.4.0 on ubuntu 16.04.\n\nroot@113d3a456ea1:/workdir/v8/v8# gcc --version\ngcc (Ubuntu 5.4.0-6ubuntu1~16.04.5) 5.4.0 20160609\nCopyright (C) 2015 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "parentUuid": "845293e3_0827d9e2",
+      "range": {
+        "startLine": 430,
+        "startChar": 21,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
