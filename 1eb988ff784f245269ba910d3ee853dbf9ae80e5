@@ -70,6 +70,24 @@
       "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe544108_530714d7",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-01-18T12:16:35Z",
+      "side": 1,
+      "message": "I think wasm_simd would be a misnomer in this case. V8 could be in principle be made to generate SIMD instruction even for regular JavaScript code, not for wasm alone as part of some optimizations for example.\n\nIf architecture supports SIMD but V8 doesn\u0027t emit SIMD instructions for it, in that case we behave as though SIMD doesn\u0027t exist at all.",
+      "parentUuid": "ce176313_23af52a3",
+      "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
