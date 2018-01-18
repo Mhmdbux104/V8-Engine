@@ -1,0 +1,7 @@
+module string {
+
+builtin StringEqual(context: Context, left: Object, right: Object): Oddball {
+  GenerateStringEqual(context, left, right);
+}
+
+}
