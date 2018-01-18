@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ff6081b_3de81e94",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-18T13:03:28Z",
+      "side": 1,
+      "message": "As discussed offline: I am somewhat afraid of the performance impact of this lock on the time it takes to flip the protection flag. I am fine with landing this as is and carefully watch performance bots (please make sure we only land after the branch cut).\n\nAnother alternative would be to only perform this check for the space-wide scope, which should only be used from the main thread AFAICT.",
+      "range": {
+        "startLine": 1365,
+        "startChar": 4,
+        "endLine": 1365,
+        "endChar": 66
+      },
+      "revId": "0fbcac30d1866b3ab40733258016786690f59464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
