@@ -22,6 +22,30 @@
       "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845293e3_0827d9e2",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-18T09:04:39Z",
+      "side": 1,
+      "message": "Sorry, I really have no idea how this CL could cause such warnings to pop up. The way we compute the initial value should have no influence to this. Thus my best guess is a compiler bug. Which GCC version are you using?\nAlso note that this landed seven weeks ago, and none of our compilers (including chrome and node) have complained.",
+      "parentUuid": "eb2204c1_3b80074f",
+      "range": {
+        "startLine": 430,
+        "startChar": 21,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
