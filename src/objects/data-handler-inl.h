@@ -27,11 +27,11 @@ int DataHandler::data_field_count() const {
 }
 
 ACCESSORS_CHECKED(DataHandler, data1, Object, kData1Offset,
-                  map()->instance_size() >= kSizeWithData1)
+                  map()->instance_size() >= kSizeWithData1, Object)
 ACCESSORS_CHECKED(DataHandler, data2, Object, kData2Offset,
-                  map()->instance_size() >= kSizeWithData2)
+                  map()->instance_size() >= kSizeWithData2, Object)
 ACCESSORS_CHECKED(DataHandler, data3, Object, kData3Offset,
-                  map()->instance_size() >= kSizeWithData3)
+                  map()->instance_size() >= kSizeWithData3, Object)
 
 }  // namespace internal
 }  // namespace v8

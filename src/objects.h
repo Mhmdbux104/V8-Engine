@@ -923,6 +923,7 @@ class SharedFunctionInfo;
 class StringStream;
 class FeedbackMetadata;
 class FeedbackVector;
+class WeakHeapObject;
 class WeakCell;
 class TransitionArray;
 class TemplateList;
@@ -1117,13 +1118,58 @@ template <class C> inline bool Is(Object* obj);
 // The element types selection for CreateListFromArrayLike.
 enum class ElementTypes { kAll, kStringAndSymbol };
 
+
+class MaybeObject {
+ public:
+  inline static MaybeObject* cast(MaybeObject* object) { return object; }
+  inline static const MaybeObject* cast(const MaybeObject* object) { return object; }
+
+  bool IsSmi() const { return HAS_SMI_TAG(this); }
+
+  inline Object* ToObject() {
+    DCHECK(!Internals::HasWeakHeapObjectTag(this));
+    return reinterpret_cast<Object*>(this);
+  }
+
+  inline bool IsStrongOrWeakHeapObject(HeapObject** result);
+
+  inline WeakHeapObject* ToWeakHeapObject() {
+    DCHECK(Internals::HasWeakHeapObjectTag(this));
+    return reinterpret_cast<WeakHeapObject*>(this);
+  }
+  inline bool IsObject(Object** result) {
+    if (Internals::HasWeakHeapObjectTag(this)) {
+      return false;
+    }
+    *result = reinterpret_cast<Object*>(this);
+    return true;
+  }
+};
+
+class WeakHeapObject : public MaybeObject {
+ public:
+  static WeakHeapObject* FromHeapObject(HeapObject* object) {
+    return Internals::AddWeakHeapObjectBit(object);
+  }
+
+  inline HeapObject* ToHeapObject() {
+    DCHECK(!IsCleared());
+    return Internals::RemoveWeakHeapObjectBit(this);
+  }
+
+  inline bool IsCleared() const {
+    return reinterpret_cast<intptr_t>(this) == kClearedWeakHeapObject;
+  }
+
+};
+
 // Object is the abstract superclass for all classes in the
 // object hierarchy.
 // Object does not use any virtual functions to avoid the
 // allocation of the C++ vtable.
 // Since both Smi and HeapObject are subclasses of Object no
 // data members can be present in Object.
-class Object {
+class Object : public MaybeObject {
  public:
   // Type testing.
   bool IsObject() const { return true; }
@@ -1825,7 +1871,6 @@ class HeapObject: public Object {
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(HeapObject);
 };
-
 
 template <int start_offset, int end_offset, int size>
 class FixedBodyDescriptor;

@@ -93,6 +93,12 @@ class ConcurrentMarkingVisitor final
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
     for (Object** slot = start; slot < end; slot++) {
       Object* object = base::AsAtomicPointer::Relaxed_Load(slot);
+      if (reinterpret_cast<intptr_t>(object) & kWeakHeapObjectBit) {
+        fprintf(stderr, "Concurrent marking saw weak!!!!\n");
+      }
+      // if (HeapObject::cast(object)->IsWeakHeapObject()) {
+      //   fprintf(stderr, "saw weak heap object\n");
+      // }
       if (!object->IsHeapObject()) continue;
       MarkObject(HeapObject::cast(object));
       MarkCompactCollector::RecordSlot(host, slot, object);

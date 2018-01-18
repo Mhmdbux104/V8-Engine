@@ -202,7 +202,7 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, start_position_and_type, start_position,
                     SharedFunctionInfo::StartPositionBits)
 
 Code* SharedFunctionInfo::code() const {
-  return Code::cast(READ_FIELD(this, kCodeOffset));
+  return Code::cast(READ_FIELD(this, kCodeOffset, Object));
 }
 
 void SharedFunctionInfo::set_code(Code* value, WriteBarrierMode mode) {
@@ -211,7 +211,7 @@ void SharedFunctionInfo::set_code(Code* value, WriteBarrierMode mode) {
   // compile, since the bytecode is never flushed.
   DCHECK(value != GetIsolate()->builtins()->builtin(Builtins::kCompileLazy) ||
          !HasBytecodeArray());
-  WRITE_FIELD(this, kCodeOffset, value);
+  WRITE_FIELD(this, kCodeOffset, value, Object);
   CONDITIONAL_WRITE_BARRIER(value->GetHeap(), this, kCodeOffset, value, mode);
 }
 
@@ -220,12 +220,12 @@ bool SharedFunctionInfo::IsInterpreted() const {
 }
 
 ScopeInfo* SharedFunctionInfo::scope_info() const {
-  return reinterpret_cast<ScopeInfo*>(READ_FIELD(this, kScopeInfoOffset));
+  return reinterpret_cast<ScopeInfo*>(READ_FIELD(this, kScopeInfoOffset, Object));
 }
 
 void SharedFunctionInfo::set_scope_info(ScopeInfo* value,
                                         WriteBarrierMode mode) {
-  WRITE_FIELD(this, kScopeInfoOffset, reinterpret_cast<Object*>(value));
+  WRITE_FIELD(this, kScopeInfoOffset, reinterpret_cast<Object*>(value), Object);
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kScopeInfoOffset,
                             reinterpret_cast<Object*>(value), mode);
 }

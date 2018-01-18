@@ -152,7 +152,7 @@ INT_ACCESSORS(Code, instruction_size, kInstructionSizeOffset)
 INT_ACCESSORS(Code, constant_pool_offset, kConstantPoolOffset)
 #define CODE_ACCESSORS(name, type, offset)           \
   ACCESSORS_CHECKED2(Code, name, type, offset, true, \
-                     !GetHeap()->InNewSpace(value))
+                     !GetHeap()->InNewSpace(value), Object)
 CODE_ACCESSORS(relocation_info, ByteArray, kRelocationInfoOffset)
 CODE_ACCESSORS(handler_table, FixedArray, kHandlerTableOffset)
 CODE_ACCESSORS(deoptimization_data, FixedArray, kDeoptimizationDataOffset)
@@ -163,12 +163,12 @@ CODE_ACCESSORS(trap_handler_index, Smi, kTrapHandlerIndex)
 #undef CODE_ACCESSORS
 
 void Code::WipeOutHeader() {
-  WRITE_FIELD(this, kRelocationInfoOffset, nullptr);
-  WRITE_FIELD(this, kHandlerTableOffset, nullptr);
-  WRITE_FIELD(this, kDeoptimizationDataOffset, nullptr);
-  WRITE_FIELD(this, kSourcePositionTableOffset, nullptr);
-  WRITE_FIELD(this, kProtectedInstructionsOffset, nullptr);
-  WRITE_FIELD(this, kCodeDataContainerOffset, nullptr);
+  WRITE_FIELD(this, kRelocationInfoOffset, nullptr, Object);
+  WRITE_FIELD(this, kHandlerTableOffset, nullptr, Object);
+  WRITE_FIELD(this, kDeoptimizationDataOffset, nullptr, Object);
+  WRITE_FIELD(this, kSourcePositionTableOffset, nullptr, Object);
+  WRITE_FIELD(this, kProtectedInstructionsOffset, nullptr, Object);
+  WRITE_FIELD(this, kCodeDataContainerOffset, nullptr, Object);
 }
 
 void Code::clear_padding() {
@@ -258,7 +258,7 @@ int Code::SizeIncludingMetadata() const {
 }
 
 ByteArray* Code::unchecked_relocation_info() const {
-  return reinterpret_cast<ByteArray*>(READ_FIELD(this, kRelocationInfoOffset));
+  return reinterpret_cast<ByteArray*>(READ_FIELD(this, kRelocationInfoOffset, Object));
 }
 
 byte* Code::relocation_start() const {
