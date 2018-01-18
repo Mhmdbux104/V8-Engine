@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13839e23_321ebd1f",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-18T14:22:01Z",
+      "side": 1,
+      "message": "If handle reusing is not allowed then there\u0027s no point in having this temp_handle_ thing at all.\n\nI\u0027d rather suggest to introduce normal ScopeHandle into BuildClassBoilerplate instead of creating new handle for every method we have in the class boilerplate.",
+      "revId": "7ab13a1a76e9d7f017c3b28351dd3e7a8d24f9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
