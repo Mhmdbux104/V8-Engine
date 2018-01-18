@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ca7bb6_927eb3ee",
+        "filename": "test/mjsunit/es6/map-constructor-entry-side-effect2.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T10:53:16Z",
+      "side": 1,
+      "message": "Very nice tests, thanks!\nCould you add the following here to check that the custom \"set\" method is still used:\n  \n  const instance2 \u003d new ctor(input);\n  assertEquals(2, callCount);\n  if (\u0027size\u0027 in col) assertEquals(0, col.size);\n  assertFalse(col.has(k1));\n  assertFalse(col.has(k2));",
+      "revId": "ca5328aab0eb0f9e688fcba16d498ac935c86830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
