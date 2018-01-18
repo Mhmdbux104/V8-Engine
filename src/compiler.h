@@ -28,6 +28,8 @@ template <typename T>
 class ThreadedList;
 template <typename T>
 class ThreadedListZoneEntry;
+template <typename T>
+class ZoneVector;
 
 typedef std::forward_list<std::unique_ptr<CompilationJob>> CompilationJobList;
 
@@ -218,6 +220,12 @@ class V8_EXPORT_PRIVATE CompilationJob {
   ParseInfo* parse_info() const { return parse_info_; }
   CompilationInfo* compilation_info() const { return compilation_info_; }
   virtual size_t AllocatedMemory() const { return 0; }
+
+  // TODO(leszeks): This should probably be on the compilation info?
+  virtual const ZoneVector<FunctionLiteral*>* eager_inner_literals() const {
+    // Return nullptr by default.
+    return nullptr;
+  }
 
  protected:
   // Overridden by the actual implementation.
