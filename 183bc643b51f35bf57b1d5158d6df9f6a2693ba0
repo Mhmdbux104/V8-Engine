@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8af25691_f794ad45",
+        "filename": "test/mjsunit/wasm/memory-size.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-18T15:01:44Z",
+      "side": 1,
+      "message": "Nit: should be {print(\"testMemorySizeV8Max()\")}, or better replace by {print(arguments.callee.name)}.",
+      "revId": "183bc643b51f35bf57b1d5158d6df9f6a2693ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3510d49_3767930e",
+        "filename": "test/mjsunit/wasm/memory-size.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-18T15:01:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "183bc643b51f35bf57b1d5158d6df9f6a2693ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3b8506_a9bcb768",
+        "filename": "test/mjsunit/wasm/memory-size.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-18T15:01:44Z",
+      "side": 1,
+      "message": "This line does not look correct. This test should not throw. Here it does, because {builder} is undefined.\nMaybe also add the expected Error (RangeError?) to the assertThrows in general to ensure that it throws for the right reason.",
+      "revId": "183bc643b51f35bf57b1d5158d6df9f6a2693ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b56b696_8a4f2d2c",
+        "filename": "test/mjsunit/wasm/memory-size.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-18T15:01:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "183bc643b51f35bf57b1d5158d6df9f6a2693ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
