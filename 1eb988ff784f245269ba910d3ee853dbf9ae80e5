@@ -52,6 +52,24 @@
       "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce176313_23af52a3",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-01-18T11:10:48Z",
+      "side": 1,
+      "message": "Thanks for the explanation! So since we\u0027re defining the list of targets for which all of WASM SIMD is implemented, maybe we can rename this variable to \"wasm_simd\"? I\u0027m just concerned that if there\u0027s a variable in the status file called \"simd\", people will assume this means SIMD instructions are available when in fact it is specific to the WASM implementation. For instance, for x64 the variable will be false when in fact x64 does have SIMD instructions. And the same goes for 32-bit Arm with NEON disabled: SIMD instructions are not available but this variable will be set to \"true\" because lowering is implemented.\n\nDoes this make sense?",
+      "parentUuid": "06df8182_5bcf03e8",
+      "revId": "1eb988ff784f245269ba910d3ee853dbf9ae80e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
