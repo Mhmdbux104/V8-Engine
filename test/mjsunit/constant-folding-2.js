@@ -241,6 +241,7 @@ test(function stringCharAt() {
   assertEquals("", "abc".charAt(4));
   assertEquals("b", "abc".charAt(1.1));
   assertEquals("", "abc".charAt(4.1));
+  assertEquals("", "".charAt());
   assertEquals("", String("abc".charAt(1 + 4294967295)));
 });
 
