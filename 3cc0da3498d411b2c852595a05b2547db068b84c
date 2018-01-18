@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0cb44bd_673a31f9",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T12:39:11Z",
+      "side": 1,
+      "message": "... IsNotUndefined(new_target)...",
+      "revId": "3cc0da3498d411b2c852595a05b2547db068b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2eb8172_55b6958f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T12:39:11Z",
+      "side": 1,
+      "message": "This seems rather slow, I wonder whether a switch over the elements kind would be better here.",
+      "revId": "3cc0da3498d411b2c852595a05b2547db068b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806c7d1f_4644f440",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-18T12:39:11Z",
+      "side": 1,
+      "message": "// undefined --\u003e ...",
+      "revId": "3cc0da3498d411b2c852595a05b2547db068b84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
