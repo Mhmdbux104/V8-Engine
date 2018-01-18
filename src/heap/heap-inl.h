@@ -407,6 +407,7 @@ void Heap::FinalizeExternalString(String* string) {
 
 Address Heap::NewSpaceTop() { return new_space_->top(); }
 
+// FIXME: does this need to be MaybeObject?
 bool Heap::InNewSpace(Object* object) {
   // Inlined check from NewSpace::Contains.
   bool result =
@@ -453,6 +454,13 @@ void Heap::RecordWrite(Object* object, Object** slot, Object* value) {
     return;
   }
   store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
+}
+
+void Heap::RecordWrite(Object* object, Object** slot, MaybeObject* value) {
+  // if (!InNewSpace(value) || !object->IsHeapObject() || InNewSpace(object)) {
+  //   return;
+  // }
+  // store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
 }
 
 void Heap::RecordWriteIntoCode(Code* host, RelocInfo* rinfo, Object* value) {

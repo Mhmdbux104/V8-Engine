@@ -52,33 +52,36 @@
   }
 
 #define ACCESSORS_CHECKED2(holder, name, type, offset, get_condition, \
-                           set_condition)                             \
+                           set_condition, object_type)                \
   type* holder::name() const {                                        \
-    type* value = type::cast(READ_FIELD(this, offset));               \
+    type* value = type::cast(READ_FIELD(this, offset, object_type));  \
     DCHECK(get_condition);                                            \
     return value;                                                     \
   }                                                                   \
   void holder::set_##name(type* value, WriteBarrierMode mode) {       \
     DCHECK(set_condition);                                            \
-    WRITE_FIELD(this, offset, value);                                 \
+    WRITE_FIELD(this, offset, value, object_type);                    \
     CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);  \
   }
-#define ACCESSORS_CHECKED(holder, name, type, offset, condition) \
-  ACCESSORS_CHECKED2(holder, name, type, offset, condition, condition)
+#define ACCESSORS_CHECKED(holder, name, type, offset, condition, object_type)       \
+  ACCESSORS_CHECKED2(holder, name, type, offset, condition, condition, object_type)
 
 #define ACCESSORS(holder, name, type, offset) \
-  ACCESSORS_CHECKED(holder, name, type, offset, true)
+  ACCESSORS_CHECKED(holder, name, type, offset, true, Object)
+
+#define WEAK_ACCESSORS(holder, name, type, offset) \
+  ACCESSORS_CHECKED(holder, name, type, offset, true, MaybeObject)
 
 // Getter that returns a Smi as an int and writes an int as a Smi.
 #define SMI_ACCESSORS_CHECKED(holder, name, offset, condition) \
   int holder::name() const {                                   \
     DCHECK(condition);                                         \
-    Object* value = READ_FIELD(this, offset);                  \
+    Object* value = READ_FIELD(this, offset, Object);          \
     return Smi::ToInt(value);                                  \
   }                                                            \
   void holder::set_##name(int value) {                         \
     DCHECK(condition);                                         \
-    WRITE_FIELD(this, offset, Smi::FromInt(value));            \
+    WRITE_FIELD(this, offset, Smi::FromInt(value), Object);    \
   }
 
 #define SMI_ACCESSORS(holder, name, offset) \
@@ -130,8 +133,8 @@
 #define FIELD_ADDR_CONST(p, offset) \
   (reinterpret_cast<const byte*>(p) + offset - kHeapObjectTag)
 
-#define READ_FIELD(p, offset) \
-  (*reinterpret_cast<Object* const*>(FIELD_ADDR_CONST(p, offset)))
+#define READ_FIELD(p, offset, object_type)                                          \
+  (*reinterpret_cast<object_type* const*>(FIELD_ADDR_CONST(p, offset)))
 
 #define ACQUIRE_READ_FIELD(p, offset)           \
   reinterpret_cast<Object*>(base::Acquire_Load( \
@@ -142,13 +145,13 @@
       reinterpret_cast<const base::AtomicWord*>(FIELD_ADDR_CONST(p, offset))))
 
 #ifdef V8_CONCURRENT_MARKING
-#define WRITE_FIELD(p, offset, value)                             \
+#define WRITE_FIELD(p, offset, value, object_type)                \
   base::Relaxed_Store(                                            \
       reinterpret_cast<base::AtomicWord*>(FIELD_ADDR(p, offset)), \
       reinterpret_cast<base::AtomicWord>(value));
 #else
-#define WRITE_FIELD(p, offset, value) \
-  (*reinterpret_cast<Object**>(FIELD_ADDR(p, offset)) = value)
+#define WRITE_FIELD(p, offset, value, object_type)                \
+  (*reinterpret_cast<object_type**>(FIELD_ADDR(p, offset)) = value)
 #endif
 
 #define RELEASE_WRITE_FIELD(p, offset, value)                     \
