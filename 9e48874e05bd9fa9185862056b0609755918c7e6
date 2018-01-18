@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5198b881_4a79e8dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-18T09:32:23Z",
+      "side": 1,
+      "message": "That\u0027s the bug tracking our SSCA mitigations. Not sure what the policy is, please ping hablich to add you there.",
+      "parentUuid": "8dd1599f_cc972835",
+      "revId": "9e48874e05bd9fa9185862056b0609755918c7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8a1ccd0_9dc09ec9",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
