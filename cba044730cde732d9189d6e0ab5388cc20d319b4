@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f3fcba_dd8e15f1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-18T14:36:37Z",
+      "side": 1,
+      "message": "This won\u0027t work as the node might not have 2 value inputs. You\u0027ll need something like\n\nNode* index \u003d node-\u003eop()-\u003eValueInputCount() \u003e\u003d 3 ? NodeProperties::GetValueInput(node,2) : jsgraph()-\u003eZeroConstant()\n\nabove instead.",
+      "range": {
+        "startLine": 4073,
+        "startChar": 52,
+        "endLine": 4073,
+        "endChar": 65
+      },
+      "revId": "cba044730cde732d9189d6e0ab5388cc20d319b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
