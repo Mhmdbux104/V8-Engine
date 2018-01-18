@@ -406,6 +406,30 @@ std::unique_ptr<CompilationJob> PrepareAndExecuteUnoptimizedCompileJob(
   return std::unique_ptr<CompilationJob>();  // Compilation failed, return null.
 }
 
+bool PrepareAndExecuteInnerFunctionCompileJobs(
+    ParseInfo* parse_info, AccountingAllocator* allocator,
+    const ZoneVector<FunctionLiteral*>* eager_inner_literals,
+    CompilationJobList* inner_function_jobs) {
+  if (eager_inner_literals == nullptr) return true;
+
+  for (FunctionLiteral* inner_literal : *eager_inner_literals) {
+    std::unique_ptr<CompilationJob> inner_job(
+        PrepareAndExecuteUnoptimizedCompileJob(parse_info, inner_literal,
+                                               allocator));
+    if (!inner_job) return false;
+
+    if (!PrepareAndExecuteInnerFunctionCompileJobs(
+            parse_info, allocator, inner_job->eager_inner_literals(),
+            inner_function_jobs)) {
+      return false;
+    }
+
+    inner_function_jobs->emplace_front(std::move(inner_job));
+  }
+
+  return true;
+}
+
 std::unique_ptr<CompilationJob> GenerateUnoptimizedCode(
     ParseInfo* parse_info, AccountingAllocator* allocator,
     CompilationJobList* inner_function_jobs) {
@@ -424,15 +448,10 @@ std::unique_ptr<CompilationJob> GenerateUnoptimizedCode(
       PrepareAndExecuteUnoptimizedCompileJob(parse_info, parse_info->literal(),
                                              allocator));
   if (!outer_function_job) return std::unique_ptr<CompilationJob>();
-
-  // Prepare and execute compilation jobs for eager inner functions.
-  for (auto it : inner_literals) {
-    FunctionLiteral* inner_literal = it->value();
-    std::unique_ptr<CompilationJob> inner_job(
-        PrepareAndExecuteUnoptimizedCompileJob(parse_info, inner_literal,
-                                               allocator));
-    if (!inner_job) return std::unique_ptr<CompilationJob>();
-    inner_function_jobs->emplace_front(std::move(inner_job));
+  if (!PrepareAndExecuteInnerFunctionCompileJobs(
+          parse_info, allocator, outer_function_job->eager_inner_literals(),
+          inner_function_jobs)) {
+    return std::unique_ptr<CompilationJob>();
   }
 
   // Character stream shouldn't be used again.

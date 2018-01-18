@@ -31,6 +31,11 @@ class InterpreterCompilationJob final : public CompilationJob {
   InterpreterCompilationJob(ParseInfo* parse_info, FunctionLiteral* literal,
                             AccountingAllocator* allocator);
 
+  const ZoneVector<FunctionLiteral*>* eager_inner_literals() const override {
+    DCHECK(state() == CompilationJob::State::kReadyToFinalize);
+    return generator_.eager_inner_literals();
+  }
+
  protected:
   Status PrepareJobImpl(Isolate* isolate) final;
   Status ExecuteJobImpl() final;
