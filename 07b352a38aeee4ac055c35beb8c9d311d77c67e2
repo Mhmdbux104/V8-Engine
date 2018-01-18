@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e69a036_3c05bd08",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-18T14:52:17Z",
+      "side": 1,
+      "message": "hahah poor allocator :(",
+      "parentUuid": "e0d4c019_ac41df80",
+      "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b914c98e_557367a3",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "640c843e_8a54c20f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-18T14:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b914c98e_557367a3",
+      "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdac19ef_5798c120",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 13
@@ -50,6 +86,24 @@
       "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fceb8bf_9a244774",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-18T14:52:17Z",
+      "side": 1,
+      "message": "Yeah its okay, that goes through TypedArrayConstructor not TypedArrayConstructor_ConstructStub",
+      "parentUuid": "bdac19ef_5798c120",
+      "revId": "07b352a38aeee4ac055c35beb8c9d311d77c67e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
