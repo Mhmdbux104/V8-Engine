@@ -23,15 +23,21 @@
   V(BOILERPLATE_ELEMENTS_TYPE)        \
   V(BOILERPLATE_NAME_DICTIONARY_TYPE) \
   V(BOILERPLATE_PROPERTY_ARRAY_TYPE)  \
+  V(DEPENDENT_CODE_TYPE)              \
+  V(ENUM_CACHE_TYPE)                  \
+  V(ENUM_INDICES_CACHE_TYPE)          \
   V(FEEDBACK_VECTOR_ENTRY_TYPE)       \
   V(JS_ARRAY_BOILERPLATE_TYPE)        \
-  V(JS_OBJECT_BOILERPLATE_TYPE)
+  V(JS_OBJECT_BOILERPLATE_TYPE)       \
+  V(PROTOTYPE_USERS_TYPE)
 
 namespace v8 {
 namespace internal {
 
 class ObjectStats {
  public:
+  static const size_t kNoOverAllocation = 0;
+
   explicit ObjectStats(Heap* heap) : heap_(heap) { ClearObjectStats(); }
 
   // See description on VIRTUAL_INSTANCE_TYPE_LIST.
@@ -39,7 +45,7 @@ class ObjectStats {
 #define DEFINE_VIRTUAL_INSTANCE_TYPE(type) type,
     VIRTUAL_INSTANCE_TYPE_LIST(DEFINE_VIRTUAL_INSTANCE_TYPE)
 #undef DEFINE_FIXED_ARRAY_SUB_INSTANCE_TYPE
-        LAST_VIRTUAL_TYPE = JS_OBJECT_BOILERPLATE_TYPE,
+        LAST_VIRTUAL_TYPE = PROTOTYPE_USERS_TYPE,
   };
 
   // ObjectStats are kept in two arrays, counts and sizes. Related stats are
@@ -61,7 +67,8 @@ class ObjectStats {
 
   void CheckpointObjectStats();
   void RecordObjectStats(InstanceType type, size_t size);
-  void RecordVirtualObjectStats(VirtualInstanceType type, size_t size);
+  void RecordVirtualObjectStats(VirtualInstanceType type, size_t size,
+                                size_t over_allocated);
   void RecordCodeSubTypeStats(int code_sub_type, size_t size);
   bool RecordFixedArraySubTypeStats(FixedArrayBase* array, int array_sub_type,
                                     size_t size, size_t over_allocated);
