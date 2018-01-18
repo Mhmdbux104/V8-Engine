@@ -100,24 +100,31 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   DCHECK_EQ(0, alignment % page_size);
   DCHECK_LE(page_size, alignment);
   address = AlignedAddress(address, alignment);
-  // Add the maximum misalignment so we are guaranteed an aligned base address.
-  size_t padded_size = size + (alignment - page_size);
 
-  int flags = (access == OS::MemoryPermission::kNoAccess)
-                  ? MEM_RESERVE
-                  : MEM_RESERVE | MEM_COMMIT;
-  int protect = GetProtectionFromMemoryPermission(access);
+  DWORD flags = (access == OS::MemoryPermission::kNoAccess)
+                    ? MEM_RESERVE
+                    : MEM_RESERVE | MEM_COMMIT;
+  DWORD protect = GetProtectionFromMemoryPermission(access);
 
-  const int kMaxAttempts = 3;
-  uint8_t* base = nullptr;
+  // First, try an exact size aligned allocation.
+  uint8_t* base = RandomizedVirtualAlloc(size, flags, protect, address);
   uint8_t* aligned_base = nullptr;
+  if (base != nullptr) {
+    aligned_base = RoundUp(base, alignment);
+    // If address is suitably aligned, we're done.
+    if (base == aligned_base) return reinterpret_cast<void*>(base);
+    CHECK(Free(base, size));
+  }
+
+  // Add the maximum misalignment so we are guaranteed an aligned base address
+  // in the allocated region.
+  size_t padded_size = size + (alignment - page_size);
+  const int kMaxAttempts = 3;
   for (int i = 0; i < kMaxAttempts; ++i) {
     base = RandomizedVirtualAlloc(padded_size, flags, protect, address);
     // If we can't allocate, we're OOM.
     if (base == nullptr) break;
     aligned_base = RoundUp(base, alignment);
-    // If address is suitably aligned, we're done.
-    if (base == aligned_base) break;
     // Try to trim the unaligned prefix by freeing the entire padded allocation
     // and then calling VirtualAlloc at the aligned_base.
     CHECK(Free(base, padded_size));
