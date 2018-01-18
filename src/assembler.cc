@@ -1210,6 +1210,11 @@ ExternalReference ExternalReference::is_profiling_address(Isolate* isolate) {
   return ExternalReference(isolate->is_profiling_address());
 }
 
+ExternalReference ExternalReference::is_not_speculating_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->is_not_speculating_address());
+}
+
 ExternalReference ExternalReference::invoke_function_callback(
     Isolate* isolate) {
   Address thunk_address = FUNCTION_ADDR(&InvokeFunctionCallback);
