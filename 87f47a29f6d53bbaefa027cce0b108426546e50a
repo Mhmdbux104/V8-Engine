@@ -16,6 +16,24 @@
       "revId": "87f47a29f6d53bbaefa027cce0b108426546e50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4a5f7d_f5ab4ecb",
+        "filename": "tools/heap-stats/histogram-viewer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-18T11:55:21Z",
+      "side": 1,
+      "message": "Yes, although I also have to say this is actually readable.",
+      "parentUuid": "7bbd13c1_5c4c161c",
+      "revId": "87f47a29f6d53bbaefa027cce0b108426546e50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
