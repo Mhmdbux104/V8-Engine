@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7d7bec35_1e371ef0",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-18T10:54:02Z",
+      "side": 1,
+      "message": "Ack. Made it a CHECK so it will also fail in production.",
+      "parentUuid": "7dde1a23_705b3ba7",
+      "revId": "69891edffa5f3e85afa1ddec14de8c1767a9c87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "634f14fb_dfb4788a",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "69891edffa5f3e85afa1ddec14de8c1767a9c87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8fd396c_7a288670",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-18T10:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634f14fb_dfb4788a",
+      "revId": "69891edffa5f3e85afa1ddec14de8c1767a9c87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
