@@ -3841,7 +3841,7 @@ AllocationResult Heap::CopyFeedbackVector(FeedbackVector* src) {
 
   // Slow case: Just copy the content one-by-one.
   result->set_shared_function_info(src->shared_function_info());
-  result->set_optimized_code_cell(src->optimized_code_cell());
+  result->set_optimized_code_weak_or_smi(src->optimized_code_weak_or_smi());
   result->set_invocation_count(src->invocation_count());
   result->set_profiler_ticks(src->profiler_ticks());
   result->set_deopt_count(src->deopt_count());
@@ -3986,7 +3986,7 @@ AllocationResult Heap::AllocateFeedbackVector(SharedFunctionInfo* shared,
   result->set_map_after_allocation(feedback_vector_map(), SKIP_WRITE_BARRIER);
   FeedbackVector* vector = FeedbackVector::cast(result);
   vector->set_shared_function_info(shared);
-  vector->set_optimized_code_cell(Smi::FromEnum(
+  vector->set_optimized_code_weak_or_smi(Smi::FromEnum(
       FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
                                : OptimizationMarker::kNone));
   vector->set_length(length);
@@ -6545,6 +6545,10 @@ void VerifyPointersVisitor::VerifyPointers(Object** start, Object** end) {
       HeapObject* object = HeapObject::cast(*current);
       CHECK(object->GetIsolate()->heap()->Contains(object));
       CHECK(object->map()->IsMap());
+    // } else if ((*current)->IsWeakHeapObject()) {
+    //   HeapObject* object = WeakHeapObject::ToHeapObject(*current);
+    //   CHECK(object->GetIsolate()->heap()->Contains(object));
+    //   CHECK(object->map()->IsMap());
     } else {
       CHECK((*current)->IsSmi());
     }

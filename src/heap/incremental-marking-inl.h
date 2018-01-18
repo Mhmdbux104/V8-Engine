@@ -13,6 +13,14 @@ namespace internal {
 
 
 void IncrementalMarking::RecordWrite(HeapObject* obj, Object** slot,
+                                     MaybeObject* value) {
+  // FIXME
+  // if (IsMarking() && value->IsHeapObject()) {
+  //   RecordWriteSlow(obj, slot, value);
+  // }
+}
+
+void IncrementalMarking::RecordWrite(HeapObject* obj, Object** slot,
                                      Object* value) {
   if (IsMarking() && value->IsHeapObject()) {
     RecordWriteSlow(obj, slot, value);

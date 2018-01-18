@@ -28,7 +28,7 @@ SMI_ACCESSORS(Script, type, kTypeOffset)
 ACCESSORS(Script, line_ends, Object, kLineEndsOffset)
 ACCESSORS_CHECKED(Script, eval_from_shared_or_wrapped_arguments, Object,
                   kEvalFromSharedOrWrappedArgumentsOffset,
-                  this->type() != TYPE_WASM)
+                  this->type() != TYPE_WASM, Object)
 SMI_ACCESSORS_CHECKED(Script, eval_from_position, kEvalFromPositionOffset,
                       this->type() != TYPE_WASM)
 ACCESSORS(Script, shared_function_infos, FixedArray, kSharedFunctionInfosOffset)
@@ -38,7 +38,7 @@ ACCESSORS(Script, source_mapping_url, Object, kSourceMappingUrlOffset)
 ACCESSORS(Script, host_defined_options, FixedArray, kHostDefinedOptionsOffset)
 ACCESSORS_CHECKED(Script, wasm_compiled_module, Object,
                   kEvalFromSharedOrWrappedArgumentsOffset,
-                  this->type() == TYPE_WASM)
+                  this->type() == TYPE_WASM, Object)
 
 bool Script::is_wrapped() const {
   return eval_from_shared_or_wrapped_arguments()->IsFixedArray();

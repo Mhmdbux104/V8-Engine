@@ -3679,7 +3679,7 @@ void TranslatedState::InitializeJSObjectAt(
   {
     Handle<Object> properties = GetValueAndAdvance(frame, value_index);
     WRITE_FIELD(*object_storage, JSObject::kPropertiesOrHashOffset,
-                *properties);
+                *properties, Object);
     WRITE_BARRIER(isolate()->heap(), *object_storage,
                   JSObject::kPropertiesOrHashOffset, *properties);
   }
@@ -3707,11 +3707,11 @@ void TranslatedState::InitializeJSObjectAt(
       WRITE_DOUBLE_FIELD(*object_storage, offset, double_field_value);
     } else if (marker == kStoreMutableHeapNumber) {
       CHECK(field_value->IsMutableHeapNumber());
-      WRITE_FIELD(*object_storage, offset, *field_value);
+      WRITE_FIELD(*object_storage, offset, *field_value, Object);
       WRITE_BARRIER(isolate()->heap(), *object_storage, offset, *field_value);
     } else {
       CHECK_EQ(kStoreTagged, marker);
-      WRITE_FIELD(*object_storage, offset, *field_value);
+      WRITE_FIELD(*object_storage, offset, *field_value, Object);
       WRITE_BARRIER(isolate()->heap(), *object_storage, offset, *field_value);
     }
   }
@@ -3747,7 +3747,7 @@ void TranslatedState::InitializeObjectWithTaggedFieldsAt(
       CHECK(!field_value->IsMutableHeapNumber());
     }
 
-    WRITE_FIELD(*object_storage, offset, *field_value);
+    WRITE_FIELD(*object_storage, offset, *field_value, Object);
     WRITE_BARRIER(isolate()->heap(), *object_storage, offset, *field_value);
   }
 
