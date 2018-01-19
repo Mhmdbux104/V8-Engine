@@ -16,6 +16,24 @@
       "revId": "1d654f6d724b732ca557c266237bfef11dad45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d48877d_7dd7c187",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-19T00:31:56Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure but I suspect in V8 it\u0027s necessary for correctness and security.",
+      "parentUuid": "99359eab_691aff8b",
+      "revId": "1d654f6d724b732ca557c266237bfef11dad45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
