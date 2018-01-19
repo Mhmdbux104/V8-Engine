@@ -71,6 +71,8 @@ class TestCase(object):
     subtest.processor = processor
     subtest.procid += '.%s' % subtest_id
     subtest.keep_output = keep_output
+    if flags:
+      subtest.variant_flags = subtest.variant_flags + flags
     if variant is not None:
       assert self.variant is None
       subtest.variant = variant
