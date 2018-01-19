@@ -94,6 +94,30 @@
       "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dd174a7_cebebc3a",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-01-19T16:36:21Z",
+      "side": 1,
+      "message": "Yeah, I first tried to make it constexpr, then it complains conversion from int to pointer type violation with reinterpret_cast. Then I tried remove uint64_t{} and add \"lu\" to the end of the constant, it seems to work fine.",
+      "parentUuid": "27401629_35c27f88",
+      "range": {
+        "startLine": 430,
+        "startChar": 21,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
