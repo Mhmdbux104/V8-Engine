@@ -362,7 +362,7 @@ String* String::GetUnderlying() {
   STATIC_ASSERT(ConsString::kFirstOffset == SlicedString::kParentOffset);
   STATIC_ASSERT(ConsString::kFirstOffset == ThinString::kActualOffset);
   const int kUnderlyingOffset = SlicedString::kParentOffset;
-  return String::cast(READ_FIELD(this, kUnderlyingOffset));
+  return String::cast(READ_FIELD(this, kUnderlyingOffset, Object));
 }
 
 template <class Visitor>
@@ -488,30 +488,30 @@ int SeqOneByteString::SeqOneByteStringSize(InstanceType instance_type) {
 }
 
 String* SlicedString::parent() {
-  return String::cast(READ_FIELD(this, kParentOffset));
+  return String::cast(READ_FIELD(this, kParentOffset, Object));
 }
 
 void SlicedString::set_parent(String* parent, WriteBarrierMode mode) {
   DCHECK(parent->IsSeqString() || parent->IsExternalString());
-  WRITE_FIELD(this, kParentOffset, parent);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kParentOffset, parent, mode);
+  WRITE_FIELD(this, kParentOffset, parent, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kParentOffset, parent, mode, RawField);
 }
 
 SMI_ACCESSORS(SlicedString, offset, kOffsetOffset)
 
 String* ConsString::first() {
-  return String::cast(READ_FIELD(this, kFirstOffset));
+  return String::cast(READ_FIELD(this, kFirstOffset, Object));
 }
 
-Object* ConsString::unchecked_first() { return READ_FIELD(this, kFirstOffset); }
+Object* ConsString::unchecked_first() { return READ_FIELD(this, kFirstOffset, Object); }
 
 void ConsString::set_first(String* value, WriteBarrierMode mode) {
-  WRITE_FIELD(this, kFirstOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kFirstOffset, value, mode);
+  WRITE_FIELD(this, kFirstOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kFirstOffset, value, mode, RawField);
 }
 
 String* ConsString::second() {
-  return String::cast(READ_FIELD(this, kSecondOffset));
+  return String::cast(READ_FIELD(this, kSecondOffset, Object));
 }
 
 Object* ConsString::unchecked_second() {
@@ -519,14 +519,14 @@ Object* ConsString::unchecked_second() {
 }
 
 void ConsString::set_second(String* value, WriteBarrierMode mode) {
-  WRITE_FIELD(this, kSecondOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kSecondOffset, value, mode);
+  WRITE_FIELD(this, kSecondOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kSecondOffset, value, mode, RawField);
 }
 
 ACCESSORS(ThinString, actual, String, kActualOffset);
 
 HeapObject* ThinString::unchecked_actual() const {
-  return reinterpret_cast<HeapObject*>(READ_FIELD(this, kActualOffset));
+  return reinterpret_cast<HeapObject*>(READ_FIELD(this, kActualOffset, Object));
 }
 
 bool ExternalString::is_short() {

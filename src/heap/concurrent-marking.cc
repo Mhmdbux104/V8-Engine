@@ -99,6 +99,28 @@ class ConcurrentMarkingVisitor final
     }
   }
 
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
+    for (MaybeObject** slot = start; slot < end; slot++) {
+      MaybeObject* object = base::AsAtomicPointer::Relaxed_Load(slot);
+      HeapObject* heap_object;
+      if (object->IsStrongHeapObject(&heap_object)) {
+        MarkObject(heap_object);
+        MarkCompactCollector::RecordSlot(host, reinterpret_cast<Object**>(slot), heap_object);
+      } else if (object->IsWeakHeapObject(&heap_object)) {
+        if (marking_state_.IsBlackOrGrey(heap_object)) {
+          // Weak references with live values are directly processed here to
+          // reduce the processing time of weak cells during the main GC
+          // pause.
+          MarkCompactCollector::RecordSlot(host, reinterpret_cast<Object**>(slot), heap_object);
+        } else {
+          // If we do not know about liveness of the value, we have to process
+          // the reference when we know the liveness of the whole transitive closure.
+          weak_objects_->weak_references.Push(task_id_, std::make_pair(host, slot));
+        }
+      }
+    }
+  }
+
   void VisitPointersInSnapshot(HeapObject* host, const SlotSnapshot& snapshot) {
     for (int i = 0; i < snapshot.number_of_slots(); i++) {
       Object** slot = snapshot.slot(i);
@@ -336,6 +358,17 @@ class ConcurrentMarkingVisitor final
             base::Relaxed_Load(reinterpret_cast<const base::AtomicWord*>(p)));
         slot_snapshot_->add(p, object);
       }
+    }
+
+    void VisitPointers(HeapObject* host, MaybeObject** start,
+                       MaybeObject** end) override {
+      // FIXME: is this ever called?
+      UNREACHABLE();
+      // for (Object** p = start; p < end; p++) {
+      //   Object* object = reinterpret_cast<Object*>(
+      //       base::Relaxed_Load(reinterpret_cast<const base::AtomicWord*>(p)));
+      //   slot_snapshot_->add(p, object);
+      // }
     }
 
    private:

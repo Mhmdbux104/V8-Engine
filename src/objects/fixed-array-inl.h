@@ -101,7 +101,7 @@ void FixedArray::set(int index, Object* value, WriteBarrierMode mode) {
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kPointerSize;
   RELAXED_WRITE_FIELD(this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode, RawField);
 }
 
 void FixedArray::NoWriteBarrierSet(FixedArray* array, int index,
