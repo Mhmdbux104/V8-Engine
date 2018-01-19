@@ -34,6 +34,24 @@
       "revId": "1d654f6d724b732ca557c266237bfef11dad45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b85acab_ed5b398d",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-19T07:23:51Z",
+      "side": 1,
+      "message": "It is necessary for correctness.",
+      "parentUuid": "5d48877d_7dd7c187",
+      "revId": "1d654f6d724b732ca557c266237bfef11dad45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
