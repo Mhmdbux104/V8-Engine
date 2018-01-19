@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "417deeba_6fea67d6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-19T12:31:02Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s keep the name consistent across different functions (others have `if_may_have_side_effects`).",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ae6ccf_62a42fce",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-19T12:31:02Z",
+      "side": 1,
+      "message": "Not related to this CL, but IMHO we should really have NativeTrueConstant/NativeFalseConstant helpers in CSA (names TBD).",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62114ca0_aa1ec6e1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-19T12:31:02Z",
+      "side": 1,
+      "message": "Can we also refactor this callsite of GotoIfException?",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
