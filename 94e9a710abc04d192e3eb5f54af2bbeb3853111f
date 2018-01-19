@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "63cfd59c_fcf75005",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "This should catch also the empty initial_entries:\n\n  GotoIf(WordEqual(at_least_space_for, IntPtrConstant(0)), \u0026exit);",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51ae6ccf_62a42fce",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -36,6 +53,91 @@
     },
     {
       "key": {
+        "uuid": "16823422_63ffe055",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "Can you assert here that: \n - HasInitialCollectionPrototype(variant, native_context, collection)\n - initial_entries has not changed map since we called in here (see {original_map..} debug test suggestion in AddConstructorEntriesFromFastJSArray)",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcc2223_a5406a8c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "HasInitialCollectionPrototype only enforces the proper prototype, but not that there has been an \"add\" function on the instance itself. Can you add a check that the GetAddFunction yields the same as the default variant\u0027s map?\n\n  CSA_ASSERT(this, WordEqual(GetAddFunction(variant, native_context, collection), add_func));",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8034dfb2_fcd7c5a0",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "Could you move the {length} and {add_func} loading below the asserts? Feels \"safer\" that way :)",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e34d0d0_76d9c967",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "Can you do an additional debug check here, that the map of the {collection} and the {fast_js_array} did not change during iteration:\n\n  #if DEBUG\n    TNode\u003cMap\u003e original_collection_map \u003d LoadMap(collection);\n    TNode\u003cMap\u003e original_fast_js_array_map \u003d LoadMap(fast_js_array);\n  #endif\n\nthen after BIND(\u0026exit):\n\n  #if DEBUG\n    CSA_ASSERT(this, WordEqual(original_collection_map, LoadMap(collection)));\n    CSA_ASSERT(this, WordEqual(original_fast_js_array_map, LoadMap(fast_js_array)));\n  #endif",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19addc6_5c66c789",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "... fast path\n            ^",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62114ca0_aa1ec6e1",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -47,6 +149,23 @@
       "writtenOn": "2018-01-19T12:31:02Z",
       "side": 1,
       "message": "Can we also refactor this callsite of GotoIfException?",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1065835d_f53f66b8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-19T13:06:08Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(var_exception);",
       "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
