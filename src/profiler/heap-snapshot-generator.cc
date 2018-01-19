@@ -808,6 +808,21 @@ class IndexedReferencesExtractor : public ObjectVisitor {
                                      index * kPointerSize);
     }
   }
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
+    // for (Object** p = start; p < end; p++) {
+    //   int index = static_cast<int>(p - HeapObject::RawField(parent_obj_, 0));
+    //   ++next_index_;
+    //   // |p| could be outside of the object, e.g., while visiting RelocInfo of
+    //   // code objects.
+    //   if (p >= parent_start_ && p < parent_end_ && generator_->marks_[index]) {
+    //     generator_->marks_[index] = false;
+    //     continue;
+    //   }
+    //   generator_->SetHiddenReference(parent_obj_, parent_, next_index_, *p,
+    //                                  index * kPointerSize);
+    // }
+  }
 
  private:
   V8HeapExplorer* generator_;

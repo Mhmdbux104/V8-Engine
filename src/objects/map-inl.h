@@ -522,12 +522,12 @@ bool Map::IsJSDataViewMap() const {
   return instance_type() == JS_DATA_VIEW_TYPE;
 }
 
-Object* Map::prototype() const { return READ_FIELD(this, kPrototypeOffset); }
+Object* Map::prototype() const { return READ_FIELD(this, kPrototypeOffset, Object); }
 
 void Map::set_prototype(Object* value, WriteBarrierMode mode) {
   DCHECK(value->IsNull(GetIsolate()) || value->IsJSReceiver());
-  WRITE_FIELD(this, kPrototypeOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kPrototypeOffset, value, mode);
+  WRITE_FIELD(this, kPrototypeOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kPrototypeOffset, value, mode, RawField);
 }
 
 LayoutDescriptor* Map::layout_descriptor_gc_safe() const {
@@ -638,14 +638,14 @@ Map* Map::ElementsTransitionMap() {
 
 Object* Map::prototype_info() const {
   DCHECK(is_prototype_map());
-  return READ_FIELD(this, Map::kTransitionsOrPrototypeInfoOffset);
+  return READ_FIELD(this, Map::kTransitionsOrPrototypeInfoOffset, Object);
 }
 
 void Map::set_prototype_info(Object* value, WriteBarrierMode mode) {
   DCHECK(is_prototype_map());
-  WRITE_FIELD(this, Map::kTransitionsOrPrototypeInfoOffset, value);
+  WRITE_FIELD(this, Map::kTransitionsOrPrototypeInfoOffset, value, Object);
   CONDITIONAL_WRITE_BARRIER(
-      GetHeap(), this, Map::kTransitionsOrPrototypeInfoOffset, value, mode);
+      GetHeap(), this, Map::kTransitionsOrPrototypeInfoOffset, value, mode, RawField);
 }
 
 void Map::SetBackPointer(Object* value, WriteBarrierMode mode) {
