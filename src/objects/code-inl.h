@@ -163,12 +163,12 @@ CODE_ACCESSORS(trap_handler_index, Smi, kTrapHandlerIndex)
 #undef CODE_ACCESSORS
 
 void Code::WipeOutHeader() {
-  WRITE_FIELD(this, kRelocationInfoOffset, nullptr);
-  WRITE_FIELD(this, kHandlerTableOffset, nullptr);
-  WRITE_FIELD(this, kDeoptimizationDataOffset, nullptr);
-  WRITE_FIELD(this, kSourcePositionTableOffset, nullptr);
-  WRITE_FIELD(this, kProtectedInstructionsOffset, nullptr);
-  WRITE_FIELD(this, kCodeDataContainerOffset, nullptr);
+  WRITE_FIELD(this, kRelocationInfoOffset, nullptr, Object);
+  WRITE_FIELD(this, kHandlerTableOffset, nullptr, Object);
+  WRITE_FIELD(this, kDeoptimizationDataOffset, nullptr, Object);
+  WRITE_FIELD(this, kSourcePositionTableOffset, nullptr, Object);
+  WRITE_FIELD(this, kProtectedInstructionsOffset, nullptr, Object);
+  WRITE_FIELD(this, kCodeDataContainerOffset, nullptr, Object);
 }
 
 void Code::clear_padding() {
@@ -258,7 +258,7 @@ int Code::SizeIncludingMetadata() const {
 }
 
 ByteArray* Code::unchecked_relocation_info() const {
-  return reinterpret_cast<ByteArray*>(READ_FIELD(this, kRelocationInfoOffset));
+  return reinterpret_cast<ByteArray*>(READ_FIELD(this, kRelocationInfoOffset, Object));
 }
 
 byte* Code::relocation_start() const {

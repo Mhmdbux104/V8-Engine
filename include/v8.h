@@ -144,8 +144,10 @@ class DeferredHandles;
 class Heap;
 class HeapObject;
 class Isolate;
+class MaybeObject;
 class Object;
 struct StreamedSource;
+class WeakHeapObject;
 template<typename T> class CustomArguments;
 class PropertyCallbackArguments;
 class FunctionCallbackArguments;
@@ -8761,8 +8763,12 @@ const int kApiInt64Size = sizeof(int64_t);  // NOLINT
 
 // Tag information for HeapObject.
 const int kHeapObjectTag = 1;
+const int kWeakHeapObjectTag = 3;
 const int kHeapObjectTagSize = 2;
 const intptr_t kHeapObjectTagMask = (1 << kHeapObjectTagSize) - 1;
+
+const int kWeakHeapObjectBit = 1 << 1;
+const intptr_t kClearedWeakHeapObject = 3;
 
 // Tag information for Smi.
 const int kSmiTag = 0;
@@ -8903,6 +8909,19 @@ class Internals {
   V8_INLINE static bool HasHeapObjectTag(const internal::Object* value) {
     return ((reinterpret_cast<intptr_t>(value) & kHeapObjectTagMask) ==
             kHeapObjectTag);
+  }
+
+  V8_INLINE static bool HasWeakHeapObjectTag(const internal::MaybeObject* value) {
+    return ((reinterpret_cast<intptr_t>(value) & kHeapObjectTagMask) ==
+            kWeakHeapObjectTag);
+  }
+
+  V8_INLINE static internal::HeapObject* RemoveWeakHeapObjectBit(internal::MaybeObject* value) {
+    return reinterpret_cast<HeapObject*>(reinterpret_cast<intptr_t>(value) & ~kWeakHeapObjectBit);
+  }
+
+  V8_INLINE static internal::WeakHeapObject* AddWeakHeapObjectBit(internal::HeapObject* value) {
+    return reinterpret_cast<WeakHeapObject*>(reinterpret_cast<intptr_t>(value) | kWeakHeapObjectBit);
   }
 
   V8_INLINE static int SmiValue(const internal::Object* value) {
