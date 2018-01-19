@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8262e0fc_6e1ab1f2",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-19T00:42:02Z",
+      "side": 1,
+      "message": "This represents a lot of duplicated code. Could you move most of this into a helper function, something like VisitRR defined at the top of this file?",
+      "range": {
+        "startLine": 1895,
+        "startChar": 0,
+        "endLine": 1895,
+        "endChar": 61
+      },
+      "revId": "78e1362a48a1ee69a8a645f8adf05f5a84eef0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
