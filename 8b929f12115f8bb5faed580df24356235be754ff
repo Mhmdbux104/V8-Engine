@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7559afed_d9ae791a",
+        "filename": "src/wasm/compilation-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-19T15:24:25Z",
+      "side": 1,
+      "message": "It looks like it would be much simpler (and potentially faster, depending on the number of jobs) to first copying all jobs to an std::vector, and then abort them all. We would also not need the aborted_ flag then.",
+      "revId": "8b929f12115f8bb5faed580df24356235be754ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db880cf_11d672d2",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-19T15:24:25Z",
+      "side": 1,
+      "message": "Does this mean than AbortAllJobs must always we called first, or is it ok to also call this without aborting first? A short comment about this would help.",
+      "revId": "8b929f12115f8bb5faed580df24356235be754ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
