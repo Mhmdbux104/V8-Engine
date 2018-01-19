@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "82039e8c_5421afc2",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8818,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-19T15:27:19Z",
+      "side": 1,
+      "message": "You may want to refactor the heap call and pull out non-heap activity from there like flushing optimizing compiler.",
+      "range": {
+        "startLine": 8818,
+        "startChar": 13,
+        "endLine": 8818,
+        "endChar": 24
+      },
+      "revId": "8b929f12115f8bb5faed580df24356235be754ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7559afed_d9ae791a",
         "filename": "src/wasm/compilation-manager.cc",
         "patchSetId": 4
