@@ -259,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "dede3b61_212dca4d",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-19T09:51:24Z",
+      "side": 1,
+      "message": "Yes. Okay, though I can\u0027t find it in the TODO list.",
+      "parentUuid": "c76f434e_7d7f9762",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7310f2b0_c535d05f",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
@@ -373,6 +391,24 @@
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff7f71b4_2e2c584b",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-19T09:51:24Z",
+      "side": 1,
+      "message": "\u003e\u003e Please add tests involving private field accesses on proxies (ensuring\n\u003e\u003ethat we never pass the private symbol to a trap).\n\n\u003e Added todo  for now.\n\nThis is so important that I really want to have tests of it in this initial CL.",
+      "parentUuid": "a67480bc_bdeb78b3",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

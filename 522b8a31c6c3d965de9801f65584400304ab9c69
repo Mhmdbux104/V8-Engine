@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caaf1bfc_5a0a9e59",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-19T09:51:24Z",
+      "side": 1,
+      "message": "Please also add an #a getter to B and check that it returns 2 on b.",
+      "revId": "522b8a31c6c3d965de9801f65584400304ab9c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e05948d_f83de995",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-19T09:51:24Z",
+      "side": 1,
+      "message": "The interesting stuff is still missing: something like a.getA.call(b), which, IIUC, must throw.",
+      "revId": "522b8a31c6c3d965de9801f65584400304ab9c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a300948_1be125df",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-19T09:51:24Z",
+      "side": 1,
+      "message": "Yesterday you mentioned that a class can use private names declared in an inner class. Please add tests for that.",
+      "revId": "522b8a31c6c3d965de9801f65584400304ab9c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
