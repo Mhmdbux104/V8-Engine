@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a24bdd2b_986c91b0",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-01-19T10:27:30Z",
+      "side": 1,
+      "message": "You are right. I corrected it.",
+      "parentUuid": "5e01e2bd_7e5ae819",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 11
+      },
+      "revId": "32a6c55dfdcbe82e4d6f819a72ccaf9e30c50f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86e06b95_492bcf7f",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-18T20:22:45Z",
       "side": 1,
       "message": "Not sure what\u0027s happening here. Is this skipping simd for x64 and ia32?",
+      "range": {
+        "startLine": 365,
+        "startChar": 19,
+        "endLine": 365,
+        "endChar": 31
+      },
+      "revId": "32a6c55dfdcbe82e4d6f819a72ccaf9e30c50f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51bc068_adaca60e",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-01-19T10:27:30Z",
+      "side": 1,
+      "message": "I added comment to clarify things.",
+      "parentUuid": "86e06b95_492bcf7f",
       "range": {
         "startLine": 365,
         "startChar": 19,
