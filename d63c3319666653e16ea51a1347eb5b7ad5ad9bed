@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d95f2cb6_bae06fd6",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-19T14:52:17Z",
+      "side": 1,
+      "message": "The hack above is not necessary if you change lines 207-210 to\n\n  if options.stress_marking and max_marking:\n\nand lines 214-217 to\n\n  if options.stress_scavenge and max_new_space:",
+      "revId": "d63c3319666653e16ea51a1347eb5b7ad5ad9bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc8f2fd_6cb92f48",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-19T14:52:17Z",
+      "side": 1,
+      "message": "Initialize this to 0 since it can happen that neither marking limit nor space size reached and then we don\u0027t need to run it as normal V8 testing running is already running it.",
+      "range": {
+        "startLine": 205,
+        "startChar": 25,
+        "endLine": 205,
+        "endChar": 26
+      },
+      "revId": "d63c3319666653e16ea51a1347eb5b7ad5ad9bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e7162b_dfab81aa",
+        "filename": "tools/testrunner/gc_fuzzer.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-19T14:52:17Z",
+      "side": 1,
+      "message": "Why are these max/mins needed? Please add a comment.",
+      "revId": "d63c3319666653e16ea51a1347eb5b7ad5ad9bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
