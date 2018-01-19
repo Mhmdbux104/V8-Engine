@@ -14,8 +14,16 @@ namespace internal {
 
 void IncrementalMarking::RecordWrite(HeapObject* obj, Object** slot,
                                      Object* value) {
-  if (IsMarking() && value->IsHeapObject()) {
-    RecordWriteSlow(obj, slot, value);
+  RecordWrite(obj, reinterpret_cast<MaybeObject**>(slot), value);
+}
+
+void IncrementalMarking::RecordWrite(HeapObject* obj, MaybeObject** slot,
+                                     MaybeObject* value) {
+  // When writing a weak reference, treat it as strong for the purposes of the
+  // marking barrier.
+  HeapObject* heap_object;
+  if (IsMarking() && value->IsStrongOrWeakHeapObject(&heap_object)) {
+    RecordWriteSlow(obj, reinterpret_cast<Object**>(slot), heap_object);
   }
 }
 

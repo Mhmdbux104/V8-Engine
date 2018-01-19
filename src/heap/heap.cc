@@ -1398,6 +1398,9 @@ class StringTableVerifier : public ObjectVisitor {
       }
     }
   }
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
+  }
 };
 
 
@@ -3841,7 +3844,7 @@ AllocationResult Heap::CopyFeedbackVector(FeedbackVector* src) {
 
   // Slow case: Just copy the content one-by-one.
   result->set_shared_function_info(src->shared_function_info());
-  result->set_optimized_code_cell(src->optimized_code_cell());
+  result->set_optimized_code_weak_or_smi(src->optimized_code_weak_or_smi());
   result->set_invocation_count(src->invocation_count());
   result->set_profiler_ticks(src->profiler_ticks());
   result->set_deopt_count(src->deopt_count());
@@ -3986,7 +3989,7 @@ AllocationResult Heap::AllocateFeedbackVector(SharedFunctionInfo* shared,
   result->set_map_after_allocation(feedback_vector_map(), SKIP_WRITE_BARRIER);
   FeedbackVector* vector = FeedbackVector::cast(result);
   vector->set_shared_function_info(shared);
-  vector->set_optimized_code_cell(Smi::FromEnum(
+  vector->set_optimized_code_weak_or_smi(Smi::FromEnum(
       FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
                                : OptimizationMarker::kNone));
   vector->set_length(length);
@@ -4253,7 +4256,13 @@ class SlotCollectingVisitor final : public ObjectVisitor {
  public:
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
     for (Object** p = start; p < end; p++) {
+      DCHECK(!Internals::HasWeakHeapObjectTag(*p));
       slots_.push_back(p);
+    }
+  }
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    for (MaybeObject** p = start; p < end; p++) {
+      slots_.push_back(reinterpret_cast<Object**>(p));
     }
   }
 
@@ -4747,10 +4756,16 @@ class SlotVerifyingVisitor : public ObjectVisitor {
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
     for (Object** slot = start; slot < end; slot++) {
+      DCHECK(!Internals::HasWeakHeapObjectTag(*slot));
       if (ShouldHaveBeenRecorded(host, *slot)) {
         CHECK_GT(untyped_->count(reinterpret_cast<Address>(slot)), 0);
       }
     }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    // FIXME: implement
+    //UNREACHABLE();
   }
 
   void VisitCodeTarget(Code* host, RelocInfo* rinfo) override {
@@ -6201,11 +6216,15 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 
     void VisitPointers(HeapObject* host, Object** start,
                        Object** end) override {
+      MarkPointers(reinterpret_cast<MaybeObject**>(start), reinterpret_cast<MaybeObject**>(end));
+    }
+
+    void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
       MarkPointers(start, end);
     }
 
     void VisitRootPointers(Root root, Object** start, Object** end) override {
-      MarkPointers(start, end);
+      MarkPointers(reinterpret_cast<MaybeObject**>(start), reinterpret_cast<MaybeObject**>(end));
     }
 
     void TransitiveClosure() {
@@ -6217,12 +6236,14 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
     }
 
    private:
-    void MarkPointers(Object** start, Object** end) {
-      for (Object** p = start; p < end; p++) {
-        if (!(*p)->IsHeapObject()) continue;
-        HeapObject* obj = HeapObject::cast(*p);
-        if (filter_->MarkAsReachable(obj)) {
-          marking_stack_.push_back(obj);
+    void MarkPointers(MaybeObject** start, MaybeObject** end) {
+      // Treat weak references as strong.
+      for (MaybeObject** p = start; p < end; p++) {
+        HeapObject* heap_object;
+        if ((*p)->IsStrongOrWeakHeapObject(&heap_object)) {
+          if (filter_->MarkAsReachable(heap_object)) {
+            marking_stack_.push_back(heap_object);
+          }
         }
       }
     }
@@ -6534,6 +6555,13 @@ void VerifyPointersVisitor::VisitPointers(HeapObject* host, Object** start,
   VerifyPointers(start, end);
 }
 
+void VerifyPointersVisitor::VisitPointers(HeapObject* host, MaybeObject** start,
+                                          MaybeObject** end) {
+  // FIXME: implement
+  //UNREACHABLE();
+  //VerifyPointers(start, end);
+}
+
 void VerifyPointersVisitor::VisitRootPointers(Root root, Object** start,
                                               Object** end) {
   VerifyPointers(start, end);
@@ -6545,6 +6573,10 @@ void VerifyPointersVisitor::VerifyPointers(Object** start, Object** end) {
       HeapObject* object = HeapObject::cast(*current);
       CHECK(object->GetIsolate()->heap()->Contains(object));
       CHECK(object->map()->IsMap());
+    // } else if ((*current)->IsWeakHeapObject()) {
+    //   HeapObject* object = WeakHeapObject::ToHeapObject(*current);
+    //   CHECK(object->GetIsolate()->heap()->Contains(object));
+    //   CHECK(object->map()->IsMap());
     } else {
       CHECK((*current)->IsSmi());
     }
