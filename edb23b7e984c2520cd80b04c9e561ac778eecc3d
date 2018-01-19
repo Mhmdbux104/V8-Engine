@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c621457f_9c7212e2",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-01-19T19:05:34Z",
+      "side": 1,
+      "message": "Nice.",
+      "revId": "edb23b7e984c2520cd80b04c9e561ac778eecc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
