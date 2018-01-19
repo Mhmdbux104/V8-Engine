@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2b2ad77_fd380661",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-19T13:41:18Z",
+      "side": 1,
+      "message": "This can be just one unsigned check:\nCHECK_LE(static_cast\u003cunsigned\u003e(number), static_cast\u003cunsigned\u003e(kMaxNumberOfDescriptors));",
+      "revId": "754713203da3c52ceaff2577b2cbb8fb7e2093ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116c4c28_4c8fa550",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-19T13:41:18Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "754713203da3c52ceaff2577b2cbb8fb7e2093ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81fef01_3389fed6",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-19T13:41:18Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "754713203da3c52ceaff2577b2cbb8fb7e2093ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92364567_b4b6b481",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-19T13:41:18Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "754713203da3c52ceaff2577b2cbb8fb7e2093ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
