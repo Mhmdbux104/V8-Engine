@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99359eab_691aff8b",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2018-01-19T00:21:03Z",
+      "side": 1,
+      "message": "Is the alignment a nice-to-have or is it necessary for correctness? That is, can/should we try to allocate size bytes and ignore alignment in the OOM case?",
+      "revId": "1d654f6d724b732ca557c266237bfef11dad45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
