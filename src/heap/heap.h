@@ -94,6 +94,7 @@ using v8::MemoryPressureLevel;
   V(Oddball, termination_exception, TerminationException)                      \
   V(Oddball, optimized_out, OptimizedOut)                                      \
   V(Oddball, stale_register, StaleRegister)                                    \
+  V(Oddball, cleared_weak_reference, ClearedWeakReference)                     \
   /* Context maps */                                                           \
   V(Map, native_context_map, NativeContextMap)                                 \
   V(Map, module_context_map, ModuleContextMap)                                 \
@@ -1176,6 +1177,7 @@ class Heap {
   // ===========================================================================
 
   // Write barrier support for object[offset] = o;
+  inline void RecordWrite(Object* object, MaybeObject** slot, MaybeObject* value);
   inline void RecordWrite(Object* object, Object** slot, Object* value);
   inline void RecordWriteIntoCode(Code* host, RelocInfo* rinfo, Object* target);
   void RecordWriteIntoCodeSlow(Code* host, RelocInfo* rinfo, Object* target);
@@ -1293,9 +1295,9 @@ class Heap {
   // ===========================================================================
 
   // Returns whether the object resides in new space.
-  inline bool InNewSpace(Object* object);
-  inline bool InFromSpace(Object* object);
-  inline bool InToSpace(Object* object);
+  inline bool InNewSpace(MaybeObject* object);
+  inline bool InFromSpace(MaybeObject* object);
+  inline bool InToSpace(MaybeObject* object);
 
   // Returns whether the object resides in old space.
   inline bool InOldSpace(Object* object);
@@ -2687,6 +2689,7 @@ class CodePageMemoryModificationScope {
 class VerifyPointersVisitor : public ObjectVisitor, public RootVisitor {
  public:
   void VisitPointers(HeapObject* host, Object** start, Object** end) override;
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override;
   void VisitRootPointers(Root root, Object** start, Object** end) override;
 
  private:

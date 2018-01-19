@@ -906,6 +906,10 @@ Object** HeapObject::RawField(HeapObject* obj, int byte_offset) {
   return reinterpret_cast<Object**>(FIELD_ADDR(obj, byte_offset));
 }
 
+MaybeObject** HeapObject::RawMaybeWeakField(HeapObject* obj, int byte_offset) {
+  return reinterpret_cast<MaybeObject**>(FIELD_ADDR(obj, byte_offset));
+}
+
 int Smi::ToInt(const Object* object) { return Smi::cast(object)->value(); }
 
 MapWord MapWord::FromMap(const Map* map) {
@@ -933,11 +937,11 @@ HeapObject* MapWord::ToForwardingAddress() {
 
 #ifdef VERIFY_HEAP
 void HeapObject::VerifyObjectField(int offset) {
-  VerifyPointer(READ_FIELD(this, offset));
+  VerifyPointer(READ_FIELD(this, offset, Object));
 }
 
 void HeapObject::VerifySmiField(int offset) {
-  CHECK(READ_FIELD(this, offset)->IsSmi());
+  CHECK(READ_FIELD(this, offset, Object)->IsSmi());
 }
 #endif
 
@@ -970,7 +974,7 @@ void HeapObject::set_map(Map* value) {
   if (value != nullptr) {
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -989,7 +993,7 @@ void HeapObject::synchronized_set_map(Map* value) {
   if (value != nullptr) {
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -1010,7 +1014,7 @@ void HeapObject::set_map_after_allocation(Map* value, WriteBarrierMode mode) {
     DCHECK_NOT_NULL(value);
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -1073,7 +1077,7 @@ int HeapNumber::get_sign() {
 ACCESSORS(JSReceiver, raw_properties_or_hash, Object, kPropertiesOrHashOffset)
 
 FixedArrayBase* JSObject::elements() const {
-  Object* array = READ_FIELD(this, kElementsOffset);
+  Object* array = READ_FIELD(this, kElementsOffset, Object);
   return static_cast<FixedArrayBase*>(array);
 }
 
@@ -1322,14 +1326,14 @@ void JSObject::SetMapAndElements(Handle<JSObject> object,
 
 
 void JSObject::set_elements(FixedArrayBase* value, WriteBarrierMode mode) {
-  WRITE_FIELD(this, kElementsOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kElementsOffset, value, mode);
+  WRITE_FIELD(this, kElementsOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kElementsOffset, value, mode, RawField);
 }
 
 
 void JSObject::initialize_elements() {
   FixedArrayBase* elements = map()->GetInitialElements();
-  WRITE_FIELD(this, kElementsOffset, elements);
+  WRITE_FIELD(this, kElementsOffset, elements, Object);
 }
 
 
@@ -1357,10 +1361,10 @@ ACCESSORS(Oddball, to_string, String, kToStringOffset)
 ACCESSORS(Oddball, to_number, Object, kToNumberOffset)
 ACCESSORS(Oddball, type_of, String, kTypeOfOffset)
 
-byte Oddball::kind() const { return Smi::ToInt(READ_FIELD(this, kKindOffset)); }
+byte Oddball::kind() const { return Smi::ToInt(READ_FIELD(this, kKindOffset, Object)); }
 
 void Oddball::set_kind(byte value) {
-  WRITE_FIELD(this, kKindOffset, Smi::FromInt(value));
+  WRITE_FIELD(this, kKindOffset, Smi::FromInt(value), Object);
 }
 
 
@@ -1386,7 +1390,7 @@ void PropertyCell::set_property_details(PropertyDetails details) {
 }
 
 
-Object* WeakCell::value() const { return READ_FIELD(this, kValueOffset); }
+Object* WeakCell::value() const { return READ_FIELD(this, kValueOffset, Object); }
 
 
 void WeakCell::clear() {
@@ -1394,12 +1398,12 @@ void WeakCell::clear() {
   // initializing the root empty weak cell.
   DCHECK(GetHeap()->gc_state() == Heap::MARK_COMPACT ||
          this == GetHeap()->empty_weak_cell());
-  WRITE_FIELD(this, kValueOffset, Smi::kZero);
+  WRITE_FIELD(this, kValueOffset, Smi::kZero, Object);
 }
 
 
 void WeakCell::initialize(HeapObject* val) {
-  WRITE_FIELD(this, kValueOffset, val);
+  WRITE_FIELD(this, kValueOffset, val, Object);
   // We just have to execute the generational barrier here because we never
   // mark through a weak cell and collect evacuation candidates when we process
   // all weak cells.
@@ -1408,7 +1412,7 @@ void WeakCell::initialize(HeapObject* val) {
       heap->incremental_marking()->marking_state()->IsBlack(this)
           ? UPDATE_WRITE_BARRIER
           : UPDATE_WEAK_WRITE_BARRIER;
-  CONDITIONAL_WRITE_BARRIER(heap, this, kValueOffset, val, mode);
+  CONDITIONAL_WRITE_BARRIER(heap, this, kValueOffset, val, mode, RawField);
 }
 
 bool WeakCell::cleared() const { return value() == Smi::kZero; }
@@ -1460,7 +1464,7 @@ Object* JSObject::GetEmbedderField(int index) {
   // Internal objects do follow immediately after the header, whereas in-object
   // properties are at the end of the object. Therefore there is no need
   // to adjust the index here.
-  return READ_FIELD(this, GetHeaderSize() + (kPointerSize * index));
+  return READ_FIELD(this, GetHeaderSize() + (kPointerSize * index), Object);
 }
 
 void JSObject::SetEmbedderField(int index, Object* value) {
@@ -1469,7 +1473,7 @@ void JSObject::SetEmbedderField(int index, Object* value) {
   // properties are at the end of the object. Therefore there is no need
   // to adjust the index here.
   int offset = GetHeaderSize() + (kPointerSize * index);
-  WRITE_FIELD(this, offset, value);
+  WRITE_FIELD(this, offset, value, Object);
   WRITE_BARRIER(GetHeap(), this, offset, value);
 }
 
@@ -1479,7 +1483,7 @@ void JSObject::SetEmbedderField(int index, Smi* value) {
   // properties are at the end of the object. Therefore there is no need
   // to adjust the index here.
   int offset = GetHeaderSize() + (kPointerSize * index);
-  WRITE_FIELD(this, offset, value);
+  WRITE_FIELD(this, offset, value, Object);
 }
 
 
@@ -1494,7 +1498,7 @@ bool JSObject::IsUnboxedDoubleField(FieldIndex index) {
 Object* JSObject::RawFastPropertyAt(FieldIndex index) {
   DCHECK(!IsUnboxedDoubleField(index));
   if (index.is_inobject()) {
-    return READ_FIELD(this, index.offset());
+    return READ_FIELD(this, index.offset(), Object);
   } else {
     return property_array()->get(index.outobject_array_index());
   }
@@ -1514,7 +1518,7 @@ uint64_t JSObject::RawFastDoublePropertyAsBitsAt(FieldIndex index) {
 void JSObject::RawFastPropertyAtPut(FieldIndex index, Object* value) {
   if (index.is_inobject()) {
     int offset = index.offset();
-    WRITE_FIELD(this, offset, value);
+    WRITE_FIELD(this, offset, value, Object);
     WRITE_BARRIER(GetHeap(), this, offset, value);
   } else {
     property_array()->set(index.outobject_array_index(), value);
@@ -1582,7 +1586,7 @@ int JSObject::GetInObjectPropertyOffset(int index) {
 
 Object* JSObject::InObjectPropertyAt(int index) {
   int offset = GetInObjectPropertyOffset(index);
-  return READ_FIELD(this, offset);
+  return READ_FIELD(this, offset, Object);
 }
 
 
@@ -1591,8 +1595,8 @@ Object* JSObject::InObjectPropertyAtPut(int index,
                                         WriteBarrierMode mode) {
   // Adjust for the number of properties stored in the object.
   int offset = GetInObjectPropertyOffset(index);
-  WRITE_FIELD(this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
+  WRITE_FIELD(this, offset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode, RawField);
   return value;
 }
 
@@ -1611,12 +1615,12 @@ void JSObject::InitializeBody(Map* map, int start_offset,
         size - (map->UnusedPropertyFields() * kPointerSize);
     DCHECK_LE(kHeaderSize, end_of_pre_allocated_offset);
     while (offset < end_of_pre_allocated_offset) {
-      WRITE_FIELD(this, offset, pre_allocated_value);
+      WRITE_FIELD(this, offset, pre_allocated_value, Object);
       offset += kPointerSize;
     }
   }
   while (offset < size) {
-    WRITE_FIELD(this, offset, filler_value);
+    WRITE_FIELD(this, offset, filler_value, Object);
     offset += kPointerSize;
   }
 }
@@ -1624,7 +1628,7 @@ void JSObject::InitializeBody(Map* map, int start_offset,
 void Struct::InitializeBody(int object_size) {
   Object* value = GetHeap()->undefined_value();
   for (int offset = kHeaderSize; offset < object_size; offset += kPointerSize) {
-    WRITE_FIELD(this, offset, value);
+    WRITE_FIELD(this, offset, value, Object);
   }
 }
 
@@ -1753,7 +1757,7 @@ void PropertyArray::set(int index, Object* value, WriteBarrierMode mode) {
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kPointerSize;
   RELAXED_WRITE_FIELD(this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode, RawField);
 }
 
 Object** PropertyArray::data_start() {
@@ -2110,7 +2114,7 @@ DEFINE_DEOPT_ENTRY_ACCESSORS(TranslationIndex, Smi)
 DEFINE_DEOPT_ENTRY_ACCESSORS(Pc, Smi)
 
 int PropertyArray::length() const {
-  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset);
+  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset, Object);
   int value = Smi::ToInt(value_obj);
   return LengthField::decode(value);
 }
@@ -2118,7 +2122,7 @@ int PropertyArray::length() const {
 void PropertyArray::initialize_length(int len) {
   SLOW_DCHECK(len >= 0);
   SLOW_DCHECK(len < LengthField::kMax);
-  WRITE_FIELD(this, kLengthAndHashOffset, Smi::FromInt(len));
+  WRITE_FIELD(this, kLengthAndHashOffset, Smi::FromInt(len), Object);
 }
 
 int PropertyArray::synchronized_length() const {
@@ -2128,16 +2132,16 @@ int PropertyArray::synchronized_length() const {
 }
 
 int PropertyArray::Hash() const {
-  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset);
+  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset, Object);
   int value = Smi::ToInt(value_obj);
   return HashField::decode(value);
 }
 
 void PropertyArray::SetHash(int hash) {
-  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset);
+  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset, Object);
   int value = Smi::ToInt(value_obj);
   value = HashField::update(value, hash);
-  WRITE_FIELD(this, kLengthAndHashOffset, Smi::FromInt(value));
+  WRITE_FIELD(this, kLengthAndHashOffset, Smi::FromInt(value), Object);
 }
 
 SMI_ACCESSORS(FreeSpace, size, kSizeOffset)
@@ -2237,7 +2241,7 @@ int HeapObject::SizeFromMap(Map* map) const {
 }
 
 Object* JSBoundFunction::raw_bound_target_function() const {
-  return READ_FIELD(this, kBoundTargetFunctionOffset);
+  return READ_FIELD(this, kBoundTargetFunctionOffset, Object);
 }
 
 ACCESSORS(JSBoundFunction, bound_target_function, JSReceiver,
@@ -2583,11 +2587,11 @@ AbstractCode* JSFunction::abstract_code() {
   }
 }
 
-Code* JSFunction::code() { return Code::cast(READ_FIELD(this, kCodeOffset)); }
+Code* JSFunction::code() { return Code::cast(READ_FIELD(this, kCodeOffset, Object)); }
 
 void JSFunction::set_code(Code* value) {
   DCHECK(!GetHeap()->InNewSpace(value));
-  WRITE_FIELD(this, kCodeOffset, value);
+  WRITE_FIELD(this, kCodeOffset, value, Object);
   GetHeap()->incremental_marking()->RecordWrite(
       this, HeapObject::RawField(this, kCodeOffset), value);
 }
@@ -2595,7 +2599,7 @@ void JSFunction::set_code(Code* value) {
 
 void JSFunction::set_code_no_write_barrier(Code* value) {
   DCHECK(!GetHeap()->InNewSpace(value));
-  WRITE_FIELD(this, kCodeOffset, value);
+  WRITE_FIELD(this, kCodeOffset, value, Object);
 }
 
 void JSFunction::ClearOptimizedCodeSlot(const char* reason) {
@@ -2637,11 +2641,11 @@ JSFunction::FeedbackVectorState JSFunction::GetFeedbackVectorState(
 }
 
 Context* JSFunction::context() {
-  return Context::cast(READ_FIELD(this, kContextOffset));
+  return Context::cast(READ_FIELD(this, kContextOffset, Object));
 }
 
 bool JSFunction::has_context() const {
-  return READ_FIELD(this, kContextOffset)->IsContext();
+  return READ_FIELD(this, kContextOffset, Object)->IsContext();
 }
 
 JSObject* JSFunction::global_proxy() {
@@ -2654,7 +2658,7 @@ Context* JSFunction::native_context() { return context()->native_context(); }
 
 void JSFunction::set_context(Object* value) {
   DCHECK(value->IsUndefined(GetIsolate()) || value->IsContext());
-  WRITE_FIELD(this, kContextOffset, value);
+  WRITE_FIELD(this, kContextOffset, value, Object);
   WRITE_BARRIER(GetHeap(), this, kContextOffset, value);
 }
 
@@ -2826,7 +2830,7 @@ ElementsKind JSObject::GetElementsKind() {
   ElementsKind kind = map()->elements_kind();
 #if VERIFY_HEAP && DEBUG
   FixedArrayBase* fixed_array =
-      reinterpret_cast<FixedArrayBase*>(READ_FIELD(this, kElementsOffset));
+      reinterpret_cast<FixedArrayBase*>(READ_FIELD(this, kElementsOffset, Object));
 
   // If a GC was caused while constructing this object, the elements
   // pointer may point to a one pointer filler map.
@@ -3048,9 +3052,9 @@ void JSReceiver::initialize_properties() {
   DCHECK(!GetHeap()->InNewSpace(GetHeap()->empty_property_dictionary()));
   if (map()->is_dictionary_map()) {
     WRITE_FIELD(this, kPropertiesOrHashOffset,
-                GetHeap()->empty_property_dictionary());
+                GetHeap()->empty_property_dictionary(), Object);
   } else {
-    WRITE_FIELD(this, kPropertiesOrHashOffset, GetHeap()->empty_fixed_array());
+    WRITE_FIELD(this, kPropertiesOrHashOffset, GetHeap()->empty_fixed_array(), Object);
   }
 }
 
@@ -3508,6 +3512,42 @@ bool ScopeInfo::HasSimpleParameters() {
   }
 FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
 #undef FIELD_ACCESSORS
+
+bool MaybeObject::IsStrongOrWeakHeapObject(HeapObject** result) {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_object = ToWeakHeapObject();
+    if (weak_object->IsCleared()) {
+      return false;
+    }
+    *result = weak_object->ToHeapObject();
+    return true;
+  }
+  Object* object = ToObject();
+  if (object->IsHeapObject()) {
+    *result = HeapObject::cast(object);
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsStrongHeapObject(HeapObject** result) {
+  if (!Internals::HasWeakHeapObjectTag(this) && !IsSmi()) {
+    *result = HeapObject::cast(ToObject());
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsWeakHeapObject(HeapObject** result) {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_heap_object = ToWeakHeapObject();
+    if (!weak_heap_object->IsCleared()) {
+      *result = weak_heap_object->ToHeapObject();
+      return true;
+    }
+  }
+  return false;
+}
 
 }  // namespace internal
 }  // namespace v8
