@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "55841e15_7a4adc45",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417deeba_6fea67d6",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63cfd59c_fcf75005",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a63ff90_050a224e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "We can\u0027t do this as `at_least_space_for` is just an estimate and defaults to zero when unsure, like when the initial_entries is an iterable.\n\nWould it be better to rename `at_least_space_for` to `estimated_initial_size`?",
+      "parentUuid": "63cfd59c_fcf75005",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "093d1c44_49941b74",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16823422_63ffe055",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fcc2223_a5406a8c",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -84,6 +138,24 @@
       "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd60d758_d25e178b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcc2223_a5406a8c",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "fdae3458_0be83654",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8034dfb2_fcd7c5a0",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e34d0d0_76d9c967",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -118,6 +208,24 @@
       "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68557d3_89383c22",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done, neat technique I\u0027ll remember this for the future.\nThanks.",
+      "parentUuid": "3e34d0d0_76d9c967",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "f86e24fd_8cf33023",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19addc6_5c66c789",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62114ca0_aa1ec6e1",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "2c950d7e_75d575a6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62114ca0_aa1ec6e1",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1065835d_f53f66b8",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -169,6 +313,24 @@
       "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4356a5a_712bda33",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-19T15:51:04Z",
+      "side": 1,
+      "message": "Done, I ended removing the condition all together (to match the rest) as GotoIfException already handles optional if_exception and var_exception.",
+      "parentUuid": "1065835d_f53f66b8",
+      "revId": "94e9a710abc04d192e3eb5f54af2bbeb3853111f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
