@@ -187,9 +187,32 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
 template <FixedArrayVisitationMode fixed_array_mode,
           TraceRetainingPathMode retaining_path_mode, typename MarkingState>
 void MarkingVisitor<fixed_array_mode, retaining_path_mode,
+                    MarkingState>::VisitPointer(HeapObject* host, MaybeObject** p) {
+  HeapObject* target_object;
+  if ((*p)->IsStrongHeapObject(&target_object)) {
+    collector_->RecordSlot(host, reinterpret_cast<Object**>(p), target_object);
+    MarkObject(host, target_object);
+  } else if ((*p)->IsWeakHeapObject(&target_object)) {
+    collector_->RecordWeakSlot(host, p, target_object);
+  }
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+void MarkingVisitor<fixed_array_mode, retaining_path_mode,
                     MarkingState>::VisitPointers(HeapObject* host,
                                                  Object** start, Object** end) {
   for (Object** p = start; p < end; p++) {
+    VisitPointer(host, p);
+  }
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+void MarkingVisitor<fixed_array_mode, retaining_path_mode,
+                    MarkingState>::VisitPointers(HeapObject* host,
+                                                 MaybeObject** start, MaybeObject** end) {
+  for (MaybeObject** p = start; p < end; p++) {
     VisitPointer(host, p);
   }
 }
@@ -359,6 +382,18 @@ void MarkCompactCollector::RecordSlot(HeapObject* object, Object** slot,
       !source_page->ShouldSkipEvacuationSlotRecording<AccessMode::ATOMIC>()) {
     RememberedSet<OLD_TO_OLD>::Insert(source_page,
                                       reinterpret_cast<Address>(slot));
+  }
+}
+
+void MarkCompactCollector::RecordWeakSlot(HeapObject* object, MaybeObject** slot,
+                                          Object* target) {
+  // FIXME
+  Page* target_page = Page::FromAddress(reinterpret_cast<Address>(target));
+  Page* source_page = Page::FromAddress(reinterpret_cast<Address>(object));
+  if (target_page->IsEvacuationCandidate<AccessMode::ATOMIC>() &&
+      !source_page->ShouldSkipEvacuationSlotRecording<AccessMode::ATOMIC>()) {
+    // RememberedSet<OLD_TO_OLD>::Insert(source_page,
+    //                                   reinterpret_cast<Address>(slot));
   }
 }
 

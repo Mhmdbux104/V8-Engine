@@ -159,22 +159,22 @@ void JSArrayBuffer::set_is_growable(bool value) {
 
 Object* JSArrayBufferView::byte_offset() const {
   if (WasNeutered()) return Smi::kZero;
-  return Object::cast(READ_FIELD(this, kByteOffsetOffset));
+  return Object::cast(READ_FIELD(this, kByteOffsetOffset, Object));
 }
 
 void JSArrayBufferView::set_byte_offset(Object* value, WriteBarrierMode mode) {
-  WRITE_FIELD(this, kByteOffsetOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteOffsetOffset, value, mode);
+  WRITE_FIELD(this, kByteOffsetOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteOffsetOffset, value, mode, RawField);
 }
 
 Object* JSArrayBufferView::byte_length() const {
   if (WasNeutered()) return Smi::kZero;
-  return Object::cast(READ_FIELD(this, kByteLengthOffset));
+  return Object::cast(READ_FIELD(this, kByteLengthOffset, Object));
 }
 
 void JSArrayBufferView::set_byte_length(Object* value, WriteBarrierMode mode) {
-  WRITE_FIELD(this, kByteLengthOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteLengthOffset, value, mode);
+  WRITE_FIELD(this, kByteLengthOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kByteLengthOffset, value, mode, RawField);
 }
 
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
@@ -189,19 +189,19 @@ bool JSArrayBufferView::WasNeutered() const {
 
 Object* JSTypedArray::length() const {
   if (WasNeutered()) return Smi::kZero;
-  return Object::cast(READ_FIELD(this, kLengthOffset));
+  return Object::cast(READ_FIELD(this, kLengthOffset, Object));
 }
 
 uint32_t JSTypedArray::length_value() const {
   if (WasNeutered()) return 0;
   uint32_t index = 0;
-  CHECK(Object::cast(READ_FIELD(this, kLengthOffset))->ToArrayLength(&index));
+  CHECK(Object::cast(READ_FIELD(this, kLengthOffset, Object))->ToArrayLength(&index));
   return index;
 }
 
 void JSTypedArray::set_length(Object* value, WriteBarrierMode mode) {
-  WRITE_FIELD(this, kLengthOffset, value);
-  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kLengthOffset, value, mode);
+  WRITE_FIELD(this, kLengthOffset, value, Object);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kLengthOffset, value, mode, RawField);
 }
 
 bool JSTypedArray::HasJSTypedArrayPrototype(Isolate* isolate) {
