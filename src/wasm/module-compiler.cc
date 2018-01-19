@@ -3500,6 +3500,7 @@ void AsyncCompileJob::Start() {
 }
 
 void AsyncCompileJob::Abort() {
+  aborted_ = true;
   background_task_manager_.CancelAndWait();
   if (num_pending_foreground_tasks_ == 0) {
     // No task is pending, we can just remove the AsyncCompileJob.

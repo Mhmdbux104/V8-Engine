@@ -47,6 +47,20 @@ std::shared_ptr<AsyncCompileJob> CompilationManager::RemoveJob(
 
 void CompilationManager::TearDown() { jobs_.clear(); }
 
+void CompilationManager::AbortAllJobs() {
+  while (true) {
+    // We do not iterate over all jobs but always pick the first job and abort
+    // it. The reason is that Abort() removes the aborted job from the map and
+    // would therefore modify the map while we are still iterating it.
+    auto iter = jobs_.begin();
+    auto end = jobs_.end();
+    // Find the first job which has not yet been aborted.
+    while (iter != end && iter->first->aborted()) ++iter;
+    if (iter == jobs_.end()) break;
+    iter->first->Abort();
+  }
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
