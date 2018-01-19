@@ -82,6 +82,7 @@ class Integer;
 class Isolate;
 template <class T>
 class Maybe;
+class MicrotaskQueue;
 class Name;
 class Number;
 class NumberObject;
@@ -6251,7 +6252,7 @@ class PromiseRejectMessage {
 typedef void (*PromiseRejectCallback)(PromiseRejectMessage message);
 
 // --- Microtasks Callbacks ---
-typedef void (*MicrotasksCompletedCallback)(Isolate*);
+typedef void (*MicrotasksCompletedCallback)(void* data);
 typedef void (*MicrotaskCallback)(void* data);
 
 
@@ -7465,12 +7466,14 @@ class V8_EXPORT Isolate {
    * Executing scriptsinside the callback will not re-trigger microtasks and
    * the callback.
    */
-  void AddMicrotasksCompletedCallback(MicrotasksCompletedCallback callback);
+  void AddMicrotasksCompletedCallback(MicrotasksCompletedCallback callback,
+                                      void* data = NULL);
 
   /**
    * Removes callback that was installed by AddMicrotasksCompletedCallback.
    */
-  void RemoveMicrotasksCompletedCallback(MicrotasksCompletedCallback callback);
+  void RemoveMicrotasksCompletedCallback(MicrotasksCompletedCallback callback,
+                                         void* data = NULL);
 
   /**
    * Sets a callback for counting the number of times a feature of V8 is used.
@@ -8421,7 +8424,9 @@ class V8_EXPORT Context {
       MaybeLocal<ObjectTemplate> global_template = MaybeLocal<ObjectTemplate>(),
       MaybeLocal<Value> global_object = MaybeLocal<Value>(),
       DeserializeInternalFieldsCallback internal_fields_deserializer =
-          DeserializeInternalFieldsCallback());
+          DeserializeInternalFieldsCallback(),
+      MaybeLocal<MicrotaskQueue> microtask_queue =
+          MaybeLocal<MicrotaskQueue>());
 
   /**
    * Create a new context from a (non-default) context snapshot. There
@@ -8447,7 +8452,9 @@ class V8_EXPORT Context {
       DeserializeInternalFieldsCallback embedder_fields_deserializer =
           DeserializeInternalFieldsCallback(),
       ExtensionConfiguration* extensions = nullptr,
-      MaybeLocal<Value> global_object = MaybeLocal<Value>());
+      MaybeLocal<Value> global_object = MaybeLocal<Value>(),
+      MaybeLocal<MicrotaskQueue> microtask_queue =
+          MaybeLocal<MicrotaskQueue>());
 
   /**
    * Returns an global object that isn't backed by an actual context.
@@ -8624,6 +8631,17 @@ class V8_EXPORT Context {
   void* SlowGetAlignedPointerFromEmbedderData(int index);
 };
 
+class MicrotaskQueue {
+ public:
+  static Local<MicrotaskQueue> New(Isolate* isolate);
+  bool IsRunning();
+  void EnqueueMicrotask(Local<Function> microtask);
+  void EnqueueMicrotask(MicrotaskCallback microtask, void* data = NULL);
+  void PerformCheckpoint();
+  void ShutDown();
+  void AddMicrotasksCompletedCallback(MicrotasksCompletedCallback callback);
+  void RemoveMicrotasksCompletedCallback(MicrotasksCompletedCallback callback);
+};
 
 /**
  * Multiple threads in V8 are allowed, but only one thread at a time is allowed
