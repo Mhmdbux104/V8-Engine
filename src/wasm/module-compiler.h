@@ -114,6 +114,8 @@ class AsyncCompileJob {
 
   void Abort();
 
+  bool aborted() const { return aborted_; }
+
   ~AsyncCompileJob();
 
  private:
@@ -209,6 +211,9 @@ class AsyncCompileJob {
   // compilation. The AsyncCompileJob does not actively use the
   // StreamingDecoder.
   std::shared_ptr<StreamingDecoder> stream_;
+
+  // A flag which indicates that this job has already been aborted.
+  bool aborted_ = false;
 };
 
 }  // namespace wasm
