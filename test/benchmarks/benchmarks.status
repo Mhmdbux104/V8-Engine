@@ -36,4 +36,9 @@
   'kraken/imaging-gaussian-blur': [PASS, SLOW],
   'octane/typescript': [PASS, SLOW],
 }],  # ALWAYS
+
+['gc_fuzzer == True', {
+  # Too slow for gc fuzzing.
+  'octane/typescript': [SKIP],
+}],  # 'gc_fuzzer == True'
 ]
