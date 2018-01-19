@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20eef3c5_ae4c58e1",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-01-19T23:14:23Z",
+      "side": 1,
+      "message": "A couple of issues with this - \n1. This check needs to be more nuanced. A simd/not simd approach does not work here, as this means disabling the tests even on the architectures that have the opcode implemented. A better approach would be to skip based on architecture. For example, F32x4Abs is implemented on ia32, and not on x64, so only skip this test for x64 instead of both. \n2. This list is out of date, and is disabling tests that should work - i.e. Most F32x4 Binary ops. Please use the current version of instruction-selector.cc to update this list.",
+      "revId": "dc8bf66ce4b63584aeef08b3b9e6cca31d02044f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
