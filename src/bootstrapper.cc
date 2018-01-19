@@ -141,6 +141,7 @@ class Genesis BASE_EMBEDDED {
           v8::Local<v8::ObjectTemplate> global_proxy_template,
           size_t context_snapshot_index,
           v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer,
+          v8::MaybeLocal<v8::MicrotaskQueue> maybe_microtask_queue,
           GlobalContextType context_type);
   Genesis(Isolate* isolate, MaybeHandle<JSGlobalProxy> maybe_global_proxy,
           v8::Local<v8::ObjectTemplate> global_proxy_template);
@@ -307,13 +308,14 @@ Handle<Context> Bootstrapper::CreateEnvironment(
     v8::Local<v8::ObjectTemplate> global_proxy_template,
     v8::ExtensionConfiguration* extensions, size_t context_snapshot_index,
     v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer,
+    v8::MaybeLocal<v8::MicrotaskQueue> microtask_queue,
     GlobalContextType context_type) {
   HandleScope scope(isolate_);
   Handle<Context> env;
   {
     Genesis genesis(isolate_, maybe_global_proxy, global_proxy_template,
                     context_snapshot_index, embedder_fields_deserializer,
-                    context_type);
+                    microtask_queue, context_type);
     env = genesis.result();
     if (env.is_null() || !InstallExtensions(env, extensions)) {
       return Handle<Context>();
@@ -5419,12 +5421,12 @@ void Genesis::TransferObject(Handle<JSObject> from, Handle<JSObject> to) {
   JSObject::ForceSetPrototype(to, proto);
 }
 
-
 Genesis::Genesis(
     Isolate* isolate, MaybeHandle<JSGlobalProxy> maybe_global_proxy,
     v8::Local<v8::ObjectTemplate> global_proxy_template,
     size_t context_snapshot_index,
     v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer,
+    v8::MaybeLocal<v8::MicrotaskQueue> maybe_microtask_queue,
     GlobalContextType context_type)
     : isolate_(isolate), active_(isolate->bootstrapper()) {
   result_ = Handle<Context>::null();
@@ -5533,6 +5535,15 @@ Genesis::Genesis(
       if (FLAG_experimental_extras) {
         if (!InstallExperimentalExtraNatives()) return;
       }
+
+      Handle<MicrotaskQueue> microtask_queue;
+      if (maybe_microtask_queue.IsEmpty()) {
+        microtask_queue = isolate->factory()->NewMicrotaskQueue();
+      } else {
+        microtask_queue =
+            Utils::OpenHandle(*maybe_microtask_queue.ToLocalChecked());
+      }
+      native_context()->set_microtask_queue(*microtask_queue);
 
       // Store String.prototype's map again in case it has been changed by
       // experimental natives.

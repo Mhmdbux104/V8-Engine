@@ -114,7 +114,8 @@ class RegisteredExtension {
   V(Promise, JSPromise)                        \
   V(Primitive, Object)                         \
   V(PrimitiveArray, FixedArray)                \
-  V(ScriptOrModule, Script)
+  V(ScriptOrModule, Script)                    \
+  V(MicrotaskQueue, MicrotaskQueue)
 
 class Utils {
  public:
@@ -154,6 +155,8 @@ class Utils {
       v8::internal::Handle<v8::internal::JSSet> obj);
   static inline Local<Proxy> ToLocal(
       v8::internal::Handle<v8::internal::JSProxy> obj);
+  static inline Local<MicrotaskQueue> ToLocal(
+      v8::internal::Handle<v8::internal::MicrotaskQueue> obj);
   static inline Local<ArrayBuffer> ToLocal(
       v8::internal::Handle<v8::internal::JSArrayBuffer> obj);
   static inline Local<ArrayBufferView> ToLocal(
@@ -315,6 +318,7 @@ MAKE_TO_LOCAL(ToLocal, JSArrayBufferView, ArrayBufferView)
 MAKE_TO_LOCAL(ToLocal, JSDataView, DataView)
 MAKE_TO_LOCAL(ToLocal, JSTypedArray, TypedArray)
 MAKE_TO_LOCAL(ToLocalShared, JSArrayBuffer, SharedArrayBuffer)
+MAKE_TO_LOCAL(ToLocal, MicrotaskQueue, MicrotaskQueue)
 
 TYPED_ARRAYS(MAKE_TO_LOCAL_TYPED_ARRAY)
 

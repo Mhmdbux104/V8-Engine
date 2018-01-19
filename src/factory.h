@@ -15,6 +15,7 @@
 #include "src/objects/dictionary.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-regexp.h"
+#include "src/objects/microtask-queue.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/string.h"
 #include "src/string-hasher.h"
@@ -38,6 +39,7 @@ class JSSet;
 class JSSetIterator;
 class JSWeakMap;
 class NewFunctionArgs;
+class MicrotaskQueue;
 struct SourceRange;
 class PreParsedScopeData;
 class TemplateObjectDescription;
@@ -820,6 +822,7 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<StoreHandler> NewStoreHandler(int data_count);
 
   Handle<RegExpMatchInfo> NewRegExpMatchInfo();
+  Handle<MicrotaskQueue> NewMicrotaskQueue();
 
   // Creates a new FixedArray that holds the data associated with the
   // atom regexp and stores it in the regexp.
