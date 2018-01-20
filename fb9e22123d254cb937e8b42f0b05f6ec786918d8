@@ -22,6 +22,30 @@
       "revId": "fb9e22123d254cb937e8b42f0b05f6ec786918d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a327ba_9b317fba",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-20T09:49:35Z",
+      "side": 1,
+      "message": "Good catch! That\u0027s what is already happening:\nhttps://logs.chromium.org/v/?s\u003dchromium%2Fbb%2Fclient.v8.clusterfuzz%2FV8_GC_Fuzzer_-_debug%2F858%2F%2B%2Frecipes%2Fsteps%2FNum_Fuzz_-_combined%2F0%2Fstdout",
+      "parentUuid": "d24998f6_ff79a772",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "fb9e22123d254cb937e8b42f0b05f6ec786918d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
