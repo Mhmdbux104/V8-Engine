@@ -118,6 +118,30 @@
       "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b71f4a_3d794375",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-20T16:22:42Z",
+      "side": 1,
+      "message": "Still that can\u0027t be the solution. The style guide mandates the use of explicitly sized integers, instead of \"unsigned long\" like with the \"lu\" suffix. You could try to make everything constexpr which is no Address (i.e. does not require reinterpret_cast). If that solves the problem, it would be fine for me to land such a CL.\nOtherwise your only choice is probably to update or switch your compiler (even though it would be bad if we can\u0027t build with the Ubuntu 16.04 standard compiler). I am still wondering why this problem does shot show up on any of our bots. And it still looks like a compiler bug to me.\nDo you have the option to update your compiler somehow? Or switch to clang?",
+      "parentUuid": "8dd174a7_cebebc3a",
+      "range": {
+        "startLine": 430,
+        "startChar": 21,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "413129be4a970ce039618a645b1141968ee9b3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
