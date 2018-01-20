@@ -46,6 +46,30 @@
       "revId": "fb9e22123d254cb937e8b42f0b05f6ec786918d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ee8c40_8fbe0311",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-20T16:00:25Z",
+      "side": 1,
+      "message": "My bad, sorry.\nThis CL should fix it:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/877761",
+      "parentUuid": "83a327ba_9b317fba",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "fb9e22123d254cb937e8b42f0b05f6ec786918d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
