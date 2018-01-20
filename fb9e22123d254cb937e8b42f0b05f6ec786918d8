@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d24998f6_ff79a772",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-20T06:56:35Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this cause loop condition to be always true if fuzz_duration_sec is not used, e.g. set to None? IMHO this should be\n\n  while (self._fuzz_duration_sec and not self._stop) or i \u003c self._count:",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "fb9e22123d254cb937e8b42f0b05f6ec786918d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
