@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2515d035_1ab1d878",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8818,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-22T09:56:12Z",
+      "side": 1,
+      "message": "I added a TODO so that this is done in a followup CL.",
+      "parentUuid": "82039e8c_5421afc2",
+      "range": {
+        "startLine": 8818,
+        "startChar": 13,
+        "endLine": 8818,
+        "endChar": 24
+      },
+      "revId": "8b929f12115f8bb5faed580df24356235be754ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7559afed_d9ae791a",
         "filename": "src/wasm/compilation-manager.cc",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "8a471673_ed7026d3",
+        "filename": "src/wasm/compilation-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-22T09:56:12Z",
+      "side": 1,
+      "message": "That\u0027s a great idea. The code is much cleaner now. I think this will never be performance critical. It is only called when a tab is refreshed, and the number of compilation jobs should also be low.",
+      "parentUuid": "7559afed_d9ae791a",
+      "revId": "8b929f12115f8bb5faed580df24356235be754ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4db880cf_11d672d2",
         "filename": "src/wasm/compilation-manager.h",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "8b929f12115f8bb5faed580df24356235be754ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266e0ccc_65263c06",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-22T09:56:12Z",
+      "side": 1,
+      "message": "No, these two methods are not supposed to be used together. I added a comment.",
+      "parentUuid": "4db880cf_11d672d2",
+      "revId": "8b929f12115f8bb5faed580df24356235be754ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
