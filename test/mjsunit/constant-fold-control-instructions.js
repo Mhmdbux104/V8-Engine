@@ -14,10 +14,6 @@ function test() {
   assertEquals("object", typeof {});
   assertEquals("object", typeof /regex/);
 
-  assertTrue(%_IsSmi(1));
-  assertFalse(%_IsSmi(1.1));
-  assertFalse(%_IsSmi({}));
-
   assertTrue(%_IsArray([1]));
   assertFalse(%_IsArray(function() {}));
 

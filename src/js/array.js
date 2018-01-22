@@ -95,7 +95,7 @@ function UseSparseVariant(array, length, is_array, touched) {
   if (!is_array || length < 1000 || %HasComplexElements(array)) {
     return false;
   }
-  if (!%_IsSmi(length)) {
+  if (length >= 1<<30) {
     return true;
   }
   var elements_threshold = length >> 2;  // No more than 75% holes
@@ -703,6 +703,53 @@ function ArraySpliceFallback(start, delete_count) {
   return deleted_elements;
 }
 
+function Int32LexicographicCompare(x, y) {
+  // If the integers are equal so are the string representations.
+  if (x === y) return 0;
+  // If one of the integers is zero the normal integer order is the
+  // same as the lexicographic order of the string representations.
+  if (x == 0 || y == 0) return x < y ? -1 : 1;
+  // If only one of the integers is negative the negative number is
+  // smallest because the char code of '-' is less than the char code
+  // of any digit.  Otherwise, we make both values positive.
+  if (x < 0) {
+    if (y >= 0) {
+      return -1;
+    } else {
+      x = -x;
+      y = -y;
+    }
+  } else if (y < 0) {
+    return 1;
+  }
+  // If the integers have the same number of decimal digits they can be
+  // compared directly as the numeric order is the same as the
+  // lexicographic order.  If one integer has fewer digits, it is scaled
+  // by some power of 10 to have the same number of digits as the longer
+  // integer. If the scaled integers are equal it means the shorter
+  // integer comes first in the lexicographic order.
+  let x_shifted = x;
+  let y_shifted = y;
+  let x_scaled = x;
+  let y_scaled = y;
+  while (true) {
+    if (x_shifted < 1) {
+      if (y_shifted < 1) {
+        break;
+      } else {
+        x_scaled *= 10;
+      }
+    } else if (y_shifted < 1) {
+        y_scaled *= 10;
+    }
+    x_shifted /= 10;
+    y_shifted /= 10;
+  }
+  if (x_scaled < y_scaled) return -1;
+  if (x_scaled > y_scaled) return 1;
+  if (x < y) return -1;
+  return 1;
+}
 
 function InnerArraySort(array, length, comparefn) {
   // In-place QuickSort algorithm.
@@ -711,8 +758,8 @@ function InnerArraySort(array, length, comparefn) {
   if (!IS_CALLABLE(comparefn)) {
     comparefn = function (x, y) {
       if (x === y) return 0;
-      if (%_IsSmi(x) && %_IsSmi(y)) {
-        return %SmiLexicographicCompare(x, y);
+      if (typeof x == "number" && typeof y == "number" && x == x|0 && y == y|0) {
+        return Int32LexicographicCompare(x, y);
       }
       x = TO_STRING(x);
       y = TO_STRING(y);

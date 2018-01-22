@@ -147,30 +147,6 @@ TEST(IsTypedArray) {
       *helper.Invoke(helper.NewObject("new Int32Array(new ArrayBuffer(4));")));
 }
 
-TEST(IsSmi) {
-  HandleAndZoneScope handles;
-
-  InvokeIntrinsicHelper helper(handles.main_isolate(), handles.main_zone(),
-                               Runtime::kInlineIsSmi);
-  Factory* factory = handles.main_isolate()->factory();
-
-  CHECK_EQ(*factory->false_value(),
-           *helper.Invoke(helper.NewObject("new Date()")));
-  CHECK_EQ(*factory->false_value(),
-           *helper.Invoke(helper.NewObject("(function() {})")));
-  CHECK_EQ(*factory->false_value(), *helper.Invoke(helper.NewObject("([1])")));
-  CHECK_EQ(*factory->false_value(), *helper.Invoke(helper.NewObject("({})")));
-  CHECK_EQ(*factory->false_value(), *helper.Invoke(helper.NewObject("(/x/)")));
-  CHECK_EQ(*factory->false_value(), *helper.Invoke(helper.Undefined()));
-  CHECK_EQ(*factory->false_value(), *helper.Invoke(helper.Null()));
-  CHECK_EQ(*factory->false_value(),
-           *helper.Invoke(helper.NewObject("'string'")));
-  CHECK_EQ(*factory->false_value(), *helper.Invoke(helper.NewObject("42.2")));
-  CHECK_EQ(*factory->false_value(),
-           *helper.Invoke(helper.NewObject("4294967297")));
-  CHECK_EQ(*factory->true_value(), *helper.Invoke(helper.NewObject("42")));
-}
-
 TEST(Call) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
