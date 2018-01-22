@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7bba9a6_6fa67b84",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-22T15:52:32Z",
+      "side": 1,
+      "message": "I think we can reorganize the ifs to a nicer structure like this:\n\nif (!IsAnonymous) {\n   ... CloneLazyBuiltinInto...\n   break;\n}\nif (anonymous_lazy_builtin \u003d\u003d nullptr) {\n   ... CloneCode ...\n}\n... SetCodeTable(... anonymouz_lazy_builtin);\nbreak;",
+      "revId": "72f86a68a346c659a9647a61e3c92f3b483ee139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
