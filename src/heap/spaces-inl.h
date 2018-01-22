@@ -330,6 +330,7 @@ AllocationResult PagedSpace::AllocateRawUnaligned(
     return AllocationResult::Retry(identity());
   }
   HeapObject* object = AllocateLinearly(size_in_bytes);
+  fprintf(stderr, "AllocateLinearly returned %p\n", object);
   DCHECK_NOT_NULL(object);
   if (update_skip_list == UPDATE_SKIP_LIST && identity() == CODE_SPACE) {
     SkipList::Update(object->address(), size_in_bytes);
