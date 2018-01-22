@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87da4753_ecfd7c8c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-22T17:07:42Z",
+      "side": 1,
+      "message": "nit: Lets update the comment to reflect that this actually diverts control flow, similar to the comment in {SwitchOnSmiNoFeedback} as well.",
+      "range": {
+        "startLine": 3111,
+        "startChar": 0,
+        "endLine": 3112,
+        "endChar": 50
+      },
+      "revId": "da6a0004136babbe93137e6328846eafe7158aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
