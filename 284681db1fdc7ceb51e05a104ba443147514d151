@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a2a4417_5dcef95d",
+        "filename": "src/wasm/compilation-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-22T14:02:44Z",
+      "side": 1,
+      "message": "More compact: for (auto entry : jobs_) copy.push_back(entry-\u003efirst);",
+      "revId": "284681db1fdc7ceb51e05a104ba443147514d151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e36e2e_622b4ab1",
+        "filename": "src/wasm/compilation-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-22T14:02:44Z",
+      "side": 1,
+      "message": "Similar here.",
+      "revId": "284681db1fdc7ceb51e05a104ba443147514d151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
