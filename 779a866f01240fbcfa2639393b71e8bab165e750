@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9dc1545c_b076d7d7",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-22T10:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12fd8438_f73f3574",
+      "range": {
+        "startLine": 2072,
+        "startChar": 14,
+        "endLine": 2072,
+        "endChar": 38
+      },
+      "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2a9f2ff_acda195d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0e3070d5_8e60861c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-22T10:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a9f2ff_acda195d",
+      "range": {
+        "startLine": 1133,
+        "startChar": 40,
+        "endLine": 1133,
+        "endChar": 68
+      },
+      "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a3eb018_c36afb1c",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8730e263_66bd4084",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-22T10:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3eb018_c36afb1c",
+      "revId": "779a866f01240fbcfa2639393b71e8bab165e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
