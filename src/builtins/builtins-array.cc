@@ -682,8 +682,7 @@ void CollectElementIndices(Handle<JSObject> object, uint32_t range,
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
       {
-        uint32_t length = static_cast<uint32_t>(
-            FixedArrayBase::cast(object->elements())->length());
+        uint32_t length = JSTypedArray::cast(*object)->length_value();
         if (range <= length) {
           length = range;
           // We will add all indices, so we might as well clear it first

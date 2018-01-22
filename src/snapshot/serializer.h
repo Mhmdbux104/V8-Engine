@@ -307,7 +307,7 @@ class Serializer<AllocatorT>::ObjectSerializer : public ObjectVisitor {
   void OutputCode(int size);
   int SkipTo(Address to);
   int32_t SerializeBackingStore(void* backing_store, int32_t byte_length);
-  void SerializeJSTypedArray();
+  void SerializeJSArrayBufferView();
   void SerializeJSArrayBuffer();
   void SerializeExternalString();
   void SerializeExternalStringAsSequentialString();

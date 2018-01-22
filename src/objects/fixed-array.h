@@ -479,21 +479,10 @@ class PodArray : public ByteArray {
 
 class FixedTypedArrayBase : public FixedArrayBase {
  public:
-  // [base_pointer]: Either points to the FixedTypedArrayBase itself or nullptr.
-  DECL_ACCESSORS(base_pointer, Object)
-
-  // [external_pointer]: Contains the offset between base_pointer and the start
-  // of the data. If the base_pointer is a nullptr, the external_pointer
-  // therefore points to the actual backing store.
-  DECL_ACCESSORS(external_pointer, void)
-
   // Dispatched behavior.
   DECL_CAST(FixedTypedArrayBase)
 
-  static const int kBasePointerOffset = FixedArrayBase::kHeaderSize;
-  static const int kExternalPointerOffset = kBasePointerOffset + kPointerSize;
-  static const int kHeaderSize =
-      DOUBLE_POINTER_ALIGN(kExternalPointerOffset + kPointerSize);
+  static const int kHeaderSize = FixedArrayBase::kHeaderSize;
 
   static const int kDataOffset = kHeaderSize;
 
@@ -517,9 +506,6 @@ class FixedTypedArrayBase : public FixedArrayBase {
   static inline int TypedArraySize(InstanceType type, int length);
   inline int TypedArraySize(InstanceType type) const;
 
-  // Use with care: returns raw pointer into heap.
-  inline void* DataPtr();
-
   inline int DataSize() const;
 
   inline size_t ByteLength() const;
@@ -539,19 +525,6 @@ class FixedTypedArray : public FixedTypedArrayBase {
   static const InstanceType kInstanceType = Traits::kInstanceType;
 
   DECL_CAST(FixedTypedArray<Traits>)
-
-  static inline ElementType get_scalar_from_data_ptr(void* data_ptr, int index);
-  inline ElementType get_scalar(int index);
-  static inline Handle<Object> get(FixedTypedArray* array, int index);
-  inline void set(int index, ElementType value);
-
-  static inline ElementType from(int value);
-  static inline ElementType from(uint32_t value);
-  static inline ElementType from(double value);
-
-  // This accessor applies the correct conversion from Smi, HeapNumber
-  // and undefined.
-  inline void SetValue(uint32_t index, Object* value);
 
   DECL_PRINTER(FixedTypedArray)
   DECL_VERIFIER(FixedTypedArray)

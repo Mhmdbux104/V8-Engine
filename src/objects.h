@@ -986,16 +986,7 @@ template <class C> inline bool Is(Object* obj);
   V(FixedArrayBase)                       \
   V(FixedArrayExact)                      \
   V(FixedDoubleArray)                     \
-  V(FixedFloat32Array)                    \
-  V(FixedFloat64Array)                    \
-  V(FixedInt16Array)                      \
-  V(FixedInt32Array)                      \
-  V(FixedInt8Array)                       \
   V(FixedTypedArrayBase)                  \
-  V(FixedUint16Array)                     \
-  V(FixedUint32Array)                     \
-  V(FixedUint8Array)                      \
-  V(FixedUint8ClampedArray)               \
   V(Foreign)                              \
   V(FrameArray)                           \
   V(FreeSpace)                            \
@@ -2587,7 +2578,7 @@ class JSObject: public JSReceiver {
   DECL_VERIFIER(JSObject)
 #ifdef OBJECT_PRINT
   bool PrintProperties(std::ostream& os);  // NOLINT
-  void PrintElements(std::ostream& os);    // NOLINT
+  void PrintElements(std::ostream& os, int length);  // NOLINT
 #endif
 #if defined(DEBUG) || defined(OBJECT_PRINT)
   void PrintTransitions(std::ostream& os);  // NOLINT

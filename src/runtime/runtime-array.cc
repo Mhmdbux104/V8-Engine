@@ -147,9 +147,9 @@ Object* PrepareElementsForSort(Handle<JSObject> object, uint32_t limit) {
 
     JSObject::SetMapAndElements(object, new_map, fast_elements);
     JSObject::ValidateElements(*object);
-  } else if (object->HasFixedTypedArrayElements()) {
+  } else if (object->IsJSTypedArray()) {
     // Typed arrays cannot have holes or undefined elements.
-    return Smi::FromInt(FixedArrayBase::cast(object->elements())->length());
+    return JSTypedArray::cast(*object)->length();
   } else if (!object->HasDoubleElements()) {
     JSObject::EnsureWritableFastElements(object);
   }
@@ -336,9 +336,12 @@ RUNTIME_FUNCTION(Runtime_GetArrayKeys) {
   CONVERT_NUMBER_CHECKED(uint32_t, length, Uint32, args[1]);
   ElementsKind kind = array->GetElementsKind();
 
-  if (IsFastElementsKind(kind) || IsFixedTypedArrayElementsKind(kind)) {
+  if (IsFastElementsKind(kind)) {
     uint32_t actual_length = static_cast<uint32_t>(array->elements()->length());
     return *isolate->factory()->NewNumberFromUint(Min(actual_length, length));
+  }
+  if (IsFixedTypedArrayElementsKind(kind)) {
+    return JSTypedArray::cast(*array)->length();
   }
 
   if (kind == FAST_STRING_WRAPPER_ELEMENTS) {
