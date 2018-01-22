@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0d25d95d_8a90d4cf",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-22T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e24dccd_2a394c3a",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "0f665a692e6095188fdb1618d06d045fb2da2fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "346056b1_b07b2aea",
         "filename": "tools/testrunner/testproc/fuzzer.py",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "0f665a692e6095188fdb1618d06d045fb2da2fc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cbd8d8a_da683563",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-22T14:40:18Z",
+      "side": 1,
+      "message": "Done. For now it\u0027s a constant that can be passed to the num fuzzer. Maybe percent would be better?",
+      "parentUuid": "346056b1_b07b2aea",
+      "range": {
+        "startLine": 224,
+        "startChar": 29,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "0f665a692e6095188fdb1618d06d045fb2da2fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
