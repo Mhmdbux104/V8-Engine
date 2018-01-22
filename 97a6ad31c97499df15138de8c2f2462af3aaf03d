@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "818ca3da_7f18662b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-22T15:55:26Z",
+      "side": 1,
+      "message": "Thanks. I left the comment at the wrong place. I actually meant we cannot have PRIVATE_FIELDs if  it is a computed field. So a check outside this if. But I am not keen on that.",
+      "parentUuid": "ea54867c_a8b603e1",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3694e06_a37985ae",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I\u0027d have to enumerate all the other property kind() s and fall through. Do you think that\u0027s better? What if I change the double if to an if-else?",
       "parentUuid": "d3694e06_a37985ae",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c57cd61_57797529",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-01-22T15:55:26Z",
+      "side": 1,
+      "message": "I prefer if-else but I am also Ok with the code as is :).",
+      "parentUuid": "8f39b99f_c647597b",
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
