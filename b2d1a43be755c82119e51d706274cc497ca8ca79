@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a1e98f8_c842df17",
+        "filename": "tools/testrunner/objects/predictable.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T15:41:09Z",
+      "side": 1,
+      "message": "This code equals the super class\u0027 code.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 72
+      },
+      "revId": "b2d1a43be755c82119e51d706274cc497ca8ca79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04aaab2_c69d193c",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T15:41:09Z",
+      "side": 1,
+      "message": "Please add docu here for reduction. In particular that None has a special meaning. Or add IDENTITY and use it as default instead of None.",
+      "range": {
+        "startLine": 26,
+        "startChar": 58,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "b2d1a43be755c82119e51d706274cc497ca8ca79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1aaa1c_30b2c42f",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T15:41:09Z",
+      "side": 1,
+      "message": "For completeness I\u0027d call the output constructor again and create a new output instance without passing stderr/stdout.",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "b2d1a43be755c82119e51d706274cc497ca8ca79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
