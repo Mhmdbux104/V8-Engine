@@ -16,7 +16,8 @@ def run_job(job, process_context):
 
 
 def create_process_context(requirement):
-  return ProcessContext(base.get_reduce_result_function(requirement))
+  return ProcessContext(base.get_reduce_result_function(requirement,
+                                                        is_worker=True))
 
 
 JobResult = collections.namedtuple('JobResult', ['id', 'result'])

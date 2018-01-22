@@ -37,9 +37,14 @@ DROP_OUTPUT = 1
 DROP_PASS_OUTPUT = 2
 DROP_PASS_STDOUT = 3
 
-def get_reduce_result_function(requirement):
+def get_reduce_result_function(requirement, is_worker=False):
   if requirement == DROP_RESULT:
     return lambda _: None
+
+  if not is_worker:
+    # Do not change the result if processor is not on the worker side, since
+    # we're not winning anything by doing this on the main process.
+    return lambda r: r
 
   if requirement == DROP_OUTPUT:
     def f(result):
