@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fd0518_0fe09670",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-01-22T12:28:48Z",
+      "side": 1,
+      "message": "This allows to pass elements of a constant Node vector.",
+      "range": {
+        "startLine": 149,
+        "startChar": 62,
+        "endLine": 149,
+        "endChar": 67
+      },
+      "revId": "4b37ca0bfd872610523b92d1286bb8816f37f48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbde821c_a1884287",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-01-22T12:28:48Z",
+      "side": 1,
+      "message": "I\u0027m reusing this vector, but I made it const to protect against modification.",
+      "range": {
+        "startLine": 1076,
+        "startChar": 2,
+        "endLine": 1076,
+        "endChar": 8
+      },
+      "revId": "4b37ca0bfd872610523b92d1286bb8816f37f48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc182095_14550ba5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-01-22T12:28:48Z",
+      "side": 1,
+      "message": "This member can be used to obtain a pointer to the internal storage. It was added in C++11.",
+      "range": {
+        "startLine": 1082,
+        "startChar": 23,
+        "endLine": 1082,
+        "endChar": 30
+      },
+      "revId": "4b37ca0bfd872610523b92d1286bb8816f37f48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
