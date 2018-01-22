@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a78721c0_2d71c636",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T12:13:01Z",
+      "side": 1,
+      "message": "nit: process,",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "e08e7c4f0de29d05a62f4ec9de0a3384f3665be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e901c996_3ee10411",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T12:13:01Z",
+      "side": 1,
+      "message": "Maybe this code could be inlined on worker side, when we create the result, so that result stays immutable? The code below \"if not is_worker\" is never executed outside of worker context anyways.\n\nThe only place were we create a Result seems to be in BaseOutProc.process. This method is only called in execution below. So maybe without much hassle it might be possible to let it create tailored results right away.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "e08e7c4f0de29d05a62f4ec9de0a3384f3665be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
