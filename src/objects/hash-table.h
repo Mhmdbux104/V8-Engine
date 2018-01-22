@@ -716,12 +716,12 @@ class SmallOrderedHashTable : public HeapObject {
 
   Object* GetDataEntry(int entry, int relative_index) {
     int entry_offset = GetDataEntryOffset(entry, relative_index);
-    return READ_FIELD(this, entry_offset);
+    return READ_FIELD(this, entry_offset, Object);
   }
 
   Object* KeyAt(int entry) const {
     int entry_offset = GetDataEntryOffset(entry, Derived::kKeyIndex);
-    return READ_FIELD(this, entry_offset);
+    return READ_FIELD(this, entry_offset, Object);
   }
 
   int HashToBucket(int hash) const { return hash & (NumberOfBuckets() - 1); }
