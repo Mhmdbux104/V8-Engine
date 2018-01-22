@@ -1187,7 +1187,7 @@ Node* EffectControlLinearizer::LowerTruncateTaggedToBit(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
 
   Node* value = node->InputAt(0);
-  __ GotoIf(ObjectIsSmi(value), &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   TruncateTaggedPointerToBit(node, &done);
 
@@ -1217,8 +1217,7 @@ Node* EffectControlLinearizer::LowerChangeTaggedToInt32(Node* node) {
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   __ Goto(&done, ChangeSmiToInt32(value));
 
   __ Bind(&if_not_smi);
@@ -1237,8 +1236,7 @@ Node* EffectControlLinearizer::LowerChangeTaggedToUint32(Node* node) {
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   __ Goto(&done, ChangeSmiToInt32(value));
 
   __ Bind(&if_not_smi);
@@ -1261,8 +1259,7 @@ Node* EffectControlLinearizer::LowerChangeTaggedToTaggedSigned(Node* node) {
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   __ Goto(&done, value);
 
   __ Bind(&if_not_smi);
@@ -1282,8 +1279,7 @@ Node* EffectControlLinearizer::LowerTruncateTaggedToFloat64(Node* node) {
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kFloat64);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   Node* vtrue = ChangeSmiToInt32(value);
   vtrue = __ ChangeInt32ToFloat64(vtrue);
   __ Goto(&done, vtrue);
@@ -1371,9 +1367,8 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
           __ Call(desc, __ CEntryStubConstant(1), value,
                   __ ExternalConstant(ExternalReference(id, isolate())),
                   __ Int32Constant(1), __ NoContextConstant());
-      Node* check = ObjectIsSmi(result);
-      __ DeoptimizeIf(DeoptimizeReason::kInstanceMigrationFailed, p.feedback(),
-                      check, frame_state);
+      __ DeoptimizeIfNot(DeoptimizeReason::kInstanceMigrationFailed,
+                         p.feedback(), ObjectIsHeapObject(result), frame_state);
     }
 
     // Reload the current map of the {value}.
@@ -1442,8 +1437,7 @@ Node* EffectControlLinearizer::LowerCheckNumber(Node* node, Node* frame_state) {
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel();
 
-  Node* check0 = ObjectIsSmi(value);
-  __ GotoIfNot(check0, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   __ Goto(&done);
 
   __ Bind(&if_not_smi);
@@ -1864,9 +1858,8 @@ Node* EffectControlLinearizer::LowerCheckedTaggedSignedToInt32(
     Node* node, Node* frame_state) {
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
-  Node* check = ObjectIsSmi(value);
-  __ DeoptimizeIfNot(DeoptimizeReason::kNotASmi, params.feedback(), check,
-                     frame_state);
+  __ DeoptimizeIf(DeoptimizeReason::kNotASmi, params.feedback(),
+                  ObjectIsHeapObject(value), frame_state);
   return ChangeSmiToInt32(value);
 }
 
@@ -1879,8 +1872,7 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToInt32(Node* node,
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   // In the Smi case, just convert to int32.
   __ Goto(&done, ChangeSmiToInt32(value));
 
@@ -1941,8 +1933,7 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToFloat64(Node* node,
   auto if_smi = __ MakeLabel();
   auto done = __ MakeLabel(MachineRepresentation::kFloat64);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   // In the Smi case, just convert to int32 and then float64.
   // Otherwise, check heap numberness and load the number.
@@ -1964,9 +1955,8 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToTaggedSigned(
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
-  Node* check = ObjectIsSmi(value);
-  __ DeoptimizeIfNot(DeoptimizeReason::kNotASmi, params.feedback(), check,
-                     frame_state);
+  __ DeoptimizeIf(DeoptimizeReason::kNotASmi, params.feedback(),
+                  ObjectIsHeapObject(value), frame_state);
 
   return value;
 }
@@ -1976,9 +1966,8 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToTaggedPointer(
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
-  Node* check = ObjectIsSmi(value);
-  __ DeoptimizeIf(DeoptimizeReason::kSmi, params.feedback(), check,
-                  frame_state);
+  __ DeoptimizeIfNot(DeoptimizeReason::kSmi, params.feedback(),
+                     ObjectIsHeapObject(value), frame_state);
   return value;
 }
 
@@ -1988,8 +1977,7 @@ Node* EffectControlLinearizer::LowerTruncateTaggedToWord32(Node* node) {
   auto if_not_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   __ Goto(&done, ChangeSmiToInt32(value));
 
   __ Bind(&if_not_smi);
@@ -2011,8 +1999,7 @@ Node* EffectControlLinearizer::LowerCheckedTruncateTaggedToWord32(
   auto if_not_smi = __ MakeLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIfNot(check, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   // In the Smi case, just convert to int32.
   __ Goto(&done, ChangeSmiToInt32(value));
 
@@ -2054,8 +2041,7 @@ Node* EffectControlLinearizer::LowerObjectIsArrayBufferView(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_instance_type =
@@ -2079,8 +2065,7 @@ Node* EffectControlLinearizer::LowerObjectIsBigInt(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_instance_type =
       __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
@@ -2101,8 +2086,7 @@ Node* EffectControlLinearizer::LowerObjectIsCallable(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_bit_field =
@@ -2126,8 +2110,7 @@ Node* EffectControlLinearizer::LowerObjectIsConstructor(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_bit_field =
@@ -2151,8 +2134,7 @@ Node* EffectControlLinearizer::LowerObjectIsDetectableCallable(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_bit_field =
@@ -2185,7 +2167,7 @@ Node* EffectControlLinearizer::LowerObjectIsMinusZero(Node* node) {
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
   // Check if {value} is a Smi.
-  __ GotoIf(ObjectIsSmi(value), &done, zero);
+  __ GotoIfNot(ObjectIsHeapObject(value), &done, zero);
 
   // Check if {value} is a HeapNumber.
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
@@ -2210,7 +2192,7 @@ Node* EffectControlLinearizer::LowerObjectIsNaN(Node* node) {
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
   // Check if {value} is a Smi.
-  __ GotoIf(ObjectIsSmi(value), &done, zero);
+  __ GotoIfNot(ObjectIsHeapObject(value), &done, zero);
 
   // Check if {value} is a HeapNumber.
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
@@ -2232,8 +2214,7 @@ Node* EffectControlLinearizer::LowerObjectIsNonCallable(Node* node) {
   auto if_primitive = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check0 = ObjectIsSmi(value);
-  __ GotoIf(check0, &if_primitive);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_primitive);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_instance_type =
@@ -2264,7 +2245,7 @@ Node* EffectControlLinearizer::LowerObjectIsNumber(Node* node) {
   auto if_smi = __ MakeLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  __ GotoIf(ObjectIsSmi(value), &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   __ Goto(&done, __ WordEqual(value_map, __ HeapNumberMapConstant()));
 
@@ -2281,7 +2262,7 @@ Node* EffectControlLinearizer::LowerObjectIsReceiver(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  __ GotoIf(ObjectIsSmi(value), &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   STATIC_ASSERT(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
@@ -2309,8 +2290,7 @@ Node* EffectControlLinearizer::LowerObjectIsString(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_instance_type =
       __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
@@ -2331,8 +2311,7 @@ Node* EffectControlLinearizer::LowerObjectIsSymbol(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_instance_type =
       __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
@@ -2353,8 +2332,7 @@ Node* EffectControlLinearizer::LowerObjectIsUndetectable(Node* node) {
   auto if_smi = __ MakeDeferredLabel();
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+  __ GotoIfNot(ObjectIsHeapObject(value), &if_smi);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_bit_field =
@@ -3144,8 +3122,8 @@ void EffectControlLinearizer::LowerCheckEqualsInternalizedString(
   __ Bind(&if_notsame);
   {
     // Now {val} could still be a non-internalized String that matches {exp}.
-    __ DeoptimizeIf(DeoptimizeReason::kWrongName, VectorSlotPair(),
-                    ObjectIsSmi(val), frame_state);
+    __ DeoptimizeIfNot(DeoptimizeReason::kWrongName, VectorSlotPair(),
+                       ObjectIsHeapObject(val), frame_state);
     Node* val_map = __ LoadField(AccessBuilder::ForMap(), val);
     Node* val_instance_type =
         __ LoadField(AccessBuilder::ForMapInstanceType(), val_map);
@@ -3260,6 +3238,12 @@ Node* EffectControlLinearizer::ObjectIsSmi(Node* value) {
                       __ IntPtrConstant(kSmiTag));
 }
 
+Node* EffectControlLinearizer::ObjectIsHeapObject(Node* value) {
+  static_assert(kSmiTag == 0, "");
+  static_assert(kSmiTagMask == 1, "");
+  return __ WordAnd(value, __ IntPtrConstant(kSmiTagMask));
+}
+
 Node* EffectControlLinearizer::SmiMaxValueConstant() {
   return __ Int32Constant(Smi::kMaxValue);
 }
@@ -3280,15 +3264,13 @@ Node* EffectControlLinearizer::LowerPlainPrimitiveToWord32(Node* node) {
   auto if_to_number_smi = __ MakeLabel();
   auto done = __ MakeLabel(MachineRepresentation::kWord32);
 
-  Node* check0 = ObjectIsSmi(value);
-  __ GotoIfNot(check0, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   __ Goto(&done, ChangeSmiToInt32(value));
 
   __ Bind(&if_not_smi);
   Node* to_number = __ ToNumber(value);
 
-  Node* check1 = ObjectIsSmi(to_number);
-  __ GotoIf(check1, &if_to_number_smi);
+  __ GotoIfNot(ObjectIsHeapObject(to_number), &if_to_number_smi);
   Node* number = __ LoadField(AccessBuilder::ForHeapNumberValue(), to_number);
   __ Goto(&done, __ TruncateFloat64ToWord32(number));
 
@@ -3306,15 +3288,13 @@ Node* EffectControlLinearizer::LowerPlainPrimitiveToFloat64(Node* node) {
   auto if_to_number_smi = __ MakeLabel();
   auto done = __ MakeLabel(MachineRepresentation::kFloat64);
 
-  Node* check0 = ObjectIsSmi(value);
-  __ GotoIfNot(check0, &if_not_smi);
+  __ GotoIf(ObjectIsHeapObject(value), &if_not_smi);
   Node* from_smi = ChangeSmiToInt32(value);
   __ Goto(&done, __ ChangeInt32ToFloat64(from_smi));
 
   __ Bind(&if_not_smi);
   Node* to_number = __ ToNumber(value);
-  Node* check1 = ObjectIsSmi(to_number);
-  __ GotoIf(check1, &if_to_number_smi);
+  __ GotoIfNot(ObjectIsHeapObject(to_number), &if_to_number_smi);
 
   Node* number = __ LoadField(AccessBuilder::ForHeapNumberValue(), to_number);
   __ Goto(&done, number);
@@ -3393,8 +3373,8 @@ Node* EffectControlLinearizer::LowerMaybeGrowFastElements(Node* node,
                                ChangeInt32ToSmi(index), __ NoContextConstant());
 
   // Ensure that we were able to grow the {elements}.
-  __ DeoptimizeIf(DeoptimizeReason::kCouldNotGrowElements, params.feedback(),
-                  ObjectIsSmi(new_elements), frame_state);
+  __ DeoptimizeIfNot(DeoptimizeReason::kCouldNotGrowElements, params.feedback(),
+                     ObjectIsHeapObject(new_elements), frame_state);
   __ Goto(&done, new_elements);
 
   __ Bind(&done);
@@ -3672,7 +3652,7 @@ void EffectControlLinearizer::LowerTransitionAndStoreElement(Node* node) {
 
   auto do_store = __ MakeLabel(MachineRepresentation::kWord32);
   // We can store a smi anywhere.
-  __ GotoIf(ObjectIsSmi(value), &do_store, kind);
+  __ GotoIfNot(ObjectIsHeapObject(value), &do_store, kind);
 
   // {value} is a HeapObject.
   auto transition_smi_array = __ MakeDeferredLabel();
@@ -3739,7 +3719,7 @@ void EffectControlLinearizer::LowerTransitionAndStoreElement(Node* node) {
   {
     // Our ElementsKind is HOLEY_DOUBLE_ELEMENTS.
     auto do_double_store = __ MakeLabel();
-    __ GotoIfNot(ObjectIsSmi(value), &do_double_store);
+    __ GotoIf(ObjectIsHeapObject(value), &do_double_store);
     {
       Node* int_value = ChangeSmiToInt32(value);
       Node* float_value = __ ChangeInt32ToFloat64(int_value);
@@ -3973,7 +3953,7 @@ Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
       auto done_convert = __ MakeLabel(MachineRepresentation::kTagged);
 
       // Check if {value} is already a JSReceiver.
-      __ GotoIf(ObjectIsSmi(value), &convert_to_object);
+      __ GotoIfNot(ObjectIsHeapObject(value), &convert_to_object);
       STATIC_ASSERT(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
       Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
       Node* value_instance_type =
@@ -4006,7 +3986,7 @@ Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
       auto done_convert = __ MakeLabel(MachineRepresentation::kTagged);
 
       // Check if {value} is already a JSReceiver, or null/undefined.
-      __ GotoIf(ObjectIsSmi(value), &convert_to_object);
+      __ GotoIfNot(ObjectIsHeapObject(value), &convert_to_object);
       STATIC_ASSERT(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
       Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
       Node* value_instance_type =
@@ -4441,7 +4421,7 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
     auto if_match = __ MakeLabel();
     auto if_notmatch = __ MakeLabel();
     auto if_notsmi = __ MakeDeferredLabel();
-    __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
+    __ GotoIf(ObjectIsHeapObject(candidate_key), &if_notsmi);
     __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
               &if_notmatch);
 
