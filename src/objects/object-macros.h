@@ -54,31 +54,51 @@
 #define ACCESSORS_CHECKED2(holder, name, type, offset, get_condition, \
                            set_condition)                             \
   type* holder::name() const {                                        \
-    type* value = type::cast(READ_FIELD(this, offset));               \
+    type* value = type::cast(READ_FIELD(this, offset, Object));       \
     DCHECK(get_condition);                                            \
     return value;                                                     \
   }                                                                   \
   void holder::set_##name(type* value, WriteBarrierMode mode) {       \
     DCHECK(set_condition);                                            \
-    WRITE_FIELD(this, offset, value);                                 \
-    CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);  \
+    WRITE_FIELD(this, offset, value, object_type);                    \
+    CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode, RawField); \
   }
-#define ACCESSORS_CHECKED(holder, name, type, offset, condition) \
+
+#define WEAK_ACCESSORS_CHECKED2(holder, name, type, offset, get_condition, \
+                                set_condition)                          \
+  type* holder::name() const {                                          \
+    type* value = type::cast(READ_FIELD(this, offset, MaybeObject));    \
+    DCHECK(get_condition);                                              \
+    return value;                                                       \
+  }                                                                     \
+  void holder::set_##name(type* value, WriteBarrierMode mode) {         \
+    DCHECK(set_condition);                                              \
+    WRITE_FIELD(this, offset, value, MaybeObject);                      \
+    CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode, RawMaybeWeakField); \
+  }
+
+#define ACCESSORS_CHECKED(holder, name, type, offset, condition)        \
   ACCESSORS_CHECKED2(holder, name, type, offset, condition, condition)
+
+#define WEAK_ACCESSORS_CHECKED(holder, name, type, offset, condition)   \
+  WEAK_ACCESSORS_CHECKED2(holder, name, type, offset, condition, condition)
 
 #define ACCESSORS(holder, name, type, offset) \
   ACCESSORS_CHECKED(holder, name, type, offset, true)
+
+#define WEAK_ACCESSORS(holder, name, type, offset) \
+  WEAK_ACCESSORS_CHECKED(holder, name, type, offset, true)
 
 // Getter that returns a Smi as an int and writes an int as a Smi.
 #define SMI_ACCESSORS_CHECKED(holder, name, offset, condition) \
   int holder::name() const {                                   \
     DCHECK(condition);                                         \
-    Object* value = READ_FIELD(this, offset);                  \
+    Object* value = READ_FIELD(this, offset, Object);          \
     return Smi::ToInt(value);                                  \
   }                                                            \
   void holder::set_##name(int value) {                         \
     DCHECK(condition);                                         \
-    WRITE_FIELD(this, offset, Smi::FromInt(value));            \
+    WRITE_FIELD(this, offset, Smi::FromInt(value), Object);    \
   }
 
 #define SMI_ACCESSORS(holder, name, offset) \
@@ -130,8 +150,8 @@
 #define FIELD_ADDR_CONST(p, offset) \
   (reinterpret_cast<const byte*>(p) + offset - kHeapObjectTag)
 
-#define READ_FIELD(p, offset) \
-  (*reinterpret_cast<Object* const*>(FIELD_ADDR_CONST(p, offset)))
+#define READ_FIELD(p, offset, object_type)                                          \
+  (*reinterpret_cast<object_type* const*>(FIELD_ADDR_CONST(p, offset)))
 
 #define ACQUIRE_READ_FIELD(p, offset)           \
   reinterpret_cast<Object*>(base::Acquire_Load( \
@@ -142,13 +162,13 @@
       reinterpret_cast<const base::AtomicWord*>(FIELD_ADDR_CONST(p, offset))))
 
 #ifdef V8_CONCURRENT_MARKING
-#define WRITE_FIELD(p, offset, value)                             \
+#define WRITE_FIELD(p, offset, value, object_type)                \
   base::Relaxed_Store(                                            \
       reinterpret_cast<base::AtomicWord*>(FIELD_ADDR(p, offset)), \
       reinterpret_cast<base::AtomicWord>(value));
 #else
-#define WRITE_FIELD(p, offset, value) \
-  (*reinterpret_cast<Object**>(FIELD_ADDR(p, offset)) = value)
+#define WRITE_FIELD(p, offset, value, object_type)                \
+  (*reinterpret_cast<object_type**>(FIELD_ADDR(p, offset)) = value)
 #endif
 
 #define RELEASE_WRITE_FIELD(p, offset, value)                     \
@@ -166,13 +186,13 @@
       object, HeapObject::RawField(object, offset), value); \
   heap->RecordWrite(object, HeapObject::RawField(object, offset), value);
 
-#define CONDITIONAL_WRITE_BARRIER(heap, object, offset, value, mode)        \
-  if (mode != SKIP_WRITE_BARRIER) {                                         \
-    if (mode == UPDATE_WRITE_BARRIER) {                                     \
-      heap->incremental_marking()->RecordWrite(                             \
-          object, HeapObject::RawField(object, offset), value);             \
-    }                                                                       \
-    heap->RecordWrite(object, HeapObject::RawField(object, offset), value); \
+#define CONDITIONAL_WRITE_BARRIER(heap, object, offset, value, mode, field_getter) \
+  if (mode != SKIP_WRITE_BARRIER) {                                     \
+    if (mode == UPDATE_WRITE_BARRIER) {                                 \
+      heap->incremental_marking()->RecordWrite(                         \
+          object, HeapObject::field_getter(object, offset), value);     \
+    }                                                                   \
+    heap->RecordWrite(object, HeapObject::field_getter(object, offset), value); \
   }
 
 #define READ_DOUBLE_FIELD(p, offset) \

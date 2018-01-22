@@ -103,6 +103,7 @@
       'heap/test-mark-compact.cc',
       'heap/test-page-promotion.cc',
       'heap/test-spaces.cc',
+      'heap/test-weak-references.cc',
       'interpreter/interpreter-tester.cc',
       'interpreter/interpreter-tester.h',
       'interpreter/source-position-matcher.cc',

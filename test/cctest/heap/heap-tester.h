@@ -44,6 +44,7 @@
   V(Regress791582)                                        \
   V(Regress779503)                                        \
   V(RegressMissingWriteBarrierInAllocate)                 \
+  V(WeakReferences)                                       \
   V(WriteBarriersInCopyJSObject)
 
 #define HEAP_TEST(Name)                                                   \
