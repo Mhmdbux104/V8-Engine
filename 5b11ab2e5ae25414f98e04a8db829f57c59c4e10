@@ -22,6 +22,30 @@
       "revId": "5b11ab2e5ae25414f98e04a8db829f57c59c4e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ba7c12_3d305771",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-22T15:43:43Z",
+      "side": 1,
+      "message": "I think so, the result for randint(A, B) is A \u003c\u003d X \u003c\u003d B",
+      "parentUuid": "34c31489_aec18474",
+      "range": {
+        "startLine": 245,
+        "startChar": 29,
+        "endLine": 245,
+        "endChar": 61
+      },
+      "revId": "5b11ab2e5ae25414f98e04a8db829f57c59c4e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
