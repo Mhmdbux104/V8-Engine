@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76733a8b_79ef0820",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T18:18:33Z",
+      "side": 1,
+      "message": "nit: Would be better encapsulated IMO if this lived within output class and call here just output.without_text()",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "108ad78ab4d8b9ef70588d7d5da2b69b2cc80886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
