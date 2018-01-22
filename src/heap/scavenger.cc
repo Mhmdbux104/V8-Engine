@@ -28,6 +28,8 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
          slot_address += kPointerSize) {
       Object** slot = reinterpret_cast<Object**>(slot_address);
       Object* target = *slot;
+      DCHECK(!Internals::HasWeakHeapObjectTag(target));
+
       scavenger_->PageMemoryFence(target);
 
       if (target->IsHeapObject()) {
@@ -52,6 +54,44 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
         }
       }
     }
+  }
+
+  inline void VisitPointers(HeapObject* host, MaybeObject** start,
+                            MaybeObject** end) final {
+    // for (Address slot_address = reinterpret_cast<Address>(start);
+    //      slot_address < reinterpret_cast<Address>(end);
+    //      slot_address += kPointerSize) {
+    //   Object** slot = reinterpret_cast<Object**>(slot_address);
+    //   Object* target = *slot;
+    //   if (reinterpret_cast<intptr_t>(target) & kWeakHeapObjectBit) {
+    //     fprintf(stderr, "IterateAndScavengePromotedObjectsVisitor saw weak!!!!\n");
+    //   }
+
+    //   scavenger_->PageMemoryFence(target);
+
+    //   if (target->IsHeapObject()) {
+    //     if (heap_->InFromSpace(target)) {
+    //       scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(slot),
+    //                                  HeapObject::cast(target));
+    //       target = *slot;
+    //       scavenger_->PageMemoryFence(target);
+
+    //       if (heap_->InNewSpace(target)) {
+    //         SLOW_DCHECK(target->IsHeapObject());
+    //         SLOW_DCHECK(heap_->InToSpace(target));
+    //         RememberedSet<OLD_TO_NEW>::Insert(Page::FromAddress(slot_address),
+    //                                           slot_address);
+    //       }
+    //       SLOW_DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(
+    //           HeapObject::cast(target)));
+    //     } else if (record_slots_ &&
+    //                MarkCompactCollector::IsOnEvacuationCandidate(
+    //                    HeapObject::cast(target))) {
+    //       heap_->mark_compact_collector()->RecordSlot(host, slot, target);
+    //     }
+    //   }
+    // }
+    UNREACHABLE();
   }
 
  private:
