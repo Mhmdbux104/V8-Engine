@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f08d22e_4d53acc6",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-22T15:36:33Z",
+      "side": 1,
+      "message": "These parameters can be TNodes, the sloppy type is only needed when there are typed and non-typed callers. Check out the design doc for CSA types here - https://docs.google.com/document/d/10foP3m7SDWyFfbda96iEJ_XYOLQdd32AeoP8SD1cTcs/edit?usp\u003dsharing\n\nSame for the other helper functions you introduce here",
+      "range": {
+        "startLine": 851,
+        "startChar": 4,
+        "endLine": 851,
+        "endChar": 15
+      },
+      "revId": "c444c97b95c0f75864e76087a66139499550061a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13836699_6717077c",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-22T15:36:33Z",
+      "side": 1,
+      "message": "Nit: LoadObjectField\u003cSmi\u003e avoids the need for the CAST and is a bit more explicit",
+      "revId": "c444c97b95c0f75864e76087a66139499550061a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d991af8_baabfc00",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-22T15:36:33Z",
+      "side": 1,
+      "message": "Same thing here",
+      "range": {
+        "startLine": 1209,
+        "startChar": 11,
+        "endLine": 1209,
+        "endChar": 26
+      },
+      "revId": "c444c97b95c0f75864e76087a66139499550061a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
