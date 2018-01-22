@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b5a534_c92f02c9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-22T11:49:25Z",
+      "side": 1,
+      "message": "The TurboAssembler::Move() method will do this optimization for you.",
+      "revId": "a15473aeb909e16d4aa56d38c4f2a068c26906cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
