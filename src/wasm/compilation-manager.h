@@ -33,7 +33,14 @@ class CompilationManager {
   // Removes {job} from the list of active compile jobs.
   std::shared_ptr<AsyncCompileJob> RemoveJob(AsyncCompileJob* job);
 
+  // Destroys all existing AsyncCompileJobs without aborting the
+  // AsyncCompileJobs first. This method is not supposed to be called in
+  // combination with {AbortAllJobs}.
   void TearDown();
+
+  // Abort all AsyncCompileJobs. This method is not supposed to be called in
+  // combination with {TearDown}.
+  void AbortAllJobs();
 
  private:
   AsyncCompileJob* CreateAsyncCompileJob(Isolate* isolate,

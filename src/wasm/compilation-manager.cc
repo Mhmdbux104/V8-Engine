@@ -47,6 +47,16 @@ std::shared_ptr<AsyncCompileJob> CompilationManager::RemoveJob(
 
 void CompilationManager::TearDown() { jobs_.clear(); }
 
+void CompilationManager::AbortAllJobs() {
+  // Iterate over a copy of {jobs_}, because {job->Abort} modifies {jobs_}.
+  std::unordered_map<AsyncCompileJob*, std::shared_ptr<AsyncCompileJob>> copy =
+      jobs_;
+
+  for (auto iter = copy.begin(), end = copy.end(); iter != end; ++iter) {
+    iter->first->Abort();
+  }
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
