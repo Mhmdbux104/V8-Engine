@@ -1133,7 +1133,9 @@ class SkipList {
   }
 
   static void Update(Address addr, int size) {
+    fprintf(stderr, "address is %p\n", addr);
     Page* page = Page::FromAddress(addr);
+    fprintf(stderr, "page is %p\n", page);
     SkipList* list = page->skip_list();
     if (list == nullptr) {
       list = new SkipList();
