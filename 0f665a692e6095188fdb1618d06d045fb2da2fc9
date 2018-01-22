@@ -117,6 +117,30 @@
       "revId": "0f665a692e6095188fdb1618d06d045fb2da2fc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17f3dd6a_2f1c46ac",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-22T15:35:30Z",
+      "side": 1,
+      "message": "Maybe better, yew. I\u0027e percentage of the analysis result and 0 to switch off (i.e. 1). But rather as follow up, to get going.",
+      "parentUuid": "9cbd8d8a_da683563",
+      "range": {
+        "startLine": 224,
+        "startChar": 29,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "0f665a692e6095188fdb1618d06d045fb2da2fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
