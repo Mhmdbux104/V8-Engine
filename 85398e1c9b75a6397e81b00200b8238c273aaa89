@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b35c7dc_24ec98f8",
+        "filename": "src/wasm/compilation-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-22T10:57:19Z",
+      "side": 1,
+      "message": "Creating the copy as {std::vector\u003cAsyncCompileJob*\u003e} would be much faster, especially since the shared_ptrs would not be created. It would also consume much less memory, and only require 0-1 allocations.\nEven though this code is not performance critical, I would still prefer this, since it implements closer what you actually want to do.",
+      "revId": "85398e1c9b75a6397e81b00200b8238c273aaa89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37cd7b82_aa67f242",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-22T10:57:19Z",
+      "side": 1,
+      "message": "As discussed: Maybe something like \"Must only be called if no wasm compilation foreground tasks are scheduled.\"",
+      "revId": "85398e1c9b75a6397e81b00200b8238c273aaa89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273b4eaf_c2700c76",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-22T10:57:19Z",
+      "side": 1,
+      "message": "As discussed: \"not supposed to be called...\" sounds like a limitation, where you really want to say something like \"Can be called arbitrarily often and independent of {TearDown}.\". Also, you might want to drop a sentence about the effect: This call makes an attempt to abort all jobs ASAP, and ensures that no more callback will be called from the jobs.",
+      "revId": "85398e1c9b75a6397e81b00200b8238c273aaa89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
