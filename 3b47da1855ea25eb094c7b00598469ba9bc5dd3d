@@ -22,6 +22,30 @@
       "revId": "3b47da1855ea25eb094c7b00598469ba9bc5dd3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4c1465_b25c815b",
+        "filename": "test/mjsunit/infra-staging-flake-10.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-22T14:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14090c23_5f3190d5",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "3b47da1855ea25eb094c7b00598469ba9bc5dd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
