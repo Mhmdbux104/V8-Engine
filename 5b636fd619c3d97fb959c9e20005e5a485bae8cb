@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc89be54_3b75f4be",
+        "filename": "src/js/array.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-22T15:19:34Z",
+      "side": 1,
+      "message": "nit: Lets use IS_NUMBER(x) and IS_NUMBER(y) here for readability.",
+      "range": {
+        "startLine": 761,
+        "startChar": 10,
+        "endLine": 761,
+        "endChar": 30
+      },
+      "revId": "5b636fd619c3d97fb959c9e20005e5a485bae8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
