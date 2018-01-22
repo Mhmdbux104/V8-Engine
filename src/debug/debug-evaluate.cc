@@ -281,7 +281,6 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(NumberToStringSkipCache)             \
   /* Type checks */                      \
   V(IsJSReceiver)                        \
-  V(IsSmi)                               \
   V(IsArray)                             \
   V(IsFunction)                          \
   V(IsDate)                              \

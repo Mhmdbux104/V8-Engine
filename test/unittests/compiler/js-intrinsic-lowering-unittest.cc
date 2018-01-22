@@ -49,23 +49,6 @@ class JSIntrinsicLoweringTest : public GraphTest {
 
 
 // -----------------------------------------------------------------------------
-// %_IsSmi
-
-
-TEST_F(JSIntrinsicLoweringTest, InlineIsSmi) {
-  Node* const input = Parameter(0);
-  Node* const context = Parameter(1);
-  Node* const effect = graph()->start();
-  Node* const control = graph()->start();
-  Reduction const r = Reduce(
-      graph()->NewNode(javascript()->CallRuntime(Runtime::kInlineIsSmi, 1),
-                       input, context, effect, control));
-  ASSERT_TRUE(r.Changed());
-  EXPECT_THAT(r.replacement(), IsObjectIsSmi(input));
-}
-
-
-// -----------------------------------------------------------------------------
 // %_IsArray
 
 

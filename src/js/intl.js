@@ -55,7 +55,7 @@ macro NUMBER_IS_NAN(arg)
 endmacro
 
 macro NUMBER_IS_FINITE(arg)
-(%_IsSmi(%IS_VAR(arg)) || ((arg == arg) && (arg != 1/0) && (arg != -1/0)))
+((%IS_VAR(arg) == arg) && (arg != 1/0) && (arg != -1/0))
 endmacro
 
 // To avoid ES2015 Function name inference.
