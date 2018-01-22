@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7eba4b90_f28cc4b9",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-22T11:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae4672e_bbc5bf26",
+      "range": {
+        "startLine": 366,
+        "startChar": 10,
+        "endLine": 369,
+        "endChar": 11
+      },
+      "revId": "bf9d0c21963c3ffaaea77465e9cf577145baccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b69a09b_357fc68e",
         "filename": "src/compiler/bytecode-analysis.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "bf9d0c21963c3ffaaea77465e9cf577145baccd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6627f2b_af3a216f",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-22T11:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b69a09b_357fc68e",
+      "range": {
+        "startLine": 487,
+        "startChar": 6,
+        "endLine": 487,
+        "endChar": 20
+      },
+      "revId": "bf9d0c21963c3ffaaea77465e9cf577145baccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
