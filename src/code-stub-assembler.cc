@@ -860,20 +860,57 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArray(SloppyTNode<Object> object,
   TVARIABLE(BoolT, var_result);
   BIND(&if_true);
   {
-    var_result = ReinterpretCast<BoolT>(Int32Constant(1));
+    var_result = BoolTrueConstant();
     Goto(&exit);
   }
   BIND(&if_false);
   {
-    var_result = ReinterpretCast<BoolT>(Int32Constant(0));
+    var_result = BoolFalseConstant();
     Goto(&exit);
   }
   BIND(&exit);
   return var_result;
 }
 
-void CodeStubAssembler::BranchIfFastJSArray(Node* object, Node* context,
-                                            Label* if_true, Label* if_false) {
+TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
+    SloppyTNode<Object> object, SloppyTNode<Context> context,
+    SloppyTNode<Context> native_context, TVariable<Int32T>* var_elements_kind) {
+  Label if_true(this), if_false(this, Label::kDeferred), if_fast(this),
+      exit(this);
+  TVARIABLE(BoolT, var_result);
+  BranchIfFastJSArray(object, context, &if_fast, &if_false, var_elements_kind);
+  BIND(&if_fast);
+  {
+    // Check whether the array's map has been modified, for example [@@iterator]
+    // has been assigned with user code.
+    TNode<Int32T> elements_kind =
+        var_elements_kind == nullptr
+            ? LoadMapElementsKind(LoadMap(CAST(object)))
+            : *var_elements_kind;
+    TNode<Map> initial_jsarray_element_map =
+        LoadJSArrayElementsMap(elements_kind, native_context);
+    TNode<Map> map = LoadMap(CAST(object));
+    GotoIfNot(WordEqual(initial_jsarray_element_map, map), &if_false);
+    Branch(HasInitialArrayIteratorPrototypeMap(native_context), &if_true,
+           &if_false);
+  }
+  BIND(&if_true);
+  {
+    var_result = BoolTrueConstant();
+    Goto(&exit);
+  }
+  BIND(&if_false);
+  {
+    var_result = BoolFalseConstant();
+    Goto(&exit);
+  }
+  BIND(&exit);
+  return var_result;
+}
+
+void CodeStubAssembler::BranchIfFastJSArray(
+    Node* object, Node* context, Label* if_true, Label* if_false,
+    TVariable<Int32T>* var_elements_kind) {
   GotoIfForceSlowPath(if_false);
 
   // Bailout if receiver is a Smi.
@@ -883,7 +920,10 @@ void CodeStubAssembler::BranchIfFastJSArray(Node* object, Node* context,
   GotoIfNot(IsJSArrayMap(map), if_false);
 
   // Bailout if receiver has slow elements.
-  Node* elements_kind = LoadMapElementsKind(map);
+  TNode<Int32T> elements_kind = LoadMapElementsKind(map);
+  if (var_elements_kind != nullptr) {
+    *var_elements_kind = elements_kind;
+  }
   GotoIfNot(IsFastElementsKind(elements_kind), if_false);
 
   // Check prototype chain if receiver does not have packed elements

@@ -43,17 +43,14 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   void AddConstructorEntries(Variant variant, TNode<Context> context,
                              TNode<Context> native_context,
                              TNode<Object> collection,
-                             TNode<Object> initial_entries,
-                             TNode<BoolT> is_fast_jsarray);
+                             TNode<Object> initial_entries);
 
   // Fast path for adding constructor entries.  Assumes the entries are a fast
   // JS array (see CodeStubAssembler::BranchIfFastJSArray()).
-  void AddConstructorEntriesFromFastJSArray(Variant variant,
-                                            TNode<Context> context,
-                                            TNode<Context> native_context,
-                                            TNode<Object> collection,
-                                            TNode<JSArray> fast_jsarray,
-                                            Label* if_may_have_side_effects);
+  void AddConstructorEntriesFromFastJSArray(
+      Variant variant, TNode<Context> context, TNode<Context> native_context,
+      TNode<Object> collection, TNode<JSArray> fast_jsarray,
+      TNode<Int32T> elements_kind, Label* if_may_have_side_effects);
 
   // Adds constructor entries to a collection using the iterator protocol.
   void AddConstructorEntriesFromIterable(Variant variant,
@@ -161,11 +158,13 @@ void BaseCollectionsAssembler::AddConstructorEntry(
 
 void BaseCollectionsAssembler::AddConstructorEntries(
     Variant variant, TNode<Context> context, TNode<Context> native_context,
-    TNode<Object> collection, TNode<Object> initial_entries,
-    TNode<BoolT> is_fast_jsarray) {
+    TNode<Object> collection, TNode<Object> initial_entries) {
+  TVARIABLE(Int32T, var_elements_kind, Int32Constant(-1));
+  TVARIABLE(BoolT, use_fast_loop,
+            IsFastJSArrayWithNoCustomIteration(
+                initial_entries, context, native_context, &var_elements_kind));
   TNode<IntPtrT> at_least_space_for =
-      EstimatedInitialSize(initial_entries, is_fast_jsarray);
-  TVARIABLE(BoolT, use_fast_loop, is_fast_jsarray);
+      EstimatedInitialSize(initial_entries, use_fast_loop);
   Label allocate_table(this, &use_fast_loop), exit(this), fast_loop(this),
       slow_loop(this, Label::kDeferred);
   Goto(&allocate_table);
@@ -174,22 +173,28 @@ void BaseCollectionsAssembler::AddConstructorEntries(
     TNode<Object> table = AllocateTable(variant, context, at_least_space_for);
     StoreObjectField(collection, GetTableOffset(variant), table);
     GotoIf(IsNullOrUndefined(initial_entries), &exit);
+    GotoIfNot(
+        HasInitialCollectionPrototype(variant, native_context, collection),
+        &slow_loop);
     Branch(use_fast_loop, &fast_loop, &slow_loop);
   }
   BIND(&fast_loop);
   {
+    TNode<JSArray> initial_entries_jsarray =
+        UncheckedCast<JSArray>(initial_entries);
 #if DEBUG
-    CSA_ASSERT(this, IsFastJSArray(initial_entries, context));
-    TNode<Map> original_initial_entries_map = LoadMap(CAST(initial_entries));
+    CSA_ASSERT(this, IsFastJSArrayWithNoCustomIteration(
+                         initial_entries_jsarray, context, native_context));
+    TNode<Map> original_initial_entries_map = LoadMap(initial_entries_jsarray);
+    CSA_ASSERT(this,
+               Word32Equal(var_elements_kind,
+                           LoadMapElementsKind(original_initial_entries_map)));
 #endif
-    GotoIfNot(
-        HasInitialCollectionPrototype(variant, native_context, collection),
-        &slow_loop);
 
     Label if_may_have_side_effects(this, Label::kDeferred);
     AddConstructorEntriesFromFastJSArray(
-        variant, context, native_context, collection,
-        UncheckedCast<JSArray>(initial_entries), &if_may_have_side_effects);
+        variant, context, native_context, collection, initial_entries_jsarray,
+        var_elements_kind, &if_may_have_side_effects);
     Goto(&exit);
 
     if (variant == kMap || variant == kWeakMap) {
@@ -198,9 +203,9 @@ void BaseCollectionsAssembler::AddConstructorEntries(
       CSA_ASSERT(this, HasInitialCollectionPrototype(variant, native_context,
                                                      collection));
       CSA_ASSERT(this, WordEqual(original_initial_entries_map,
-                                 LoadMap(CAST(initial_entries))));
+                                 LoadMap(initial_entries_jsarray)));
 #endif
-      use_fast_loop = ReinterpretCast<BoolT>(Int32Constant(0));
+      use_fast_loop = BoolFalseConstant();
       Goto(&allocate_table);
     }
   }
@@ -216,15 +221,16 @@ void BaseCollectionsAssembler::AddConstructorEntries(
 void BaseCollectionsAssembler::AddConstructorEntriesFromFastJSArray(
     Variant variant, TNode<Context> context, TNode<Context> native_context,
     TNode<Object> collection, TNode<JSArray> fast_jsarray,
-    Label* if_may_have_side_effects) {
+    TNode<Int32T> elements_kind, Label* if_may_have_side_effects) {
   TNode<FixedArrayBase> elements = LoadElements(fast_jsarray);
-  TNode<Int32T> elements_kind = LoadMapElementsKind(LoadMap(fast_jsarray));
   TNode<JSFunction> add_func = GetInitialAddFunction(variant, native_context);
   CSA_ASSERT(
       this,
       WordEqual(GetAddFunction(variant, native_context, collection), add_func));
-  CSA_ASSERT(this, IsFastJSArray(fast_jsarray, context));
-  CSA_ASSERT(this, IsFastElementsKind(elements_kind));
+  CSA_ASSERT(this, Word32Equal(elements_kind,
+                               LoadMapElementsKind(LoadMap(fast_jsarray))));
+  CSA_ASSERT(this, IsFastJSArrayWithNoCustomIteration(fast_jsarray, context,
+                                                      native_context));
   TNode<IntPtrT> length = SmiUntag(LoadFastJSArrayLength(fast_jsarray));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(length, IntPtrConstant(0)));
   CSA_ASSERT(
@@ -364,15 +370,10 @@ void BaseCollectionsAssembler::GenerateConstructor(
   GotoIf(IsUndefined(new_target), &if_undefined);
 
   TNode<Context> native_context = LoadNativeContext(context);
-  TNode<BoolT> array_iterator_unchanged =
-      HasInitialArrayIteratorPrototypeMap(native_context);
-  TNode<BoolT> is_fast_jsarray = UncheckedCast<BoolT>(
-      Word32And(IsFastJSArray(iterable, context), array_iterator_unchanged));
   TNode<Object> collection = AllocateJSCollection(
       context, GetConstructor(variant, native_context), new_target);
 
-  AddConstructorEntries(variant, context, native_context, collection, iterable,
-                        is_fast_jsarray);
+  AddConstructorEntries(variant, context, native_context, collection, iterable);
   Return(collection);
 
   BIND(&if_undefined);
