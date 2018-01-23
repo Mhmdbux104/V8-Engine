@@ -115,6 +115,30 @@
       "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7faf771_0679b98f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T12:27:05Z",
+      "side": 1,
+      "message": "As mentioned offline - all but UNALLOCATED should recurse into VisitFunctionLiteral here - could you move this to the UNALLOCATED case and also add a DCHECK that we don\u0027t add the same function literal to the eager_inner_literals list more than once.",
+      "parentUuid": "796cd987_6c40005e",
+      "range": {
+        "startLine": 1261,
+        "startChar": 1,
+        "endLine": 1263,
+        "endChar": 3
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
