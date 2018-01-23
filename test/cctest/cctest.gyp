@@ -170,6 +170,7 @@
       'test-identity-map.cc',
       'test-intl.cc',
       'test-inobject-slack-tracking.cc',
+      'test-isolate-independent-builtins.cc',
       'test-liveedit.cc',
       'test-lockers.cc',
       'test-log.cc',
