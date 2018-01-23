@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1289df33_901c96ff",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 8776,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-23T15:37:34Z",
+      "side": 1,
+      "message": "intptr_t?",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ea85af_7df45190",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-23T15:37:34Z",
+      "side": 1,
+      "message": "Maybe it would be convenient to have CSA::Is[Weak/Strong]HeapObject() or similar helper methods.",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990ec521_71086543",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-23T15:37:34Z",
+      "side": 1,
+      "message": "Maybe ToStrongHeapObject(\u0026...) to make it similar to MaybeHandle::ToHandle(\u0026...).",
+      "range": {
+        "startLine": 108,
+        "startChar": 18,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec1de96_9d02f319",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-23T15:37:34Z",
+      "side": 1,
+      "message": "ToWeakHeapObject(\u0026...)",
+      "range": {
+        "startLine": 112,
+        "startChar": 25,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a42229_6ff70684",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-23T15:37:34Z",
+      "side": 1,
+      "message": "Maybe just \n  RecordWrite(object, reinterpret_cast\u003cMaybeObject**\u003e(slot), reinterpret_cast\u003cMaybeObject*\u003e(value));",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5653f775_1b64ff97",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4264,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-23T15:37:34Z",
+      "side": 1,
+      "message": "We can change the beef sentinel.",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
