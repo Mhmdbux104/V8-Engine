@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b35fb66_9e031e76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20624be_7b8f5b5f",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c35f14_8c9273db",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -41,6 +65,53 @@
         "startChar": 6,
         "endLine": 1920,
         "endChar": 0
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc40bca8_4bdbe9fc",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c35f14_8c9273db",
+      "range": {
+        "startLine": 1920,
+        "startChar": 6,
+        "endLine": 1920,
+        "endChar": 0
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45f8f0aa_b5768595",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "I tried writing a test for this one:\n\nd8\u003e function f() { };\nd8\u003e Object.defineProperty(f.prototype, \u0027length\u0027, {get: function() { return 2; } })\nd8\u003e Array.of.call(f, 1)\n(d8):1: TypeError: Cannot set property length of #\u003cf\u003e which has only a getter\nArray.of.call(f, 1)\n         ^\nTypeError: Cannot set property length of #\u003cf\u003e which has only a getter\n    at Function.of (\u003canonymous\u003e)\n    at (d8):1:10\n\nPresumably this is getting pushed to the runtime because of the fast JS array test. So I don\u0027t know if it\u0027s possible to create a fast array that hasn\u0027t got a writable length.\n\nI know I can\u0027t redefine Array.prototype.length:\n\nd8\u003e Object.defineProperty(Array.prototype, \u0027length\u0027, {get: function() { return 2; } })\n(d8):1: TypeError: Cannot redefine property: length\nObject.defineProperty(Array.prototype, \u0027length\u0027, {get: function() { return 2; } })\n       ^\nTypeError: Cannot redefine property: length\n    at Function.defineProperty (\u003canonymous\u003e)\n    at (d8):1:8",
+      "range": {
+        "startLine": 1937,
+        "startChar": 6,
+        "endLine": 1937,
+        "endChar": 31
       },
       "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -71,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "de3e514e_1a5fe242",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1943,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "We should actually have already updated the elements in the loop above. If there is a COW problem then it would get hit by the CreateDataProperty in the loop.\n\nI have no idea how to write a test to verify this though.\n\nI\u0027ll delete this check though as I agree it likely has no utility.",
+      "parentUuid": "ec13bcdb_10e31fec",
+      "range": {
+        "startLine": 1940,
+        "startChar": 6,
+        "endLine": 1943,
+        "endChar": 23
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75f998e8_4a6f293a",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -91,6 +186,30 @@
       "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915cfe57_fc0d4c1e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f998e8_4a6f293a",
+      "range": {
+        "startLine": 1945,
+        "startChar": 6,
+        "endLine": 1946,
+        "endChar": 75
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "0314cb24_7b3492ca",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "I think capacity must be taken care of already.\n\nIf the constructor creates a JS array then we pass it the size we expect so capacity will be \u003d length. If the constructor does something else then, it won\u0027t be a JS array so capacity isn\u0027t a thing.",
+      "parentUuid": "89700a28_96cdaa55",
+      "range": {
+        "startLine": 1947,
+        "startChar": 6,
+        "endLine": 1947,
+        "endChar": 55
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f5ea00_c93c3cb9",
         "filename": "test/mjsunit/regress/regress-804177.js",
         "patchSetId": 2
@@ -137,6 +280,30 @@
       "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c12428a_6ccfcfb9",
+        "filename": "test/mjsunit/regress/regress-804177.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T15:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f5ea00_c93c3cb9",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
