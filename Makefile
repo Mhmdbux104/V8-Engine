@@ -34,11 +34,6 @@ TESTFLAGS ?=
 ANDROID_NDK_HOST_ARCH ?=
 ANDROID_V8 ?= /data/local/tmp/v8
 
-$(warning Make (gyp) is deprecated. Please use GN instead.)
-$(warning See https://github.com/v8/v8/wiki/Building-with-GN)
-$(warning Or contact yangguo@chromium.org.)
-$(error Expect the Makefile to be removed soon)
-
 # Special build flags. Use them like this: "make library=shared"
 
 # library=shared || component=shared_library
@@ -462,6 +457,10 @@ $(ENVFILE): $(ENVFILE).new
 
 # Stores current GYPFLAGS in a file.
 $(ENVFILE).new:
+	$(warning Make (gyp) is deprecated. Please use GN instead.)
+	$(warning See https://github.com/v8/v8/wiki/Building-with-GN)
+	$(warning Or contact yangguo@chromium.org.)
+	$(error Expect the Makefile to be removed soon)
 	$(eval CXX_TARGET_ARCH:=$(shell $(CXX) -v 2>&1 | grep ^Target: | \
 	        cut -f 2 -d " " | cut -f 1 -d "-" ))
 	$(eval CXX_TARGET_ARCH:=$(subst aarch64,arm64,$(CXX_TARGET_ARCH)))
