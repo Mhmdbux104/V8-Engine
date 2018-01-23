@@ -565,30 +565,20 @@ void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
   TNode<JSFunction> const default_constructor = CAST(LoadContextElement(
       LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
 
-  Label construct(this), if_detached(this), if_notdetached(this),
-      check_for_sab(this), if_buffernotshared(this), check_prototype(this),
-      done(this);
+  Label construct(this), if_buffernotshared(this), check_prototype(this),
+      detached_error(this), done(this);
   TVARIABLE(JSReceiver, buffer_constructor, default_constructor);
 
   TNode<JSArrayBuffer> source_buffer = LoadObjectField<JSArrayBuffer>(
       typed_array, JSArrayBufferView::kBufferOffset);
-  Branch(IsDetachedBuffer(source_buffer), &if_detached, &if_notdetached);
+  GotoIf(IsDetachedBuffer(source_buffer), &detached_error);
 
-  // TODO(petermarshall): Throw on detached typedArray.
-  TVARIABLE(Smi, source_length);
-  BIND(&if_detached);
-  source_length = SmiConstant(0);
-  Goto(&check_for_sab);
-
-  BIND(&if_notdetached);
-  source_length =
+  TNode<Smi> source_length =
       CAST(LoadObjectField(typed_array, JSTypedArray::kLengthOffset));
-  Goto(&check_for_sab);
 
   // The spec requires that constructing a typed array using a SAB-backed typed
   // array use the ArrayBuffer constructor, not the species constructor. See
   // https://tc39.github.io/ecma262/#sec-typedarray-typedarray.
-  BIND(&check_for_sab);
   TNode<Uint32T> bitfield =
       LoadObjectField<Uint32T>(source_buffer, JSArrayBuffer::kBitFieldOffset);
   Branch(IsSetWord32<JSArrayBuffer::IsShared>(bitfield), &construct,
@@ -598,14 +588,12 @@ void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
   {
     buffer_constructor =
         CAST(SpeciesConstructor(context, source_buffer, default_constructor));
-    // TODO(petermarshall): Throw on detached typedArray.
-    GotoIfNot(IsDetachedBuffer(source_buffer), &construct);
-    source_length = SmiConstant(0);
     Goto(&construct);
   }
 
   BIND(&construct);
   {
+    GotoIf(IsDetachedBuffer(source_buffer), &detached_error);
     ConstructByArrayLike(context, holder, typed_array, source_length,
                          element_size);
     Node* proto =
@@ -617,6 +605,9 @@ void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
 
     Goto(&done);
   }
+
+  BIND(&detached_error);
+  { ThrowTypeError(context, MessageTemplate::kDetachedOperation, "Construct"); }
 
   BIND(&done);
 }
