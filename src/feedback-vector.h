@@ -582,10 +582,9 @@ class FeedbackNexus {
   }
 
   virtual InlineCacheState StateFromFeedback() const = 0;
-  virtual int ExtractMaps(MapHandles* maps) const;
-  virtual MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const;
-  virtual bool FindHandlers(ObjectHandles* code_list, int length = -1) const;
-  virtual Name* FindFirstName() const { return nullptr; }
+  int ExtractMaps(MapHandles* maps) const;
+  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const;
+  bool FindHandlers(ObjectHandles* code_list, int length = -1) const;
 
   bool IsCleared() {
     InlineCacheState state = StateFromFeedback();
@@ -642,17 +641,6 @@ class CallICNexus final : public FeedbackNexus {
 
   InlineCacheState StateFromFeedback() const final;
 
-  int ExtractMaps(MapHandles* maps) const final {
-    // CallICs don't record map feedback.
-    return 0;
-  }
-  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const final {
-    return MaybeHandle<Code>();
-  }
-  bool FindHandlers(ObjectHandles* code_list, int length = -1) const final {
-    return length == 0;
-  }
-
   int GetCallCount();
   void SetSpeculationMode(SpeculationMode mode);
   SpeculationMode GetSpeculationMode();
@@ -697,7 +685,7 @@ class KeyedLoadICNexus : public FeedbackNexus {
   KeyedAccessLoadMode GetKeyedAccessLoadMode() const;
   IcCheckType GetKeyType() const;
   InlineCacheState StateFromFeedback() const override;
-  Name* FindFirstName() const override;
+  Name* FindFirstName() const;
 };
 
 class StoreICNexus : public FeedbackNexus {
@@ -726,17 +714,6 @@ class GlobalICNexus : public FeedbackNexus {
   GlobalICNexus(FeedbackVector* vector, FeedbackSlot slot)
       : FeedbackNexus(vector, slot) {
     DCHECK(vector->IsGlobalIC(slot));
-  }
-
-  int ExtractMaps(MapHandles* maps) const final {
-    // Load/StoreGlobalICs don't record map feedback.
-    return 0;
-  }
-  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const final {
-    return MaybeHandle<Code>();
-  }
-  bool FindHandlers(ObjectHandles* code_list, int length = -1) const final {
-    return length == 0;
   }
 
   void ConfigureUninitialized() override;
@@ -805,7 +782,7 @@ class KeyedStoreICNexus : public FeedbackNexus {
   IcCheckType GetKeyType() const;
 
   InlineCacheState StateFromFeedback() const override;
-  Name* FindFirstName() const override;
+  Name* FindFirstName() const;
 };
 
 class BinaryOpICNexus final : public FeedbackNexus {
@@ -821,17 +798,6 @@ class BinaryOpICNexus final : public FeedbackNexus {
 
   InlineCacheState StateFromFeedback() const final;
   BinaryOperationHint GetBinaryOperationFeedback() const;
-
-  int ExtractMaps(MapHandles* maps) const final {
-    // BinaryOpICs don't record map feedback.
-    return 0;
-  }
-  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const final {
-    return MaybeHandle<Code>();
-  }
-  bool FindHandlers(ObjectHandles* code_list, int length = -1) const final {
-    return length == 0;
-  }
 };
 
 class CompareICNexus final : public FeedbackNexus {
@@ -847,17 +813,6 @@ class CompareICNexus final : public FeedbackNexus {
 
   InlineCacheState StateFromFeedback() const final;
   CompareOperationHint GetCompareOperationFeedback() const;
-
-  int ExtractMaps(MapHandles* maps) const final {
-    // CompareICs don't record map feedback.
-    return 0;
-  }
-  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const final {
-    return MaybeHandle<Code>();
-  }
-  bool FindHandlers(ObjectHandles* code_list, int length = -1) const final {
-    return length == 0;
-  }
 };
 
 class ForInICNexus final : public FeedbackNexus {
@@ -873,14 +828,6 @@ class ForInICNexus final : public FeedbackNexus {
 
   InlineCacheState StateFromFeedback() const final;
   ForInHint GetForInFeedback() const;
-
-  int ExtractMaps(MapHandles* maps) const final { return 0; }
-  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const final {
-    return MaybeHandle<Code>();
-  }
-  bool FindHandlers(ObjectHandles* code_list, int length = -1) const final {
-    return length == 0;
-  }
 };
 
 class InstanceOfICNexus final : public FeedbackNexus {
@@ -898,14 +845,6 @@ class InstanceOfICNexus final : public FeedbackNexus {
 
   InlineCacheState StateFromFeedback() const final;
   MaybeHandle<JSObject> GetConstructorFeedback() const;
-
-  int ExtractMaps(MapHandles* maps) const final { return 0; }
-  MaybeHandle<Object> FindHandlerForMap(Handle<Map> map) const final {
-    return MaybeHandle<Code>();
-  }
-  bool FindHandlers(ObjectHandles* code_list, int length = -1) const final {
-    return length == 0;
-  }
 };
 
 class StoreDataPropertyInLiteralICNexus : public FeedbackNexus {

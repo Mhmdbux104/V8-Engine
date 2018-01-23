@@ -279,7 +279,7 @@ bool IC::RecomputeHandlerForName(Handle<Object> name) {
   if (is_keyed()) {
     // Determine whether the failure is due to a name failure.
     if (!name->IsName()) return false;
-    Name* stub_name = nexus()->FindFirstName();
+    Name* stub_name = FindFirstName();
     if (*name != stub_name) return false;
   }
 
@@ -521,10 +521,22 @@ static bool AddOneReceiverMapIfMissing(MapHandles* receiver_maps,
   return true;
 }
 
+Name* IC::FindFirstName() const {
+  DCHECK(is_keyed());
+  Name* name;
+  if (IsKeyedLoadIC()) {
+    name = casted_nexus<KeyedLoadICNexus>()->FindFirstName();
+  } else {
+    DCHECK(IsKeyedStoreIC());
+    name = casted_nexus<KeyedStoreICNexus>()->FindFirstName();
+  }
+  return name;
+}
+
 bool IC::UpdatePolymorphicIC(Handle<Name> name, Handle<Object> handler) {
   DCHECK(IsHandler(*handler));
   if (is_keyed() && state() != RECOMPUTE_HANDLER) {
-    if (nexus()->FindFirstName() != *name) return false;
+    if (FindFirstName() != *name) return false;
   }
   Handle<Map> map = receiver_map();
   MapHandles maps;
@@ -573,7 +585,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name, Handle<Object> handler) {
   if (number_of_valid_maps == 1) {
     ConfigureVectorState(name, receiver_map(), handler);
   } else {
-    if (is_keyed() && nexus()->FindFirstName() != *name) return false;
+    if (is_keyed() && FindFirstName() != *name) return false;
     if (handler_to_overwrite >= 0) {
       handlers[handler_to_overwrite] = handler;
       if (!map.is_identical_to(maps.at(handler_to_overwrite))) {

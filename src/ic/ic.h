@@ -130,6 +130,7 @@ class IC {
   bool is_keyed() const { return IsKeyedLoadIC() || IsKeyedStoreIC(); }
   bool ShouldRecomputeHandler(Handle<String> name);
 
+  Name* FindFirstName() const;
   Handle<Map> receiver_map() { return receiver_map_; }
   void update_receiver_map(Handle<Object> receiver) {
     if (receiver->IsSmi()) {
@@ -157,6 +158,10 @@ class IC {
     return state() == RECOMPUTE_HANDLER ? old_state_ : state();
   }
 
+  template <class NexusClass>
+  const NexusClass* casted_nexus() const {
+    return static_cast<const NexusClass*>(nexus_);
+  }
   template <class NexusClass>
   NexusClass* casted_nexus() {
     return static_cast<NexusClass*>(nexus_);
