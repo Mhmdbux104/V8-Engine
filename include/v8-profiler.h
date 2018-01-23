@@ -626,6 +626,46 @@ class V8_EXPORT AllocationProfile {
   static const int kNoColumnNumberInfo = Message::kNoColumnInfo;
 };
 
+class V8_EXPORT EmbedderGraph {
+ public:
+  enum class NodeType { kRoot, kV8, kEmbedder };
+  class Node {
+   public:
+    virtual NodeType Type() = 0;
+    virtual ~Node() {}
+
+   protected:
+    Node() {}
+
+   private:
+    Node(const Node&);
+    Node& operator=(const Node&);
+  };
+
+  class EmbedderNode : public Node {
+   public:
+    NodeType Type() final { return NodeType::kEmbedder; }
+
+    virtual std::string Label() = 0;
+    virtual intptr_t SizeInBytes() = 0;
+
+   protected:
+    EmbedderNode() {}
+    virtual ~EmbedderNode() {}
+
+   private:
+    EmbedderNode(const EmbedderNode&);
+    EmbedderNode& operator=(const EmbedderNode&);
+  };
+
+  virtual Node* V8Node(const v8::Local<v8::Value>& value) = 0;
+
+  virtual Node* RootNode(const std::string& label) = 0;
+
+  virtual void AddEdge(Node* from, Node* to) = 0;
+
+  virtual ~EmbedderGraph(){};
+};
 
 /**
  * Interface for controlling heap profiling. Instance of the
@@ -650,6 +690,9 @@ class V8_EXPORT HeapProfiler {
     RetainerGroups groups;
     RetainerEdges edges;
   };
+
+  typedef void (*BuildEmbedderGraphCallback)(v8::Isolate* isolate,
+                                             v8::EmbedderGraph* graph);
 
   /**
    * Callback function invoked to retrieve all RetainerInfos from the embedder.
@@ -808,6 +851,7 @@ class V8_EXPORT HeapProfiler {
       uint16_t class_id,
       WrapperInfoCallback callback);
 
+  void SetBuildEmbedderGraphCallback(BuildEmbedderGraphCallback callback);
   void SetGetRetainerInfosCallback(GetRetainerInfosCallback callback);
 
   /**
@@ -896,7 +940,6 @@ class V8_EXPORT RetainedObjectInfo {  // NOLINT
   RetainedObjectInfo(const RetainedObjectInfo&);
   RetainedObjectInfo& operator=(const RetainedObjectInfo&);
 };
-
 
 /**
  * A struct for exporting HeapStats data from V8, using "push" model.
