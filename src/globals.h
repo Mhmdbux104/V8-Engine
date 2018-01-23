@@ -421,14 +421,10 @@ const intptr_t kWeakReferenceTagMask = (1 << kWeakReferenceTagSize) - 1;
 // Zap-value: The value used for zapping dead objects.
 // Should be a recognizable hex value tagged as a failure.
 #ifdef V8_HOST_ARCH_64_BIT
-const Address kZapValue =
-    reinterpret_cast<Address>(uint64_t{0xdeadbeedbeadbeef});
-const Address kHandleZapValue =
-    reinterpret_cast<Address>(uint64_t{0x1baddead0baddeaf});
-const Address kGlobalHandleZapValue =
-    reinterpret_cast<Address>(uint64_t{0x1baffed00baffedf});
-const Address kFromSpaceZapValue =
-    reinterpret_cast<Address>(uint64_t{0x1beefdad0beefdaf});
+constexpr uint64_t kZapValue = uint64_t{0xdeadbeedbeadbeef};
+constexpr uint64_t kHandleZapValue = uint64_t{0x1baddead0baddeaf};
+constexpr uint64_t kGlobalHandleZapValue = uint64_t{0x1baffed00baffedf};
+constexpr uint64_t kFromSpaceZapValue = uint64_t{0x1beefdad0beefdaf};
 const uint64_t kDebugZapValue = uint64_t{0xbadbaddbbadbaddb};
 const uint64_t kSlotsZapValue = uint64_t{0xbeefdeadbeefdeef};
 const uint64_t kFreeListZapValue = 0xfeed1eaffeed1eaf;
