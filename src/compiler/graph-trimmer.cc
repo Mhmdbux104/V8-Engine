@@ -12,8 +12,12 @@ namespace internal {
 namespace compiler {
 
 GraphTrimmer::GraphTrimmer(Zone* zone, Graph* graph)
-    : graph_(graph), is_live_(graph, 2), live_(zone) {
+    : graph_(graph),
+      is_live_(graph, 2),
+      live_(zone),
+      skipped_input_nodes_(zone) {
   live_.reserve(graph->NodeCount());
+  skipped_input_nodes_.reserve(graph->NodeCount() / 4);
 }
 
 
@@ -39,41 +43,48 @@ void GraphTrimmer::TrimGraph() {
   // Compute transitive closure of live nodes.
   for (size_t i = 0; i < live_.size(); ++i) {
     Node* const live = live_[i];
+    bool skipped_input = false;
+    size_t input_index = 0;
+    const Operator* op = live->op();
+    int first_effect_input = op->ValueInputCount();
+    int effect_input_count = op->EffectInputCount();
     for (Edge edge : live->input_edges()) {
       Node* input = edge.to();
-      if (NodeProperties::IsEffectEdge(edge)) {
+      if (input_index - first_effect_input <
+          static_cast<size_t>(effect_input_count)) {
         while (IsSideEffectFree(input->op())) {
           // Side-effect free effect chain nodes can be removed from the effect
           // chain when only their effect output is used. So we ignore the
           // effect chain use when determining liveness.
           DCHECK_EQ(1, input->op()->EffectInputCount());
           input = NodeProperties::GetEffectInput(input);
+          skipped_input = true;
         }
       }
       MarkAsLive(input);
+      input_index++;
     }
+    if (skipped_input) skipped_input_nodes_.push_back(live);
   }
 
   // Remove unused side-effect-free nodes from the effect chain.
   // These are exactly the nodes we skipped before and that don't have value
   // uses. This has to be done before we remove dead->live edges because we need
   // to read the effect predecessor from the dead effect chain node.
-  for (Node* const live : live_) {
+  for (Node* const live : skipped_input_nodes_) {
     DCHECK(IsLive(live));
     for (Edge edge : live->input_edges()) {
       Node* input = edge.to();
-      if (NodeProperties::IsEffectEdge(edge)) {
-        Node* new_input = input;
-        while (!IsLive(new_input)) {
-          DCHECK(IsSideEffectFree(new_input->op()));
-          if (FLAG_trace_turbo_trimming) {
-            OFStream os(stdout);
-            os << "DeadEffectChainNode: " << *new_input << std::endl;
-          }
-          new_input = NodeProperties::GetEffectInput(new_input);
+      Node* new_input = input;
+      while (!IsLive(new_input)) {
+        DCHECK(IsSideEffectFree(new_input->op()));
+        if (FLAG_trace_turbo_trimming) {
+          OFStream os(stdout);
+          os << "DeadEffectChainNode: " << *new_input << std::endl;
         }
-        if (new_input != input) edge.UpdateTo(new_input);
+        new_input = NodeProperties::GetEffectInput(new_input);
       }
+      if (new_input != input) edge.UpdateTo(new_input);
     }
   }
 
