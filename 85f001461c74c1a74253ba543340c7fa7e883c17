@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f55abd20_da3b8976",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1925,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T17:07:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by this? Maybe this comment should live next to the kCreateDataProperty, since I guess the idea is that we could speed up the setting of the elements for the fast-array case as well?",
+      "range": {
+        "startLine": 1923,
+        "startChar": 4,
+        "endLine": 1925,
+        "endChar": 19
+      },
+      "revId": "85f001461c74c1a74253ba543340c7fa7e883c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

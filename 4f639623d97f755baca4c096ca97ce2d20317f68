@@ -46,6 +46,53 @@
       "revId": "4f639623d97f755baca4c096ca97ce2d20317f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e6fee4e_56fe8b0a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T17:07:55Z",
+      "side": 1,
+      "message": "Shrinking the backing store is a specific operation (in the same way as filling elements with holes is), and we aren\u0027t checking for the same conditions as we would for shrinking the backing store (and indeed we would be wrong to do so since we would miss situations where we need to fill with holes).\n\nWhat I want to avoid here is that someone comes along, reads the comment and things the branch should be updated to only go to the runtime if we are actually shrinking the backing store. Instead we should always go if we are reducing the length.\n\nMaybe: \"the new length is greater than or equal to the old length\" and leave the description of why in the code below.",
+      "parentUuid": "7d4640a6_a3079e19",
+      "range": {
+        "startLine": 1918,
+        "startChar": 10,
+        "endLine": 1918,
+        "endChar": 57
+      },
+      "revId": "4f639623d97f755baca4c096ca97ce2d20317f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12a39cc2_70c5cf68",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T17:07:55Z",
+      "side": 1,
+      "message": "and / or shrink the backing store.",
+      "range": {
+        "startLine": 1940,
+        "startChar": 36,
+        "endLine": 1940,
+        "endChar": 37
+      },
+      "revId": "4f639623d97f755baca4c096ca97ce2d20317f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

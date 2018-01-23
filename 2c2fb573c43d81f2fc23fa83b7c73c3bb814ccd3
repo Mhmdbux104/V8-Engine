@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "153f52e2_49d24288",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T17:07:55Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear - I was asking for a more specific title (i.e., not \"Fix Array.of crashes\" but something that describes how they are fixed.",
+      "parentUuid": "05077cd5_3dbd9b4d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c35f14_8c9273db",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Even with Object.freeze, it seemed to work (as in throwing the TypeError). I\u0027m inclined to leave this line with a TODO saying to consider removing it.\n\nCan\u0027t repro the Reference error using origin/master, but have created the test as I think you intended.",
       "parentUuid": "87321454_127dcc39",
+      "range": {
+        "startLine": 1937,
+        "startChar": 6,
+        "endLine": 1937,
+        "endChar": 31
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac92169f_44e95da5",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T17:07:55Z",
+      "side": 1,
+      "message": "I think we need to maintain this line (otherwise I don\u0027t see why it would be in Array.pop which would have the same constraints) Thanks for adding the test.",
+      "parentUuid": "9fed9d95_7a61bdcc",
       "range": {
         "startLine": 1937,
         "startChar": 6,
