@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "731dae0e_b6a70d1a",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-23T13:55:34Z",
+      "side": 1,
+      "message": "nit: \"them\" or \"it\" or drop it",
+      "range": {
+        "startLine": 108,
+        "startChar": 65,
+        "endLine": 108,
+        "endChar": 67
+      },
+      "revId": "cc3cb936a2fa6997447114a5f7d0140b88c4d890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cda2ad_15b201af",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-23T13:55:34Z",
+      "side": 1,
+      "message": "nit: tests",
+      "range": {
+        "startLine": 108,
+        "startChar": 45,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "cc3cb936a2fa6997447114a5f7d0140b88c4d890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551a2baa_d3a8b1d6",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-23T13:55:34Z",
+      "side": 1,
+      "message": "nit: Maybe pull the conditions into the add function?",
+      "range": {
+        "startLine": 267,
+        "startChar": 5,
+        "endLine": 267,
+        "endChar": 33
+      },
+      "revId": "cc3cb936a2fa6997447114a5f7d0140b88c4d890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3218688_2ced5f23",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-23T13:55:34Z",
+      "side": 1,
+      "message": "nit: set,\n(I assume)",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "cc3cb936a2fa6997447114a5f7d0140b88c4d890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
