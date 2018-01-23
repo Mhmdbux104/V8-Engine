@@ -91,6 +91,30 @@
       "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796cd987_6c40005e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-23T12:08:14Z",
+      "side": 1,
+      "message": "VisitFunctionDeclaration in ast-numbering calls VisitFunctionLiteral.",
+      "parentUuid": "d279cd2e_010f1138",
+      "range": {
+        "startLine": 1261,
+        "startChar": 1,
+        "endLine": 1263,
+        "endChar": 3
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
