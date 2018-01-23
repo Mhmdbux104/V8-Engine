@@ -8,9 +8,8 @@
 // Flags: --expose-wasm --allow-natives-syntax
 
 const known_failures = {
-  // Enter failing tests like follows:
-  // "'WebAssembly.Instance.prototype.exports' accessor property":
-  //  'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
+  "'WebAssembly.Instance.prototype.exports' accessor property":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
 };
 
 let failures = [];
