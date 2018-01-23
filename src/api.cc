@@ -10470,6 +10470,12 @@ void HeapProfiler::SetWrapperClassInfoProvider(uint16_t class_id,
                                                                callback);
 }
 
+void HeapProfiler::SetBuildEmbedderGraphCallback(
+    BuildEmbedderGraphCallback callback) {
+  reinterpret_cast<i::HeapProfiler*>(this)->SetBuildEmbedderGraphCallback(
+      callback);
+}
+
 void HeapProfiler::SetGetRetainerInfosCallback(
     GetRetainerInfosCallback callback) {
   reinterpret_cast<i::HeapProfiler*>(this)->SetGetRetainerInfosCallback(

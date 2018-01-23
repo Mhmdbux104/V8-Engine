@@ -478,6 +478,55 @@ class V8HeapExplorer : public HeapEntriesAllocator {
 
 class NativeGroupRetainedObjectInfo;
 
+class EmbedderGraphImpl : public EmbedderGraph {
+ public:
+  struct Edge {
+    Node* from;
+    Node* to;
+  };
+
+  class V8NodeImpl : public Node {
+   public:
+    V8NodeImpl(Object* object) : object_(object) {}
+    NodeType Type() final { return NodeType::kV8; }
+    Object* GetObject() { return object_; }
+
+   private:
+    Object* object_;
+    V8NodeImpl(const V8NodeImpl&);
+    V8NodeImpl& operator=(const V8NodeImpl&);
+  };
+
+  class RootNodeImpl : public Node {
+   public:
+    RootNodeImpl(const std::string& label) : label_(label) {}
+    NodeType Type() final { return NodeType::kRoot; }
+    std::string Label() { return label_; }
+
+   private:
+    std::string label_;
+    RootNodeImpl(const RootNodeImpl&);
+    RootNodeImpl& operator=(const RootNodeImpl&);
+  };
+
+  EmbedderGraphImpl(DisallowHeapAllocation& promise) {}
+  ~EmbedderGraphImpl() final {
+    for (auto node : nodes_) {
+      delete node;
+    }
+  }
+
+  Node* V8Node(const v8::Local<v8::Value>& value) final;
+  Node* RootNode(const std::string& label) final;
+  void AddEdge(Node* from, Node* to) final;
+
+  const std::unordered_set<Node*>& nodes() { return nodes_; }
+  const std::vector<Edge>& edges() { return edges_; }
+
+ private:
+  std::unordered_set<Node*> nodes_;
+  std::vector<Edge> edges_;
+};
 
 // An implementation of retained native objects extractor.
 class NativeObjectsExplorer {
@@ -498,6 +547,7 @@ class NativeObjectsExplorer {
   void SetWrapperNativeReferences(HeapObject* wrapper,
                                       v8::RetainedObjectInfo* info);
   void VisitSubtreeWrapper(Object** p, uint16_t class_id);
+  HeapEntry* EntryForEmbedderGraphNode(EmbedderGraphImpl::Node* node);
 
   static uint32_t InfoHash(v8::RetainedObjectInfo* info) {
     return ComputeIntegerHash(static_cast<uint32_t>(info->GetHash()));
@@ -524,6 +574,7 @@ class NativeObjectsExplorer {
   base::CustomMatcherHashMap native_groups_;
   HeapEntriesAllocator* synthetic_entries_allocator_;
   HeapEntriesAllocator* native_entries_allocator_;
+  HeapEntriesAllocator* embedder_entries_allocator_;
   // Used during references extraction.
   SnapshotFiller* filler_;
   v8::HeapProfiler::RetainerEdges edges_;
