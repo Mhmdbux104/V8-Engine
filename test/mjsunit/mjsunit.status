@@ -641,6 +641,9 @@
   'ignition/regress-672027': [PASS, ['tsan', SKIP]],
   'string-replace-gc': [PASS, SLOW, ['mode == debug', SKIP]],
 
+  # Unsuitable for GC fuzzing because coverage information is lost on GC.
+  'code-coverage-ad-hoc': [SKIP],
+
   # Fails allocation on tsan.
   'es6/classes': [PASS, ['tsan', SKIP]],
 }],  # 'gc_fuzzer'
