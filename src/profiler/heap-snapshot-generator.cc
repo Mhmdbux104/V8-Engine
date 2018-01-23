@@ -808,6 +808,27 @@ class IndexedReferencesExtractor : public ObjectVisitor {
                                      index * kPointerSize);
     }
   }
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
+    for (MaybeObject** p = start; p < end; p++) {
+      int index = static_cast<int>(reinterpret_cast<Object**>(p) - HeapObject::RawField(parent_obj_, 0));
+      ++next_index_;
+      // |p| could be outside of the object, e.g., while visiting RelocInfo of
+      // code objects.
+      if (reinterpret_cast<Object**>(p) >= parent_start_ && reinterpret_cast<Object**>(p) < parent_end_ && generator_->marks_[index]) {
+        generator_->marks_[index] = false;
+        continue;
+      }
+      HeapObject* heap_object;
+      Object* object;
+      if ((*p)->IsWeakHeapObject(&heap_object)) {
+        generator_->SetHiddenReference(parent_obj_, parent_, next_index_, heap_object,
+                                       index * kPointerSize);
+      } else if ((*p)->IsObject(&object)) {
+        generator_->SetHiddenReference(parent_obj_, parent_, next_index_, object,
+                                       index * kPointerSize);
+      }
+    }
+  }
 
  private:
   V8HeapExplorer* generator_;

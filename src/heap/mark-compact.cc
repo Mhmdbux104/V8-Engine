@@ -63,12 +63,17 @@ class MarkingVerifier : public ObjectVisitor, public RootVisitor {
   virtual Bitmap* bitmap(const MemoryChunk* chunk) = 0;
 
   virtual void VerifyPointers(Object** start, Object** end) = 0;
+  virtual void VerifyPointers(MaybeObject** start, MaybeObject** end) = 0;
 
   virtual bool IsMarked(HeapObject* object) = 0;
 
   virtual bool IsBlackOrGrey(HeapObject* object) = 0;
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
+    VerifyPointers(start, end);
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
     VerifyPointers(start, end);
   }
 
@@ -182,6 +187,10 @@ class FullMarkingVerifier : public MarkingVerifier {
     }
   }
 
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    // FIXME: implement
+  }
+
   void VisitEmbeddedPointer(Code* host, RelocInfo* rinfo) override {
     DCHECK(rinfo->rmode() == RelocInfo::EMBEDDED_OBJECT);
     if (!host->IsWeakObject(rinfo->target_object())) {
@@ -228,6 +237,10 @@ class YoungGenerationMarkingVerifier : public MarkingVerifier {
     }
   }
 
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
+  }
+
  private:
   MinorMarkCompactCollector::NonAtomicMarkingState* marking_state_;
 };
@@ -237,6 +250,10 @@ class EvacuationVerifier : public ObjectVisitor, public RootVisitor {
   virtual void Run() = 0;
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
+    VerifyPointers(start, end);
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) override {
     VerifyPointers(start, end);
   }
 
@@ -250,6 +267,7 @@ class EvacuationVerifier : public ObjectVisitor, public RootVisitor {
   inline Heap* heap() { return heap_; }
 
   virtual void VerifyPointers(Object** start, Object** end) = 0;
+  virtual void VerifyPointers(MaybeObject** start, MaybeObject** end) = 0;
 
   void VerifyRoots(VisitMode mode);
   void VerifyEvacuationOnPage(Address start, Address end);
@@ -319,6 +337,9 @@ class FullEvacuationVerifier : public EvacuationVerifier {
       }
     }
   }
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    // FIXME: implement
+  }
 };
 
 class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
@@ -342,6 +363,9 @@ class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
         CHECK_IMPLIES(heap()->InNewSpace(object), heap()->InToSpace(object));
       }
     }
+  }
+  void VerifyPointers(MaybeObject** start, MaybeObject** end) override {
+    UNREACHABLE();
   }
 };
 
@@ -1003,7 +1027,15 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
   }
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) final {
-    for (Object** p = start; p < end; p++) MarkObject(host, *p);
+    for (Object** p = start; p < end; p++) {
+      DCHECK(!Internals::HasWeakHeapObjectTag(*p));
+      MarkObject(host, *p);
+    }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
+    // FIXME: is this needed?
   }
 
   // VisitEmbedderPointer is defined by ObjectVisitor to call VisitPointers.
@@ -1042,6 +1074,10 @@ class InternalizedStringTableCleaner : public ObjectVisitor {
         }
       }
     }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
   }
 
   int PointersRemoved() {
@@ -1182,6 +1218,11 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
       : collector_(collector) {}
 
   inline void VisitPointer(HeapObject* host, Object** p) final {
+    DCHECK(!Internals::HasWeakHeapObjectTag(*p));
+    RecordMigratedSlot(host, *p, reinterpret_cast<Address>(p));
+  }
+
+  inline void VisitPointer(HeapObject* host, MaybeObject** p) final {
     RecordMigratedSlot(host, *p, reinterpret_cast<Address>(p));
   }
 
@@ -1191,6 +1232,10 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
       RecordMigratedSlot(host, *start, reinterpret_cast<Address>(start));
       ++start;
     }
+  }
+
+  inline void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
   }
 
   inline void VisitCodeTarget(Code* host, RelocInfo* rinfo) override {
@@ -1218,9 +1263,9 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
   inline void VisitInternalReference(Code* host, RelocInfo* rinfo) final {}
 
  protected:
-  inline virtual void RecordMigratedSlot(HeapObject* host, Object* value,
+  inline virtual void RecordMigratedSlot(HeapObject* host, MaybeObject* value,
                                          Address slot) {
-    if (value->IsHeapObject()) {
+    if (value->IsStrongOrWeakHeapObject()) {
       Page* p = Page::FromAddress(reinterpret_cast<Address>(value));
       if (p->InNewSpace()) {
         DCHECK_IMPLIES(p->InToSpace(),
@@ -1305,9 +1350,9 @@ class YoungGenerationRecordMigratedSlotVisitor final
     return collector_->non_atomic_marking_state()->IsBlack(object);
   }
 
-  inline void RecordMigratedSlot(HeapObject* host, Object* value,
+  inline void RecordMigratedSlot(HeapObject* host, MaybeObject* value,
                                  Address slot) final {
-    if (value->IsHeapObject()) {
+    if (value->IsStrongOrWeakHeapObject()) {
       Page* p = Page::FromAddress(reinterpret_cast<Address>(value));
       if (p->InNewSpace()) {
         DCHECK_IMPLIES(p->InToSpace(),
@@ -1731,12 +1776,25 @@ class YoungGenerationMarkingVisitor final
     }
   }
 
+  V8_INLINE void VisitPointers(HeapObject* host, MaybeObject** start,
+                               MaybeObject** end) final {
+    for (MaybeObject** p = start; p < end; p++) {
+      VisitPointer(host, p);
+    }
+  }
+
   V8_INLINE void VisitPointer(HeapObject* host, Object** slot) final {
     Object* target = *slot;
+    DCHECK(!Internals::HasWeakHeapObjectTag(target));
     if (heap_->InNewSpace(target)) {
       HeapObject* target_object = HeapObject::cast(target);
       MarkObjectViaMarkingWorklist(target_object);
     }
+  }
+
+  V8_INLINE void VisitPointer(HeapObject* host, MaybeObject** slot) final {
+    UNREACHABLE();
+    // FIXME: implement (also figure out how to get this hit in tests)
   }
 
  private:
@@ -2437,12 +2495,14 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   }
   DependentCode* dependent_code_list;
   ClearWeakCellsAndSimpleMapTransitions(&dependent_code_list);
+  ClearWeakReferences();
   MarkDependentCodeForDeoptimization(dependent_code_list);
 
   ClearWeakCollections();
 
   DCHECK(weak_objects_.weak_cells.IsGlobalEmpty());
   DCHECK(weak_objects_.transition_arrays.IsGlobalEmpty());
+  DCHECK(weak_objects_.weak_references.IsGlobalEmpty());
 }
 
 
@@ -2711,7 +2771,6 @@ void MarkCompactCollector::ClearWeakCollections() {
   heap()->set_encountered_weak_collections(Smi::kZero);
 }
 
-
 void MarkCompactCollector::AbortWeakCollections() {
   Object* weak_collection_obj = heap()->encountered_weak_collections();
   while (weak_collection_obj != Smi::kZero) {
@@ -2781,6 +2840,24 @@ void MarkCompactCollector::ClearWeakCellsAndSimpleMapTransitions(
   *dependent_code_list = dependent_code_head;
 }
 
+void MarkCompactCollector::ClearWeakReferences() {
+  std::pair<HeapObject*, MaybeObject**> slot;
+  while (weak_objects_.weak_references.Pop(kMainThread, &slot)) {
+    HeapObject* value;
+    MaybeObject** maybe_object = slot.second;
+    if ((*maybe_object)->IsWeakHeapObject(&value)) {
+      DCHECK(!value->IsCell());
+      DCHECK(!value->IsMap());
+      if (non_atomic_marking_state()->IsBlackOrGrey(value)) {
+        // The value of the weak reference is alive.
+        RecordSlot(slot.first, reinterpret_cast<Object**>(maybe_object), value);
+      } else {
+        *maybe_object = reinterpret_cast<MaybeObject*>(kClearedWeakHeapObject);
+      }
+    }
+  }
+}
+
 void MarkCompactCollector::AbortWeakObjects() {
   weak_objects_.weak_cells.Clear();
   weak_objects_.transition_arrays.Clear();
@@ -2835,6 +2912,32 @@ static inline SlotCallbackResult UpdateSlot(Object** slot) {
   return REMOVE_SLOT;
 }
 
+template <AccessMode access_mode>
+static inline SlotCallbackResult UpdateWeakSlot(MaybeObject** slot) {
+  HeapObject* heap_obj;
+  if ((*slot)->IsWeakHeapObject(&heap_obj)) {
+    MapWord map_word = heap_obj->map_word();
+    if (map_word.IsForwardingAddress()) {
+      DCHECK(heap_obj->GetHeap()->InFromSpace(heap_obj) ||
+             MarkCompactCollector::IsOnEvacuationCandidate(heap_obj) ||
+             Page::FromAddress(heap_obj->address())
+                 ->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
+      WeakHeapObject* target = WeakHeapObject::FromHeapObject(map_word.ToForwardingAddress());
+      if (access_mode == AccessMode::NON_ATOMIC) {
+        *slot = target;
+      } else {
+        base::AsAtomicPointer::Release_CompareAndSwap(slot, *slot, target);
+      }
+      DCHECK(!heap_obj->GetHeap()->InFromSpace(target));
+      DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
+    }
+  } else if ((*slot)->IsStrongHeapObject()) {
+    return UpdateSlot<access_mode>(reinterpret_cast<Object**>(slot));
+  }
+  // OLD_TO_OLD slots are always removed after updating.
+  return REMOVE_SLOT;
+}
+
 // Visitor for updating root pointers and to-space pointers.
 // It does not expect to encounter pointers to dead objects.
 // TODO(ulan): Remove code object specific functions. This visitor
@@ -2845,8 +2948,18 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
     UpdateSlotInternal(p);
   }
 
+  void VisitPointer(HeapObject* host, MaybeObject** p) override {
+    UpdateWeakSlotInternal(p);
+  }
+
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
-    for (Object** p = start; p < end; p++) UpdateSlotInternal(p);
+    for (Object** p = start; p < end; p++) {
+      UpdateSlotInternal(p);
+    }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject** end) final {
+    UNREACHABLE();
   }
 
   void VisitRootPointer(Root root, Object** p) override {
@@ -2868,6 +2981,9 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
  private:
   static inline SlotCallbackResult UpdateSlotInternal(Object** slot) {
     return UpdateSlot<AccessMode::NON_ATOMIC>(slot);
+  }
+  static inline SlotCallbackResult UpdateWeakSlotInternal(MaybeObject** slot) {
+    return UpdateWeakSlot<AccessMode::NON_ATOMIC>(slot);
   }
 };
 
@@ -3601,6 +3717,12 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   template <AccessMode access_mode>
   inline SlotCallbackResult CheckAndUpdateOldToNewSlot(Address slot_address) {
     Object** slot = reinterpret_cast<Object**>(slot_address);
+
+    // At the moment is only possible to have weak pointers to Code objects,
+    // which are in the code space, not in the new space. TODO(marja): implement
+    // weak pointer handling here too.
+    DCHECK(!Internals::HasWeakHeapObjectTag(*slot));
+
     if (heap_->InFromSpace(*slot)) {
       HeapObject* heap_object = reinterpret_cast<HeapObject*>(*slot);
       DCHECK(heap_object->IsHeapObject());
@@ -3651,6 +3773,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
         RememberedSet<OLD_TO_NEW>::Iterate(
             chunk_,
             [this](Address slot) {
+              // FIXME: add a test that fails this
+              DCHECK(!Internals::HasWeakHeapObjectTag(reinterpret_cast<MaybeObject*>(*slot)));
               return CheckAndUpdateOldToNewSlot<AccessMode::NON_ATOMIC>(slot);
             },
             SlotSet::PREFREE_EMPTY_BUCKETS);
@@ -3662,8 +3786,13 @@ class RememberedSetUpdatingItem : public UpdatingItem {
           chunk_,
           [&filter](Address slot) {
             if (!filter.IsValid(slot)) return REMOVE_SLOT;
-            return UpdateSlot<AccessMode::NON_ATOMIC>(
-                reinterpret_cast<Object**>(slot));
+            if (Internals::HasWeakHeapObjectTag(reinterpret_cast<MaybeObject*>(*slot))) {
+              return UpdateWeakSlot<AccessMode::NON_ATOMIC>(
+                  reinterpret_cast<MaybeObject**>(slot));
+            } else {
+              return UpdateSlot<AccessMode::NON_ATOMIC>(
+                  reinterpret_cast<Object**>(slot));
+            }
           },
           SlotSet::PREFREE_EMPTY_BUCKETS);
     }
@@ -3887,6 +4016,8 @@ int MarkCompactCollector::CollectOldSpaceArrayBufferTrackerItems(
 }
 
 void MarkCompactCollector::UpdatePointersAfterEvacuation() {
+  // FIXME: maybe this needs to change?
+
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS);
 
   PointersUpdatingVisitor updating_visitor;

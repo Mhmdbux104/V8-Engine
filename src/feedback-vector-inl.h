@@ -77,7 +77,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
 
 ACCESSORS(FeedbackVector, shared_function_info, SharedFunctionInfo,
           kSharedFunctionInfoOffset)
-ACCESSORS(FeedbackVector, optimized_code_cell, Object, kOptimizedCodeOffset)
+WEAK_ACCESSORS(FeedbackVector, optimized_code_weak_or_smi, MaybeObject, kOptimizedCodeOffset)
 INT32_ACCESSORS(FeedbackVector, length, kLengthOffset)
 INT32_ACCESSORS(FeedbackVector, invocation_count, kInvocationCountOffset)
 INT32_ACCESSORS(FeedbackVector, profiler_ticks, kProfilerTicksOffset)
@@ -99,16 +99,21 @@ void FeedbackVector::increment_deopt_count() {
 }
 
 Code* FeedbackVector::optimized_code() const {
-  Object* slot = optimized_code_cell();
+  MaybeObject* slot = optimized_code_weak_or_smi();
   if (slot->IsSmi()) return nullptr;
-  WeakCell* cell = WeakCell::cast(slot);
-  return cell->cleared() ? nullptr : Code::cast(cell->value());
+
+  WeakHeapObject* weak_object = slot->ToWeakHeapObject();
+
+  if (weak_object->IsCleared()) {
+    return nullptr;
+  }
+  return Code::cast(weak_object->ToHeapObject());
 }
 
 OptimizationMarker FeedbackVector::optimization_marker() const {
-  Object* slot = optimized_code_cell();
+  MaybeObject* slot = optimized_code_weak_or_smi();
   if (!slot->IsSmi()) return OptimizationMarker::kNone;
-  Smi* value = Smi::cast(slot);
+  Smi* value = Smi::cast(slot->ToObject());
   return static_cast<OptimizationMarker>(value->value());
 }
 
