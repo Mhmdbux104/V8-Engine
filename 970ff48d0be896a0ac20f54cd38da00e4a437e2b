@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca794926_e31c2f41",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T12:05:40Z",
+      "side": 1,
+      "message": "Would it be clearer to re-structure so that the helper function also does the outer job compile as well - i.e., structured as follows:\n\n  ... PrepareAndExecuteUnoptimizedCompileJobs(..., inner_function_jobs) {\n    std::unique_ptr\u003cCompilationJob\u003e job(PrepareAndExecuteInnerFunctionCompileJob(...);\n    if (!job) return std::unique_ptr\u003cCompilationJob\u003e();\n\n    for (FunctionLiteral* inner_literal : job-\u003eeager_inner_literals()) {\n      std::unique_ptr\u003cCompilationJob\u003e inner_job \u003d PrepareAndExecuteUnoptimizedCompileJobs(...);\n      if (!inner_job) return std::unique_ptr\u003cCompilationJob\u003e();\n      inner_function_jobs-\u003eemplace_front(std::move(inner_job));\n  } \n  \n  ...\n\nGenerateUnoptimizedCode() { \n  ...\n  std::unique_ptr\u003cCompilationJob\u003e outer_function_job(\n      PrepareAndExecuteUnoptimizedCompileJobs(..., inner_function_jobs);\n  if (!outer_function_job) return std::unique_ptr\u003cCompilationJob\u003e();",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd297a0_cb9217f9",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T12:05:40Z",
+      "side": 1,
+      "message": "Can we drop this (and associated collection code in ast-numbering)?",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 54
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93d333d_c8c7407c",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T12:05:40Z",
+      "side": 1,
+      "message": "I think this would be better on compilation info, could we move it there?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 68
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d279cd2e_010f1138",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T12:05:40Z",
+      "side": 1,
+      "message": "This is different from ast-numbering (which only adds eager literals found in VisitFunctionLiteral). Could we keep it consistent?",
+      "range": {
+        "startLine": 1261,
+        "startChar": 1,
+        "endLine": 1263,
+        "endChar": 3
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
