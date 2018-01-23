@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import os
+import sys
 
 from testrunner.local import testsuite
 from testrunner.local import utils
@@ -11,6 +12,7 @@ from testrunner.outproc import base as outproc
 
 PROTOCOL_TEST_JS = "protocol-test.js"
 EXPECTED_SUFFIX = "-expected.txt"
+EXPECTED_SUFFIX_BE = "-expected-be.txt"
 RESOURCES_FOLDER = "resources"
 
 class TestSuite(testsuite.TestSuite):
@@ -60,9 +62,12 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
+    expected_suffix = EXPECTED_SUFFIX
+    if os.path.isfile((os.path.join(self.suite.root, self.path)) + EXPECTED_SUFFIX_BE) and sys.byteorder=="big":
+      expected_suffix = EXPECTED_SUFFIX_BE
     return outproc.ExpectedOutProc(
         self.expected_outcomes,
-        os.path.join(self.suite.root, self.path) + EXPECTED_SUFFIX)
+        os.path.join(self.suite.root, self.path) + expected_suffix)
 
 
 def GetSuite(name, root):
