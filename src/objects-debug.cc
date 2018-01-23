@@ -1260,63 +1260,6 @@ void BigInt::BigIntVerify() {
   // operations that allocate which is why we can't test it here.
 }
 
-void JSModuleNamespace::JSModuleNamespaceVerify() {
-  CHECK(IsJSModuleNamespace());
-  VerifyPointer(module());
-}
-
-void ModuleInfoEntry::ModuleInfoEntryVerify() {
-  Isolate* isolate = GetIsolate();
-  CHECK(IsModuleInfoEntry());
-
-  CHECK(export_name()->IsUndefined(isolate) || export_name()->IsString());
-  CHECK(local_name()->IsUndefined(isolate) || local_name()->IsString());
-  CHECK(import_name()->IsUndefined(isolate) || import_name()->IsString());
-
-  VerifySmiField(kModuleRequestOffset);
-  VerifySmiField(kCellIndexOffset);
-  VerifySmiField(kBegPosOffset);
-  VerifySmiField(kEndPosOffset);
-
-  CHECK_IMPLIES(import_name()->IsString(), module_request() >= 0);
-  CHECK_IMPLIES(export_name()->IsString() && import_name()->IsString(),
-                local_name()->IsUndefined(isolate));
-}
-
-void Module::ModuleVerify() {
-  CHECK(IsModule());
-
-  VerifyPointer(code());
-  VerifyPointer(exports());
-  VerifyPointer(module_namespace());
-  VerifyPointer(requested_modules());
-  VerifyPointer(script());
-  VerifyPointer(import_meta());
-  VerifyPointer(exception());
-  VerifySmiField(kHashOffset);
-  VerifySmiField(kStatusOffset);
-
-  CHECK((status() >= kEvaluating && code()->IsModuleInfo()) ||
-        (status() == kInstantiated && code()->IsJSGeneratorObject()) ||
-        (status() >= kInstantiating && code()->IsJSFunction()) ||
-        (code()->IsSharedFunctionInfo()));
-
-  CHECK_EQ(status() == kErrored, !exception()->IsTheHole(GetIsolate()));
-
-  CHECK(module_namespace()->IsUndefined(GetIsolate()) ||
-        module_namespace()->IsJSModuleNamespace());
-  if (module_namespace()->IsJSModuleNamespace()) {
-    CHECK_LE(kInstantiating, status());
-    CHECK_EQ(JSModuleNamespace::cast(module_namespace())->module(), this);
-  }
-
-  CHECK_EQ(requested_modules()->length(), info()->module_requests()->length());
-
-  CHECK(import_meta()->IsTheHole(GetIsolate()) || import_meta()->IsJSObject());
-
-  CHECK_NE(hash(), 0);
-}
-
 void PrototypeInfo::PrototypeInfoVerify() {
   CHECK(IsPrototypeInfo());
   CHECK(weak_cell()->IsWeakCell() || weak_cell()->IsUndefined(GetIsolate()));
