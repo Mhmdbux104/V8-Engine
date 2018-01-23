@@ -22,6 +22,30 @@
       "revId": "4f639623d97f755baca4c096ca97ce2d20317f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4640a6_a3079e19",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T16:41:18Z",
+      "side": 1,
+      "message": "It\u0027s saying only set the length in this stub if we don\u0027t need to shrink the backing store. I.e. if length \u003e new_length then we need to shrink the backing store.\n\nI suppose it\u0027s possible that SetProperty(a, \u0027length\u0027, ...) will not shrink the backing store but actually write over the excess elements with the hole, but that seems like an implementation detail to me.\n\nI think the comment is valid. Although possibly inelegantly expressed due to the \"only set .. if we aren\u0027t supposed to ...\" construction.",
+      "parentUuid": "e0400739_071705f5",
+      "range": {
+        "startLine": 1918,
+        "startChar": 10,
+        "endLine": 1918,
+        "endChar": 57
+      },
+      "revId": "4f639623d97f755baca4c096ca97ce2d20317f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

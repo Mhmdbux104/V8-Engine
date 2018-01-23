@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "05077cd5_3dbd9b4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T16:41:18Z",
+      "side": 1,
+      "message": "I did change the rest of the description and add [builtins].\n\nI\u0027ve tried again.",
+      "parentUuid": "a3557691_f7236a06",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c35f14_8c9273db",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -164,6 +188,30 @@
       "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fed9d95_7a61bdcc",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-23T16:41:18Z",
+      "side": 1,
+      "message": "Even with Object.freeze, it seemed to work (as in throwing the TypeError). I\u0027m inclined to leave this line with a TODO saying to consider removing it.\n\nCan\u0027t repro the Reference error using origin/master, but have created the test as I think you intended.",
+      "parentUuid": "87321454_127dcc39",
+      "range": {
+        "startLine": 1937,
+        "startChar": 6,
+        "endLine": 1937,
+        "endChar": 31
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
