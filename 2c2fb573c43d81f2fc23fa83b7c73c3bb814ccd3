@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e20624be_7b8f5b5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T14:19:25Z",
+      "side": 1,
+      "message": "Could you please make the description more specific, i.e., about adding checks to Array.of to ensure we can set a JSArray\u0027s length in CSA. Also add \"[builtins] \" prefix",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c35f14_8c9273db",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T14:19:25Z",
+      "side": 1,
+      "message": "nit - drop comment on this line to separate from comment block above",
+      "range": {
+        "startLine": 1920,
+        "startChar": 6,
+        "endLine": 1920,
+        "endChar": 0
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec13bcdb_10e31fec",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1943,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T14:19:25Z",
+      "side": 1,
+      "message": "Hmm, now I look at this I wonder if it is needed. We aren\u0027t actually updating the elements at this point (since we aren\u0027t storing the hole in empty values, so I\u0027m not sure we need to check for it being COW (unlike Pop which does update the elements).",
+      "range": {
+        "startLine": 1940,
+        "startChar": 6,
+        "endLine": 1943,
+        "endChar": 23
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f998e8_4a6f293a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T14:19:25Z",
+      "side": 1,
+      "message": "This isn\u0027t actually what you are testing here - you are testing we don\u0027t have to write holes in the array since it\u0027s length is being reduced.",
+      "range": {
+        "startLine": 1945,
+        "startChar": 6,
+        "endLine": 1946,
+        "endChar": 75
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89700a28_96cdaa55",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T14:19:25Z",
+      "side": 1,
+      "message": "Do we need to worry about new_length being larger than capacity, or is that not possible given we populate the array explicitly above?",
+      "range": {
+        "startLine": 1947,
+        "startChar": 6,
+        "endLine": 1947,
+        "endChar": 55
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f5ea00_c93c3cb9",
+        "filename": "test/mjsunit/regress/regress-804177.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T14:19:25Z",
+      "side": 1,
+      "message": "Could you put each of these tests in a separate function (which can be immediately executed if you like), with a comment explaining what is meant to happen.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
