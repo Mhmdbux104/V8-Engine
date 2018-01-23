@@ -22,6 +22,30 @@
       "revId": "22b01c116cc272f2b3a95e41d693dfb08e84768e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a454ac25_37770e77",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6353,
+      "author": {
+        "id": 1256823
+      },
+      "writtenOn": "2018-01-23T14:33:11Z",
+      "side": 1,
+      "message": "Right you are! In my application, the other thread definitely does use the debugger, so I think it\u0027s important to archive/restore rather than simply not clearing thread local data. I will improve the test in my next update.",
+      "parentUuid": "8f454570_ac23322b",
+      "range": {
+        "startLine": 6353,
+        "startChar": 15,
+        "endLine": 6353,
+        "endChar": 26
+      },
+      "revId": "22b01c116cc272f2b3a95e41d693dfb08e84768e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
