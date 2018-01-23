@@ -15,6 +15,7 @@ namespace internal {
 
 // Forward declarations.
 class AllocationTracker;
+class EmbedderGraphImpl;
 class HeapObjectsMap;
 class HeapSnapshot;
 class SamplingHeapProfiler;
@@ -63,8 +64,12 @@ class HeapProfiler {
   v8::RetainedObjectInfo* ExecuteWrapperClassCallback(uint16_t class_id,
                                                       Object** wrapper);
 
+  void SetBuildEmbedderGraphCallback(
+      v8::HeapProfiler::BuildEmbedderGraphCallback callback);
   void SetGetRetainerInfosCallback(
       v8::HeapProfiler::GetRetainerInfosCallback callback);
+
+  void BuildEmbedderGraph(Isolate* isolate, v8::EmbedderGraph* graph);
 
   v8::HeapProfiler::RetainerInfos GetRetainerInfos(Isolate* isolate);
 
@@ -93,6 +98,7 @@ class HeapProfiler {
   base::Mutex profiler_mutex_;
   std::unique_ptr<SamplingHeapProfiler> sampling_heap_profiler_;
   v8::HeapProfiler::GetRetainerInfosCallback get_retainer_infos_callback_;
+  v8::HeapProfiler::BuildEmbedderGraphCallback build_embedder_graph_callback_;
 
   DISALLOW_COPY_AND_ASSIGN(HeapProfiler);
 };
