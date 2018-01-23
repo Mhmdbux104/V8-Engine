@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b955de93_14d75e9c",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-01-23T16:15:51Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think this is needed when we have the typed exemplar parameter",
+      "range": {
+        "startLine": 1033,
+        "startChar": 2,
+        "endLine": 1033,
+        "endChar": 12
+      },
+      "revId": "f890e2be84caa6f72fbe94e7ec3ec04e821f717b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
