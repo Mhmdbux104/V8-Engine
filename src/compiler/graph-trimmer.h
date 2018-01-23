@@ -50,6 +50,7 @@ class V8_EXPORT_PRIVATE GraphTrimmer final {
   Graph* const graph_;
   NodeMarker<bool> is_live_;
   NodeVector live_;
+  NodeVector skipped_input_nodes_;
 
   DISALLOW_COPY_AND_ASSIGN(GraphTrimmer);
 };
