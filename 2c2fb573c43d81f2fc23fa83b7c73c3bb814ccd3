@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a3557691_f7236a06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T15:58:42Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like this was done?",
+      "parentUuid": "6b35fb66_9e031e76",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c35f14_8c9273db",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -107,6 +131,30 @@
       "writtenOn": "2018-01-23T15:40:59Z",
       "side": 1,
       "message": "I tried writing a test for this one:\n\nd8\u003e function f() { };\nd8\u003e Object.defineProperty(f.prototype, \u0027length\u0027, {get: function() { return 2; } })\nd8\u003e Array.of.call(f, 1)\n(d8):1: TypeError: Cannot set property length of #\u003cf\u003e which has only a getter\nArray.of.call(f, 1)\n         ^\nTypeError: Cannot set property length of #\u003cf\u003e which has only a getter\n    at Function.of (\u003canonymous\u003e)\n    at (d8):1:10\n\nPresumably this is getting pushed to the runtime because of the fast JS array test. So I don\u0027t know if it\u0027s possible to create a fast array that hasn\u0027t got a writable length.\n\nI know I can\u0027t redefine Array.prototype.length:\n\nd8\u003e Object.defineProperty(Array.prototype, \u0027length\u0027, {get: function() { return 2; } })\n(d8):1: TypeError: Cannot redefine property: length\nObject.defineProperty(Array.prototype, \u0027length\u0027, {get: function() { return 2; } })\n       ^\nTypeError: Cannot redefine property: length\n    at Function.defineProperty (\u003canonymous\u003e)\n    at (d8):1:8",
+      "range": {
+        "startLine": 1937,
+        "startChar": 6,
+        "endLine": 1937,
+        "endChar": 31
+      },
+      "revId": "2c2fb573c43d81f2fc23fa83b7c73c3bb814ccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87321454_127dcc39",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-23T15:58:42Z",
+      "side": 1,
+      "message": "Did you try Object.freeze(...) i.e.,:\n\nfunction f() { return Object.freeze([1,2,3]); }\nArray.of.call(f)\n\nI\u0027m not sure if that would also make the JSArray non-fast - it seems to throw the expected error in my browser, and a weirdly different one on ToT d8 (a reference error instead of a type error). If this is due to your change, could you add this as a test to your mjsunit test (asserting that it throws the expected type of exception).",
+      "parentUuid": "45f8f0aa_b5768595",
       "range": {
         "startLine": 1937,
         "startChar": 6,
