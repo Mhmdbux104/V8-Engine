@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e8592c2_9753f52d",
+        "filename": "src/compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T15:48:14Z",
+      "side": 1,
+      "message": "Done (also removed the threaded list stuff above)",
+      "parentUuid": "98d095b1_4a3dcb92",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "fe55fe337936294b9077a847b5b7cb82c878b890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9776f171_c006f4be",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "67368ea1_00601b05",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T15:48:14Z",
+      "side": 1,
+      "message": "You never let me get away with being lazy ;) Done",
+      "parentUuid": "9776f171_c006f4be",
+      "range": {
+        "startLine": 1806,
+        "startChar": 2,
+        "endLine": 1809,
+        "endChar": 3
+      },
+      "revId": "fe55fe337936294b9077a847b5b7cb82c878b890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a60858ec_7631dfaa",
         "filename": "src/interpreter/interpreter.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "fe55fe337936294b9077a847b5b7cb82c878b890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f87939e8_14bb09c9",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T15:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a60858ec_7631dfaa",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "fe55fe337936294b9077a847b5b7cb82c878b890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
