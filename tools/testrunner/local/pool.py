@@ -86,7 +86,7 @@ class Pool():
 
   # Factor to calculate the maximum number of items in the work/done queue.
   # Necessary to not overflow the queue's pipe if a keyboard interrupt happens.
-  BUFFER_FACTOR = 4
+  BUFFER_FACTOR = 10000
 
   def __init__(self, num_workers, heartbeat_timeout=30):
     self.num_workers = num_workers
