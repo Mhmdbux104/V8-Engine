@@ -80,6 +80,17 @@ class VariantsGenerator(object):
     return self._all_variants
 
 
+class TestCombiner(object):
+  def get_group_key(self, test):
+    raise NotImplementedError()
+
+  def combine(self, name, tests):
+    return self._combined_test_class()(name, tests)
+
+  def _combined_test_class(self):
+    raise NotImplementedError()
+
+
 class TestSuite(object):
   @staticmethod
   def LoadTestSuite(root):
@@ -125,6 +136,18 @@ class TestSuite(object):
 
   def _variants_gen_class(self):
     return VariantsGenerator
+
+  def test_combiner_available(self):
+    return bool(self._test_combiner_class())
+
+  def get_test_combiner(self):
+    cls = self._test_combiner_class()
+    if cls:
+      return cls()
+    return None
+
+  def _test_combiner_class(self):
+    return None
 
   def ReadStatusFile(self, variables):
     self.statusfile = statusfile.StatusFile(self.status_file(), variables)
