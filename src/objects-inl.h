@@ -906,6 +906,10 @@ Object** HeapObject::RawField(HeapObject* obj, int byte_offset) {
   return reinterpret_cast<Object**>(FIELD_ADDR(obj, byte_offset));
 }
 
+MaybeObject** HeapObject::RawMaybeWeakField(HeapObject* obj, int byte_offset) {
+  return reinterpret_cast<MaybeObject**>(FIELD_ADDR(obj, byte_offset));
+}
+
 int Smi::ToInt(const Object* object) { return Smi::cast(object)->value(); }
 
 MapWord MapWord::FromMap(const Map* map) {
@@ -970,7 +974,8 @@ void HeapObject::set_map(Map* value) {
   if (value != nullptr) {
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(
+        this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -989,7 +994,8 @@ void HeapObject::synchronized_set_map(Map* value) {
   if (value != nullptr) {
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(
+        this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -1010,7 +1016,8 @@ void HeapObject::set_map_after_allocation(Map* value, WriteBarrierMode mode) {
     DCHECK_NOT_NULL(value);
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(
+        this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -3508,6 +3515,91 @@ bool ScopeInfo::HasSimpleParameters() {
   }
 FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
 #undef FIELD_ACCESSORS
+
+bool MaybeObject::IsStrongOrWeakHeapObject() {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_object = ToWeakHeapObject();
+    if (weak_object->IsCleared()) {
+      return false;
+    }
+    return true;
+  }
+  Object* object = ToObject();
+  if (object->IsHeapObject()) {
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsStrongOrWeakHeapObject(HeapObject** result) {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_object = ToWeakHeapObject();
+    if (weak_object->IsCleared()) {
+      return false;
+    }
+    *result = weak_object->ToHeapObject();
+    return true;
+  }
+  Object* object = ToObject();
+  if (object->IsHeapObject()) {
+    *result = HeapObject::cast(object);
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsStrongOrWeakHeapObject(HeapObject** result,
+                                           bool* was_weak) {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_object = ToWeakHeapObject();
+    if (weak_object->IsCleared()) {
+      return false;
+    }
+    *result = weak_object->ToHeapObject();
+    *was_weak = true;
+    return true;
+  }
+  Object* object = ToObject();
+  if (object->IsHeapObject()) {
+    *result = HeapObject::cast(object);
+    *was_weak = false;
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsStrongHeapObject() {
+  return !Internals::HasWeakHeapObjectTag(this) && !IsSmi();
+}
+
+bool MaybeObject::IsStrongHeapObject(HeapObject** result) {
+  if (!Internals::HasWeakHeapObjectTag(this) && !IsSmi()) {
+    *result = HeapObject::cast(ToObject());
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsWeakHeapObject() {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_heap_object = ToWeakHeapObject();
+    if (!weak_heap_object->IsCleared()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool MaybeObject::IsWeakHeapObject(HeapObject** result) {
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    WeakHeapObject* weak_heap_object = ToWeakHeapObject();
+    if (!weak_heap_object->IsCleared()) {
+      *result = weak_heap_object->ToHeapObject();
+      return true;
+    }
+  }
+  return false;
+}
 
 }  // namespace internal
 }  // namespace v8

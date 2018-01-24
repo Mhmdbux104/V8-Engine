@@ -36,7 +36,8 @@ void Object::ObjectVerify() {
   CHECK(!IsConstructor() || IsCallable());
 }
 
-
+// FIXME: Add Object::VerifyPotentiallyWeakPointer, call it in places where we
+// explicitly allow weak.
 void Object::VerifyPointer(Object* p) {
   if (p->IsHeapObject()) {
     HeapObject::VerifyHeapPointer(p);
