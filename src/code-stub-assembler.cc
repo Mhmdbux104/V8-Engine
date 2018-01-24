@@ -10446,9 +10446,9 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
   return result;
 }
 
-Node* CodeStubAssembler::TypedArraySpeciesCreateByLength(Node* context,
-                                                         Node* originalArray,
-                                                         Node* len) {
+TNode<Object> CodeStubAssembler::TypedArraySpeciesCreateByLength(
+    SloppyTNode<Context> context, SloppyTNode<Object> originalArray,
+    SloppyTNode<Smi> len) {
   // TODO(tebbi): Install a fast path as well, which avoids the runtime
   // call.
   return CallRuntime(Runtime::kTypedArraySpeciesCreateByLength, context,

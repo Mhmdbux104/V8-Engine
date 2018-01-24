@@ -1325,6 +1325,82 @@ TF_BUILTIN(TypedArrayPrototypeSet, TypedArrayBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kNotTypedArray);
 }
 
+// ES %TypedArray%.prototype.slice
+TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
+  const char* method_name = "%TypedArray%.prototype.slice";
+  Label early_return(this), call_runtime(this),
+      if_typed_array_is_neutered(this, Label::kDeferred);
+
+  VARIABLE(var_start, MachineRepresentation::kTagged);
+  VARIABLE(var_end, MachineRepresentation::kTagged);
+
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+  CodeStubArguments args(
+      this, ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount)));
+
+  // Check if the receiver is a typed array.
+  TNode<Object> receiver = args.GetReceiver();
+  ThrowIfNotInstanceType(context, receiver, JS_TYPED_ARRAY_TYPE, method_name);
+
+  // Check the receiver is neutered.
+  TNode<Object> receiver_buffer =
+      LoadObjectField(CAST(receiver), JSTypedArray::kBufferOffset);
+  GotoIf(IsDetachedBuffer(receiver_buffer), &if_typed_array_is_neutered);
+
+  TNode<JSTypedArray> source = CAST(receiver);
+  TNode<Smi> source_length =
+      SmiFromWord(LoadAndUntagObjectField(source, JSTypedArray::kLengthOffset));
+
+  // Convert start offset argument into integers, and calculate relative offset.
+  TNode<Object> start = args.GetOptionalArgumentValue(0, SmiConstant(0));
+  TNode<Number> start_num = ToInteger(context, start, kTruncateMinusZero);
+  CSA_ASSERT(this, IsNumberNormalized(start_num));
+  ConvertToRelativeIndex(context, &var_start, start_num, source_length);
+
+  // Convert end offset argument into integers, and calculate relative offset.
+  Label end_undefined(this), end_done(this);
+  TVARIABLE(Number, end_num);
+  TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
+  GotoIf(WordEqual(end, UndefinedConstant()), &end_undefined);
+  end_num = ToInteger(context, end, kTruncateMinusZero);
+  CSA_ASSERT(this, IsNumberNormalized(end_num));
+  Goto(&end_done);
+  BIND(&end_undefined);
+  end_num = source_length;
+  Goto(&end_done);
+  BIND(&end_done);
+  ConvertToRelativeIndex(context, &var_end, end_num, source_length);
+
+  // count = max(end_index - start_index, 0)
+  TNode<Smi> count =
+      SmiMax(SmiSub(var_end.value(), var_start.value()), SmiConstant(0));
+
+  // Create a result array
+  TNode<Object> result_array =
+      TypedArraySpeciesCreateByLength(context, source, count);
+
+  // If count == 0, return early
+  GotoIf(WordEqual(count, IntPtrConstant(0)), &early_return);
+
+  // Check the source array is neutered or not. TypedArraySpeciesCreate checks
+  // if the result array is neutered or not, so we don't need to check again.
+  GotoIf(IsDetachedBuffer(receiver_buffer), &if_typed_array_is_neutered);
+
+  Goto(&call_runtime);
+
+  BIND(&early_return);
+  args.PopAndReturn(result_array);
+
+  BIND(&call_runtime);
+  args.PopAndReturn(CallRuntime(Runtime::kTypedArraySlice, context, source,
+                                result_array, var_start.value(),
+                                var_end.value()));
+
+  BIND(&if_typed_array_is_neutered);
+  ThrowTypeError(context, MessageTemplate::kDetachedOperation,
+                 "%TypedArray%.prototype.slice");
+}
+
 // ES %TypedArray%.prototype.subarray
 TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
   const char* method_name = "%TypedArray%.prototype.subarray";
