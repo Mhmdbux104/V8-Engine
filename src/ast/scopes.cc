@@ -2370,6 +2370,37 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* info, Isolate* isolate,
   }
 }
 
+bool DeclarationScope::ValidatePrivateNames(ParseInfo* info) {
+  auto findPrivateField = [](VariableProxy* proxy, Scope* scope) {
+    for (; scope != nullptr; scope = scope->outer_scope()) {
+      if (scope->LookupLocal(proxy->raw_name()) != nullptr) {
+        return true;
+      }
+    }
+
+    return false;
+  };
+
+  for (VariableProxy *proxy = unresolved_, *next = nullptr; proxy != nullptr;
+       proxy = next) {
+    next = proxy->next_unresolved();
+    if (!proxy->is_private_field()) {
+      continue;
+    }
+
+    bool found = findPrivateField(proxy, outer_scope());
+    if (!found) {
+      info->pending_error_handler()->ReportMessageAt(
+          proxy->position(), proxy->position(),
+          MessageTemplate::kUnexpectedTokenIdentifier);
+
+      return false;
+    }
+  }
+
+  return true;
+}
+
 int Scope::StackLocalCount() const {
   Variable* function =
       is_function_scope() ? AsDeclarationScope()->function_var() : nullptr;

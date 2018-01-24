@@ -890,11 +890,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   V8_INLINE Expression* ExpressionFromIdentifier(
       const AstRawString* name, int start_position,
-      InferName infer = InferName::kYes) {
+      InferName infer = InferName::kYes, bool is_private = false) {
     if (infer == InferName::kYes) {
       fni_->PushVariableName(name);
     }
-    return NewUnresolved(name, start_position);
+    VariableProxy* proxy = NewUnresolved(name, start_position);
+    if (is_private) {
+      proxy->set_is_private_field();
+    }
+    return proxy;
   }
 
   V8_INLINE Expression* ExpressionFromString(int pos) {

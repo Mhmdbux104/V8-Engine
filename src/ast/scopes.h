@@ -909,6 +909,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     return produced_preparsed_scope_data_;
   }
 
+  bool ValidatePrivateNames(ParseInfo* info);
+
  private:
   void AllocateParameter(Variable* var, int index);
 

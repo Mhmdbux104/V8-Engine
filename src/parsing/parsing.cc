@@ -43,6 +43,11 @@ bool ParseProgram(ParseInfo* info, Isolate* isolate) {
     info->pending_error_handler()->ReportErrors(isolate, info->script(),
                                                 info->ast_value_factory());
   } else {
+    if (!result->scope()->ValidatePrivateNames(info)) {
+      info->pending_error_handler()->ReportErrors(isolate, info->script(),
+                                                  info->ast_value_factory());
+      return false;
+    }
     result->scope()->AttachOuterScopeInfo(info, isolate);
     info->set_language_mode(info->literal()->language_mode());
   }
@@ -78,6 +83,11 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
     info->pending_error_handler()->ReportErrors(isolate, info->script(),
                                                 info->ast_value_factory());
   } else {
+    if (!result->scope()->ValidatePrivateNames(info)) {
+      info->pending_error_handler()->ReportErrors(isolate, info->script(),
+                                                  info->ast_value_factory());
+      return false;
+    }
     result->scope()->AttachOuterScopeInfo(info, isolate);
   }
   parser.UpdateStatistics(isolate, info->script());
