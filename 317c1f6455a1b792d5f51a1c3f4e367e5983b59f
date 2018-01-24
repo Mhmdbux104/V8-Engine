@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75b01466_abbe04cd",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-24T20:33:33Z",
+      "side": 1,
+      "message": "Doesn\u0027t this again skip all these tests for all non-MIPS architectures, because one of the conditions for \u0027simd_mips\u0027 to be True is that the architecture is one of the MIPS versions?",
+      "range": {
+        "startLine": 325,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 15
+      },
+      "revId": "317c1f6455a1b792d5f51a1c3f4e367e5983b59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9258c9e5_3bcacf4d",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-24T20:33:33Z",
+      "side": 1,
+      "message": "nit: binary operators belong on the end of the previous line",
+      "range": {
+        "startLine": 364,
+        "startChar": 8,
+        "endLine": 364,
+        "endChar": 11
+      },
+      "revId": "317c1f6455a1b792d5f51a1c3f4e367e5983b59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
