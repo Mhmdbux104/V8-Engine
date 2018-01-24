@@ -860,12 +860,44 @@ TNode<BoolT> CodeStubAssembler::IsFastJSArray(SloppyTNode<Object> object,
   TVARIABLE(BoolT, var_result);
   BIND(&if_true);
   {
-    var_result = ReinterpretCast<BoolT>(Int32Constant(1));
+    var_result = BoolTrueConstant();
     Goto(&exit);
   }
   BIND(&if_false);
   {
-    var_result = ReinterpretCast<BoolT>(Int32Constant(0));
+    var_result = BoolFalseConstant();
+    Goto(&exit);
+  }
+  BIND(&exit);
+  return var_result;
+}
+
+TNode<BoolT> CodeStubAssembler::IsFastJSArrayWithNoCustomIteration(
+    SloppyTNode<Object> object, SloppyTNode<Context> context,
+    SloppyTNode<Context> native_context) {
+  Label if_true(this), if_false(this, Label::kDeferred), if_fast(this),
+      exit(this);
+  TVARIABLE(BoolT, var_result);
+  BranchIfFastJSArray(object, context, &if_fast, &if_false);
+  BIND(&if_fast);
+  {
+    // Check if the Array.prototype[@@iterator] may have changed.
+    GotoIfNot(HasInitialArrayPrototypeMap(native_context), &if_false);
+    // Check if array[@@iterator] may have changed.
+    GotoIfNot(HasInitialFastElementsKindMap(native_context, CAST(object)),
+              &if_false);
+    // Check if the array iterator has changed.
+    Branch(HasInitialArrayIteratorPrototypeMap(native_context), &if_true,
+           &if_false);
+  }
+  BIND(&if_true);
+  {
+    var_result = BoolTrueConstant();
+    Goto(&exit);
+  }
+  BIND(&if_false);
+  {
+    var_result = BoolFalseConstant();
     Goto(&exit);
   }
   BIND(&exit);
@@ -1267,11 +1299,32 @@ Node* CodeStubAssembler::HasInstanceType(Node* object,
 
 TNode<BoolT> CodeStubAssembler::HasInitialArrayIteratorPrototypeMap(
     TNode<Context> native_context) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
   TNode<Map> arr_it_proto_map = LoadMap(CAST(LoadContextElement(
       native_context, Context::INITIAL_ARRAY_ITERATOR_PROTOTYPE_INDEX)));
   TNode<Map> initial_map = CAST(LoadContextElement(
       native_context, Context::INITIAL_ARRAY_ITERATOR_PROTOTYPE_MAP_INDEX));
   return WordEqual(arr_it_proto_map, initial_map);
+}
+
+TNode<BoolT> CodeStubAssembler::HasInitialArrayPrototypeMap(
+    TNode<Context> native_context) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
+  TNode<Map> proto_map = LoadMap(CAST(LoadContextElement(
+      native_context, Context::INITIAL_ARRAY_PROTOTYPE_INDEX)));
+  TNode<Map> initial_map = CAST(LoadContextElement(
+      native_context, Context::INITIAL_ARRAY_PROTOTYPE_MAP_INDEX));
+  return WordEqual(proto_map, initial_map);
+}
+
+TNode<BoolT> CodeStubAssembler::HasInitialFastElementsKindMap(
+    TNode<Context> native_context, TNode<JSArray> jsarray) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
+  TNode<Map> map = LoadMap(jsarray);
+  TNode<Int32T> elements_kind = LoadMapElementsKind(map);
+  TNode<Map> initial_jsarray_element_map =
+      LoadJSArrayElementsMap(elements_kind, native_context);
+  return WordEqual(initial_jsarray_element_map, map);
 }
 
 Node* CodeStubAssembler::DoesntHaveInstanceType(Node* object,
