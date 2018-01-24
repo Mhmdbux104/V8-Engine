@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4655b23_b1e47515",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-24T14:59:35Z",
+      "side": 1,
+      "message": "nit: infinite",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 56
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57ecc65_04e0b109",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-24T14:59:35Z",
+      "side": 1,
+      "message": "How about adding the bail out in here? E.g. not call _next_test in case of stop?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6168419d_e8896399",
+        "filename": "tools/testrunner/testproc/timeout.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-24T14:59:35Z",
+      "side": 1,
+      "message": "maybe move initialization here? when using this timeout we\u0027re mainly interested in constraining the total time of the framework. So if the startup makes a delay, it should be included.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4848195b_6145751f",
+        "filename": "tools/testrunner/testproc/timeout.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-24T14:59:35Z",
+      "side": 1,
+      "message": "Maybe call self.stop()? It should call previous and update this procs stop field for consistency. Then you could use it to check if you need to call stop in case this is called twice.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
