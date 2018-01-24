@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b9ba1e5_1f6fe265",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-01-24T15:08:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we hide this similarly to AllocateStorageForMap into a NewJSObjectWithPropertyArray or so?",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7154d256_33c4acc5",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-01-24T15:08:38Z",
+      "side": 1,
+      "message": "This only makes sense if the code below doesn\u0027t allocate. To indicate this, remove handles from InitializeProperties.",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de11ee1_759d8af1",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6010,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-01-24T15:08:38Z",
+      "side": 1,
+      "message": "The property array isn\u0027t guaranteed to be in new space. Allocating the  object may have moved the property array into old space.",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf262dad_8f3a62c3",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-01-24T15:08:38Z",
+      "side": 1,
+      "message": "This isn\u0027t correct for all maps; just for maps that only have data properties. Basically it\u0027s only guaranteed correct for JSON... This API shouldn\u0027t be here in this form...",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
