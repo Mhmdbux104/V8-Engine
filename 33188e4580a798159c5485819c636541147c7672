@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "44ac92ad_86e94f87",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-24T10:11:08Z",
+      "side": 1,
+      "message": "The places in the GC where we know that we have a pointer and not a smi, using the current MaybeObject abstraction does not seem right since a MaybeObject can be anything. I am wondering if WeakHeapObject should derive from HeapObject and these methods remain HeapObject but need to handle weakness.",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "329f57b4_29f8d229",
         "filename": "src/objects.h",
         "patchSetId": 27

@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "55f3ff02_4904ac8a",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 8930,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-24T10:11:08Z",
+      "side": 1,
+      "message": "Bit -\u003e Tag",
+      "range": {
+        "startLine": 8930,
+        "startChar": 41,
+        "endLine": 8930,
+        "endChar": 64
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e424a7cc_7a0a71ce",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 8936,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-24T10:11:08Z",
+      "side": 1,
+      "message": "Bit -\u003e Tag",
+      "range": {
+        "startLine": 8936,
+        "startChar": 45,
+        "endLine": 8936,
+        "endChar": 65
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28ea85af_7df45190",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 26
@@ -110,6 +156,29 @@
       "writtenOn": "2018-01-23T15:37:34Z",
       "side": 1,
       "message": "We can change the beef sentinel.",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6abeaf_da373492",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-24T10:11:08Z",
+      "side": 1,
+      "message": "Here you could use WeakHeapObject if it derives from HeapObject.",
+      "range": {
+        "startLine": 700,
+        "startChar": 42,
+        "endLine": 700,
+        "endChar": 53
+      },
       "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
