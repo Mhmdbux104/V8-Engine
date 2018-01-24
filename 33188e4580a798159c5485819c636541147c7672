@@ -25,6 +25,76 @@
     },
     {
       "key": {
+        "uuid": "33ba70c6_6661f2ed",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8772,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "I think generally we have this both defined in objects.h and here, and a static assert in the former to make sure they are in sync.",
+      "parentUuid": "08781415_0b6673c3",
+      "range": {
+        "startLine": 8772,
+        "startChar": 10,
+        "endLine": 8772,
+        "endChar": 28
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b687cc4_2db7a8e5",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8777,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "Why is this a separate constant from kWeakHeapObjectTag, but has the same value?",
+      "range": {
+        "startLine": 8777,
+        "startChar": 15,
+        "endLine": 8777,
+        "endChar": 37
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329f57b4_29f8d229",
+        "filename": "src/objects.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "I wonder whether we need a template method like To\u003cT\u003e() for convenience, but also with typecheck?",
+      "range": {
+        "startLine": 1130,
+        "startChar": 17,
+        "endLine": 1130,
+        "endChar": 25
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5159ec6_a21636e3",
         "filename": "src/objects.h",
         "patchSetId": 27
@@ -41,6 +111,99 @@
         "startChar": 6,
         "endLine": 1158,
         "endChar": 20
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1148700_a3b2a40d",
+        "filename": "src/objects.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "Yeah I\u0027m a bit puzzled by the purpose of this class too.",
+      "parentUuid": "b5159ec6_a21636e3",
+      "range": {
+        "startLine": 1158,
+        "startChar": 6,
+        "endLine": 1158,
+        "endChar": 20
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e17fb93_52dd2b58",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "I think yes. So far we treated WeakCells in the serializer as normal objects with strong references.\n\nThere were some special handling for WeakCells because of the way they link to each other, but that probably doesn\u0027t apply to weak references.",
+      "range": {
+        "startLine": 716,
+        "startChar": 21,
+        "endLine": 716,
+        "endChar": 36
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4bfdcbf_6dce8f2d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "What is the difference between VisitPointers with MaybeObject** vs VisitPointers with Object**? When is which one called?",
+      "range": {
+        "startLine": 726,
+        "startChar": 47,
+        "endLine": 726,
+        "endChar": 60
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a284ad0_05f7c18f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-24T09:53:11Z",
+      "side": 1,
+      "message": "Can we factor out this part to reduce redundancy?",
+      "range": {
+        "startLine": 736,
+        "startChar": 6,
+        "endLine": 761,
+        "endChar": 7
       },
       "revId": "33188e4580a798159c5485819c636541147c7672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
