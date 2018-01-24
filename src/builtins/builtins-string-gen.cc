@@ -512,13 +512,6 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(Node* context,
   }
 }
 
-TF_BUILTIN(StringEqual, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
-  Node* right = Parameter(Descriptor::kRight);
-  GenerateStringEqual(context, left, right);
-}
-
 TF_BUILTIN(StringLessThan, StringBuiltinsAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
