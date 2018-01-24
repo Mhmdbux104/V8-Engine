@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6019a3d_03e90f3d",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-24T10:48:34Z",
+      "side": 1,
+      "message": "Please go ahead and just make all constants in this file constexpr.",
+      "revId": "f5cf25418fc14be1bdc75b78b78c6a6946b8f2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ded985a6_1205803f",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-24T10:48:34Z",
+      "side": 1,
+      "message": "Here, these variables are still of type {Address}.",
+      "revId": "f5cf25418fc14be1bdc75b78b78c6a6946b8f2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
