@@ -923,6 +923,7 @@ class SharedFunctionInfo;
 class StringStream;
 class FeedbackMetadata;
 class FeedbackVector;
+class WeakHeapObject;
 class WeakCell;
 class TransitionArray;
 class TemplateList;
@@ -1117,13 +1118,44 @@ template <class C> inline bool Is(Object* obj);
 // The element types selection for CreateListFromArrayLike.
 enum class ElementTypes { kAll, kStringAndSymbol };
 
+class MaybeObject {
+ public:
+  // FIXME: these probably not needed soon
+  inline static MaybeObject* cast(MaybeObject* object) { return object; }
+  inline static const MaybeObject* cast(const MaybeObject* object) {
+    return object;
+  }
+
+  bool IsSmi() const { return HAS_SMI_TAG(this); }
+  inline bool IsSmi(Smi** value);
+
+  bool IsClearedWeakHeapObject() {
+    return Internals::IsClearedWeakHeapObject(this);
+  }
+
+  inline HeapObject* GetHeapObject();
+
+  // FIXME: and these... useful?
+  inline bool IsStrongOrWeakHeapObject();
+  inline bool IsStrongOrWeakHeapObject(HeapObject** result);
+  inline bool IsStrongOrWeakHeapObject(HeapObject** result, bool* was_weak);
+  inline bool IsStrongHeapObject();
+  inline bool IsStrongHeapObject(HeapObject** result);
+  inline bool IsWeakHeapObject();
+  inline bool IsWeakHeapObject(HeapObject** result);
+
+  static MaybeObject* WeakFromHeapObject(HeapObject* object) {
+    return Internals::AddWeakHeapObjectBit(object);
+  }
+};
+
 // Object is the abstract superclass for all classes in the
 // object hierarchy.
 // Object does not use any virtual functions to avoid the
 // allocation of the C++ vtable.
 // Since both Smi and HeapObject are subclasses of Object no
 // data members can be present in Object.
-class Object {
+class Object : public MaybeObject {
  public:
   // Type testing.
   bool IsObject() const { return true; }
@@ -1773,6 +1805,7 @@ class HeapObject: public Object {
   // Does not invoke write barrier, so should only be assigned to
   // during marking GC.
   static inline Object** RawField(HeapObject* obj, int offset);
+  static inline MaybeObject** RawMaybeWeakField(HeapObject* obj, int offset);
 
   DECL_CAST(HeapObject)
 
