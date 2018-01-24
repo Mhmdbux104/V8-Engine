@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08781415_0b6673c3",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8772,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-24T08:50:28Z",
+      "side": 1,
+      "message": "Offline discussion: here we need to balance between exposing these unnecessarily in the public header, versus having different parts of the tag description in different files.",
+      "range": {
+        "startLine": 8772,
+        "startChar": 10,
+        "endLine": 8772,
+        "endChar": 28
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5159ec6_a21636e3",
+        "filename": "src/objects.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-24T08:50:28Z",
+      "side": 1,
+      "message": "Offline code review comment from bmeurer@: WeakHeapObject might not be a useful abstraction at this point; these funcs should go to MaybeObject.",
+      "range": {
+        "startLine": 1158,
+        "startChar": 6,
+        "endLine": 1158,
+        "endChar": 20
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
