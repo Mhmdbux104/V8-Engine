@@ -37,6 +37,9 @@ deps = {
     'url': Var('chromium_url') + '/external/colorama.git' + '@' + '799604a1041e9b3bc5d2789ecbd7e8db2e18e6b8',
     'condition': 'checkout_android',
   },
+  'v8/third_party/antlr4': {
+    'url': 'https://github.com/antlr/antlr4' + '@' + '5c112be2abf6c37fe0a796d2b1b468e8f0a93b20'
+  },
   'v8/third_party/jinja2':
     Var('chromium_url') + '/chromium/src/third_party/jinja2.git' + '@' + 'd34383206fa42d52faa10bb9931d6d538f3a57e0',
   'v8/third_party/markupsafe':
