@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0db1203c_1095b0c5",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-24T16:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4655b23_b1e47515",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 56
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a57ecc65_04e0b109",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-24T14:59:35Z",
       "side": 1,
       "message": "How about adding the bail out in here? E.g. not call _next_test in case of stop?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f83833_8c14e422",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-24T16:00:45Z",
+      "side": 1,
+      "message": "Bailing out here won\u0027t change much since we\u0027re creating most subtests from result_for.\n\nIf we want to bail out somewhere in the base class it should be _send_test since all processors use it. But it may appear that we drop the test after indicators and we won\u0027t see the result for it so it will look like something is still executing.\n\nI would leave bailing out only where we\u0027re actually producing something and we know how to stop.",
+      "parentUuid": "a57ecc65_04e0b109",
       "range": {
         "startLine": 157,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "748e364e_4e4bb4ec",
+        "filename": "tools/testrunner/testproc/timeout.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-24T16:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6168419d_e8896399",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4848195b_6145751f",
         "filename": "tools/testrunner/testproc/timeout.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd608fbb_2207d20c",
+        "filename": "tools/testrunner/testproc/timeout.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-24T16:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4848195b_6145751f",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "92a4f8438ba0d176c4556b3d7cc3dd5f051d9453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
