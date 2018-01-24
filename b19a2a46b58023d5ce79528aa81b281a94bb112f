@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b9ffa0_23b63e18",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-24T13:09:07Z",
+      "side": 1,
+      "message": "Offline discussion re new hierarchy: this should return SlotValue.",
+      "range": {
+        "startLine": 360,
+        "startChar": 22,
+        "endLine": 360,
+        "endChar": 48
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825c2841_c93b2822",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-24T13:09:07Z",
+      "side": 1,
+      "message": "Change to SlotValue**.\n\nInside convert to Reference* instead of HeapObject, and pass Reference* around.\n\nSlots should be of type Reference*. When updating the slot, merge the tag.",
+      "range": {
+        "startLine": 923,
+        "startChar": 48,
+        "endLine": 923,
+        "endChar": 59
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb39235_2946fc28",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-24T13:09:07Z",
+      "side": 1,
+      "message": "FIXME: need to find out how copying + updating pointers simultaneously work, does it work correctly now?",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62ebce6_0ad7e902",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-01-24T13:09:07Z",
+      "side": 1,
+      "message": "And this should return SlotValue*.",
+      "range": {
+        "startLine": 75,
+        "startChar": 23,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
