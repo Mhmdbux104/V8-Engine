@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5be2f450_e9bf2620",
+        "filename": "test/mjsunit/regress/regress-804176.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-24T11:28:12Z",
+      "side": 1,
+      "message": "Not sure if I\u0027m following protocol, I included these regression tests to match closely to the cluster fuzz reproduction AND then added beefier versions with the rest of the collection tests.\nLet me know if I should do this differently. Thanks!",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
