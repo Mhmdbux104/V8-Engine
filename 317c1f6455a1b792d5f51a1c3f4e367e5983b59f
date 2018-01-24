@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10ecb42c_964d7a8d",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-01-24T21:09:36Z",
+      "side": 1,
+      "message": "Missed the negation here, it does skip these tests for all other architectures. Probably doesn\u0027t matter as much for ia32/x64 as a lot of the transpose tests don\u0027t work yet, but this will be disabling tests on Arm/Arm64.",
+      "parentUuid": "75b01466_abbe04cd",
+      "range": {
+        "startLine": 325,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 15
+      },
+      "revId": "317c1f6455a1b792d5f51a1c3f4e367e5983b59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9258c9e5_3bcacf4d",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 9
