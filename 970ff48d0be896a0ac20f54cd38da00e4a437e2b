@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9960c1d5_b08a26ca",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca794926_e31c2f41",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd297a0_cb9217f9",
         "filename": "src/compiler.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "11a1d6f9_353c36d2",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd297a0_cb9217f9",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 54
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f93d333d_c8c7407c",
         "filename": "src/compiler.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9805d5d_bd4e4277",
+        "filename": "src/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T13:25:13Z",
+      "side": 1,
+      "message": "Moved instead to be stack-allocated, and passed through into InterpreterCompileJob by pointer.",
+      "parentUuid": "f93d333d_c8c7407c",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 68
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +211,30 @@
       "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab05ecf5_f13cab4b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-24T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7faf771_0679b98f",
+      "range": {
+        "startLine": 1261,
+        "startChar": 1,
+        "endLine": 1263,
+        "endChar": 3
+      },
+      "revId": "970ff48d0be896a0ac20f54cd38da00e4a437e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
