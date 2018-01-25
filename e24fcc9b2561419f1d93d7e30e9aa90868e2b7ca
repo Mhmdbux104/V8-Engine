@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce0d2859_bf1e526e",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-01-25T22:34:17Z",
+      "side": 1,
+      "message": "If this approach is temporary, then this TODO does not make sense. Just drop it.",
+      "range": {
+        "startLine": 407,
+        "startChar": 6,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "e24fcc9b2561419f1d93d7e30e9aa90868e2b7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
