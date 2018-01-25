@@ -2962,8 +2962,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
                                                jsgraph()->NaNConstant(), node);
         case Builtins::kStringPrototypeCodePointAt:
           return ReduceStringPrototypeStringAt(
-              simplified()->StringCodePointAt(), jsgraph()->UndefinedConstant(),
-              node);
+              simplified()->StringCodePointAt(UnicodeEncoding::UTF32),
+              jsgraph()->UndefinedConstant(), node);
         case Builtins::kAsyncFunctionPromiseCreate:
           return ReduceAsyncFunctionPromiseCreate(node);
         case Builtins::kAsyncFunctionPromiseRelease:
