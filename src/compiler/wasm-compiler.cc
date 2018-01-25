@@ -2428,7 +2428,8 @@ Node* WasmGraphBuilder::BuildCCall(MachineSignature* sig, Node* function,
 
 Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
                                       Node*** rets,
-                                      wasm::WasmCodePosition position) {
+                                      wasm::WasmCodePosition position,
+                                      bool use_retpoline) {
   DCHECK_NOT_NULL(wasm_context_);
   SetNeedsStackCheck();
   const size_t params = sig->parameter_count();
@@ -2446,7 +2447,8 @@ Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
   args[params + 2] = *effect_;
   args[params + 3] = *control_;
 
-  CallDescriptor* descriptor = GetWasmCallDescriptor(jsgraph()->zone(), sig);
+  CallDescriptor* descriptor =
+      GetWasmCallDescriptor(jsgraph()->zone(), sig, use_retpoline);
   const Operator* op = jsgraph()->common()->Call(descriptor);
   Node* call = graph()->NewNode(op, static_cast<int>(count), args);
   SetSourcePosition(call, position);
@@ -2563,7 +2565,8 @@ Node* WasmGraphBuilder::CallIndirect(uint32_t sig_index, Node** args,
   } else {
     args[0] = entry;
   }
-  return BuildWasmCall(sig, args, rets, position);
+  constexpr bool use_retpoline = true;
+  return BuildWasmCall(sig, args, rets, position, use_retpoline);
 }
 
 Node* WasmGraphBuilder::BuildI32Rol(Node* left, Node* right) {
