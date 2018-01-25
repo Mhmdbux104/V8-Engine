@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "51855ceb_e6c006b3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "In all of these fast-path-check helpers, please add GotoIfForceSlowPath handling to make the slow path fuzzer more powerful.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa27332d_162c903a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "I wonder if a protector would make sense to guard against @@iterator changes  at some point. This fast-path sequence is becoming quite long. Just something to think about for the future.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78d09842_5406e17c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "Does one of the tests check this condition? Seems like all of them will currently bail out on the previous two checks.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24747197_d485be72",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "Nit: This label is not needed if var_result has true as the default value.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9200c386_b792510b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "Is InitialArrayPrototypeHasInitialArrayPrototypeMap too verbose? :) Maybe you have better ideas.\n\nBy the way - there are plans to turn all prototypes into dictionary mode, which would mean that maps don\u0027t change anymore when properties are modified. Just fyi. See https://docs.google.com/document/d/1bdmF1N21KflJUXi-anNSDcZoZPiNScsV10jV5kdmk3I/edit?usp\u003dsharing.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7493efb8_ce793d98",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "Just TNode instead of SloppyTNode if there\u0027s no existing callers that pass untyped Node args.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdaed9a3_b8dfb9b4",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "BoolTrue/False seems a bit confusing given that True/FalseConstant could also be considered \u0027bool\u0027. Wdyt of Int32True/False instead?",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5be2f450_e9bf2620",
         "filename": "test/mjsunit/regress/regress-804176.js",
         "patchSetId": 3
@@ -13,6 +132,41 @@
       "writtenOn": "2018-01-24T11:28:12Z",
       "side": 1,
       "message": "Not sure if I\u0027m following protocol, I included these regression tests to match closely to the cluster fuzz reproduction AND then added beefier versions with the rest of the collection tests.\nLet me know if I should do this differently. Thanks!",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e35e21_5c29215f",
+        "filename": "test/mjsunit/regress/regress-804176.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "That\u0027s fine, I like it. In general, the beefier tests don\u0027t necessarily need to be split out unless it makes sense for other reasons.",
+      "parentUuid": "5be2f450_e9bf2620",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eee858a8_f3400937",
+        "filename": "test/mjsunit/regress/regress-804188.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-25T09:12:48Z",
+      "side": 1,
+      "message": "Nit: 2018 here and elsewhere.",
       "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
