@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "680bf77f_aa5ca1c4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51855ceb_e6c006b3",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa27332d_162c903a",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-25T09:12:48Z",
       "side": 1,
       "message": "I wonder if a protector would make sense to guard against @@iterator changes  at some point. This fast-path sequence is becoming quite long. Just something to think about for the future.",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b6e27a0_8fdd8594",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa27332d_162c903a",
       "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7234b537_3d041545",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Yeah, I double checked by replacing this with Goto(\u0026exit), and collections-constructor-iterator-side-effect fails.",
+      "parentUuid": "78d09842_5406e17c",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24747197_d485be72",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fac59f_694ec457",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24747197_d485be72",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fa77c870_39ae78d9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Hah I don\u0027t have any better ideas.  Yeah I think we should side with being explicit.\nAh, I didn\u0027t know about this effort to turn prototypes into dictionary mode, Thanks!",
+      "parentUuid": "9200c386_b792510b",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7493efb8_ce793d98",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 3
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "3ce24f64_fca94613",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7493efb8_ce793d98",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdaed9a3_b8dfb9b4",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489437a8_47ba1cc6",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Done, yeah now I see, keep it close to the underlying type. Thanks",
+      "parentUuid": "cdaed9a3_b8dfb9b4",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "f325a6d5_e825db5b",
+        "filename": "test/mjsunit/regress/regress-804176.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8e35e21_5c29215f",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eee858a8_f3400937",
         "filename": "test/mjsunit/regress/regress-804188.js",
         "patchSetId": 3
@@ -170,6 +314,24 @@
       "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef42daf7_6937f96c",
+        "filename": "test/mjsunit/regress/regress-804188.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-01-25T10:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee858a8_f3400937",
+      "revId": "40a5aa59c158d52893c19d7c0b5af4d916101536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
