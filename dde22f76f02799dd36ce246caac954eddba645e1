@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773dd8ea_1d7f11a9",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-25T17:51:34Z",
+      "side": 1,
+      "message": "We are giving an item extra to the currently assigned worker, right?",
+      "range": {
+        "startLine": 150,
+        "startChar": 37,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "dde22f76f02799dd36ce246caac954eddba645e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2843a8e8_25eba2a3",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-25T17:51:34Z",
+      "side": 1,
+      "message": "E.g. 2 items w/ 3 tasks will make this one fire.\n\nMaybe a DCHECK_GE(num_items, num_tasks) would make sense to flush out weird cases.",
+      "revId": "dde22f76f02799dd36ce246caac954eddba645e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
