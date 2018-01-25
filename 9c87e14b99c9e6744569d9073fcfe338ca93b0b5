@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89ff1a44_e91c4f77",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-25T16:54:22Z",
+      "side": 1,
+      "message": "question: I am not sure why this is needed. It seems like kSeqStringCodePointAt should not appear anywhere after the fix in simplified lowering. Is this change needed?",
+      "range": {
+        "startLine": 861,
+        "startChar": 15,
+        "endLine": 861,
+        "endChar": 37
+      },
+      "revId": "9c87e14b99c9e6744569d9073fcfe338ca93b0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
