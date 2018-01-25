@@ -25,4 +25,17 @@ ALL_VARIANT_FLAGS = {
   "wasm_traps": [["--wasm_trap_handler", "--invoke-weak-callbacks", "--wasm-jit-to-native"]],
 }
 
-ALL_VARIANTS = set(ALL_VARIANT_FLAGS.keys())
+SLOW_VARIANTS = set([
+  'stress',
+  'stress_background_compile',
+  'stress_incremental_marking',
+  'stress_sampling',
+  'nooptimization',
+])
+
+ALL_VARIANTS = sorted(ALL_VARIANT_FLAGS.keys(),
+                      key=lambda v: v in SLOW_VARIANTS)
+
+# Check SLOW_VARIANTS entries
+for v in SLOW_VARIANTS:
+  assert v in ALL_VARIANT_FLAGS
