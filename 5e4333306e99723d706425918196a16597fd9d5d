@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da5c9206_202f818f",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-25T16:45:46Z",
+      "side": 1,
+      "message": "Not sure there\u0027s a clean fix, but it\u0027s a bit confusing that this is an assembler-level abstraction around a dynamic value, while Register is a constant. RegisterListNodes isn\u0027t much cleaner though...",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "5e4333306e99723d706425918196a16597fd9d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754fd454_1dadffcb",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-01-25T16:45:46Z",
+      "side": 1,
+      "message": "nit: throughout, const needs \u0026 or * to be useful (otherwise it\u0027s constness of the parameter variable, not the argument passed in).",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 43
+      },
+      "revId": "5e4333306e99723d706425918196a16597fd9d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
