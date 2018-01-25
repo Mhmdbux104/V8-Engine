@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d849e99a_ee8fe3c9",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-25T12:20:19Z",
+      "side": 1,
+      "message": "Can we perhaps just remove the whitelist altogether at this point?",
+      "revId": "b6cd8ebcb969561289df379f47da5ee545482521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
