@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b453b7fd_aafeb1cb",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-01-25T16:51:02Z",
+      "side": 1,
+      "message": "Noticed that you use post-increment all over the place?\n\nChromium style dictates pre-increment, curious why you don\u0027t?",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "3ea3e437c2f9c5c0a776652fab1875ee8788f864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
