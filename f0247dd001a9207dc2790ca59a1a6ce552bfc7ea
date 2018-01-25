@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae4ba1f3_e1ac5ca9",
+        "filename": "test/mjsunit/regress/regress-805768.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-25T09:53:32Z",
+      "side": 1,
+      "message": "Thanks for the test! Please also reference issue chromium:805768 in the CL desc.",
+      "revId": "f0247dd001a9207dc2790ca59a1a6ce552bfc7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
