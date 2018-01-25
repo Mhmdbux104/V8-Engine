@@ -16,6 +16,24 @@
       "revId": "b6cd8ebcb969561289df379f47da5ee545482521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7f70b7_81ed549b",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-25T12:44:03Z",
+      "side": 1,
+      "message": "Actually I was planning to keep it for a possible next rollout in the future.\n\nI\u0027ll soon set --infra-staging to True by default and empty this whitelist again.\n\nThen we\u0027ll flip the implementation into prod and infra-staging will be no-op again.",
+      "parentUuid": "d849e99a_ee8fe3c9",
+      "revId": "b6cd8ebcb969561289df379f47da5ee545482521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
