@@ -135,7 +135,10 @@ class ItemParallelJob {
     DCHECK_GE(tasks_.size(), 0);
     const size_t num_tasks = tasks_.size();
     const size_t num_items = items_.size();
-    const size_t items_per_task = (num_items + num_tasks - 1) / num_tasks;
+    const size_t items_per_task = num_items / num_tasks;
+    // In the event of an uneven workload, distribute an extra item to the first
+    // |items_remainder| tasks.
+    size_t items_remainder = num_items % num_tasks;
     CancelableTaskManager::Id* task_ids =
         new CancelableTaskManager::Id[num_tasks];
     size_t start_index = 0;
@@ -143,8 +146,13 @@ class ItemParallelJob {
     Task* task = nullptr;
     for (size_t i = 0; i < num_tasks; i++, start_index += items_per_task) {
       task = tasks_[i];
-      if (start_index >= num_items) {
-        start_index -= num_items;
+      if (items_remainder > 0) {
+        // Give an extra task to the previous worker.
+        start_index++;
+        items_remainder--;
+        // By definition there are less |items_remainder| to distribute then
+        // there are tasks so this cannot overflow.
+        DCHECK_LT(start_index, num_items);
       }
       task->SetupInternal(pending_tasks_, &items_, start_index);
       task_ids[i] = task->id();
