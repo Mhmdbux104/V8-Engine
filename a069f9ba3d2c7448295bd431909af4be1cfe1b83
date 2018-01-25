@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1c007bd_0914e46b",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-25T15:31:20Z",
+      "side": 1,
+      "message": "not sure how much the slowdown of these is. I\u0027d mark only stress and nooptimization as slow. But also make sure that default is in the end.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "a069f9ba3d2c7448295bd431909af4be1cfe1b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae29fad_992dd843",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-25T15:31:20Z",
+      "side": 1,
+      "message": "Maybe add assert False after this?",
+      "range": {
+        "startLine": 348,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 45
+      },
+      "revId": "a069f9ba3d2c7448295bd431909af4be1cfe1b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
