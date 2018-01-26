@@ -10,6 +10,7 @@
 #include "src/heap/array-buffer-tracker-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/spaces.h"
+#include "src/wasm/wasm-engine.h"
 
 namespace v8 {
 namespace internal {
@@ -52,8 +53,16 @@ void LocalArrayBufferTracker::Process(Callback callback) {
       it = array_buffers_.erase(it);
     } else if (result == kRemoveEntry) {
       // Size of freed memory is computed to avoid looking at dead objects.
-      void* allocation_base = old_buffer->allocation_base();
+      const void* allocation_base = old_buffer->allocation_base();
       DCHECK_NOT_NULL(allocation_base);
+
+      if (heap_->isolate()->wasm_engine()->allocation_tracker()->IsWasmBuffer(
+              old_buffer->backing_store())) {
+        heap_->isolate()
+            ->wasm_engine()
+            ->allocation_tracker()
+            ->ReleaseAllocation(old_buffer->backing_store());
+      }
 
       backing_stores_to_free->emplace_back(allocation_base,
                                            old_buffer->allocation_length(),

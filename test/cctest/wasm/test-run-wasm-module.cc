@@ -1072,12 +1072,14 @@ struct ManuallyExternalizedBuffer {
         buffer_(buffer, isolate),
         allocation_base_(buffer->allocation_base()),
         allocation_length_(buffer->allocation_length()) {
-    if (!buffer->has_guard_region()) {
+    if (!isolate_->wasm_engine()->allocation_tracker()->IsWasmBuffer(
+            buffer->backing_store())) {
       v8::Utils::ToLocal(buffer_)->Externalize();
     }
   }
   ~ManuallyExternalizedBuffer() {
-    if (!buffer_->has_guard_region()) {
+    if (!isolate_->wasm_engine()->allocation_tracker()->IsWasmBuffer(
+            buffer_->backing_store())) {
       isolate_->array_buffer_allocator()->Free(
           allocation_base_, allocation_length_, buffer_->allocation_mode());
     }
