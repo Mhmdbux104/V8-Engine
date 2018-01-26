@@ -8,6 +8,7 @@
 
 namespace v8 {
 namespace base {
+namespace flags_unittest {
 
 namespace {
 
@@ -100,5 +101,6 @@ TEST(FlagsTest, ClassScope) {
   EXPECT_TRUE(enums & Foo::kEnum2);
 }
 
+}  // namespace flags_unittest
 }  // namespace base
 }  // namespace v8
