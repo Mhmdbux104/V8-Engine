@@ -654,14 +654,14 @@ bool IncrementalMarking::IsFixedArrayWithProgressBar(HeapObject* obj) {
 int IncrementalMarking::VisitObject(Map* map, HeapObject* obj) {
   DCHECK(marking_state()->IsGrey(obj) || marking_state()->IsBlack(obj));
   // The object can already be black in two cases:
-  // 1. The object is a fixed array with the progress bar.
+  // 1. The object is a fixed array with the progress bar
+  //    or a fixed array that was colored black before unsafe layout change.
   // 2. The object is a JSObject that was colored black before
   //    unsafe layout change.
   // 3. The object is a string that was colored black before
   //    unsafe layout change.
   if (!marking_state()->GreyToBlack(obj)) {
-    DCHECK(IsFixedArrayWithProgressBar(obj) || obj->IsJSObject() ||
-           obj->IsString());
+    DCHECK(IsFixedArray(obj) || obj->IsJSObject() || obj->IsString());
   }
   DCHECK(marking_state()->IsBlack(obj));
   WhiteToGreyAndPush(map);
