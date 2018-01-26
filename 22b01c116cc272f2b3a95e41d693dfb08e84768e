@@ -46,6 +46,30 @@
       "revId": "22b01c116cc272f2b3a95e41d693dfb08e84768e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232dd5ab_b368b480",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6353,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-26T11:02:30Z",
+      "side": 1,
+      "message": "Looking forward to this!",
+      "parentUuid": "a454ac25_37770e77",
+      "range": {
+        "startLine": 6353,
+        "startChar": 15,
+        "endLine": 6353,
+        "endChar": 26
+      },
+      "revId": "22b01c116cc272f2b3a95e41d693dfb08e84768e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
