@@ -22,6 +22,30 @@
       "revId": "73fa7b3acbce9e7b911b7dcd2d2e66193de6da38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac708683_3b15a5e2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-26T12:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50be47b_733f00ef",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 658,
+        "endChar": 43
+      },
+      "revId": "73fa7b3acbce9e7b911b7dcd2d2e66193de6da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
