@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "46493d97_76f87f58",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-26T20:03:13Z",
+      "side": 1,
+      "message": "Oh yeah that sounds good. Added check!",
+      "parentUuid": "818ca3da_7f18662b",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3694e06_a37985ae",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -105,6 +123,24 @@
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbfd2458_e9c1d3c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-26T20:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c57cd61_57797529",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -313,6 +349,24 @@
     },
     {
       "key": {
+        "uuid": "e461219c_e20c627c",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-26T20:03:13Z",
+      "side": 1,
+      "message": "// (b) throw reference error on missing private field access.\n\nIn any case, added commented out test",
+      "parentUuid": "dede3b61_212dca4d",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7310f2b0_c535d05f",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 7
@@ -445,6 +499,24 @@
       "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eab052c_9047e7b7",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-26T20:03:13Z",
+      "side": 1,
+      "message": "This is really just testing the private symbol behavior not the private field. In any case, added commented out test.",
+      "parentUuid": "ff7f71b4_2e2c584b",
+      "revId": "97a6ad31c97499df15138de8c2f2462af3aaf03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
