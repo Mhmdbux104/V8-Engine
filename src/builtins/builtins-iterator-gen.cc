@@ -11,13 +11,16 @@ namespace internal {
 
 using compiler::Node;
 
+Node* IteratorBuiltinsAssembler::GetIteratorMethod(Node* context,
+                                                   Node* object) {
+  return GetProperty(context, object, factory()->iterator_symbol());
+}
+
 IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
                                                       Node* object,
+                                                      Node* method,
                                                       Label* if_exception,
                                                       Variable* exception) {
-  Node* method = GetProperty(context, object, factory()->iterator_symbol());
-  GotoIfException(method, if_exception, exception);
-
   Callable callable = CodeFactory::Call(isolate());
   Node* iterator = CallJS(callable, context, method, object);
   GotoIfException(iterator, if_exception, exception);
@@ -41,6 +44,16 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
 
   return IteratorRecord{TNode<JSReceiver>::UncheckedCast(iterator),
                         TNode<Object>::UncheckedCast(next)};
+}
+
+IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
+                                                      Node* object,
+                                                      Label* if_exception,
+                                                      Variable* exception,
+                                                      Label* no_iterator) {
+  Node* method = GetIteratorMethod(context, object);
+  GotoIfException(method, if_exception, exception);
+  return GetIterator(context, object, method, if_exception, exception);
 }
 
 Node* IteratorBuiltinsAssembler::IteratorStep(
