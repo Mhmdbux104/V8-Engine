@@ -64,9 +64,18 @@ class TestSuite(testsuite.TestSuite):
 
 class TestCase(testcase.TestCase):
   def _get_suite_flags(self, ctx):
+    random_seed = None
+    for i, flag in enumerate(reversed(self.variant_flags)):
+      if 'random_seed' in flag:
+        if '=' in flag:
+          random_seed = flag.split('=')[1]
+          break
+        elif i > 0:
+          random_seed = self.variant_flags[i - 1]
+          break
     return (
         ["--gtest_filter=" + self.path] +
-        ["--gtest_random_seed=%s" % ctx.random_seed] +
+        ["--gtest_random_seed=%s" % random_seed] +
         ["--gtest_print_time=0"]
     )
 

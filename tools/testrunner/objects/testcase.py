@@ -225,8 +225,6 @@ class TestCase(object):
       shell_flags.append('--test')
     if utils.IsWindows():
       shell += '.exe'
-    if ctx.random_seed:
-      shell_flags.append('--random-seed=%s' % ctx.random_seed)
     return shell, shell_flags
 
   def _get_timeout(self, params, timeout):

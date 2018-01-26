@@ -189,8 +189,6 @@ class CombinedTest(testcase.TestCase):
     """
     shell = 'd8'
     shell_flags = ['--test', '--disable-abortjs', '--quiet-load']
-    if ctx.random_seed:
-      shell_flags.append('--random-seed=%s' % ctx.random_seed)
     return shell, shell_flags
 
   def _get_cmd_params(self, ctx):
