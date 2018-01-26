@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8267f230_bebbf54c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-26T12:42:57Z",
+      "side": 1,
+      "message": "How about just making this explicitly AdvanceBytecodeOffsetOrReturn and make if_return a non-optional label (and Abort in InterpreterEnterBytecodeAdvance if we ever hit the label) ?",
+      "range": {
+        "startLine": 841,
+        "startChar": 12,
+        "endLine": 841,
+        "endChar": 33
+      },
+      "revId": "47e0a8afc07e5f55478a5c5da4410f2098a14725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
