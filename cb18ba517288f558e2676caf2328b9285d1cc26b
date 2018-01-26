@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb7bcd62_de19f6bb",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-26T09:57:44Z",
+      "side": 1,
+      "message": "Nit: \"because the result could be -0.\"",
+      "revId": "cb18ba517288f558e2676caf2328b9285d1cc26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0867130_cff9356f",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-26T09:57:44Z",
+      "side": 1,
+      "message": "This must be 1u, otherwise we always take the generic path.",
+      "range": {
+        "startLine": 326,
+        "startChar": 65,
+        "endLine": 326,
+        "endChar": 66
+      },
+      "revId": "cb18ba517288f558e2676caf2328b9285d1cc26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
