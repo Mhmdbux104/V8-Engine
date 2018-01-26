@@ -13,9 +13,12 @@ using compiler::Node;
 
 IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
                                                       Node* object,
+                                                      Node* method,
                                                       Label* if_exception,
                                                       Variable* exception) {
-  Node* method = GetProperty(context, object, factory()->iterator_symbol());
+  if (method == nullptr) {
+    method = GetProperty(context, object, factory()->iterator_symbol());
+  }
   GotoIfException(method, if_exception, exception);
 
   Callable callable = CodeFactory::Call(isolate());

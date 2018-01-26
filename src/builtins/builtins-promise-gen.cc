@@ -1909,7 +1909,7 @@ TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
   // IfAbruptRejectPromise(iterator, promiseCapability).
   Node* const iterable = Parameter(Descriptor::kIterable);
   IteratorRecord iterator = iter_assembler.GetIterator(
-      context, iterable, &reject_promise, &var_exception);
+      context, iterable, nullptr, &reject_promise, &var_exception);
 
   // Let result be PerformPromiseAll(iteratorRecord, C, promiseCapability).
   // If result is an abrupt completion, then
@@ -2046,7 +2046,7 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
   // IfAbruptRejectPromise(iterator, promiseCapability).
   Node* const iterable = Parameter(Descriptor::kIterable);
   IteratorRecord iterator = iter_assembler.GetIterator(
-      context, iterable, &reject_promise, &var_exception);
+      context, iterable, nullptr, &reject_promise, &var_exception);
 
   // Let result be PerformPromiseRace(iteratorRecord, C, promiseCapability).
   {

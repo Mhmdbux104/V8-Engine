@@ -20,6 +20,7 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
   // https://tc39.github.io/ecma262/#sec-getiterator --- never used for
   // @@asyncIterator.
   IteratorRecord GetIterator(Node* context, Node* object,
+                             Node* method = nullptr,
                              Label* if_exception = nullptr,
                              Variable* exception = nullptr);
 

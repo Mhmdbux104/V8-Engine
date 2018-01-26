@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/builtins/builtins-constructor-gen.h"
+#include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/code-stub-assembler.h"
@@ -51,6 +52,9 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                             TNode<HeapObject> array_like,
                             TNode<Object> initial_length,
                             TNode<Smi> element_size);
+  void ConstructByIterable(TNode<Context> context, TNode<JSTypedArray> holder,
+                           TNode<JSReceiver> iterable,
+                           TNode<Object> iterator_fn, TNode<Smi> element_size);
 
   void SetupTypedArray(TNode<JSTypedArray> holder, TNode<Smi> length,
                        TNode<Number> byte_offset, TNode<Number> byte_length);
@@ -741,17 +745,74 @@ void TypedArrayBuiltinsAssembler::ConstructByArrayLike(
   BIND(&done);
 }
 
-TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
-  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
-  TNode<HeapObject> array_like = CAST(Parameter(Descriptor::kArrayLike));
-  TNode<Object> initial_length = CAST(Parameter(Descriptor::kLength));
-  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
-  CSA_ASSERT(this, TaggedIsSmi(element_size));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+void TypedArrayBuiltinsAssembler::ConstructByIterable(
+    TNode<Context> context, TNode<JSTypedArray> holder,
+    TNode<JSReceiver> iterable, TNode<Object> iterator_fn,
+    TNode<Smi> element_size) {
+  Label call_js(this), done(this), if_grow_failed(this);
 
-  ConstructByArrayLike(context, holder, array_like, initial_length,
+  // This is a fast-path for ignoring the iterator.
+  Node* elided =
+      CallRuntime(Runtime::kIterableToListCanBeElided, context, iterable);
+  CSA_ASSERT(this, IsBoolean(elided));
+  GotoIf(IsFalse(elided), &call_js);
+  // Access the field directly instead?
+
+  // This .length access is unobservable, because it being observable would
+  // mean that iteration has side effects, and we wouldn't reach this path.
+  TNode<Object> iterable_length =
+      CAST(GetProperty(context, iterable, LengthStringConstant()));
+  ConstructByArrayLike(context, holder, iterable, iterable_length,
                        element_size);
-  Return(UndefinedConstant());
+  Goto(&done);
+
+  BIND(&call_js);
+  IteratorBuiltinsAssembler iterator_assembler(this->state());
+
+  // 1. Let iteratorRecord be ? GetIterator(items, method).
+  IteratorRecord iterator_record =
+      iterator_assembler.GetIterator(context, iterable, iterator_fn);
+
+  // 2. Let values be a new empty List.
+  TNode<Context> native_context = CAST(LoadNativeContext(context));
+  TNode<Map> array_map = CAST(
+      LoadJSArrayElementsMap(Int32Constant(PACKED_ELEMENTS), native_context));
+  TNode<Smi> length = SmiConstant(0);
+  TNode<JSArray> values =
+      CAST(AllocateJSArray(PACKED_ELEMENTS, array_map, length, length, nullptr,
+                           CodeStubAssembler::SMI_PARAMETERS));
+  // 3. Let next be true.
+  TVARIABLE(Object, next, TrueConstant());
+
+  Label loop_start(this, &next), loop_end(this);
+  Goto(&loop_start);
+  // 4. Repeat, while next is not false
+  BIND(&loop_start);
+  {
+    GotoIf(IsFalse(next), &loop_end);
+
+    //  a. Set next to ? IteratorStep(iteratorRecord).
+    next = CAST(
+        iterator_assembler.IteratorStep(context, iterator_record, &loop_end));
+    //  b. If next is not false, then
+    //   i. Let nextValue be ? IteratorValue(next).
+    Node* next_value = iterator_assembler.IteratorValue(context, next);
+    //   ii. Append nextValue to the end of the List values.
+    BuildAppendJSArray(PACKED_ELEMENTS, values, next_value, &if_grow_failed);
+    Goto(&loop_start);
+  }
+  BIND(&loop_end);
+
+  // 5. Return values.
+  TNode<Object> values_length = LoadJSArrayLength(values);
+  ConstructByArrayLike(context, holder, values, values_length, element_size);
+  Goto(&done);
+
+  BIND(&if_grow_failed);
+  Print("Grow failed, oops.");
+  ThrowTypeError(context, MessageTemplate::kDetachedOperation, "Grow Failed");
+
+  BIND(&done);
 }
 
 TF_BUILTIN(TypedArrayConstructor, TypedArrayBuiltinsAssembler) {
@@ -812,13 +873,7 @@ TF_BUILTIN(TypedArrayConstructor_ConstructStub, TypedArrayBuiltinsAssembler) {
         GetProperty(context, arg1, isolate()->factory()->iterator_symbol()));
     GotoIf(IsUndefined(iteratorFn), &if_iteratorundefined);
 
-    // Call ConstructByIterable.
-    // TODO(petermarshall): Port ConstructByIterable to CSA.
-    Node* construct_iterable =
-        LoadContextElement(LoadNativeContext(context),
-                           Context::TYPED_ARRAY_CONSTRUCT_BY_ITERABLE_INDEX);
-    CallJS(CodeFactory::Call(isolate()), context, construct_iterable,
-           UndefinedConstant(), holder, arg1, iteratorFn, element_size);
+    ConstructByIterable(context, holder, CAST(arg1), iteratorFn, element_size);
     Goto(&done);
 
     BIND(&if_iteratorundefined);
