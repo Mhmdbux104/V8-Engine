@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e02cb0a_eb20945a",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-26T07:50:07Z",
+      "side": 1,
+      "message": "With that, task 0 would start at start_index++ which would be 1.\n\nWe could re-write the logic to:\nHow about\nsize_t items_per_task \u003d num_items / num_tasks + (items_remainder) ? 1 : 0;\n\nAnd make items_per_task-- in this loop if i \u003d\u003d items_remainder",
+      "parentUuid": "773dd8ea_1d7f11a9",
+      "range": {
+        "startLine": 150,
+        "startChar": 37,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "dde22f76f02799dd36ce246caac954eddba645e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2843a8e8_25eba2a3",
         "filename": "src/heap/item-parallel-job.h",
         "patchSetId": 3
