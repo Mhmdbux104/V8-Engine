@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b2f755_a06d735a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-26T12:34:58Z",
+      "side": 1,
+      "message": "nit: Maybe use PrintIsolate?",
+      "range": {
+        "startLine": 1164,
+        "startChar": 4,
+        "endLine": 1164,
+        "endChar": 10
+      },
+      "revId": "484062d5cc2f03868e55693e283533bcf01f9486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
