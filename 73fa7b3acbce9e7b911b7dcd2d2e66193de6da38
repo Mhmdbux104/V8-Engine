@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d50be47b_733f00ef",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-01-26T12:23:48Z",
+      "side": 1,
+      "message": "Just a suggestions: it might be better to keep the original comment and just add a line that says that all the object kinds created by the deoptimizer should be whitelisted here. That way, you would know where to look for how the check should be updated if it went wrong.",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 658,
+        "endChar": 43
+      },
+      "revId": "73fa7b3acbce9e7b911b7dcd2d2e66193de6da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
