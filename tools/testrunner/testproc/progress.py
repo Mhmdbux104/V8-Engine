@@ -292,7 +292,7 @@ class JUnitTestProgressIndicator(ProgressIndicator):
 
 
 class JsonTestProgressIndicator(ProgressIndicator):
-  def __init__(self, json_test_results, arch, mode, random_seed):
+  def __init__(self, json_test_results, arch, mode):
     super(JsonTestProgressIndicator, self).__init__()
     # We want to drop stdout/err for all passed tests on the first try, but we
     # need to get outputs for all runs after the first one. To accommodate that,
@@ -303,7 +303,6 @@ class JsonTestProgressIndicator(ProgressIndicator):
     self.json_test_results = json_test_results
     self.arch = arch
     self.mode = mode
-    self.random_seed = random_seed
     self.results = []
     self.tests = []
 
@@ -327,6 +326,16 @@ class JsonTestProgressIndicator(ProgressIndicator):
       if not result.has_unexpected_output and run == 0:
         continue
 
+      random_seed = None
+      for i, flag in enumerate(result.cmd.args):
+        if 'random-seed' in flag:
+          if '=' in flag:
+            random_seed = flag.split('=')[1]
+          elif len(result.cmd.args) > i + 1:
+            random_seed = result.cmd.args[i + 1]
+          break
+      assert random_seed
+
       self.results.append({
         "name": str(test),
         "flags": result.cmd.args,
@@ -338,10 +347,7 @@ class JsonTestProgressIndicator(ProgressIndicator):
         "result": test.output_proc.get_outcome(output),
         "expected": test.expected_outcomes,
         "duration": output.duration,
-
-        # TODO(machenbach): This stores only the global random seed from the
-        # context and not possible overrides when using random-seed stress.
-        "random_seed": self.random_seed,
+        "random_seed": int(random_seed),
         "target_name": test.get_shell(),
         "variant": test.variant,
       })

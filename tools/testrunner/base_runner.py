@@ -17,10 +17,11 @@ sys.path.insert(
     os.path.dirname(os.path.abspath(__file__))))
 
 
-from local import testsuite
-from local import utils
+from testrunner.local import testsuite
+from testrunner.local import utils
 
-from testproc.shard import ShardProc
+from testrunner.testproc.shard import ShardProc
+from testrunner.testproc.timeout import TimeoutProc
 
 
 BASE_DIR = (
@@ -255,6 +256,8 @@ class BaseTestRunner(object):
     parser.add_option("--shard-run",
                       help="Run this shard from the split up tests.",
                       default=1, type="int")
+    parser.add_option("--total-timeout-sec", default=0, type="int",
+                      help="How long should fuzzer run")
 
     # TODO(machenbach): Temporary options for rolling out new test runner
     # features.
@@ -550,3 +553,8 @@ class BaseTestRunner(object):
       return 1, 1
 
     return shard_run, shard_count
+
+  def _create_timeout_proc(self, options):
+    if not options.total_timeout_sec:
+      return None
+    return TimeoutProc(options.total_timeout_sec)
