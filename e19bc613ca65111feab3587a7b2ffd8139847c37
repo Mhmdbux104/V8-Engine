@@ -22,6 +22,30 @@
       "revId": "e19bc613ca65111feab3587a7b2ffd8139847c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5dfae86_9cbb612c",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-26T09:21:06Z",
+      "side": 1,
+      "message": "Copying it there too in the next CL.",
+      "parentUuid": "9f49e0f1_a17f0e22",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "e19bc613ca65111feab3587a7b2ffd8139847c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
