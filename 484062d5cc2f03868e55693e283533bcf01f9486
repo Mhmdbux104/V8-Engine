@@ -22,6 +22,30 @@
       "revId": "484062d5cc2f03868e55693e283533bcf01f9486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c411e3a5_d19c4506",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-26T12:38:46Z",
+      "side": 1,
+      "message": "Ack. I\u0027d like to keep noise low. Since the print is user triggered, there is low chance that another isolate interferes with it.",
+      "parentUuid": "39b2f755_a06d735a",
+      "range": {
+        "startLine": 1164,
+        "startChar": 4,
+        "endLine": 1164,
+        "endChar": 10
+      },
+      "revId": "484062d5cc2f03868e55693e283533bcf01f9486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
