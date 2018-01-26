@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f49e0f1_a17f0e22",
+        "filename": "tools/testrunner/outproc/base.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-26T09:01:51Z",
+      "side": 1,
+      "message": "nit: IMHO, this comment could be in the other file where you actually use this constant",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "e19bc613ca65111feab3587a7b2ffd8139847c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
