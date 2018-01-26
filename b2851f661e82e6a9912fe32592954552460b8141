@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41698282_7feeec0b",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-26T08:58:33Z",
+      "side": 1,
+      "message": "Why is this check needed? If running in multithreaded scenario, this check is not atomic with subsequent assignment.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "b2851f661e82e6a9912fe32592954552460b8141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
