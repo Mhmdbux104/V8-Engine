@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b402530_f9431cb9",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-26T20:45:20Z",
+      "side": 1,
+      "message": "I wonder if variant_flags is the right place. How about giving testcase a dedicated field for random_seed? Then we could just read it here.\n\nThe field could be preinitialized with a default random-seed when creating tests (e.g. the one passed to the test runner). And in case we use the seedproc it would overwrite the field in a subtest.\n\nIn the old code I assume we always passed --random-seed, also to unittests (which looks like it doen\u0027t need/understand it)? A test case could now provide a get_random_seed_flag method that returns the stored random_seed. But a suite that doesn\u0027t need that could overwrite it with a different value, e.g. here --gtest_random_seed.",
+      "range": {
+        "startLine": 68,
+        "startChar": 38,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "58bd70f597e5ac8db5b70c40f60d9aae05146d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37b02a4_8070b521",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-26T20:45:20Z",
+      "side": 1,
+      "message": "superfluous condition it seems\n\nthough it would be nice to optimize the standard case when no random-seed stress is used.",
+      "range": {
+        "startLine": 637,
+        "startChar": 6,
+        "endLine": 637,
+        "endChar": 47
+      },
+      "revId": "58bd70f597e5ac8db5b70c40f60d9aae05146d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a16145_34669467",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-26T20:45:20Z",
+      "side": 1,
+      "message": "didn\u0027t look at this yet",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "58bd70f597e5ac8db5b70c40f60d9aae05146d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
