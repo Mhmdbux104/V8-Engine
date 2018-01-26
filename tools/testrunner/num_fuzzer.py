@@ -24,7 +24,6 @@ from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
 from testrunner.testproc.loader import LoadProc
 from testrunner.testproc.progress import ResultsTracker, TestsCounter
 from testrunner.testproc.rerun import RerunProc
-from testrunner.testproc.timeout import TimeoutProc
 
 
 DEFAULT_SUITES = ["mjsunit", "webkit", "benchmarks"]
@@ -147,8 +146,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
       progress_indicator.Register(progress.JsonTestProgressIndicator(
           options.json_test_results,
           self.build_config.arch,
-          self.mode_options.execution_mode,
-          ctx.random_seed))
+          self.mode_options.execution_mode))
 
     loader = LoadProc()
     fuzzer_rng = random.Random(options.fuzzer_random_seed)
@@ -156,7 +154,6 @@ class NumFuzzer(base_runner.BaseTestRunner):
         fuzzer_rng,
         options.tests_count,
         self._create_fuzzer_configs(options),
-        options.total_timeout_sec,
         disable_analysis=options.combine_tests,
     )
 
@@ -278,11 +275,6 @@ class NumFuzzer(base_runner.BaseTestRunner):
     add('gc_interval', options.stress_gc)
     add('deopt', options.stress_deopt, options.stress_deopt_min)
     return fuzzers
-
-  def _create_timeout_proc(self, options):
-    if not options.total_timeout_sec:
-      return None
-    return TimeoutProc(options.total_timeout_sec)
 
   def _create_rerun_proc(self, options):
     if not options.rerun_failures_count:
