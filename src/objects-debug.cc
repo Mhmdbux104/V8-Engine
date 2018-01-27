@@ -1041,11 +1041,50 @@ void JSWeakSet::JSWeakSetVerify() {
   CHECK(table()->IsHashTable() || table()->IsUndefined(GetIsolate()));
 }
 
+void Microtask::MicrotaskVerify() {
+  CHECK(IsMicrotask());
+  VerifyPointer(next());
+  CHECK(next()->IsSmi() || next()->IsMicrotask());
+}
+
+void CallHandlerTask::CallHandlerTaskVerify() {
+  CHECK(IsCallHandlerTask());
+  MicrotaskVerify();
+  VerifyHeapPointer(call_handler_info());
+  CHECK(call_handler_info()->IsCallHandlerInfo());
+}
+
+void CallableTask::CallableTaskVerify() {
+  CHECK(IsCallableTask());
+  MicrotaskVerify();
+  VerifyHeapPointer(callable());
+  CHECK(callable()->IsCallable());
+  VerifyHeapPointer(native_context());
+  CHECK(native_context()->IsNativeContext());
+}
+
 void PromiseCapability::PromiseCapabilityVerify() {
   CHECK(IsPromiseCapability());
   VerifyPointer(promise());
   VerifyPointer(resolve());
   VerifyPointer(reject());
+}
+
+void PromiseReaction::PromiseReactionVerify() {
+  CHECK(IsPromiseReaction());
+  Isolate* isolate = GetIsolate();
+  VerifyPointer(next());
+  CHECK(next()->IsSmi() || next()->IsPromiseReaction());
+  VerifyHeapPointer(reject_handler());
+  CHECK(reject_handler()->IsUndefined(isolate) ||
+        reject_handler()->IsCallable());
+  VerifyHeapPointer(fulfill_handler());
+  CHECK(fulfill_handler()->IsUndefined(isolate) ||
+        fulfill_handler()->IsCallable());
+  VerifyHeapPointer(promise());
+  CHECK(promise()->IsJSPromise() || promise()->IsPromiseCapability());
+  VerifyHeapPointer(native_context());
+  CHECK(native_context()->IsNativeContext());
 }
 
 void JSPromise::JSPromiseVerify() {
@@ -1216,11 +1255,14 @@ void Foreign::ForeignVerify() {
 
 void PromiseResolveThenableJobInfo::PromiseResolveThenableJobInfoVerify() {
   CHECK(IsPromiseResolveThenableJobInfo());
-  CHECK(thenable()->IsJSReceiver());
+  VerifyHeapPointer(promise_to_resolve());
+  CHECK(promise_to_resolve()->IsJSPromise());
+  VerifyHeapPointer(then());
   CHECK(then()->IsJSReceiver());
-  CHECK(resolve()->IsJSFunction());
-  CHECK(reject()->IsJSFunction());
-  CHECK(context()->IsContext());
+  VerifyHeapPointer(thenable());
+  CHECK(thenable()->IsCallable());
+  VerifyHeapPointer(native_context());
+  CHECK(native_context()->IsNativeContext());
 }
 
 void PromiseReactionJobInfo::PromiseReactionJobInfoVerify() {

@@ -79,24 +79,6 @@ Node* PromiseBuiltinsAssembler::AllocateAndSetJSPromise(
   return instance;
 }
 
-std::pair<Node*, Node*>
-PromiseBuiltinsAssembler::CreatePromiseResolvingFunctions(
-    Node* promise, Node* debug_event, Node* native_context) {
-  Node* const promise_context = CreatePromiseResolvingFunctionsContext(
-      promise, debug_event, native_context);
-  Node* const map = LoadContextElement(
-      native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
-  Node* const resolve_info =
-      LoadContextElement(native_context, Context::PROMISE_RESOLVE_SHARED_FUN);
-  Node* const resolve =
-      AllocateFunctionWithMapAndContext(map, resolve_info, promise_context);
-  Node* const reject_info =
-      LoadContextElement(native_context, Context::PROMISE_REJECT_SHARED_FUN);
-  Node* const reject =
-      AllocateFunctionWithMapAndContext(map, reject_info, promise_context);
-  return std::make_pair(resolve, reject);
-}
-
 Node* PromiseBuiltinsAssembler::NewPromiseCapability(Node* context,
                                                      Node* constructor,
                                                      Node* debug_event) {
@@ -187,24 +169,6 @@ Node* PromiseBuiltinsAssembler::NewPromiseCapability(Node* context,
 
   BIND(&out);
   return var_result.value();
-}
-
-Node* PromiseBuiltinsAssembler::CreatePromiseContext(Node* native_context,
-                                                     int slots) {
-  DCHECK_GE(slots, Context::MIN_CONTEXT_SLOTS);
-
-  Node* const context = AllocateInNewSpace(FixedArray::SizeFor(slots));
-  InitializeFunctionContext(native_context, context, slots);
-  return context;
-}
-
-Node* PromiseBuiltinsAssembler::CreatePromiseResolvingFunctionsContext(
-    Node* promise, Node* debug_event, Node* native_context) {
-  Node* const context =
-      CreatePromiseContext(native_context, kPromiseContextLength);
-  StoreContextElementNoWriteBarrier(context, kPromiseSlot, promise);
-  StoreContextElementNoWriteBarrier(context, kDebugEventSlot, debug_event);
-  return context;
 }
 
 Node* PromiseBuiltinsAssembler::CreatePromiseGetCapabilitiesExecutorContext(
@@ -567,20 +531,21 @@ void PromiseBuiltinsAssembler::BranchIfFastPath(Node* native_context,
 }
 
 Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobInfo(
-    Node* thenable, Node* then, Node* resolve, Node* reject, Node* context) {
+    Node* promise_to_resolve, Node* then, Node* thenable,
+    Node* native_context) {
   Node* const info = Allocate(PromiseResolveThenableJobInfo::kSize);
   StoreMapNoWriteBarrier(info,
                          Heap::kPromiseResolveThenableJobInfoMapRootIndex);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kThenableOffset, thenable);
+      info, PromiseResolveThenableJobInfo::kPromiseToResolveOffset,
+      promise_to_resolve);
   StoreObjectFieldNoWriteBarrier(
       info, PromiseResolveThenableJobInfo::kThenOffset, then);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kResolveOffset, resolve);
+      info, PromiseResolveThenableJobInfo::kThenableOffset, thenable);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kRejectOffset, reject);
-  StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kContextOffset, context);
+      info, PromiseResolveThenableJobInfo::kNativeContextOffset,
+      native_context);
   return info;
 }
 
@@ -691,16 +656,8 @@ void PromiseBuiltinsAssembler::InternalResolvePromise(Node* context,
 
   BIND(&do_enqueue);
   {
-    // TODO(gsathya): Add fast path for native promises with unmodified
-    // PromiseThen (which don't need these resolving functions, but
-    // instead can just call resolve/reject directly).
-    Node* resolve = nullptr;
-    Node* reject = nullptr;
-    std::tie(resolve, reject) = CreatePromiseResolvingFunctions(
-        promise, FalseConstant(), native_context);
-
     Node* const info = AllocatePromiseResolveThenableJobInfo(
-        result, var_then.value(), resolve, reject, context);
+        promise, var_then.value(), result, native_context);
 
     Label enqueue(this);
     GotoIfNot(IsDebugActive(), &enqueue);

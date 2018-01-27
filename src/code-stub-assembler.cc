@@ -10667,9 +10667,9 @@ Node* CodeStubAssembler::IsPromiseHookEnabledOrDebugIsActive() {
   return Word32NotEqual(promise_hook_or_debug_is_active, Int32Constant(0));
 }
 
-Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
-                                                           Node* shared_info,
-                                                           Node* context) {
+TNode<JSFunction> CodeStubAssembler::AllocateFunctionWithMapAndContext(
+    SloppyTNode<Map> map, SloppyTNode<SharedFunctionInfo> shared_info,
+    SloppyTNode<Context> context) {
   CSA_SLOW_ASSERT(this, IsMap(map));
 
   Node* const code =
@@ -10680,7 +10680,8 @@ Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
   // map parameter.
   CSA_ASSERT(this, Word32BinaryNot(IsConstructorMap(map)));
   CSA_ASSERT(this, Word32BinaryNot(IsFunctionWithPrototypeSlotMap(map)));
-  Node* const fun = Allocate(JSFunction::kSizeWithoutPrototype);
+  TNode<JSFunction> fun = TNode<JSFunction>::UncheckedCast(
+      Allocate(JSFunction::kSizeWithoutPrototype));
   STATIC_ASSERT(JSFunction::kSizeWithoutPrototype == 7 * kPointerSize);
   StoreMapNoWriteBarrier(fun, map);
   StoreObjectFieldRoot(fun, JSObject::kPropertiesOrHashOffset,
@@ -10716,6 +10717,50 @@ Node* CodeStubAssembler::AllocatePromiseReactionJobInfo(
   StoreObjectFieldNoWriteBarrier(result, PromiseReactionJobInfo::kContextOffset,
                                  context);
   return result;
+}
+
+TNode<Context> CodeStubAssembler::CreatePromiseContext(
+    SloppyTNode<Context> native_context, int slots) {
+  DCHECK_GE(slots, Context::MIN_CONTEXT_SLOTS);
+
+  TNode<Context> context = TNode<Context>::UncheckedCast(
+      AllocateInNewSpace(FixedArray::SizeFor(slots)));
+  InitializeFunctionContext(native_context, context, slots);
+  return context;
+}
+
+// ES section #sec-createresolvingfunctions
+std::pair<TNode<JSFunction>, TNode<JSFunction>>
+CodeStubAssembler::CreatePromiseResolvingFunctions(
+    SloppyTNode<JSPromise> promise, SloppyTNode<Oddball> debug_event,
+    SloppyTNode<Context> native_context) {
+  // TODO(bmeurer): This could be faster if
+  //
+  //   1. We reduce the amount of dynamic checks, i.e. deriving the size of
+  //      the JSFunctions from the map, and
+  //   2. have everything in a single allocation and only fill in the values.
+  //
+
+  // Create the shared context for the promise resolving functions.
+  TNode<Context> context =
+      CreatePromiseContext(native_context, kPromiseContextLength);
+  StoreContextElementNoWriteBarrier(context, kPromiseSlot, promise);
+  StoreContextElementNoWriteBarrier(context, kDebugEventSlot, debug_event);
+
+  // Create the closures for the promise resolving functions.
+  TNode<Map> map = TNode<Map>::UncheckedCast(LoadContextElement(
+      native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX));
+  TNode<SharedFunctionInfo> resolve_info =
+      TNode<SharedFunctionInfo>::UncheckedCast(LoadContextElement(
+          native_context, Context::PROMISE_RESOLVE_SHARED_FUN));
+  TNode<JSFunction> resolve =
+      AllocateFunctionWithMapAndContext(map, resolve_info, context);
+  TNode<SharedFunctionInfo> reject_info =
+      TNode<SharedFunctionInfo>::UncheckedCast(LoadContextElement(
+          native_context, Context::PROMISE_REJECT_SHARED_FUN));
+  TNode<JSFunction> reject =
+      AllocateFunctionWithMapAndContext(map, reject_info, context);
+  return std::make_pair(resolve, reject);
 }
 
 Node* CodeStubAssembler::MarkerIsFrameType(Node* marker_or_function,

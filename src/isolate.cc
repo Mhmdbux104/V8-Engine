@@ -3719,7 +3719,9 @@ void Isolate::ReportPromiseReject(Handle<JSPromise> promise,
 }
 
 void Isolate::EnqueueMicrotask(Handle<Object> microtask) {
-  DCHECK(microtask->IsJSFunction() || microtask->IsCallHandlerInfo() ||
+  // TODO(bmeurer): Use IsMicrotask() here in the end. And change the
+  // signature to Handle<Microtask> microtask.
+  DCHECK(microtask->IsCallableTask() || microtask->IsCallbackTask() ||
          microtask->IsPromiseResolveThenableJobInfo() ||
          microtask->IsPromiseReactionJobInfo());
   Handle<FixedArray> queue(heap()->microtask_queue(), this);

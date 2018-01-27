@@ -1186,6 +1186,25 @@ Handle<Script> Factory::NewScript(Handle<String> source) {
   return script;
 }
 
+Handle<CallableTask> Factory::NewCallableTask(Handle<JSReceiver> callable) {
+  DCHECK(callable->IsCallable());
+  Handle<CallableTask> callable_task =
+      Handle<CallableTask>::cast(NewStruct(CALLABLE_TASK_TYPE));
+  callable_task->set_next(Smi::kZero);
+  callable_task->set_callable(*callable);
+  callable_task->set_native_context(*isolate()->native_context());
+  return callable_task;
+}
+
+Handle<CallbackTask> Factory::NewCallbackTask(Handle<Foreign> callback,
+                                              Handle<Foreign> data) {
+  Handle<CallbackTask> callback_task =
+      Handle<CallbackTask>::cast(NewStruct(CALLBACK_TASK_TYPE));
+  callback_task->set_next(Smi::kZero);
+  callback_task->set_callback(*callback);
+  callback_task->set_data(*data);
+  return callback_task;
+}
 
 Handle<Foreign> Factory::NewForeign(Address addr, PretenureFlag pretenure) {
   CALL_HEAP_FUNCTION(isolate(),
