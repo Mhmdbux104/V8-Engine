@@ -515,16 +515,12 @@ class WasmGraphBuilder {
   Node* BuildF32CopySign(Node* left, Node* right);
   Node* BuildF64CopySign(Node* left, Node* right);
 
-  Node* BuildI32ConvertOp(Node* input, wasm::WasmCodePosition position,
-                          NumericImplementation impl, const Operator* op,
-                          wasm::WasmOpcode check_op,
-                          const IntConvertOps* int_ops,
-                          const FloatConvertOps* float_ops);
-  Node* BuildConvertCheck(Node* test, Node* result, Node* input,
-                          wasm::WasmCodePosition position,
-                          NumericImplementation impl,
-                          const IntConvertOps* int_ops,
-                          const FloatConvertOps* float_ops);
+  Node* BuildI32ConvertFloat(Node* input, wasm::WasmCodePosition position,
+                             NumericImplementation impl,
+                             const IntConvertOps* int_ops,
+                             const FloatConvertOps* float_ops,
+                             const Operator* conv_op,
+                             const wasm::WasmOpcode check_op);
   Node* BuildI32SConvertF32(Node* input, wasm::WasmCodePosition position,
                             NumericImplementation impl);
   Node* BuildI32SConvertF64(Node* input, wasm::WasmCodePosition position,
@@ -571,7 +567,19 @@ class WasmGraphBuilder {
       Node* input, ExternalReference ref,
       MachineRepresentation parameter_representation,
       const MachineType result_type, wasm::WasmCodePosition position);
-  Node* BuildI64SConvertF32(Node* input, wasm::WasmCodePosition position);
+  Node* BuildI64CcallConvertFloat(Node* input, wasm::WasmCodePosition position,
+                                  NumericImplementation impl,
+                                  const IntConvertOps* int_ops,
+                                  const FloatConvertOps* float_ops,
+                                  ExternalReference call_ref);
+  Node* BuildI64TruncConvertFloat(Node* input, wasm::WasmCodePosition position,
+                                  NumericImplementation impl,
+                                  const IntConvertOps* int_ops,
+                                  const FloatConvertOps* float_ops,
+                                  const Operator* trunc_op);
+
+  Node* BuildI64SConvertF32(Node* input, wasm::WasmCodePosition position,
+                            NumericImplementation impl);
   Node* BuildI64UConvertF32(Node* input, wasm::WasmCodePosition position);
   Node* BuildI64SConvertF64(Node* input, wasm::WasmCodePosition position);
   Node* BuildI64UConvertF64(Node* input, wasm::WasmCodePosition position);
