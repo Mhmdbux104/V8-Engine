@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c632edea_9b497441",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-28T16:53:18Z",
+      "side": 1,
+      "message": "also tests involving eval",
+      "revId": "e601e22d56fb53373718d51919a58c969733daaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

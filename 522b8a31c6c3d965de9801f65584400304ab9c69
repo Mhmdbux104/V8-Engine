@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "28989027_0704fd75",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-28T16:53:18Z",
+      "side": 1,
+      "message": "I meant something like \"get_a() { return this.#a }\" in B.",
+      "parentUuid": "b6c6d7f7_844aab4e",
+      "revId": "522b8a31c6c3d965de9801f65584400304ab9c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e05948d_f83de995",
         "filename": "test/mjsunit/harmony/private-fields.js",
         "patchSetId": 8
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I was misinformed, outer classes can not access private fields declared inside another inner class body",
       "parentUuid": "7a300948_1be125df",
+      "revId": "522b8a31c6c3d965de9801f65584400304ab9c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4281004_8b7a4098",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-28T16:53:18Z",
+      "side": 1,
+      "message": "Ok. The other way around should hold though, please add TODO for tests.",
+      "parentUuid": "b0435541_b0f4a7cd",
       "revId": "522b8a31c6c3d965de9801f65584400304ab9c69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
