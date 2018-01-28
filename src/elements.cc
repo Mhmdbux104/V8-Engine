@@ -3213,15 +3213,12 @@ class TypedElementsAccessor
       uint8_t* src =
           static_cast<uint8_t*>(src_elements->DataPtr()) + start * element_size;
       uint8_t* result = static_cast<uint8_t*>(result_elements->DataPtr());
-      if (array->buffer() != result_array->buffer()) {
-        std::memcpy(result, src, count * element_size);
-      } else {
-        // The spec defines the copy-step iteratively, which means that we
-        // cannot use memcpy if the buffer is shared.
-        uint8_t* end = src + count * element_size;
-        while (src < end) {
-          *result++ = *src++;
-        }
+
+      // The spec defines the copy-step iteratively, which means that we
+      // cannot use memcpy if the buffer is shared.
+      uint8_t* end = src + count * element_size;
+      while (src < end) {
+        *result++ = *src++;
       }
       return result_array;
     }
