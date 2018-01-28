@@ -1146,7 +1146,10 @@ class TypedCodeAssemblerVariable : public CodeAssemblerVariable {
   template <class U, class = typename std::enable_if<
                          std::is_convertible<TNode<T>, TNode<U>>::value>::type>
   operator TNode<U>() const {
-    return TNode<T>::UncheckedCast(value());
+    return value();
+  }
+  TNode<T> value() const {
+    return TNode<T>::UncheckedCast(CodeAssemblerVariable::value());
   }
   template <class U, class = typename std::enable_if<
                          std::is_convertible<TNode<T>, TNode<U>>::value>::type>
