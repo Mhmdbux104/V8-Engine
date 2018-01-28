@@ -847,18 +847,15 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       TNode<Map> microtask_map = LoadMap(microtask);
       TNode<Int32T> microtask_type = LoadMapInstanceType(microtask_map);
 
-      Label is_call_handler_info(this);
-      Label is_function(this);
-      Label is_promise_resolve_thenable_job(this);
-      Label is_promise_reaction_job(this);
-      Label is_unreachable(this);
+      Label is_callable(this), is_callback(this),
+          is_promise_resolve_thenable_job(this), is_promise_reaction_job(this),
+          is_unreachable(this, Label::kDeferred);
 
-      int32_t case_values[] = {TUPLE3_TYPE,  // CallHandlerInfo
-                               JS_FUNCTION_TYPE,
+      int32_t case_values[] = {CALLABLE_TASK_TYPE, CALLBACK_TASK_TYPE,
                                PROMISE_RESOLVE_THENABLE_JOB_INFO_TYPE,
                                PROMISE_REACTION_JOB_INFO_TYPE};
 
-      Label* case_labels[] = {&is_call_handler_info, &is_function,
+      Label* case_labels[] = {&is_callable, &is_callback,
                               &is_promise_resolve_thenable_job,
                               &is_promise_reaction_job};
 
@@ -866,12 +863,33 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       Switch(microtask_type, &is_unreachable, case_values, case_labels,
              arraysize(case_labels));
 
-      BIND(&is_call_handler_info);
+      BIND(&is_callable);
+      {
+        Label if_continue(this);
+        TNode<Context> current_context = GetCurrentContext();
+        TNode<JSReceiver> callable = TNode<JSReceiver>::UncheckedCast(
+            LoadObjectField(microtask, CallableTask::kCallableOffset));
+        TNode<Context> native_context = TNode<Context>::UncheckedCast(
+            LoadObjectField(microtask, CallableTask::kNativeContextOffset));
+        SetCurrentContext(native_context);
+        EnterMicrotaskContext(native_context);
+        Node* const call = CallJS(
+            CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
+            native_context, callable, UndefinedConstant());
+        GotoIfException(call, &if_continue);
+        Goto(&if_continue);
+        BIND(&if_continue);
+        LeaveMicrotaskContext();
+        SetCurrentContext(current_context);
+        Branch(IntPtrLessThan(index, num_tasks), &loop, &init_queue_loop);
+      }
+
+      BIND(&is_callback);
       {
         Node* const microtask_callback =
-            LoadObjectField(microtask, CallHandlerInfo::kCallbackOffset);
+            LoadObjectField(microtask, CallbackTask::kCallbackOffset);
         Node* const microtask_data =
-            LoadObjectField(microtask, CallHandlerInfo::kDataOffset);
+            LoadObjectField(microtask, CallbackTask::kDataOffset);
 
         // If this turns out to become a bottleneck because of the calls
         // to C++ via CEntryStub, we can choose to speed them up using a
@@ -894,46 +912,62 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         Branch(IntPtrLessThan(index, num_tasks), &loop, &init_queue_loop);
       }
 
-      BIND(&is_function);
-      {
-        Label cont(this);
-        VARIABLE(exception, MachineRepresentation::kTagged, TheHoleConstant());
-        TNode<Context> fn_context = TNode<Context>::UncheckedCast(
-            LoadObjectField(microtask, JSFunction::kContextOffset));
-        TNode<Context> native_context =
-            TNode<Context>::UncheckedCast(LoadNativeContext(fn_context));
-        SetCurrentContext(native_context);
-        EnterMicrotaskContext(fn_context);
-        Node* const call = CallJS(CodeFactory::Call(isolate()), native_context,
-                                  microtask, UndefinedConstant());
-        GotoIfException(call, &cont);
-        Goto(&cont);
-        BIND(&cont);
-        LeaveMicrotaskContext();
-        SetCurrentContext(current_context);
-        Branch(IntPtrLessThan(index, num_tasks), &loop, &init_queue_loop);
-      }
-
       BIND(&is_promise_resolve_thenable_job);
       {
-        VARIABLE(exception, MachineRepresentation::kTagged, TheHoleConstant());
-        TNode<Context> microtask_context =
-            TNode<Context>::UncheckedCast(LoadObjectField(
-                microtask, PromiseResolveThenableJobInfo::kContextOffset));
+        TNode<JSPromise> promise_to_resolve =
+            TNode<JSPromise>::UncheckedCast(LoadObjectField(
+                microtask,
+                PromiseResolveThenableJobInfo::kPromiseToResolveOffset));
+        TNode<JSReceiver> then =
+            TNode<JSReceiver>::UncheckedCast(LoadObjectField(
+                microtask, PromiseResolveThenableJobInfo::kThenOffset));
+        TNode<JSReceiver> thenable =
+            TNode<JSReceiver>::UncheckedCast(LoadObjectField(
+                microtask, PromiseResolveThenableJobInfo::kThenableOffset));
         TNode<Context> native_context =
-            TNode<Context>::UncheckedCast(LoadNativeContext(microtask_context));
+            TNode<Context>::UncheckedCast(LoadObjectField(
+                microtask,
+                PromiseResolveThenableJobInfo::kNativeContextOffset));
+
         SetCurrentContext(native_context);
-        EnterMicrotaskContext(microtask_context);
+        EnterMicrotaskContext(native_context);
 
-        Label if_unhandled_exception(this), done(this);
-        Node* const ret = CallBuiltin(Builtins::kPromiseResolveThenableJob,
-                                      native_context, microtask);
-        GotoIfException(ret, &if_unhandled_exception, &exception);
+        // TODO(bmeurer): Add a fast-path for the case that {thenable} is a
+        // JSPromise and {then} is the original Promise.prototype.then method.
+        Node* resolve = nullptr;
+        Node* reject = nullptr;
+        std::tie(resolve, reject) = CreatePromiseResolvingFunctions(
+            promise_to_resolve, FalseConstant(), native_context);
+
+        Label done(this), if_exception(this, Label::kDeferred);
+        VARIABLE(var_exception, MachineRepresentation::kTagged,
+                 TheHoleConstant());
+        Node* result =
+            CallJS(CodeFactory::Call(isolate(),
+                                     ConvertReceiverMode::kNotNullOrUndefined),
+                   native_context, then, thenable, resolve, reject);
+        GotoIfException(result, &if_exception, &var_exception);
         Goto(&done);
 
-        BIND(&if_unhandled_exception);
-        CallRuntime(Runtime::kReportMessage, native_context, exception.value());
-        Goto(&done);
+        BIND(&if_exception);
+        {
+          // We need to reject the thenable.
+          Label if_unhandled_exception(this, Label::kDeferred);
+          Node* result = CallJS(
+              CodeFactory::Call(isolate(),
+                                ConvertReceiverMode::kNullOrUndefined),
+              native_context, UndefinedConstant(), var_exception.value());
+          GotoIfException(result, &if_unhandled_exception, &var_exception);
+          Goto(&done);
+
+          // Report unhandled exceptions from the rejection handler.
+          BIND(&if_unhandled_exception);
+          {
+            CallRuntime(Runtime::kReportMessage, native_context,
+                        var_exception.value());
+            Goto(&done);
+          }
+        }
 
         BIND(&done);
         LeaveMicrotaskContext();
@@ -1015,34 +1049,6 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       Unreachable();
     }
   }
-}
-
-TF_BUILTIN(PromiseResolveThenableJob, InternalBuiltinsAssembler) {
-  VARIABLE(exception, MachineRepresentation::kTagged, TheHoleConstant());
-  Callable call = CodeFactory::Call(isolate());
-  Label reject_promise(this, Label::kDeferred);
-  TNode<PromiseResolveThenableJobInfo> microtask =
-      TNode<PromiseResolveThenableJobInfo>::UncheckedCast(
-          Parameter(Descriptor::kMicrotask));
-  TNode<Context> context =
-      TNode<Context>::UncheckedCast(Parameter(Descriptor::kContext));
-
-  TNode<JSReceiver> thenable = TNode<JSReceiver>::UncheckedCast(LoadObjectField(
-      microtask, PromiseResolveThenableJobInfo::kThenableOffset));
-  TNode<JSReceiver> then = TNode<JSReceiver>::UncheckedCast(
-      LoadObjectField(microtask, PromiseResolveThenableJobInfo::kThenOffset));
-  TNode<JSFunction> resolve = TNode<JSFunction>::UncheckedCast(LoadObjectField(
-      microtask, PromiseResolveThenableJobInfo::kResolveOffset));
-  TNode<JSFunction> reject = TNode<JSFunction>::UncheckedCast(
-      LoadObjectField(microtask, PromiseResolveThenableJobInfo::kRejectOffset));
-
-  Node* const result = CallJS(call, context, then, thenable, resolve, reject);
-  GotoIfException(result, &reject_promise, &exception);
-  Return(UndefinedConstant());
-
-  BIND(&reject_promise);
-  CallJS(call, context, reject, UndefinedConstant(), exception.value());
-  Return(UndefinedConstant());
 }
 
 TF_BUILTIN(AbortJS, CodeStubAssembler) {

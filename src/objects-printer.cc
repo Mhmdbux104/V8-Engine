@@ -1338,6 +1338,22 @@ void AccessorInfo::AccessorInfoPrint(std::ostream& os) {  // NOLINT
   os << "\n";
 }
 
+void CallbackTask::CallbackTaskPrint(std::ostream& os) {  // NOLINT
+  HeapObject::PrintHeader(os, "CallbackTask");
+  os << "\n - next: " << Brief(next());
+  os << "\n - callback: " << Brief(callback());
+  os << "\n - data: " << Brief(data());
+  os << "\n";
+}
+
+void CallableTask::CallableTaskPrint(std::ostream& os) {  // NOLINT
+  HeapObject::PrintHeader(os, "CallableTask");
+  os << "\n - next: " << Brief(next());
+  os << "\n - callable: " << Brief(callable());
+  os << "\n - native_context: " << Brief(native_context());
+  os << "\n";
+}
+
 void PromiseCapability::PromiseCapabilityPrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "PromiseCapability");
   os << "\n - promise: " << Brief(promise());
@@ -1346,14 +1362,23 @@ void PromiseCapability::PromiseCapabilityPrint(std::ostream& os) {  // NOLINT
   os << "\n";
 }
 
+void PromiseReaction::PromiseReactionPrint(std::ostream& os) {  // NOLINT
+  HeapObject::PrintHeader(os, "PromiseReaction");
+  os << "\n - next: " << Brief(next());
+  os << "\n - reject_handler: " << Brief(reject_handler());
+  os << "\n - fulfill_handler: " << Brief(fulfill_handler());
+  os << "\n - promise: " << Brief(promise());
+  os << "\n - native_context: " << Brief(native_context());
+  os << "\n";
+}
+
 void PromiseResolveThenableJobInfo::PromiseResolveThenableJobInfoPrint(
     std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "PromiseResolveThenableJobInfo");
-  os << "\n - thenable: " << Brief(thenable());
+  os << "\n - promise_to_resolve: " << Brief(promise_to_resolve());
   os << "\n - then: " << Brief(then());
-  os << "\n - resolve: " << Brief(resolve());
-  os << "\n - reject: " << Brief(reject());
-  os << "\n - context: " << Brief(context());
+  os << "\n - thenable: " << Brief(thenable());
+  os << "\n - native_context: " << Brief(native_context());
   os << "\n";
 }
 
