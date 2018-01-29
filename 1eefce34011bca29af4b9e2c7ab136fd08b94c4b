@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "518dd554_96774c8d",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-29T16:53:59Z",
+      "side": 1,
+      "message": "so I\u0027m a bit confused --- is it not possible for us to work around this by adding an extra `IsUndefined(\u003cawaited_promise\u003e)` check at .return()?\n\nIt would be good to fix this without growing the async generator by an extra pointer.\n\nAlternatively, maybe just using a special sentinel value in the continuation slot, if that\u0027s not possible?",
+      "revId": "1eefce34011bca29af4b9e2c7ab136fd08b94c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
