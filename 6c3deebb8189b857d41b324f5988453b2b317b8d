@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e08eb34_4d226e68",
+        "filename": "src/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3754,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-29T13:05:17Z",
+      "side": 1,
+      "message": "What happens when new microtasks appear while the queue is being drained? In the old implementation we would keep draining until an empty fix-point is reached. But this new implementation doesn\u0027t seem to contain such a fix-point. What am I missing?\n\nsuggestion: If we are returning normally here, then the pending microtask count should be zero here, correct? Could we add a DCHECK in that regard? Similar for the queue being empty.",
+      "range": {
+        "startLine": 3754,
+        "startChar": 4,
+        "endLine": 3754,
+        "endChar": 50
+      },
+      "revId": "6c3deebb8189b857d41b324f5988453b2b317b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
