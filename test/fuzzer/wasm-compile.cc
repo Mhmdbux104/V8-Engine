@@ -137,6 +137,16 @@ class WasmGenerator {
     Generate<T>(data);
   }
 
+  template <ValueType T, bool with_else>
+  void if_(DataRange& data) {
+    BlockScope block_scope(this, kExprIf, T, T);
+    Generate<T>(data);
+    if (with_else) {
+      builder_->Emit(kExprElse);
+      Generate<T>(data);
+    }
+  }
+
   template <bool br_if>
   void br(DataRange& data) {
     // There is always at least the block representing the function body.
@@ -395,8 +405,10 @@ void WasmGenerator::Generate<kWasmStmt>(DataRange& data) {
   constexpr generate_fn alternates[] = {
       &WasmGenerator::block<kWasmStmt>,
       &WasmGenerator::loop<kWasmStmt>,
-      &WasmGenerator::br<false>,  // br
-      &WasmGenerator::br<true>,   // br_if
+      &WasmGenerator::if_<kWasmStmt, false>,  // if
+      &WasmGenerator::if_<kWasmStmt, true>,   // if-else
+      &WasmGenerator::br<false>,              // br
+      &WasmGenerator::br<true>,               // br_if
 
       &WasmGenerator::memop<kExprI32StoreMem, kWasmI32>,
       &WasmGenerator::memop<kExprI32StoreMem8, kWasmI32>,
@@ -485,6 +497,8 @@ void WasmGenerator::Generate<kWasmI32>(DataRange& data) {
 
       &WasmGenerator::block<kWasmI32>,
       &WasmGenerator::loop<kWasmI32>,
+      &WasmGenerator::if_<kWasmI32, false>,  // if
+      &WasmGenerator::if_<kWasmI32, true>,   // if-else
 
       &WasmGenerator::memop<kExprI32LoadMem>,
       &WasmGenerator::memop<kExprI32LoadMem8S>,
@@ -538,6 +552,8 @@ void WasmGenerator::Generate<kWasmI64>(DataRange& data) {
 
       &WasmGenerator::block<kWasmI64>,
       &WasmGenerator::loop<kWasmI64>,
+      &WasmGenerator::if_<kWasmI64, false>,  // if
+      &WasmGenerator::if_<kWasmI64, true>,   // if-else
 
       &WasmGenerator::memop<kExprI64LoadMem>,
       &WasmGenerator::memop<kExprI64LoadMem8S>,
@@ -572,6 +588,8 @@ void WasmGenerator::Generate<kWasmF32>(DataRange& data) {
 
       &WasmGenerator::block<kWasmF32>,
       &WasmGenerator::loop<kWasmF32>,
+      &WasmGenerator::if_<kWasmF32, false>,  // if
+      &WasmGenerator::if_<kWasmF32, true>,   // if-else
 
       &WasmGenerator::memop<kExprF32LoadMem>,
 
@@ -600,6 +618,8 @@ void WasmGenerator::Generate<kWasmF64>(DataRange& data) {
 
       &WasmGenerator::block<kWasmF64>,
       &WasmGenerator::loop<kWasmF64>,
+      &WasmGenerator::if_<kWasmF64, false>,  // if
+      &WasmGenerator::if_<kWasmF64, true>,   // if-else
 
       &WasmGenerator::memop<kExprF64LoadMem>,
 
