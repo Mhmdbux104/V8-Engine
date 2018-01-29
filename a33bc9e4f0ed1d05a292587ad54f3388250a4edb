@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f5e5e2a_5e10d18e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T14:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a495aaca_661d855a",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "266f2c70_59b942be",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 17
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-29T14:23:45Z",
       "side": 1,
       "message": "Wdyt about simplifying this to as above? I.e. just have source_length as the default value and then pass to ConvertToRelativeIndex unconditionally.",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac60ee7_8284cb80",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T14:36:49Z",
+      "side": 1,
+      "message": "For this case: typed_array.slice(0, undefined).",
+      "parentUuid": "266f2c70_59b942be",
       "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cd92eb4f_a8344f0f",
+        "filename": "src/elements.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T14:36:49Z",
+      "side": 1,
+      "message": "rollbacked to original code.",
+      "parentUuid": "4c546116_4654cf3e",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d46ae35f_47959745",
         "filename": "src/runtime/runtime-typedarray.cc",
         "patchSetId": 17
@@ -64,6 +118,24 @@
       "writtenOn": "2018-01-29T14:23:45Z",
       "side": 1,
       "message": "Please assert neither typed array is neutered and start/end are valid.",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2345200d_c533dca8",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T14:36:49Z",
+      "side": 1,
+      "message": "there are already DCHECKs in the elements.cc. Do you think it should be CHECK instead of DCHECK?",
+      "parentUuid": "d46ae35f_47959745",
       "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
