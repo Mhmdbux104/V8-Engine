@@ -137,6 +137,7 @@ class WasmGenerator {
     Generate<T>(data);
   }
 
+  template <bool br_if>
   void br(DataRange& data) {
     // There is always at least the block representing the function body.
     DCHECK(!blocks_.empty());
@@ -144,8 +145,10 @@ class WasmGenerator {
     const ValueType break_type = blocks_[target_block];
 
     Generate(break_type, data);
+    if (br_if) Generate(kWasmI32, data);
     builder_->EmitWithI32V(
-        kExprBr, static_cast<uint32_t>(blocks_.size()) - 1 - target_block);
+        br_if ? kExprBrIf : kExprBr,
+        static_cast<uint32_t>(blocks_.size()) - 1 - target_block);
   }
 
   // TODO(eholk): make this function constexpr once gcc supports it
@@ -392,7 +395,8 @@ void WasmGenerator::Generate<kWasmStmt>(DataRange& data) {
   constexpr generate_fn alternates[] = {
       &WasmGenerator::block<kWasmStmt>,
       &WasmGenerator::loop<kWasmStmt>,
-      &WasmGenerator::br,
+      &WasmGenerator::br<false>,  // br
+      &WasmGenerator::br<true>,   // br_if
 
       &WasmGenerator::memop<kExprI32StoreMem, kWasmI32>,
       &WasmGenerator::memop<kExprI32StoreMem8, kWasmI32>,
