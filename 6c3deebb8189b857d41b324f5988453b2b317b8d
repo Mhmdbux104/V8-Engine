@@ -22,6 +22,30 @@
       "revId": "6c3deebb8189b857d41b324f5988453b2b317b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55153801_a7bd36a8",
+        "filename": "src/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3754,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-29T14:29:14Z",
+      "side": 1,
+      "message": "This is done in the RunMicrotasks code stub since the version I wrote. The `init_queue_loop` branch is reached when the currently iterated queue is over, and if there\u0027s a new queue at that point, iteration continues through it. (builtins-internal-gen.cc)",
+      "parentUuid": "7e08eb34_4d226e68",
+      "range": {
+        "startLine": 3754,
+        "startChar": 4,
+        "endLine": 3754,
+        "endChar": 50
+      },
+      "revId": "6c3deebb8189b857d41b324f5988453b2b317b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
