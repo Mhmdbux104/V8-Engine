@@ -153,16 +153,25 @@ class ItemParallelJob {
       delete aborted_task;
     }
 
-    const size_t items_per_task = (num_items + num_tasks - 1) / num_tasks;
+    // In the event of an uneven workload, distribute an extra item to the first
+    // |items_remainder| tasks.
+    const size_t items_remainder = num_items % num_tasks;
+    // Base |items_per_task|, will be bumped by 1 for the first
+    // |items_remainder| tasks.
+    const size_t items_per_task = num_items / num_tasks;
     CancelableTaskManager::Id* task_ids =
         new CancelableTaskManager::Id[num_tasks];
     Task* main_task = nullptr;
     for (size_t i = 0, start_index = 0; i < num_tasks;
-         i++, start_index += items_per_task) {
+         i++, start_index += items_per_task + (i < items_remainder ? 1 : 0)) {
       Task* task = tasks_[i];
-      if (start_index >= num_items) {
-        start_index -= num_items;
-      }
+
+      // By definition there are less |items_remainder| to distribute then
+      // there are tasks so this cannot overflow.
+      // TODO(gab): Remove |num_items == 0| allowance once |num_tasks == 0| is
+      // supported.
+      DCHECK(start_index < num_items || num_items == 0);
+
       task->SetupInternal(pending_tasks_, &items_, start_index);
       task_ids[i] = task->id();
       if (i > 0) {
