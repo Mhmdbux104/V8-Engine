@@ -21,6 +21,7 @@ from local import testsuite
 from local import utils
 
 from testproc.shard import ShardProc
+from testproc.sigproc import SignalProc
 
 
 BASE_DIR = (
@@ -550,3 +551,6 @@ class BaseTestRunner(object):
       return 1, 1
 
     return shard_run, shard_count
+
+  def _create_signal_proc(self):
+    return SignalProc()
