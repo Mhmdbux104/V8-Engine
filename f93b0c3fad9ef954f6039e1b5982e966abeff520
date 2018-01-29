@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "692c0e21_56c5bb8c",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-29T16:14:04Z",
+      "side": 1,
+      "message": "Let\u0027s assert on all these conditions, and if any are hit, try to eliminate those call sites.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 55
+      },
+      "revId": "f93b0c3fad9ef954f6039e1b5982e966abeff520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e00692f_4a118e69",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-29T16:14:04Z",
+      "side": 1,
+      "message": "\u003cObject\u003e()!",
+      "range": {
+        "startLine": 924,
+        "startChar": 11,
+        "endLine": 924,
+        "endChar": 22
+      },
+      "revId": "f93b0c3fad9ef954f6039e1b5982e966abeff520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ca24de_87b0e36b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-29T16:14:04Z",
+      "side": 1,
+      "message": "How about pass vector \u0026 slot, let the IC sub-system create the nexus.",
+      "range": {
+        "startLine": 2087,
+        "startChar": 0,
+        "endLine": 2087,
+        "endChar": 37
+      },
+      "revId": "f93b0c3fad9ef954f6039e1b5982e966abeff520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a4ad3c_4ffbb145",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-29T16:14:04Z",
+      "side": 1,
+      "message": "Put this whole thing in the FeedbackNexus",
+      "range": {
+        "startLine": 794,
+        "startChar": 21,
+        "endLine": 794,
+        "endChar": 38
+      },
+      "revId": "f93b0c3fad9ef954f6039e1b5982e966abeff520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
