@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-string-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
@@ -1840,28 +1841,27 @@ TF_BUILTIN(ArrayPrototypeFindIndex, ArrayBuiltinCodeStubAssembler) {
       MissingPropertyMode::kUseUndefined, ForEachDirection::kForward);
 }
 
-// ES #sec-array.of
-TF_BUILTIN(ArrayOf, CodeStubAssembler) {
-  TNode<Int32T> argc =
-      UncheckedCast<Int32T>(Parameter(BuiltinDescriptor::kArgumentsCount));
-  TNode<Smi> length = SmiFromWord32(argc);
+class ArrayPopulatorAssembler : public CodeStubAssembler {
+ public:
+  explicit ArrayPopulatorAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
 
-  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
-
-  CodeStubArguments args(this, length, nullptr, ParameterMode::SMI_PARAMETERS,
-                         CodeStubArguments::ReceiverMode::kHasReceiver);
-
-  TVARIABLE(Object, array);
-  TNode<Object> receiver = args.GetReceiver();
-  {
+  TNode<Object> GenerateConstructor(TNode<Context> context,
+                                    TNode<Object> receiver, Node* length) {
+    TVARIABLE(Object, array);
     Label is_constructor(this), is_not_constructor(this), next(this);
     GotoIf(TaggedIsSmi(receiver), &is_not_constructor);
     Branch(IsConstructor(receiver), &is_constructor, &is_not_constructor);
 
     BIND(&is_constructor);
     {
-      array = CAST(ConstructJS(CodeFactory::Construct(isolate()), context,
-                               receiver, length));
+      if (length) {
+        array = CAST(ConstructJS(CodeFactory::Construct(isolate()), context,
+                                 receiver, length));
+      } else {
+        array = CAST(
+            ConstructJS(CodeFactory::Construct(isolate()), context, receiver));
+      }
       Goto(&next);
     }
 
@@ -1869,9 +1869,13 @@ TF_BUILTIN(ArrayOf, CodeStubAssembler) {
     {
       Label allocate_js_array(this), runtime(this);
 
-      Branch(
-          SmiAbove(length, SmiConstant(JSArray::kInitialMaxFastElementArray)),
-          &runtime, &allocate_js_array);
+      if (length) {
+        Branch(
+            SmiAbove(length, SmiConstant(JSArray::kInitialMaxFastElementArray)),
+            &runtime, &allocate_js_array);
+      } else {
+        Goto(&allocate_js_array);
+      }
 
       BIND(&allocate_js_array);
       {
@@ -1881,36 +1885,31 @@ TF_BUILTIN(ArrayOf, CodeStubAssembler) {
         // TODO(delphick): Consider using
         // AllocateUninitializedJSArrayWithElements to avoid initializing an
         // array and then writing over it.
-        array = CAST(AllocateJSArray(PACKED_SMI_ELEMENTS, array_map, length,
-                                     SmiConstant(0), nullptr,
-                                     ParameterMode::SMI_PARAMETERS));
+        array = CAST(AllocateJSArray(
+            PACKED_SMI_ELEMENTS, array_map, length ? length : SmiConstant(0),
+            SmiConstant(0), nullptr, ParameterMode::SMI_PARAMETERS));
         Goto(&next);
       }
 
-      BIND(&runtime);
-      {
-        TNode<Context> native_context = LoadNativeContext(context);
-        TNode<JSFunction> array_function = CAST(
-            LoadContextElement(native_context, Context::ARRAY_FUNCTION_INDEX));
-        array = CallRuntime(Runtime::kNewArray, context, array_function, length,
-                            array_function, UndefinedConstant());
-        Goto(&next);
+      if (length) {
+        BIND(&runtime);
+        {
+          TNode<Context> native_context = LoadNativeContext(context);
+          TNode<JSFunction> array_function = CAST(LoadContextElement(
+              native_context, Context::ARRAY_FUNCTION_INDEX));
+          array = CallRuntime(Runtime::kNewArray, context, array_function,
+                              length, array_function, UndefinedConstant());
+          Goto(&next);
+        }
       }
     }
 
     BIND(&next);
+    return array;
   }
 
-  BuildFastLoop(SmiConstant(0), length,
-                [this, context, &array, args](Node* index) {
-                  CallRuntime(
-                      Runtime::kCreateDataProperty, context,
-                      static_cast<Node*>(array), index,
-                      args.AtIndex(index, ParameterMode::SMI_PARAMETERS));
-                },
-                1, ParameterMode::SMI_PARAMETERS, IndexAdvanceMode::kPost);
-
-  {
+  void GenerateSetLength(TNode<Context> context, TNode<Object> array,
+                         TNode<Smi> length) {
     Label fast(this), runtime(this), next(this);
     // Only set the length in this stub if
     // 1) the array has fast elements,
@@ -1920,9 +1919,8 @@ TF_BUILTIN(ArrayOf, CodeStubAssembler) {
     // 1) Check that the array has fast elements.
     // TODO(delphick): Consider changing this since it does an an unnecessary
     // check for SMIs.
-    // TODO(delphick): Also we could hoist this to after the array
-    // construction and copy the args into array in the same way as the Array
-    // constructor.
+    // TODO(delphick): Also we could hoist this to after the array construction
+    // and copy the args into array in the same way as the Array constructor.
     BranchIfFastJSArray(array, context, &fast, &runtime);
 
     BIND(&fast);
@@ -1933,6 +1931,8 @@ TF_BUILTIN(ArrayOf, CodeStubAssembler) {
       Node* old_length = LoadObjectField(fast_array, JSArray::kLengthOffset);
 
       // 2) Ensure that the length is writable.
+      // TODO(delphick): This check may be redundant due to the
+      // BranchIfFastJSArray above.
       EnsureArrayLengthWritable(LoadMap(fast_array), &runtime);
 
       // 3) If the created array already has a length greater than required,
@@ -1956,6 +1956,219 @@ TF_BUILTIN(ArrayOf, CodeStubAssembler) {
 
     BIND(&next);
   }
+};
+
+// ES #sec-array.from
+TF_BUILTIN(ArrayFrom, ArrayPopulatorAssembler) {
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(BuiltinDescriptor::kArgumentsCount));
+
+  CodeStubArguments args(this, ChangeInt32ToIntPtr(argc), nullptr,
+                         ParameterMode::INTPTR_PARAMETERS,
+                         CodeStubArguments::ReceiverMode::kHasReceiver);
+
+  TNode<Object> map_func = args.GetOptionalArgumentValue(1);
+
+  {
+    Label no_error(this), error(this);
+    GotoIf(IsUndefined(map_func), &no_error);
+    GotoIf(TaggedIsSmi(map_func), &error);
+    Branch(IsCallable(map_func), &no_error, &error);
+
+    BIND(&error);
+    ThrowTypeError(context, MessageTemplate::kCalledNonCallable, map_func);
+
+    BIND(&no_error);
+  }
+
+  Label iterable(this), not_iterable(this), finished(this), if_exception(this);
+
+  TNode<Object> this_arg = args.GetOptionalArgumentValue(2);
+  TNode<Object> items = CAST(CallBuiltin(Builtins::kToObject, context,
+                                         args.GetOptionalArgumentValue(0)));
+
+  TVARIABLE(Object, array);
+  TVARIABLE(Smi, length);
+
+  IteratorBuiltinsAssembler iterator_assembler(this->state());
+  Node* iterator_method = iterator_assembler.GetIteratorMethod(context, items);
+  Branch(IsNullOrUndefined(iterator_method), &not_iterable, &iterable);
+
+  BIND(&iterable);
+  {
+    TVARIABLE(Smi, index, SmiConstant(0));
+    TVARIABLE(Object, var_exception);
+    Label loop(this, &index), loop_done(this), on_exception(this),
+        index_overflow(this);
+
+    array = GenerateConstructor(context, args.GetReceiver(), nullptr);
+
+    IteratorRecord iterator =
+        iterator_assembler.GetIterator(context, items, iterator_method);
+
+    TNode<Context> native_context = LoadNativeContext(context);
+    TNode<Object> fast_iterator_result_map =
+        LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
+    Goto(&loop);
+
+    BIND(&loop);
+    {
+      TNode<Object> next = CAST(iterator_assembler.IteratorStep(
+          context, iterator, &loop_done, fast_iterator_result_map));
+      TVARIABLE(Object, value,
+                CAST(iterator_assembler.IteratorValue(
+                    context, next, fast_iterator_result_map)));
+
+      {
+        Label no_map(this);
+        GotoIf(IsUndefined(map_func), &no_map);
+        Node* v =
+            CallJS(CodeFactory::Call(isolate()), context, map_func, this_arg,
+                   static_cast<Node*>(value), static_cast<Node*>(index));
+        GotoIfException(v, &on_exception, &var_exception);
+        value = CAST(v);
+        Goto(&no_map);
+        BIND(&no_map);
+      }
+
+      Node* define_status = CallRuntime(
+          Runtime::kCreateDataProperty, context, static_cast<Node*>(array),
+          static_cast<Node*>(index), static_cast<Node*>(value));
+      GotoIfException(define_status, &on_exception, &var_exception);
+
+      Increment(&index, 1, ParameterMode::SMI_PARAMETERS);
+
+      // Check for index overflowing what's allowed in a Smi. This not quite to
+      // spec, which says that the index must be below 2^53-1, but most targets
+      // will fail long before that and this seems like a reasonable limit.
+      GotoIf(SmiLessThan(index, SmiConstant(0)), &index_overflow);
+      Goto(&loop);
+    }
+
+    BIND(&loop_done);
+    {
+      length = base::implicit_cast<TNode<Smi>>(index);
+      Goto(&finished);
+    }
+
+    BIND(&index_overflow);
+    {
+      Label done(this);
+      // Close the iterator and if that throws, then rethrow.
+      // Otherwise throw the exception for too many elements returned from an
+      // iterator.
+      var_exception = UndefinedConstant();
+      iterator_assembler.IteratorCloseOnException(context, iterator, &done,
+                                                  &var_exception);
+      BIND(&done);
+      {
+        Label throw_from_return(this), throw_too_many(this);
+
+        Branch(IsUndefined(var_exception), &throw_too_many, &throw_from_return);
+
+        BIND(&throw_from_return);
+        {
+          CallRuntime(Runtime::kReThrow, context,
+                      static_cast<Node*>(var_exception));
+          Unreachable();
+        }
+
+        BIND(&throw_too_many);
+        {
+          CallRuntime(Runtime::kThrowTypeError, context,
+                      SmiConstant(MessageTemplate::kTooManyIteratorElements));
+          Unreachable();
+        }
+      }
+    }
+
+    BIND(&on_exception);
+    {
+      iterator_assembler.IteratorCloseOnException(context, iterator,
+                                                  &var_exception);
+    }
+  }
+
+  BIND(&not_iterable);
+  {
+    {
+      Label fast(this), runtime(this), done(this);
+      BranchIfFastJSArray(items, context, &fast, &runtime);
+
+      BIND(&fast);
+      {
+        length = LoadFastJSArrayLength(CAST(items));
+        Goto(&done);
+      }
+
+      BIND(&runtime);
+      {
+        length = CAST(ToLength_Inline(
+            context, GetProperty(context, items, factory()->length_string())));
+        Goto(&done);
+      }
+
+      BIND(&done);
+    }
+
+    array = GenerateConstructor(context, args.GetReceiver(), length);
+
+    FastLoopBody body = [&](Node* index) {
+      TVARIABLE(Object, value);
+
+      value = CAST(GetProperty(context, items, index));
+
+      {
+        Label no_map(this);
+        GotoIf(IsUndefined(map_func), &no_map);
+
+        value = CAST(CallJS(CodeFactory::Call(isolate()), context, map_func,
+                            this_arg, static_cast<Node*>(value), index));
+        Goto(&no_map);
+        BIND(&no_map);
+      }
+
+      CallRuntime(Runtime::kCreateDataProperty, context,
+                  static_cast<Node*>(array), index, static_cast<Node*>(value));
+    };
+
+    BuildFastLoop(SmiConstant(0), length, body, 1,
+                  ParameterMode::SMI_PARAMETERS, IndexAdvanceMode::kPost);
+
+    Goto(&finished);
+  }
+
+  BIND(&finished);
+
+  GenerateSetLength(context, array, length);
+  args.PopAndReturn(array);
+}
+
+// ES #sec-array.of
+TF_BUILTIN(ArrayOf, ArrayPopulatorAssembler) {
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(BuiltinDescriptor::kArgumentsCount));
+  TNode<Smi> length = SmiFromWord32(argc);
+
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+
+  CodeStubArguments args(this, length, nullptr, ParameterMode::SMI_PARAMETERS,
+                         CodeStubArguments::ReceiverMode::kHasReceiver);
+
+  TNode<Object> array =
+      GenerateConstructor(context, args.GetReceiver(), length);
+
+  BuildFastLoop(SmiConstant(0), length,
+                [this, context, &array, args](Node* index) {
+                  CallRuntime(
+                      Runtime::kCreateDataProperty, context,
+                      static_cast<Node*>(array), index,
+                      args.AtIndex(index, ParameterMode::SMI_PARAMETERS));
+                },
+                1, ParameterMode::SMI_PARAMETERS, IndexAdvanceMode::kPost);
+
+  GenerateSetLength(context, array, length);
   args.PopAndReturn(array);
 }
 
