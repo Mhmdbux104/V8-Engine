@@ -22,6 +22,30 @@
       "revId": "f9f97829be06d19251f3ded3321c8a320da0e4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c95358_c9bbde3b",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-29T08:03:43Z",
+      "side": 1,
+      "message": "Hehe... thanks.",
+      "parentUuid": "875b0327_b69fd078",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "f9f97829be06d19251f3ded3321c8a320da0e4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
