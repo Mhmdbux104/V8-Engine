@@ -157,10 +157,6 @@ class IC {
     return state() == RECOMPUTE_HANDLER ? old_state_ : state();
   }
 
-  template <class NexusClass>
-  NexusClass* casted_nexus() {
-    return static_cast<NexusClass*>(nexus_);
-  }
   FeedbackNexus* nexus() const { return nexus_; }
 
  private:
@@ -208,7 +204,7 @@ class IC {
 
 class CallIC : public IC {
  public:
-  CallIC(Isolate* isolate, CallICNexus* nexus)
+  CallIC(Isolate* isolate, FeedbackNexus* nexus)
       : IC(EXTRA_CALL_FRAME, isolate, nexus) {
     DCHECK_NOT_NULL(nexus);
   }
@@ -265,8 +261,7 @@ class LoadGlobalIC : public LoadIC {
 
 class KeyedLoadIC : public LoadIC {
  public:
-  KeyedLoadIC(Isolate* isolate, KeyedLoadICNexus* nexus)
-      : LoadIC(isolate, nexus) {
+  KeyedLoadIC(Isolate* isolate, FeedbackNexus* nexus) : LoadIC(isolate, nexus) {
     DCHECK_NOT_NULL(nexus);
   }
 
@@ -358,10 +353,10 @@ enum KeyedStoreIncrementLength { kDontIncrementLength, kIncrementLength };
 class KeyedStoreIC : public StoreIC {
  public:
   KeyedAccessStoreMode GetKeyedAccessStoreMode() {
-    return casted_nexus<KeyedStoreICNexus>()->GetKeyedAccessStoreMode();
+    return nexus()->GetKeyedAccessStoreMode();
   }
 
-  KeyedStoreIC(Isolate* isolate, KeyedStoreICNexus* nexus)
+  KeyedStoreIC(Isolate* isolate, FeedbackNexus* nexus)
       : StoreIC(isolate, nexus) {}
 
   MUST_USE_RESULT MaybeHandle<Object> Store(Handle<Object> object,
