@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1a6bb38_67d45324",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-01-29T15:28:54Z",
+      "side": 1,
+      "message": "Why do we have num_items \u003d\u003d 0?",
+      "range": {
+        "startLine": 173,
+        "startChar": 40,
+        "endLine": 173,
+        "endChar": 49
+      },
+      "revId": "6a935e271a65b090ca177192bd7427f867d0f7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
