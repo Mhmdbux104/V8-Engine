@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a495aaca_661d855a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-29T14:23:45Z",
+      "side": 1,
+      "message": "Could we call ValidateTypedArray instead?",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266f2c70_59b942be",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-29T14:23:45Z",
+      "side": 1,
+      "message": "Wdyt about simplifying this to as above? I.e. just have source_length as the default value and then pass to ConvertToRelativeIndex unconditionally.",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c546116_4654cf3e",
+        "filename": "src/elements.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-29T14:23:45Z",
+      "side": 1,
+      "message": "Why this change? If the then-branch is now impossible, let\u0027s DCHECK that and add a comment. I think I\u0027d prefer the implementation here to handle both cases, especially since there\u0027s not much additional code involved.",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46ae35f_47959745",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-29T14:23:45Z",
+      "side": 1,
+      "message": "Please assert neither typed array is neutered and start/end are valid.",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
