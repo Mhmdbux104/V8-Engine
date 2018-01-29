@@ -17,11 +17,20 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
   explicit IteratorBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
+  // Returns object[Symbol.iterator].
+  Node* GetIteratorMethod(Node* context, Node* object);
+
+  // Gets the Iterator using the method returned by GetIteratorMethod.
+  IteratorRecord GetIterator(Node* context, Node* Object, Node* method,
+                             Label* if_exception = nullptr,
+                             Variable* exception = nullptr);
+
   // https://tc39.github.io/ecma262/#sec-getiterator --- never used for
   // @@asyncIterator.
   IteratorRecord GetIterator(Node* context, Node* object,
                              Label* if_exception = nullptr,
-                             Variable* exception = nullptr);
+                             Variable* exception = nullptr,
+                             Label* no_iterator = nullptr);
 
   // https://tc39.github.io/ecma262/#sec-iteratorstep
   // Returns `false` if the iterator is done, otherwise returns an
