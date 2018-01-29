@@ -46,6 +46,30 @@
       "revId": "3ea3e437c2f9c5c0a776652fab1875ee8788f864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1740978_1009b42e",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-01-29T10:55:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e6e804f_0797c39b",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "3ea3e437c2f9c5c0a776652fab1875ee8788f864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "440691d1_e3b5c939",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-01-29T10:55:53Z",
+      "side": 1,
+      "message": "\u003e With that, task 0 would start at start_index++ which would be 1.\n\nAh, oops, indeed (forgot I was running my non-dcheck build for performance when testing CL..!)\n\n\u003e \n\u003e We could re-write the logic to:\n\u003e How about\n\u003e size_t items_per_task \u003d num_items / num_tasks + (items_remainder) ? 1 : 0;\n\u003e \n\u003e And make items_per_task-- in this loop if i \u003d\u003d items_remainder\n\nWith that logic we\u0027d need if (i \u003d\u003d items_remainder- 1) items_per_task--; (i.e. if items_remainder is 1 we only want to assign an extra task to i \u003d\u003d 0, and to none after).\n\nTo avoid tricky logic, I removed the if altogether and put this in the loop increment as\n\nstart_index +\u003d items_per_task + (i \u003c items_remainder ? 1 : 0)\n\nwhich allows |items_remainder| to be const as well :)",
+      "parentUuid": "9e02cb0a_eb20945a",
+      "range": {
+        "startLine": 150,
+        "startChar": 37,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "dde22f76f02799dd36ce246caac954eddba645e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2843a8e8_25eba2a3",
         "filename": "src/heap/item-parallel-job.h",
         "patchSetId": 3
@@ -63,6 +87,24 @@
       "revId": "dde22f76f02799dd36ce246caac954eddba645e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e49793_ad610bb4",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-01-29T10:55:53Z",
+      "side": 1,
+      "message": "I had assumed |num_tasks \u003c\u003d num_items|, turns out this wasn\u0027t true but I made it true in https://chromium-review.googlesource.com/c/v8/v8/+/888704, so this works now :).",
+      "parentUuid": "2843a8e8_25eba2a3",
+      "revId": "dde22f76f02799dd36ce246caac954eddba645e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
