@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f1c7794_e037fcfa",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-01-29T14:20:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this not be exclusive and available to CQ account to remove vote on behalf of v8-autoroller when CQs fail to commit the change?",
+      "range": {
+        "startLine": 168,
+        "startChar": 105,
+        "endLine": 168,
+        "endChar": 125
+      },
+      "revId": "4eac38bc89d2c9a63c570690c7feb9011f6e8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
