@@ -674,6 +674,7 @@ void PromiseBuiltinsAssembler::InternalResolvePromise(Node* context,
 
   BIND(&if_notnativepromise);
   {
+    //Print("nonnative");
     // 8. Let then be Get(resolution, "then").
     Node* const then =
         GetProperty(context, result, isolate->factory()->then_string());
