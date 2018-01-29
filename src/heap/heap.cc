@@ -2734,7 +2734,8 @@ bool Heap::RootCanBeWrittenAfterInitialization(Heap::RootListIndex root_index) {
     case kCodeStubsRootIndex:
     case kScriptListRootIndex:
     case kMaterializedObjectsRootIndex:
-    case kMicrotaskQueueRootIndex:
+    case kMicrotaskQueueHeadRootIndex:
+    case kMicrotaskQueueTailRootIndex:
     case kDetachedContextsRootIndex:
     case kWeakObjectToCodeTableRootIndex:
     case kWeakNewSpaceObjectToCodeListRootIndex:

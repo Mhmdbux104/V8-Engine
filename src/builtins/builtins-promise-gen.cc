@@ -509,7 +509,7 @@ Node* PromiseBuiltinsAssembler::InternalPerformPromiseThen(
 
       BIND(&enqueue);
       Node* result = LoadObjectField(promise, JSPromise::kResultOffset);
-      Node* info = AllocatePromiseReactionJobInfo(
+      Node* info = AllocatePromiseReactionJobTask(
           result, var_tasks.value(), deferred_promise, deferred_on_resolve,
           deferred_on_reject, context);
       CallBuiltin(Builtins::kEnqueueMicrotask, NoContextConstant(), info);
@@ -566,22 +566,49 @@ void PromiseBuiltinsAssembler::BranchIfFastPath(Node* native_context,
   Branch(proto_has_initialmap, if_isunmodified, if_ismodified);
 }
 
-Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobInfo(
-    Node* thenable, Node* then, Node* resolve, Node* reject, Node* context) {
-  Node* const info = Allocate(PromiseResolveThenableJobInfo::kSize);
-  StoreMapNoWriteBarrier(info,
-                         Heap::kPromiseResolveThenableJobInfoMapRootIndex);
+Node* PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
+    Node* value, Node* tasks, Node* deferred_promise, Node* deferred_on_resolve,
+    Node* deferred_on_reject, Node* context) {
+  Node* const microtask = Allocate(PromiseReactionJobTask::kSize);
+  StoreMapNoWriteBarrier(microtask, Heap::kPromiseReactionJobTaskMapRootIndex);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kThenableOffset, thenable);
+      microtask, PromiseReactionJobTask::kContextOffset, context);
+  StoreObjectFieldNoWriteBarrier(microtask, PromiseReactionJobTask::kNextOffset,
+                                 SmiConstant(Smi::kZero));
+  StoreObjectFieldNoWriteBarrier(microtask,
+                                 PromiseReactionJobTask::kValueOffset, value);
+  StoreObjectFieldNoWriteBarrier(microtask,
+                                 PromiseReactionJobTask::kTasksOffset, tasks);
+  StoreObjectFieldNoWriteBarrier(microtask,
+                                 PromiseReactionJobTask::kDeferredPromiseOffset,
+                                 deferred_promise);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kThenOffset, then);
+      microtask, PromiseReactionJobTask::kDeferredOnResolveOffset,
+      deferred_on_resolve);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kResolveOffset, resolve);
+      microtask, PromiseReactionJobTask::kDeferredOnRejectOffset,
+      deferred_on_reject);
+  return microtask;
+}
+
+Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobTask(
+    Node* promise_to_resolve, Node* then, Node* thenable, Node* context) {
+  Node* const microtask = Allocate(PromiseResolveThenableJobTask::kSize);
+  StoreMapNoWriteBarrier(microtask,
+                         Heap::kPromiseResolveThenableJobTaskMapRootIndex);
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kRejectOffset, reject);
+      microtask, PromiseResolveThenableJobTask::kContextOffset, context);
+  StoreObjectFieldNoWriteBarrier(microtask,
+                                 PromiseResolveThenableJobTask::kNextOffset,
+                                 SmiConstant(Smi::kZero));
   StoreObjectFieldNoWriteBarrier(
-      info, PromiseResolveThenableJobInfo::kContextOffset, context);
-  return info;
+      microtask, PromiseResolveThenableJobTask::kPromiseToResolveOffset,
+      promise_to_resolve);
+  StoreObjectFieldNoWriteBarrier(
+      microtask, PromiseResolveThenableJobTask::kThenOffset, then);
+  StoreObjectFieldNoWriteBarrier(
+      microtask, PromiseResolveThenableJobTask::kThenableOffset, thenable);
+  return microtask;
 }
 
 void PromiseBuiltinsAssembler::InternalResolvePromise(Node* context,
@@ -691,16 +718,8 @@ void PromiseBuiltinsAssembler::InternalResolvePromise(Node* context,
 
   BIND(&do_enqueue);
   {
-    // TODO(gsathya): Add fast path for native promises with unmodified
-    // PromiseThen (which don't need these resolving functions, but
-    // instead can just call resolve/reject directly).
-    Node* resolve = nullptr;
-    Node* reject = nullptr;
-    std::tie(resolve, reject) = CreatePromiseResolvingFunctions(
-        promise, FalseConstant(), native_context);
-
-    Node* const info = AllocatePromiseResolveThenableJobInfo(
-        result, var_then.value(), resolve, reject, context);
+    Node* const info = AllocatePromiseResolveThenableJobTask(
+        promise, var_then.value(), result, native_context);
 
     Label enqueue(this);
     GotoIfNot(IsDebugActive(), &enqueue);
@@ -772,7 +791,7 @@ void PromiseBuiltinsAssembler::PromiseFulfill(
   Node* const deferred_on_reject =
       LoadObjectField(promise, JSPromise::kDeferredOnRejectOffset);
 
-  Node* const info = AllocatePromiseReactionJobInfo(
+  Node* const info = AllocatePromiseReactionJobTask(
       result, tasks, deferred_promise, deferred_on_resolve, deferred_on_reject,
       context);
 
@@ -1251,6 +1270,40 @@ TF_BUILTIN(PromisePrototypeCatch, PromiseBuiltinsAssembler) {
     Node* const result = CallJS(
         CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
         context, then, promise, on_resolve, on_reject);
+    Return(result);
+  }
+}
+
+// ES section #sec-promiseresolvethenablejob
+TF_BUILTIN(PromiseResolveThenableJob, PromiseBuiltinsAssembler) {
+  Node* context = Parameter(Descriptor::kContext);
+  Node* promise_to_resolve = Parameter(Descriptor::kPromiseToResolve);
+  Node* thenable = Parameter(Descriptor::kThenable);
+  Node* then = Parameter(Descriptor::kThen);
+
+  Node* native_context = LoadNativeContext(context);
+
+  // TODO(bmeurer): Add a fast-path for the case that {thenable} is a
+  // JSPromise and {then} is the original Promise.prototype.then method.
+  Node* resolve = nullptr;
+  Node* reject = nullptr;
+  std::tie(resolve, reject) = CreatePromiseResolvingFunctions(
+      promise_to_resolve, FalseConstant(), native_context);
+
+  Label if_exception(this, Label::kDeferred);
+  VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
+  Node* result = CallJS(
+      CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
+      native_context, then, thenable, resolve, reject);
+  GotoIfException(result, &if_exception, &var_exception);
+  Return(result);
+
+  BIND(&if_exception);
+  {
+    // We need to reject the thenable.
+    Node* result = CallJS(
+        CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
+        native_context, UndefinedConstant(), var_exception.value());
     Return(result);
   }
 }

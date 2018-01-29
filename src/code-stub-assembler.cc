@@ -4536,6 +4536,20 @@ Node* CodeStubAssembler::IsFixedTypedArray(Node* object) {
                            Int32Constant(LAST_FIXED_TYPED_ARRAY_TYPE)));
 }
 
+Node* CodeStubAssembler::IsMicrotaskInstanceType(Node* instance_type) {
+  return Uint32LessThanOrEqual(
+      Int32Sub(instance_type, Int32Constant(FIRST_MICROTASK_TYPE)),
+      Int32Constant(LAST_MICROTASK_TYPE));
+}
+
+Node* CodeStubAssembler::IsMicrotaskMap(Node* map) {
+  return IsMicrotaskInstanceType(LoadMapInstanceType(map));
+}
+
+Node* CodeStubAssembler::IsMicrotask(Node* object) {
+  return IsMicrotaskMap(LoadMap(object));
+}
+
 Node* CodeStubAssembler::IsJSRegExp(Node* object) {
   return HasInstanceType(object, JS_REGEXP_TYPE);
 }
@@ -10698,28 +10712,6 @@ Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kContextOffset, context);
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kCodeOffset, code);
   return fun;
-}
-
-Node* CodeStubAssembler::AllocatePromiseReactionJobInfo(
-    Node* value, Node* tasks, Node* deferred_promise, Node* deferred_on_resolve,
-    Node* deferred_on_reject, Node* context) {
-  Node* const result = Allocate(PromiseReactionJobInfo::kSize);
-  StoreMapNoWriteBarrier(result, Heap::kPromiseReactionJobInfoMapRootIndex);
-  StoreObjectFieldNoWriteBarrier(result, PromiseReactionJobInfo::kValueOffset,
-                                 value);
-  StoreObjectFieldNoWriteBarrier(result, PromiseReactionJobInfo::kTasksOffset,
-                                 tasks);
-  StoreObjectFieldNoWriteBarrier(
-      result, PromiseReactionJobInfo::kDeferredPromiseOffset, deferred_promise);
-  StoreObjectFieldNoWriteBarrier(
-      result, PromiseReactionJobInfo::kDeferredOnResolveOffset,
-      deferred_on_resolve);
-  StoreObjectFieldNoWriteBarrier(
-      result, PromiseReactionJobInfo::kDeferredOnRejectOffset,
-      deferred_on_reject);
-  StoreObjectFieldNoWriteBarrier(result, PromiseReactionJobInfo::kContextOffset,
-                                 context);
-  return result;
 }
 
 Node* CodeStubAssembler::MarkerIsFrameType(Node* marker_or_function,

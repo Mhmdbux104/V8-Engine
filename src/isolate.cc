@@ -3587,7 +3587,7 @@ void Isolate::FireCallCompletedCallback() {
   if (!handle_scope_implementer()->CallDepthIsZero()) return;
 
   bool run_microtasks =
-      pending_microtask_count() &&
+      !heap()->microtask_queue_head()->IsSmi() &&
       !handle_scope_implementer()->HasMicrotasksSuppressions() &&
       handle_scope_implementer()->microtasks_policy() ==
           v8::MicrotasksPolicy::kAuto;
@@ -3718,23 +3718,21 @@ void Isolate::ReportPromiseReject(Handle<JSPromise> promise,
       v8::Utils::StackTraceToLocal(stack_trace)));
 }
 
-void Isolate::EnqueueMicrotask(Handle<Object> microtask) {
-  DCHECK(microtask->IsJSFunction() || microtask->IsCallHandlerInfo() ||
-         microtask->IsPromiseResolveThenableJobInfo() ||
-         microtask->IsPromiseReactionJobInfo());
-  Handle<FixedArray> queue(heap()->microtask_queue(), this);
-  int num_tasks = pending_microtask_count();
-  DCHECK(num_tasks <= queue->length());
-  if (num_tasks == 0) {
-    queue = factory()->NewFixedArray(8);
-    heap()->set_microtask_queue(*queue);
-  } else if (num_tasks == queue->length()) {
-    queue = factory()->CopyFixedArrayAndGrow(queue, num_tasks);
-    heap()->set_microtask_queue(*queue);
+void Isolate::EnqueueMicrotask(Handle<Microtask> microtask) {
+  DCHECK(microtask->IsMicrotask());
+  DCHECK(microtask->next()->IsSmi());
+
+  DisallowHeapAllocation no_gc;
+  Object* tail = heap()->microtask_queue_tail();
+  if (tail->IsSmi()) {
+    // The {microtask} is the new head and tail.
+    heap()->set_microtask_queue_head(*microtask);
+  } else {
+    // Just append the {microtask} to the current {tail}.
+    DCHECK(tail->IsMicrotask());
+    Microtask::cast(tail)->set_next(*microtask);
   }
-  DCHECK(queue->get(num_tasks)->IsUndefined(this));
-  queue->set(num_tasks, *microtask);
-  set_pending_microtask_count(num_tasks + 1);
+  heap()->set_microtask_queue_tail(*microtask);
 }
 
 
@@ -3742,7 +3740,7 @@ void Isolate::RunMicrotasks() {
   // Increase call depth to prevent recursive callbacks.
   v8::Isolate::SuppressMicrotaskExecutionScope suppress(
       reinterpret_cast<v8::Isolate*>(this));
-  if (pending_microtask_count()) {
+  if (!heap()->microtask_queue_head()->IsSmi()) {
     is_running_microtasks_ = true;
     TRACE_EVENT0("v8.execute", "RunMicrotasks");
     TRACE_EVENT_CALL_STATS_SCOPED(this, "v8", "V8.RunMicrotasks");
@@ -3753,8 +3751,8 @@ void Isolate::RunMicrotasks() {
         this, Execution::MessageHandling::kReport, &maybe_exception);
     // If execution is terminating, just bail out.
     if (maybe_result.is_null() && maybe_exception.is_null()) {
-      heap()->set_microtask_queue(heap()->empty_fixed_array());
-      set_pending_microtask_count(0);
+      heap()->set_microtask_queue_head(Smi::kZero);
+      heap()->set_microtask_queue_tail(Smi::kZero);
     }
     is_running_microtasks_ = false;
   }

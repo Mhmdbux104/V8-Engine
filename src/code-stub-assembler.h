@@ -1154,6 +1154,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsUndetectableMap(Node* map);
   Node* IsWeakCell(Node* object);
   Node* IsZeroOrFixedArray(Node* object);
+  Node* IsMicrotaskInstanceType(Node* instance_type);
+  Node* IsMicrotaskMap(Node* map);
+  Node* IsMicrotask(Node* object);
 
   inline Node* IsSharedFunctionInfo(Node* object) {
     return IsSharedFunctionInfoMap(LoadMap(object));
@@ -1879,11 +1882,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   // Promise helpers
   Node* IsPromiseHookEnabledOrDebugIsActive();
-
-  Node* AllocatePromiseReactionJobInfo(Node* value, Node* tasks,
-                                       Node* deferred_promise,
-                                       Node* deferred_on_resolve,
-                                       Node* deferred_on_reject, Node* context);
 
   // Helpers for StackFrame markers.
   Node* MarkerIsFrameType(Node* marker_or_function,

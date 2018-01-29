@@ -536,9 +536,9 @@ void Heap::CreateInitialObjects() {
 
   set_undefined_cell(*factory->NewCell(factory->undefined_value()));
 
-  // Microtask queue uses the empty fixed array as a sentinel for "empty".
-  // Number of queued microtasks stored in Isolate::pending_microtask_count().
-  set_microtask_queue(empty_fixed_array());
+  // Microtask queue uses Smi 0 as sentinel.
+  set_microtask_queue_head(Smi::kZero);
+  set_microtask_queue_tail(Smi::kZero);
 
   {
     Handle<FixedArray> empty_sloppy_arguments_elements =
