@@ -16,6 +16,24 @@
       "revId": "bae01f515d5d02bb7b504aea209b7f235398d554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a17deeb_51122278",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-01-29T17:34:12Z",
+      "side": 1,
+      "message": "It\u0027s actually wider, since we don\u0027t depend on the initial map of the Promise.prototype anymore. We just depend on the fact that no one puts a \"constructor\" on any JSPromise, and no one messes with \"constructor\" or @@species on Promise.prototype. For subclassing this will miss the fast path like it did before (due to the prototype check).",
+      "parentUuid": "6d635c98_127c84e3",
+      "revId": "bae01f515d5d02bb7b504aea209b7f235398d554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
