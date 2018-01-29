@@ -22,6 +22,30 @@
       "revId": "6a935e271a65b090ca177192bd7427f867d0f7da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c32fd2_972a15ec",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-01-29T16:37:54Z",
+      "side": 1,
+      "message": "I hadn\u0027t figured it out yet when writing this CL but now I have : Scavenger.\n\nScavenging can have more tasks than items, intentionally. Because the initial work items are corse grain and then result in more dynamic chunks to be processed by all workers.\n\nFor this we had to revert https://chromium-review.googlesource.com/c/v8/v8/+/891186",
+      "parentUuid": "f1a6bb38_67d45324",
+      "range": {
+        "startLine": 173,
+        "startChar": 40,
+        "endLine": 173,
+        "endChar": 49
+      },
+      "revId": "6a935e271a65b090ca177192bd7427f867d0f7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
