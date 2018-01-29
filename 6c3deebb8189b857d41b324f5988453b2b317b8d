@@ -46,6 +46,30 @@
       "revId": "6c3deebb8189b857d41b324f5988453b2b317b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f826fa61_12283f8e",
+        "filename": "src/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3754,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-29T14:48:47Z",
+      "side": 1,
+      "message": "Ack. Thanks for the explanation. Ah, yeah, during my first review of this I didn\u0027t see the surrounding {init_queue_loop} loop and somehow only spotted the inner {loop} in the builtin. It all makes sense now. Thanks!\n\nIn this case, lets just add the two DCHECKs (or maybe even CHECKs) here (if after line 3758) as suggested to protect this ...\n\nCHECK_EQ(0, pending_microtask_count());\nCHECK_EQ(0, heap()-\u003emicrotask_queue()-\u003elength());",
+      "parentUuid": "55153801_a7bd36a8",
+      "range": {
+        "startLine": 3754,
+        "startChar": 4,
+        "endLine": 3754,
+        "endChar": 50
+      },
+      "revId": "6c3deebb8189b857d41b324f5988453b2b317b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
