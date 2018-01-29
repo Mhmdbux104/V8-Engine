@@ -6253,22 +6253,26 @@ enum PromiseRejectEvent {
 
 class PromiseRejectMessage {
  public:
-  PromiseRejectMessage(Local<Promise> promise, PromiseRejectEvent event,
-                       Local<Value> value, Local<StackTrace> stack_trace)
+  PromiseRejectMessage(Isolate* isolate, Local<Promise> promise,
+                       PromiseRejectEvent event, Local<Value> value,
+                       Local<StackTrace> stack_trace)
       : promise_(promise),
         event_(event),
         value_(value),
-        stack_trace_(stack_trace) {}
+        stack_trace_(stack_trace),
+        isolate_(isolate) {}
 
   V8_INLINE Local<Promise> GetPromise() const { return promise_; }
   V8_INLINE PromiseRejectEvent GetEvent() const { return event_; }
   V8_INLINE Local<Value> GetValue() const { return value_; }
+  V8_INLINE Isolate* GetIsolate() const { return isolate_; }
 
  private:
   Local<Promise> promise_;
   PromiseRejectEvent event_;
   Local<Value> value_;
   Local<StackTrace> stack_trace_;
+  Isolate* isolate_;
 };
 
 typedef void (*PromiseRejectCallback)(PromiseRejectMessage message);
