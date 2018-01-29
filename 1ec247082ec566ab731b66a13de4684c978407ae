@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23f86142_7cf0162c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "It\u0027s not me",
+      "parentUuid": "11923a0a_5db4561a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cb7af98_a2a8057d",
         "filename": "test/preparser/testcfg.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc5f0bd_6dcc9f76",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "It calls super, and default implementation adds it.",
+      "parentUuid": "6cb7af98_a2a8057d",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "396d3489_625d00d7",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d91906c_095783ed",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5bf8355_336247bf",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a022c4c_59b18161",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5bf8355_336247bf",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e04bd599_cf2f275e",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006ee43e_cce2dc0e",
+      "range": {
+        "startLine": 63,
+        "startChar": 29,
+        "endLine": 63,
+        "endChar": 73
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a73bbd9_26feb0a0",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 7
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "a11cad8e_238d2471",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a73bbd9_26feb0a0",
+      "range": {
+        "startLine": 85,
+        "startChar": 63,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9957ec88_d2cf29fe",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 7
@@ -151,6 +295,30 @@
       "writtenOn": "2018-01-29T14:20:57Z",
       "side": 1,
       "message": "What if both are None? Is that possible? If not, please assert it, otherwise we might end up passing 0. In this case rather don\u0027t pass random-seed at all.",
+      "range": {
+        "startLine": 212,
+        "startChar": 11,
+        "endLine": 212,
+        "endChar": 61
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508f3956_c9b53aaf",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "No, test config takes care of it during initialization. I\u0027ve added comment there.",
+      "parentUuid": "9957ec88_d2cf29fe",
       "range": {
         "startLine": 212,
         "startChar": 11,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c4874e63_3f6bfc87",
+        "filename": "tools/testrunner/test_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "I guess we don\u0027t really need this user_random_seed. I\u0027m removing it.",
+      "parentUuid": "7b97c575_7eaf98d5",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85acb98f_481c00a0",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 7
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "0e159bae_24a78413",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85acb98f_481c00a0",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "191ffe06_645ef0c0",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 7
@@ -229,6 +445,30 @@
       "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d51b3d_01158107",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-29T14:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191ffe06_645ef0c0",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
