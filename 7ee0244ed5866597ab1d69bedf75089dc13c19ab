@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da700b6f_3d92fae6",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-29T10:33:22Z",
+      "side": 1,
+      "message": "I\u0027d rather white-list than black-list.\n\nSomething like\nmode_mask \u003d (1 \u003c\u003c LAST_REAL_RELOC_MODE) \u0026\n            ~RelocInfo::ModeMask(RelocInfo::COMMENT) \u0026\n            ...",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "7ee0244ed5866597ab1d69bedf75089dc13c19ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
