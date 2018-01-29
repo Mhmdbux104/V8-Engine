@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d83b878_47a8c9f3",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "GenerateConstructArray or similar?",
+      "range": {
+        "startLine": 1849,
+        "startChar": 16,
+        "endLine": 1849,
+        "endChar": 35
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0422e0b9_6bb4679f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "Can you make this an  TNode\u003cSmi\u003e ? (Maybe using base::Optional to make it optional)?",
+      "range": {
+        "startLine": 1850,
+        "startChar": 60,
+        "endLine": 1850,
+        "endChar": 65
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ee6667a_50d113cf",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "Could you call this done now (since it is the end of this function now).",
+      "range": {
+        "startLine": 1852,
+        "startChar": 58,
+        "endLine": 1852,
+        "endChar": 62
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e21f21_51e06019",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "nit - how about moving the actual call to the runtime here as well, e.g.:\n\nif (length) {\n  // Call into runtime if allocation is too large for new-space.\n  Label next(this), runtime(this, Label::kDeferred);\n  Branch(\n          \u0026runtime, \u0026allocate_js_array);\n            SmiAbove(length, SmiConstant(JSArray::kInitialMaxFastElementArray)),\n            \u0026runtime, \u0026allocate_js_array);\n  BIND(runtime)\n  {\n     ... Call runtime\n  }\n  BIND(\u0026next);\n}",
+      "range": {
+        "startLine": 1872,
+        "startChar": 6,
+        "endLine": 1878,
+        "endChar": 7
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569d752a_8b89f763",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "No need for this if you take the suggestion above",
+      "range": {
+        "startLine": 1880,
+        "startChar": 6,
+        "endLine": 1881,
+        "endChar": 7
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f0bb05_46521132",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "nit - done",
+      "range": {
+        "startLine": 1913,
+        "startChar": 37,
+        "endLine": 1913,
+        "endChar": 41
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78ddb8d_7ae52052",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "It would be great if you could add some high-level comments at appropriate points to highlight the overall algorithm.",
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44302f4_1d283b76",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "Can you make this and index_overflow kDeferred since they should be exceptional cases",
+      "range": {
+        "startLine": 2002,
+        "startChar": 47,
+        "endLine": 2002,
+        "endChar": 59
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e433d1_3b03fa1f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "no_map_func",
+      "range": {
+        "startLine": 2024,
+        "startChar": 14,
+        "endLine": 2024,
+        "endChar": 20
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c7e60e_fcb8f5d9",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "Let\u0027s bail-out to the runtime to ensure we can reach 2^53 and stay spec compliant.",
+      "range": {
+        "startLine": 2042,
+        "startChar": 6,
+        "endLine": 2045,
+        "endChar": 66
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe0e1e9_f21f9c74",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "Not sure if this works, but can you do: \n\nvar_exception \u003d CallRuntime(Runtime::kNewTypeError, context,\n                  SmiConstant(MessageTemplate::kTooManyIteratorElements));\nGoto(\u0026on_exception);\n\n?",
+      "range": {
+        "startLine": 2057,
+        "startChar": 6,
+        "endLine": 2083,
+        "endChar": 7
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8d168f_9108b61c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "This isn\u0027t really runtime (both ToLength and GetProperty have non-runtime fast-paths). How about just s/fast/is_fast_js_array/ and s/runtime/is_not_fast_js_array",
+      "range": {
+        "startLine": 2105,
+        "startChar": 12,
+        "endLine": 2105,
+        "endChar": 19
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20b21f4_a13245c8",
+        "filename": "src/messages.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T15:30:29Z",
+      "side": 1,
+      "message": "Follow something like https://cs.chromium.org/chromium/src/v8/src/messages.h?type\u003dcs\u0026q\u003dPushPastSafeLength+file:%5Esrc/v8/+package:%5Echromium$\u0026l\u003d637",
+      "range": {
+        "startLine": 513,
+        "startChar": 30,
+        "endLine": 513,
+        "endChar": 69
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
