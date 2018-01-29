@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11923a0a_5db4561a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "Where does this come from? Are you always adding it, or is some piece of infrastructure adding it?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb7af98_a2a8057d",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "should add param here",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d91906c_095783ed",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "Maybe keep passing --random-seed here as removing it would be an unrelated change (I redraw what I said in the comment...). I assume the --random-seed flag might be used by the underlying V8, while the --gtest_random_seed is an additional one.",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5bf8355_336247bf",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "Please add docu... at least for this field.",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006ee43e_cce2dc0e",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "nit: how about:\nOverrides default random seed from test_config if specified.",
+      "range": {
+        "startLine": 63,
+        "startChar": 29,
+        "endLine": 63,
+        "endChar": 73
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a73bbd9_26feb0a0",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "nit: Add to docu below",
+      "range": {
+        "startLine": 85,
+        "startChar": 63,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9957ec88_d2cf29fe",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "What if both are None? Is that possible? If not, please assert it, otherwise we might end up passing 0. In this case rather don\u0027t pass random-seed at all.",
+      "range": {
+        "startLine": 212,
+        "startChar": 11,
+        "endLine": 212,
+        "endChar": 61
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b97c575_7eaf98d5",
+        "filename": "tools/testrunner/test_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "rather bool(random_seed)? The flag is specified to have 0 as default, which means unused in V8.",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85acb98f_481c00a0",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of storing the seeds? When we want different seeds for subtests, we don\u0027t really care if other tests get the same list of seeds. It\u0027d be fine if all tests get different seeds, which would make this code simpler. For each test you\u0027d only need a counter saying how many subtests we\u0027ve already created.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191ffe06_645ef0c0",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-29T14:20:57Z",
+      "side": 1,
+      "message": "nit: Maybe share this implementation? This could be a static method somewhere and be used here and in test_config.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "1ec247082ec566ab731b66a13de4684c978407ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
