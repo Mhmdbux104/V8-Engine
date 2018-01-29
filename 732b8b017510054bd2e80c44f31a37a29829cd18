@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3c84d01_2456c629",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T12:16:48Z",
+      "side": 1,
+      "message": "Great, catch, thanks!",
+      "parentUuid": "c066ec18_07b1c37a",
+      "range": {
+        "startLine": 1271,
+        "startChar": 9,
+        "endLine": 1271,
+        "endChar": 12
+      },
+      "revId": "732b8b017510054bd2e80c44f31a37a29829cd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d93a6727_9cdee7b1",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-29T12:07:51Z",
       "side": 1,
       "message": "bug: s/ebx/edx/",
+      "range": {
+        "startLine": 1274,
+        "startChar": 9,
+        "endLine": 1274,
+        "endChar": 12
+      },
+      "revId": "732b8b017510054bd2e80c44f31a37a29829cd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d265d75e_5bafdbd8",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T12:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93a6727_9cdee7b1",
       "range": {
         "startLine": 1274,
         "startChar": 9,
@@ -68,6 +116,30 @@
       "revId": "732b8b017510054bd2e80c44f31a37a29829cd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c73531_cba9e128",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-29T12:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827b0e5c_dee421ae",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 76
+      },
+      "revId": "732b8b017510054bd2e80c44f31a37a29829cd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
