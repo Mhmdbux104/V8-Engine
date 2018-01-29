@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3784ab4a_8d1150ff",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-29T21:19:59Z",
+      "side": 1,
+      "message": "Please add an assertion that len \u003e\u003d 0:\n\n  CSA_ASSERT(this, TaggedIsPositiveSmi(len));",
+      "revId": "1c4af44f90127b81d8cdf7895abf80835e79ff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1cb57d7_7a1b49c0",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-29T21:19:59Z",
+      "side": 1,
+      "message": "CSA_ASSERT(this, IsJSFunction(constructor));",
+      "revId": "1c4af44f90127b81d8cdf7895abf80835e79ff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c35976_6532edf4",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-29T21:19:59Z",
+      "side": 1,
+      "message": "Could you also add an CSA_ASSERT in ConvertToRelativeIndex that the result is a smi \u003e\u003d 0.",
+      "revId": "1c4af44f90127b81d8cdf7895abf80835e79ff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913c2303_811bdd15",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-29T21:19:59Z",
+      "side": 1,
+      "message": "Could you move this up to where it\u0027s used?",
+      "revId": "1c4af44f90127b81d8cdf7895abf80835e79ff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4d9fb9_b9d4915b",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-29T21:19:59Z",
+      "side": 1,
+      "message": "My comments start to get boring :P, but I\u0027d feel safer if we had explicit CSA_ASSERTs here that all the indices are within range:\n\ncount_bytes \u003c\u003d target_size_in_bytes\ncount_bytes \u003c\u003d source_size_in_bytes - start_byte",
+      "revId": "1c4af44f90127b81d8cdf7895abf80835e79ff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
