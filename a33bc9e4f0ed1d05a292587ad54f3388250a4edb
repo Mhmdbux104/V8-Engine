@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "5165a266_93b1a847",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-29T14:47:45Z",
+      "side": 1,
+      "message": "Clarifying what I meant - why not:\n\n  end \u003d args.GetOptionalArgumentValue(1, source_length);\n  end_index \u003d ConvertToRelativeIndex(context, end, source_length);\n\nThis\u0027d be easier to read IMHO. On the other hand, if you want to maximize performance of the `typed_array.slice(x, undefined)` case, you can skip one comparison by doing something like:\n\n  Select(args.GetLength() \u003c 2, \n         source_length, \n         ConvertToRelativeIndex(args.AtIndex(1), ...));",
+      "parentUuid": "5ac60ee7_8284cb80",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8439ddc3_dcd8bd87",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 17
@@ -228,6 +246,24 @@
       "side": 1,
       "message": "there are already DCHECKs in the elements.cc. Do you think it should be CHECK instead of DCHECK?",
       "parentUuid": "d46ae35f_47959745",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffc83e4_bfea113a",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-29T14:47:45Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t notice those. But I like how DCHECKs at the runtime transition (here) have value as documentation.",
+      "parentUuid": "2345200d_c533dca8",
       "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
