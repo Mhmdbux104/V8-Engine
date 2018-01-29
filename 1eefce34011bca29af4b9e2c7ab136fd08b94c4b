@@ -16,6 +16,23 @@
       "revId": "1eefce34011bca29af4b9e2c7ab136fd08b94c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "737e07d8_682aa699",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-01-29T16:57:25Z",
+      "side": 1,
+      "message": "you know what, disregard that previous comment, I\u0027m fine with this after seeing that you no longer reference the promise.",
+      "revId": "1eefce34011bca29af4b9e2c7ab136fd08b94c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
