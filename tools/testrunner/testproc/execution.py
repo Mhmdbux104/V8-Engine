@@ -91,3 +91,6 @@ class ExecutionProc(base.TestProc):
 
   def result_for(self, test, result):
     assert False, 'ExecutionProc cannot receive results'
+
+  def stop(self):
+    self._pool.terminate()
