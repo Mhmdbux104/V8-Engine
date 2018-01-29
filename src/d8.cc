@@ -3069,6 +3069,7 @@ class Serializer : public ValueSerializer::Delegate {
     serializer_.WriteHeader();
 
     if (!serializer_.WriteValue(context, value).To(&ok)) {
+      data_->externalized_contents_.clear();
       data_.reset();
       return Nothing<bool>();
     }
