@@ -249,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "b64e53d7_65ae1c8e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-29T15:51:26Z",
+      "side": 1,
+      "message": "I thought you said that CallRuntime returned an oddball, so var_exception here wouldn\u0027t actually include the exception. Should be possible with:\n\nexception \u003d CallRuntime(Runtime::kNewTypeError, context,\n                  SmiConstant(MessageTemplate::kTooManyIteratorElements));\nGotoIfException(exception, \u0026on_exception, \u0026var_exception);\nUnreachable();\n\nI did write something like this at first thought it could be confusing, but it\u0027s certainly shorter. Obviously this isn\u0027t relevant now if we re-write this all using the runtime.",
+      "parentUuid": "fbe0e1e9_f21f9c74",
+      "range": {
+        "startLine": 2057,
+        "startChar": 6,
+        "endLine": 2083,
+        "endChar": 7
+      },
+      "revId": "ab74284398c5174ff4bc59b3240fb145d41ca88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8d168f_9108b61c",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 8
