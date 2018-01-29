@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09d12c53_d7be350e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-29T15:18:36Z",
+      "side": 1,
+      "message": "Can you add a slow path branch here? We have this special --force-slow-path runtime flag in debug mode to make sure that the runtime C++ implementation can still be fully tested:\n\n  GotoIfForceSlowPath(\u0026call_runtime);",
+      "revId": "e65480334de1e8131b12e23d124a93c5827595c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
