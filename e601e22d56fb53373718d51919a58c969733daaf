@@ -16,6 +16,24 @@
       "revId": "e601e22d56fb53373718d51919a58c969733daaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca4108f_ae09dba2",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-29T18:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c632edea_9b497441",
+      "revId": "e601e22d56fb53373718d51919a58c969733daaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
