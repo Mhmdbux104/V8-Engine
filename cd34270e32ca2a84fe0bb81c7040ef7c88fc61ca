@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "160027dc_b44d7449",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-29T17:13:22Z",
+      "side": 1,
+      "message": "Does it make sense to make kGpRegPair equal to kGpReg if kNeedI64RegPair is false? I\u0027m not sure how it will be used in the future.",
+      "revId": "cd34270e32ca2a84fe0bb81c7040ef7c88fc61ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eade537_f0984112",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-29T17:13:22Z",
+      "side": 1,
+      "message": "Might as well go ahead and spell these out as {first} and {second}.",
+      "revId": "cd34270e32ca2a84fe0bb81c7040ef7c88fc61ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
