@@ -40,29 +40,6 @@ class Sidetable {
   ZoneVector<T> map_;
 };
 
-template <class T>
-class SparseSidetable {
- public:
-  explicit SparseSidetable(Zone* zone, T def_value = T())
-      : def_value_(std::move(def_value)), map_(zone) {}
-  void Set(const Node* node, T value) {
-    auto iter = map_.find(node->id());
-    if (iter != map_.end()) {
-      iter->second = std::move(value);
-    } else if (value != def_value_) {
-      map_.insert(iter, std::make_pair(node->id(), std::move(value)));
-    }
-  }
-  const T& Get(const Node* node) const {
-    auto iter = map_.find(node->id());
-    return iter != map_.end() ? iter->second : def_value_;
-  }
-
- private:
-  T def_value_;
-  ZoneUnorderedMap<NodeId, T> map_;
-};
-
 // Keeps track of the changes to the current node during reduction.
 // Encapsulates the current state of the IR graph and the reducer state like
 // side-tables. All access to the IR and the reducer state should happen through

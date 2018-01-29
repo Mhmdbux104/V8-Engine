@@ -183,6 +183,36 @@ class V8_EXPORT_PRIVATE GraphReducer
   DISALLOW_COPY_AND_ASSIGN(GraphReducer);
 };
 
+template <class T>
+class SparseSidetable {
+ public:
+  explicit SparseSidetable(Zone* zone, T def_value = T())
+      : def_value_(std::move(def_value)), map_(zone) {}
+
+  // Update sidetable entry. Returns true iff entry was changed.
+  bool Set(const Node* node, T value) {
+    auto iter = map_.find(node->id());
+    if (iter != map_.end()) {
+      if (iter->second != value) {
+        iter->second = std::move(value);
+        return true;
+      }
+    } else if (value != def_value_) {
+      map_.insert(iter, std::make_pair(node->id(), std::move(value)));
+      return true;
+    }
+    return false;
+  }
+  const T& Get(const Node* node) const {
+    auto iter = map_.find(node->id());
+    return iter != map_.end() ? iter->second : def_value_;
+  }
+
+ private:
+  T def_value_;
+  ZoneUnorderedMap<NodeId, T> map_;
+};
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
