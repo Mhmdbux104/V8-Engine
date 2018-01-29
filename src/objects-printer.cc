@@ -795,23 +795,23 @@ void FeedbackVector::FeedbackSlotPrint(std::ostream& os, FeedbackSlot slot,
                                        FeedbackSlotKind kind) {  // NOLINT
   switch (kind) {
     case FeedbackSlotKind::kLoadProperty: {
-      LoadICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
     case FeedbackSlotKind::kLoadGlobalInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof: {
-      LoadGlobalICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
     case FeedbackSlotKind::kLoadKeyed: {
-      KeyedLoadICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
     case FeedbackSlotKind::kCall: {
-      CallICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
@@ -820,38 +820,38 @@ void FeedbackVector::FeedbackSlotPrint(std::ostream& os, FeedbackSlot slot,
     case FeedbackSlotKind::kStoreOwnNamed:
     case FeedbackSlotKind::kStoreGlobalSloppy:
     case FeedbackSlotKind::kStoreGlobalStrict: {
-      StoreICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
     case FeedbackSlotKind::kStoreKeyedSloppy:
     case FeedbackSlotKind::kStoreKeyedStrict: {
-      KeyedStoreICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
     case FeedbackSlotKind::kBinaryOp: {
-      BinaryOpICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << "BinaryOp:" << nexus.GetBinaryOperationFeedback();
       break;
     }
     case FeedbackSlotKind::kCompareOp: {
-      CompareICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << "CompareOp:" << nexus.GetCompareOperationFeedback();
       break;
     }
     case FeedbackSlotKind::kForIn: {
-      ForInICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << "ForIn:" << nexus.GetForInFeedback();
       break;
     }
     case FeedbackSlotKind::kInstanceOf: {
-      InstanceOfICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
     case FeedbackSlotKind::kStoreDataPropertyInLiteral: {
-      StoreDataPropertyInLiteralICNexus nexus(this, slot);
+      FeedbackNexus nexus(this, slot);
       os << Code::ICState2String(nexus.StateFromFeedback());
       break;
     }
