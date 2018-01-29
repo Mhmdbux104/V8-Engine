@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "afcd52a1_243c074e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T15:00:54Z",
+      "side": 1,
+      "message": "I meant that the given \"undefined\" is not converted to source_length if we set source_length as a default value. I tried the code you suggest, but this made a regression test failure.\n\nif we call ta.slice(), then \"end\" becomes the default value. but if we call ta.slice(0, undefined), then \"end\" becomes \"undefined\", not the default value.",
+      "parentUuid": "5165a266_93b1a847",
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8439ddc3_dcd8bd87",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 17
@@ -110,6 +128,30 @@
       "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1fe1c08_499e38d4",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T15:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8439ddc3_dcd8bd87",
+      "range": {
+        "startLine": 1403,
+        "startChar": 23,
+        "endLine": 1403,
+        "endChar": 27
+      },
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "11178d90_d1335ae9",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T15:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3093e95_9bc6fd85",
+      "range": {
+        "startLine": 1407,
+        "startChar": 5,
+        "endLine": 1407,
+        "endChar": 29
+      },
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18a82c56_6202f49f",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 17
@@ -159,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "36f1d531_78db234f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T15:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a82c56_6202f49f",
+      "range": {
+        "startLine": 1412,
+        "startChar": 22,
+        "endLine": 1412,
+        "endChar": 26
+      },
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7e97a35_6387401b",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 17
@@ -179,6 +269,30 @@
       "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f6477b_48a6d5ed",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-29T15:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e97a35_6387401b",
+      "range": {
+        "startLine": 1442,
+        "startChar": 18,
+        "endLine": 1442,
+        "endChar": 46
+      },
+      "revId": "a33bc9e4f0ed1d05a292587ad54f3388250a4edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
