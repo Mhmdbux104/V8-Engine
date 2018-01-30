@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88c25161_1c6bc667",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-30T11:45:52Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need a forward declaration?",
+      "range": {
+        "startLine": 16,
+        "startChar": 40,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "06c5b2a5e91c8908bece997f0ba012e3855ef108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
