@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdef3176_3e61d539",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-01-30T11:15:06Z",
+      "side": 1,
+      "message": "nit: V8 has DCHECK_IMPLIES",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 12
+      },
+      "revId": "044a889e33ecd2b9e386939a2ba2cad7b966c99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
