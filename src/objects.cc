@@ -10496,6 +10496,23 @@ SharedFunctionInfo* DeoptimizationData::GetInlinedFunction(int index) {
   }
 }
 
+InstructionStream::InstructionStream(Code* code) {
+  DCHECK(Builtins::IsIsolateIndependent(code->builtin_index()));
+  const size_t page_size = AllocatePageSize();
+  byte_length_ =
+      RoundUp(static_cast<size_t>(code->instruction_size()), page_size);
+
+  bytes_ = static_cast<uint8_t*>(AllocatePages(
+      GetRandomMmapAddr(), byte_length_, page_size, PageAllocator::kReadWrite));
+
+  std::memcpy(bytes_, code->instruction_start(), code->instruction_size());
+  CHECK(SetPermissions(bytes_, byte_length_, PageAllocator::kReadExecute));
+}
+
+InstructionStream::~InstructionStream() {
+  CHECK(FreePages(bytes_, byte_length_));
+}
+
 int HandlerTable::LookupRange(int pc_offset, int* data_out,
                               CatchPrediction* prediction_out) {
   int innermost_handler = -1;
