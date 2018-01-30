@@ -20,6 +20,7 @@ const Register kReturnRegister2 = r4;
 const Register kJSFunctionRegister = r3;
 const Register kContextRegister = r13;
 const Register kAllocateSizeRegister = r3;
+const Register kInstructionStreamTrampolineRegister = ip;
 const Register kInterpreterAccumulatorRegister = r2;
 const Register kInterpreterBytecodeOffsetRegister = r6;
 const Register kInterpreterBytecodeArrayRegister = r7;
@@ -1081,6 +1082,9 @@ class MacroAssembler : public TurboAssembler {
   // Jump to a runtime routine.
   void JumpToExternalReference(const ExternalReference& builtin,
                                bool builtin_exit_frame = false);
+
+  // Generates a trampoline to jump to the off-heap instruction stream.
+  void JumpToInstructionStream(const InstructionStream* stream);
 
   // Compare the object in a register to a value and jump if they are equal.
   void JumpIfRoot(Register with, Heap::RootListIndex index, Label* if_equal) {

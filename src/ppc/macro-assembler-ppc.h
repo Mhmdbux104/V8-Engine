@@ -21,6 +21,7 @@ const Register kReturnRegister2 = r5;
 const Register kJSFunctionRegister = r4;
 const Register kContextRegister = r30;
 const Register kAllocateSizeRegister = r4;
+const Register kInstructionStreamTrampolineRegister = ip;
 const Register kInterpreterAccumulatorRegister = r3;
 const Register kInterpreterBytecodeOffsetRegister = r15;
 const Register kInterpreterBytecodeArrayRegister = r16;
@@ -928,6 +929,9 @@ class MacroAssembler : public TurboAssembler {
   // Jump to a runtime routine.
   void JumpToExternalReference(const ExternalReference& builtin,
                                bool builtin_exit_frame = false);
+
+  // Generates a trampoline to jump to the off-heap instruction stream.
+  void JumpToInstructionStream(const InstructionStream* stream);
 
   // ---------------------------------------------------------------------------
   // StatsCounter support
