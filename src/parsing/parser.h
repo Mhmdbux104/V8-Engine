@@ -897,6 +897,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return NewUnresolved(name, start_position);
   }
 
+  V8_INLINE void SetIsPrivateField(Expression* proxy) {
+    proxy->AsVariableProxy()->set_is_private_field();
+  }
+
   V8_INLINE Expression* ExpressionFromString(int pos) {
     const AstRawString* symbol = GetSymbol();
     fni_->PushLiteralName(symbol);

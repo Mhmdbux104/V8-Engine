@@ -1548,6 +1548,13 @@ class PreParser : public ParserBase<PreParser> {
       const PreParserIdentifier& name, int start_position,
       InferName infer = InferName::kYes);
 
+  void SetIsPrivateField(const PreParserExpression& expression) {
+    if (track_unresolved_variables_) {
+      DCHECK_NOT_NULL(expression.variables_);
+      expression.variables_->first()->set_is_private_field();
+    }
+  }
+
   V8_INLINE PreParserExpression ExpressionFromString(int pos) {
     if (scanner()->IsUseStrict()) {
       return PreParserExpression::UseStrictStringLiteral();
