@@ -22,6 +22,30 @@
       "revId": "968ae471ba1cac047105b7bc12d5e385f7561470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb47d7e8_2e2959f9",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-01-30T08:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed34d9a8_4f3a713f",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "968ae471ba1cac047105b7bc12d5e385f7561470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
