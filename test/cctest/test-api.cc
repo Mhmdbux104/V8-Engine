@@ -7561,8 +7561,11 @@ TEST(ErrorReporting) {
 }
 
 static size_t dcheck_count;
-void DcheckErrorCallback(const char* file, int line, const char* message) {
-  last_message = message;
+void DcheckErrorCallback(const char* file, int line, const char* format,
+                         va_list args) {
+  // Don't bother formatting |args| as the tests using this pass a simple
+  // |format| string with no parameters.
+  last_message = format;
   ++dcheck_count;
 }
 
@@ -27003,6 +27006,7 @@ v8::MaybeLocal<Module> UnexpectedModuleResolveCallback(Local<Context> context,
                                                        Local<String> specifier,
                                                        Local<Module> referrer) {
   CHECK_WITH_MSG(false, "Unexpected call to resolve callback");
+  UNREACHABLE();
 }
 
 TEST(ImportMeta) {

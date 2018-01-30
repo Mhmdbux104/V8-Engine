@@ -47,7 +47,7 @@ void TriggerFailureExtension::TriggerCheckFalse(
 
 void TriggerFailureExtension::TriggerAssertFalse(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
-  DCHECK(false);
+  CHECK(false);
 }
 
 

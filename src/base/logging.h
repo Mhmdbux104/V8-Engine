@@ -5,6 +5,7 @@
 #ifndef V8_BASE_LOGGING_H_
 #define V8_BASE_LOGGING_H_
 
+#include <cstdarg>
 #include <cstring>
 #include <sstream>
 #include <string>
@@ -17,8 +18,17 @@
 [[noreturn]] PRINTF_FORMAT(3, 4) V8_BASE_EXPORT V8_NOINLINE
     void V8_Fatal(const char* file, int line, const char* format, ...);
 
+PRINTF_FORMAT(3, 4)
 V8_BASE_EXPORT V8_NOINLINE void V8_Dcheck(const char* file, int line,
-                                          const char* message);
+                                          const char* format, ...);
+
+// On debug builds, this function will cause a DebugBreak() and allow resuming
+// execution after (for debugging). In Release builds this will never return.
+#ifndef DEBUG
+[[noreturn]]
+#endif
+    PRINTF_FORMAT(3, 4) V8_BASE_EXPORT V8_NOINLINE
+    void V8_Check(const char* file, int line, const char* format, ...);
 
 #ifdef DEBUG
 #define FATAL(...) V8_Fatal(__FILE__, __LINE__, __VA_ARGS__)
@@ -36,18 +46,19 @@ V8_BASE_EXPORT void SetPrintStackTrace(void (*print_stack_trace_)());
 
 // Override the default function that handles DCHECKs.
 V8_BASE_EXPORT void SetDcheckFunction(void (*dcheck_Function)(const char*, int,
-                                                              const char*));
+                                                              const char*,
+                                                              va_list args));
 
-// CHECK dies with a fatal error if condition is not true.  It is *not*
-// controlled by DEBUG, so the check will be executed regardless of
-// compilation mode.
+// CHECK dies with a fatal error if condition is not true.  In DEBUG builds it
+// will throw a debug break and execution will be allowed to be continued in the
+// debugger; in release builds, CHECKs never return.
 //
 // We make sure CHECK et al. always evaluates their arguments, as
 // doing CHECK(FunctionWithSideEffect()) is a common idiom.
 #define CHECK_WITH_MSG(condition, message)                        \
   do {                                                            \
     if (V8_UNLIKELY(!(condition))) {                              \
-      V8_Fatal(__FILE__, __LINE__, "Check failed: %s.", message); \
+      V8_Check(__FILE__, __LINE__, "Check failed: %s.", message); \
     }                                                             \
   } while (0)
 #define CHECK(condition) CHECK_WITH_MSG(condition, #condition)
@@ -70,7 +81,7 @@ V8_BASE_EXPORT void SetDcheckFunction(void (*dcheck_Function)(const char*, int,
             typename ::v8::base::pass_value_or_ref<decltype(lhs)>::type,  \
             typename ::v8::base::pass_value_or_ref<decltype(rhs)>::type>( \
             (lhs), (rhs), #lhs " " #op " " #rhs)) {                       \
-      V8_Fatal(__FILE__, __LINE__, "Check failed: %s.", _msg->c_str());   \
+      V8_Check(__FILE__, __LINE__, "Check failed: %s.", _msg->c_str());   \
       delete _msg;                                                        \
     }                                                                     \
   } while (0)
