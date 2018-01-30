@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b474227_a780e611",
+        "filename": "src/base/optional.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-01-30T18:10:43Z",
+      "side": 1,
+      "message": "The include guards in v8 typically start with \"V8_\". Any reason not to do this here? This would also ensure that this never collides with any header outside of v8 (in the embedder).",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "ef0e3ef2b190016f2edefac4d68b2be9a7f74962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
