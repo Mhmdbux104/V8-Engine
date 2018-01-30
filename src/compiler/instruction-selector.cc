@@ -758,6 +758,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
   Node* callee = call->InputAt(0);
   bool call_code_immediate = (flags & kCallCodeImmediate) != 0;
   bool call_address_immediate = (flags & kCallAddressImmediate) != 0;
+  bool call_use_code_start_reg = (flags & kCallUseCodeStartRegister) != 0;
   switch (buffer->descriptor->kind()) {
     case CallDescriptor::kCallCodeObject:
       buffer->instruction_args.push_back(
@@ -770,7 +771,9 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
           (call_address_immediate &&
            callee->opcode() == IrOpcode::kExternalConstant)
               ? g.UseImmediate(callee)
-              : g.UseRegister(callee));
+              : call_use_code_start_reg
+                    ? g.UseFixed(callee, kJavaScriptCallCodeStartRegister)
+                    : g.UseRegister(callee));
       break;
     case CallDescriptor::kCallWasmFunction:
       buffer->instruction_args.push_back(
@@ -1470,6 +1473,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsFloat64(node), VisitFloat64InsertLowWord32(node);
     case IrOpcode::kFloat64InsertHighWord32:
       return MarkAsFloat64(node), VisitFloat64InsertHighWord32(node);
+    case IrOpcode::kSpeculationPoison:
+      return VisitSpeculationPoison(node);
     case IrOpcode::kStackSlot:
       return VisitStackSlot(node);
     case IrOpcode::kLoadStackPointer:
@@ -1788,6 +1793,13 @@ void InstructionSelector::VisitNode(Node* node) {
                node->opcode(), node->op()->mnemonic(), node->id());
       break;
   }
+}
+
+void InstructionSelector::VisitSpeculationPoison(Node* node) {
+  OperandGenerator g(this);
+  Emit(kArchNop, g.DefineAsLocation(node, LinkageLocation::ForRegister(
+                                              kSpeculationPoisonRegister.code(),
+                                              MachineType::UintPtr())));
 }
 
 void InstructionSelector::VisitLoadStackPointer(Node* node) {
@@ -2444,6 +2456,9 @@ void InstructionSelector::VisitTailCall(Node* node) {
   CallBufferFlags flags(kCallCodeImmediate | kCallTail);
   if (IsTailCallAddressImmediate()) {
     flags |= kCallAddressImmediate;
+  }
+  if (callee->flags() & CallDescriptor::kMakeSpeculationPoison) {
+    flags |= kCallUseCodeStartRegister;
   }
   InitializeCallBuffer(node, &buffer, flags, true, stack_param_delta);
 

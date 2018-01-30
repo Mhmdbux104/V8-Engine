@@ -48,11 +48,8 @@ InterpreterAssembler::InterpreterAssembler(CodeAssemblerState* state,
       made_call_(false),
       reloaded_frame_ptr_(false),
       bytecode_array_valid_(true),
-      speculation_poison_(
-          FLAG_untrusted_code_mitigations
-              ? GenerateSpeculationPoison(
-                    Parameter(InterpreterDispatchDescriptor::kTargetBytecode))
-              : nullptr),
+      speculation_poison_(FLAG_untrusted_code_mitigations ? SpeculationPoison()
+                                                          : nullptr),
       disable_stack_check_across_call_(false),
       stack_pointer_before_call_(nullptr) {
 #ifdef V8_TRACE_IGNITION

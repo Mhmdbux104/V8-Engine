@@ -470,7 +470,8 @@ CallDescriptor* Linkage::GetBytecodeDispatchCallDescriptor(
       Operator::kNoProperties,       // properties
       kNoCalleeSaved,                // callee-saved registers
       kNoCalleeSaved,                // callee-saved fp
-      CallDescriptor::kCanUseRoots,  // flags
+      CallDescriptor::kCanUseRoots |
+          CallDescriptor::kMakeSpeculationPoison,  // flags
       descriptor.DebugName(isolate));
 }
 

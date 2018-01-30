@@ -58,12 +58,16 @@ CodeAssemblerState::CodeAssemblerState(
     Isolate* isolate, Zone* zone, const CallInterfaceDescriptor& descriptor,
     Code::Kind kind, const char* name, size_t result_size, uint32_t stub_key,
     int32_t builtin_index)
+    // TODO(rmcilroy): Should we use BytecodeDispatchDescriptor for bytecode
+    // handlers?
     : CodeAssemblerState(
           isolate, zone,
           Linkage::GetStubCallDescriptor(
               isolate, zone, descriptor, descriptor.GetStackParameterCount(),
-              CallDescriptor::kNoFlags, Operator::kNoProperties,
-              MachineType::AnyTagged(), result_size),
+              kind == Code::BYTECODE_HANDLER
+                  ? CallDescriptor::kMakeSpeculationPoison
+                  : CallDescriptor::kNoFlags,
+              Operator::kNoProperties, MachineType::AnyTagged(), result_size),
           kind, name, stub_key, builtin_index) {}
 
 CodeAssemblerState::CodeAssemblerState(Isolate* isolate, Zone* zone,
@@ -420,6 +424,10 @@ Node* CodeAssembler::LoadParentFramePointer() {
 
 Node* CodeAssembler::LoadStackPointer() {
   return raw_assembler()->LoadStackPointer();
+}
+
+Node* CodeAssembler::SpeculationPoison() {
+  return raw_assembler()->SpeculationPoison();
 }
 
 #define DEFINE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
