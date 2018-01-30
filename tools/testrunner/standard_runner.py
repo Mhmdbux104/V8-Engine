@@ -571,6 +571,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       outproc_factory = None
       if self.build_config.predictable:
         outproc_factory = predictable.get_outproc
+      signal_proc = self._create_signal_proc()
       execproc = ExecutionProc(jobs, context, outproc_factory)
 
       procs = [
@@ -582,7 +583,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         VariantProc(self._variants),
         StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
         self._create_seed_proc(options),
-        self._create_signal_proc(),
+        signal_proc,
       ] + indicators + [
         results,
         self._create_timeout_proc(options),
@@ -594,6 +595,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
 
       for i in xrange(0, len(procs) - 1):
         procs[i].connect_to(procs[i + 1])
+
+      signal_proc.register_signal_handler()
 
       tests = [t for s in suites for t in s.tests]
       tests.sort(key=lambda t: t.is_slow, reverse=True)
