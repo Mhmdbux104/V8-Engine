@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "857576aa_cf06d4ba",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-01-30T19:49:45Z",
+      "side": 1,
+      "message": "why do we need to create a copy here?",
+      "range": {
+        "startLine": 1019,
+        "startChar": 13,
+        "endLine": 1019,
+        "endChar": 25
+      },
+      "revId": "8d35633fccc935a9dfb21f03888d90c46fd6c1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6394779_4fd3025a",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-01-30T19:49:45Z",
+      "side": 1,
+      "message": "What am I missing here? Aren\u0027t the two equivalent?",
+      "range": {
+        "startLine": 1096,
+        "startChar": 8,
+        "endLine": 1096,
+        "endChar": 12
+      },
+      "revId": "8d35633fccc935a9dfb21f03888d90c46fd6c1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
