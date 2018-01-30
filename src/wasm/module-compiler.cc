@@ -452,6 +452,8 @@ void RejectPromise(Isolate* isolate, Handle<Context> context,
                    ErrorThrower& thrower, Handle<JSPromise> promise) {
   Local<Promise::Resolver> resolver =
       Utils::PromiseToLocal(promise).As<Promise::Resolver>();
+  MicrotasksScope runs_microtasks(reinterpret_cast<v8::Isolate*>(isolate),
+                                  MicrotasksScope::kRunMicrotasks);
   auto maybe = resolver->Reject(Utils::ToLocal(context),
                                 Utils::ToLocal(thrower.Reify()));
   CHECK_IMPLIES(!maybe.FromMaybe(false), isolate->has_scheduled_exception());
@@ -461,8 +463,11 @@ void ResolvePromise(Isolate* isolate, Handle<Context> context,
                     Handle<JSPromise> promise, Handle<Object> result) {
   Local<Promise::Resolver> resolver =
       Utils::PromiseToLocal(promise).As<Promise::Resolver>();
+  MicrotasksScope runs_microtasks(reinterpret_cast<v8::Isolate*>(isolate),
+                                  MicrotasksScope::kRunMicrotasks);
   auto maybe =
       resolver->Resolve(Utils::ToLocal(context), Utils::ToLocal(result));
+
   CHECK_IMPLIES(!maybe.FromMaybe(false), isolate->has_scheduled_exception());
 }
 

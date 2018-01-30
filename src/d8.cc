@@ -676,7 +676,10 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       StoreInCodeCache(isolate, source, cached_data);
       delete cached_data;
     }
-    maybe_result = script->Run(realm);
+    {
+      MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
+      maybe_result = script->Run(realm);
+    }
     if (options.code_cache_options ==
         ShellOptions::CodeCacheOptions::kProduceCacheAfterExecute) {
       // Serialize and store it in memory for the next execution.
@@ -973,6 +976,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
     root_module = module_it->second.Get(isolate);
   } else if (!FetchModuleTree(realm, absolute_path).ToLocal(&root_module)) {
     CHECK(try_catch.HasCaught());
+    MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
     resolver->Reject(realm, try_catch.Exception()).ToChecked();
     return;
   }
@@ -1018,10 +1022,13 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   }
 
   MaybeLocal<Value> maybe_result;
-  if (root_module->InstantiateModule(realm, ResolveModuleCallback)
-          .FromMaybe(false)) {
-    maybe_result = root_module->Evaluate(realm);
-    EmptyMessageQueues(isolate);
+  {
+    MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
+    if (root_module->InstantiateModule(realm, ResolveModuleCallback)
+            .FromMaybe(false)) {
+      maybe_result = root_module->Evaluate(realm);
+      EmptyMessageQueues(isolate);
+    }
   }
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
@@ -1526,6 +1533,8 @@ void Shell::WorkerTerminate(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
 
 void Shell::QuitOnce(v8::FunctionCallbackInfo<v8::Value>* args) {
+  MicrotasksScope runs_microtasks(args->GetIsolate(),
+                                  MicrotasksScope::kRunMicrotasks);
   int exit_code = (*args)[0]
                       ->Int32Value(args->GetIsolate()->GetCurrentContext())
                       .FromMaybe(0);
@@ -1965,6 +1974,7 @@ void Shell::Initialize(Isolate* isolate) {
 
 
 Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
+  MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
   // This needs to be a critical section since this is not thread-safe
   base::LockGuard<base::Mutex> lock_guard(context_mutex_.Pointer());
   // Initialize the global objects
@@ -3012,7 +3022,6 @@ bool ProcessMessages(Isolate* isolate,
   Platform* platform = GetDefaultPlatform();
   while (true) {
     while (v8::platform::PumpMessageLoop(platform, isolate, behavior())) {
-      isolate->RunMicrotasks();
     }
     if (platform->IdleTasksEnabled(isolate)) {
       v8::platform::RunIdleTasks(platform, isolate,
@@ -3371,6 +3380,7 @@ int Shell::Main(int argc, char* argv[]) {
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
 
+  isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kScoped);
   D8Console console(isolate);
   {
     Isolate::Scope scope(isolate);
