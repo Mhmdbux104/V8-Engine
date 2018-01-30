@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34b2fd63_7c3e0006",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-01-30T16:32:32Z",
+      "side": 1,
+      "message": "This is not really a condition. How about value? Or switched_value?",
+      "range": {
+        "startLine": 421,
+        "startChar": 14,
+        "endLine": 421,
+        "endChar": 18
+      },
+      "revId": "4accf89042810923234728758cdbdf327a88531e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c73108b_af3b61ef",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-01-30T16:32:32Z",
+      "side": 1,
+      "message": "You could replace this loop with NodeProperties::CollectControlProjections, which will always put the IfDefault case last.",
+      "range": {
+        "startLine": 432,
+        "startChar": 4,
+        "endLine": 442,
+        "endChar": 5
+      },
+      "revId": "4accf89042810923234728758cdbdf327a88531e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
