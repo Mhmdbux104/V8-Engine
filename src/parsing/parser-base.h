@@ -4411,16 +4411,6 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         DCHECK_NE(result, kLazyParsingAborted);
         DCHECK_NULL(produced_preparsed_scope_data);
         USE(result);
-        formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
-                                                      false);
-
-        // Discard any queued destructuring assignments which appeared
-        // in this function's parameter list.
-        FunctionState* parent_state = function_state.outer();
-        DCHECK_NOT_NULL(parent_state);
-        DCHECK_GE(parent_state->destructuring_assignments_to_rewrite().length(),
-                  rewritable_length);
-        parent_state->RewindDestructuringAssignments(rewritable_length);
       } else {
         Consume(Token::LBRACE);
         body = impl()->NewStatementList(8);
@@ -4438,6 +4428,18 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
                                               CHECK_OK);
       ParseSingleExpressionFunctionBody(body, is_async, accept_IN, CHECK_OK);
       expected_property_count = function_state.expected_property_count();
+    }
+
+    if (is_lazy_top_level_function) {
+      formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_, false);
+
+      // Discard any queued destructuring assignments which appeared
+      // in this function's parameter list.
+      FunctionState* parent_state = function_state.outer();
+      DCHECK_NOT_NULL(parent_state);
+      DCHECK_GE(parent_state->destructuring_assignments_to_rewrite().length(),
+                rewritable_length);
+      parent_state->RewindDestructuringAssignments(rewritable_length);
     }
 
     formal_parameters.scope->set_end_position(scanner()->location().end_pos);
