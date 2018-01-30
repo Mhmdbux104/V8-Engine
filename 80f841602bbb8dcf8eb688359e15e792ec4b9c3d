@@ -22,6 +22,30 @@
       "revId": "80f841602bbb8dcf8eb688359e15e792ec4b9c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4104be63_8e99d047",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-01-30T10:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c7d196_fe4bf155",
+      "range": {
+        "startLine": 1409,
+        "startChar": 46,
+        "endLine": 1409,
+        "endChar": 52
+      },
+      "revId": "80f841602bbb8dcf8eb688359e15e792ec4b9c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
