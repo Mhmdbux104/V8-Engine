@@ -1140,6 +1140,7 @@
         '../src/objects/bigint.cc',
         '../src/objects/bigint.h',
         '../src/objects/code-inl.h',
+        '../src/objects/code.cc',
         '../src/objects/code.h',
         '../src/objects/compilation-cache.h',
         '../src/objects/compilation-cache-inl.h',
