@@ -45,6 +45,75 @@
       "revId": "4accf89042810923234728758cdbdf327a88531e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b78e934_bb9292a4",
+        "filename": "test/unittests/compiler/common-operator-reducer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-01-30T16:37:32Z",
+      "side": 1,
+      "message": "This seems to be the wrong number of control outputs. It should be the same as the number of projections I think.",
+      "range": {
+        "startLine": 501,
+        "startChar": 47,
+        "endLine": 501,
+        "endChar": 48
+      },
+      "revId": "4accf89042810923234728758cdbdf327a88531e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a05ccb_dd6f1321",
+        "filename": "test/unittests/compiler/common-operator-reducer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-01-30T16:37:32Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 515,
+        "startChar": 47,
+        "endLine": 515,
+        "endChar": 48
+      },
+      "revId": "4accf89042810923234728758cdbdf327a88531e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad63dba_a53cee38",
+        "filename": "test/unittests/compiler/common-operator-reducer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-01-30T16:37:32Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 531,
+        "startChar": 47,
+        "endLine": 531,
+        "endChar": 48
+      },
+      "revId": "4accf89042810923234728758cdbdf327a88531e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
