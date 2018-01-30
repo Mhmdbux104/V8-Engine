@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a0cd8ca_3b4f656b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee423b15_b93fa1ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "I didn\u0027t understand this at first. I suggest writing something like \"because the preparser\u0027s scope analysis is insufficient for this\".",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ab028c_a02d125b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "Maybe only pass the error handler here.",
+      "range": {
+        "startLine": 1821,
+        "startChar": 33,
+        "endLine": 1821,
+        "endChar": 48
+      },
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6454aef_cb28fec5",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "Please explain the return value.",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27250b1d_070513ee",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to have this. If you really want to keep it, then please use a better name, e.g. FieldAccess { kPrivate, kPublic }.",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfbe88e_6c4a1303",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "Don\u0027t you want to DCHECK that the name starts with a \"#\"? (Have you thought of not introducing the is_private_field flag and instead using the first character of the name?)",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f118d395_f8bc3f96",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10517,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-01-30T10:02:26Z",
+      "side": 1,
+      "message": "Please add a test for eval, e.g.\nclass Foo { foo() { return (eval(\"this.#a\")) } }\n\nAnd some for class expressions (rather than statements).",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
