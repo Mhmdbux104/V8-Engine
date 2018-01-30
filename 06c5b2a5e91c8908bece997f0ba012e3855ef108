@@ -22,6 +22,30 @@
       "revId": "06c5b2a5e91c8908bece997f0ba012e3855ef108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85fe2441_afc3c4b2",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-30T11:47:17Z",
+      "side": 1,
+      "message": "Forward declarations for super-common stuff like {Isolate} sit in globals.h, happy to add it explicitly here if you want. Let me know.",
+      "parentUuid": "88c25161_1c6bc667",
+      "range": {
+        "startLine": 16,
+        "startChar": 40,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "06c5b2a5e91c8908bece997f0ba012e3855ef108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
