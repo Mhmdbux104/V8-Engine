@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f04d14_00181f5e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "I think this check should go inside GetBinaryOperationFeedback().",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d692c2_f81651fa",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c303d87b_0fa5ad11",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "Suggestion for cleanup: s/feedback_vector()-\u003e/FedbackVector::/",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94cca41f_92567a2c",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82f97cd_4989e499",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56860f6_5b8fc2f3",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "Either\n  feedback_updated \u003d nexus.Clear() || feedback_updated;\nor\n  if (nexus.Clear()) {\n    feedback_updated \u003d true;\n  }",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e66240b2_2f3cf5fc",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "Given that we have such a switch in almost every nexus method probably it makes sense to query it once in constructor and cache it in the field.",
+      "range": {
+        "startLine": 431,
+        "startChar": 10,
+        "endLine": 431,
+        "endChar": 16
+      },
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eaba9f9_0fab48c8",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "We can make the class final and drop the destructor.",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d60defaf_300e147b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "The above cases can be combined now: \n  if (IsGlobalIC()) {\n    nexus()-\u003eConfigureHandlerMode(handler);\n  }",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda86c32_9947be57",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "This is unfortunate that we have to query kind at least twice: here and inside FeedbackNexus methods.",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f443badd_86de8b7a",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-30T15:56:11Z",
+      "side": 1,
+      "message": "It looks like this method has no longer belongs to Code ))",
+      "range": {
+        "startLine": 811,
+        "startChar": 12,
+        "endLine": 811,
+        "endChar": 32
+      },
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
