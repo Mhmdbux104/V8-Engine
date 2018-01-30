@@ -121,7 +121,8 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
       CollectNonLocals(info.get(), scope);
     }
     if (!ignore_nested_scopes) {
-      DeclarationScope::Analyze(info.get());
+      // TODO(gsathya): What should we do here?
+      if (!DeclarationScope::Analyze(info.get())) return;
       DeclarationScope::AllocateScopeInfos(info.get(), isolate_,
                                            AnalyzeMode::kDebugger);
       RetrieveScopeChain(scope);

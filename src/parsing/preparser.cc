@@ -414,12 +414,16 @@ PreParserStatement PreParser::BuildParameterInitializationBlock(
 }
 
 PreParserExpression PreParser::ExpressionFromIdentifier(
-    const PreParserIdentifier& name, int start_position, InferName infer) {
+    const PreParserIdentifier& name, int start_position, InferName infer,
+    PrivateField is_private) {
   VariableProxy* proxy = nullptr;
   if (track_unresolved_variables_) {
     DCHECK_NOT_NULL(name.string_);
     proxy = scope()->NewUnresolved(factory()->ast_node_factory(), name.string_,
                                    start_position, NORMAL_VARIABLE);
+    if (is_private == PrivateField::kYes) {
+      proxy->set_is_private_field();
+    }
   }
   return PreParserExpression::FromIdentifier(name, proxy, zone());
 }
