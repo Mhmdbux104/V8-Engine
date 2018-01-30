@@ -993,11 +993,15 @@ void InstructionSelector::VisitControl(BasicBlock* block) {
       return VisitTailCall(input);
     }
     case BasicBlock::kBranch: {
-      DCHECK_EQ(IrOpcode::kBranch, input->opcode());
       BasicBlock* tbranch = block->SuccessorAt(0);
       BasicBlock* fbranch = block->SuccessorAt(1);
-      if (tbranch == fbranch) return VisitGoto(tbranch);
-      return VisitBranch(input, tbranch, fbranch);
+      if (input->opcode() == IrOpcode::kBranch) {
+        if (tbranch == fbranch) return VisitGoto(tbranch);
+        return VisitBranch(input, tbranch, fbranch);
+      } else if (input->opcode() == IrOpcode::kBranchAndMask) {
+        return VisitBranchAndMask(input, tbranch, fbranch);
+      }
+      UNREACHABLE();
     }
     case BasicBlock::kSwitch: {
       DCHECK_EQ(IrOpcode::kSwitch, input->opcode());
@@ -1128,6 +1132,10 @@ void InstructionSelector::VisitNode(Node* node) {
       return VisitDeoptimizeIf(node);
     case IrOpcode::kDeoptimizeUnless:
       return VisitDeoptimizeUnless(node);
+    case IrOpcode::kDeoptimizeAndMaskIf:
+      return VisitDeoptimizeAndMaskIf(node);
+    case IrOpcode::kDeoptimizeAndMaskUnless:
+      return VisitDeoptimizeAndMaskUnless(node);
     case IrOpcode::kTrapIf:
       return VisitTrapIf(node, static_cast<Runtime::FunctionId>(
                                    OpParameter<int32_t>(node->op())));
@@ -2545,6 +2553,18 @@ Instruction* InstructionSelector::EmitDeoptimize(
     VectorSlotPair const& feedback, Node* frame_state) {
   size_t output_count = output.IsInvalid() ? 0 : 1;
   InstructionOperand inputs[] = {a, b};
+  size_t input_count = arraysize(inputs);
+  return EmitDeoptimize(opcode, output_count, &output, input_count, inputs,
+                        kind, reason, feedback, frame_state);
+}
+
+Instruction* InstructionSelector::EmitDeoptimize(
+    InstructionCode opcode, InstructionOperand output, InstructionOperand a,
+    InstructionOperand b, InstructionOperand c, DeoptimizeKind kind,
+    DeoptimizeReason reason, VectorSlotPair const& feedback,
+    Node* frame_state) {
+  size_t output_count = output.IsInvalid() ? 0 : 1;
+  InstructionOperand inputs[] = {a, b, c};
   size_t input_count = arraysize(inputs);
   return EmitDeoptimize(opcode, output_count, &output, input_count, inputs,
                         kind, reason, feedback, frame_state);

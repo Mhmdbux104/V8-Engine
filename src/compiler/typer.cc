@@ -116,6 +116,7 @@ class Typer::Visitor : public Reducer {
 #define DECLARE_CASE(x) case IrOpcode::k##x:
       DECLARE_CASE(Loop)
       DECLARE_CASE(Branch)
+      DECLARE_CASE(BranchAndMask)
       DECLARE_CASE(IfTrue)
       DECLARE_CASE(IfFalse)
       DECLARE_CASE(IfSuccess)
@@ -126,6 +127,8 @@ class Typer::Visitor : public Reducer {
       DECLARE_CASE(Deoptimize)
       DECLARE_CASE(DeoptimizeIf)
       DECLARE_CASE(DeoptimizeUnless)
+      DECLARE_CASE(DeoptimizeAndMaskIf)
+      DECLARE_CASE(DeoptimizeAndMaskUnless)
       DECLARE_CASE(TrapIf)
       DECLARE_CASE(TrapUnless)
       DECLARE_CASE(Return)
@@ -182,6 +185,7 @@ class Typer::Visitor : public Reducer {
 #define DECLARE_CASE(x) case IrOpcode::k##x:
       DECLARE_CASE(Loop)
       DECLARE_CASE(Branch)
+      DECLARE_CASE(BranchAndMask)
       DECLARE_CASE(IfTrue)
       DECLARE_CASE(IfFalse)
       DECLARE_CASE(IfSuccess)
@@ -192,6 +196,8 @@ class Typer::Visitor : public Reducer {
       DECLARE_CASE(Deoptimize)
       DECLARE_CASE(DeoptimizeIf)
       DECLARE_CASE(DeoptimizeUnless)
+      DECLARE_CASE(DeoptimizeAndMaskIf)
+      DECLARE_CASE(DeoptimizeAndMaskUnless)
       DECLARE_CASE(TrapIf)
       DECLARE_CASE(TrapUnless)
       DECLARE_CASE(Return)

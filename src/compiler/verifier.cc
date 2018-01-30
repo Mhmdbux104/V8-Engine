@@ -250,6 +250,17 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
         }
       }
       break;
+    case IrOpcode::kBranchAndMask: {
+      // Branch uses are IfTrue and IfFalse.
+      int count_true = 0, count_false = 0;
+      for (const Node* use : node->uses()) {
+        if (use->opcode() == IrOpcode::kIfTrue) ++count_true;
+        if (use->opcode() == IrOpcode::kIfFalse) ++count_false;
+      }
+      CHECK_EQ(1, count_true);
+      CHECK_EQ(1, count_false);
+      break;
+    }
     case IrOpcode::kBranch: {
       // Branch uses are IfTrue and IfFalse.
       int count_true = 0, count_false = 0;
@@ -268,12 +279,14 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     }
     case IrOpcode::kIfTrue:
-    case IrOpcode::kIfFalse:
-      CHECK_EQ(IrOpcode::kBranch,
-               NodeProperties::GetControlInput(node, 0)->opcode());
+    case IrOpcode::kIfFalse: {
+      Node* control = NodeProperties::GetControlInput(node, 0);
+      CHECK(control->opcode() == IrOpcode::kBranch ||
+            control->opcode() == IrOpcode::kBranchAndMask);
       // Type is empty.
       CheckNotTyped(node);
       break;
+    }
     case IrOpcode::kIfSuccess: {
       // IfSuccess and IfException continuation only on throwing nodes.
       Node* input = NodeProperties::GetControlInput(node, 0);
@@ -353,6 +366,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     case IrOpcode::kDeoptimizeIf:
     case IrOpcode::kDeoptimizeUnless:
+    case IrOpcode::kDeoptimizeAndMaskIf:
+    case IrOpcode::kDeoptimizeAndMaskUnless:
       // Type is empty.
       CheckNotTyped(node);
       break;
