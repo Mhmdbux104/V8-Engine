@@ -37,7 +37,7 @@ ANDROID_V8 ?= /data/local/tmp/v8
 $(warning Make (gyp) is deprecated. Please use GN instead.)
 $(warning See https://github.com/v8/v8/wiki/Building-with-GN)
 $(warning Or contact yangguo@chromium.org.)
-$(error Expect the Makefile to be removed soon)
+#$(error Expect the Makefile to be removed soon)
 
 include tools/Makefile.tags
 

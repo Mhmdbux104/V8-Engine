@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+from detect_v8_host_arch import DetectHostArch
 
 
 BINUTILS_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -48,7 +49,7 @@ def GetArch():
       return 'x64'
     return arch
 
-  return subprocess.check_output(['python', DETECT_HOST_ARCH]).strip()
+  return DetectHostArch()
 
 
 def FetchAndExtract(arch):
