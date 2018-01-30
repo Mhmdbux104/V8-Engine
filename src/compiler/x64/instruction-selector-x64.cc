@@ -411,9 +411,9 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
   Int32BinopMatcher m(node);
   Node* left = m.left().node();
   Node* right = m.right().node();
-  InstructionOperand inputs[6];
+  InstructionOperand inputs[7];
   size_t input_count = 0;
-  InstructionOperand outputs[2];
+  InstructionOperand outputs[3];
   size_t output_count = 0;
 
   // TODO(turbofan): match complex addressing modes.
@@ -454,12 +454,18 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
     }
   }
 
-  if (cont->IsBranch()) {
+  outputs[output_count++] = g.DefineSameAsFirst(node);
+
+  if (cont->IsMasking()) {
+    inputs[input_count++] = g.UseRegister(cont->input_mask());
+    outputs[output_count++] = g.DefineAsRegister(cont->output_mask());
+  }
+
+  if (cont->IsBranch() || cont->IsBranchAndMask()) {
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
   }
 
-  outputs[output_count++] = g.DefineSameAsFirst(node);
   if (cont->IsSet()) {
     outputs[output_count++] = g.DefineAsRegister(cont->result());
   }
@@ -470,7 +476,7 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
   DCHECK_GE(arraysize(outputs), output_count);
 
   opcode = cont->Encode(opcode);
-  if (cont->IsDeoptimize()) {
+  if (cont->IsDeoptimize() || cont->IsDeoptimizeAndMask()) {
     selector->EmitDeoptimize(opcode, output_count, outputs, input_count, inputs,
                              cont->kind(), cont->reason(), cont->feedback(),
                              cont->frame_state());
@@ -1514,24 +1520,31 @@ void VisitCompareWithMemoryOperand(InstructionSelector* selector,
   DCHECK_EQ(IrOpcode::kLoad, left->opcode());
   X64OperandGenerator g(selector);
   size_t input_count = 0;
-  InstructionOperand inputs[6];
+  InstructionOperand inputs[7];
+  size_t output_count = 0;
+  InstructionOperand outputs[1];
   AddressingMode addressing_mode =
       g.GetEffectiveAddressMemoryOperand(left, inputs, &input_count);
   opcode |= AddressingModeField::encode(addressing_mode);
   opcode = cont->Encode(opcode);
   inputs[input_count++] = right;
 
-  if (cont->IsBranch()) {
+  if (cont->IsMasking()) {
+    inputs[input_count++] = g.UseRegister(cont->input_mask());
+    outputs[output_count++] = g.DefineAsRegister(cont->output_mask());
+  }
+
+  if (cont->IsBranch() || cont->IsBranchAndMask()) {
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
-    selector->Emit(opcode, 0, nullptr, input_count, inputs);
-  } else if (cont->IsDeoptimize()) {
-    selector->EmitDeoptimize(opcode, 0, nullptr, input_count, inputs,
+    selector->Emit(opcode, output_count, outputs, input_count, inputs);
+  } else if (cont->IsDeoptimize() || cont->IsDeoptimizeAndMask()) {
+    selector->EmitDeoptimize(opcode, output_count, outputs, input_count, inputs,
                              cont->kind(), cont->reason(), cont->feedback(),
                              cont->frame_state());
   } else if (cont->IsSet()) {
-    InstructionOperand output = g.DefineAsRegister(cont->result());
-    selector->Emit(opcode, 1, &output, input_count, inputs);
+    outputs[output_count++] = g.DefineAsRegister(cont->result());
+    selector->Emit(opcode, output_count, outputs, input_count, inputs);
   } else {
     DCHECK(cont->IsTrap());
     inputs[input_count++] = g.UseImmediate(cont->trap_id());
@@ -1548,6 +1561,15 @@ void VisitCompare(InstructionSelector* selector, InstructionCode opcode,
   if (cont->IsBranch()) {
     selector->Emit(opcode, g.NoOutput(), left, right,
                    g.Label(cont->true_block()), g.Label(cont->false_block()));
+  } else if (cont->IsBranchAndMask()) {
+    selector->Emit(opcode, g.DefineAsRegister(cont->output_mask()), left, right,
+                   g.UseRegister(cont->input_mask()),
+                   g.Label(cont->true_block()), g.Label(cont->false_block()));
+  } else if (cont->IsDeoptimizeAndMask()) {
+    selector->EmitDeoptimize(opcode, g.DefineAsRegister(cont->output_mask()),
+                             left, right, g.UseRegister(cont->input_mask()),
+                             cont->kind(), cont->reason(), cont->feedback(),
+                             cont->frame_state());
   } else if (cont->IsDeoptimize()) {
     selector->EmitDeoptimize(opcode, g.NoOutput(), left, right, cont->kind(),
                              cont->reason(), cont->feedback(),
@@ -1734,9 +1756,21 @@ void VisitWord64Compare(InstructionSelector* selector, Node* node,
       // Compare(Load(js_stack_limit), LoadStackPointer)
       if (!node->op()->HasProperty(Operator::kCommutative)) cont->Commute();
       InstructionCode opcode = cont->Encode(kX64StackCheck);
-      CHECK(cont->IsBranch());
-      selector->Emit(opcode, g.NoOutput(), g.Label(cont->true_block()),
-                     g.Label(cont->false_block()));
+      if (cont->IsBranch()) {
+        selector->Emit(opcode, g.NoOutput(), g.Label(cont->true_block()),
+                       g.Label(cont->false_block()));
+      } else {
+        CHECK(cont->IsBranchAndMask());
+        // Turn stack check branch-and-mask into plain branch.
+        // TODO(jarin) Make sure stack checks are not marked as safety branches.
+        FlagsContinuation nomask_cont(cont->condition(), cont->true_block(),
+                                      cont->false_block());
+        InstructionCode nomask_opcode = nomask_cont.Encode(kX64StackCheck);
+        selector->MarkAsUsed(cont->input_mask());
+        selector->SetRename(cont->output_mask(), cont->input_mask());
+        selector->Emit(nomask_opcode, g.NoOutput(), g.Label(cont->true_block()),
+                       g.Label(cont->false_block()));
+      }
       return;
     }
   }
@@ -1927,6 +1961,13 @@ void InstructionSelector::VisitBranch(Node* branch, BasicBlock* tbranch,
   VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
 }
 
+void InstructionSelector::VisitBranchAndMask(Node* branch, BasicBlock* tbranch,
+                                             BasicBlock* fbranch) {
+  FlagsContinuation cont = FlagsContinuation::ForBranchAndMask(
+      kNotEqual, tbranch, fbranch, branch->InputAt(1), branch);
+  VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
+}
+
 void InstructionSelector::VisitDeoptimizeIf(Node* node) {
   DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
   FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
@@ -1938,6 +1979,22 @@ void InstructionSelector::VisitDeoptimizeUnless(Node* node) {
   DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
   FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
       kEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1));
+  VisitWordCompareZero(this, node, node->InputAt(0), &cont);
+}
+
+void InstructionSelector::VisitDeoptimizeAndMaskIf(Node* node) {
+  DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
+  FlagsContinuation cont = FlagsContinuation::ForDeoptimizeAndMask(
+      kNotEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1), node,
+      node->InputAt(2));
+  VisitWordCompareZero(this, node, node->InputAt(0), &cont);
+}
+
+void InstructionSelector::VisitDeoptimizeAndMaskUnless(Node* node) {
+  DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
+  FlagsContinuation cont = FlagsContinuation::ForDeoptimizeAndMask(
+      kEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1), node,
+      node->InputAt(2));
   VisitWordCompareZero(this, node, node->InputAt(0), &cont);
 }
 

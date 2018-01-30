@@ -17,6 +17,7 @@
 #include "src/compiler.h"
 #include "src/compiler/basic-block-instrumentor.h"
 #include "src/compiler/branch-elimination.h"
+#include "src/compiler/branch-load-masking.h"
 #include "src/compiler/bytecode-graph-builder.h"
 #include "src/compiler/checkpoint-elimination.h"
 #include "src/compiler/code-generator.h"
@@ -1455,6 +1456,16 @@ struct MemoryOptimizationPhase {
   }
 };
 
+struct BranchLoadMaskingPhase {
+  static const char* phase_name() { return "branch load masking"; }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    BranchLoadMasking masking(data->jsgraph(), data->schedule(), temp_zone,
+                              data->source_positions());
+    masking.Run();
+  }
+};
+
 struct LateOptimizationPhase {
   static const char* phase_name() { return "late optimization"; }
 
@@ -1944,6 +1955,11 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   data->source_positions()->RemoveDecorator();
 
   ComputeScheduledGraph();
+
+  if (FLAG_branch_load_masking) {
+    Run<BranchLoadMaskingPhase>();
+    RunPrintAndVerify("Loads masked", true);
+  }
 
   return SelectInstructions(linkage);
 }

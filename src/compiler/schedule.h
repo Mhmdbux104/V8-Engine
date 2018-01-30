@@ -108,6 +108,7 @@ class V8_EXPORT_PRIVATE BasicBlock final
   reverse_iterator rend() { return nodes_.rend(); }
 
   void AddNode(Node* node);
+  void InsertNode(size_t position, Node* node);
   template <class InputIterator>
   void InsertNodes(iterator insertion_point, InputIterator insertion_start,
                    InputIterator insertion_end) {
@@ -252,6 +253,10 @@ class V8_EXPORT_PRIVATE Schedule final : public NON_EXPORTED_BASE(ZoneObject) {
   // BasicBlock mutation: insert a switch into the end of {block}.
   void InsertSwitch(BasicBlock* block, BasicBlock* end, Node* sw,
                     BasicBlock** succ_blocks, size_t succ_count);
+
+  // BasicBlock mutation: insert a node at a given position in the block.
+  // Note that all the nodes below will be moved.
+  void InsertNode(BasicBlock* block, size_t position, Node* node);
 
   // Exposed publicly for testing only.
   void AddSuccessorForTesting(BasicBlock* block, BasicBlock* succ) {

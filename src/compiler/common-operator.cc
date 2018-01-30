@@ -79,6 +79,8 @@ std::ostream& operator<<(std::ostream& os, DeoptimizeParameters p) {
 
 DeoptimizeParameters const& DeoptimizeParametersOf(Operator const* const op) {
   DCHECK(op->opcode() == IrOpcode::kDeoptimize ||
+         op->opcode() == IrOpcode::kDeoptimizeAndMaskIf ||
+         op->opcode() == IrOpcode::kDeoptimizeAndMaskUnless ||
          op->opcode() == IrOpcode::kDeoptimizeIf ||
          op->opcode() == IrOpcode::kDeoptimizeUnless);
   return OpParameter<DeoptimizeParameters>(op);
@@ -571,6 +573,19 @@ struct CommonOperatorGlobalCache final {
   CACHED_BRANCH_LIST(CACHED_BRANCH)
 #undef CACHED_BRANCH
 
+  template <BranchHint kBranchHint>
+  struct BranchAndMaskOperator final : public Operator1<BranchHint> {
+    BranchAndMaskOperator()
+        : Operator1<BranchHint>(                             // --
+              IrOpcode::kBranchAndMask, Operator::kKontrol,  // opcode
+              "BranchAndMask",                               // name
+              2, 0, 1, 1, 0, 2,                              // counts
+              kBranchHint) {}                                // parameter
+  };
+  BranchAndMaskOperator<BranchHint::kNone> kBranchAndMaskNoneOperator;
+  BranchAndMaskOperator<BranchHint::kTrue> kBranchAndMaskTrueOperator;
+  BranchAndMaskOperator<BranchHint::kFalse> kBranchAndMaskFalseOperator;
+
   template <int kEffectInputCount>
   struct EffectPhiOperator final : public Operator {
     EffectPhiOperator()
@@ -650,9 +665,23 @@ struct CommonOperatorGlobalCache final {
               2, 1, 1, 0, 1, 1,                          // counts
               DeoptimizeParameters(kKind, kReason, VectorSlotPair())) {}
   };
+  template <DeoptimizeKind kKind, DeoptimizeReason kReason>
+  struct DeoptimizeAndMaskIfOperator final
+      : public Operator1<DeoptimizeParameters> {
+    DeoptimizeAndMaskIfOperator()
+        : Operator1<DeoptimizeParameters>(               // --
+              IrOpcode::kDeoptimizeAndMaskIf,            // opcode
+              Operator::kFoldable | Operator::kNoThrow,  // properties
+              "DeoptimizeAndMaskIf",                     // name
+              3, 1, 1, 1, 1, 1,                          // counts
+              DeoptimizeParameters(kKind, kReason, VectorSlotPair())) {}
+  };
 #define CACHED_DEOPTIMIZE_IF(Kind, Reason)                                   \
   DeoptimizeIfOperator<DeoptimizeKind::k##Kind, DeoptimizeReason::k##Reason> \
-      kDeoptimizeIf##Kind##Reason##Operator;
+      kDeoptimizeIf##Kind##Reason##Operator;                                 \
+  DeoptimizeAndMaskIfOperator<DeoptimizeKind::k##Kind,                       \
+                              DeoptimizeReason::k##Reason>                   \
+      kDeoptimizeAndMaskIf##Kind##Reason##Operator;
   CACHED_DEOPTIMIZE_IF_LIST(CACHED_DEOPTIMIZE_IF)
 #undef CACHED_DEOPTIMIZE_IF
 
@@ -667,10 +696,24 @@ struct CommonOperatorGlobalCache final {
               2, 1, 1, 0, 1, 1,                          // counts
               DeoptimizeParameters(kKind, kReason, VectorSlotPair())) {}
   };
-#define CACHED_DEOPTIMIZE_UNLESS(Kind, Reason)          \
-  DeoptimizeUnlessOperator<DeoptimizeKind::k##Kind,     \
-                           DeoptimizeReason::k##Reason> \
-      kDeoptimizeUnless##Kind##Reason##Operator;
+  template <DeoptimizeKind kKind, DeoptimizeReason kReason>
+  struct DeoptimizeAndMaskUnlessOperator final
+      : public Operator1<DeoptimizeParameters> {
+    DeoptimizeAndMaskUnlessOperator()
+        : Operator1<DeoptimizeParameters>(               // --
+              IrOpcode::kDeoptimizeAndMaskUnless,        // opcode
+              Operator::kFoldable | Operator::kNoThrow,  // properties
+              "DeoptimizeAndMaskUnless",                 // name
+              3, 1, 1, 1, 1, 1,                          // counts
+              DeoptimizeParameters(kKind, kReason, VectorSlotPair())) {}
+  };
+#define CACHED_DEOPTIMIZE_UNLESS(Kind, Reason)                 \
+  DeoptimizeUnlessOperator<DeoptimizeKind::k##Kind,            \
+                           DeoptimizeReason::k##Reason>        \
+      kDeoptimizeUnless##Kind##Reason##Operator;               \
+  DeoptimizeAndMaskUnlessOperator<DeoptimizeKind::k##Kind,     \
+                                  DeoptimizeReason::k##Reason> \
+      kDeoptimizeAndMaskUnless##Kind##Reason##Operator;
   CACHED_DEOPTIMIZE_UNLESS_LIST(CACHED_DEOPTIMIZE_UNLESS)
 #undef CACHED_DEOPTIMIZE_UNLESS
 
@@ -841,6 +884,18 @@ const Operator* CommonOperatorBuilder::Branch(BranchHint hint,
   UNREACHABLE();
 }
 
+const Operator* CommonOperatorBuilder::BranchAndMask(BranchHint hint) {
+  switch (hint) {
+    case BranchHint::kNone:
+      return &cache_.kBranchAndMaskNoneOperator;
+    case BranchHint::kTrue:
+      return &cache_.kBranchAndMaskTrueOperator;
+    case BranchHint::kFalse:
+      return &cache_.kBranchAndMaskFalseOperator;
+  }
+  UNREACHABLE();
+}
+
 const Operator* CommonOperatorBuilder::Deoptimize(
     DeoptimizeKind kind, DeoptimizeReason reason,
     VectorSlotPair const& feedback) {
@@ -899,6 +954,44 @@ const Operator* CommonOperatorBuilder::DeoptimizeUnless(
       "DeoptimizeUnless",                               // name
       2, 1, 1, 0, 1, 1,                                 // counts
       parameter);                                       // parameter
+}
+
+const Operator* CommonOperatorBuilder::DeoptimizeAndMaskIf(
+    DeoptimizeParameters const& parameters) {
+#define CACHED_DEOPTIMIZE_AND_MASK_IF(Kind, Reason)              \
+  if (parameters.kind() == DeoptimizeKind::k##Kind &&            \
+      parameters.reason() == DeoptimizeReason::k##Reason &&      \
+      !parameters.feedback().IsValid()) {                        \
+    return &cache_.kDeoptimizeAndMaskIf##Kind##Reason##Operator; \
+  }
+  CACHED_DEOPTIMIZE_IF_LIST(CACHED_DEOPTIMIZE_AND_MASK_IF)
+#undef CACHED_DEOPTIMIZE_AND_MASK_IF
+  // Uncached
+  return new (zone()) Operator1<DeoptimizeParameters>(  // --
+      IrOpcode::kDeoptimizeAndMaskIf,                   // opcode
+      Operator::kFoldable | Operator::kNoThrow,         // properties
+      "DeoptimizeAndMaskIf",                            // name
+      3, 1, 1, 1, 1, 1,                                 // counts
+      parameters);                                      // parameter
+}
+
+const Operator* CommonOperatorBuilder::DeoptimizeAndMaskUnless(
+    DeoptimizeParameters const& parameters) {
+#define CACHED_DEOPTIMIZE_AND_MASK_UNLESS(Kind, Reason)              \
+  if (parameters.kind() == DeoptimizeKind::k##Kind &&                \
+      parameters.reason() == DeoptimizeReason::k##Reason &&          \
+      !parameters.feedback().IsValid()) {                            \
+    return &cache_.kDeoptimizeAndMaskUnless##Kind##Reason##Operator; \
+  }
+  CACHED_DEOPTIMIZE_UNLESS_LIST(CACHED_DEOPTIMIZE_AND_MASK_UNLESS)
+#undef CACHED_DEOPTIMIZE_AND_MASK_UNLESS
+  // Uncached
+  return new (zone()) Operator1<DeoptimizeParameters>(  // --
+      IrOpcode::kDeoptimizeAndMaskUnless,               // opcode
+      Operator::kFoldable | Operator::kNoThrow,         // properties
+      "DeoptimizeAndMaskUnless",                        // name
+      3, 1, 1, 1, 1, 1,                                 // counts
+      parameters);                                      // parameter
 }
 
 const Operator* CommonOperatorBuilder::TrapIf(int32_t trap_id) {

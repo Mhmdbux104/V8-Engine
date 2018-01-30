@@ -10,29 +10,32 @@
 #include "src/globals.h"
 
 // Opcodes for control operators.
-#define CONTROL_OP_LIST(V) \
-  V(Start)                 \
-  V(Loop)                  \
-  V(Branch)                \
-  V(Switch)                \
-  V(IfTrue)                \
-  V(IfFalse)               \
-  V(IfSuccess)             \
-  V(IfException)           \
-  V(IfValue)               \
-  V(IfDefault)             \
-  V(Merge)                 \
-  V(Deoptimize)            \
-  V(DeoptimizeIf)          \
-  V(DeoptimizeUnless)      \
-  V(TrapIf)                \
-  V(TrapUnless)            \
-  V(Return)                \
-  V(TailCall)              \
-  V(Terminate)             \
-  V(OsrNormalEntry)        \
-  V(OsrLoopEntry)          \
-  V(Throw)                 \
+#define CONTROL_OP_LIST(V)   \
+  V(Start)                   \
+  V(Loop)                    \
+  V(Branch)                  \
+  V(BranchAndMask)           \
+  V(Switch)                  \
+  V(IfTrue)                  \
+  V(IfFalse)                 \
+  V(IfSuccess)               \
+  V(IfException)             \
+  V(IfValue)                 \
+  V(IfDefault)               \
+  V(Merge)                   \
+  V(Deoptimize)              \
+  V(DeoptimizeIf)            \
+  V(DeoptimizeUnless)        \
+  V(DeoptimizeAndMaskIf)     \
+  V(DeoptimizeAndMaskUnless) \
+  V(TrapIf)                  \
+  V(TrapUnless)              \
+  V(Return)                  \
+  V(TailCall)                \
+  V(Terminate)               \
+  V(OsrNormalEntry)          \
+  V(OsrLoopEntry)            \
+  V(Throw)                   \
   V(End)
 
 // Opcodes for constant operators.

@@ -376,6 +376,7 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
   const Operator* End(size_t control_input_count);
   const Operator* Branch(BranchHint = BranchHint::kNone,
                          BranchKind kind = BranchKind::kSafetyCheck);
+  const Operator* BranchAndMask(BranchHint = BranchHint::kNone);
   const Operator* IfTrue();
   const Operator* IfFalse();
   const Operator* IfSuccess();
@@ -390,6 +391,8 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
                                VectorSlotPair const& feedback);
   const Operator* DeoptimizeUnless(DeoptimizeKind kind, DeoptimizeReason reason,
                                    VectorSlotPair const& feedback);
+  const Operator* DeoptimizeAndMaskIf(DeoptimizeParameters const&);
+  const Operator* DeoptimizeAndMaskUnless(DeoptimizeParameters const&);
   const Operator* TrapIf(int32_t trap_id);
   const Operator* TrapUnless(int32_t trap_id);
   const Operator* Return(int value_input_count = 1);

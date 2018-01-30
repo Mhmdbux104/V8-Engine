@@ -2853,6 +2853,30 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
   __ bind(&done);
 }
 
+void CodeGenerator::AssembleBranchMasking(FlagsCondition condition,
+                                          Instruction* instr,
+                                          InstructionOperand* input,
+                                          InstructionOperand* output) {
+  X64OperandConverter i(this, instr);
+  Register input_reg = i.ToRegister(input);
+  Register output_reg = i.ToRegister(output);
+  // Skip the float comparison masking.
+  if (condition == kUnorderedEqual || condition == kUnorderedNotEqual) {
+    if (input_reg != output_reg) {
+      __ movq(output_reg, input_reg);
+    }
+    return;
+  }
+  if (input_reg == output_reg) {
+    condition = NegateFlagsCondition(condition);
+    __ movl(kScratchRegister, Immediate(0));
+    __ cmovq(FlagsConditionToCondition(condition), output_reg,
+             kScratchRegister);
+  } else {
+    __ movl(output_reg, Immediate(0));
+    __ cmovq(FlagsConditionToCondition(condition), output_reg, input_reg);
+  }
+}
 
 void CodeGenerator::AssembleArchLookupSwitch(Instruction* instr) {
   X64OperandConverter i(this, instr);
