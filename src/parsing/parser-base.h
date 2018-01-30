@@ -3717,10 +3717,10 @@ ParserBase<Impl>::ParseMemberExpressionContinuation(ExpressionT expression,
         ExpressionT key;
         IdentifierT name;
         if (allow_harmony_private_fields() && peek() == Token::PRIVATE_NAME) {
-          // TODO(gsathya): Validate that we are in a class body.
           Consume(Token::PRIVATE_NAME);
           name = impl()->GetSymbol();
-          key = impl()->ExpressionFromIdentifier(name, pos, InferName::kNo);
+          key = impl()->ExpressionFromIdentifier(name, pos, InferName::kNo,
+                                                 PrivateField::kTrue);
         } else {
           name = ParseIdentifierName(CHECK_OK);
           key = factory()->NewStringLiteral(name, pos);

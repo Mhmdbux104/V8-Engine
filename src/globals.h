@@ -1082,6 +1082,8 @@ enum MinusZeroMode {
 
 enum Signedness { kSigned, kUnsigned };
 
+enum class PrivateField { kTrue = 0, kFalse = 1 };
+
 enum FunctionKind : uint16_t {
   kNormalFunction = 0,
   kArrowFunction = 1 << 0,
