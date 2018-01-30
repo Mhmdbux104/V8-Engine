@@ -3064,16 +3064,21 @@ class Serializer : public ValueSerializer::Delegate {
     DCHECK(!data_);
     data_.reset(new SerializationData);
     if (!PrepareTransfer(context, transfer).To(&ok)) {
+      data_->externalized_contents_.clear();
+      data_.reset();
       return Nothing<bool>();
     }
     serializer_.WriteHeader();
 
     if (!serializer_.WriteValue(context, value).To(&ok)) {
+      data_->externalized_contents_.clear();
       data_.reset();
       return Nothing<bool>();
     }
 
     if (!FinalizeTransfer().To(&ok)) {
+      data_->externalized_contents_.clear();
+      data_.reset();
       return Nothing<bool>();
     }
 
