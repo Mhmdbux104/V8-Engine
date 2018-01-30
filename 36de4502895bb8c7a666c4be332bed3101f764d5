@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "448a2dfd_6ee20981",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-01-30T10:23:08Z",
+      "side": 1,
+      "message": "You could define constants for these, then you don\u0027t need the comments.",
+      "range": {
+        "startLine": 433,
+        "startChar": 37,
+        "endLine": 433,
+        "endChar": 42
+      },
+      "revId": "36de4502895bb8c7a666c4be332bed3101f764d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
