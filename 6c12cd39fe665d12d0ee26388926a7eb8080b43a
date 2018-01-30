@@ -88,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "b3bf3f74_93b48d6a",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-30T19:25:00Z",
+      "side": 1,
+      "message": "Please also explain this return value.",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27250b1d_070513ee",
         "filename": "src/globals.h",
         "patchSetId": 3
@@ -99,6 +116,41 @@
       "writtenOn": "2018-01-30T10:02:26Z",
       "side": 1,
       "message": "I\u0027d prefer not to have this. If you really want to keep it, then please use a better name, e.g. FieldAccess { kPrivate, kPublic }.",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205b6296_b5182f53",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-30T19:25:00Z",
+      "side": 1,
+      "message": "I\u0027m on the side of saying this isn\u0027t needed.",
+      "parentUuid": "27250b1d_070513ee",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ca7fe8_53033c47",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-30T19:25:00Z",
+      "side": 1,
+      "message": "Does ExpressionFromIdentifier() even need to know about this? Couldn\u0027t you just call set_is_private_field() in the one caller, in ParserBase? That\u0027d also let you remove the argument from set_is_private_field().",
       "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
