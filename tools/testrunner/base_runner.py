@@ -20,6 +20,7 @@ sys.path.insert(
 from testrunner.local import testsuite
 from testrunner.local import utils
 from testrunner.test_config import TestConfig
+from testrunner.testproc.rerun import RerunProc
 from testrunner.testproc.shard import ShardProc
 from testrunner.testproc.timeout import TimeoutProc
 
@@ -258,6 +259,8 @@ class BaseTestRunner(object):
                       default=1, type="int")
     parser.add_option("--total-timeout-sec", default=0, type="int",
                       help="How long should fuzzer run")
+    parser.add_option("--random-seed", default=0, type=int,
+                      help="Default seed for initializing random generator")
 
     # TODO(machenbach): Temporary options for rolling out new test runner
     # features.
@@ -563,3 +566,9 @@ class BaseTestRunner(object):
     if not options.total_timeout_sec:
       return None
     return TimeoutProc(options.total_timeout_sec)
+
+  def _create_rerun_proc(self, options):
+    if not options.rerun_failures_count:
+      return None
+    return RerunProc(options.rerun_failures_count,
+                     options.rerun_failures_max)

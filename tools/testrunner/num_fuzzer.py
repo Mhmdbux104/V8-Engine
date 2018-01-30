@@ -24,7 +24,6 @@ from testrunner.testproc.execution import ExecutionProc
 from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
 from testrunner.testproc.loader import LoadProc
 from testrunner.testproc.progress import ResultsTracker, TestsCounter
-from testrunner.testproc.rerun import RerunProc
 from testrunner.utils import random_utils
 
 
@@ -61,8 +60,6 @@ class NumFuzzer(base_runner.BaseTestRunner):
                       default="mono")
     parser.add_option("-t", "--timeout", help="Timeout in seconds",
                       default= -1, type="int")
-    parser.add_option("--random-seed", default=0, type=int,
-                      help="Default seed for initializing random generator")
     parser.add_option("--fuzzer-random-seed", default=0,
                       help="Default seed for initializing fuzzer random "
                       "generator")
@@ -327,11 +324,6 @@ class NumFuzzer(base_runner.BaseTestRunner):
     add('deopt', options.stress_deopt, options.stress_deopt_min)
     return fuzzers
 
-  def _create_rerun_proc(self, options):
-    if not options.rerun_failures_count:
-      return None
-    return RerunProc(options.rerun_failures_count,
-                     options.rerun_failures_max)
 
 if __name__ == '__main__':
   sys.exit(NumFuzzer().execute())
