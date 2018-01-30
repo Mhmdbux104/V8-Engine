@@ -105,6 +105,24 @@
       "revId": "cd34270e32ca2a84fe0bb81c7040ef7c88fc61ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1604d62_6b725b5b",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-30T17:23:44Z",
+      "side": 1,
+      "message": "Probably better to be closer to std::pair, since this is called RegisterPair. Otherwise it\u0027s just different without the column alignment :)",
+      "parentUuid": "0dbbb7e4_7f2958d6",
+      "revId": "cd34270e32ca2a84fe0bb81c7040ef7c88fc61ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
