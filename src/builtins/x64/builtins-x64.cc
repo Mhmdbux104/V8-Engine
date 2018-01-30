@@ -1009,10 +1009,10 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ movzxbp(kInterpreterTargetBytecodeRegister,
              Operand(kInterpreterBytecodeArrayRegister,
                      kInterpreterBytecodeOffsetRegister, times_1, 0));
-  __ movp(rbx,
+  __ movp(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister,
                   kInterpreterTargetBytecodeRegister, times_pointer_size, 0));
-  __ call(rbx);
+  __ call(kJavaScriptCallCodeStartRegister);
   masm->isolate()->heap()->SetInterpreterEntryReturnPCOffset(masm->pc_offset());
 
   // Any returns to the entry trampoline are either due to the return bytecode
@@ -1242,10 +1242,10 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ movzxbp(kInterpreterTargetBytecodeRegister,
              Operand(kInterpreterBytecodeArrayRegister,
                      kInterpreterBytecodeOffsetRegister, times_1, 0));
-  __ movp(rbx,
+  __ movp(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister,
                   kInterpreterTargetBytecodeRegister, times_pointer_size, 0));
-  __ jmp(rbx);
+  __ jmp(kJavaScriptCallCodeStartRegister);
 }
 
 void Builtins::Generate_InterpreterEnterBytecodeAdvance(MacroAssembler* masm) {
