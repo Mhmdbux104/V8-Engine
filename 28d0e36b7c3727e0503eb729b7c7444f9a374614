@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "f43bf519_d31d694f",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-30T13:05:50Z",
+      "side": 1,
+      "message": "For consistency we should rename var_descriptor_index to var_descriptor_number (see DescriptorArrayGetKey parameter names).",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b8e678_9020dab8",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-30T13:05:50Z",
+      "side": 1,
+      "message": "This should actually just be:\n\n  Node* descriptor_name_index \u003d\n     DescriptorArrayToKeyIndex(descriptor_number);\n\nLoadPropertyFromFastObject takes {name_index} as parameter which points to the key of an entry-triplet in the DescriptorArray (see descriptor-array.h).\nThis just happens to be okay because DescriptorArray::kEntryValueIndex \u003d\u003d DescriptorArray::kFirstIndex.",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6ce523_537e3b8e",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-01-30T13:05:50Z",
+      "side": 1,
+      "message": "maybe also add another enumerable property afterwards:\n\n  O.c \u003d 6;",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "125e1980_c1c2401d",
         "filename": "test/mjsunit/es8/object-entries.js",
         "patchSetId": 4
