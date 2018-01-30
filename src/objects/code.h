@@ -18,6 +18,23 @@ class ByteArray;
 class BytecodeArray;
 class CodeDataContainer;
 
+// Wraps an mmap'ed off-heap instruction stream. This class will likely become
+// unneeded once --stress-off-heap-code is removed.
+class InstructionStream final {
+ public:
+  explicit InstructionStream(Code* code);
+  ~InstructionStream();
+
+  size_t byte_length() const { return byte_length_; }
+  uint8_t* bytes() const { return bytes_; }
+
+ private:
+  size_t byte_length_;
+  uint8_t* bytes_;
+
+  DISALLOW_COPY_AND_ASSIGN(InstructionStream)
+};
+
 // HandlerTable is a fixed array containing entries for exception handlers in
 // the code object it is associated with. The tables comes in two flavors:
 // 1) Based on ranges: Used for unoptimized code. Contains one entry per
