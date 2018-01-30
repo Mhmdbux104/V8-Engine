@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07e6ebc2_f1517816",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0cd8ca_3b4f656b",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee423b15_b93fa1ff",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61164882_58284267",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee423b15_b93fa1ff",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "940241af_7dcb158d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "I think it\u0027s fine for now",
+      "parentUuid": "a4ab028c_a02d125b",
+      "range": {
+        "startLine": 1821,
+        "startChar": 33,
+        "endLine": 1821,
+        "endChar": 48
+      },
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6454aef_cb28fec5",
         "filename": "src/ast/scopes.h",
         "patchSetId": 3
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "c9bd600d_98ae6513",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6454aef_cb28fec5",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3bf3f74_93b48d6a",
         "filename": "src/ast/scopes.h",
         "patchSetId": 3
@@ -102,6 +192,24 @@
       "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0c31fc_2cb9deca",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3bf3f74_93b48d6a",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "9c2b3b94_4e205b49",
+        "filename": "src/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "205b6296_b5182f53",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6ca7fe8_53033c47",
         "filename": "src/parsing/parser.h",
         "patchSetId": 3
@@ -175,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "72041005_66f74c12",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0aea75d_0c225d15",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfbe88e_6c4a1303",
         "filename": "src/parsing/parser.h",
         "patchSetId": 3
@@ -189,6 +333,24 @@
       "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d4198c_fe6742b5",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-01-30T20:49:57Z",
+      "side": 1,
+      "message": "I dont think that DCHECK helps and I don\u0027t really want to check the first character as I already have the data.",
+      "parentUuid": "5bfbe88e_6c4a1303",
+      "revId": "6c12cd39fe665d12d0ee26388926a7eb8080b43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
