@@ -116,6 +116,7 @@ class Typer::Visitor : public Reducer {
 #define DECLARE_CASE(x) case IrOpcode::k##x:
       DECLARE_CASE(Loop)
       DECLARE_CASE(Branch)
+      DECLARE_CASE(BranchAndMask)
       DECLARE_CASE(IfTrue)
       DECLARE_CASE(IfFalse)
       DECLARE_CASE(IfSuccess)
@@ -182,6 +183,7 @@ class Typer::Visitor : public Reducer {
 #define DECLARE_CASE(x) case IrOpcode::k##x:
       DECLARE_CASE(Loop)
       DECLARE_CASE(Branch)
+      DECLARE_CASE(BranchAndMask)
       DECLARE_CASE(IfTrue)
       DECLARE_CASE(IfFalse)
       DECLARE_CASE(IfSuccess)

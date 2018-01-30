@@ -691,6 +691,8 @@
         'compiler/basic-block-instrumentor.h',
         'compiler/branch-elimination.cc',
         'compiler/branch-elimination.h',
+        'compiler/branch-load-masking.cc',
+        'compiler/branch-load-masking.h',
         'compiler/bytecode-analysis.cc',
         'compiler/bytecode-analysis.h',
         'compiler/bytecode-graph-builder.cc',

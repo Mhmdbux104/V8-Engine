@@ -993,11 +993,15 @@ void InstructionSelector::VisitControl(BasicBlock* block) {
       return VisitTailCall(input);
     }
     case BasicBlock::kBranch: {
-      DCHECK_EQ(IrOpcode::kBranch, input->opcode());
       BasicBlock* tbranch = block->SuccessorAt(0);
       BasicBlock* fbranch = block->SuccessorAt(1);
-      if (tbranch == fbranch) return VisitGoto(tbranch);
-      return VisitBranch(input, tbranch, fbranch);
+      if (input->opcode() == IrOpcode::kBranch) {
+        if (tbranch == fbranch) return VisitGoto(tbranch);
+        return VisitBranch(input, tbranch, fbranch);
+      } else if (input->opcode() == IrOpcode::kBranchAndMask) {
+        return VisitBranchAndMask(input, tbranch, fbranch);
+      }
+      UNREACHABLE();
     }
     case BasicBlock::kSwitch: {
       DCHECK_EQ(IrOpcode::kSwitch, input->opcode());

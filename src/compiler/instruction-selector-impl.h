@@ -363,6 +363,14 @@ class FlagsContinuation final {
     DCHECK_NOT_NULL(false_block);
   }
 
+  static FlagsContinuation ForBranchAndMask(FlagsCondition condition,
+                                            BasicBlock* true_block,
+                                            BasicBlock* false_block,
+                                            Node* mask_in, Node* mask_out) {
+    return FlagsContinuation(condition, true_block, false_block, mask_in,
+                             mask_out);
+  }
+
   // Creates a new flags continuation for an eager deoptimization exit.
   static FlagsContinuation ForDeoptimize(FlagsCondition condition,
                                          DeoptimizeKind kind,
@@ -385,7 +393,11 @@ class FlagsContinuation final {
 
   bool IsNone() const { return mode_ == kFlags_none; }
   bool IsBranch() const { return mode_ == kFlags_branch; }
+  bool IsBranchAndMask() const { return mode_ == kFlags_branch_and_mask; }
   bool IsDeoptimize() const { return mode_ == kFlags_deoptimize; }
+  bool IsDeoptimizeAndMask() const {
+    return mode_ == kFlags_deoptimize_and_mask;
+  }
   bool IsSet() const { return mode_ == kFlags_set; }
   bool IsTrap() const { return mode_ == kFlags_trap; }
   FlagsCondition condition() const {
@@ -417,12 +429,20 @@ class FlagsContinuation final {
     return trap_id_;
   }
   BasicBlock* true_block() const {
-    DCHECK(IsBranch());
+    DCHECK(IsBranch() || IsBranchAndMask());
     return true_block_;
   }
   BasicBlock* false_block() const {
-    DCHECK(IsBranch());
+    DCHECK(IsBranch() || IsBranchAndMask());
     return false_block_;
+  }
+  Node* input_mask() const {
+    DCHECK(IsBranchAndMask() || IsDeoptimizeAndMask());
+    return input_mask_;
+  }
+  Node* output_mask() const {
+    DCHECK(IsBranchAndMask() || IsDeoptimizeAndMask());
+    return output_mask_;
   }
 
   void Negate() {
@@ -473,6 +493,17 @@ class FlagsContinuation final {
   }
 
  private:
+  FlagsContinuation(FlagsCondition condition, BasicBlock* true_block,
+                    BasicBlock* false_block, Node* mask_in, Node* mask_out)
+      : mode_(kFlags_branch_and_mask),
+        condition_(condition),
+        true_block_(true_block),
+        false_block_(false_block),
+        input_mask_(mask_in),
+        output_mask_(mask_out) {
+    DCHECK_NOT_NULL(true_block);
+    DCHECK_NOT_NULL(false_block);
+  }
   FlagsContinuation(FlagsCondition condition, DeoptimizeKind kind,
                     DeoptimizeReason reason, VectorSlotPair const& feedback,
                     Node* frame_state)
@@ -507,9 +538,13 @@ class FlagsContinuation final {
   VectorSlotPair feedback_;      // Only valid if mode_ == kFlags_deoptimize
   Node* frame_state_or_result_;  // Only valid if mode_ == kFlags_deoptimize
                                  // or mode_ == kFlags_set.
-  BasicBlock* true_block_;       // Only valid if mode_ == kFlags_branch.
-  BasicBlock* false_block_;      // Only valid if mode_ == kFlags_branch.
+  BasicBlock* true_block_;       // Only valid if mode_ == kFlags_branch*.
+  BasicBlock* false_block_;      // Only valid if mode_ == kFlags_branch*.
   Runtime::FunctionId trap_id_;  // Only valid if mode_ == kFlags_trap.
+  Node* input_mask_;   // Only valid if mode_ == kFlags_branch_and_mask or mode_
+                       // == kFlags_deoptimize_and_mask
+  Node* output_mask_;  // Only valid if mode_ == kFlags_branch_and_mask or mode_
+                       // == kFlags_deoptimize_and_mask
 };
 
 }  // namespace compiler

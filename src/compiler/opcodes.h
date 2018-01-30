@@ -14,6 +14,7 @@
   V(Start)                 \
   V(Loop)                  \
   V(Branch)                \
+  V(BranchAndMask)         \
   V(Switch)                \
   V(IfTrue)                \
   V(IfFalse)               \

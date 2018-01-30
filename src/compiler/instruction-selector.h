@@ -217,6 +217,12 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   // Check if we can use the roots register to access GC roots.
   bool CanUseRootsRegister() const;
 
+  // Inform the instruction selection that {node} has at least one use and we
+  // will need to generate code for it.
+  void MarkAsUsed(Node* node);
+
+  void SetRename(const Node* node, const Node* rename);
+
   Isolate* isolate() const { return sequence()->isolate(); }
 
  private:
@@ -233,16 +239,11 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
 
   void TryRename(InstructionOperand* op);
   int GetRename(int virtual_register);
-  void SetRename(const Node* node, const Node* rename);
   void UpdateRenames(Instruction* instruction);
   void UpdateRenamesInPhi(PhiInstruction* phi);
 
   // Inform the instruction selection that {node} was just defined.
   void MarkAsDefined(Node* node);
-
-  // Inform the instruction selection that {node} has at least one use and we
-  // will need to generate code for it.
-  void MarkAsUsed(Node* node);
 
   // Sets the effect level of {node}.
   void SetEffectLevel(Node* node, int effect_level);
@@ -345,6 +346,8 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   void VisitTailCall(Node* call);
   void VisitGoto(BasicBlock* target);
   void VisitBranch(Node* input, BasicBlock* tbranch, BasicBlock* fbranch);
+  void VisitBranchAndMask(Node* input, BasicBlock* tbranch,
+                          BasicBlock* fbranch);
   void VisitSwitch(Node* node, const SwitchInfo& sw);
   void VisitDeoptimize(DeoptimizeKind kind, DeoptimizeReason reason,
                        VectorSlotPair const& feedback, Node* value);

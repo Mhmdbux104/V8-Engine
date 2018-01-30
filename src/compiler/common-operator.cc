@@ -547,6 +547,19 @@ struct CommonOperatorGlobalCache final {
   BranchOperator<BranchHint::kTrue> kBranchTrueOperator;
   BranchOperator<BranchHint::kFalse> kBranchFalseOperator;
 
+  template <BranchHint kBranchHint>
+  struct BranchAndMaskOperator final : public Operator1<BranchHint> {
+    BranchAndMaskOperator()
+        : Operator1<BranchHint>(                             // --
+              IrOpcode::kBranchAndMask, Operator::kKontrol,  // opcode
+              "BranchAndMask",                               // name
+              2, 0, 1, 1, 0, 2,                              // counts
+              kBranchHint) {}                                // parameter
+  };
+  BranchAndMaskOperator<BranchHint::kNone> kBranchAndMaskNoneOperator;
+  BranchAndMaskOperator<BranchHint::kTrue> kBranchAndMaskTrueOperator;
+  BranchAndMaskOperator<BranchHint::kFalse> kBranchAndMaskFalseOperator;
+
   template <int kEffectInputCount>
   struct EffectPhiOperator final : public Operator {
     EffectPhiOperator()
@@ -815,6 +828,18 @@ const Operator* CommonOperatorBuilder::Branch(BranchHint hint) {
       return &cache_.kBranchTrueOperator;
     case BranchHint::kFalse:
       return &cache_.kBranchFalseOperator;
+  }
+  UNREACHABLE();
+}
+
+const Operator* CommonOperatorBuilder::BranchAndMask(BranchHint hint) {
+  switch (hint) {
+    case BranchHint::kNone:
+      return &cache_.kBranchAndMaskNoneOperator;
+    case BranchHint::kTrue:
+      return &cache_.kBranchAndMaskTrueOperator;
+    case BranchHint::kFalse:
+      return &cache_.kBranchAndMaskFalseOperator;
   }
   UNREACHABLE();
 }

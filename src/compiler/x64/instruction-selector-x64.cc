@@ -406,9 +406,9 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
   Int32BinopMatcher m(node);
   Node* left = m.left().node();
   Node* right = m.right().node();
-  InstructionOperand inputs[6];
+  InstructionOperand inputs[7];
   size_t input_count = 0;
-  InstructionOperand outputs[2];
+  InstructionOperand outputs[3];
   size_t output_count = 0;
 
   // TODO(turbofan): match complex addressing modes.
@@ -452,6 +452,13 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
   if (cont->IsBranch()) {
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
+  }
+
+  if (cont->IsBranchAndMask()) {
+    inputs[input_count++] = g.UseRegister(cont->input_mask());
+    inputs[input_count++] = g.Label(cont->true_block());
+    inputs[input_count++] = g.Label(cont->false_block());
+    outputs[output_count++] = g.DefineAsRegister(cont->output_mask());
   }
 
   outputs[output_count++] = g.DefineSameAsFirst(node);
@@ -1503,7 +1510,7 @@ void VisitCompareWithMemoryOperand(InstructionSelector* selector,
   DCHECK_EQ(IrOpcode::kLoad, left->opcode());
   X64OperandGenerator g(selector);
   size_t input_count = 0;
-  InstructionOperand inputs[6];
+  InstructionOperand inputs[7];
   AddressingMode addressing_mode =
       g.GetEffectiveAddressMemoryOperand(left, inputs, &input_count);
   opcode |= AddressingModeField::encode(addressing_mode);
@@ -1514,6 +1521,12 @@ void VisitCompareWithMemoryOperand(InstructionSelector* selector,
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
     selector->Emit(opcode, 0, nullptr, input_count, inputs);
+  } else if (cont->IsBranchAndMask()) {
+    inputs[input_count++] = g.UseRegister(cont->input_mask());
+    inputs[input_count++] = g.Label(cont->true_block());
+    inputs[input_count++] = g.Label(cont->false_block());
+    InstructionOperand output = g.DefineAsRegister(cont->output_mask());
+    selector->Emit(opcode, 1, &output, input_count, inputs);
   } else if (cont->IsDeoptimize()) {
     selector->EmitDeoptimize(opcode, 0, nullptr, input_count, inputs,
                              cont->kind(), cont->reason(), cont->feedback(),
@@ -1536,6 +1549,10 @@ void VisitCompare(InstructionSelector* selector, InstructionCode opcode,
   opcode = cont->Encode(opcode);
   if (cont->IsBranch()) {
     selector->Emit(opcode, g.NoOutput(), left, right,
+                   g.Label(cont->true_block()), g.Label(cont->false_block()));
+  } else if (cont->IsBranchAndMask()) {
+    selector->Emit(opcode, g.DefineAsRegister(cont->output_mask()), left, right,
+                   g.UseRegister(cont->input_mask()),
                    g.Label(cont->true_block()), g.Label(cont->false_block()));
   } else if (cont->IsDeoptimize()) {
     selector->EmitDeoptimize(opcode, g.NoOutput(), left, right, cont->kind(),
@@ -1725,6 +1742,16 @@ void VisitWord64Compare(InstructionSelector* selector, Node* node,
       InstructionCode opcode = cont->Encode(kX64StackCheck);
       if (cont->IsBranch()) {
         selector->Emit(opcode, g.NoOutput(), g.Label(cont->true_block()),
+                       g.Label(cont->false_block()));
+      } else if (cont->IsBranchAndMask()) {
+        // Turn stack check branch-and-mask into plain branch.
+        // TODO(jarin) Make sure stack checks are not marked as safety branches.
+        FlagsContinuation nomask_cont(cont->condition(), cont->true_block(),
+                                      cont->false_block());
+        InstructionCode nomask_opcode = nomask_cont.Encode(kX64StackCheck);
+        selector->MarkAsUsed(cont->input_mask());
+        selector->SetRename(cont->output_mask(), cont->input_mask());
+        selector->Emit(nomask_opcode, g.NoOutput(), g.Label(cont->true_block()),
                        g.Label(cont->false_block()));
       } else if (cont->IsDeoptimize()) {
         selector->EmitDeoptimize(opcode, 0, nullptr, 0, nullptr, cont->kind(),
@@ -1923,6 +1950,13 @@ void VisitWordCompareZero(InstructionSelector* selector, Node* user,
 void InstructionSelector::VisitBranch(Node* branch, BasicBlock* tbranch,
                                       BasicBlock* fbranch) {
   FlagsContinuation cont(kNotEqual, tbranch, fbranch);
+  VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
+}
+
+void InstructionSelector::VisitBranchAndMask(Node* branch, BasicBlock* tbranch,
+                                             BasicBlock* fbranch) {
+  FlagsContinuation cont = FlagsContinuation::ForBranchAndMask(
+      kNotEqual, tbranch, fbranch, branch->InputAt(1), branch);
   VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
 }
 

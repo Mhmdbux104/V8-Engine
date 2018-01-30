@@ -426,8 +426,12 @@ std::ostream& operator<<(std::ostream& os, const FlagsMode& fm) {
       return os;
     case kFlags_branch:
       return os << "branch";
+    case kFlags_branch_and_mask:
+      return os << "branch_and_mask";
     case kFlags_deoptimize:
       return os << "deoptimize";
+    case kFlags_deoptimize_and_mask:
+      return os << "deoptimize_and_mask";
     case kFlags_set:
       return os << "set";
     case kFlags_trap:
