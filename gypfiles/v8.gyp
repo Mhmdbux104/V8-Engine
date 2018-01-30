@@ -2061,7 +2061,7 @@
             'sources': [
               '../src/base/platform/platform-openbsd.cc',
               '../src/base/platform/platform-posix.h',
-              '../src/base/platform/platform-posix.cc'
+              '../src/base/platform/platform-posix.cc',
               '../src/base/platform/platform-posix-time.h',
               '../src/base/platform/platform-posix-time.cc',
             ],
