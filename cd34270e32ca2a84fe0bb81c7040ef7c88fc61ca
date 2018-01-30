@@ -69,6 +69,24 @@
       "revId": "cd34270e32ca2a84fe0bb81c7040ef7c88fc61ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa13a9c4_32261093",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-01-30T17:09:35Z",
+      "side": 1,
+      "message": "Let\u0027s go for the longer names, which are also closer to std::pair. Column alignment is low on the list of priorities for code quality :)",
+      "parentUuid": "e25ab373_b0fd4f50",
+      "revId": "cd34270e32ca2a84fe0bb81c7040ef7c88fc61ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
