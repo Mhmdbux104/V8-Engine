@@ -1546,7 +1546,8 @@ class PreParser : public ParserBase<PreParser> {
 
   PreParserExpression ExpressionFromIdentifier(
       const PreParserIdentifier& name, int start_position,
-      InferName infer = InferName::kYes);
+      InferName infer = InferName::kYes,
+      PrivateField is_private = PrivateField::kFalse);
 
   V8_INLINE PreParserExpression ExpressionFromString(int pos) {
     if (scanner()->IsUseStrict()) {
