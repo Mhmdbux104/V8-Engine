@@ -24,6 +24,7 @@ RawMachineAssembler::RawMachineAssembler(
       common_(zone()),
       call_descriptor_(call_descriptor),
       parameters_(parameter_count(), zone()),
+      speculation_poison_(nullptr),
       current_block_(schedule()->start()) {
   int param_count = static_cast<int>(parameter_count());
   // Add an extra input for the JSFunction parameter to the start node.
@@ -31,6 +32,10 @@ RawMachineAssembler::RawMachineAssembler(
   for (size_t i = 0; i < parameter_count(); ++i) {
     parameters_[i] =
         AddNode(common()->Parameter(static_cast<int>(i)), graph->start());
+  }
+  if (call_descriptor->flags() & CallDescriptor::kMakeSpeculationPoison) {
+    speculation_poison_ =
+        AddNode(machine()->SpeculationPoison(), graph->start());
   }
   graph->SetEnd(graph->NewNode(common_.End(0)));
 }

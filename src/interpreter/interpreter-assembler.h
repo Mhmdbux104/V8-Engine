@@ -292,9 +292,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   compiler::Node* LoadRegister(Node* reg_index);
   void StoreRegister(compiler::Node* value, compiler::Node* reg_index);
 
-  // Generates a poison which can be used to mask values on speculative paths.
-  compiler::Node* GenerateSpeculationPoison(Node* current_bytecode);
-
   // Poison |value| on speculative paths.
   compiler::Node* PoisonOnSpeculationTagged(Node* value);
   compiler::Node* PoisonOnSpeculationWord(Node* value);
