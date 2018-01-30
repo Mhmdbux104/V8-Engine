@@ -64,6 +64,8 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
       return ReduceReturn(node);
     case IrOpcode::kSelect:
       return ReduceSelect(node);
+    case IrOpcode::kSwitch:
+      return ReduceSwitch(node);
     default:
       break;
   }
@@ -414,6 +416,37 @@ Reduction CommonOperatorReducer::ReduceSelect(Node* node) {
   return NoChange();
 }
 
+Reduction CommonOperatorReducer::ReduceSwitch(Node* node) {
+  DCHECK_EQ(IrOpcode::kSwitch, node->opcode());
+  Node* const cond = node->InputAt(0);
+  Node* const control = node->InputAt(1);
+
+  if (cond->opcode() == IrOpcode::kInt32Constant) {
+    Int32Matcher mcond(cond);
+    Node* if_default = nullptr;
+    bool matched = false;
+    for (Node* const use : node->uses()) {
+      if (use->opcode() == IrOpcode::kIfValue) {
+        int32_t use_value = OpParameter<int32_t>(use->op());
+        if (use_value == mcond.Value()) {
+          matched = true;
+          Replace(use, control);
+        } else {
+          Replace(use, dead());
+        }
+      } else if (use->opcode() == IrOpcode::kIfDefault) {
+        if_default = use;
+      }
+    }
+    if (!matched) {
+      DCHECK_NOT_NULL(if_default);
+      Replace(if_default, control);
+    }
+    return Replace(dead());
+  }
+
+  return NoChange();
+}
 
 Reduction CommonOperatorReducer::Change(Node* node, Operator const* op,
                                         Node* a) {
