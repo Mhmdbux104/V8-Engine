@@ -64,6 +64,8 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
       return ReduceReturn(node);
     case IrOpcode::kSelect:
       return ReduceSelect(node);
+    case IrOpcode::kSwitch:
+      return ReduceSwitch(node);
     default:
       break;
   }
@@ -414,6 +416,39 @@ Reduction CommonOperatorReducer::ReduceSelect(Node* node) {
   return NoChange();
 }
 
+Reduction CommonOperatorReducer::ReduceSwitch(Node* node) {
+  DCHECK_EQ(IrOpcode::kSwitch, node->opcode());
+  Node* const cond = node->InputAt(0);
+  Node* const control = node->InputAt(1);
+
+  // Attempt to constant match the input value against the IfValue cases. If no
+  // case matches, then use the IfDefault. We don't bother marking non-matching
+  // cases as dead code (same for an unused IfDefault), because the Switch
+  // itself will be marked as dead code.
+  Int32Matcher mcond(cond);
+  if (mcond.HasValue()) {
+    Node* if_default = nullptr;
+    bool matched = false;
+    for (Node* const use : node->uses()) {
+      if (use->opcode() == IrOpcode::kIfValue) {
+        int32_t use_value = OpParameter<int32_t>(use->op());
+        if (use_value == mcond.Value()) {
+          matched = true;
+          Replace(use, control);
+        }
+      } else if (use->opcode() == IrOpcode::kIfDefault) {
+        if_default = use;
+      }
+    }
+    if (!matched) {
+      // Valid live code has a default case.
+      if (if_default == nullptr) return NoChange();
+      Replace(if_default, control);
+    }
+    return Replace(dead());
+  }
+  return NoChange();
+}
 
 Reduction CommonOperatorReducer::Change(Node* node, Operator const* op,
                                         Node* a) {
