@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f900e49f_a30120cf",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-01-31T14:11:54Z",
+      "side": 1,
+      "message": "Would it make sense to have helper methods reactions() and result() that also includes a DCHECK for status, and make this one private?",
+      "range": {
+        "startLine": 4015,
+        "startChar": 17,
+        "endLine": 4015,
+        "endChar": 36
+      },
+      "revId": "731beff174c41cff8ae36a04f66147cdbef74716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
