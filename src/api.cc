@@ -7398,8 +7398,8 @@ Local<Promise> Promise::Resolver::GetPromise() {
 Maybe<bool> Promise::Resolver::Resolve(Local<Context> context,
                                        Local<Value> value) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
-  ENTER_V8(isolate, context, Promise_Resolver, Resolve, Nothing<bool>(),
-           i::HandleScope);
+  ENTER_V8_NO_SCRIPT(isolate, context, Promise_Resolver, Resolve,
+                     Nothing<bool>(), i::HandleScope);
   auto self = Utils::OpenHandle(this);
   i::Handle<i::Object> argv[] = {self, Utils::OpenHandle(*value)};
   has_pending_exception =
@@ -7421,8 +7421,8 @@ void Promise::Resolver::Resolve(Local<Value> value) {
 Maybe<bool> Promise::Resolver::Reject(Local<Context> context,
                                       Local<Value> value) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
-  ENTER_V8(isolate, context, Promise_Resolver, Reject, Nothing<bool>(),
-           i::HandleScope);
+  ENTER_V8_NO_SCRIPT(isolate, context, Promise_Resolver, Reject,
+                     Nothing<bool>(), i::HandleScope);
   auto self = Utils::OpenHandle(this);
 
   // We pass true to trigger the debugger's on exception handler.
