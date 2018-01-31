@@ -377,6 +377,8 @@ void OS::Abort() {
 
 
 void OS::DebugBreak() {
+  if (g_hard_abort) OS::Abort();
+
 #if V8_HOST_ARCH_ARM
   asm("bkpt 0");
 #elif V8_HOST_ARCH_ARM64
