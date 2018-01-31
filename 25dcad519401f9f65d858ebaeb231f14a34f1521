@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "285f4d38_09def3ec",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:45:19Z",
+      "side": 1,
+      "message": "You\u0027re right, we can.\nDone.",
+      "parentUuid": "20af9d06_51001c01",
+      "range": {
+        "startLine": 628,
+        "startChar": 47,
+        "endLine": 628,
+        "endChar": 70
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c544dfc_e0e1cb27",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-31T08:12:54Z",
       "side": 1,
       "message": "I think the typical developer default should not use this value. I.e. stress\u003d\u003d1 and no seed passed.\n\nMaybe just pass j and let inside SeedProc decide if we should go parallel or not? E.g. stress\u003d1-\u003enot parallel, stress\u003e\u003d1-\u003eparallel to the degree of the stress with max j*4.",
+      "range": {
+        "startLine": 631,
+        "startChar": 22,
+        "endLine": 631,
+        "endChar": 36
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e3d546_25032e61",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:45:19Z",
+      "side": 1,
+      "message": "With the condition above fixed we will create SeedProc only when stress \u003e 1. options.j * 4 passed here is maximum number of subtests to run in parallel. If we have stress \u003c options.j SeedProc will use stress count.",
+      "parentUuid": "0c544dfc_e0e1cb27",
       "range": {
         "startLine": 631,
         "startChar": 22,
@@ -82,6 +130,30 @@
       "writtenOn": "2018-01-31T08:12:54Z",
       "side": 1,
       "message": "Could you explain in which situation we\u0027d get this to be False? And what would happen then?",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71418c5d_47abcef2",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:45:19Z",
+      "side": 1,
+      "message": "Let\u0027s say we want to run 4 subtests in parallel but we\u0027re only creating 3 subtests for each test. We will call _try_send_next_test 4 times and the last one cannot create more. If we cannot create more we want to clean up the data associated with the test and send result to the previous processor, but we shouldn\u0027t do it before we get all results from next processor. So we\u0027ll see False here if some subtests are still executing but we cannot create more. If this is the case we should just wait for all results and then \"finalize\" this test.",
+      "parentUuid": "e4a95183_b90430e9",
       "range": {
         "startLine": 53,
         "startChar": 9,
