@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ccb0779_de70c5c2",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:48:57Z",
+      "side": 1,
+      "message": "Putting yield here will catch all exceptions from the code that gets a result from a generator. Example:\n\n\u003e\u003e\u003e def f():\n...     print \"asd\"\n...     try:\n...             yield 3\n...     except:\n...             print \"exc\"\n...     print \"asd2\"\n... \n\u003e\u003e\u003e for x in f():\n...     raise NotImplementedError\n... \nasd\nexc\nasd2",
+      "parentUuid": "0e6cc920_a37cad58",
+      "range": {
+        "startLine": 159,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 20
+      },
+      "revId": "e88541e3312460fb1ec55848a2b31b763809c3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76c2b245_3c76c225",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-31T10:24:23Z",
       "side": 1,
       "message": "Is it possible that rerun attempts to call add again for a fail-result returned by the terminate generator?",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "e88541e3312460fb1ec55848a2b31b763809c3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520b4e66_2d803ff0",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:48:57Z",
+      "side": 1,
+      "message": "After stop test processors shouldn\u0027t create more subtests. I have this assert here to catch error in test processor.",
+      "parentUuid": "76c2b245_3c76c225",
       "range": {
         "startLine": 195,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "22de93fe_4ae95849",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49cc62f7_cf03cac0",
+      "range": {
+        "startLine": 236,
+        "startChar": 10,
+        "endLine": 236,
+        "endChar": 31
+      },
+      "revId": "e88541e3312460fb1ec55848a2b31b763809c3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3260da44_2c0744e2",
         "filename": "tools/testrunner/testproc/sigproc.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e88541e3312460fb1ec55848a2b31b763809c3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7317be_3634aec0",
+        "filename": "tools/testrunner/testproc/sigproc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3260da44_2c0744e2",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "e88541e3312460fb1ec55848a2b31b763809c3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
