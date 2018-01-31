@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94aaa93e_efa5cb9f",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T11:23:44Z",
+      "side": 1,
+      "message": "What about those?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "37f7fd1f9d11cca870d002d7e8eb57a4ace4216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
