@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "931a5182_0feda4c1",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-31T13:52:52Z",
+      "side": 1,
+      "message": "suggestion: Why not just put this into the isolate.cc section?",
+      "range": {
+        "startLine": 1032,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 54
+      },
+      "revId": "531e75b6695b640f0ecbf99c402c4ee4017f1b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23e96b3_4db2fb59",
+        "filename": "src/instruction-stream.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-31T13:52:52Z",
+      "side": 1,
+      "message": "nit: Please CHECK_NOT_NULL(bytes_) after allocation.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "531e75b6695b640f0ecbf99c402c4ee4017f1b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34afa24a_ab59e901",
+        "filename": "src/instruction-stream.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-31T13:52:52Z",
+      "side": 1,
+      "message": "Needs header inclusion guards!",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 28
+      },
+      "revId": "531e75b6695b640f0ecbf99c402c4ee4017f1b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
