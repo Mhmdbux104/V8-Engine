@@ -875,6 +875,7 @@ void OS::Abort() {
   if (g_hard_abort) {
     V8_IMMEDIATE_CRASH();
   }
+
   // Make the MSVCRT do a silent abort.
   raise(SIGABRT);
 
@@ -884,6 +885,11 @@ void OS::Abort() {
 
 
 void OS::DebugBreak() {
+  // Raising SIGABRT shouldn't be necessary but it helps some debug death tests
+  // register the death properly (instead of getting trapped in the debug
+  // break).
+  if (!::IsDebuggerPresent()) raise(SIGABRT);
+
 #if V8_CC_MSVC
   // To avoid Visual Studio runtime support the following code can be used
   // instead
