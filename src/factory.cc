@@ -17,6 +17,7 @@
 #include "src/objects/bigint.h"
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/frame-array-inl.h"
+#include "src/objects/map-inl.h"
 #include "src/objects/module.h"
 #include "src/objects/scope-info.h"
 #include "src/unicode-cache.h"
@@ -1923,6 +1924,45 @@ Handle<JSObject> Factory::NewSlowJSObjectFromMap(Handle<Map> map, int capacity,
       NameDictionary::New(isolate(), capacity);
   Handle<JSObject> js_object = NewJSObjectFromMap(map, pretenure);
   js_object->set_raw_properties_or_hash(*object_properties);
+  return js_object;
+}
+
+Handle<JSObject> Factory::NewJSObjectFromProperties(
+    Handle<Map> map, Vector<const Handle<Object>> properties,
+    PretenureFlag pretenure) {
+  DCHECK(map->IsJSObjectMap());
+  DCHECK(!map->is_dictionary_map());
+#ifdef DEBUG
+  DescriptorArray* descriptors = map->instance_descriptors();
+  for (int i = 0; i < descriptors->number_of_descriptors(); i++) {
+    DCHECK_EQ(descriptors->GetDetails(i).location(), kField);
+  }
+#endif
+
+  // Create the property array, if needed, before the object, so that we don't
+  // have a JSObject in a weird state if GC happens during NewPropertyArray.
+  int external = map->NumberOfOwnDescriptors() + map->UnusedPropertyFields() -
+                 map->GetInObjectProperties();
+  Handle<PropertyArray> property_array;
+  if (external > 0) {
+    property_array = NewPropertyArray(external, pretenure);
+  }
+
+  Handle<JSObject> js_object = NewJSObjectFromMap(map, pretenure);
+  if (!property_array.is_null()) {
+    js_object->SetProperties(*property_array);
+  }
+
+  // Since the object was just allocated, we need a write barrier only if it
+  // would have been allocated in the old space. Such objects are allocated
+  // white.
+  DCHECK_EQ(pretenure == NOT_TENURED,
+            isolate()->heap()->InNewSpace(*js_object));
+  WriteBarrierMode mode =
+      pretenure == TENURED ? UPDATE_WRITE_BARRIER : SKIP_WRITE_BARRIER;
+
+  JSObject::InitializeProperties(js_object, properties, mode, pretenure);
+
   return js_object;
 }
 

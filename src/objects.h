@@ -2372,6 +2372,17 @@ class JSObject: public JSReceiver {
   // passed map. This also extends the property backing store if necessary.
   static void AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map);
 
+  // Initialize the object's properties given values in the same order they
+  // appear in the map's descriptor array. This requires that the object be a
+  // fast JSObject with only data properties, and that |write_barrier_mode| be
+  // appropriate for writing its internal fields. Since this function may
+  // allocate boxed doubles, |object| may have been relocated by the time this
+  // returns.
+  static void InitializeProperties(Handle<JSObject> object,
+                                   Vector<const Handle<Object>> properties,
+                                   WriteBarrierMode write_barrier_mode,
+                                   PretenureFlag pretenure);
+
   // Migrates the given object to a map whose field representations are the
   // lowest upper bound of all known representations for that field.
   static void MigrateInstance(Handle<JSObject> instance);
@@ -2583,6 +2594,8 @@ class JSObject: public JSReceiver {
                                        Object* value,
                                        WriteBarrierMode mode
                                        = UPDATE_WRITE_BARRIER);
+  inline Object* InObjectPropertyAtOffsetPut(
+      int offset, Object* value, WriteBarrierMode = UPDATE_WRITE_BARRIER);
 
   // Set the object's prototype (only JSReceiver and null are allowed values).
   MUST_USE_RESULT static Maybe<bool> SetPrototype(Handle<JSObject> object,
