@@ -676,7 +676,10 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       StoreInCodeCache(isolate, source, cached_data);
       delete cached_data;
     }
-    maybe_result = script->Run(realm);
+    {
+      MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
+      maybe_result = script->Run(realm);
+    }
     if (options.code_cache_options ==
         ShellOptions::CodeCacheOptions::kProduceCacheAfterExecute) {
       // Serialize and store it in memory for the next execution.
@@ -946,6 +949,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
       static_cast<DynamicImportData*>(import_data));
   Isolate* isolate(import_data_->isolate);
   HandleScope handle_scope(isolate);
+  MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
 
   Local<String> referrer(import_data_->referrer.Get(isolate));
   Local<String> specifier(import_data_->specifier.Get(isolate));
@@ -1018,10 +1022,13 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   }
 
   MaybeLocal<Value> maybe_result;
-  if (root_module->InstantiateModule(realm, ResolveModuleCallback)
-          .FromMaybe(false)) {
-    maybe_result = root_module->Evaluate(realm);
-    EmptyMessageQueues(isolate);
+  {
+    MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
+    if (root_module->InstantiateModule(realm, ResolveModuleCallback)
+            .FromMaybe(false)) {
+      maybe_result = root_module->Evaluate(realm);
+      EmptyMessageQueues(isolate);
+    }
   }
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
@@ -1526,6 +1533,8 @@ void Shell::WorkerTerminate(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
 
 void Shell::QuitOnce(v8::FunctionCallbackInfo<v8::Value>* args) {
+  MicrotasksScope runs_microtasks(args->GetIsolate(),
+                                  MicrotasksScope::kRunMicrotasks);
   int exit_code = (*args)[0]
                       ->Int32Value(args->GetIsolate()->GetCurrentContext())
                       .FromMaybe(0);
@@ -1965,6 +1974,7 @@ void Shell::Initialize(Isolate* isolate) {
 
 
 Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
+  MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
   // This needs to be a critical section since this is not thread-safe
   base::LockGuard<base::Mutex> lock_guard(context_mutex_.Pointer());
   // Initialize the global objects
@@ -2335,6 +2345,7 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
 
   void Send(const v8_inspector::StringView& string) {
     v8::Isolate::AllowJavascriptExecutionScope allow_script(isolate_);
+    MicrotasksScope runs_microtasks(isolate_, MicrotasksScope::kRunMicrotasks);
     int length = static_cast<int>(string.length());
     DCHECK_LT(length, v8::String::kMaxLength);
     Local<String> message =
@@ -2401,7 +2412,12 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
     Local<String> function_name =
         String::NewFromUtf8(isolate_, "send", NewStringType::kNormal)
             .ToLocalChecked();
-    CHECK(context->Global()->Set(context, function_name, function).FromJust());
+    {
+      MicrotasksScope runs_microtasks(isolate_,
+                                      MicrotasksScope::kRunMicrotasks);
+      CHECK(
+          context->Global()->Set(context, function_name, function).FromJust());
+    }
 
     v8::debug::SetLiveEditEnabled(isolate_, true);
 
@@ -3011,8 +3027,9 @@ bool ProcessMessages(Isolate* isolate,
                      std::function<platform::MessageLoopBehavior()> behavior) {
   Platform* platform = GetDefaultPlatform();
   while (true) {
-    while (v8::platform::PumpMessageLoop(platform, isolate, behavior())) {
-      isolate->RunMicrotasks();
+    while (true) {
+      MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
+      if (!v8::platform::PumpMessageLoop(platform, isolate, behavior())) break;
     }
     if (platform->IdleTasksEnabled(isolate)) {
       v8::platform::RunIdleTasks(platform, isolate,
@@ -3027,9 +3044,12 @@ bool ProcessMessages(Isolate* isolate,
     TryCatch try_catch(isolate);
     try_catch.SetVerbose(true);
     Context::Scope context_scope(context);
-    if (callback->Call(context, Undefined(isolate), 0, nullptr).IsEmpty()) {
-      Shell::ReportException(isolate, &try_catch);
-      return false;
+    {
+      MicrotasksScope runs_microtasks(isolate, MicrotasksScope::kRunMicrotasks);
+      if (callback->Call(context, Undefined(isolate), 0, nullptr).IsEmpty()) {
+        Shell::ReportException(isolate, &try_catch);
+        return false;
+      }
     }
   }
   return true;
@@ -3381,6 +3401,7 @@ int Shell::Main(int argc, char* argv[]) {
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
 
+  isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kScoped);
   D8Console console(isolate);
   {
     Isolate::Scope scope(isolate);
