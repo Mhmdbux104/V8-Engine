@@ -749,11 +749,8 @@ FunctionSig* GenerateSig(Zone* zone, DataRange& data) {
 }  // namespace
 
 class WasmCompileFuzzer : public WasmExecutionFuzzer {
-  bool GenerateModule(
-      Isolate* isolate, Zone* zone, const uint8_t* data, size_t size,
-      ZoneBuffer& buffer, int32_t& num_args,
-      std::unique_ptr<WasmValue[]>& interpreter_args,
-      std::unique_ptr<Handle<Object>[]>& compiler_args) override {
+  bool GenerateModule(Isolate* isolate, Zone* zone, const uint8_t* data,
+                      size_t size, ZoneBuffer& buffer) override {
     TestSignatures sigs;
 
     WasmModuleBuilder builder(zone);
@@ -804,21 +801,14 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
 
     builder.SetMaxMemorySize(32);
     builder.WriteTo(buffer);
-
-    num_args = 3;
-    interpreter_args.reset(
-        new WasmValue[3]{WasmValue(1), WasmValue(2), WasmValue(3)});
-
-    compiler_args.reset(new Handle<Object>[3]{
-        handle(Smi::FromInt(1), isolate), handle(Smi::FromInt(2), isolate),
-        handle(Smi::FromInt(3), isolate)});
     return true;
   }
 };
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   constexpr bool require_valid = true;
-  return WasmCompileFuzzer().FuzzWasmModule(data, size, require_valid);
+  WasmCompileFuzzer().FuzzWasmModule(data, size, require_valid);
+  return 0;
 }
 
 }  // namespace fuzzer

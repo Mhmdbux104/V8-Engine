@@ -10,6 +10,7 @@
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/wasm/wasm-module.h"
+#include "src/wasm/wasm-objects-inl.h"
 #include "src/zone/accounting-allocator.h"
 #include "src/zone/zone.h"
 #include "test/common/wasm/flag-utils.h"
@@ -21,88 +22,11 @@ namespace internal {
 namespace wasm {
 namespace fuzzer {
 
+namespace {
+
 static constexpr const char* kNameString = "name";
 static constexpr size_t kNameStringLength = 4;
 
-int FuzzWasmSection(SectionCode section, const uint8_t* data, size_t size) {
-  v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
-  v8::Isolate* isolate = support->GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
-
-  // Clear any pending exceptions from a prior run.
-  i_isolate->clear_pending_exception();
-
-  v8::Isolate::Scope isolate_scope(isolate);
-  v8::HandleScope handle_scope(isolate);
-  v8::Context::Scope context_scope(support->GetContext());
-  v8::TryCatch try_catch(isolate);
-
-  AccountingAllocator allocator;
-  Zone zone(&allocator, ZONE_NAME);
-
-  ZoneBuffer buffer(&zone);
-  buffer.write_u32(kWasmMagic);
-  buffer.write_u32(kWasmVersion);
-  if (section == kNameSectionCode) {
-    buffer.write_u8(kUnknownSectionCode);
-    buffer.write_size(size + kNameStringLength + 1);
-    buffer.write_u8(kNameStringLength);
-    buffer.write(reinterpret_cast<const uint8_t*>(kNameString),
-                 kNameStringLength);
-    buffer.write(data, size);
-  } else {
-    buffer.write_u8(section);
-    buffer.write_size(size);
-    buffer.write(data, size);
-  }
-
-  ErrorThrower thrower(i_isolate, "decoder");
-
-  std::unique_ptr<const WasmModule> module(testing::DecodeWasmModuleForTesting(
-      i_isolate, &thrower, buffer.begin(), buffer.end(), kWasmOrigin));
-
-  return 0;
-}
-
-void InterpretAndExecuteModule(i::Isolate* isolate,
-                               Handle<WasmModuleObject> module_object) {
-  ErrorThrower thrower(isolate, "WebAssembly Instantiation");
-  MaybeHandle<WasmInstanceObject> maybe_instance;
-  Handle<WasmInstanceObject> instance;
-
-  // Try to instantiate and interpret the module_object.
-  maybe_instance = isolate->wasm_engine()->SyncInstantiate(
-      isolate, &thrower, module_object,
-      Handle<JSReceiver>::null(),     // imports
-      MaybeHandle<JSArrayBuffer>());  // memory
-  if (!maybe_instance.ToHandle(&instance)) {
-    isolate->clear_pending_exception();
-    thrower.Reset();  // Ignore errors.
-    return;
-  }
-  if (!testing::InterpretWasmModuleForTesting(isolate, instance, "main", 0,
-                                              nullptr)) {
-    isolate->clear_pending_exception();
-    return;
-  }
-
-  // Try to instantiate and execute the module_object.
-  maybe_instance = isolate->wasm_engine()->SyncInstantiate(
-      isolate, &thrower, module_object,
-      Handle<JSReceiver>::null(),     // imports
-      MaybeHandle<JSArrayBuffer>());  // memory
-  if (!maybe_instance.ToHandle(&instance)) {
-    isolate->clear_pending_exception();
-    thrower.Reset();  // Ignore errors.
-    return;
-  }
-  if (testing::RunWasmModuleForTesting(isolate, instance, 0, nullptr) < 0) {
-    isolate->clear_pending_exception();
-    return;
-  }
-}
-
-namespace {
 struct PrintSig {
   const size_t num;
   const std::function<ValueType(size_t)> getter;
@@ -215,10 +139,195 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
   }
   os << "})();\n";
 }
+
+WasmValue GetWasmValue(ValueType type, size_t value) {
+  switch (type) {
+    case MachineRepresentation::kWord32:
+      return WasmValue(static_cast<int32_t>(value));
+    case MachineRepresentation::kWord64:
+      return WasmValue(static_cast<int64_t>(value));
+    case MachineRepresentation::kFloat32:
+      return WasmValue(static_cast<float>(value));
+    case MachineRepresentation::kFloat64:
+      return WasmValue(static_cast<double>(value));
+    default:
+      UNREACHABLE();
+  }
+}
+
 }  // namespace
 
-int WasmExecutionFuzzer::FuzzWasmModule(const uint8_t* data, size_t size,
-                                        bool require_valid) {
+int FuzzWasmSection(SectionCode section, const uint8_t* data, size_t size) {
+  v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
+  v8::Isolate* isolate = support->GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+
+  // Clear any pending exceptions from a prior run.
+  i_isolate->clear_pending_exception();
+
+  v8::Isolate::Scope isolate_scope(isolate);
+  v8::HandleScope handle_scope(isolate);
+  v8::Context::Scope context_scope(support->GetContext());
+  v8::TryCatch try_catch(isolate);
+
+  AccountingAllocator allocator;
+  Zone zone(&allocator, ZONE_NAME);
+
+  ZoneBuffer buffer(&zone);
+  buffer.write_u32(kWasmMagic);
+  buffer.write_u32(kWasmVersion);
+  if (section == kNameSectionCode) {
+    buffer.write_u8(kUnknownSectionCode);
+    buffer.write_size(size + kNameStringLength + 1);
+    buffer.write_u8(kNameStringLength);
+    buffer.write(reinterpret_cast<const uint8_t*>(kNameString),
+                 kNameStringLength);
+    buffer.write(data, size);
+  } else {
+    buffer.write_u8(section);
+    buffer.write_size(size);
+    buffer.write(data, size);
+  }
+
+  ErrorThrower thrower(i_isolate, "decoder");
+
+  std::unique_ptr<const WasmModule> module(testing::DecodeWasmModuleForTesting(
+      i_isolate, &thrower, buffer.begin(), buffer.end(), kWasmOrigin));
+
+  return 0;
+}
+
+void InterpretAndExecuteWireBytes(i::Isolate* isolate,
+                                  ModuleWireBytes wire_bytes,
+                                  bool require_valid) {
+  testing::SetupIsolateForWasmModule(isolate);
+
+  ErrorThrower thrower(isolate, "InterpretAndExecuteWireBytes");
+
+  // Compile with Turbofan here. Liftoff will be tested later.
+  MaybeHandle<WasmModuleObject> compiled_module;
+  {
+    FlagScope<bool> no_liftoff(&FLAG_liftoff, false);
+    compiled_module =
+        isolate->wasm_engine()->SyncCompile(isolate, &thrower, wire_bytes);
+  }
+  bool compiles = !compiled_module.is_null();
+  CHECK_EQ(compiles, !thrower.error());
+
+  if (FLAG_wasm_fuzzer_gen_test) {
+    GenerateTestCase(isolate, wire_bytes, compiles);
+  }
+
+  bool validates = isolate->wasm_engine()->SyncValidate(isolate, wire_bytes);
+
+  CHECK_EQ(compiles, validates);
+  CHECK_IMPLIES(require_valid, validates);
+
+  if (!compiles) return;
+
+  InterpretAndExecuteModule(isolate, compiled_module.ToHandleChecked(),
+                            wire_bytes);
+}
+
+void InterpretAndExecuteModule(i::Isolate* isolate,
+                               Handle<WasmModuleObject> module_object,
+                               ModuleWireBytes wire_bytes) {
+  ErrorThrower thrower(isolate, "InterpretAndExecuteModule");
+
+  int32_t result_interpreter;
+  bool possible_nondeterminism = false;
+  MaybeHandle<WasmInstanceObject> interpreter_instance =
+      isolate->wasm_engine()->SyncInstantiate(isolate, &thrower, module_object,
+                                              MaybeHandle<JSReceiver>(),
+                                              MaybeHandle<JSArrayBuffer>());
+
+  // Ignore instantiation failure.
+  if (thrower.error()) {
+    isolate->clear_pending_exception();
+    return;
+  }
+
+  // Potentially extend the given arguments to match the expected number of
+  // arguments for function 0.
+  wasm::WasmModule* module = interpreter_instance.ToHandleChecked()->module();
+  DCHECK(!module->functions.empty());
+  FunctionSig* sig = module->functions[0].sig;
+  size_t num_args = module->functions[0].sig->parameter_count();
+  std::unique_ptr<WasmValue[]> interpreter_args(new WasmValue[num_args]);
+  std::unique_ptr<Handle<Object>[]> compiler_args(new Handle<Object>[num_args]);
+  for (size_t i = 0; i < num_args; ++i) {
+    interpreter_args[i] = GetWasmValue(sig->GetParam(i), i);
+    compiler_args[i] = handle(Smi::FromInt(static_cast<int>(i)), isolate);
+  }
+
+  result_interpreter = testing::InterpretWasmModule(
+      isolate, interpreter_instance.ToHandleChecked(), &thrower, 0,
+      interpreter_args.get(), &possible_nondeterminism);
+
+  // Do not execute the generated code if the interpreter did not finished after
+  // a bounded number of steps.
+  if (thrower.error()) return;
+
+  const bool expect_exception =
+      result_interpreter == static_cast<int32_t>(0xDEADBEEF);
+
+  // Only check the return value if the return type is i32.
+  const bool check_return =
+      sig->return_count() > 0 && sig->GetReturn() == kWasmI32;
+
+  int32_t result_turbofan;
+  {
+    ErrorThrower compiler_thrower(isolate, "Turbofan");
+    MaybeHandle<WasmInstanceObject> compiled_instance =
+        isolate->wasm_engine()->SyncInstantiate(
+            isolate, &compiler_thrower, module_object,
+            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>());
+
+    DCHECK(!compiler_thrower.error());
+    result_turbofan = testing::CallWasmFunctionForTesting(
+        isolate, compiled_instance.ToHandleChecked(), &compiler_thrower, "main",
+        static_cast<int>(num_args), compiler_args.get());
+  }
+
+  // The WebAssembly spec allows the sign bit of NaN to be non-deterministic.
+  // This sign bit may cause result_interpreter to be different than
+  // result_turbofan. Therefore we do not check the equality of the results
+  // if the execution may have produced a NaN at some point.
+  if (!possible_nondeterminism) {
+    CHECK_EQ(expect_exception, isolate->has_pending_exception());
+
+    if (!expect_exception) CHECK_EQ(result_interpreter, result_turbofan);
+  }
+
+  // Clear any pending exceptions for the next run.
+  isolate->clear_pending_exception();
+
+  int32_t result_liftoff;
+  {
+    FlagScope<bool> liftoff(&FLAG_liftoff, true);
+    ErrorThrower compiler_thrower(isolate, "Liftoff");
+    // Re-compile with Liftoff.
+    MaybeHandle<WasmInstanceObject> compiled_instance =
+        testing::CompileAndInstantiateForTesting(isolate, &compiler_thrower,
+                                                 wire_bytes);
+    DCHECK(!compiler_thrower.error());
+    result_liftoff = testing::CallWasmFunctionForTesting(
+        isolate, compiled_instance.ToHandleChecked(), &compiler_thrower, "main",
+        static_cast<int>(num_args), compiler_args.get());
+  }
+  if (!possible_nondeterminism) {
+    CHECK_EQ(expect_exception, isolate->has_pending_exception());
+
+    if (!expect_exception && check_return)
+      CHECK_EQ(result_interpreter, result_liftoff);
+  }
+
+  // Cleanup any pending exception.
+  isolate->clear_pending_exception();
+}
+
+void WasmExecutionFuzzer::FuzzWasmModule(const uint8_t* data, size_t size,
+                                         bool require_valid) {
   v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
   v8::Isolate* isolate = support->GetIsolate();
   i::Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
@@ -236,116 +345,12 @@ int WasmExecutionFuzzer::FuzzWasmModule(const uint8_t* data, size_t size,
   Zone zone(&allocator, ZONE_NAME);
 
   ZoneBuffer buffer(&zone);
-  int32_t num_args = 0;
-  std::unique_ptr<WasmValue[]> interpreter_args;
-  std::unique_ptr<Handle<Object>[]> compiler_args;
-  if (!GenerateModule(i_isolate, &zone, data, size, buffer, num_args,
-                      interpreter_args, compiler_args)) {
-    return 0;
+  if (!GenerateModule(i_isolate, &zone, data, size, buffer)) {
+    return;
   }
 
-  testing::SetupIsolateForWasmModule(i_isolate);
-
-  ErrorThrower interpreter_thrower(i_isolate, "Interpreter");
   ModuleWireBytes wire_bytes(buffer.begin(), buffer.end());
-
-  // Compile with Turbofan here. Liftoff will be tested later.
-  MaybeHandle<WasmModuleObject> compiled_module;
-  {
-    FlagScope<bool> no_liftoff(&FLAG_liftoff, false);
-    compiled_module = i_isolate->wasm_engine()->SyncCompile(
-        i_isolate, &interpreter_thrower, wire_bytes);
-  }
-  bool compiles = !compiled_module.is_null();
-
-  if (FLAG_wasm_fuzzer_gen_test) {
-    GenerateTestCase(i_isolate, wire_bytes, compiles);
-  }
-
-  bool validates =
-      i_isolate->wasm_engine()->SyncValidate(i_isolate, wire_bytes);
-
-  CHECK_EQ(compiles, validates);
-  CHECK_IMPLIES(require_valid, validates);
-
-  if (!compiles) return 0;
-
-  int32_t result_interpreter;
-  bool possible_nondeterminism = false;
-  {
-    MaybeHandle<WasmInstanceObject> interpreter_instance =
-        i_isolate->wasm_engine()->SyncInstantiate(
-            i_isolate, &interpreter_thrower, compiled_module.ToHandleChecked(),
-            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>());
-
-    // Ignore instantiation failure.
-    if (interpreter_thrower.error()) {
-      return 0;
-    }
-
-    result_interpreter = testing::InterpretWasmModule(
-        i_isolate, interpreter_instance.ToHandleChecked(), &interpreter_thrower,
-        0, interpreter_args.get(), &possible_nondeterminism);
-  }
-
-  // Do not execute the generated code if the interpreter did not finished after
-  // a bounded number of steps.
-  if (interpreter_thrower.error()) {
-    return 0;
-  }
-
-  bool expect_exception =
-      result_interpreter == static_cast<int32_t>(0xDEADBEEF);
-
-  int32_t result_turbofan;
-  {
-    ErrorThrower compiler_thrower(i_isolate, "Turbofan");
-    MaybeHandle<WasmInstanceObject> compiled_instance =
-        i_isolate->wasm_engine()->SyncInstantiate(
-            i_isolate, &compiler_thrower, compiled_module.ToHandleChecked(),
-            MaybeHandle<JSReceiver>(), MaybeHandle<JSArrayBuffer>());
-
-    DCHECK(!compiler_thrower.error());
-    result_turbofan = testing::CallWasmFunctionForTesting(
-        i_isolate, compiled_instance.ToHandleChecked(), &compiler_thrower,
-        "main", num_args, compiler_args.get());
-  }
-
-  // The WebAssembly spec allows the sign bit of NaN to be non-deterministic.
-  // This sign bit may cause result_interpreter to be different than
-  // result_turbofan. Therefore we do not check the equality of the results
-  // if the execution may have produced a NaN at some point.
-  if (!possible_nondeterminism) {
-    CHECK_EQ(expect_exception, i_isolate->has_pending_exception());
-
-    if (!expect_exception) CHECK_EQ(result_interpreter, result_turbofan);
-  }
-
-  // Clear any pending exceptions for the next run.
-  i_isolate->clear_pending_exception();
-
-  int32_t result_liftoff;
-  {
-    FlagScope<bool> liftoff(&FLAG_liftoff, true);
-    ErrorThrower compiler_thrower(i_isolate, "Liftoff");
-    // Re-compile with Liftoff.
-    MaybeHandle<WasmInstanceObject> compiled_instance =
-        testing::CompileAndInstantiateForTesting(i_isolate, &compiler_thrower,
-                                                 wire_bytes);
-    DCHECK(!compiler_thrower.error());
-    result_liftoff = testing::CallWasmFunctionForTesting(
-        i_isolate, compiled_instance.ToHandleChecked(), &compiler_thrower,
-        "main", num_args, compiler_args.get());
-  }
-  if (!possible_nondeterminism) {
-    CHECK_EQ(expect_exception, i_isolate->has_pending_exception());
-
-    if (!expect_exception) CHECK_EQ(result_interpreter, result_liftoff);
-  }
-
-  // Cleanup any pending exception.
-  i_isolate->clear_pending_exception();
-  return 0;
+  InterpretAndExecuteWireBytes(i_isolate, wire_bytes, require_valid);
 }
 
 }  // namespace fuzzer
