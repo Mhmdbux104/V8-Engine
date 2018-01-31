@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6032feab_616576a4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4264,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "No need to assert since both versions do the same thing.\nThis could just call the MaybeObject version.",
+      "range": {
+        "startLine": 4263,
+        "startChar": 6,
+        "endLine": 4264,
+        "endChar": 31
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835a8478_7c0d4c81",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4271,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "Nope :)",
+      "range": {
+        "startLine": 4271,
+        "startChar": 23,
+        "endLine": 4271,
+        "endChar": 49
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96d2bd1_5cd0d571",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4280,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "Should be MaybeObject",
+      "range": {
+        "startLine": 4280,
+        "startChar": 14,
+        "endLine": 4280,
+        "endChar": 20
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993bc1f6_22109a40",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "This can be a blocker if it regresses scavenge times.\n\nIn that case, we might want to track |weak_references_in_new_space| separately to update them faster.",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 39
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09bbeb9_82fbb67c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "heap_obj is tagged. I think we want heap_obj-\u003eaddress().",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 73
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9180c4_420c46f0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "This load should check the access_mode.",
+      "range": {
+        "startLine": 2928,
+        "startChar": 7,
+        "endLine": 2928,
+        "endChar": 12
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e0fb09_d1d7cb87",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "This may potentially increase the peak memory usage compared to TOT.\n\nIt depends on how well weak cell sharing is currently working.\n\nImage N feedback vectors that point to the same map weakly.\nCurrently they will point to the same weak cell (because weak cells are cached for maps), so we will track only one weak cell.\n\nOnce we switch to weak references, we will have to track N \u003chost, slot\u003e pairs.",
+      "range": {
+        "startLine": 497,
+        "startChar": 2,
+        "endLine": 497,
+        "endChar": 69
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ac1fd4_5b7ec457",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "In the final CL it would be good to have a helper for this to avoid code duplication.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87bc24a_72e6f386",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all callers of EvacuateObjectDefault also work on MaybeObject**?",
+      "range": {
+        "startLine": 177,
+        "startChar": 29,
+        "endLine": 177,
+        "endChar": 66
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f7ab59_880ecc16",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "I am not sure about this assertion. ThinStrings should be allowed to be weakly referenced.",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 43
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1173f05b_3c108ce2",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "Shoudn\u0027t this be MaybeObject**?",
+      "range": {
+        "startLine": 273,
+        "startChar": 35,
+        "endLine": 273,
+        "endChar": 41
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc70573a_9e8027a1",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-01-31T13:33:48Z",
+      "side": 1,
+      "message": "Not sure if the weak case ever triggers here. If it does, then we should invoke SetWeakReference.",
+      "range": {
+        "startLine": 816,
+        "startChar": 16,
+        "endLine": 816,
+        "endChar": 40
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
