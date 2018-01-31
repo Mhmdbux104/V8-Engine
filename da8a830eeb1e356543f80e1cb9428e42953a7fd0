@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9c2f3f7_8e3e089b",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-01-31T12:56:04Z",
+      "side": 1,
+      "message": "Suggestion: this could even be GetFeedbackSlotOperand(...) already returning FeedbackSlot.",
+      "range": {
+        "startLine": 2063,
+        "startChar": 26,
+        "endLine": 2063,
+        "endChar": 42
+      },
+      "revId": "da8a830eeb1e356543f80e1cb9428e42953a7fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
