@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e46539b_70fb26f8",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-01-31T02:07:09Z",
+      "side": 1,
+      "message": "For \"t2 \u003d ReplaceLane(t1, lane, value)\", if we don\u0027t create a copy, the replacement nodes of t1 and t2 will be updated at the same time, because they are actually one set of nodes. This goes against the semantics that t1 should remain unchanged in this operation.",
+      "parentUuid": "857576aa_cf06d4ba",
+      "range": {
+        "startLine": 1019,
+        "startChar": 13,
+        "endLine": 1019,
+        "endChar": 25
+      },
+      "revId": "8d35633fccc935a9dfb21f03888d90c46fd6c1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6394779_4fd3025a",
         "filename": "src/compiler/simd-scalar-lowering.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-30T19:49:45Z",
       "side": 1,
       "message": "What am I missing here? Aren\u0027t the two equivalent?",
+      "range": {
+        "startLine": 1096,
+        "startChar": 8,
+        "endLine": 1096,
+        "endChar": 12
+      },
+      "revId": "8d35633fccc935a9dfb21f03888d90c46fd6c1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b59921_4bfad154",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-01-31T02:07:09Z",
+      "side": 1,
+      "message": "In my understanding, it\u0027s bitwise select, so when the mask is not a boolean value (not 0 or -1), it should still work by selecting some bits in the lane. e.g. WASM_SIMD_NON_CANONICAL_SELECT_TEST",
+      "parentUuid": "f6394779_4fd3025a",
       "range": {
         "startLine": 1096,
         "startChar": 8,
