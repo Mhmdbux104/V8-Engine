@@ -22,6 +22,30 @@
       "revId": "ef0e3ef2b190016f2edefac4d68b2be9a7f74962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e99b57_94e89da7",
+        "filename": "src/base/optional.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-01-31T11:25:46Z",
+      "side": 1,
+      "message": "I came from chromium where I used git cl lint. Turns out that makes bad suggestions. I\u0027ve reverted this.",
+      "parentUuid": "6b474227_a780e611",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "ef0e3ef2b190016f2edefac4d68b2be9a7f74962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
