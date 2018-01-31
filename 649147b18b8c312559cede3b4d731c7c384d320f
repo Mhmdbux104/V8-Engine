@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6756871_ee18237f",
+        "filename": "src/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-01-31T15:44:22Z",
+      "side": 1,
+      "message": "The pending error handler can throw a StackOverflow if set_stack_overflow was called on it. Could we do this consistently across the codenbase and DCHECK(parse_info-\u003epending_error_handler()-\u003ehas_pending_error()) here and always call ReportErrors here instead of calling isolate-\u003eStackOverflow()?",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 771,
+        "endChar": 74
+      },
+      "revId": "649147b18b8c312559cede3b4d731c7c384d320f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
