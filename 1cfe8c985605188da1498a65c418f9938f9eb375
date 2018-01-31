@@ -22,6 +22,30 @@
       "revId": "1cfe8c985605188da1498a65c418f9938f9eb375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9bec09b_1b2a2e80",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T10:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e19a00_ef944a00",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "1cfe8c985605188da1498a65c418f9938f9eb375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
