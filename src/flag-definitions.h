@@ -514,6 +514,8 @@ DEFINE_DEBUG_BOOL(wasm_trace_native_heap, false,
 DEFINE_BOOL(wasm_jit_to_native, true,
             "JIT wasm code to native (not JS GC) memory")
 DEFINE_IMPLICATION(future, wasm_jit_to_native)
+DEFINE_BOOL(wasm_context_tables, false, "Place WASM tables in the WasmContext")
+DEFINE_IMPLICATION(wasm_context_tables, wasm_jit_to_native)
 DEFINE_BOOL(wasm_trace_serialization, false,
             "trace serialization/deserialization")
 DEFINE_BOOL(wasm_async_compilation, true,
