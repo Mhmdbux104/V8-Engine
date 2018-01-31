@@ -254,6 +254,7 @@ struct WasmContextCacheNodes {
 typedef ZoneVector<Node*> NodeVector;
 class WasmGraphBuilder {
  public:
+  struct Extender;
   enum EnforceBoundsCheck : bool { kNeedsBoundsCheck, kCanOmitBoundsCheck };
   enum class Type {
     kInt8s,
@@ -265,6 +266,7 @@ class WasmGraphBuilder {
     kFloat32,
     kFloat64
   };
+  enum class NumericImplementation : uint8_t { kTrap, kSaturate };
 
   WasmGraphBuilder(ModuleEnv* env, Zone* zone, JSGraph* graph,
                    Handle<Code> centry_stub, wasm::FunctionSig* sig,
@@ -460,8 +462,6 @@ class WasmGraphBuilder {
   bool use_trap_handler() const { return env_ && env_->use_trap_handler; }
 
  private:
-  enum class NumericImplementation : uint8_t { kTrap, kSaturate };
-
   static const int kDefaultBufferSize = 16;
 
   Zone* const zone_;
@@ -524,18 +524,8 @@ class WasmGraphBuilder {
   Node* BuildF32CopySign(Node* left, Node* right);
   Node* BuildF64CopySign(Node* left, Node* right);
 
-  Node* BuildI32ConvertFloat(Node* input, wasm::WasmCodePosition position,
-                             NumericImplementation impl, Type int_type,
-                             Type float_type, const Operator* conv_op,
-                             const wasm::WasmOpcode check_op);
-  Node* BuildI32SConvertF32(Node* input, wasm::WasmCodePosition position,
-                            NumericImplementation impl);
-  Node* BuildI32SConvertF64(Node* input, wasm::WasmCodePosition position,
-                            NumericImplementation impl);
-  Node* BuildI32UConvertF32(Node* input, wasm::WasmCodePosition position,
-                            NumericImplementation impl);
-  Node* BuildI32UConvertF64(Node* input, wasm::WasmCodePosition position,
-                            NumericImplementation impl);
+  Node* BuildIntConvertFloat(Node* input, wasm::WasmCodePosition position,
+                             wasm::WasmOpcode, Type int_type, Type float_type);
   Node* BuildI32Ctz(Node* input);
   Node* BuildI32Popcnt(Node* input);
   Node* BuildI64Ctz(Node* input);
@@ -576,13 +566,15 @@ class WasmGraphBuilder {
       const MachineType result_type, wasm::WasmCodePosition position);
   Node* BuildI64CcallConvertFloat(Node* input, wasm::WasmCodePosition position,
                                   NumericImplementation impl, Type int_type,
-                                  Type float_type, ExternalReference call_ref);
+                                  Type float_type);
+#if 0
   Node* BuildI64TruncConvertFloat(Node* input, wasm::WasmCodePosition position,
                                   NumericImplementation impl, Type int_type,
-                                  Type float_type, const Operator* trunc_op);
+                                  Type float_type);
 
   Node* BuildI64SConvertF32(Node* input, wasm::WasmCodePosition position,
                             NumericImplementation impl);
+#endif
   Node* BuildI64UConvertF32(Node* input, wasm::WasmCodePosition position);
   Node* BuildI64SConvertF64(Node* input, wasm::WasmCodePosition position);
   Node* BuildI64UConvertF64(Node* input, wasm::WasmCodePosition position);

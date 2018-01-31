@@ -57,6 +57,28 @@ namespace compiler {
   V8_Fatal(__FILE__, __LINE__, "Unsupported opcode #%d:%s", (opcode), \
            wasm::WasmOpcodes::OpcodeName(opcode));
 
+// This class extends the public API of WasmGraphBuilder to include methods
+// graph() and jsgraph().
+struct WasmGraphBuilder::Extender {
+ private:
+  WasmGraphBuilder* builder_;
+
+ public:
+  explicit Extender(WasmGraphBuilder* builder) : builder_(builder) {}
+  Extender(Extender& e) : builder_(e.builder_) {}
+  Extender(Extender&& e) : builder_(e.builder_) {}
+
+  Extender& operator=(Extender& e) {
+    builder_ = e.builder_;
+    return *this;
+  }
+
+  WasmGraphBuilder* operator->() { return builder_; }
+
+  JSGraph* jsgraph() { return builder_->jsgraph(); }
+  Graph* graph() { return builder_->graph(); }
+};
+
 namespace {
 
 constexpr uint32_t kBytesPerExceptionValuesArrayElement = 2;
@@ -564,15 +586,25 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       op = m->Float64Sqrt();
       break;
     case wasm::kExprI32SConvertF64:
-      return BuildI32SConvertF64(input, position, NumericImplementation::kTrap);
     case wasm::kExprI32SConvertSatF64:
-      return BuildI32SConvertF64(input, position,
-                                 NumericImplementation::kSaturate);
+      return BuildIntConvertFloat(input, position, opcode, Type::kInt32s,
+                                  Type::kFloat64);
+#if 0
+    case wasm::kExprI32SConvertSatF64:
+      return BuildIntConvertFloat(input, position,
+                                  NumericImplementation::kSaturate,
+                                  Type::kInt32s, Type::kFloat64);
+#endif
     case wasm::kExprI32UConvertF64:
-      return BuildI32UConvertF64(input, position, NumericImplementation::kTrap);
     case wasm::kExprI32UConvertSatF64:
-      return BuildI32UConvertF64(input, position,
-                                 NumericImplementation::kSaturate);
+      return BuildIntConvertFloat(input, position, opcode, Type::kInt32u,
+                                  Type::kFloat64);
+#if 0
+    case wasm::kExprI32UConvertSatF64:
+      return BuildIntConvertFloat(input, position,
+                                  NumericImplementation::kSaturate,
+                                  Type::kInt32u, Type::kFloat64);
+#endif
     case wasm::kExprI32AsmjsSConvertF64:
       return BuildI32AsmjsSConvertF64(input);
     case wasm::kExprI32AsmjsUConvertF64:
@@ -593,15 +625,25 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       op = m->RoundUint32ToFloat32();
       break;
     case wasm::kExprI32SConvertF32:
-      return BuildI32SConvertF32(input, position, NumericImplementation::kTrap);
     case wasm::kExprI32SConvertSatF32:
-      return BuildI32SConvertF32(input, position,
-                                 NumericImplementation::kSaturate);
+      return BuildIntConvertFloat(input, position, opcode, Type::kInt32s,
+                                  Type::kFloat32);
+#if 0
+    case wasm::kExprI32SConvertSatF32:
+      return BuildIntConvertFloat(input, position,
+                                  NumericImplementation::kSaturate,
+                                  Type::kInt32s, Type::kFloat32);
+#endif
     case wasm::kExprI32UConvertF32:
-      return BuildI32UConvertF32(input, position, NumericImplementation::kTrap);
     case wasm::kExprI32UConvertSatF32:
-      return BuildI32UConvertF32(input, position,
-                                 NumericImplementation::kSaturate);
+      return BuildIntConvertFloat(input, position, opcode, Type::kInt32u,
+                                  Type::kFloat32);
+#if 0
+    case wasm::kExprI32UConvertSatF32:
+      return BuildIntConvertFloat(input, position,
+                                  NumericImplementation::kSaturate,
+                                  Type::kInt32u, Type::kFloat32);
+#endif
     case wasm::kExprI32AsmjsSConvertF32:
       return BuildI32AsmjsSConvertF32(input);
     case wasm::kExprI32AsmjsUConvertF32:
@@ -796,10 +838,24 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       op = m->SignExtendWord32ToInt64();
       break;
     case wasm::kExprI64SConvertF32:
-      return BuildI64SConvertF32(input, position, NumericImplementation::kTrap);
+      return jsgraph()->machine()->Is32()
+                 ? BuildI64CcallConvertFloat(input, position,
+                                             NumericImplementation::kTrap,
+                                             Type::kInt64s, Type::kFloat32)
+                 : BuildIntConvertFloat(input, position, opcode, Type::kInt64s,
+                                        Type::kFloat32);
     case wasm::kExprI64SConvertSatF32:
+#if 0
       return BuildI64SConvertF32(input, position,
                                  NumericImplementation::kSaturate);
+#else
+      return jsgraph()->machine()->Is32()
+                 ? BuildI64CcallConvertFloat(input, position,
+                                             NumericImplementation::kSaturate,
+                                             Type::kInt64s, Type::kFloat32)
+                 : BuildIntConvertFloat(input, position, opcode, Type::kInt64s,
+                                        Type::kFloat32);
+#endif
     case wasm::kExprI64SConvertF64:
       return BuildI64SConvertF64(input, position);
     case wasm::kExprI64UConvertF32:
@@ -1393,6 +1449,35 @@ Node* WasmGraphBuilder::BuildF64CopySign(Node* left, Node* right) {
 
 namespace {
 
+WasmGraphBuilder::NumericImplementation NumericImpl(wasm::WasmOpcode opcode) {
+  switch (opcode) {
+    case wasm::kExprI32SConvertF32:
+    case wasm::kExprI32UConvertF32:
+    case wasm::kExprI32SConvertF64:
+    case wasm::kExprI32UConvertF64:
+    case wasm::kExprI64SConvertF32:
+      return WasmGraphBuilder::NumericImplementation::kTrap;
+    case wasm::kExprI32SConvertSatF32:
+    case wasm::kExprI32UConvertSatF32:
+    case wasm::kExprI32SConvertSatF64:
+    case wasm::kExprI32UConvertSatF64:
+    case wasm::kExprI64SConvertSatF32:
+      return WasmGraphBuilder::NumericImplementation::kSaturate;
+    default:
+      UNREACHABLE();
+  }
+}
+
+bool IsI32(WasmGraphBuilder::Type type) {
+  switch (type) {
+    case WasmGraphBuilder::Type::kInt32s:
+    case WasmGraphBuilder::Type::kInt32u:
+      return true;
+    default:
+      return false;
+  }
+}
+
 MachineRepresentation word_rep(WasmGraphBuilder::Type type) {
   switch (type) {
     case WasmGraphBuilder::Type::kInt32s:
@@ -1405,7 +1490,7 @@ MachineRepresentation word_rep(WasmGraphBuilder::Type type) {
   }
 }
 
-Node* zero(WasmGraphBuilder* builder, WasmGraphBuilder::Type type) {
+Node* zero(WasmGraphBuilder::Extender builder, WasmGraphBuilder::Type type) {
   switch (type) {
     case WasmGraphBuilder::Type::kInt32s:
     case WasmGraphBuilder::Type::kInt32u:
@@ -1421,7 +1506,7 @@ Node* zero(WasmGraphBuilder* builder, WasmGraphBuilder::Type type) {
   }
 }
 
-Node* min(WasmGraphBuilder* builder, WasmGraphBuilder::Type type) {
+Node* min(WasmGraphBuilder::Extender builder, WasmGraphBuilder::Type type) {
   switch (type) {
     case WasmGraphBuilder::Type::kInt32s:
       return builder->Int32Constant(std::numeric_limits<int32_t>::min());
@@ -1434,7 +1519,7 @@ Node* min(WasmGraphBuilder* builder, WasmGraphBuilder::Type type) {
   }
 }
 
-Node* max(WasmGraphBuilder* builder, WasmGraphBuilder::Type type) {
+Node* max(WasmGraphBuilder::Extender builder, WasmGraphBuilder::Type type) {
   switch (type) {
     case WasmGraphBuilder::Type::kInt32s:
       return builder->Int32Constant(std::numeric_limits<int32_t>::max());
@@ -1480,27 +1565,169 @@ wasm::WasmOpcode lt_op(WasmGraphBuilder::Type type) {
   }
 }
 
+const Operator* convert_op(WasmGraphBuilder::Extender builder,
+                           WasmGraphBuilder::Type to_type,
+                           WasmGraphBuilder::Type from_type) {
+  switch (to_type) {
+    case WasmGraphBuilder::Type::kInt32s:
+      switch (from_type) {
+        case WasmGraphBuilder::Type::kFloat32:
+          return builder.jsgraph()->machine()->TruncateFloat32ToInt32();
+        case WasmGraphBuilder::Type::kFloat64:
+          return builder.jsgraph()->machine()->ChangeFloat64ToInt32();
+        default:
+          break;
+      }
+      break;
+    case WasmGraphBuilder::Type::kInt32u:
+      switch (from_type) {
+        case WasmGraphBuilder::Type::kFloat32:
+          return builder.jsgraph()->machine()->TruncateFloat32ToUint32();
+        case WasmGraphBuilder::Type::kFloat64:
+          return builder.jsgraph()->machine()->TruncateFloat64ToUint32();
+        default:
+          break;
+      }
+      break;
+    case WasmGraphBuilder::Type::kInt64s:
+      switch (from_type) {
+        case WasmGraphBuilder::Type::kFloat32:
+          return builder.jsgraph()->machine()->TryTruncateFloat32ToInt64();
+        default:
+          break;
+      }
+      break;
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
+wasm::WasmOpcode check_op(WasmGraphBuilder::Type to_type,
+                          WasmGraphBuilder::Type from_type) {
+  switch (to_type) {
+    case WasmGraphBuilder::Type::kInt32s:
+      switch (from_type) {
+        case WasmGraphBuilder::Type::kFloat32:
+          return wasm::kExprF32SConvertI32;
+        case WasmGraphBuilder::Type::kFloat64:
+          return wasm::kExprF64SConvertI32;
+        default:
+          break;
+      }
+      break;
+    case WasmGraphBuilder::Type::kInt32u:
+      switch (from_type) {
+        case WasmGraphBuilder::Type::kFloat32:
+          return wasm::kExprF32UConvertI32;
+        case WasmGraphBuilder::Type::kFloat64:
+          return wasm::kExprF64UConvertI32;
+        default:
+          break;
+      }
+      break;
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
+Node* convert_trap_test(WasmGraphBuilder::Extender builder,
+                        WasmGraphBuilder::Type int_ty,
+                        WasmGraphBuilder::Type float_ty, Node* trunc,
+                        Node* converted_value) {
+  switch (int_ty) {
+    case WasmGraphBuilder::Type::kInt32s:
+    case WasmGraphBuilder::Type::kInt32u: {
+      // Convert the result back to a float. If we end up at a different value
+      // than the truncated input value, then there has been an overflow and we
+      // trap/saturate.
+      Node* check = builder->Unop(check_op(int_ty, float_ty), converted_value);
+      return builder->Binop(ne_op(float_ty), trunc, check);
+    }
+    case WasmGraphBuilder::Type::kInt64s: {
+      return builder.graph()->NewNode(
+          builder.jsgraph()->common()->Projection(1), trunc,
+          builder.graph()->start());
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
+Node* convert_saturate_test(WasmGraphBuilder::Extender builder,
+                            WasmGraphBuilder::Type int_ty,
+                            WasmGraphBuilder::Type float_ty, Node* trunc,
+                            Node* converted_value) {
+  switch (int_ty) {
+    case WasmGraphBuilder::Type::kInt32s:
+    case WasmGraphBuilder::Type::kInt32u:
+      return convert_trap_test(builder, int_ty, float_ty, trunc,
+                               converted_value);
+    case WasmGraphBuilder::Type::kInt64s: {
+      Node* overflow =
+          convert_trap_test(builder, int_ty, float_ty, trunc, converted_value);
+      return builder->Binop(wasm::kExprI64Eq, overflow,
+                            builder->Int64Constant(0));
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
+Node* ConvertTrap(WasmGraphBuilder::Extender builder,
+                  wasm::WasmCodePosition position,
+                  WasmGraphBuilder::Type int_ty,
+                  WasmGraphBuilder::Type float_ty, Node* trunc,
+                  Node* converted_value) {
+  switch (int_ty) {
+    case WasmGraphBuilder::Type::kInt32s:
+    case WasmGraphBuilder::Type::kInt32u: {
+      Node* test =
+          convert_trap_test(builder, int_ty, float_ty, trunc, converted_value);
+      builder->TrapIfTrue(wasm::kTrapFloatUnrepresentable, test, position);
+      return converted_value;
+    }
+    case WasmGraphBuilder::Type::kInt64s: {
+      Node* overflow =
+          convert_trap_test(builder, int_ty, float_ty, trunc, converted_value);
+      builder->ZeroCheck64(wasm::kTrapFloatUnrepresentable, overflow, position);
+      return converted_value;
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
 }  // namespace
 
-Node* WasmGraphBuilder::BuildI32ConvertFloat(Node* input,
+Node* WasmGraphBuilder::BuildIntConvertFloat(Node* input,
                                              wasm::WasmCodePosition position,
-                                             NumericImplementation impl,
-                                             Type int_ty, Type float_ty,
-                                             const Operator* conv_op,
-                                             const wasm::WasmOpcode check_op) {
-  Node* trunc = Unop(trunc_op(float_ty), input);
-  Node* converted_value = graph()->NewNode(conv_op, trunc);
-
-  // Convert the result back to a float. If we end up at a different value
-  // than the truncated input value, then there has been an overflow and we
-  // trap/saturate.
-  Node* check = Unop(check_op, converted_value);
-  Node* test = Binop(ne_op(float_ty), trunc, check);
+                                             wasm::WasmOpcode opcode,
+                                             Type int_ty, Type float_ty) {
+  NumericImplementation impl = NumericImpl(opcode);
+  bool is_i32 = IsI32(int_ty);
+  Node* trunc = nullptr;
+  Node* converted_value = nullptr;
+  if (is_i32) {
+    trunc = Unop(trunc_op(float_ty), input);
+    converted_value =
+        graph()->NewNode(convert_op(this, int_ty, float_ty), trunc);
+  } else {
+    const Operator* trunc_op = convert_op(this, int_ty, float_ty);
+    trunc = graph()->NewNode(trunc_op, input);
+    converted_value = graph()->NewNode(jsgraph()->common()->Projection(0),
+                                       trunc, graph()->start());
+  }
+  DCHECK_NOT_NULL(trunc);
+  DCHECK_NOT_NULL(converted_value);
   switch (impl) {
     case NumericImplementation::kTrap:
-      TrapIfTrue(wasm::kTrapFloatUnrepresentable, test, position);
-      return converted_value;
+      return ConvertTrap(this, position, int_ty, float_ty, trunc,
+                         converted_value);
     case NumericImplementation::kSaturate: {
+      Node* test =
+          convert_saturate_test(this, int_ty, float_ty, trunc, converted_value);
       Diamond tl_d(graph(), jsgraph()->common(), test, BranchHint::kFalse);
       tl_d.Chain(Control());
       Node* nan_test = Binop(ne_op(float_ty), input, input);
@@ -1516,41 +1743,6 @@ Node* WasmGraphBuilder::BuildI32ConvertFloat(Node* input,
     }
   }
   UNREACHABLE();
-}
-
-Node* WasmGraphBuilder::BuildI32SConvertF32(Node* input,
-                                            wasm::WasmCodePosition position,
-                                            NumericImplementation impl) {
-  return BuildI32ConvertFloat(input, position, impl, Type::kInt32s,
-                              Type::kFloat32,
-                              jsgraph()->machine()->TruncateFloat32ToInt32(),
-                              wasm::kExprF32SConvertI32);
-}
-
-Node* WasmGraphBuilder::BuildI32SConvertF64(Node* input,
-                                            wasm::WasmCodePosition position,
-                                            NumericImplementation impl) {
-  return BuildI32ConvertFloat(
-      input, position, impl, Type::kInt32s, Type::kFloat64,
-      jsgraph()->machine()->ChangeFloat64ToInt32(), wasm::kExprF64SConvertI32);
-}
-
-Node* WasmGraphBuilder::BuildI32UConvertF32(Node* input,
-                                            wasm::WasmCodePosition position,
-                                            NumericImplementation impl) {
-  return BuildI32ConvertFloat(input, position, impl, Type::kInt32u,
-                              Type::kFloat32,
-                              jsgraph()->machine()->TruncateFloat32ToUint32(),
-                              wasm::kExprF32UConvertI32);
-}
-
-Node* WasmGraphBuilder::BuildI32UConvertF64(Node* input,
-                                            wasm::WasmCodePosition position,
-                                            NumericImplementation impl) {
-  return BuildI32ConvertFloat(input, position, impl, Type::kInt32u,
-                              Type::kFloat64,
-                              jsgraph()->machine()->TruncateFloat64ToUint32(),
-                              wasm::kExprF64UConvertI32);
 }
 
 Node* WasmGraphBuilder::BuildI32AsmjsSConvertF32(Node* input) {
@@ -1814,35 +2006,11 @@ Node* WasmGraphBuilder::BuildIntToFloatConversionInstruction(
   return load;
 }
 
+#if 0
 Node* WasmGraphBuilder::BuildI64TruncConvertFloat(
     Node* input, wasm::WasmCodePosition position, NumericImplementation impl,
-    Type int_ty, Type float_ty, const Operator* trunc_op) {
-  Node* trunc = graph()->NewNode(trunc_op, input);
-  Node* converted_value = graph()->NewNode(jsgraph()->common()->Projection(0),
-                                           trunc, graph()->start());
-  Node* overflow = graph()->NewNode(jsgraph()->common()->Projection(1), trunc,
-                                    graph()->start());
-  switch (impl) {
-    case NumericImplementation::kTrap:
-      ZeroCheck64(wasm::kTrapFloatUnrepresentable, overflow, position);
-      return converted_value;
-    case NumericImplementation::kSaturate: {
-      Node* test = Binop(wasm::kExprI64Eq, overflow, Int64Constant(0));
-      Diamond tl_d(graph(), jsgraph()->common(), test, BranchHint::kFalse);
-      tl_d.Chain(Control());
-      Node* nan_test = Binop(ne_op(float_ty), input, input);
-      Diamond nan_d(graph(), jsgraph()->common(), nan_test, BranchHint::kFalse);
-      nan_d.Nest(tl_d, true);
-      Node* neg_test = Binop(lt_op(float_ty), input, zero(this, float_ty));
-      Diamond sat_d(graph(), jsgraph()->common(), neg_test, BranchHint::kNone);
-      sat_d.Nest(nan_d, false);
-      Node* sat_val =
-          sat_d.Phi(word_rep(int_ty), min(this, int_ty), max(this, int_ty));
-      Node* nan_val = nan_d.Phi(word_rep(int_ty), zero(this, int_ty), sat_val);
-      return tl_d.Phi(word_rep(int_ty), nan_val, converted_value);
-    }
-  }
-  UNREACHABLE();
+    Type int_ty, Type float_ty) {
+  return BuildIntConvertFloat(input, position, impl, int_ty, float_ty);
 }
 
 Node* WasmGraphBuilder::BuildI64SConvertF32(Node* input,
@@ -1850,14 +2018,16 @@ Node* WasmGraphBuilder::BuildI64SConvertF32(Node* input,
                                             NumericImplementation impl) {
   if (jsgraph()->machine()->Is32()) {
     return BuildI64CcallConvertFloat(
-        input, position, impl, Type::kInt64s, Type::kFloat32,
+        input, position, impl, Type::kInt64s, Type::kFloat32);
+#if 0
         ExternalReference::wasm_float32_to_int64(jsgraph()->isolate()));
+#endif
   } else {
-    return BuildI64TruncConvertFloat(
-        input, position, impl, Type::kInt64s, Type::kFloat32,
-        jsgraph()->machine()->TryTruncateFloat32ToInt64());
+    return BuildI64TruncConvertFloat(input, position, impl, Type::kInt64s,
+                                     Type::kFloat32);
   }
 }
+#endif
 
 Node* WasmGraphBuilder::BuildI64UConvertF32(Node* input,
                                             wasm::WasmCodePosition position) {
@@ -1946,9 +2116,33 @@ Node* WasmGraphBuilder::BuildFloatToIntConversionInstruction(
   return load;
 }
 
+namespace {
+
+ExternalReference convert_ccall_ref(WasmGraphBuilder::Extender builder,
+                                    WasmGraphBuilder::Type int_ty,
+                                    WasmGraphBuilder::Type float_ty) {
+  switch (int_ty) {
+    case WasmGraphBuilder::Type::kInt64s:
+      switch (float_ty) {
+        case WasmGraphBuilder::Type::kFloat32:
+          return ExternalReference::wasm_float32_to_int64(
+              builder.jsgraph()->isolate());
+        default:
+          break;
+      }
+      break;
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
+}  // namespace
+
 Node* WasmGraphBuilder::BuildI64CcallConvertFloat(
     Node* input, wasm::WasmCodePosition position, NumericImplementation impl,
-    Type int_ty, Type float_ty, ExternalReference call_ref) {
+    Type int_ty, Type float_ty) {
+  ExternalReference call_ref = convert_ccall_ref(this, int_ty, float_ty);
   const MachineType result_type = MachineType::Int64();
   MachineRepresentation parameter_representation =  // make local
       MachineRepresentation::kFloat32;
