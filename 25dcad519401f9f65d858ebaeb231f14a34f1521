@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "20af9d06_51001c01",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T08:12:54Z",
+      "side": 1,
+      "message": "Why do we need this part? Could we not do with only the left condition? If no random-seed is passed, maybe we can just initialize the test_config seed to something?",
+      "range": {
+        "startLine": 628,
+        "startChar": 47,
+        "endLine": 628,
+        "endChar": 70
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c544dfc_e0e1cb27",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T08:12:54Z",
+      "side": 1,
+      "message": "I think the typical developer default should not use this value. I.e. stress\u003d\u003d1 and no seed passed.\n\nMaybe just pass j and let inside SeedProc decide if we should go parallel or not? E.g. stress\u003d1-\u003enot parallel, stress\u003e\u003d1-\u003eparallel to the degree of the stress with max j*4.",
+      "range": {
+        "startLine": 631,
+        "startChar": 22,
+        "endLine": 631,
+        "endChar": 36
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cfff370_dd8c5195",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 1
@@ -18,6 +64,29 @@
         "startChar": 4,
         "endLine": 25,
         "endChar": 33
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a95183_b90430e9",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T08:12:54Z",
+      "side": 1,
+      "message": "Could you explain in which situation we\u0027d get this to be False? And what would happen then?",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 40
       },
       "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
