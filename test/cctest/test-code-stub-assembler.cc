@@ -2065,7 +2065,7 @@ TEST(AllocateAndSetJSPromise) {
   CHECK(result->IsJSPromise());
   Handle<JSPromise> js_promise = Handle<JSPromise>::cast(result);
   CHECK_EQ(v8::Promise::kRejected, js_promise->status());
-  CHECK_EQ(Smi::FromInt(1), js_promise->result());
+  CHECK_EQ(Smi::FromInt(1), js_promise->reactions_or_result());
   CHECK(!js_promise->has_handler());
 }
 

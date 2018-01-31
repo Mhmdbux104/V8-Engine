@@ -26734,7 +26734,7 @@ TEST(DynamicImport) {
       i_isolate->RunHostImportModuleDynamicallyCallback(referrer, specifier);
   i::Handle<i::JSPromise> promise = maybe_promise.ToHandleChecked();
   isolate->RunMicrotasks();
-  CHECK(result->Equals(i::String::cast(promise->result())));
+  CHECK(result->Equals(i::String::cast(promise->reactions_or_result())));
 }
 
 void HostInitializeImportMetaObjectCallbackStatic(Local<Context> context,
