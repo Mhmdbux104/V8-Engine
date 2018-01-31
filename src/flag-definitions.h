@@ -1028,6 +1028,10 @@ DEFINE_BOOL(profile_deserialization, false,
 DEFINE_BOOL(serialization_statistics, false,
             "Collect statistics on serialized objects.")
 
+// Isolate-independent builtins.
+DEFINE_BOOL(stress_off_heap_code, false,
+            "Move code objects off-heap for testing.")
+
 // Regexp
 DEFINE_BOOL(regexp_optimization, true, "generate optimized regexp code")
 DEFINE_BOOL(regexp_mode_modifiers, false, "enable inline flags in regexp.")
