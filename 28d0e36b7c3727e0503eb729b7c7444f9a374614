@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82c6cd77_b1a6d141",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f43bf519_d31d694f",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25b8e678_9020dab8",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-30T13:05:50Z",
       "side": 1,
       "message": "This should actually just be:\n\n  Node* descriptor_name_index \u003d\n     DescriptorArrayToKeyIndex(descriptor_number);\n\nLoadPropertyFromFastObject takes {name_index} as parameter which points to the key of an entry-triplet in the DescriptorArray (see descriptor-array.h).\nThis just happens to be okay because DescriptorArray::kEntryValueIndex \u003d\u003d DescriptorArray::kFirstIndex.",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bea616_4b354e89",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "25b8e678_9020dab8",
       "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "67b51df3_17b63f52",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fb6ce523_537e3b8e",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "125e1980_c1c2401d",
         "filename": "test/mjsunit/es8/object-entries.js",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2018-01-30T12:34:49Z",
       "side": 1,
       "message": "Maybe also duplicate the test here (you never know :P):\n\n  const resultEntries \u003d [ [\"0\", ...],...];\n  assertEquals(resultEntries, Object.entries(O));\n  assertEquals(resultEntries, Object.entries(O));\n  ...",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cf529b_3730d25b",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "125e1980_c1c2401d",
       "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2fb58644_4ee7ed25",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "I think that is more better.\nDone.",
+      "parentUuid": "eb1713d2_377b26c2",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6357b32_57a9b7e1",
         "filename": "test/mjsunit/es8/object-entries.js",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2018-01-30T12:34:49Z",
       "side": 1,
       "message": "See comment below. Do something like the following here:\n\n  ...\n  assertEquals(..., log);\n  // Reset the log after initializing the enum-cache.\n  log \u003d [];\n  ...",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22b232b_89a16acc",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b6357b32_57a9b7e1",
       "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "4a543aca_8f98c100",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8905bc59_59b683d0",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a824ca6_9ac2c521",
         "filename": "test/mjsunit/es8/object-entries.js",
         "patchSetId": 4
@@ -132,6 +258,24 @@
       "writtenOn": "2018-01-30T12:34:49Z",
       "side": 1,
       "message": "same here, separate out the distinct parts into the for-loop block.",
+      "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045b749e_b09fa16b",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-01-31T05:36:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0a824ca6_9ac2c521",
       "revId": "28d0e36b7c3727e0503eb729b7c7444f9a374614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
