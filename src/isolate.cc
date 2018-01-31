@@ -2056,7 +2056,7 @@ bool InternalPromiseHasUserDefinedRejectHandler(Isolate* isolate,
     return true;
   }
 
-  for (Handle<Object> current(promise->reactions(), isolate);
+  for (Handle<Object> current(promise->reactions_or_result(), isolate);
        !current->IsSmi();) {
     Handle<PromiseReaction> reaction = Handle<PromiseReaction>::cast(current);
     Handle<HeapObject> promise_or_capability(reaction->promise_or_capability(),
