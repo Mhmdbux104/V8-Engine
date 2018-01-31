@@ -68,20 +68,21 @@ function DefineHigherOrderTests(tests) {
 }
 
 // Higher-order Array builtins.
-load('filter.js');
-load('map.js');
-load('every.js');
-load('some.js');
-load('for-each.js');
-load('reduce.js');
-load('reduce-right.js');
-load('find.js');
-load('find-index.js');
-load('of.js');
-
-// Other Array builtins.
-load('join.js');
-load('to-string.js');
+// load('filter.js');
+// load('map.js');
+// load('every.js');
+// load('some.js');
+// load('for-each.js');
+// load('reduce.js');
+// load('reduce-right.js');
+// load('find.js');
+// load('find-index.js');
+//
+// // Other Array builtins.
+load('from.js');
+// load('of.js');
+// load('join.js');
+// load('to-string.js');
 
 var success = true;
 

@@ -1,6 +1,6 @@
 {
   "name": "JSTests",
-  "run_count": 3,
+  "run_count": 10,
   "run_count_arm": 1,
   "run_count_arm64": 1,
   "timeout": 120,
@@ -410,7 +410,7 @@
       "resources": [
         "filter.js", "map.js", "every.js", "join.js", "some.js",
         "reduce.js", "reduce-right.js", "to-string.js", "find.js",
-        "find-index.js", "of.js"
+        "find-index.js", "from.js", "of.js"
       ],
       "flags": [
         "--allow-natives-syntax"
@@ -486,7 +486,16 @@
         {"name": "SmallTransplantedArrayOf"},
         {"name": "SmallDoubleArrayOf"},
         {"name": "SmallStringArrayOf"},
-        {"name": "SmallMixedArrayOf"}
+        {"name": "SmallMixedArrayOf"},
+        {"name": "SmiArrayFrom"},
+        {"name": "SmallSmiArrayFrom"},
+        {"name": "SmiArrayNoMapFrom"},
+        {"name": "SmiArrayNoIteratorFrom"},
+        {"name": "TransplantedArrayFrom"},
+        {"name": "DoubleArrayFrom"},
+        {"name": "StringArrayFrom"},
+        {"name": "StringArrayNoMapFrom"},
+        {"name": "MixedArrayFrom"}
       ]
     },
     {
