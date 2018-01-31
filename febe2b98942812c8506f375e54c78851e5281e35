@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b0c9d5_995836dc",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-31T00:35:26Z",
+      "side": 1,
+      "message": "For consistency this would be called \"IsPrivateFieldField\". I think this is a good example for when consistency is not the best strategy :)",
+      "range": {
+        "startLine": 1569,
+        "startChar": 8,
+        "endLine": 1569,
+        "endChar": 22
+      },
+      "revId": "febe2b98942812c8506f375e54c78851e5281e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dffee72_a5663ebb",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-01-31T00:35:26Z",
+      "side": 1,
+      "message": "There\u0027s more to this, right? The reason this is MUST_USE_RESULT is that the ParseInfo\u0027s error handler will be populated with an error. I think that\u0027s worth mentioning too.",
+      "revId": "febe2b98942812c8506f375e54c78851e5281e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
