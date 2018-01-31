@@ -54,6 +54,7 @@
 #include "src/profiler/cpu-profiler.h"
 #include "src/unicode-inl.h"
 #include "src/utils.h"
+#include "src/vector.h"
 #include "src/vm-state.h"
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
@@ -7561,8 +7562,12 @@ TEST(ErrorReporting) {
 }
 
 static size_t dcheck_count;
-void DcheckErrorCallback(const char* file, int line, const char* message) {
-  last_message = message;
+void DcheckErrorCallback(const char* file, int line, const char* format,
+                         va_list args) {
+  static i::ScopedVector<char> buffer(1024);
+  // If this check fails: |buffer| isn't big enough to format the input.
+  CHECK_NE(i::VSNPrintF(buffer, format, args), -1);
+  last_message = &buffer[0];
   ++dcheck_count;
 }
 
@@ -26749,6 +26754,7 @@ v8::MaybeLocal<Module> UnexpectedModuleResolveCallback(Local<Context> context,
                                                        Local<String> specifier,
                                                        Local<Module> referrer) {
   CHECK_WITH_MSG(false, "Unexpected call to resolve callback");
+  return v8::MaybeLocal<Module>();
 }
 
 TEST(ImportMeta) {

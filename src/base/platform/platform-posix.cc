@@ -18,6 +18,7 @@
 #include <unistd.h>
 
 #include <sys/mman.h>
+#include <sys/ptrace.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
 #include <sys/time.h>
@@ -163,6 +164,14 @@ int ReclaimInaccessibleMemory(void* address, size_t size) {
 }
 
 #endif  // !V8_OS_FUCHSIA
+
+bool IsDebuggerPresent() {
+  static bool is_debugger_present =
+      ptrace(PTRACE_TRACEME, 0, 1, 0) < 0
+          ? true
+          : (ptrace(PTRACE_DETACH, 0, 1, 0), false);
+  return is_debugger_present;
+}
 
 }  // namespace
 
@@ -377,6 +386,8 @@ void OS::Abort() {
 
 
 void OS::DebugBreak() {
+  if (g_hard_abort) OS::Abort();
+
 #if V8_HOST_ARCH_ARM
   asm("bkpt 0");
 #elif V8_HOST_ARCH_ARM64
