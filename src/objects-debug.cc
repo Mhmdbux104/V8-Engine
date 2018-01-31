@@ -1125,10 +1125,12 @@ void PromiseReaction::PromiseReactionVerify() {
 void JSPromise::JSPromiseVerify() {
   CHECK(IsJSPromise());
   JSObjectVerify();
-  VerifyPointer(result());
-  VerifyPointer(reactions());
-  CHECK(reactions()->IsSmi() || reactions()->IsPromiseReaction());
+  VerifyPointer(reactions_or_result());
   VerifySmiField(kFlagsOffset);
+  if (status() == Promise::kPending) {
+    CHECK(reactions_or_result()->IsSmi() ||
+          reactions_or_result()->IsPromiseReaction());
+  }
 }
 
 template <typename Derived>

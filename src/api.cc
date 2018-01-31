@@ -7491,7 +7491,7 @@ Local<Value> Promise::Result() {
   i::Handle<i::JSPromise> js_promise = i::Handle<i::JSPromise>::cast(promise);
   Utils::ApiCheck(js_promise->status() != kPending, "v8_Promise_Result",
                   "Promise is still pending");
-  i::Handle<i::Object> result(js_promise->result(), isolate);
+  i::Handle<i::Object> result(js_promise->reactions_or_result(), isolate);
   return Utils::ToLocal(result);
 }
 
