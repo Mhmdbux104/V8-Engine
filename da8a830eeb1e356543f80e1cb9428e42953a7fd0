@@ -22,6 +22,29 @@
       "revId": "da8a830eeb1e356543f80e1cb9428e42953a7fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55257efa_e185b997",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-01-31T13:06:02Z",
+      "side": 1,
+      "message": "nit: Second sentence of this comment is obsolete now, lets drop it to not confuse ourselves.",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 66
+      },
+      "revId": "da8a830eeb1e356543f80e1cb9428e42953a7fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
