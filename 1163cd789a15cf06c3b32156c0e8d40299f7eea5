@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15e04263_86738b81",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Ah, great idea! Done.",
+      "parentUuid": "93f04d14_00181f5e",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6d692c2_f81651fa",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de8a113_227fec10",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d692c2_f81651fa",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "743851b2_2e17f396",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c303d87b_0fa5ad11",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94cca41f_92567a2c",
         "filename": "src/compiler/js-type-hint-lowering.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0b85a9_3d7f77b8",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94cca41f_92567a2c",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "95cdd783_b3b88459",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82f97cd_4989e499",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c56860f6_5b8fc2f3",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2005732_7a7fbdb5",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Oh wow, thanks for catching that!",
+      "parentUuid": "c56860f6_5b8fc2f3",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "801db2e2_f84fa840",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Indeed, done.",
+      "parentUuid": "e66240b2_2f3cf5fc",
+      "range": {
+        "startLine": 431,
+        "startChar": 10,
+        "endLine": 431,
+        "endChar": 16
+      },
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7eaba9f9_0fab48c8",
         "filename": "src/feedback-vector.h",
         "patchSetId": 3
@@ -141,6 +273,24 @@
       "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23bc16e6_f95698b8",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eaba9f9_0fab48c8",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "0b9c2fe9_fce45f68",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60defaf_300e147b",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cda86c32_9947be57",
         "filename": "src/ic/ic.cc",
         "patchSetId": 3
@@ -175,6 +343,24 @@
       "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55eed307_8c772810",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Yep, as discussed I\u0027ll leave it this way for now. I will cache the kind in the Nexus, but for readability, I\u0027ll let the IC constructors consume only what they need to be functional (vector+slot). If it shows up as important, then we can pass kind later, too.",
+      "parentUuid": "cda86c32_9947be57",
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +384,30 @@
       "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc7fa9f_a9d3672f",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-01-31T12:41:52Z",
+      "side": 1,
+      "message": "Insightful point..! I made it a utility function in objects-printer.cc, the only call site.",
+      "parentUuid": "f443badd_86de8b7a",
+      "range": {
+        "startLine": 811,
+        "startChar": 12,
+        "endLine": 811,
+        "endChar": 32
+      },
+      "revId": "1163cd789a15cf06c3b32156c0e8d40299f7eea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
