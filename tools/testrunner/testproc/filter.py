@@ -6,6 +6,7 @@ from collections import defaultdict
 import fnmatch
 
 from . import base
+from ..local import statusfile
 
 
 class StatusFileFilterProc(base.TestProcFilter):
@@ -81,3 +82,9 @@ class NameFilterProc(base.TestProcFilter):
       if fnmatch.fnmatch(test.path, g):
         return False
     return True
+
+
+class PredictableFilterProc(base.TestProcFilter):
+  def _filter(self, test):
+    return (statusfile.FAIL in test.expected_outcomes or
+            test.output_proc.negative)
