@@ -22,6 +22,30 @@
       "revId": "4b35b9307a984011c72d4b478e8ecfddb28aa914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c667f76c_5bb19204",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T11:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12bba430_8facc1ec",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "4b35b9307a984011c72d4b478e8ecfddb28aa914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

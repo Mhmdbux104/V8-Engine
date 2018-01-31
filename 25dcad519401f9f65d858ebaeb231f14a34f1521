@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7051bcdb_7729a336",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T11:35:24Z",
+      "side": 1,
+      "message": "Test config has random seed which is always not None. It\u0027s either random seed passed as an argument or random random seed.\n\nstress \u003d\u003d 1, seed \u003d\u003d None: use random random seed from test config\nstress \u003d\u003d 1, seed !\u003d None: use user random seed from test config\nstress \u003e 1, seed \u003d\u003d None: generate new random seed for each subtest and override test config\nstress \u003e 1, seed !\u003d None: use the same seed for all subtests and override test config",
+      "parentUuid": "2b3d1d35_ac4ac6b2",
+      "range": {
+        "startLine": 628,
+        "startChar": 47,
+        "endLine": 628,
+        "endChar": 70
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c544dfc_e0e1cb27",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 1
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "See my other comment above. Maybe this is not needed by limiting self._parallel_subtests to count?",
       "parentUuid": "71418c5d_47abcef2",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a3e5c6_accb77c3",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1246262
+      },
+      "writtenOn": "2018-01-31T11:35:24Z",
+      "side": 1,
+      "message": "It\u0027s still needed because we have to know which result is the last one since we\u0027re calling this function not only from next_test but also from result_for.",
+      "parentUuid": "0fe04ff6_69ae76c3",
       "range": {
         "startLine": 53,
         "startChar": 9,
