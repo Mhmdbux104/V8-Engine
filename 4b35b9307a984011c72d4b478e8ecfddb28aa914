@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12bba430_8facc1ec",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T11:15:57Z",
+      "side": 1,
+      "message": "Maybe bind this by count right here to avoid necessary looping for every test? E.g. in a scenario with lots of tests and count\u003d2 but j\u003d48?",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "4b35b9307a984011c72d4b478e8ecfddb28aa914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

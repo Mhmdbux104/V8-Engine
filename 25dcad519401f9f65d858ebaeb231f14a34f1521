@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2b3d1d35_ac4ac6b2",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T11:15:57Z",
+      "side": 1,
+      "message": "I remember I commented before somewhere and asked if we can ever get random-seed from test case and random-seed from test_conig both None. You said that can\u0027t happen. Is that still the case after removing this condition?",
+      "parentUuid": "285f4d38_09def3ec",
+      "range": {
+        "startLine": 628,
+        "startChar": 47,
+        "endLine": 628,
+        "endChar": 70
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c544dfc_e0e1cb27",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 1
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "Let\u0027s say we want to run 4 subtests in parallel but we\u0027re only creating 3 subtests for each test. We will call _try_send_next_test 4 times and the last one cannot create more. If we cannot create more we want to clean up the data associated with the test and send result to the previous processor, but we shouldn\u0027t do it before we get all results from next processor. So we\u0027ll see False here if some subtests are still executing but we cannot create more. If this is the case we should just wait for all results and then \"finalize\" this test.",
       "parentUuid": "e4a95183_b90430e9",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "25dcad519401f9f65d858ebaeb231f14a34f1521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe04ff6_69ae76c3",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-01-31T11:15:57Z",
+      "side": 1,
+      "message": "See my other comment above. Maybe this is not needed by limiting self._parallel_subtests to count?",
+      "parentUuid": "71418c5d_47abcef2",
       "range": {
         "startLine": 53,
         "startChar": 9,
