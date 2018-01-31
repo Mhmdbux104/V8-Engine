@@ -227,7 +227,7 @@ TEST(LoggingDeathTest, DcheckIsOnlyFatalInDebug) {
 }
 
 namespace {
-void DcheckOverrideFunction(const char*, int, const char*) {}
+void DcheckOverrideFunction(const char*, int, const char*, va_list args) {}
 }  // namespace
 
 TEST(LoggingDeathTest, V8_DcheckCanBeOverridden) {
