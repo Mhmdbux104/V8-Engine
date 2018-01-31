@@ -1002,7 +1002,7 @@ void CollectionsBuiltinsAssembler::SameValueZeroString(Node* context,
   GotoIf(TaggedIsSmi(candidate_key), if_not_same);
   GotoIfNot(IsString(candidate_key), if_not_same);
 
-  Branch(WordEqual(CallBuiltin(Builtins::kStringEqual, context, key_string,
+  Branch(WordEqual(CallBuiltin(Builtins::kFastStringEqual, context, key_string,
                                candidate_key),
                    TrueConstant()),
          if_same, if_not_same);

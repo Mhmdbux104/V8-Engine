@@ -1,0 +1,123 @@
+// Copyright 2017 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <iostream>
+
+#include "antlr4-runtime.h"
+#include "src/torque/CodeStubAssemblerBaseVisitor.h"
+#include "src/torque/CodeStubAssemblerLexer.h"
+#include "src/torque/declarable.h"
+#include "src/torque/declaration-visitor.h"
+#include "src/torque/global-context.h"
+#include "src/torque/implementation-visitor.h"
+#include "src/torque/scope.h"
+#include "src/torque/type-oracle.h"
+#include "src/torque/types.h"
+#include "src/torque/utils.h"
+
+namespace v8 {
+namespace internal {
+namespace torque {
+
+size_t Label::next_id_ = 0;
+
+class FailedParseErrorStrategy : public antlr4::DefaultErrorStrategy {
+ public:
+  FailedParseErrorStrategy() : DefaultErrorStrategy(), failed_(false) {}
+  void reportError(antlr4::Parser* recognizer,
+                   const antlr4::RecognitionException& e) override {
+    antlr4::DefaultErrorStrategy::reportError(recognizer, e);
+    failed_ = true;
+  }
+
+  bool FailedParse() const { return failed_; }
+
+ public:
+  bool failed_;
+};
+
+int WrappedMain(int argc, const char** argv) {
+  try {
+    GlobalContext global_context;
+    std::string output_directory;
+    std::vector<SourceFileContext> file_contexts;
+    SourceFileContext context;
+    size_t lexer_errors = 0;
+    auto error_strategy = std::make_shared<FailedParseErrorStrategy>();
+    for (int i = 1; i < argc; ++i) {
+      // Check for options
+      if (!strcmp("-o", argv[i])) {
+        output_directory = argv[++i];
+        continue;
+      }
+      if (!strcmp("-v", argv[i])) {
+        global_context.SetVerbose();
+        continue;
+      }
+
+      // Otherwise it's a .csa
+      // file, parse it and
+      // remember the syntax tree
+      context.name = argv[i];
+      context.stream = new antlr4::ANTLRFileStream(context.name.c_str());
+      context.lexer = new CodeStubAssemblerLexer(context.stream);
+      context.tokens = new antlr4::CommonTokenStream(context.lexer);
+      context.tokens->fill();
+      lexer_errors += context.lexer->getNumberOfSyntaxErrors();
+      context.parser = new CodeStubAssemblerParser(context.tokens);
+      context.parser->setErrorHandler(error_strategy);
+      context.file = context.parser->file();
+      file_contexts.push_back(context);
+    }
+
+    if (lexer_errors != 0 || error_strategy->FailedParse()) {
+      return -1;
+    }
+
+    if (output_directory.length() != 0) {
+      {
+        DeclarationVisitor visitor(global_context);
+        for (auto context : file_contexts) {
+          visitor.visitSourceFile(&context);
+          if (global_context.verbose()) {
+            std::cout << "done "
+                         "declaring "
+                      << context.name << std::endl;
+          }
+        }
+
+        std::string output_header_path = output_directory;
+        output_header_path +=
+            "/builtin-definitions-"
+            "from-idl.h";
+        visitor.GenerateHeader(output_header_path);
+      }
+
+      ImplementationVisitor visitor(global_context);
+      for (auto context : file_contexts) {
+        visitor.visitSourceFile(&context);
+        if (global_context.verbose()) {
+          std::cout << "done generating "
+                       "code for "
+                    << context.name << std::endl;
+        }
+      }
+
+      for (auto& module : global_context.GetModules()) {
+        visitor.GenerateImplementation(output_directory, module.second);
+      }
+    }
+  } catch (...) {
+    return -1;
+  }
+  return 0;
+}
+
+}  // namespace torque
+}  // namespace internal
+}  // namespace v8
+
+int main(int argc, const char** argv) {
+  return v8::internal::torque::WrappedMain(argc, argv);
+}

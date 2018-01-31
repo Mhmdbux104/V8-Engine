@@ -1,0 +1,37 @@
+module string {
+        
+builtin FastStringEqual(context: Context, left: String, right: String): Oddball {
+  leftDirect: String = left;
+  rightDirect: String = right;
+  lhsLength: intptr = leftDirect.length;
+  rhsLength: intptr = rightDirect.length;
+
+  if (lhsLength != rhsLength) return false;
+
+  lhsType: InstanceType = left.instanceType;
+  rhsType: InstanceType = right.instanceType;
+  while (yes) {
+    try {
+      return StringEqual_Core(context, leftDirect, lhsType,
+                              rightDirect, rhsType, lhsLength) ? true : false; 
+    } catch IndirectString {
+      try {
+        leftDirect = DerefIndirectString(leftDirect, lhsType);
+      } catch CannotDerefString {
+        try {
+          rightDirect = DerefIndirectString(rightDirect, rhsType);
+          continue;
+        } catch CannotDerefString {
+          tail StringEqual(context, leftDirect, rightDirect);                  
+        }
+      }
+      try {
+        rightDirect = DerefIndirectString(rightDirect, rhsType);
+      } catch CannotDerefString {
+      }
+    }
+  }
+  return false;
+}
+
+}
