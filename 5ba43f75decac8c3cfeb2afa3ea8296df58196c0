@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6516d534_c2350357",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T15:15:14Z",
+      "side": 1,
+      "message": "It\u0027s not a double-negation though - the second NOT is only required to distinguish from the imprecise V8_CC_MSVC macro that really means \u0027either msvc or clang\u0027.\n\nPerhaps renaming to something like \u0027#if !V8_COMPILER_IS_MSVC\u0027 would be be an improvement, wdyt?",
+      "parentUuid": "e71eaec9_302bdbc2",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "5ba43f75decac8c3cfeb2afa3ea8296df58196c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b35de809_8f379576",
         "filename": "test/cctest/test-isolate-independent-builtins.cc",
         "patchSetId": 3
