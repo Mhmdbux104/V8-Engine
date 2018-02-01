@@ -54,6 +54,9 @@ ADD_TO_GITIGNORE = [ "/testing/gtest/*",
                      "!/third_party/jinja2",
                      "!/third_party/markupsafe" ]
 
+# Node.js owns deps/v8/gypfiles in their downstream repository.
+EXCLUDE_FROM_GIT_CLEAN = [ "gypfiles" ]
+
 def RunGclient(path):
   assert os.path.isdir(path)
   print ">> Running gclient sync"
@@ -83,12 +86,18 @@ def UpdateTarget(repository, options):
   # Remove possible remnants of previous incomplete runs.
   node_common.UninitGit(target)
 
+  # Insert "--exclude" into list of files excluded from git clean.
+  exclude_args = []
+  for exclude in EXCLUDE_FROM_GIT_CLEAN:
+    exclude_args.append("--exclude")
+    exclude_args.append(exclude)
+
   git_commands = [
     ["git", "init"],                             # initialize target repo
     ["git", "remote", "add", "origin", source],  # point to the source repo
     ["git", "fetch", "origin", "HEAD"],          # sync to the current branch
     ["git", "reset", "--hard", "FETCH_HEAD"],    # reset to the current branch
-    ["git", "clean", "-fd"],                     # delete removed files
+    ["git", "clean", "-fd"] + exclude_args,      # delete removed files
   ]
   try:
     for command in git_commands:
