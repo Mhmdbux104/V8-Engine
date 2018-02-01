@@ -149,9 +149,12 @@ namespace compiler {
   V(X64F32x4Splat)                 \
   V(X64F32x4ExtractLane)           \
   V(X64F32x4ReplaceLane)           \
+  V(X64F32x4Abs)                   \
+  V(X64F32x4Neg)                   \
   V(X64F32x4RecipApprox)           \
   V(X64F32x4RecipSqrtApprox)       \
   V(X64F32x4Add)                   \
+  V(X64F32x4AddHoriz)              \
   V(X64F32x4Sub)                   \
   V(X64F32x4Mul)                   \
   V(X64F32x4Min)                   \
@@ -231,6 +234,7 @@ namespace compiler {
   V(X64S128Xor)                    \
   V(X64S128Not)                    \
   V(X64S128Select)                 \
+  V(X64S8x16Shuffle)               \
   V(X64S128Zero)
 
 // Addressing modes represent the "shape" of inputs to an instruction.
