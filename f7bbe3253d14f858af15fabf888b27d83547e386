@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbda5791_6212cfad",
+        "filename": "src/heap/object-stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-01T15:35:47Z",
+      "side": 1,
+      "message": "nit: J\u003cS",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "f7bbe3253d14f858af15fabf888b27d83547e386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d3fd65_2e6a3ded",
+        "filename": "tools/heap-stats/categories.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-01T15:35:47Z",
+      "side": 1,
+      "message": "I realize sorting is completely off here, so lets ignore for now.",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "f7bbe3253d14f858af15fabf888b27d83547e386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
