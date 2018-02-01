@@ -270,7 +270,11 @@
 #endif
 
 #if defined(_MSC_VER)
-# define V8_CC_MSVC 1
+# if V8_IS_CLANG
+#  define V8_CC_GNU
+# else
+#  define V8_CC_MSVC 1
+# endif
 # define V8_HAS___ALIGNOF 1
 
 # define V8_HAS_DECLSPEC_ALIGN 1
