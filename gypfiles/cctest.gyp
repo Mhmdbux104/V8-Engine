@@ -78,6 +78,7 @@
       '../test/cctest/heap/test-mark-compact.cc',
       '../test/cctest/heap/test-page-promotion.cc',
       '../test/cctest/heap/test-spaces.cc',
+      '../test/cctest/heap/test-weak-references.cc',
       '../test/cctest/interpreter/interpreter-tester.cc',
       '../test/cctest/interpreter/interpreter-tester.h',
       '../test/cctest/interpreter/source-position-matcher.cc',
