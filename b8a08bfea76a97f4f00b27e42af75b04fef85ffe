@@ -93,6 +93,30 @@
       "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "607ce522_f791e67f",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-01T12:25:59Z",
+      "side": 1,
+      "message": "Connecting it to graph-\u003estart() is not sufficient, that just means it \"depends on\" the start of the graph, it could still be placed anywhere in the graph. The reason it works for kParameter is because that one has special handling in the scheduler (and other places) ...\n\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/scheduler.cc?q\u003dscheduler.cc\u0026sq\u003dpackage:chromium\u0026l\u003d88\n\nBut since this is currently being used in a scheduled graph as produced by the raw-machine-assembler anyways, the placement is determined by where it is placed in the generating function. I\u0027d rather not have it modeled after kParameter but more after kLoadFramePointer and friends. But as mentioned before, all of this depends on r9 not being register allocated.",
+      "parentUuid": "902595d0_33043131",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
