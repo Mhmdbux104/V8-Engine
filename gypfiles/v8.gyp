@@ -1171,6 +1171,7 @@
         '../src/objects/literal-objects.h',
         '../src/objects/map-inl.h',
         '../src/objects/map.h',
+        '../src/objects/maybe-object.h',
         '../src/objects/name-inl.h',
         '../src/objects/name.h',
         '../src/objects/module-inl.h',

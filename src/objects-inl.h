@@ -925,6 +925,10 @@ Object** HeapObject::RawField(HeapObject* obj, int byte_offset) {
   return reinterpret_cast<Object**>(FIELD_ADDR(obj, byte_offset));
 }
 
+MaybeObject** HeapObject::RawMaybeWeakField(HeapObject* obj, int byte_offset) {
+  return reinterpret_cast<MaybeObject**>(FIELD_ADDR(obj, byte_offset));
+}
+
 int Smi::ToInt(const Object* object) { return Smi::cast(object)->value(); }
 
 MapWord MapWord::FromMap(const Map* map) {
@@ -989,7 +993,8 @@ void HeapObject::set_map(Map* value) {
   if (value != nullptr) {
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(
+        this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -1008,7 +1013,8 @@ void HeapObject::synchronized_set_map(Map* value) {
   if (value != nullptr) {
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(
+        this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -1029,7 +1035,8 @@ void HeapObject::set_map_after_allocation(Map* value, WriteBarrierMode mode) {
     DCHECK_NOT_NULL(value);
     // TODO(1600) We are passing nullptr as a slot because maps can never be on
     // evacuation candidate.
-    value->GetHeap()->incremental_marking()->RecordWrite(this, nullptr, value);
+    value->GetHeap()->incremental_marking()->RecordWrite(
+        this, static_cast<Object**>(nullptr), value);
   }
 }
 
@@ -3541,6 +3548,73 @@ bool ScopeInfo::HasSimpleParameters() {
   }
 FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
 #undef FIELD_ACCESSORS
+
+// FIXME: move these away
+bool MaybeObject::IsSmi(Smi** value) {
+  if (HAS_SMI_TAG(this)) {
+    *value = Smi::cast(reinterpret_cast<Object*>(this));
+    return true;
+  }
+  return false;
+}
+
+HeapObject* MaybeObject::GetHeapObject() {
+  DCHECK(!IsSmi());
+  DCHECK(!IsClearedWeakHeapObject());
+  if (Internals::HasWeakHeapObjectTag(this)) {
+    return Internals::RemoveWeakHeapObjectBit(this);
+  }
+  return reinterpret_cast<HeapObject*>(this);
+}
+
+bool MaybeObject::IsStrongOrWeakHeapObject() {
+  if (IsSmi() || IsClearedWeakHeapObject()) {
+    return false;
+  }
+  return true;
+}
+
+bool MaybeObject::IsStrongOrWeakHeapObject(HeapObject** result) {
+  if (IsSmi() || IsClearedWeakHeapObject()) {
+    return false;
+  }
+  *result = GetHeapObject();
+  return true;
+}
+
+bool MaybeObject::IsStrongOrWeakHeapObject(HeapObject** result,
+                                           bool* was_weak) {
+  if (IsSmi() || IsClearedWeakHeapObject()) {
+    return false;
+  }
+  *was_weak = Internals::HasWeakHeapObjectTag(this);
+  *result = GetHeapObject();
+  return true;
+}
+
+bool MaybeObject::IsStrongHeapObject() {
+  return !Internals::HasWeakHeapObjectTag(this) && !IsSmi();
+}
+
+bool MaybeObject::IsStrongHeapObject(HeapObject** result) {
+  if (!Internals::HasWeakHeapObjectTag(this) && !IsSmi()) {
+    *result = reinterpret_cast<HeapObject*>(this);
+    return true;
+  }
+  return false;
+}
+
+bool MaybeObject::IsWeakHeapObject() {
+  return Internals::HasWeakHeapObjectTag(this) && !IsClearedWeakHeapObject();
+}
+
+bool MaybeObject::IsWeakHeapObject(HeapObject** result) {
+  if (Internals::HasWeakHeapObjectTag(this) && !IsClearedWeakHeapObject()) {
+    *result = GetHeapObject();
+    return true;
+  }
+  return false;
+}
 
 }  // namespace internal
 }  // namespace v8
