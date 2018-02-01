@@ -12,8 +12,6 @@ vars = {
 deps = {
   'v8/build':
     Var('chromium_url') + '/chromium/src/build.git' + '@' + '8222c43a65eda15e4a3147b0ac5399d662f1dd6d',
-  'v8/tools/gyp':
-    Var('chromium_url') + '/external/gyp.git' + '@' + 'd61a9397e668fa9843c4aa7da9e79460fe590bfb',
   'v8/third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + 'c8ca2962b46670ec89071ffd1291688983cd319c',
   'v8/third_party/instrumented_libraries':
@@ -79,7 +77,6 @@ include_rules = [
 # checkdeps.py shouldn't check for includes in these directories:
 skip_child_includes = [
   'build',
-  'gypfiles',
   'third_party',
 ]
 
@@ -333,13 +330,6 @@ hooks = [
                 '--bucket', 'chromium-v8',
                 '-s', 'v8/tools/mips_toolchain.tar.gz.sha1',
     ],
-  },
-  {
-    # A change to a .gyp, .gypi, or to GYP itself should run the generator.
-    'name': 'regyp_if_needed',
-    'pattern': '.',
-    'condition': 'build_for_node != True',
-    'action': ['python', 'v8/gypfiles/gyp_v8', '--running-as-hook'],
   },
   # Download and initialize "vpython" VirtualEnv environment packages.
   {
