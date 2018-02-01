@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8e8ea9a_c3fc2af0",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T10:08:53Z",
+      "side": 1,
+      "message": "We want all cases except the \u0027Windows/MSVC\u0027 combination, including e.g. Linux/gcc and Linux/clang. I think this is the simplest way of stating that. Maybe it\u0027d make sense to update our compiler detection in v8config.h at some point as well (currently we seem to be shipping the MSVC config on windows even though we compile with clang there).",
+      "parentUuid": "d604700a_1aeeb826",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "5ba43f75decac8c3cfeb2afa3ea8296df58196c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b35de809_8f379576",
         "filename": "test/cctest/test-isolate-independent-builtins.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-01T08:23:49Z",
       "side": 1,
       "message": "Would this also work without the whole prefix?\ni.e. removing ../../test/cctest/\nnot sure where we\u0027re dotting out here...",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "5ba43f75decac8c3cfeb2afa3ea8296df58196c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467973ed_75516b24",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T10:08:53Z",
+      "side": 1,
+      "message": "If I\u0027m interpreting build output correctly, the working dir is e.g. out/release. Removing the prefix doesn\u0027t work.",
+      "parentUuid": "b35de809_8f379576",
       "range": {
         "startLine": 160,
         "startChar": 33,
