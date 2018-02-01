@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d604700a_1aeeb826",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-01T08:23:49Z",
+      "side": 1,
+      "message": "nit: How about\n#ifdef V8_IS_WIN_CLANG",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "5ba43f75decac8c3cfeb2afa3ea8296df58196c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35de809_8f379576",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-01T08:23:49Z",
+      "side": 1,
+      "message": "Would this also work without the whole prefix?\ni.e. removing ../../test/cctest/\nnot sure where we\u0027re dotting out here...",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "5ba43f75decac8c3cfeb2afa3ea8296df58196c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
