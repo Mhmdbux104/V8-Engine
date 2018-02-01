@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b00f2b0_69b9b4ba",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-01T06:42:49Z",
+      "side": 1,
+      "message": "How can we have something else than branch here? Is it somehow a conditional deopt? If yes, than we should perhaps add a TODO here to mark that deopt a SafetyDeopt (once we have that bit).",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "33f4cddbefe98f4a1e322cab6abc234ec686765f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
