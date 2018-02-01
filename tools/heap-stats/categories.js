@@ -153,6 +153,7 @@ const CATEGORIES = new Map([
       'SHARED_FUNCTION_INFO_TYPE',
       'STORE_HANDLER_TYPE',
       'UNCOMPILED_SHARED_FUNCTION_INFO_TYPE',
+      'UNCOMPILED_JS_FUNCTION_TYPE',
     ])
   ],
   ['unclassified', new Set()],
