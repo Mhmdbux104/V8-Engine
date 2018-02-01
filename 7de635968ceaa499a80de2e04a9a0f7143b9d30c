@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "75daa798_e01a2159",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:35:52Z",
+      "side": 1,
+      "message": "Resolving based on offline discussion, the current name is more correct :)",
+      "parentUuid": "b2490c57_a19a32ac",
+      "range": {
+        "startLine": 108,
+        "startChar": 18,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec1de96_9d02f319",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 26
@@ -257,6 +281,30 @@
       "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7b1271_b564cf11",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:35:52Z",
+      "side": 1,
+      "message": "Resolving based on offline discussion, the current name is more correct :)",
+      "parentUuid": "bffd88f7_28e3acaf",
+      "range": {
+        "startLine": 112,
+        "startChar": 25,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
