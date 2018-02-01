@@ -657,6 +657,9 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* CreateIterResultObject();
   const Operator* CreateKeyValueArray();
   const Operator* CreatePromise();
+  const Operator* CreatePromiseReaction();
+  const Operator* CreatePromiseFulfillReactionJobTask();
+  const Operator* CreatePromiseRejectReactionJobTask();
   const Operator* CreateLiteralArray(Handle<ConstantElementsPair> constant,
                                      VectorSlotPair const& feedback,
                                      int literal_flags, int number_of_elements);

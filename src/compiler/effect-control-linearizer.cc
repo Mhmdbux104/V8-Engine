@@ -914,6 +914,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kTransitionElementsKind:
       LowerTransitionElementsKind(node);
       break;
+    case IrOpcode::kEnqueueMicrotask:
+      LowerEnqueueMicrotask(node);
+      break;
     case IrOpcode::kLoadFieldByIndex:
       result = LowerLoadFieldByIndex(node);
       break;
@@ -3574,6 +3577,19 @@ void EffectControlLinearizer::LowerTransitionElementsKind(Node* node) {
   __ Goto(&done);
 
   __ Bind(&done);
+}
+
+void EffectControlLinearizer::LowerEnqueueMicrotask(Node* node) {
+  Node* microtask = node->InputAt(0);
+
+  Operator::Properties properties = Operator::kNoThrow | Operator::kNoDeopt;
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtins::kEnqueueMicrotask);
+  CallDescriptor::Flags flags = CallDescriptor::kNoFlags;
+  CallDescriptor const* const desc = Linkage::GetStubCallDescriptor(
+      isolate(), graph()->zone(), callable.descriptor(), 0, flags, properties);
+  __ Call(desc, __ HeapConstant(callable.code()), microtask,
+          __ NoContextConstant());
 }
 
 Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {

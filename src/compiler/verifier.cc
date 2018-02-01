@@ -1197,6 +1197,11 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckNotTyped(node);
       break;
 
+    case IrOpcode::kEnqueueMicrotask:
+      CheckValueInputIs(node, 0, Type::OtherInternal());
+      CheckNotTyped(node);
+      break;
+
     case IrOpcode::kChangeTaggedSignedToInt32: {
       // Signed32 /\ Tagged -> Signed32 /\ UntaggedInt32
       // TODO(neis): Activate once ChangeRepresentation works in typer.

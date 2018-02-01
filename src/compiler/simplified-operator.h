@@ -629,6 +629,9 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // transition-elements-kind object, from-map, to-map
   const Operator* TransitionElementsKind(ElementsTransition transition);
 
+  // enqueue-microtask microtask
+  const Operator* EnqueueMicrotask();
+
   const Operator* Allocate(Type* type, PretenureFlag pretenure = NOT_TENURED);
   const Operator* AllocateRaw(Type* type,
                               PretenureFlag pretenure = NOT_TENURED);

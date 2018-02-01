@@ -461,6 +461,103 @@ FieldAccess AccessBuilder::ForJSRegExpSource() {
   return access;
 }
 
+// static
+FieldAccess AccessBuilder::ForJSPromiseReactionsOrResult() {
+  FieldAccess access = {
+      kTaggedBase,         JSPromise::kReactionsOrResultOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::Any(),         MachineType::AnyTagged(),
+      kFullWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForJSPromiseFlags() {
+  FieldAccess access = {kTaggedBase,           JSPromise::kFlagsOffset,
+                        MaybeHandle<Name>(),   MaybeHandle<Map>(),
+                        Type::UnsignedSmall(), MachineType::TaggedSigned(),
+                        kNoWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionNext() {
+  FieldAccess access = {kTaggedBase,         PromiseReaction::kNextOffset,
+                        MaybeHandle<Name>(), MaybeHandle<Map>(),
+                        Type::Any(),         MachineType::AnyTagged(),
+                        kFullWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionPromiseOrCapability() {
+  FieldAccess access = {
+      kTaggedBase,         PromiseReaction::kPromiseOrCapabilityOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::Any(),         MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionFulfillHandler() {
+  FieldAccess access = {
+      kTaggedBase,         PromiseReaction::kFulfillHandlerOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::NonInternal(), MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionRejectHandler() {
+  FieldAccess access = {
+      kTaggedBase,         PromiseReaction::kRejectHandlerOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::NonInternal(), MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionJobTaskArgument() {
+  FieldAccess access = {
+      kTaggedBase,         PromiseReactionJobTask::kArgumentOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::Any(),         MachineType::AnyTagged(),
+      kFullWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionJobTaskContext() {
+  FieldAccess access = {
+      kTaggedBase,           PromiseReactionJobTask::kContextOffset,
+      MaybeHandle<Name>(),   MaybeHandle<Map>(),
+      Type::OtherInternal(), MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionJobTaskHandler() {
+  FieldAccess access = {
+      kTaggedBase,         PromiseReactionJobTask::kHandlerOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::NonInternal(), MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForPromiseReactionJobTaskPromiseOrCapability() {
+  FieldAccess access = {
+      kTaggedBase,         PromiseReactionJobTask::kPromiseOrCapabilityOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::Any(),         MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
 
 // static
 FieldAccess AccessBuilder::ForFixedArrayLength() {

@@ -2969,6 +2969,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
           return ReduceAsyncFunctionPromiseRelease(node);
         case Builtins::kPromisePrototypeCatch:
           return ReducePromisePrototypeCatch(node);
+        case Builtins::kPromisePrototypeThen:
+          return ReducePromisePrototypeThen(node);
         default:
           break;
       }
@@ -3987,6 +3989,210 @@ Reduction JSCallReducer::ReducePromisePrototypeCatch(Node* node) {
                                ConvertReceiverMode::kNotNullOrUndefined,
                                p.speculation_mode()));
   return Changed(node);
+}
+
+Reduction JSCallReducer::ReducePromisePrototypeThen(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  CallParameters const& p = CallParametersOf(node->op());
+  int arity = static_cast<int>(p.arity() - 2);
+  Node* promise = NodeProperties::GetValueInput(node, 1);
+  Node* on_fulfilled = arity >= 1 ? NodeProperties::GetValueInput(node, 2)
+                                  : jsgraph()->UndefinedConstant();
+  Node* on_rejected = arity >= 2 ? NodeProperties::GetValueInput(node, 3)
+                                 : jsgraph()->UndefinedConstant();
+  Node* context = NodeProperties::GetContextInput(node);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  // Check that promises aren't being observed through (debug) hooks.
+  if (!isolate()->IsPromiseHookProtectorIntact()) return NoChange();
+
+  // Check if the @@species protector is intact. The @@species protector
+  // guards the "constructor" lookup on all JSPromise instances and the
+  // initial Promise.prototype, as well as the  Symbol.species lookup on
+  // the Promise constructor.
+  if (!isolate()->IsSpeciesLookupChainIntact()) return NoChange();
+
+  // Check if we know something about {promise} already.
+  ZoneHandleSet<Map> promise_maps;
+  NodeProperties::InferReceiverMapsResult infer_receiver_maps_result =
+      NodeProperties::InferReceiverMaps(promise, effect, &promise_maps);
+  if (infer_receiver_maps_result == NodeProperties::kNoReceiverMaps) {
+    return NoChange();
+  }
+  DCHECK_NE(0, promise_maps.size());
+
+  // Check whether all {promise_maps} are JSPromise maps and
+  // have the initial Promise.prototype as their [[Prototype]].
+  for (Handle<Map> promise_map : promise_maps) {
+    if (!promise_map->IsJSPromiseMap()) return NoChange();
+    if (promise_map->prototype() != native_context()->promise_prototype()) {
+      return NoChange();
+    }
+  }
+
+  // Add a code dependency on the necessary protectors.
+  dependencies()->AssumePropertyCell(factory()->promise_hook_protector());
+  dependencies()->AssumePropertyCell(factory()->species_protector());
+
+  // If the {promise_maps} aren't reliable, we need to repeat the
+  // map check here, guarded by the CALL_IC.
+  if (infer_receiver_maps_result == NodeProperties::kUnreliableReceiverMaps) {
+    effect =
+        graph()->NewNode(simplified()->CheckMaps(CheckMapsFlag::kNone,
+                                                 promise_maps, p.feedback()),
+                         promise, effect, control);
+  }
+
+  // Create the resulting JSPromise.
+  Node* result = effect =
+      graph()->NewNode(javascript()->CreatePromise(), context, effect);
+
+  // Check that {on_fulfilled} is callable.
+  on_fulfilled = graph()->NewNode(
+      common()->Select(MachineRepresentation::kTagged, BranchHint::kTrue),
+      graph()->NewNode(simplified()->ObjectIsCallable(), on_fulfilled),
+      on_fulfilled, jsgraph()->UndefinedConstant());
+
+  // Check that {on_rejected} is callable.
+  on_rejected = graph()->NewNode(
+      common()->Select(MachineRepresentation::kTagged, BranchHint::kTrue),
+      graph()->NewNode(simplified()->ObjectIsCallable(), on_rejected),
+      on_rejected, jsgraph()->UndefinedConstant());
+
+  Node* promise_flags = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSPromiseFlags()), promise,
+      effect, control);
+
+  STATIC_ASSERT(JSPromise::kStatusShift == 0);
+  Node* promise_status =
+      graph()->NewNode(simplified()->NumberBitwiseAnd(), promise_flags,
+                       jsgraph()->Constant(JSPromise::kStatusMask));
+
+  // Load the [[Result]] or [[Reactions]] from the {promise}.
+  Node* promise_reactions_or_result = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSPromiseReactionsOrResult()),
+      promise, effect, control);
+
+  // Check if the {promise} is pending or already settled.
+  Node* check0 = graph()->NewNode(simplified()->NumberEqual(), promise_status,
+                                  jsgraph()->Constant(Promise::kPending));
+  Node* branch0 = graph()->NewNode(common()->Branch(), check0, control);
+
+  Node* if_true0 = graph()->NewNode(common()->IfTrue(), branch0);
+  Node* etrue0 = effect;
+  {
+    // The {promise} is still pending, just add a new PromiseReaction to it.
+    AllocationBuilder ab(jsgraph(), etrue0, if_true0);
+    ab.Allocate(PromiseReaction::kSize, NOT_TENURED, Type::OtherInternal());
+    ab.Store(AccessBuilder::ForMap(), factory()->promise_reaction_map());
+    ab.Store(AccessBuilder::ForPromiseReactionNext(),
+             promise_reactions_or_result);
+    ab.Store(AccessBuilder::ForPromiseReactionPromiseOrCapability(), result);
+    ab.Store(AccessBuilder::ForPromiseReactionFulfillHandler(), on_fulfilled);
+    ab.Store(AccessBuilder::ForPromiseReactionRejectHandler(), on_rejected);
+    Node* reaction = etrue0 = ab.Finish();
+
+    // Add the {reaction} to the {promise}.
+    etrue0 =
+        graph()->NewNode(simplified()->StoreField(
+                             AccessBuilder::ForJSPromiseReactionsOrResult()),
+                         promise, reaction, etrue0, if_true0);
+  }
+
+  Node* if_false0 = graph()->NewNode(common()->IfFalse(), branch0);
+  Node* efalse0 = effect;
+  {
+    // The {promise} is settled, check if we need to resolve or reject the
+    // {result}.
+    Node* check1 = graph()->NewNode(simplified()->NumberEqual(), promise_status,
+                                    jsgraph()->Constant(Promise::kFulfilled));
+    Node* branch1 = graph()->NewNode(common()->Branch(BranchHint::kTrue),
+                                     check1, if_false0);
+
+    Node* if_true1 = graph()->NewNode(common()->IfTrue(), branch1);
+    Node* etrue1 = efalse0;
+    Node* vtrue1;
+    {
+      // The {promise} was already fulfilled.
+      AllocationBuilder ab(jsgraph(), etrue1, if_true1);
+      ab.Allocate(PromiseReactionJobTask::kSize, NOT_TENURED,
+                  Type::OtherInternal());
+      ab.Store(AccessBuilder::ForMap(),
+               factory()->promise_fulfill_reaction_job_task_map());
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskArgument(),
+               promise_reactions_or_result);
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskContext(), context);
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskHandler(), on_fulfilled);
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskPromiseOrCapability(),
+               result);
+      vtrue1 = etrue1 = ab.Finish();
+    }
+
+    Node* if_false1 = graph()->NewNode(common()->IfFalse(), branch1);
+    Node* efalse1 = efalse0;
+    Node* vfalse1;
+    {
+      // The {promise} was already rejected. Check if the {promise} already
+      // has a handler, otherwise we bailout, since despite what the spec
+      // says, the rejection tracker calls back into arbitrary JavaScript
+      // at least in the case of Node.js.
+      // TODO(bmeurer): Teach CheckIf about the p.feedback() to guard this
+      // against deoptimization loops.
+      efalse1 = graph()->NewNode(
+          simplified()->CheckIf(
+              DeoptimizeReason::kCannotAddHandlerToRejectedPromise),
+          graph()->NewNode(
+              simplified()->NumberEqual(),
+              graph()->NewNode(
+                  simplified()->NumberBitwiseAnd(), promise_flags,
+                  jsgraph()->Constant(1 << JSPromise::kHasHandlerBit)),
+              jsgraph()->Constant(1 << JSPromise::kHasHandlerBit)),
+          efalse1, if_false1);
+
+      // Allocate a rejection job for the {result}.
+      AllocationBuilder ab(jsgraph(), efalse1, if_false1);
+      ab.Allocate(PromiseReactionJobTask::kSize, NOT_TENURED,
+                  Type::OtherInternal());
+      ab.Store(AccessBuilder::ForMap(),
+               factory()->promise_reject_reaction_job_task_map());
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskArgument(),
+               promise_reactions_or_result);
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskContext(), context);
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskHandler(), on_rejected);
+      ab.Store(AccessBuilder::ForPromiseReactionJobTaskPromiseOrCapability(),
+               result);
+      vfalse1 = efalse1 = ab.Finish();
+    }
+
+    if_false0 = graph()->NewNode(common()->Merge(2), if_true1, if_false1);
+    efalse0 =
+        graph()->NewNode(common()->EffectPhi(2), etrue1, efalse1, if_false0);
+    Node* value =
+        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                         vtrue1, vfalse1, if_false0);
+
+    // Enqueue the microtask.
+    efalse0 =
+        graph()->NewNode(simplified()->EnqueueMicrotask(), value, efalse0);
+  }
+
+  control = graph()->NewNode(common()->Merge(2), if_true0, if_false0);
+  effect = graph()->NewNode(common()->EffectPhi(2), etrue0, efalse0, control);
+
+  // Set [[PromiseIsHandled]] of {promise} to true.
+  promise_flags =
+      graph()->NewNode(simplified()->NumberBitwiseOr(), promise_flags,
+                       jsgraph()->Constant(1 << JSPromise::kHasHandlerBit));
+  effect = graph()->NewNode(
+      simplified()->StoreField(AccessBuilder::ForJSPromiseFlags()), promise,
+      promise_flags, effect, control);
+
+  ReplaceWithValue(node, result, effect, control);
+  return Replace(result);
 }
 
 Graph* JSCallReducer::graph() const { return jsgraph()->graph(); }

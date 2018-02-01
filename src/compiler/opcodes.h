@@ -403,6 +403,7 @@
   V(EnsureWritableFastElements)         \
   V(MaybeGrowFastElements)              \
   V(TransitionElementsKind)             \
+  V(EnqueueMicrotask)                   \
   V(FindOrderedHashMapEntry)            \
   V(FindOrderedHashMapEntryForInt32Key) \
   V(MaskIndexWithBound)                 \

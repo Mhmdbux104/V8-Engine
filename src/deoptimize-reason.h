@@ -13,6 +13,8 @@ namespace internal {
 #define DEOPTIMIZE_REASON_LIST(V)                                              \
   V(ArrayBufferWasNeutered, "array buffer was neutered")                       \
   V(CowArrayElementsChanged, "copy-on-write array's elements changed")         \
+  V(CannotAddHandlerToRejectedPromise,                                         \
+    "cannot add handler to rejected promise")                                  \
   V(CouldNotGrowElements, "failed to grow elements store")                     \
   V(DeoptimizeNow, "%_DeoptimizeNow")                                          \
   V(DivisionByZero, "division by zero")                                        \

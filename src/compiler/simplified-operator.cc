@@ -852,6 +852,14 @@ struct SimplifiedOperatorGlobalCache final {
   };
   ArrayBufferWasNeuteredOperator kArrayBufferWasNeutered;
 
+  struct EnqueueMicrotaskOperator final : public Operator {
+    EnqueueMicrotaskOperator()
+        : Operator(IrOpcode::kEnqueueMicrotask,
+                   Operator::kNoThrow | Operator::kNoDeopt, "EnqueueMicrotask",
+                   1, 1, 0, 0, 1, 0) {}
+  };
+  EnqueueMicrotaskOperator kEnqueueMicrotask;
+
   struct FindOrderedHashMapEntryOperator final : public Operator {
     FindOrderedHashMapEntryOperator()
         : Operator(IrOpcode::kFindOrderedHashMapEntry, Operator::kEliminatable,
@@ -1079,6 +1087,7 @@ EFFECT_DEPENDENT_OP_LIST(GET_FROM_CACHE)
 CHECKED_OP_LIST(GET_FROM_CACHE)
 GET_FROM_CACHE(ArrayBufferWasNeutered)
 GET_FROM_CACHE(ArgumentsFrame)
+GET_FROM_CACHE(EnqueueMicrotask)
 GET_FROM_CACHE(FindOrderedHashMapEntry)
 GET_FROM_CACHE(FindOrderedHashMapEntryForInt32Key)
 GET_FROM_CACHE(LoadFieldByIndex)

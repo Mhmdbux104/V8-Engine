@@ -2918,7 +2918,8 @@ class RepresentationSelector {
         // Eliminate MapGuard nodes here.
         return VisitUnused(node);
       case IrOpcode::kCheckMaps:
-      case IrOpcode::kTransitionElementsKind: {
+      case IrOpcode::kTransitionElementsKind:
+      case IrOpcode::kEnqueueMicrotask: {
         VisitInputs(node);
         return SetOutput(node, MachineRepresentation::kNone);
       }

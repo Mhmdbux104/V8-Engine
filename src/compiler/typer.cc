@@ -899,6 +899,8 @@ Type* Typer::Visitor::TypeTransitionElementsKind(Node* node) {
   UNREACHABLE();
 }
 
+Type* Typer::Visitor::TypeEnqueueMicrotask(Node* node) { UNREACHABLE(); }
+
 Type* Typer::Visitor::TypeCheckpoint(Node* node) {
   UNREACHABLE();
 }

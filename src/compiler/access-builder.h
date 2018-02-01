@@ -157,6 +157,36 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSRegExp::source() field.
   static FieldAccess ForJSRegExpSource();
 
+  // Provides access to JSPromise::reactions_or_result() field.
+  static FieldAccess ForJSPromiseReactionsOrResult();
+
+  // Provides access to JSPromise::flags() field.
+  static FieldAccess ForJSPromiseFlags();
+
+  // Provides access to PromiseReaction::next() field.
+  static FieldAccess ForPromiseReactionNext();
+
+  // Provides access to PromiseReaction::promise_or_capability() field.
+  static FieldAccess ForPromiseReactionPromiseOrCapability();
+
+  // Provides access to PromiseReaction::fulfill_handler() field.
+  static FieldAccess ForPromiseReactionFulfillHandler();
+
+  // Provides access to PromiseReaction::reject_handler() field.
+  static FieldAccess ForPromiseReactionRejectHandler();
+
+  // Provides access to PromiseRactionJobTask::argument() field.
+  static FieldAccess ForPromiseReactionJobTaskArgument();
+
+  // Provides access to PromiseRactionJobTask::context() field.
+  static FieldAccess ForPromiseReactionJobTaskContext();
+
+  // Provides access to PromiseRactionJobTask::handler() field.
+  static FieldAccess ForPromiseReactionJobTaskHandler();
+
+  // Provides access to PromiseRactionJobTask::promise_or_capability() field.
+  static FieldAccess ForPromiseReactionJobTaskPromiseOrCapability();
+
   // Provides access to FixedArray::length() field.
   static FieldAccess ForFixedArrayLength();
 
