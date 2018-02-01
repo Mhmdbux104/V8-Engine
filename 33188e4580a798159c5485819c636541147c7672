@@ -283,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b4e51d50_963cf71f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "The MaybeObject version is called for those locations which may contain weak pointers. This info is trickling down from the BodyIterator.",
+      "parentUuid": "d4bfdcbf_6dce8f2d",
+      "range": {
+        "startLine": 726,
+        "startChar": 47,
+        "endLine": 726,
+        "endChar": 60
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a284ad0_05f7c18f",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 27

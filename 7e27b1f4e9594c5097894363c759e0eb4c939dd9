@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bf54b832_12d26bf0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4264,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6032feab_616576a4",
+      "range": {
+        "startLine": 4263,
+        "startChar": 6,
+        "endLine": 4264,
+        "endChar": 31
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "835a8478_7c0d4c81",
         "filename": "src/heap/heap.cc",
         "patchSetId": 32
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a012261_d4fef491",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4271,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835a8478_7c0d4c81",
+      "range": {
+        "startLine": 4271,
+        "startChar": 23,
+        "endLine": 4271,
+        "endChar": 49
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b96d2bd1_5cd0d571",
         "filename": "src/heap/heap.cc",
         "patchSetId": 32
@@ -68,6 +116,30 @@
       "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93305257_ff4ae1e7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4280,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b96d2bd1_5cd0d571",
+      "range": {
+        "startLine": 4280,
+        "startChar": 14,
+        "endLine": 4280,
+        "endChar": 20
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "40df6eea_1a95f636",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ac1fd4_5b7ec457",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c87bc24a_72e6f386",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 32
@@ -197,6 +293,30 @@
       "writtenOn": "2018-01-31T13:33:48Z",
       "side": 1,
       "message": "Shouldn\u0027t all callers of EvacuateObjectDefault also work on MaybeObject**?",
+      "range": {
+        "startLine": 177,
+        "startChar": 29,
+        "endLine": 177,
+        "endChar": 66
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9170be18_a49118e8",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "I\u0027ve changed EvacuateObjectDefault to take HeapObjectReference**.\n\nBut in some callers, esp. EvacuateShortcutCandidate, we know it\u0027s not going to be a weak ptr, so, I didn\u0027t want to add the maybe-weak logic there for now. Does that sound reasonable?",
+      "parentUuid": "c87bc24a_72e6f386",
       "range": {
         "startLine": 177,
         "startChar": 29,
@@ -232,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "0f5d6a1e_c44984bc",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "But not in this CL (unless someone insists on it). (Trying to limit the scope as much as possible...)\n\nAdded a comment.",
+      "parentUuid": "13f7ab59_880ecc16",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 43
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1173f05b_3c108ce2",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 32
@@ -255,6 +399,30 @@
     },
     {
       "key": {
+        "uuid": "bb9612da_a2f50012",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1173f05b_3c108ce2",
+      "range": {
+        "startLine": 273,
+        "startChar": 35,
+        "endLine": 273,
+        "endChar": 41
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc70573a_9e8027a1",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 32
@@ -275,6 +443,30 @@
       "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cfebe48_68af18ff",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T15:59:24Z",
+      "side": 1,
+      "message": "It does (if a feedbackvector contains optimized code when taking a snapshot).\n\nImplemented the handling as discussed offline.",
+      "parentUuid": "fc70573a_9e8027a1",
+      "range": {
+        "startLine": 816,
+        "startChar": 16,
+        "endLine": 816,
+        "endChar": 40
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
