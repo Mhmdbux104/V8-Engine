@@ -126,7 +126,8 @@ TEST(ProfileTreeAddPathFromEnd) {
   CodeEntry* path[] = {nullptr, &entry3, nullptr, &entry2,
                        nullptr, nullptr, &entry1, nullptr};
   std::vector<CodeEntry*> path_vec(path, path + arraysize(path));
-  tree.AddPathFromEnd(path_vec);
+  std::vector<int> source_lines(path_vec.size(), 0);
+  tree.AddPathFromEnd(path_vec, source_lines);
   CHECK(!helper.Walk(&entry2));
   CHECK(!helper.Walk(&entry3));
   ProfileNode* node1 = helper.Walk(&entry1);
@@ -146,7 +147,7 @@ TEST(ProfileTreeAddPathFromEnd) {
   CHECK_NE(node2, node3);
   CHECK_EQ(1u, node3->self_ticks());
 
-  tree.AddPathFromEnd(path_vec);
+  tree.AddPathFromEnd(path_vec, source_lines);
   CHECK_EQ(node1, helper.Walk(&entry1));
   CHECK_EQ(node2, helper.Walk(&entry1, &entry2));
   CHECK_EQ(node3, helper.Walk(&entry1, &entry2, &entry3));
@@ -156,7 +157,8 @@ TEST(ProfileTreeAddPathFromEnd) {
 
   CodeEntry* path2[] = {&entry2, &entry2, &entry1};
   std::vector<CodeEntry*> path2_vec(path2, path2 + arraysize(path2));
-  tree.AddPathFromEnd(path2_vec);
+  std::vector<int> source_lines2(path2_vec.size());
+  tree.AddPathFromEnd(path2_vec, source_lines2);
   CHECK(!helper.Walk(&entry2));
   CHECK(!helper.Walk(&entry3));
   CHECK_EQ(node1, helper.Walk(&entry1));
@@ -185,7 +187,9 @@ TEST(ProfileTreeCalculateTotalTicks) {
   std::vector<CodeEntry*> e1_path_vec(e1_path, e1_path + arraysize(e1_path));
 
   ProfileTree single_child_tree(CcTest::i_isolate());
-  single_child_tree.AddPathFromEnd(e1_path_vec);
+  std::vector<int> source_lines1(e1_path_vec.size(), 0);
+
+  single_child_tree.AddPathFromEnd(e1_path_vec, source_lines1);
   single_child_tree.root()->IncrementSelfTicks();
   CHECK_EQ(1u, single_child_tree.root()->self_ticks());
   ProfileTreeTestHelper single_child_helper(&single_child_tree);
@@ -198,14 +202,15 @@ TEST(ProfileTreeCalculateTotalTicks) {
   CodeEntry* e2_e1_path[] = {&entry2, &entry1};
   std::vector<CodeEntry*> e2_e1_path_vec(e2_e1_path,
                                          e2_e1_path + arraysize(e2_e1_path));
+  std::vector<int> source_lines2(e2_e1_path_vec.size(), 0);
 
   ProfileTree flat_tree(CcTest::i_isolate());
   ProfileTreeTestHelper flat_helper(&flat_tree);
-  flat_tree.AddPathFromEnd(e1_path_vec);
-  flat_tree.AddPathFromEnd(e1_path_vec);
-  flat_tree.AddPathFromEnd(e2_e1_path_vec);
-  flat_tree.AddPathFromEnd(e2_e1_path_vec);
-  flat_tree.AddPathFromEnd(e2_e1_path_vec);
+  flat_tree.AddPathFromEnd(e1_path_vec, source_lines1);
+  flat_tree.AddPathFromEnd(e1_path_vec, source_lines1);
+  flat_tree.AddPathFromEnd(e2_e1_path_vec, source_lines2);
+  flat_tree.AddPathFromEnd(e2_e1_path_vec, source_lines2);
+  flat_tree.AddPathFromEnd(e2_e1_path_vec, source_lines2);
   // Results in {root,0,0} -> {entry1,0,2} -> {entry2,0,3}
   CHECK_EQ(0u, flat_tree.root()->self_ticks());
   node1 = flat_helper.Walk(&entry1);
@@ -226,16 +231,16 @@ TEST(ProfileTreeCalculateTotalTicks) {
 
   ProfileTree wide_tree(CcTest::i_isolate());
   ProfileTreeTestHelper wide_helper(&wide_tree);
-  wide_tree.AddPathFromEnd(e1_path_vec);
-  wide_tree.AddPathFromEnd(e1_path_vec);
-  wide_tree.AddPathFromEnd(e2_e1_path_vec);
-  wide_tree.AddPathFromEnd(e2_path_vec);
-  wide_tree.AddPathFromEnd(e2_path_vec);
-  wide_tree.AddPathFromEnd(e2_path_vec);
-  wide_tree.AddPathFromEnd(e3_path_vec);
-  wide_tree.AddPathFromEnd(e3_path_vec);
-  wide_tree.AddPathFromEnd(e3_path_vec);
-  wide_tree.AddPathFromEnd(e3_path_vec);
+  wide_tree.AddPathFromEnd(e1_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e1_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e2_e1_path_vec, source_lines2);
+  wide_tree.AddPathFromEnd(e2_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e2_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e2_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e3_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e3_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e3_path_vec, source_lines1);
+  wide_tree.AddPathFromEnd(e3_path_vec, source_lines1);
   // Results in            -> {entry1,0,2} -> {entry2,0,1}
   //            {root,0,0} -> {entry2,0,3}
   //                       -> {entry3,0,4}
