@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "edd26b5e_7712ead3",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 8776,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "Done (though... not sure what\u0027s the logic behind some things being int and some intptr_t here.",
+      "parentUuid": "1289df33_901c96ff",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55f3ff02_4904ac8a",
         "filename": "include/v8.h",
         "patchSetId": 26
@@ -30,6 +48,30 @@
       "writtenOn": "2018-01-24T10:11:08Z",
       "side": 1,
       "message": "Bit -\u003e Tag",
+      "range": {
+        "startLine": 8930,
+        "startChar": 41,
+        "endLine": 8930,
+        "endChar": 64
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf5f0cf_6868ff71",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 8930,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "I don\u0027t think that would be the right name. It\u0027s not removing the tag, just the bit. What would RemoveWeakHeapObjectTag even do? If it removes the full tag, that\u0027d turn the pointer to a SMI :P",
+      "parentUuid": "55f3ff02_4904ac8a",
       "range": {
         "startLine": 8930,
         "startChar": 41,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9c93ac0a_f5d3c696",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 8936,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "See previous comment.",
+      "parentUuid": "e424a7cc_7a0a71ce",
+      "range": {
+        "startLine": 8936,
+        "startChar": 45,
+        "endLine": 8936,
+        "endChar": 65
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28ea85af_7df45190",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 26
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "91fa04ce_3c3c9dc0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28ea85af_7df45190",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "990ec521_71086543",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 26
@@ -93,6 +177,30 @@
       "writtenOn": "2018-01-23T15:37:34Z",
       "side": 1,
       "message": "Maybe ToStrongHeapObject(\u0026...) to make it similar to MaybeHandle::ToHandle(\u0026...).",
+      "range": {
+        "startLine": 108,
+        "startChar": 18,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2490c57_a19a32ac",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "See comment below:",
+      "parentUuid": "990ec521_71086543",
       "range": {
         "startLine": 108,
         "startChar": 18,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "bffd88f7_28e3acaf",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "I think that ToWeakHeapObject would be the wrong name here! It\u0027s not converting object *to* a weak heap object, it\u0027s extracting the weak heap object from \"object\".\n\nI can\u0027t think of a better name right now... GetHeapObjectFromWeakHeapObject(), ExtractHeapObjectFromWeakHeapObject() etc are pretty horrible. Wdyt?",
+      "parentUuid": "9ec1de96_9d02f319",
+      "range": {
+        "startLine": 112,
+        "startChar": 25,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45a42229_6ff70684",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 26
@@ -142,6 +274,24 @@
       "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2caa27d_8c9ec78f",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a42229_6ff70684",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "a0750449_7c283921",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4264,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we want to introduce that kind of dependency here though... do we?\n\nConceptually, maybe we should just be ok with the value being whatever here.",
+      "parentUuid": "5653f775_1b64ff97",
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd6abeaf_da373492",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 26
@@ -173,6 +341,30 @@
       "writtenOn": "2018-01-24T10:11:08Z",
       "side": 1,
       "message": "Here you could use WeakHeapObject if it derives from HeapObject.",
+      "range": {
+        "startLine": 700,
+        "startChar": 42,
+        "endLine": 700,
+        "endChar": 53
+      },
+      "revId": "7de635968ceaa499a80de2e04a9a0f7143b9d30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6abd3eb7_30b0196c",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:09:42Z",
+      "side": 1,
+      "message": "In the current hierarchy there\u0027s no WeakHeapObject at all...",
+      "parentUuid": "fd6abeaf_da373492",
       "range": {
         "startLine": 700,
         "startChar": 42,
