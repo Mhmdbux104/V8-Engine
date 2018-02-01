@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+// FIXME: scavenger implementation is missing.
+
 class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
  public:
   IterateAndScavengePromotedObjectsVisitor(Heap* heap, Scavenger* scavenger,
@@ -28,11 +30,13 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
          slot_address += kPointerSize) {
       Object** slot = reinterpret_cast<Object**>(slot_address);
       Object* target = *slot;
+      DCHECK(!Internals::HasWeakHeapObjectTag(target));
+
       scavenger_->PageMemoryFence(target);
 
       if (target->IsHeapObject()) {
         if (heap_->InFromSpace(target)) {
-          scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(slot),
+          scavenger_->ScavengeObject(reinterpret_cast<MaybeObject**>(slot),
                                      HeapObject::cast(target));
           target = *slot;
           scavenger_->PageMemoryFence(target);
@@ -52,6 +56,12 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
         }
       }
     }
+  }
+
+  inline void VisitPointers(HeapObject* host, MaybeObject** start,
+                            MaybeObject** end) final {
+    // FIXME: implement + add a test that hits this.
+    UNREACHABLE();
   }
 
  private:
@@ -174,7 +184,7 @@ void RootScavengeVisitor::ScavengePointer(Object** p) {
   Object* object = *p;
   if (!heap_->InNewSpace(object)) return;
 
-  scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(p),
+  scavenger_->ScavengeObject(reinterpret_cast<MaybeObject**>(p),
                              reinterpret_cast<HeapObject*>(object));
 }
 
