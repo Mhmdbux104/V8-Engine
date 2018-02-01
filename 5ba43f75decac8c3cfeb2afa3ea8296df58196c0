@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e71eaec9_302bdbc2",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-02-01T15:02:51Z",
+      "side": 1,
+      "message": "I find the double negation here super confusing (ifNdef ..._NOT_...). I\u0027d omit the CC_MSVC_NOT_CLANG define and just write\n\n#if !VS_OS_WIN || V8_IS_CLANG\n\nhere.",
+      "parentUuid": "8f7bfa47_fbfa880f",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "5ba43f75decac8c3cfeb2afa3ea8296df58196c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b35de809_8f379576",
         "filename": "test/cctest/test-isolate-independent-builtins.cc",
         "patchSetId": 3
