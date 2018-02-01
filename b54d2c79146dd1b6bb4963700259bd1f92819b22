@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d06364f_8feda733",
+        "filename": "src/unicode-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T14:30:07Z",
+      "side": 1,
+      "message": "The description still needs to be updated.",
+      "revId": "b54d2c79146dd1b6bb4963700259bd1f92819b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feec2513_97bdb214",
+        "filename": "src/unicode-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T14:30:07Z",
+      "side": 1,
+      "message": "What about just \u0027TryConvertToLatin1\u0027, since it now accepts latin1 inputs?",
+      "revId": "b54d2c79146dd1b6bb4963700259bd1f92819b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8b179f_ed4eb00a",
+        "filename": "src/unicode-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T14:30:07Z",
+      "side": 1,
+      "message": "Suggestion: Now there\u0027s no way to distinguish between conversion failure and the case where c is already latin1. Maybe preserve \u0027return 0\u0027 on failure and add \u0027if (c \u003c\u003d Latin1::kMaxChar) return c;\u0027?",
+      "revId": "b54d2c79146dd1b6bb4963700259bd1f92819b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
