@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "914ff083_abb99f1f",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-01T11:46:54Z",
+      "side": 1,
+      "message": "nit: There is a comment in the tools/presubmit.py file about why we disable \"builder/header_guard\" linter ruler. It might make sense to now add to this comment mentioning that we do a similar check here instead now. WDYT?\n\nhttps://cs.chromium.org/chromium/src/v8/tools/presubmit.py?q\u003dpresubmit.py\u0026sq\u003dpackage:chromium\u0026l\u003d54",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "f02661971883ce26d6f2535aeddbca14a9b36d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f66677e_cf1fa069",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-01T11:46:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t that mean that of I edit a header file and do not touch the include guard, I will get a presubmit error since the \"new contents\" does not contain a header guard? Should we instead just scan the entire file content of affected header files? Or am I misunderstanding \"new contents\" here?",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "f02661971883ce26d6f2535aeddbca14a9b36d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
