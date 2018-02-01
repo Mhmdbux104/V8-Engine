@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b1fb3d_dd70706f",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-01T16:04:03Z",
+      "side": 1,
+      "message": "the hardcoded count is too small",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "2fa072d5972384cabf468053759c1b521db10038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de121ae_24ea1902",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-01T16:04:03Z",
+      "side": 1,
+      "message": "some asts to print are too large and mem for printing can\u0027t be allocated",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "2fa072d5972384cabf468053759c1b521db10038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
