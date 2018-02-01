@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e0e8bf5_f67fe5a8",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-01T11:54:42Z",
+      "side": 1,
+      "message": "The reason I did this in linkage is that we require the target address to always be in kJavaScriptCallCodeStartRegister. As such, we need to have a flag in linkage to endure we use that register when calling these functions. I can split this up if you like and add a kUseCallCodeStartRegister flag to linkage, but keep the flag to make speculation poison on the CompileInfo instead - would that be better?",
+      "parentUuid": "d798cea5_4529d2f7",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb3f922f_95c43493",
         "filename": "src/x64/macro-assembler-x64.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-31T18:49:04Z",
       "side": 1,
       "message": "Jaro is currently working on a CL that introduces such a register into the register configuration used by the backend. I\u0027ll add him as a reviewer, he might have further comments.\n\nI am totally fine with having this constant here for now. Currently nothing is preventing r9 from being clobbered by the register allocator though, so accessing it via the {IrOpcode::kSpeculationPoison} machine operator is only safe near the prologue.",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "902595d0_33043131",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-01T11:54:42Z",
+      "side": 1,
+      "message": "It would be great to use a consistent register for this if it\u0027s going to be used elsewhere.\n\nRegarding r9 being clobbered - I modeled IrOpcode::kSpeculationPoison after kParameter and always connect it to the graph-\u003estart() (I plan to move it to be a common operator and add code in the verifier to ensure it\u0027s always connected to graph-\u003estart()).",
+      "parentUuid": "eb3f922f_95c43493",
       "range": {
         "startLine": 23,
         "startChar": 19,
