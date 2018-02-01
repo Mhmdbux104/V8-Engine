@@ -410,26 +410,39 @@ void Heap::FinalizeExternalString(String* string) {
 Address Heap::NewSpaceTop() { return new_space_->top(); }
 
 bool Heap::InNewSpace(Object* object) {
+  return InNewSpace(reinterpret_cast<MaybeObject*>(object));
+}
+
+bool Heap::InFromSpace(Object* object) {
+  return InFromSpace(reinterpret_cast<MaybeObject*>(object));
+}
+
+bool Heap::InToSpace(Object* object) {
+  return InToSpace(reinterpret_cast<MaybeObject*>(object));
+}
+
+bool Heap::InNewSpace(MaybeObject* object) {
   // Inlined check from NewSpace::Contains.
-  bool result =
-      object->IsHeapObject() &&
-      Page::FromAddress(HeapObject::cast(object)->address())->InNewSpace();
+  HeapObject* heap_object;
+  bool result = object->IsStrongOrWeakHeapObject(&heap_object) &&
+                Page::FromAddress(heap_object->address())->InNewSpace();
   DCHECK(!result ||                 // Either not in new space
          gc_state_ != NOT_IN_GC ||  // ... or in the middle of GC
          InToSpace(object));        // ... or in to-space (where we allocate).
   return result;
 }
 
-bool Heap::InFromSpace(Object* object) {
-  return object->IsHeapObject() &&
-         MemoryChunk::FromAddress(HeapObject::cast(object)->address())
+bool Heap::InFromSpace(MaybeObject* object) {
+  HeapObject* heap_object;
+  return object->IsStrongOrWeakHeapObject(&heap_object) &&
+         MemoryChunk::FromAddress(heap_object->address())
              ->IsFlagSet(Page::IN_FROM_SPACE);
 }
 
-
-bool Heap::InToSpace(Object* object) {
-  return object->IsHeapObject() &&
-         MemoryChunk::FromAddress(HeapObject::cast(object)->address())
+bool Heap::InToSpace(MaybeObject* object) {
+  HeapObject* heap_object;
+  return object->IsStrongOrWeakHeapObject(&heap_object) &&
+         MemoryChunk::FromAddress(heap_object->address())
              ->IsFlagSet(Page::IN_TO_SPACE);
 }
 
@@ -451,6 +464,15 @@ bool Heap::ShouldBePromoted(Address old_address) {
 }
 
 void Heap::RecordWrite(Object* object, Object** slot, Object* value) {
+  DCHECK(!Internals::HasWeakHeapObjectTag(*slot));
+  DCHECK(!Internals::HasWeakHeapObjectTag(value));
+  if (!InNewSpace(value) || !object->IsHeapObject() || InNewSpace(object)) {
+    return;
+  }
+  store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
+}
+
+void Heap::RecordWrite(Object* object, MaybeObject** slot, MaybeObject* value) {
   if (!InNewSpace(value) || !object->IsHeapObject() || InNewSpace(object)) {
     return;
   }

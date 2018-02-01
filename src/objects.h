@@ -955,6 +955,7 @@ class SharedFunctionInfo;
 class StringStream;
 class FeedbackMetadata;
 class FeedbackVector;
+class WeakHeapObject;
 class WeakCell;
 class TransitionArray;
 class TemplateList;
@@ -1150,6 +1151,40 @@ template <class C> inline bool Is(Object* obj);
 
 // The element types selection for CreateListFromArrayLike.
 enum class ElementTypes { kAll, kStringAndSymbol };
+
+class MaybeObject {
+ public:
+  bool IsSmi() const { return HAS_SMI_TAG(this); }
+  inline bool IsSmi(Smi** value);
+
+  bool IsClearedWeakHeapObject() {
+    return Internals::IsClearedWeakHeapObject(this);
+  }
+
+  inline HeapObject* GetHeapObject();
+
+  // FIXME: and these... useful?
+  inline bool IsStrongOrWeakHeapObject();
+  inline bool IsStrongOrWeakHeapObject(HeapObject** result);
+  inline bool IsStrongOrWeakHeapObject(HeapObject** result, bool* was_weak);
+  inline bool IsStrongHeapObject();
+  inline bool IsStrongHeapObject(HeapObject** result);
+  inline bool IsWeakHeapObject();
+  inline bool IsWeakHeapObject(HeapObject** result);
+
+  static MaybeObject* FromSmi(Smi* smi) {
+    DCHECK(HAS_SMI_TAG(smi));
+    return reinterpret_cast<MaybeObject*>(smi);
+  }
+
+  static MaybeObject* StrongFromHeapObject(HeapObject* object) {
+    return reinterpret_cast<MaybeObject*>(object);
+  }
+
+  static MaybeObject* WeakFromHeapObject(HeapObject* object) {
+    return Internals::AddWeakHeapObjectBit(object);
+  }
+};
 
 // Object is the abstract superclass for all classes in the
 // object hierarchy.
@@ -1807,6 +1842,7 @@ class HeapObject: public Object {
   // Does not invoke write barrier, so should only be assigned to
   // during marking GC.
   static inline Object** RawField(HeapObject* obj, int offset);
+  static inline MaybeObject** RawMaybeWeakField(HeapObject* obj, int offset);
 
   DECL_CAST(HeapObject)
 
