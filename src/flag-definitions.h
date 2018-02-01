@@ -1011,7 +1011,7 @@ DEFINE_INT(fuzzer_random_seed, 0,
 DEFINE_BOOL(trace_rail, false, "trace RAIL mode")
 DEFINE_BOOL(print_all_exceptions, false,
             "print exception object and stack trace on each thrown exception")
-DEFINE_BOOL(stress_off_heap_code, false,
+DEFINE_BOOL(stress_off_heap_code, true,
             "Move code objects off-heap for testing.")
 
 // runtime.cc
