@@ -6,6 +6,7 @@
 #define V8_HEAP_SCAVENGER_INL_H_
 
 #include "src/heap/scavenger.h"
+#include "src/objects-inl.h"
 #include "src/objects/map.h"
 
 namespace v8 {
@@ -68,7 +69,7 @@ bool Scavenger::MigrateObject(Map* map, HeapObject* source, HeapObject* target,
   return true;
 }
 
-bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
+bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObjectReference** slot,
                                     HeapObject* object, int object_size) {
   DCHECK(heap()->AllowedToBeMigrated(object, NEW_SPACE));
   AllocationAlignment alignment = object->RequiredAlignment();
@@ -83,10 +84,20 @@ bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
     if (!self_success) {
       allocator_.FreeLast(NEW_SPACE, target, object_size);
       MapWord map_word = object->map_word();
-      *slot = map_word.ToForwardingAddress();
+      if ((*slot)->IsWeakHeapObject()) {
+        *slot = HeapObjectReference::Weak(map_word.ToForwardingAddress());
+      } else {
+        DCHECK((*slot)->IsStrongHeapObject());
+        *slot = HeapObjectReference::Strong(map_word.ToForwardingAddress());
+      }
       return true;
     }
-    *slot = target;
+    if ((*slot)->IsWeakHeapObject()) {
+      *slot = HeapObjectReference::Weak(target);
+    } else {
+      DCHECK((*slot)->IsStrongHeapObject());
+      *slot = HeapObjectReference::Strong(target);
+    }
 
     copied_list_.Push(ObjectAndSize(target, object_size));
     copied_size_ += object_size;
@@ -95,8 +106,8 @@ bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
   return false;
 }
 
-bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
-                              int object_size) {
+bool Scavenger::PromoteObject(Map* map, HeapObjectReference** slot,
+                              HeapObject* object, int object_size) {
   AllocationAlignment alignment = object->RequiredAlignment();
   AllocationResult allocation =
       allocator_.Allocate(OLD_SPACE, object_size, alignment);
@@ -109,11 +120,18 @@ bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
     if (!self_success) {
       allocator_.FreeLast(OLD_SPACE, target, object_size);
       MapWord map_word = object->map_word();
-      *slot = map_word.ToForwardingAddress();
+      if ((*slot)->IsWeakHeapObject()) {
+        *slot = HeapObjectReference::Weak(map_word.ToForwardingAddress());
+      } else {
+        *slot = HeapObjectReference::Strong(map_word.ToForwardingAddress());
+      }
       return true;
     }
-    *slot = target;
-
+    if ((*slot)->IsWeakHeapObject()) {
+      *slot = HeapObjectReference::Weak(target);
+    } else {
+      *slot = HeapObjectReference::Strong(target);
+    }
     if (!ContainsOnlyData(map->visitor_id())) {
       promotion_list_.Push(ObjectAndSize(target, object_size));
     }
@@ -123,7 +141,7 @@ bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
   return false;
 }
 
-void Scavenger::EvacuateObjectDefault(Map* map, HeapObject** slot,
+void Scavenger::EvacuateObjectDefault(Map* map, HeapObjectReference** slot,
                                       HeapObject* object, int object_size) {
   SLOW_DCHECK(object_size <= Page::kAllocatableMemory);
   SLOW_DCHECK(object->SizeFromMap(map) == object_size);
@@ -157,7 +175,8 @@ void Scavenger::EvacuateThinString(Map* map, HeapObject** slot,
     return;
   }
 
-  EvacuateObjectDefault(map, slot, object, object_size);
+  EvacuateObjectDefault(map, reinterpret_cast<HeapObjectReference**>(slot),
+                        object, object_size);
 }
 
 void Scavenger::EvacuateShortcutCandidate(Map* map, HeapObject** slot,
@@ -187,17 +206,19 @@ void Scavenger::EvacuateShortcutCandidate(Map* map, HeapObject** slot,
       return;
     }
     Map* map = first_word.ToMap();
-    EvacuateObjectDefault(map, slot, first, first->SizeFromMap(map));
+    EvacuateObjectDefault(map, reinterpret_cast<HeapObjectReference**>(slot),
+                          first, first->SizeFromMap(map));
     base::AsAtomicPointer::Relaxed_Store(
         reinterpret_cast<Map**>(object->address()),
         MapWord::FromForwardingAddress(*slot).ToMap());
     return;
   }
 
-  EvacuateObjectDefault(map, slot, object, object_size);
+  EvacuateObjectDefault(map, reinterpret_cast<HeapObjectReference**>(slot),
+                        object, object_size);
 }
 
-void Scavenger::EvacuateObject(HeapObject** slot, Map* map,
+void Scavenger::EvacuateObject(HeapObjectReference** slot, Map* map,
                                HeapObject* source) {
   SLOW_DCHECK(heap_->InFromSpace(source));
   SLOW_DCHECK(!MapWord::FromMap(map).IsForwardingAddress());
@@ -206,11 +227,13 @@ void Scavenger::EvacuateObject(HeapObject** slot, Map* map,
   // that require re-reading the map.
   switch (map->visitor_id()) {
     case kVisitThinString:
-      EvacuateThinString(map, slot, reinterpret_cast<ThinString*>(source),
-                         size);
+      DCHECK(!(*slot)->IsWeakHeapObject());
+      EvacuateThinString(map, reinterpret_cast<HeapObject**>(slot),
+                         reinterpret_cast<ThinString*>(source), size);
       break;
     case kVisitShortcutCandidate:
-      EvacuateShortcutCandidate(map, slot,
+      DCHECK(!(*slot)->IsWeakHeapObject());
+      EvacuateShortcutCandidate(map, reinterpret_cast<HeapObject**>(slot),
                                 reinterpret_cast<ConsString*>(source), size);
       break;
     default:
@@ -219,7 +242,7 @@ void Scavenger::EvacuateObject(HeapObject** slot, Map* map,
   }
 }
 
-void Scavenger::ScavengeObject(HeapObject** p, HeapObject* object) {
+void Scavenger::ScavengeObject(HeapObjectReference** p, HeapObject* object) {
   DCHECK(heap()->InFromSpace(object));
 
   // Synchronized load that consumes the publishing CAS of MigrateObject.
@@ -230,7 +253,11 @@ void Scavenger::ScavengeObject(HeapObject** p, HeapObject* object) {
   if (first_word.IsForwardingAddress()) {
     HeapObject* dest = first_word.ToForwardingAddress();
     DCHECK(object->GetIsolate()->heap()->InFromSpace(*p));
-    base::AsAtomicPointer::Relaxed_Store(p, dest);
+    if ((*p)->IsWeakHeapObject()) {
+      base::AsAtomicPointer::Relaxed_Store(p, HeapObjectReference::Weak(dest));
+    } else {
+      base::AsAtomicPointer::Relaxed_Store(reinterpret_cast<Object**>(p), dest);
+    }
     return;
   }
 
@@ -243,20 +270,20 @@ void Scavenger::ScavengeObject(HeapObject** p, HeapObject* object) {
 
 SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap,
                                                      Address slot_address) {
-  Object** slot = reinterpret_cast<Object**>(slot_address);
-  Object* object = *slot;
+  MaybeObject** slot = reinterpret_cast<MaybeObject**>(slot_address);
+  MaybeObject* object = *slot;
   if (heap->InFromSpace(object)) {
     HeapObject* heap_object = reinterpret_cast<HeapObject*>(object);
     DCHECK(heap_object->IsHeapObject());
 
-    ScavengeObject(reinterpret_cast<HeapObject**>(slot), heap_object);
+    ScavengeObject(reinterpret_cast<HeapObjectReference**>(slot), heap_object);
 
     object = *slot;
     // If the object was in from space before and is after executing the
     // callback in to space, the object is still live.
     // Unfortunately, we do not know about the slot. It could be in a
     // just freed free space object.
-    PageMemoryFence(object);
+    PageMemoryFence(reinterpret_cast<Object*>(object));
     if (heap->InToSpace(object)) {
       return KEEP_SLOT;
     }
@@ -275,8 +302,27 @@ void ScavengeVisitor::VisitPointers(HeapObject* host, Object** start,
   for (Object** p = start; p < end; p++) {
     Object* object = *p;
     if (!heap_->InNewSpace(object)) continue;
-    scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(p),
+    scavenger_->ScavengeObject(reinterpret_cast<HeapObjectReference**>(p),
                                reinterpret_cast<HeapObject*>(object));
+  }
+}
+
+// FIXME: not sure if object copying in scavenger is correct, does it preserve
+// weak..
+
+void ScavengeVisitor::VisitPointers(HeapObject* host, MaybeObject** start,
+                                    MaybeObject** end) {
+  for (MaybeObject** p = start; p < end; p++) {
+    MaybeObject* object = *p;
+    if (!heap_->InNewSpace(object)) continue;
+    // Treat the weak reference as strong.
+    HeapObject* heap_object;
+    if (object->IsStrongOrWeakHeapObject(&heap_object)) {
+      scavenger_->ScavengeObject(reinterpret_cast<HeapObjectReference**>(p),
+                                 heap_object);
+    } else {
+      UNREACHABLE();
+    }
   }
 }
 

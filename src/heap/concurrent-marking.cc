@@ -93,9 +93,39 @@ class ConcurrentMarkingVisitor final
   void VisitPointers(HeapObject* host, Object** start, Object** end) override {
     for (Object** slot = start; slot < end; slot++) {
       Object* object = base::AsAtomicPointer::Relaxed_Load(slot);
+      DCHECK(!Internals::HasWeakHeapObjectTag(object));
       if (!object->IsHeapObject()) continue;
       MarkObject(HeapObject::cast(object));
       MarkCompactCollector::RecordSlot(host, slot, object);
+    }
+  }
+
+  void VisitPointers(HeapObject* host, MaybeObject** start,
+                     MaybeObject** end) override {
+    for (MaybeObject** slot = start; slot < end; slot++) {
+      MaybeObject* object = base::AsAtomicPointer::Relaxed_Load(slot);
+      HeapObject* heap_object;
+      if (object->IsStrongHeapObject(&heap_object)) {
+        MarkObject(heap_object);
+        MarkCompactCollector::RecordSlot(host, reinterpret_cast<Object**>(slot),
+                                         heap_object);
+      } else if (object->IsWeakHeapObject(&heap_object)) {
+        if (marking_state_.IsBlackOrGrey(heap_object)) {
+          // Weak references with live values are directly processed here to
+          // reduce the processing time of weak cells during the main GC
+          // pause.
+          MarkCompactCollector::RecordSlot(
+              host, reinterpret_cast<Object**>(slot), heap_object);
+        } else {
+          // If we do not know about liveness of the value, we have to process
+          // the reference when we know the liveness of the whole transitive
+          // closure.
+          weak_objects_->weak_references.Push(
+              task_id_,
+              std::make_pair(host,
+                             reinterpret_cast<HeapObjectReference**>(slot)));
+        }
+      }
     }
   }
 
@@ -334,8 +364,15 @@ class ConcurrentMarkingVisitor final
       for (Object** p = start; p < end; p++) {
         Object* object = reinterpret_cast<Object*>(
             base::Relaxed_Load(reinterpret_cast<const base::AtomicWord*>(p)));
+        DCHECK(!Internals::HasWeakHeapObjectTag(object));
         slot_snapshot_->add(p, object);
       }
+    }
+
+    void VisitPointers(HeapObject* host, MaybeObject** start,
+                       MaybeObject** end) override {
+      // FIXME: is this ever called?
+      UNREACHABLE();
     }
 
    private:
@@ -497,6 +534,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
     }
     weak_objects_->weak_cells.FlushToGlobal(task_id);
     weak_objects_->transition_arrays.FlushToGlobal(task_id);
+    weak_objects_->weak_references.FlushToGlobal(task_id);
     base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes, 0);
     total_marked_bytes_.Increment(marked_bytes);
     {

@@ -7,6 +7,7 @@
 
 #include "src/heap/incremental-marking.h"
 #include "src/isolate.h"
+#include "src/objects/maybe-object.h"
 
 namespace v8 {
 namespace internal {
@@ -14,8 +15,19 @@ namespace internal {
 
 void IncrementalMarking::RecordWrite(HeapObject* obj, Object** slot,
                                      Object* value) {
-  if (IsMarking() && value->IsHeapObject()) {
-    RecordWriteSlow(obj, slot, value);
+  DCHECK_IMPLIES(slot != nullptr, !Internals::HasWeakHeapObjectTag(*slot));
+  DCHECK(!Internals::HasWeakHeapObjectTag(value));
+  RecordWrite(obj, reinterpret_cast<MaybeObject**>(slot),
+              reinterpret_cast<MaybeObject*>(value));
+}
+
+void IncrementalMarking::RecordWrite(HeapObject* obj, MaybeObject** slot,
+                                     MaybeObject* value) {
+  // When writing a weak reference, treat it as strong for the purposes of the
+  // marking barrier.
+  HeapObject* heap_object;
+  if (IsMarking() && value->IsStrongOrWeakHeapObject(&heap_object)) {
+    RecordWriteSlow(obj, reinterpret_cast<Object**>(slot), heap_object);
   }
 }
 
