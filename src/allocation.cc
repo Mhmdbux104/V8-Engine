@@ -143,6 +143,7 @@ void* GetRandomMmapAddr() { return GetPageAllocator()->GetRandomMmapAddr(); }
 
 void* AllocatePages(void* address, size_t size, size_t alignment,
                     PageAllocator::Permission access) {
+  DCHECK_EQ(0UL, reinterpret_cast<uintptr_t>(address) & (alignment - 1));
   void* result = nullptr;
   for (int i = 0; i < kAllocationTries; ++i) {
     result =
@@ -281,6 +282,8 @@ bool AllocVirtualMemory(size_t size, void* hint, VirtualMemory* result) {
 
 bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
                                VirtualMemory* result) {
+  // If provided, the hint should be to the requested alignment.
+  DCHECK_EQ(0UL, reinterpret_cast<uintptr_t>(hint) & (alignment - 1));
   VirtualMemory vm(size, hint, alignment);
   if (vm.IsReserved()) {
     result->TakeControl(&vm);
