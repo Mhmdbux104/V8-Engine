@@ -16,6 +16,9 @@
 #include "src/unicode.h"
 
 namespace v8 {
+
+const int CpuProfileNode::kNoLineNumberInfo;
+
 namespace internal {
 
 
@@ -311,14 +314,24 @@ unsigned ProfileTree::GetFunctionId(const ProfileNode* node) {
 }
 
 ProfileNode* ProfileTree::AddPathFromEnd(const std::vector<CodeEntry*>& path,
+                                         std::vector<int>& source_lines,
                                          int src_line, bool update_stats) {
   ProfileNode* node = root_;
   CodeEntry* last_entry = nullptr;
+
+  size_t index = source_lines.size();
+  CHECK_EQ(source_lines.size(), path.size());
   for (auto it = path.rbegin(); it != path.rend(); ++it) {
+    index--;
     if (*it == nullptr) continue;
     last_entry = *it;
     node = node->FindOrAddChild(*it);
+    // Intentionally skip the last one. It is handled after the for loop.
+    if (index > 0) {
+      node->IncrementLineTicks(source_lines[index]);
+    }
   }
+
   if (last_entry && last_entry->has_deopt_info()) {
     node->CollectDeoptInfo(last_entry);
   }
@@ -391,10 +404,11 @@ CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
 }
 
 void CpuProfile::AddPath(base::TimeTicks timestamp,
-                         const std::vector<CodeEntry*>& path, int src_line,
+                         const std::vector<CodeEntry*>& path,
+                         std::vector<int>& source_lines, int src_line,
                          bool update_stats) {
   ProfileNode* top_frame_node =
-      top_down_.AddPathFromEnd(path, src_line, update_stats);
+      top_down_.AddPathFromEnd(path, source_lines, src_line, update_stats);
   if (record_samples_ && !timestamp.IsNull()) {
     timestamps_.push_back(timestamp);
     samples_.push_back(top_frame_node);
@@ -606,13 +620,13 @@ void CpuProfilesCollection::RemoveProfile(CpuProfile* profile) {
 
 void CpuProfilesCollection::AddPathToCurrentProfiles(
     base::TimeTicks timestamp, const std::vector<CodeEntry*>& path,
-    int src_line, bool update_stats) {
+    std::vector<int>& source_lines, int src_line, bool update_stats) {
   // As starting / stopping profiles is rare relatively to this
   // method, we don't bother minimizing the duration of lock holding,
   // e.g. copying contents of the list to a local vector.
   current_profiles_semaphore_.Wait();
   for (CpuProfile* profile : current_profiles_) {
-    profile->AddPath(timestamp, path, src_line, update_stats);
+    profile->AddPath(timestamp, path, source_lines, src_line, update_stats);
   }
   current_profiles_semaphore_.Signal();
 }
@@ -622,6 +636,7 @@ ProfileGenerator::ProfileGenerator(CpuProfilesCollection* profiles)
 
 void ProfileGenerator::RecordTickSample(const TickSample& sample) {
   std::vector<CodeEntry*> entries;
+  std::vector<int> source_lines;
   // Conservatively reserve space for stack frames + pc + function + vm-state.
   // There could in fact be more of them because of inlined entries.
   entries.reserve(sample.frames_count + 3);
@@ -640,6 +655,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
       // inside callback's code, and we will erroneously report
       // that a callback calls itself.
       entries.push_back(FindEntry(sample.external_callback_entry));
+      source_lines.push_back(v8::CpuProfileNode::kNoLineNumberInfo);
     } else {
       CodeEntry* pc_entry = FindEntry(sample.pc);
       // If there is no pc_entry we're likely in native code.
@@ -661,6 +677,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
         }
         src_line_not_found = false;
         entries.push_back(pc_entry);
+        source_lines.push_back(v8::CpuProfileNode::kNoLineNumberInfo);
 
         if (pc_entry->builtin_id() == Builtins::kFunctionPrototypeApply ||
             pc_entry->builtin_id() == Builtins::kFunctionPrototypeCall) {
@@ -672,6 +689,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
           // 'unresolved' entry.
           if (!sample.has_external_callback) {
             entries.push_back(CodeEntry::unresolved_entry());
+            source_lines.push_back(v8::CpuProfileNode::kNoLineNumberInfo);
           }
         }
       }
@@ -689,6 +707,9 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
         if (inline_stack) {
           entries.insert(entries.end(), inline_stack->rbegin(),
                          inline_stack->rend());
+          for (unsigned int i = 0; i < inline_stack->size(); i++) {
+            source_lines.push_back(v8::CpuProfileNode::kNoLineNumberInfo);
+          }
         }
         // Skip unresolved frames (e.g. internal frame) and get source line of
         // the first JS caller.
@@ -699,6 +720,9 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
           }
           src_line_not_found = false;
         }
+        source_lines.push_back(entry->GetSourceLine(pc_offset));
+      } else {
+        source_lines.push_back(v8::CpuProfileNode::kNoLineNumberInfo);
       }
       entries.push_back(entry);
     }
@@ -715,11 +739,12 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
     // If no frames were symbolized, put the VM state entry in.
     if (no_symbolized_entries) {
       entries.push_back(EntryForVMState(sample.state));
+      source_lines.push_back(v8::CpuProfileNode::kNoLineNumberInfo);
     }
   }
 
-  profiles_->AddPathToCurrentProfiles(sample.timestamp, entries, src_line,
-                                      sample.update_stats);
+  profiles_->AddPathToCurrentProfiles(sample.timestamp, entries, source_lines,
+                                      src_line, sample.update_stats);
 }
 
 CodeEntry* ProfileGenerator::FindEntry(void* address) {

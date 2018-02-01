@@ -231,7 +231,7 @@ class ProfileTree {
   ~ProfileTree();
 
   ProfileNode* AddPathFromEnd(
-      const std::vector<CodeEntry*>& path,
+      const std::vector<CodeEntry*>& path, std::vector<int>& source_lines,
       int src_line = v8::CpuProfileNode::kNoLineNumberInfo,
       bool update_stats = true);
   ProfileNode* root() const { return root_; }
@@ -274,7 +274,7 @@ class CpuProfile {
 
   // Add pc -> ... -> main() call path to the profile.
   void AddPath(base::TimeTicks timestamp, const std::vector<CodeEntry*>& path,
-               int src_line, bool update_stats);
+               std::vector<int>& source_lines, int src_line, bool update_stats);
   void FinishProfile();
 
   const char* title() const { return title_; }
@@ -350,7 +350,8 @@ class CpuProfilesCollection {
   // Called from profile generator thread.
   void AddPathToCurrentProfiles(base::TimeTicks timestamp,
                                 const std::vector<CodeEntry*>& path,
-                                int src_line, bool update_stats);
+                                std::vector<int>& source_lines, int src_line,
+                                bool update_stats);
 
   // Limits the number of profiles that can be simultaneously collected.
   static const int kMaxSimultaneousProfiles = 100;
