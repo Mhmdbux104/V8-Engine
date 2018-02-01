@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26d32a52_c1de2137",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T11:54:46Z",
+      "side": 1,
+      "message": "Didn\u0027t see that, will update :)",
+      "parentUuid": "914ff083_abb99f1f",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "f02661971883ce26d6f2535aeddbca14a9b36d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f66677e_cf1fa069",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f02661971883ce26d6f2535aeddbca14a9b36d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9cd5b26_57b919b2",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-01T11:54:46Z",
+      "side": 1,
+      "message": "The naming is a bit confusing. See https://cs.chromium.org/chromium/tools/depot_tools/presubmit_support.py?l\u003d776\u0026rcl\u003db13fba7efb083a8bb4b7ed47b876a91df3a010d3:\n\n  Returns an iterator over the lines in the new version of file.\n  The new version is the file in the user\u0027s workspace, i.e. the \"right hand side\".\n\nSo for any changed files, it should return the entire contents of the new version of the file.",
+      "parentUuid": "6f66677e_cf1fa069",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "f02661971883ce26d6f2535aeddbca14a9b36d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
