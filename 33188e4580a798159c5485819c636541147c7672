@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "09d8d93e_c9636a28",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8772,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:33:27Z",
+      "side": 1,
+      "message": "Not sure what you mean... there\u0027s only one kHeapObjectTag and the only STATIC_ASSERTs related to it compare it against the constant 1.",
+      "parentUuid": "33ba70c6_6661f2ed",
+      "range": {
+        "startLine": 8772,
+        "startChar": 10,
+        "endLine": 8772,
+        "endChar": 28
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b687cc4_2db7a8e5",
         "filename": "include/v8.h",
         "patchSetId": 27
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "db95cb5c_e0558f03",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8777,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:33:27Z",
+      "side": 1,
+      "message": "By (mathematical) coincidence this happens to be the same value as the tag attached to a \"null\" object. I think it\u0027s nice anyway to have a separate constant to it, so that we can do\n\nif (object \u003d\u003d kClearedWeakHeapObject) { ... }\n\nand not\n\nif (object \u003d\u003d kWeakHeapObjectTag /* WAT? */) { ... }",
+      "parentUuid": "0b687cc4_2db7a8e5",
+      "range": {
+        "startLine": 8777,
+        "startChar": 15,
+        "endLine": 8777,
+        "endChar": 37
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44ac92ad_86e94f87",
         "filename": "src/heap/scavenger.h",
         "patchSetId": 27
@@ -83,6 +131,30 @@
       "writtenOn": "2018-01-24T10:11:08Z",
       "side": 1,
       "message": "The places in the GC where we know that we have a pointer and not a smi, using the current MaybeObject abstraction does not seem right since a MaybeObject can be anything. I am wondering if WeakHeapObject should derive from HeapObject and these methods remain HeapObject but need to handle weakness.",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df08b677_9a887d76",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-01T09:33:27Z",
+      "side": 1,
+      "message": "Ahh, I see what you mean. So currently we can use Object* in places where it can be a SMI and HeapObject in places where it can\u0027t, but it\u0027s not possible to do the same for MaybeObject.\n\nI\u0027ll probably want to add that!",
+      "parentUuid": "44ac92ad_86e94f87",
       "range": {
         "startLine": 64,
         "startChar": 29,
