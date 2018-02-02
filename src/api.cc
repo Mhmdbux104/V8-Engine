@@ -7686,7 +7686,8 @@ void WasmModuleObjectBuilderStreaming::Finish() {
       {wire_bytes.get(), wire_bytes.get() + total_size_}, false);
 }
 
-void WasmModuleObjectBuilderStreaming::Abort(Local<Value> exception) {
+void WasmModuleObjectBuilderStreaming::Abort(Local<Value> exception,
+                                             bool omit_rejecting) {
   Local<Promise> promise = GetPromise();
   // The promise has already been resolved, e.g. because of a compilation
   // error.
@@ -7697,7 +7698,9 @@ void WasmModuleObjectBuilderStreaming::Abort(Local<Value> exception) {
   // that 'no exception' indicates that we are in a ScriptForbiddenScope, which
   // means that it is not allowed to reject the promise at the moment, or
   // execute any other JavaScript code.
-  if (exception.IsEmpty()) return;
+  // TODO(ahaas): Remove the "exception.IsEmpty()" check once omit_rejecting is
+  // established on the blink side.
+  if (omit_rejecting || exception.IsEmpty()) return;
 
   Local<Promise::Resolver> resolver = promise.As<Promise::Resolver>();
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
