@@ -22,6 +22,30 @@
       "revId": "649147b18b8c312559cede3b4d731c7c384d320f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207b2510_3cbb49d3",
+        "filename": "src/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-02T23:38:24Z",
+      "side": 1,
+      "message": "Ross -- I don\u0027t completely follow. Do you mean cleaning up the stack_overflow_ state handling in ast.h and moving it to pending_error_handler()? Are there other places that do this (and have access to ParseInfo)?\n\nI\u0027m going to go ahead and land this for now. Filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d7406 to track the discussion.",
+      "parentUuid": "f6756871_ee18237f",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 771,
+        "endChar": 74
+      },
+      "revId": "649147b18b8c312559cede3b4d731c7c384d320f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
