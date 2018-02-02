@@ -139,7 +139,7 @@ bool NewSpace::FromSpaceContains(Object* o) { return from_space_.Contains(o); }
 
 void MemoryChunk::InitializeFreeListCategories() {
   for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
-    categories_[i].Initialize(static_cast<FreeListCategoryType>(i));
+    categories_[i]->Initialize(static_cast<FreeListCategoryType>(i));
   }
 }
 
@@ -156,7 +156,7 @@ bool PagedSpace::Contains(Object* o) {
 void PagedSpace::UnlinkFreeListCategories(Page* page) {
   DCHECK_EQ(this, page->owner());
   page->ForAllFreeListCategories([this](FreeListCategory* category) {
-    DCHECK_EQ(free_list(), category->owner());
+    // DCHECK_EQ(free_list(), category->owner());
     free_list()->RemoveCategory(category);
   });
 }
@@ -265,11 +265,7 @@ Page* FreeList::GetPageForCategoryType(FreeListCategoryType type) {
   return top(type) ? top(type)->page() : nullptr;
 }
 
-FreeList* FreeListCategory::owner() {
-  return reinterpret_cast<PagedSpace*>(
-             Page::FromAddress(reinterpret_cast<Address>(this))->owner())
-      ->free_list();
-}
+FreeList* FreeListCategory::owner() { return free_list_; }
 
 bool FreeListCategory::is_linked() {
   return prev_ != nullptr || next_ != nullptr || owner()->top(type_) == this;

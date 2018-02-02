@@ -583,6 +583,11 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   chunk->set_next_chunk(nullptr);
   chunk->set_prev_chunk(nullptr);
   chunk->local_tracker_ = nullptr;
+
+  for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
+    chunk->categories_[i] = new FreeListCategory(
+        reinterpret_cast<PagedSpace*>(chunk->owner())->free_list());
+  }
   chunk->InitializeFreeListCategories();
 
   heap->incremental_marking()->non_atomic_marking_state()->ClearLiveness(chunk);
@@ -606,6 +611,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   if (reservation != nullptr) {
     chunk->reservation_.TakeControl(reservation);
   }
+
   return chunk;
 }
 
@@ -1206,6 +1212,12 @@ void MemoryChunk::ReleaseAllocatedMemory() {
   ReleaseInvalidatedSlots();
   if (local_tracker_ != nullptr) ReleaseLocalTracker();
   if (young_generation_bitmap_ != nullptr) ReleaseYoungGenerationBitmap();
+  for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
+    if (categories_[i] != nullptr) {
+      delete categories_[i];
+      categories_[i] = nullptr;
+    }
+  }
 }
 
 static SlotSet* AllocateAndInitializeSlotSet(size_t size, Address page_start) {
@@ -2636,33 +2648,29 @@ void FreeListCategory::Reset() {
 }
 
 FreeSpace* FreeListCategory::PickNodeFromList(size_t* node_size) {
-  DCHECK(page()->CanAllocate());
-
   FreeSpace* node = top();
   if (node == nullptr) return nullptr;
   set_top(node->next());
   *node_size = node->Size();
   available_ -= *node_size;
+  DCHECK(Page::FromAddress(node->address())->CanAllocate());
   return node;
 }
 
 FreeSpace* FreeListCategory::TryPickNodeFromList(size_t minimum_size,
                                                  size_t* node_size) {
-  DCHECK(page()->CanAllocate());
-
   FreeSpace* node = PickNodeFromList(node_size);
   if ((node != nullptr) && (*node_size < minimum_size)) {
     Free(node->address(), *node_size, kLinkCategory);
     *node_size = 0;
     return nullptr;
   }
+  DCHECK(node == nullptr || Page::FromAddress(node->address())->CanAllocate());
   return node;
 }
 
 FreeSpace* FreeListCategory::SearchForNodeInList(size_t minimum_size,
                                                  size_t* node_size) {
-  DCHECK(page()->CanAllocate());
-
   FreeSpace* prev_non_evac_node = nullptr;
   for (FreeSpace* cur_node = top(); cur_node != nullptr;
        cur_node = cur_node->next()) {
@@ -2676,6 +2684,7 @@ FreeSpace* FreeListCategory::SearchForNodeInList(size_t minimum_size,
       if (prev_non_evac_node != nullptr) {
         prev_non_evac_node->set_next(cur_node->next());
       }
+      DCHECK(Page::FromAddress(cur_node->address())->CanAllocate());
       *node_size = size;
       return cur_node;
     }
@@ -2687,8 +2696,8 @@ FreeSpace* FreeListCategory::SearchForNodeInList(size_t minimum_size,
 
 void FreeListCategory::Free(Address start, size_t size_in_bytes,
                             FreeMode mode) {
-  CHECK(page()->CanAllocate());
   FreeSpace* free_space = FreeSpace::cast(HeapObject::FromAddress(start));
+  DCHECK(Page::FromAddress(free_space->address())->CanAllocate());
   free_space->set_next(top());
   set_top(free_space);
   available_ += size_in_bytes;
