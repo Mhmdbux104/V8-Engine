@@ -64,6 +64,20 @@ class MarkingStateBase {
   }
 
   V8_INLINE bool WhiteToGrey(HeapObject* obj) {
+    if (obj->IsWeakCell()) {
+      fprintf(stderr, "Weak cell %p ", obj);
+      WeakCell* weak_cell = WeakCell::cast(obj);
+      if (weak_cell->cleared()) {
+        fprintf(stderr, "cleared\n");
+      } else {
+        HeapObject* value = HeapObject::cast(weak_cell->value());
+        if (IsBlackOrGrey(value)) {
+          fprintf(stderr, "grey\n");
+        } else {
+          fprintf(stderr, "white\n");
+        }
+      }
+    }
     return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj));
   }
 

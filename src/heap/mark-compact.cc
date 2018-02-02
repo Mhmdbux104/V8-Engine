@@ -527,6 +527,7 @@ bool MarkCompactCollector::StartCompaction() {
 }
 
 void MarkCompactCollector::CollectGarbage() {
+  fprintf(stderr, "MarkCompactCollector::CollectGarbage starting\n");
   // Make sure that Prepare() has been called. The individual steps below will
   // update the state as they proceed.
   DCHECK(state_ == PREPARE_GC);
@@ -544,6 +545,7 @@ void MarkCompactCollector::CollectGarbage() {
   Evacuate();
 
   Finish();
+  fprintf(stderr, "MarkCompactCollector::CollectGarbage done\n");
 }
 
 #ifdef VERIFY_HEAP
@@ -2113,6 +2115,7 @@ void MinorMarkCompactCollector::ProcessMarkingWorklist() {
 }
 
 void MinorMarkCompactCollector::CollectGarbage() {
+  fprintf(stderr, "MinorMarkCompactCollector::CollectGarbage starting\n");
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEPING);
     heap()->mark_compact_collector()->sweeper()->EnsureIterabilityCompleted();
@@ -2165,6 +2168,7 @@ void MinorMarkCompactCollector::CollectGarbage() {
       });
 
   heap()->account_external_memory_concurrently_freed();
+  fprintf(stderr, "MinorMarkCompactCollector::CollectGarbage done\n");
 }
 
 void MinorMarkCompactCollector::MakeIterable(
