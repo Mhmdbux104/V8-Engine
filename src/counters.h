@@ -261,6 +261,10 @@ class TimedHistogram : public Histogram {
   // Stop the timer and record the results. Log if isolate non-null.
   void Stop(base::ElapsedTimer* timer, Isolate* isolate);
 
+  // Records a TimeDelta::Max() result. Useful to record percentage of tasks
+  // that never got to run in a given scenario. Log if isolate non-null.
+  void RecordAbandon(base::ElapsedTimer* timer, Isolate* isolate);
+
  protected:
   friend class Counters;
   HistogramTimerResolution resolution_;
@@ -282,6 +286,7 @@ class TimedHistogramScope {
       : histogram_(histogram), isolate_(isolate) {
     histogram_->Start(&timer_, isolate);
   }
+
   ~TimedHistogramScope() { histogram_->Stop(&timer_, isolate_); }
 
  private:
@@ -290,6 +295,36 @@ class TimedHistogramScope {
   Isolate* isolate_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(TimedHistogramScope);
+};
+
+// Helper class for recording a TimedHistogram with manual recording controls
+// (it will not generate a report if destroyed without explicitly triggering
+// one). TimedHistogramManual can be copied to avoid computing Now() multiple
+// times when the times of multiple tasks are identical; each copy will generate
+// its own report.
+class V8_EXPORT_PRIVATE TimedHistogramManual {
+ public:
+  explicit TimedHistogramManual(TimedHistogram* histogram,
+                                Isolate* isolate = nullptr)
+      : histogram_(histogram), isolate_(isolate) {
+    histogram_->Start(&timer_, isolate);
+  }
+
+  ~TimedHistogramManual() = default;
+
+  TimedHistogramManual(const TimedHistogramManual& other) = default;
+  TimedHistogramManual& operator=(const TimedHistogramManual& other) = default;
+
+  // Records the time elapsed to |histogram_| and stops |timer_|.
+  void Stop() { histogram_->Stop(&timer_, isolate_); }
+
+  // Records TimeDelta::Max() to |histogram_| and stops |timer_|.
+  void RecordAbandon() { histogram_->RecordAbandon(&timer_, isolate_); }
+
+ private:
+  base::ElapsedTimer timer_;
+  TimedHistogram* histogram_;
+  Isolate* isolate_;
 };
 
 // Helper class for scoping a TimedHistogram, where the histogram is selected at
@@ -1168,7 +1203,28 @@ class RuntimeCallTimerScope {
   HT(compile_script_no_cache_because_cache_too_cold,                           \
      V8.CompileScriptMicroSeconds.NoCache.CacheTooCold, 1000000, MICROSECOND)  \
   HT(compile_script_on_background,                                             \
-     V8.CompileScriptMicroSeconds.BackgroundThread, 1000000, MICROSECOND)
+     V8.CompileScriptMicroSeconds.BackgroundThread, 1000000, MICROSECOND)      \
+  HT(parallel_task_schedule_delay_scavenge,                                    \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.Scavenge, 1000000,      \
+     MICROSECOND)                                                              \
+  HT(parallel_task_schedule_delay_mark_root_set,                               \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.MarkRootSet, 1000000,   \
+     MICROSECOND)                                                              \
+  HT(parallel_task_schedule_delay_evacuate_pages,                              \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.EvacuatesPages,         \
+     1000000, MICROSECOND)                                                     \
+  HT(parallel_task_schedule_delay_minor_evacuate_pages,                        \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.MinorEvacuatesPages,    \
+     1000000, MICROSECOND)                                                     \
+  HT(parallel_task_schedule_delay_update_pointers_main,                        \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.UpdatePointersMain,     \
+     1000000, MICROSECOND)                                                     \
+  HT(parallel_task_schedule_delay_update_pointers_map_space,                   \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.UpdatePointersMapSpace, \
+     1000000, MICROSECOND)                                                     \
+  HT(parallel_task_schedule_delay_update_pointers,                             \
+     V8.ItemParallelJob.TimeToScheduleTaskMicroSeconds.UpdatePointers,         \
+     1000000, MICROSECOND)
 
 #define AGGREGATABLE_HISTOGRAM_TIMER_LIST(AHT) \
   AHT(compile_lazy, V8.CompileLazyMicroSeconds)

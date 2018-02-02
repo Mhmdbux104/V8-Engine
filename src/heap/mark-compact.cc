@@ -2029,8 +2029,9 @@ static void SeedGlobalHandles(GlobalHandles* global_handles,
 void MinorMarkCompactCollector::MarkRootSetInParallel() {
   base::AtomicNumber<intptr_t> slots;
   {
-    ItemParallelJob job(isolate()->cancelable_task_manager(),
-                        &page_parallel_job_semaphore_);
+    ItemParallelJob job(
+        isolate()->cancelable_task_manager(), &page_parallel_job_semaphore_,
+        isolate()->counters()->parallel_task_schedule_delay_mark_root_set());
 
     // Seed the root set (roots + old->new set).
     {
@@ -3270,8 +3271,9 @@ bool MarkCompactCollectorBase::ShouldMovePage(Page* p, intptr_t live_bytes) {
 }
 
 void MarkCompactCollector::EvacuatePagesInParallel() {
-  ItemParallelJob evacuation_job(isolate()->cancelable_task_manager(),
-                                 &page_parallel_job_semaphore_);
+  ItemParallelJob evacuation_job(
+      isolate()->cancelable_task_manager(), &page_parallel_job_semaphore_,
+      isolate()->counters()->parallel_task_schedule_delay_evacuate_pages());
   intptr_t live_bytes = 0;
 
   for (Page* page : old_space_evacuation_pages_) {
@@ -3306,8 +3308,11 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 }
 
 void MinorMarkCompactCollector::EvacuatePagesInParallel() {
-  ItemParallelJob evacuation_job(isolate()->cancelable_task_manager(),
-                                 &page_parallel_job_semaphore_);
+  ItemParallelJob evacuation_job(
+      isolate()->cancelable_task_manager(), &page_parallel_job_semaphore_,
+      isolate()
+          ->counters()
+          ->parallel_task_schedule_delay_minor_evacuate_pages());
   intptr_t live_bytes = 0;
 
   for (Page* page : new_space_evacuation_pages_) {
@@ -3900,8 +3905,11 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
   {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN);
-    ItemParallelJob updating_job(isolate()->cancelable_task_manager(),
-                                 &page_parallel_job_semaphore_);
+    ItemParallelJob updating_job(
+        isolate()->cancelable_task_manager(), &page_parallel_job_semaphore_,
+        isolate()
+            ->counters()
+            ->parallel_task_schedule_delay_update_pointers_main());
 
     int remembered_set_pages = 0;
     remembered_set_pages += CollectRememberedSetUpdatingItems(
@@ -3932,8 +3940,11 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
     //   byte length which is potentially a HeapNumber.
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAP_SPACE);
-    ItemParallelJob updating_job(isolate()->cancelable_task_manager(),
-                                 &page_parallel_job_semaphore_);
+    ItemParallelJob updating_job(
+        isolate()->cancelable_task_manager(), &page_parallel_job_semaphore_,
+        isolate()
+            ->counters()
+            ->parallel_task_schedule_delay_update_pointers_map_space());
 
     int array_buffer_pages = 0;
     array_buffer_pages += CollectNewSpaceArrayBufferTrackerItems(&updating_job);
@@ -3976,8 +3987,9 @@ void MinorMarkCompactCollector::UpdatePointersAfterEvacuation() {
            GCTracer::Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS);
 
   PointersUpdatingVisitor updating_visitor;
-  ItemParallelJob updating_job(isolate()->cancelable_task_manager(),
-                               &page_parallel_job_semaphore_);
+  ItemParallelJob updating_job(
+      isolate()->cancelable_task_manager(), &page_parallel_job_semaphore_,
+      isolate()->counters()->parallel_task_schedule_delay_update_pointers());
 
   CollectNewSpaceArrayBufferTrackerItems(&updating_job);
   // Create batches of global handles.
