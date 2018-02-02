@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5765eed4_4e0f71cc",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-02T11:46:33Z",
+      "side": 1,
+      "message": "nit: Please move up two lines so that is is underneath the \"build/header_guard\" section.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 58
+      },
+      "revId": "e1e6eac17d6dba6e61d7bfd0317c37a348ace89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
