@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f1e4458_394696c5",
+        "filename": "test/unittests/base/platform/time-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-02T15:25:17Z",
+      "side": 1,
+      "message": "can you add your name to this?",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "8a92c4c472a276c5ebda5155d584f20dda854710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893a1162_57c18ec6",
+        "filename": "test/unittests/base/platform/time-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-02T15:25:17Z",
+      "side": 1,
+      "message": "can you add your name to this?",
+      "range": {
+        "startLine": 226,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "8a92c4c472a276c5ebda5155d584f20dda854710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
