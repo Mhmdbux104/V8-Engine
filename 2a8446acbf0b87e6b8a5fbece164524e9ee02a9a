@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7d45c25_2e472143",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-02T15:46:01Z",
+      "side": 1,
+      "message": "nit: Maybe introduce \n  void ProcessStrongObject(HeapObject* object) \nthat marks and records a slot.\n\nThen you could refer to that one from here and above.",
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299e9660_56d4a617",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-02T15:46:01Z",
+      "side": 1,
+      "message": "nit: Maybe introduce ProcessWeakObject as dual helper to the one above.",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c85b634c_1c8f5b50",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-02T15:46:01Z",
+      "side": 1,
+      "message": "Ulan probably knows better, but the SlotSnapshottingVisitor does not care about weak or strong values. It just takes a copy and later on forwards them to the the marking visitor. \n\nThat said, since the marking visitor cares that these slots are MaybeObject they could also be processed here as MaybeObjects that are just copied into the slot_snapshot_ (which should take MaybeObject*)",
+      "range": {
+        "startLine": 374,
+        "startChar": 9,
+        "endLine": 374,
+        "endChar": 14
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113f2baf_6673f2e3",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-02T15:46:01Z",
+      "side": 1,
+      "message": "Not sure that is the right direction to case. I would actually assume that calling the Object* version means that we are sure there is no weakness involved, so the upcast is not needed.",
+      "range": {
+        "startLine": 413,
+        "startChar": 37,
+        "endLine": 413,
+        "endChar": 48
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d928218_00ccbc5d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 6647,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-02T15:46:01Z",
+      "side": 1,
+      "message": "Should probably work on MaybeObject instead of Object.",
+      "range": {
+        "startLine": 6647,
+        "startChar": 5,
+        "endLine": 6647,
+        "endChar": 10
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
