@@ -206,17 +206,17 @@ TF_BUILTIN(DatePrototypeToPrimitive, CodeStubAssembler) {
   // Slow-case with actual string comparisons.
   GotoIf(TaggedIsSmi(hint), &hint_is_invalid);
   GotoIfNot(IsString(hint), &hint_is_invalid);
-  GotoIf(WordEqual(
-             CallBuiltin(Builtins::kStringEqual, context, hint, number_string),
-             TrueConstant()),
+  GotoIf(WordEqual(CallBuiltin(Builtins::kFastStringEqual, context, hint,
+                               number_string),
+                   TrueConstant()),
          &hint_is_number);
-  GotoIf(WordEqual(
-             CallBuiltin(Builtins::kStringEqual, context, hint, default_string),
-             TrueConstant()),
+  GotoIf(WordEqual(CallBuiltin(Builtins::kFastStringEqual, context, hint,
+                               default_string),
+                   TrueConstant()),
          &hint_is_string);
-  GotoIf(WordEqual(
-             CallBuiltin(Builtins::kStringEqual, context, hint, string_string),
-             TrueConstant()),
+  GotoIf(WordEqual(CallBuiltin(Builtins::kFastStringEqual, context, hint,
+                               string_string),
+                   TrueConstant()),
          &hint_is_string);
   Goto(&hint_is_invalid);
 
