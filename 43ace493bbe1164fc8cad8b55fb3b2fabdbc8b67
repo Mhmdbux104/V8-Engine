@@ -16,6 +16,24 @@
       "revId": "43ace493bbe1164fc8cad8b55fb3b2fabdbc8b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a44416_75e57e30",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-02T14:46:26Z",
+      "side": 0,
+      "message": "PerformPromiseThen doesn\u0027t call into arbitrary JavaScript (as per specification), and doesn\u0027t itself raise any exceptions, so the prediction mode doesn\u0027t matter. Not sure how it ended up on this list after all.",
+      "parentUuid": "c54ebc6a_30c3e667",
+      "revId": "43ace493bbe1164fc8cad8b55fb3b2fabdbc8b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
