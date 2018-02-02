@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a63fd82_5851e7dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-02T14:59:26Z",
+      "side": 1,
+      "message": "please add a chromium trybot that failed on the roll CL here. I think the syntax might be:\n\t\nCq-Include-Trybots: luci.v8.try:v8_win64_msvc_compile_rel;master.tryserver.chromium.linux:linux_chromium_rel_ng",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "9485ce59ad09d131d620826815d25dfb86df5e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3800ee18_af099108",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-02T14:59:26Z",
+      "side": 1,
+      "message": "I hope it\u0027s not disturbing to this test function that there might be a lot of other things in gen. If that\u0027s possible, maybe copy into a subdir in gen? Though in that case I hope that subdirs are created on demand.",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 163,
+        "endChar": 38
+      },
+      "revId": "9485ce59ad09d131d620826815d25dfb86df5e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
