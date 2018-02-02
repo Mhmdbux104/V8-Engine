@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c5a7dc3_36f86bae",
+        "filename": "src/base/platform/time.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-02T14:37:41Z",
+      "side": 1,
+      "message": "I seemed to notice v8 doesn\u0027t use snake_case() for simple inline methods as Chromium does?",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "aa711058b4c0729b968dabc67d72b588a1508db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
