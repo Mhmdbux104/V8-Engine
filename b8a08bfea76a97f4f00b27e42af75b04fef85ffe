@@ -117,6 +117,30 @@
       "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a21d592_03008e89",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-02T13:26:29Z",
+      "side": 1,
+      "message": "Just chatted with Tobias about this and he agrees that once we have a dedicated \"speculation poison\" register that is not being register allocated, then mapping the new {IrOpcode::kSpeculationPoison} operator directly to it should be safe. Similar the existing {IrOpcode::kLoadFramePointer} for example. So in the end this will fit together nicely I think. I would even be fine to land this part as is for now. It would still be possible to misuse the {IrOpcode::kSpeculationPoison} operator at the moment, but that problem is temporary only.",
+      "parentUuid": "607ce522_f791e67f",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
