@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1f4463d_f0e12074",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "How\u0027s our test coverage for this TypedArray constructor? Do we have tests for all elements_kinds / fast\u0026slow path variations?",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44b33a0_a14c229f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "CSA_ASSERT(IsCallable(iterator_fn))",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d302439c_c7bdd971",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Are you planning to port this to CSA? Looks like most parts already exist (array and iterable fast-path checks + limiting elements kinds). Please add a TODO if so.",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3cbb2f_a29b825d",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Nit: Wdyt about adding a fast_path and slow_path label (instead of call_js), adding a new scope for those just to make it clear where they start/end, and Branch(IsTrue, fast_path, slow_path) here?",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dec2379_ffd2507a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Right.. I think we can assert IsJSArray, IsFastJSArray, etc. here and just LoadFastJSArrayLength instead of going through GetProperty.",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d601cc35_04939316",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "FYI ConstructByArrayLike is 777 bytes of code, maybe we could put iterable and iterable_length in variables and move the inlined ConstructByArrayLike to the \u0027done\u0027 label? That would avoid a second inlined copy.",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e78048_6dd102ee",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Nit: Is the \u0027this-\u003e\u0027 necessary?",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4aab43_ec60e63a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Nit: This could be a fixed array instead. Although I don\u0027t see any observability problems with using a JSArray instead, and the BuildAppendJSArray helper is convenient. In case you do decide to go with FixedArrays, see GrowableFixedArray in builtins-regexp-gen.h.",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ea42f6_4670db14",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "This seems wrong. IteratorStep already jumps to loop_end if iteration has terminated. I think the next variable can be removed entirely.",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4baaa63_8c0bb93e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Possible optimization:\nTODO: Avoid repeated length and elements load.",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b356488_728e143f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Nit: LoadFastJSArrayLength",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0b0baa_ecb488cf",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Wdyt about just crashing with Unreachable() here or at least throwing an OOM RangeError instead? Or was there precedent for this TypeError?",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8d1aca_f3c24fad",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-02T11:50:34Z",
+      "side": 1,
+      "message": "Btw, I think this should be GetMethod instead, which converts null to undefined and throws if the value isn\u0027t callable (CSA::GetMethod seems to be missing this behavior as well).",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
