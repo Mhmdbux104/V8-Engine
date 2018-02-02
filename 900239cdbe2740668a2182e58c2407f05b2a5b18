@@ -22,6 +22,30 @@
       "revId": "900239cdbe2740668a2182e58c2407f05b2a5b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc0fbc4_c57e4ef0",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-02T21:56:14Z",
+      "side": 1,
+      "message": "We aren\u0027t fully, but I think we should be for now. Defering to the macro-assembler without all the instructions having AVX support would mix AVX/SSE instructions.",
+      "parentUuid": "ec276a02_1e248011",
+      "range": {
+        "startLine": 2062,
+        "startChar": 11,
+        "endLine": 2062,
+        "endChar": 16
+      },
+      "revId": "900239cdbe2740668a2182e58c2407f05b2a5b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
