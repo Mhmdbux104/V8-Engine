@@ -223,7 +223,7 @@ template <FixedArrayVisitationMode fixed_array_mode,
 bool MarkingVisitor<fixed_array_mode, retaining_path_mode,
                     MarkingState>::MarkObjectWithoutPush(HeapObject* host,
                                                          HeapObject* object) {
-  if (marking_state()->WhiteToBlack(object)) {
+  if (marking_state()->WhiteToBlack(object, heap_, host)) {
     if (retaining_path_mode == TraceRetainingPathMode::kEnabled &&
         V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainer(host, object);
@@ -238,7 +238,7 @@ template <FixedArrayVisitationMode fixed_array_mode,
 void MarkingVisitor<fixed_array_mode, retaining_path_mode,
                     MarkingState>::MarkObject(HeapObject* host,
                                               HeapObject* object) {
-  if (marking_state()->WhiteToGrey(object)) {
+  if (marking_state()->WhiteToGrey(object, heap_, host)) {
     marking_worklist()->Push(object);
     if (retaining_path_mode == TraceRetainingPathMode::kEnabled &&
         V8_UNLIKELY(FLAG_track_retaining_path)) {
@@ -265,7 +265,7 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
     if (start_offset < object_size) {
       // Ensure that the object is either grey or black before pushing it
       // into marking worklist.
-      marking_state()->WhiteToGrey(object);
+      marking_state()->WhiteToGrey(object, heap_, nullptr);
       if (FLAG_concurrent_marking) {
         marking_worklist()->PushBailout(object);
       } else {
@@ -325,7 +325,7 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
 }
 
 void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
-  if (marking_state()->WhiteToGrey(obj)) {
+  if (marking_state()->WhiteToGrey(obj, heap_, host)) {
     marking_worklist()->Push(obj);
     if (V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainer(host, obj);
@@ -334,7 +334,7 @@ void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
 }
 
 void MarkCompactCollector::MarkRootObject(Root root, HeapObject* obj) {
-  if (marking_state()->WhiteToGrey(obj)) {
+  if (marking_state()->WhiteToGrey(obj, heap_, nullptr)) {
     marking_worklist()->Push(obj);
     if (V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainingRoot(root, obj);
@@ -343,7 +343,7 @@ void MarkCompactCollector::MarkRootObject(Root root, HeapObject* obj) {
 }
 
 void MarkCompactCollector::MarkExternallyReferencedObject(HeapObject* obj) {
-  if (marking_state()->WhiteToGrey(obj)) {
+  if (marking_state()->WhiteToGrey(obj, heap_, nullptr)) {
     marking_worklist()->Push(obj);
     if (V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainingRoot(Root::kWrapperTracing, obj);

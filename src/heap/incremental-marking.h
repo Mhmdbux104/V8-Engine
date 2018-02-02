@@ -107,11 +107,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
 
     DCHECK(atomic_marking_state()->IsWhite(to));
     if (atomic_marking_state()->IsGrey(from)) {
-      bool success = atomic_marking_state()->WhiteToGrey(to);
+      bool success = atomic_marking_state()->WhiteToGrey(to, nullptr, nullptr);
       DCHECK(success);
       USE(success);
     } else if (atomic_marking_state()->IsBlack(from)) {
-      bool success = atomic_marking_state()->WhiteToBlack(to);
+      bool success = atomic_marking_state()->WhiteToBlack(to, nullptr, nullptr);
       DCHECK(success);
       USE(success);
     }

@@ -3203,7 +3203,7 @@ AllocationResult LargeObjectSpace::AllocateRaw(int object_size,
   heap()->CreateFillerObjectAt(object->address(), object_size,
                                ClearRecordedSlots::kNo);
   if (heap()->incremental_marking()->black_allocation()) {
-    heap()->incremental_marking()->marking_state()->WhiteToBlack(object);
+    heap()->incremental_marking()->marking_state()->WhiteToBlack(object, heap(), nullptr);
   }
   AllocationStep(object_size, object->address(), object_size);
   DCHECK_IMPLIES(

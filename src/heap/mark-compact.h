@@ -63,12 +63,31 @@ class MarkingStateBase {
     return Marking::IsBlackOrGrey<access_mode>(MarkBitFrom(obj));
   }
 
-  V8_INLINE bool WhiteToGrey(HeapObject* obj) {
+  V8_INLINE bool WhiteToGrey(HeapObject* obj, Heap* heap, HeapObject* host) {
+    if (obj->IsWeakCell()) {
+      fprintf(stderr, "Weak cell %p ", obj);
+      if (host == nullptr) {
+        fprintf(stderr, "space: unknown ");
+      } else {
+        fprintf(stderr, "space: %s ", heap->InNewSpace(host) ? "new" : "old");
+      }
+      WeakCell* weak_cell = WeakCell::cast(obj);
+      if (weak_cell->cleared()) {
+        fprintf(stderr, "cleared\n");
+      } else {
+        HeapObject* value = HeapObject::cast(weak_cell->value());
+        if (IsBlackOrGrey(value)) {
+          fprintf(stderr, "grey\n");
+        } else {
+          fprintf(stderr, "white\n");
+        }
+      }
+    }
     return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj));
   }
 
-  V8_INLINE bool WhiteToBlack(HeapObject* obj) {
-    return WhiteToGrey(obj) && GreyToBlack(obj);
+  V8_INLINE bool WhiteToBlack(HeapObject* obj, Heap* heap, HeapObject* host) {
+    return WhiteToGrey(obj, heap, host) && GreyToBlack(obj);
   }
 
   V8_INLINE bool GreyToBlack(HeapObject* obj) {

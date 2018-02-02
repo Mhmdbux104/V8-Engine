@@ -527,6 +527,7 @@ bool MarkCompactCollector::StartCompaction() {
 }
 
 void MarkCompactCollector::CollectGarbage() {
+  fprintf(stderr, "MarkCompactCollector::CollectGarbage starting\n");
   // Make sure that Prepare() has been called. The individual steps below will
   // update the state as they proceed.
   DCHECK(state_ == PREPARE_GC);
@@ -544,6 +545,7 @@ void MarkCompactCollector::CollectGarbage() {
   Evacuate();
 
   Finish();
+  fprintf(stderr, "MarkCompactCollector::CollectGarbage done\n");
 }
 
 #ifdef VERIFY_HEAP
@@ -1165,7 +1167,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
       // space. These sites get a one-time reprieve.
       AllocationSite* site = AllocationSite::cast(object);
       site->MarkZombie();
-      marking_state_->WhiteToBlack(site);
+      marking_state_->WhiteToBlack(site, nullptr, nullptr);
       return object;
     } else {
       return nullptr;
@@ -1621,7 +1623,7 @@ void MarkCompactCollector::MarkStringTable(
     ObjectVisitor* custom_root_body_visitor) {
   StringTable* string_table = heap()->string_table();
   // Mark the string table itself.
-  if (marking_state()->WhiteToBlack(string_table)) {
+  if (marking_state()->WhiteToBlack(string_table, heap_, nullptr)) {
     // Explicitly mark the prefix.
     string_table->IteratePrefix(custom_root_body_visitor);
   }
@@ -1741,7 +1743,7 @@ class YoungGenerationMarkingVisitor final
 
  private:
   inline void MarkObjectViaMarkingWorklist(HeapObject* object) {
-    if (marking_state_->WhiteToGrey(object)) {
+    if (marking_state_->WhiteToGrey(object, heap_, nullptr)) {
       // Marking deque overflow is unsupported for the young generation.
       CHECK(worklist_.Push(object));
     }
@@ -1774,7 +1776,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 
     if (!collector_->heap()->InNewSpace(object)) return;
 
-    if (marking_state_->WhiteToGrey(object)) {
+    if (marking_state_->WhiteToGrey(object, nullptr, nullptr)) {
       collector_->main_marking_visitor()->Visit(object);
       collector_->ProcessMarkingWorklist();
     }
@@ -1835,7 +1837,7 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
   void MarkObject(Object* object) {
     if (!collector_->heap()->InNewSpace(object)) return;
     HeapObject* heap_object = HeapObject::cast(object);
-    if (marking_state_->WhiteToGrey(heap_object)) {
+    if (marking_state_->WhiteToGrey(heap_object, collector_->heap(), nullptr)) {
       const int size = visitor_.Visit(heap_object);
       IncrementLiveBytes(heap_object, size);
     }
@@ -2113,6 +2115,7 @@ void MinorMarkCompactCollector::ProcessMarkingWorklist() {
 }
 
 void MinorMarkCompactCollector::CollectGarbage() {
+  fprintf(stderr, "MinorMarkCompactCollector::CollectGarbage starting\n");
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEPING);
     heap()->mark_compact_collector()->sweeper()->EnsureIterabilityCompleted();
@@ -2165,6 +2168,7 @@ void MinorMarkCompactCollector::CollectGarbage() {
       });
 
   heap()->account_external_memory_concurrently_freed();
+  fprintf(stderr, "MinorMarkCompactCollector::CollectGarbage done\n");
 }
 
 void MinorMarkCompactCollector::MakeIterable(
@@ -2746,7 +2750,7 @@ void MarkCompactCollector::ClearWeakCellsAndSimpleMapTransitions(
             non_atomic_marking_state()->IsBlackOrGrey(
                 HeapObject::cast(cell_value))) {
           // Resurrect the cell.
-          non_atomic_marking_state()->WhiteToBlack(value);
+          non_atomic_marking_state()->WhiteToBlack(value, heap_, nullptr);
           Object** slot = HeapObject::RawField(value, Cell::kValueOffset);
           RecordSlot(value, slot, *slot);
           slot = HeapObject::RawField(weak_cell, WeakCell::kValueOffset);

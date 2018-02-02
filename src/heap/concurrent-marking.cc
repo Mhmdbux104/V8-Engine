@@ -315,7 +315,7 @@ class ConcurrentMarkingVisitor final
     MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
     CHECK_NOT_NULL(chunk->synchronized_heap());
 #endif
-    if (marking_state_.WhiteToGrey(object)) {
+    if (marking_state_.WhiteToGrey(object, nullptr, nullptr)) {
       shared_.Push(object);
     }
   }

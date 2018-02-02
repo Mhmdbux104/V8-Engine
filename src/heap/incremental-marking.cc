@@ -44,7 +44,7 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
     if (incremental_marking_.marking_state()->IsWhite(object) &&
         !heap->InNewSpace(object)) {
       if (heap->lo_space()->Contains(object)) {
-        incremental_marking_.marking_state()->WhiteToBlack(object);
+        incremental_marking_.marking_state()->WhiteToBlack(object, nullptr, nullptr);
       } else {
         Page::FromAddress(addr)->CreateBlackArea(addr, addr + size);
       }
@@ -117,7 +117,7 @@ void IncrementalMarking::RecordWriteIntoCodeSlow(Code* host, RelocInfo* rinfo,
 }
 
 bool IncrementalMarking::WhiteToGreyAndPush(HeapObject* obj) {
-  if (marking_state()->WhiteToGrey(obj)) {
+  if (marking_state()->WhiteToGrey(obj, nullptr, nullptr)) {
     marking_worklist()->Push(obj);
     return true;
   }
@@ -126,7 +126,7 @@ bool IncrementalMarking::WhiteToGreyAndPush(HeapObject* obj) {
 
 void IncrementalMarking::MarkBlackAndPush(HeapObject* obj) {
   // Color the object black and push it into the bailout deque.
-  marking_state()->WhiteToGrey(obj);
+  marking_state()->WhiteToGrey(obj, nullptr, nullptr);
   if (marking_state()->GreyToBlack(obj)) {
     if (FLAG_concurrent_marking) {
       marking_worklist()->PushBailout(obj);
