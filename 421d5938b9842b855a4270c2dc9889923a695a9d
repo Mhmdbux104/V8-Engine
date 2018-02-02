@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7df9b3c_826d6138",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-02T12:27:50Z",
+      "side": 1,
+      "message": "For on-heap typed arrays, this calculated backing store pointer can\u0027t be stored across GCs, because the GC may move the FixedTypedArray.\n\nBelow, ToNumber can call to JS code as you mention, which could cause GC.\n\nHere is a repro which accesses dead memory with this CL, sometimes it segfaults, other times the assertion will fail because it access junk memory (run with --expose-gc):\n\n    var not_number \u003d { valueOf: function() {\n      gc();\n      return 1;\n    }};\n\n    var dangerous_array \u003d [];\n    for (var i \u003d 0; i \u003c 64; i++) {\n      dangerous_array.push(not_number);\n    }\n\n    var a \u003d Uint8Array.of(...dangerous_array);\n\n    assertEquals(1, a[0]);\n\nYou\u0027ll need to recalculate the pointer inside the loop after the ToNumber call, so just move the LoadDataPtr into the loop.\n\nCan you add a test-case like this too?\nThanks",
+      "revId": "421d5938b9842b855a4270c2dc9889923a695a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
