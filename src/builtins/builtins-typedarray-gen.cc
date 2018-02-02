@@ -21,6 +21,46 @@ using TNode = compiler::TNode<T>;
 #define V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP 64
 #endif
 
+// Example of the following TYPED_ARRAY_SWITCH macro usage is:
+//   #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) ...
+//     TYPED_ARRAY_SWITCH(TYPED_ARRAY_CASE)
+//   #undef TYPED_ARRAY_CASE
+#define TYPED_ARRAY_SWITCH_ELEMENT_KIND(Type, type, TYPE, ctype, size) \
+  TYPE##_ELEMENTS,
+#define TYPED_ARRAY_SWITCH_LABEL_DECL(Type, type, TYPE, ctype, size) \
+  Label if_##type##array(this);
+#define TYPED_ARRAY_SWITCH_LABEL(Type, type, TYPE, ctype, size) \
+  &if_##type##array,
+#define TYPED_ARRAY_SWITCH_CASE_BIND(Type, type, TYPE, ctype, size, V) \
+  BIND(&if_##type##array);                                             \
+  {                                                                    \
+    V(Type, type, TYPE, ctype, size)                                   \
+    Goto(&done);                                                       \
+  }
+#define TYPED_ARRAY_SWITCH(ELEMENTS_KIND, SWITCH_CASE)        \
+  Label done(this), if_unknown_type(this, Label::kDeferred);  \
+  size_t const kTypedElementsKindCount =                      \
+      LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND -                  \
+      FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND + 1;              \
+                                                              \
+  int32_t elements_kinds[kTypedElementsKindCount] = {         \
+      TYPED_ARRAYS(TYPED_ARRAY_SWITCH_ELEMENT_KIND)};         \
+                                                              \
+  TYPED_ARRAYS(TYPED_ARRAY_SWITCH_LABEL_DECL);                \
+                                                              \
+  Label* elements_kind_labels[kTypedElementsKindCount] = {    \
+      TYPED_ARRAYS(TYPED_ARRAY_SWITCH_LABEL)};                \
+                                                              \
+  Switch(ELEMENTS_KIND, &if_unknown_type, elements_kinds,     \
+         elements_kind_labels, kTypedElementsKindCount);      \
+                                                              \
+  TYPED_ARRAYS_EXT(TYPED_ARRAY_SWITCH_CASE_BIND, SWITCH_CASE) \
+                                                              \
+  BIND(&if_unknown_type);                                     \
+  Unreachable();                                              \
+                                                              \
+  BIND(&done);
+
 // -----------------------------------------------------------------------------
 // ES6 section 22.2 TypedArray Objects
 
@@ -91,6 +131,10 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                                             TNode<Smi> len,
                                             const char* method_name);
 
+  TNode<JSTypedArray> CreateByLength(TNode<Context> context,
+                                     TNode<Object> constructor, TNode<Smi> len,
+                                     const char* method_name);
+
   TNode<JSArrayBuffer> GetBuffer(TNode<Context> context,
                                  TNode<JSTypedArray> array);
 
@@ -119,6 +163,9 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                                                TNode<JSTypedArray> dest,
                                                TNode<IntPtrT> source_length,
                                                TNode<IntPtrT> offset);
+
+  void DebugSanityCheckTypedArrayIndex(TNode<JSTypedArray> array,
+                                       SloppyTNode<Smi> index);
 };
 
 TNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
@@ -1058,6 +1105,12 @@ TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByLength(
   TNode<Object> constructor = TypedArraySpeciesConstructor(context, exemplar);
   CSA_ASSERT(this, IsJSFunction(constructor));
 
+  return CreateByLength(context, constructor, len, method_name);
+}
+
+TNode<JSTypedArray> TypedArrayBuiltinsAssembler::CreateByLength(
+    TNode<Context> context, TNode<Object> constructor, TNode<Smi> len,
+    const char* method_name) {
   // Let newTypedArray be ? Construct(constructor, argumentList).
   TNode<Object> new_object = CAST(ConstructJS(CodeFactory::Construct(isolate()),
                                               context, constructor, len));
@@ -1635,6 +1688,90 @@ TF_BUILTIN(TypedArrayPrototypeKeys, TypedArrayBuiltinsAssembler) {
   GenerateTypedArrayPrototypeIterationMethod(
       context, receiver, "%TypedArray%.prototype.keys()", IterationKind::kKeys);
 }
+
+void TypedArrayBuiltinsAssembler::DebugSanityCheckTypedArrayIndex(
+    TNode<JSTypedArray> array, SloppyTNode<Smi> index) {
+  TNode<JSArrayBuffer> buffer =
+      LoadObjectField<JSArrayBuffer>(array, JSArrayBufferView::kBufferOffset);
+  CSA_ASSERT(this, Word32BinaryNot(IsDetachedBuffer(buffer)));
+  TNode<IntPtrT> array_length =
+      LoadAndUntagObjectField(array, JSTypedArray::kLengthOffset);
+  CSA_ASSERT(this, IntPtrLessThan(SmiToWord(index), array_length));
+}
+
+// ES6 #sec-%typedarray%.of
+TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+
+  // 1. Let len be the actual number of arguments passed to this function.
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(BuiltinDescriptor::kArgumentsCount));
+  TNode<Smi> length = SmiFromWord32(argc);
+  // 2. Let items be the List of arguments passed to this function.
+  CodeStubArguments items(this, length, nullptr, ParameterMode::SMI_PARAMETERS,
+                          CodeStubArguments::ReceiverMode::kHasReceiver);
+
+  Label if_not_constructor(this, Label::kDeferred);
+
+  // 3. Let C be the this value.
+  // 4. If IsConstructor(C) is false, throw a TypeError exception.
+  TNode<Object> receiver = items.GetReceiver();
+  GotoIf(TaggedIsSmi(receiver), &if_not_constructor);
+  GotoIfNot(IsConstructor(receiver), &if_not_constructor);
+
+  // 5. Let newObj be ? TypedArrayCreate(C, len).
+  TNode<JSTypedArray> new_typed_array =
+      CreateByLength(context, receiver, length, "%TypedArray%.of");
+
+  TNode<Word32T> elements_kind = LoadElementsKind(new_typed_array);
+  TNode<IntPtrT> backing_store =
+      UncheckedCast<IntPtrT>(LoadDataPtr(new_typed_array));
+
+  Label unreachable(this, Label::kDeferred);
+
+// 6. Let k be 0.
+// 7. Repeat, while k < len
+//  a. Let kValue be items[k].
+//  b. Let Pk be ! ToString(k).
+//  c. Perform ? Set(newObj, Pk, kValue, true).
+//  d. Increase k by 1.
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)                       \
+  BuildFastLoop(SmiConstant(0), length,                                       \
+                [this, context, new_typed_array, backing_store, items,        \
+                 &unreachable](Node* index) {                                 \
+                  TNode<Object> item =                                        \
+                      items.AtIndex(index, ParameterMode::SMI_PARAMETERS);    \
+                  TNode<Number> number = ToNumber(context, item);             \
+                  /* ToNumber may execute JavaScript code, but it cannot */   \
+                  /* access arguments array and new typed array. */           \
+                  DebugSanityCheckTypedArrayIndex(new_typed_array, index);    \
+                  /* Since we can guarantee that "number" is Number type,  */ \
+                  /* PrepareValueForWriteToTypedArray cannot be bailouted. */ \
+                  Node* value = PrepareValueForWriteToTypedArray(             \
+                      number, TYPE##_ELEMENTS, &unreachable);                 \
+                  StoreElement(backing_store, TYPE##_ELEMENTS, index, value,  \
+                               SMI_PARAMETERS);                               \
+                },                                                            \
+                1, ParameterMode::SMI_PARAMETERS, IndexAdvanceMode::kPost);
+
+  TYPED_ARRAY_SWITCH(elements_kind, TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+
+  // 8. Return newObj.
+  items.PopAndReturn(new_typed_array);
+
+  BIND(&unreachable);
+  Unreachable();
+
+  BIND(&if_not_constructor);
+  ThrowTypeError(context, MessageTemplate::kNotConstructor, receiver);
+}
+
+#undef TYPED_ARRAY_SWITCH
+#undef TYPED_ARRAY_SWITCH_ELEMENT_KIND
+#undef TYPED_ARRAY_SWITCH_LABEL_DECL
+#undef TYPED_ARRAY_SWITCH_LABEL
+#undef TYPED_ARRAY_SWITCH_CASE_BIND
 
 #undef V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP
 
