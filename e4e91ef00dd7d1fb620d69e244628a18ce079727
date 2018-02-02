@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06d4ed1e_f16d58e8",
+        "filename": "test/unittests/heap/item-parallel-job-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-02T16:38:24Z",
+      "side": 1,
+      "message": "Wasn\u0027t sure what to use here. Couldn\u0027t find a mock to use or any other tests doing that. But also did want to make the API accept nullptr (or it\u0027s easy to forget to add a histogram for new ItemParallelJobs).",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 70
+      },
+      "revId": "e4e91ef00dd7d1fb620d69e244628a18ce079727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
