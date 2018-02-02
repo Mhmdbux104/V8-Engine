@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec276a02_1e248011",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-02-02T00:08:44Z",
+      "side": 1,
+      "message": "Are we only SSE for now?",
+      "range": {
+        "startLine": 2062,
+        "startChar": 11,
+        "endLine": 2062,
+        "endChar": 16
+      },
+      "revId": "900239cdbe2740668a2182e58c2407f05b2a5b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
