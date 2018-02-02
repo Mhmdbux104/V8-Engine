@@ -4143,7 +4143,10 @@ class V8_EXPORT WasmModuleObjectBuilderStreaming final {
   // The buffer passed into OnBytesReceived is owned by the caller.
   void OnBytesReceived(const uint8_t*, size_t size);
   void Finish();
-  void Abort(Local<Value> exception);
+  // Aborts streaming compilation and reject its associated promise with
+  // {exception} as value. Rejecting the promise can be omitted by setting the
+  // {omit_rejecting} flag.
+  void Abort(Local<Value> exception, bool omit_rejecting = false);
   Local<Promise> GetPromise();
 
   ~WasmModuleObjectBuilderStreaming();
