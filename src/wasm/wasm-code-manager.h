@@ -120,7 +120,9 @@ class V8_EXPORT_PRIVATE WasmCode final {
   void ResetTrapHandlerIndex();
 
   const ProtectedInstructions& protected_instructions() const {
-    return *protected_instructions_.get();
+    const ProtectedInstructions* result = protected_instructions_.get();
+    DCHECK_NOT_NULL(result);
+    return *result;
   }
 
   void Print(Isolate* isolate) const;
