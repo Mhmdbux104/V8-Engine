@@ -16,6 +16,24 @@
       "revId": "421d5938b9842b855a4270c2dc9889923a695a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d38031c_8df6154b",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-03T06:21:28Z",
+      "side": 1,
+      "message": "Wow, nice catch. Thanks!\nDone.",
+      "parentUuid": "b7df9b3c_826d6138",
+      "revId": "421d5938b9842b855a4270c2dc9889923a695a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
