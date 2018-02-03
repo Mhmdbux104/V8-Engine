@@ -5129,6 +5129,8 @@ TEST(PrivateClassFieldsErrors) {
     "#async a = 0",
     "#async a",
 
+    "#constructor",
+
     "# a = 0",
     "#a() { }",
     "get #a() { }",
