@@ -1447,12 +1447,16 @@ class ParserBase {
     void CheckClassMethodName(Token::Value property, PropertyKind type,
                               bool is_generator, bool is_async, bool is_static,
                               bool* ok);
-    void CheckClassFieldName(bool is_static, bool* ok);
+    void CheckClassFieldName(bool is_static, bool is_private_field, bool* ok);
 
    private:
     bool IsConstructor() {
       return this->scanner()->CurrentMatchesContextualEscaped(
           Token::CONSTRUCTOR);
+    }
+    bool IsPrivateConstructor() {
+      return this->scanner()->CurrentMatchesContextualEscaped(
+          Token::PRIVATE_CONSTRUCTOR);
     }
     bool IsPrototype() {
       return this->scanner()->CurrentMatchesContextualEscaped(Token::PROTOTYPE);
@@ -2345,8 +2349,9 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
           *ok = false;
           return impl()->NullLiteralProperty();
         }
-        if (!*is_computed_name && name_token != Token::PRIVATE_NAME) {
+        if (!*is_computed_name) {
           checker->CheckClassFieldName(*is_static,
+                                       name_token == Token::PRIVATE_NAME,
                                        CHECK_OK_CUSTOM(NullLiteralProperty));
         }
         ExpressionT initializer = ParseClassFieldInitializer(
@@ -6216,14 +6221,16 @@ void ParserBase<Impl>::ClassLiteralChecker::CheckClassMethodName(
 
 template <typename Impl>
 void ParserBase<Impl>::ClassLiteralChecker::CheckClassFieldName(bool is_static,
+                                                                bool is_private,
                                                                 bool* ok) {
-  if (is_static && IsPrototype()) {
+  if (is_static && IsPrototype() && !is_private) {
     this->parser()->ReportMessage(MessageTemplate::kStaticPrototype);
     *ok = false;
     return;
   }
 
-  if (IsConstructor()) {
+  if (IsConstructor() || IsPrivateConstructor()) {
+    DCHECK_IMPLIES(IsPrivateConstructor(), is_private);
     this->parser()->ReportMessage(MessageTemplate::kConstructorClassField);
     *ok = false;
     return;
