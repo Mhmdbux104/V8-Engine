@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bc4441c_4acd6104",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-03T20:16:12Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 252,
+        "startChar": 44,
+        "endLine": 252,
+        "endChar": 60
+      },
+      "revId": "290861685a24db9e3e69cecd495c9fbd3dccee71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be91b68_d4ba7428",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-03T20:16:12Z",
+      "side": 1,
+      "message": "nit: I\u0027d inline this method now.",
+      "range": {
+        "startLine": 586,
+        "startChar": 4,
+        "endLine": 586,
+        "endChar": 44
+      },
+      "revId": "290861685a24db9e3e69cecd495c9fbd3dccee71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f50ec63_d6b3328b",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-03T20:16:12Z",
+      "side": 1,
+      "message": "fly-by nit: this comment seems misplaced. I guess it should be there where the simd variable is defined.",
+      "range": {
+        "startLine": 591,
+        "startChar": 4,
+        "endLine": 591,
+        "endChar": 58
+      },
+      "revId": "290861685a24db9e3e69cecd495c9fbd3dccee71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
