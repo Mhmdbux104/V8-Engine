@@ -603,12 +603,19 @@ void Heap::CreateInitialObjects() {
   script->set_type(Script::TYPE_NATIVE);
   set_empty_script(*script);
 
-  Handle<Cell> array_constructor_cell = factory->NewCell(
-      handle(Smi::FromInt(Isolate::kProtectorValid), isolate()));
+// Invalidate all protectors by default if slow-path is enforced.
+#ifdef V8_ENABLE_FORCE_SLOW_PATH
+  int const kProtectorDefault = Isolate::kProtectorInvalid;
+#else
+  int const kProtectorDefault = Isolate::kProtectorValid;
+#endif
+
+  Handle<Cell> array_constructor_cell =
+      factory->NewCell(handle(Smi::FromInt(kProtectorDefault), isolate()));
   set_array_constructor_protector(*array_constructor_cell);
 
   Handle<PropertyCell> cell = factory->NewPropertyCell(factory->empty_string());
-  cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
+  cell->set_value(Smi::FromInt(kProtectorDefault));
   set_no_elements_protector(*cell);
 
   cell = factory->NewPropertyCell(factory->empty_string());
@@ -616,35 +623,35 @@ void Heap::CreateInitialObjects() {
   set_empty_property_cell(*cell);
 
   cell = factory->NewPropertyCell(factory->empty_string());
-  cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
+  cell->set_value(Smi::FromInt(kProtectorDefault));
   set_array_iterator_protector(*cell);
 
-  Handle<Cell> is_concat_spreadable_cell = factory->NewCell(
-      handle(Smi::FromInt(Isolate::kProtectorValid), isolate()));
+  Handle<Cell> is_concat_spreadable_cell =
+      factory->NewCell(handle(Smi::FromInt(kProtectorDefault), isolate()));
   set_is_concat_spreadable_protector(*is_concat_spreadable_cell);
 
   cell = factory->NewPropertyCell(factory->empty_string());
-  cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
+  cell->set_value(Smi::FromInt(kProtectorDefault));
   set_species_protector(*cell);
 
-  Handle<Cell> string_length_overflow_cell = factory->NewCell(
-      handle(Smi::FromInt(Isolate::kProtectorValid), isolate()));
+  Handle<Cell> string_length_overflow_cell =
+      factory->NewCell(handle(Smi::FromInt(kProtectorDefault), isolate()));
   set_string_length_protector(*string_length_overflow_cell);
 
-  Handle<Cell> fast_array_iteration_cell = factory->NewCell(
-      handle(Smi::FromInt(Isolate::kProtectorValid), isolate()));
+  Handle<Cell> fast_array_iteration_cell =
+      factory->NewCell(handle(Smi::FromInt(kProtectorDefault), isolate()));
   set_fast_array_iteration_protector(*fast_array_iteration_cell);
 
   cell = factory->NewPropertyCell(factory->empty_string());
-  cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
+  cell->set_value(Smi::FromInt(kProtectorDefault));
   set_array_buffer_neutering_protector(*cell);
 
   cell = factory->NewPropertyCell(factory->empty_string());
-  cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
+  cell->set_value(Smi::FromInt(kProtectorDefault));
   set_promise_hook_protector(*cell);
 
   cell = factory->NewPropertyCell(factory->empty_string());
-  cell->set_value(Smi::FromInt(Isolate::kProtectorValid));
+  cell->set_value(Smi::FromInt(kProtectorDefault));
   set_promise_then_protector(*cell);
 
   set_serialized_objects(empty_fixed_array());
