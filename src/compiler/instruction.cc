@@ -444,9 +444,11 @@ std::ostream& operator<<(std::ostream& os, const FlagsMode& fm) {
   switch (fm) {
     case kFlags_none:
       return os;
-    case kFlags_branch:
+    case kFlags_branch_check:
+    case kFlags_branch_nocheck:
       return os << "branch";
-    case kFlags_deoptimize:
+    case kFlags_deoptimize_check:
+    case kFlags_deoptimize_nocheck:
       return os << "deoptimize";
     case kFlags_set:
       return os << "set";

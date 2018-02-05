@@ -172,11 +172,13 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
 
 // The mode of the flags continuation (see below).
 enum FlagsMode {
-  kFlags_none = 0,
-  kFlags_branch = 1,
-  kFlags_deoptimize = 2,
-  kFlags_set = 3,
-  kFlags_trap = 4
+  kFlags_none,
+  kFlags_branch_check,
+  kFlags_branch_nocheck,
+  kFlags_deoptimize_check,
+  kFlags_deoptimize_nocheck,
+  kFlags_set,
+  kFlags_trap
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,

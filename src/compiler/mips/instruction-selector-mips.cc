@@ -1572,7 +1572,8 @@ void VisitWordCompareZero(InstructionSelector* selector, Node* user,
 
 void InstructionSelector::VisitBranch(Node* branch, BasicBlock* tbranch,
                                       BasicBlock* fbranch) {
-  FlagsContinuation cont(kNotEqual, tbranch, fbranch);
+  FlagsContinuation cont(kNotEqual, tbranch, fbranch,
+                         IsSafetyCheckOf(branch->op()));
   VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
 }
 

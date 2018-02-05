@@ -37,6 +37,7 @@ struct BranchInfo {
   Label* true_label;
   Label* false_label;
   bool fallthru;
+  IsSafetyCheck is_safety_check;
 };
 
 
@@ -169,6 +170,7 @@ class CodeGenerator final : public GapResolver::Assembler {
 
   CodeGenResult AssembleArchInstruction(Instruction* instr);
   void AssembleArchJump(RpoNumber target);
+  void UpdateSpeculationMask(FlagsCondition condition);
   void AssembleArchBranch(Instruction* instr, BranchInfo* branch);
 
   // Generates special branch for deoptimization condition.

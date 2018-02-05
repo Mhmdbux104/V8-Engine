@@ -892,7 +892,8 @@ class V8_EXPORT_PRIVATE Instruction final {
 
   bool IsDeoptimizeCall() const {
     return arch_opcode() == ArchOpcode::kArchDeoptimize ||
-           FlagsModeField::decode(opcode()) == kFlags_deoptimize;
+           FlagsModeField::decode(opcode()) == kFlags_deoptimize_check ||
+           FlagsModeField::decode(opcode()) == kFlags_deoptimize_nocheck;
   }
 
   bool IsTrap() const {

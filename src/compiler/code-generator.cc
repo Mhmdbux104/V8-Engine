@@ -143,6 +143,8 @@ void CodeGenerator::AssembleCode() {
     AssembleSourcePosition(start_source_position());
   }
 
+  tasm()->InitSpeculationMask();
+
   // Place function entry hook if requested to do so.
   if (linkage()->GetIncomingDescriptor()->IsJSFunctionCall()) {
     ProfileEntryHookStub::MaybeCallEntryHookDelayed(tasm(), zone());
@@ -561,7 +563,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
 
   FlagsCondition condition = FlagsConditionField::decode(instr->opcode());
   switch (mode) {
-    case kFlags_branch: {
+    case kFlags_branch_check:
+    case kFlags_branch_nocheck: {
       // Assemble a branch after this instruction.
       InstructionOperandConverter i(this, instr);
       RpoNumber true_rpo = i.InputRpo(instr->InputCount() - 2);
@@ -584,11 +587,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
       branch.true_label = GetLabel(true_rpo);
       branch.false_label = GetLabel(false_rpo);
       branch.fallthru = IsNextInAssemblyOrder(false_rpo);
+      branch.is_safety_check = mode == kFlags_branch_check
+                                   ? IsSafetyCheck::kSafetyCheck
+                                   : IsSafetyCheck::kNoSafetyCheck;
       // Assemble architecture-specific branch.
       AssembleArchBranch(instr, &branch);
       break;
     }
-    case kFlags_deoptimize: {
+    case kFlags_deoptimize_check:
+    case kFlags_deoptimize_nocheck: {
       // Assemble a conditional eager deoptimization after this instruction.
       InstructionOperandConverter i(this, instr);
       size_t frame_state_offset = MiscField::decode(instr->opcode());
@@ -600,6 +607,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
       branch.true_label = exit->label();
       branch.false_label = &continue_label;
       branch.fallthru = true;
+      branch.is_safety_check = mode == kFlags_deoptimize_check
+                                   ? IsSafetyCheck::kSafetyCheck
+                                   : IsSafetyCheck::kNoSafetyCheck;
       // Assemble architecture-specific branch.
       AssembleArchDeoptBranch(instr, &branch);
       tasm()->bind(&continue_label);

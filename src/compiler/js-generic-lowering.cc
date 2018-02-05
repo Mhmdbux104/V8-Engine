@@ -721,8 +721,9 @@ void JSGenericLowering::LowerJSStackCheck(Node* node) {
   Node* pointer = graph()->NewNode(machine()->LoadStackPointer());
 
   Node* check = graph()->NewNode(machine()->UintLessThan(), limit, pointer);
-  Node* branch =
-      graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
+  Node* branch = graph()->NewNode(
+      common()->Branch(BranchHint::kTrue, IsSafetyCheck::kNoSafetyCheck), check,
+      control);
 
   Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
   Node* etrue = effect;

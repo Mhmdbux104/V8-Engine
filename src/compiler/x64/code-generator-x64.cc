@@ -621,6 +621,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       RecordCallPosition(instr);
       frame_access_state()->ClearSPDelta();
+      __ InitSpeculationMask();
       break;
     }
     case kArchCallWasmFunction: {
@@ -646,6 +647,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       RecordCallPosition(instr);
       frame_access_state()->ClearSPDelta();
+      __ InitSpeculationMask();
       break;
     }
     case kArchTailCallCodeObjectFromJSFunction:
@@ -721,6 +723,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ call(rcx);
       frame_access_state()->ClearSPDelta();
       RecordCallPosition(instr);
+      __ InitSpeculationMask();
       break;
     }
     case kArchPrepareCallCFunction: {
@@ -2704,20 +2707,61 @@ Condition FlagsConditionToCondition(FlagsCondition condition) {
 
 }  // namespace
 
+void CodeGenerator::UpdateSpeculationMask(FlagsCondition condition) {
+  __ movq(kScratchRegister, Immediate(static_cast<int32_t>(0)));
+  // For {kUnorderedNotEqual}, the comparison succeeds if we compared with NaN,
+  // in which case we maintian the mask.
+  if (condition == kUnorderedNotEqual)
+    __ cmovq(parity_even, kScratchRegister, kSpeculationMaskRegister);
+  __ cmovq(FlagsConditionToCondition(NegateFlagsCondition(condition)),
+           kSpeculationMaskRegister, kScratchRegister);
+  // For {kUnorderedEqual}, the comparison fails if we compared with NaN, in
+  // which case we zero the mask.
+  if (condition == kUnorderedEqual)
+    __ cmovq(parity_even, kSpeculationMaskRegister, kScratchRegister);
+}
+
 // Assembles branches after this instruction.
 void CodeGenerator::AssembleArchBranch(Instruction* instr, BranchInfo* branch) {
   Label::Distance flabel_distance =
       branch->fallthru ? Label::kNear : Label::kFar;
   Label* tlabel = branch->true_label;
   Label* flabel = branch->false_label;
-  if (branch->condition == kUnorderedEqual) {
-    __ j(parity_even, flabel, flabel_distance);
-  } else if (branch->condition == kUnorderedNotEqual) {
-    __ j(parity_even, tlabel);
-  }
-  __ j(FlagsConditionToCondition(branch->condition), tlabel);
+  FlagsCondition condition = branch->condition;
+  switch (branch->is_safety_check) {
+    case IsSafetyCheck::kNoSafetyCheck: {
+      if (condition == kUnorderedEqual) {
+        __ j(parity_even, flabel, flabel_distance);
+      } else if (condition == kUnorderedNotEqual) {
+        __ j(parity_even, tlabel);
+      }
+      __ j(FlagsConditionToCondition(condition), tlabel);
 
-  if (!branch->fallthru) __ jmp(flabel, flabel_distance);
+      if (!branch->fallthru) __ jmp(flabel, flabel_distance);
+      return;
+    }
+    case IsSafetyCheck::kSafetyCheck: {
+      Label true_maskupdate;
+      Label false_maskupdate;
+      FlagsCondition negated_condition = NegateFlagsCondition(condition);
+      if (condition == kUnorderedEqual) {
+        __ j(parity_even, &false_maskupdate, Label::kNear);
+      } else if (condition == kUnorderedNotEqual) {
+        __ j(parity_even, &true_maskupdate, Label::kNear);
+      }
+      __ j(FlagsConditionToCondition(negated_condition), &false_maskupdate,
+           Label::kNear);
+
+      __ bind(&true_maskupdate);
+      UpdateSpeculationMask(condition);
+      __ jmp(tlabel);
+
+      __ bind(&false_maskupdate);
+      UpdateSpeculationMask(negated_condition);
+      if (!branch->fallthru) __ jmp(flabel, flabel_distance);
+      return;
+    }
+  }
 }
 
 void CodeGenerator::AssembleArchDeoptBranch(Instruction* instr,
@@ -2733,6 +2777,8 @@ void CodeGenerator::AssembleArchDeoptBranch(Instruction* instr,
     __ j(parity_even, tlabel);
   }
   __ j(FlagsConditionToCondition(branch->condition), tlabel);
+  if (branch->is_safety_check == IsSafetyCheck::kSafetyCheck)
+    UpdateSpeculationMask(NegateFlagsCondition(branch->condition));
 
   if (FLAG_deopt_every_n_times > 0) {
     ExternalReference counter =
@@ -2950,6 +2996,7 @@ void CodeGenerator::AssembleConstructFrame() {
     if (FLAG_code_comments) __ RecordComment("-- OSR entrypoint --");
     osr_pc_offset_ = __ pc_offset();
     shrink_slots -= static_cast<int>(osr_helper()->UnoptimizedFrameSlots());
+    __ InitSpeculationMask();
   }
 
   const RegList saves = descriptor->CalleeSavedRegisters();

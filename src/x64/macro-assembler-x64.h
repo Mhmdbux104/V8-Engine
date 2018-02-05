@@ -41,6 +41,11 @@ constexpr Register kRootRegister = r13;  // callee save
 // to take advantage of negitive 8-bit displacement values.
 constexpr int kRootRegisterBias = 128;
 constexpr Register kOffHeapTrampolineRegister = kScratchRegister;
+// The speculation mask register is maintained throughout generated code.
+// It is always -1, except inside of misspeculation, when it can be 0.
+// It is used to stop speculation or destroy information before it leaks into
+// microarchitectural sidechannels.
+constexpr Register kSpeculationMaskRegister = r9;
 
 // Convenience for platform-independent signatures.
 typedef Operand MemOperand;
@@ -432,6 +437,8 @@ class TurboAssembler : public Assembler {
   // trigger generation of the stub's code object but instead files a
   // HeapObjectRequest that will be fulfilled after code assembly.
   void CallStubDelayed(CodeStub* stub);
+
+  void InitSpeculationMask();
 
   void SlowTruncateToIDelayed(Zone* zone, Register result_reg);
 

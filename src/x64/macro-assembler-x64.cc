@@ -456,6 +456,11 @@ void TurboAssembler::CallStubDelayed(CodeStub* stub) {
   call(stub);
 }
 
+void TurboAssembler::InitSpeculationMask() {
+  lfence();
+  Set(kSpeculationMaskRegister, -1);
+}
+
 void MacroAssembler::CallStub(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs
   Call(stub->GetCode(), RelocInfo::CODE_TARGET);

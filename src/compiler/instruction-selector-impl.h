@@ -363,8 +363,10 @@ class FlagsContinuation final {
   // Creates a new flags continuation from the given condition and true/false
   // blocks.
   FlagsContinuation(FlagsCondition condition, BasicBlock* true_block,
-                    BasicBlock* false_block)
-      : mode_(kFlags_branch),
+                    BasicBlock* false_block, IsSafetyCheck is_safety_check)
+      : mode_(is_safety_check == IsSafetyCheck::kSafetyCheck
+                  ? kFlags_branch_check
+                  : kFlags_branch_nocheck),
         condition_(condition),
         true_block_(true_block),
         false_block_(false_block) {
@@ -377,8 +379,10 @@ class FlagsContinuation final {
                                          DeoptimizeKind kind,
                                          DeoptimizeReason reason,
                                          VectorSlotPair const& feedback,
+                                         IsSafetyCheck is_safety_check,
                                          Node* frame_state) {
-    return FlagsContinuation(condition, kind, reason, feedback, frame_state);
+    return FlagsContinuation(condition, kind, reason, feedback, frame_state,
+                             is_safety_check);
   }
 
   // Creates a new flags continuation for a boolean value.
@@ -393,8 +397,13 @@ class FlagsContinuation final {
   }
 
   bool IsNone() const { return mode_ == kFlags_none; }
-  bool IsBranch() const { return mode_ == kFlags_branch; }
-  bool IsDeoptimize() const { return mode_ == kFlags_deoptimize; }
+  bool IsBranch() const {
+    return mode_ == kFlags_branch_check || mode_ == kFlags_branch_nocheck;
+  }
+  bool IsDeoptimize() const {
+    return mode_ == kFlags_deoptimize_check ||
+           mode_ == kFlags_deoptimize_nocheck;
+  }
   bool IsSet() const { return mode_ == kFlags_set; }
   bool IsTrap() const { return mode_ == kFlags_trap; }
   FlagsCondition condition() const {
@@ -484,8 +493,10 @@ class FlagsContinuation final {
  private:
   FlagsContinuation(FlagsCondition condition, DeoptimizeKind kind,
                     DeoptimizeReason reason, VectorSlotPair const& feedback,
-                    Node* frame_state)
-      : mode_(kFlags_deoptimize),
+                    Node* frame_state, IsSafetyCheck is_safety_check)
+      : mode_(is_safety_check == IsSafetyCheck::kSafetyCheck
+                  ? kFlags_deoptimize_check
+                  : kFlags_deoptimize_nocheck),
         condition_(condition),
         kind_(kind),
         reason_(reason),
@@ -511,13 +522,19 @@ class FlagsContinuation final {
 
   FlagsMode const mode_;
   FlagsCondition condition_;
-  DeoptimizeKind kind_;          // Only valid if mode_ == kFlags_deoptimize
-  DeoptimizeReason reason_;      // Only valid if mode_ == kFlags_deoptimize
-  VectorSlotPair feedback_;      // Only valid if mode_ == kFlags_deoptimize
-  Node* frame_state_or_result_;  // Only valid if mode_ == kFlags_deoptimize
-                                 // or mode_ == kFlags_set.
-  BasicBlock* true_block_;       // Only valid if mode_ == kFlags_branch.
-  BasicBlock* false_block_;      // Only valid if mode_ == kFlags_branch.
+  DeoptimizeKind
+      kind_;  // Only valid if mode_ == kFlags_deoptimize_{check,nocheck}.
+  DeoptimizeReason
+      reason_;  // Only valid if mode_ == kFlags_deoptimize_{check,nocheck}.
+  VectorSlotPair
+      feedback_;  // Only valid if mode_ == kFlags_deoptimize_{check,nocheck}.
+  Node* frame_state_or_result_;  // Only valid if mode_ ==
+                                 // kFlags_deoptimize_{check,nocheck}. or mode_
+                                 // == kFlags_set.
+  BasicBlock*
+      true_block_;  // Only valid if mode_ == kFlags_branch_{check,nocheck}.
+  BasicBlock*
+      false_block_;  // Only valid if mode_ == kFlags_branch_{check,nocheck}.
   Runtime::FunctionId trap_id_;  // Only valid if mode_ == kFlags_trap.
 };
 
