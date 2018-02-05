@@ -99,13 +99,19 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
                             Register offset_reg, uint32_t offset_imm,
                             LoadType type, LiftoffRegList pinned,
                             uint32_t* protected_load_pc) {
+  DCHECK_EQ(type.value_type() == kWasmI64, dst.is_pair());
+  // If we load a pair, load the higher word first, because this will be the
+  // protected instruction. If this instruction succeeds, then also the load of
+  // the low word should succeed.
+  if (type.value() == LoadType::kI64Load) offset_imm += 4;
+  Register src = no_reg;
   Operand src_op = offset_reg == no_reg
                        ? Operand(src_addr, offset_imm)
                        : Operand(src_addr, offset_reg, times_1, offset_imm);
   if (offset_imm > kMaxInt) {
     // The immediate can not be encoded in the operand. Load it to a register
     // first.
-    Register src = GetUnusedRegister(kGpReg, pinned).gp();
+    src = GetUnusedRegister(kGpReg, pinned).gp();
     mov(src, Immediate(offset_imm));
     if (offset_reg != no_reg) {
       emit_ptrsize_add(src, src, offset_reg);
@@ -113,6 +119,7 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     src_op = Operand(src_addr, src, times_1, 0);
   }
   if (protected_load_pc) *protected_load_pc = pc_offset();
+
   switch (type.value()) {
     case LoadType::kI32Load8U:
       movzx_b(dst.gp(), src_op);
@@ -120,17 +127,56 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     case LoadType::kI32Load8S:
       movsx_b(dst.gp(), src_op);
       break;
+    case LoadType::kI64Load8U:
+      movzx_b(dst.low_gp(), src_op);
+      xor_(dst.high_gp(), dst.high_gp());
+      break;
+    case LoadType::kI64Load8S:
+      movsx_b(dst.low_gp(), src_op);
+      mov(dst.high_gp(), dst.low_gp());
+      sar(dst.high_gp(), 31);
+      break;
     case LoadType::kI32Load16U:
       movzx_w(dst.gp(), src_op);
       break;
     case LoadType::kI32Load16S:
       movsx_w(dst.gp(), src_op);
       break;
+    case LoadType::kI64Load16U:
+      movzx_w(dst.low_gp(), src_op);
+      xor_(dst.high_gp(), dst.high_gp());
+      break;
+    case LoadType::kI64Load16S:
+      movsx_w(dst.low_gp(), src_op);
+      mov(dst.high_gp(), dst.low_gp());
+      sar(dst.high_gp(), 31);
+      break;
     case LoadType::kI32Load:
       mov(dst.gp(), src_op);
       break;
+    case LoadType::kI64Load32U:
+      mov(dst.low_gp(), src_op);
+      xor_(dst.high_gp(), dst.high_gp());
+      break;
+    case LoadType::kI64Load32S:
+      mov(dst.low_gp(), src_op);
+      mov(dst.high_gp(), dst.low_gp());
+      sar(dst.high_gp(), 31);
+      break;
     case LoadType::kF32Load:
       movss(dst.fp(), src_op);
+      break;
+    case LoadType::kI64Load:
+      mov(dst.high_gp(), src_op);
+      // Compute the operand for the load of the lower half.
+      if (src == no_reg) {
+        src_op = offset_reg == no_reg
+                     ? Operand(src_addr, offset_imm - 4)
+                     : Operand(src_addr, offset_reg, times_1, offset_imm - 4);
+      } else {
+        src_op = Operand(src_addr, src, times_1, -4);
+      }
+      mov(dst.low_gp(), src_op);
       break;
     default:
       UNREACHABLE();
@@ -141,13 +187,19 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
                              uint32_t offset_imm, LiftoffRegister src,
                              StoreType type, LiftoffRegList pinned,
                              uint32_t* protected_store_pc) {
+  DCHECK_EQ(type.value_type() == kWasmI64, src.is_pair());
+  // If we store a pair, store the higher word first, because this will be the
+  // protected instruction. If this instruction succeeds, then also the store of
+  // the low word should succeed.
+  if (type.value() == StoreType::kI64Store) offset_imm += 4;
+  Register dst = no_reg;
   Operand dst_op = offset_reg == no_reg
                        ? Operand(dst_addr, offset_imm)
                        : Operand(dst_addr, offset_reg, times_1, offset_imm);
   if (offset_imm > kMaxInt) {
     // The immediate can not be encoded in the operand. Load it to a register
     // first.
-    Register dst = pinned.set(GetUnusedRegister(kGpReg, pinned).gp());
+    dst = pinned.set(GetUnusedRegister(kGpReg, pinned).gp());
     mov(dst, Immediate(offset_imm));
     if (offset_reg != no_reg) {
       emit_ptrsize_add(dst, dst, offset_reg);
@@ -155,7 +207,11 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
     dst_op = Operand(dst_addr, dst, times_1, 0);
   }
   if (protected_store_pc) *protected_store_pc = pc_offset();
+
   switch (type.value()) {
+    case StoreType::kI64Store8:
+      src = src.low();
+    // fall through
     case StoreType::kI32Store8:
       // Only the lower 4 registers can be addressed as 8-bit registers.
       if (src.gp().is_byte_register()) {
@@ -166,11 +222,29 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
         mov_b(dst_op, byte_src);
       }
       break;
+    case StoreType::kI64Store16:
+      src = src.low();
+    // fall through
     case StoreType::kI32Store16:
       mov_w(dst_op, src.gp());
       break;
+    case StoreType::kI64Store32:
+      src = src.low();
+    // fall through
     case StoreType::kI32Store:
       mov(dst_op, src.gp());
+      break;
+    case StoreType::kI64Store:
+      mov(dst_op, src.high_gp());
+      // Compute the operand for the store of the lower half.
+      if (dst == no_reg) {
+        dst_op = offset_reg == no_reg
+                     ? Operand(dst_addr, offset_imm - 4)
+                     : Operand(dst_addr, offset_reg, times_1, offset_imm - 4);
+      } else {
+        dst_op = Operand(dst_addr, dst, times_1, -4);
+      }
+      mov(dst_op, src.low_gp());
       break;
     case StoreType::kF32Store:
       movss(dst_op, src.fp());
