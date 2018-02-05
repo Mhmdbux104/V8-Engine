@@ -296,13 +296,25 @@ class WasmOutOfLineTrap final : public OutOfLineCode {
 void EmitOOLTrapIfNeeded(Zone* zone, CodeGenerator* codegen,
                          InstructionCode opcode, Instruction* instr,
                          X64OperandConverter& i, int pc) {
-  const X64MemoryProtection protection =
-      static_cast<X64MemoryProtection>(MiscField::decode(opcode));
-  if (protection == X64MemoryProtection::kProtected) {
+  const MemoryAccessMode access_mode =
+      static_cast<MemoryAccessMode>(MiscField::decode(opcode));
+  if (access_mode == kMemoryAccessProtected) {
     const bool frame_elided = !codegen->frame_access_state()->has_frame();
     new (zone) WasmOutOfLineTrap(codegen, pc, frame_elided, instr);
   }
 }
+
+// void EmitWordLoadMaskIfNeeded(Zone* zone, CodeGenerator* codegen,
+//                          InstructionCode opcode, Instruction* instr,
+//                          X64OperandConverter& i, int pc) {
+//   const MemoryAccessMode access_mode =
+//       static_cast<MemoryAccessMode>(MiscField::decode(opcode));
+//   if (access_mode == kMemoryAccessMasked) {
+//     Register value = i.OutputRegister();
+//     codegen->tasm()->andq(value, masking_register);
+//   }
+// }
+
 }  // namespace
 
 
@@ -2853,6 +2865,14 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
   __ bind(&done);
 }
 
+void CodeGenerator::AssembleBranchMasking(FlagsCondition condition,
+                                          Instruction* instr) {
+  // Skip the float comparison masking.
+  condition = NegateFlagsCondition(condition);
+  __ movl(kScratchRegister, Immediate(0));
+  __ cmovq(FlagsConditionToCondition(condition), masking_register,
+           kScratchRegister);
+}
 
 void CodeGenerator::AssembleArchLookupSwitch(Instruction* instr) {
   X64OperandConverter i(this, instr);
