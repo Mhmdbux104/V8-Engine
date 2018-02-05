@@ -141,6 +141,30 @@
       "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d2660e_bad2e5bb",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T13:17:43Z",
+      "side": 1,
+      "message": "Ahh thanks for the pointer Michi, that makes sense. \n\nIn that case, I\u0027ll clean up this CL and we can land now with IrOpcode::kSpeculationPoison only usable in raw machine assembler, and then can move it to the dedicated speculation register once that is implemented.",
+      "parentUuid": "2a21d592_03008e89",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "b8a08bfea76a97f4f00b27e42af75b04fef85ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
