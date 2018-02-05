@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b83cfec_be6e4462",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T15:54:51Z",
+      "side": 1,
+      "message": "Nit: Just state()",
+      "revId": "11b348bfc3bb263b069018e79b3ea9a9eecf0842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068246d8_101a3839",
+        "filename": "src/builtins/growable-fixed-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T15:54:51Z",
+      "side": 1,
+      "message": "Nit: This line and new_capacity isn\u0027t needed, we can just refer to the variable instead.",
+      "revId": "11b348bfc3bb263b069018e79b3ea9a9eecf0842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
