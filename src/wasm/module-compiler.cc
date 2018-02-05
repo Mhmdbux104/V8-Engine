@@ -2963,6 +2963,17 @@ void InstanceBuilder::ProcessExports(
     // Fill the table to cache the exported JSFunction wrappers.
     js_wrappers_.insert(js_wrappers_.begin(), module_->functions.size(),
                         Handle<JSFunction>::null());
+
+    // If an imported function gets exported, the exported function has to be
+    // identical to to imported function. Therefore we put all imported
+    // functions into the js_wrappers_ list.
+    for (int index = 0; index < static_cast<int>(module_->import_table.size());
+         ++index) {
+      if (module_->import_table[index].kind == kExternalFunction) {
+        js_wrappers_[index] =
+            Handle<JSFunction>::cast(sanitized_imports_[index].value);
+      }
+    }
   }
 
   Handle<JSObject> exports_object;
