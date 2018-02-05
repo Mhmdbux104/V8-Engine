@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50946fac_3eb83e1f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-05T16:54:52Z",
+      "side": 1,
+      "message": "That\u0027s what I was trying to say although I clearly failed. (Comment should have been above BranchIfAbove as well). I\u0027ve reworded to make this clear.\n\nAnother non-issue here is that potentially length could have have been a HeapNumber that was representable by a SMI (e.g. 2**52 / 2**50). AllocateJSArray only works if length is a SMI (or IntPtrType). However any lengths for non-fast arrays are put through ToLength_Inline (and ultimately Factory::NewNumber) before calling this function which turns these into SMIs if possible.\n\nI\u0027ve added a CSA_ASSERT in the fast path to ensure length is a SMI.",
+      "parentUuid": "d23d4156_8cdffd2e",
+      "range": {
+        "startLine": 1857,
+        "startChar": 6,
+        "endLine": 1858,
+        "endChar": 78
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981824de_a15c3080",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9a3413_58e2f09c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-05T16:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981824de_a15c3080",
+      "range": {
+        "startLine": 1953,
+        "startChar": 56,
+        "endLine": 1955,
+        "endChar": 70
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "435f5ae7_3a913acf",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-05T16:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86cadbe9_dd34b6cd",
+      "range": {
+        "startLine": 1996,
+        "startChar": 39,
+        "endLine": 1996,
+        "endChar": 51
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3adfe124_42378d51",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc72134c_1c5c0c16",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-05T16:54:52Z",
+      "side": 1,
+      "message": "The spec says the array should be constructed before getting the iterator. (That\u0027s why I had to split the GetIterator method into two).\n\nhttps://tc39.github.io/ecma262/#sec-array.from",
+      "parentUuid": "3adfe124_42378d51",
+      "range": {
+        "startLine": 1997,
+        "startChar": 4,
+        "endLine": 1997,
+        "endChar": 9
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b0745748_ca06f45e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-05T16:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a19b7d_af544579",
+      "range": {
+        "startLine": 2097,
+        "startChar": 18,
+        "endLine": 2097,
+        "endChar": 19
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6cf08da_82fb54cc",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -137,6 +257,30 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3735bad_b93817ec",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-05T16:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6cf08da_82fb54cc",
+      "range": {
+        "startLine": 2162,
+        "startChar": 5,
+        "endLine": 2162,
+        "endChar": 12
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
