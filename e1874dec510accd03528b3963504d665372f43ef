@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f2ceb371_d822dc64",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T18:30:22Z",
+      "side": 1,
+      "message": "Just a quick point since I saw this - we can\u0027t use IntPtr since we need to support incrementing length up to 2^53, which wouldn\u0027t be representable in IntPtr on 32bit systems.\n\nRegarding base::optional length, I would be fine with this being an enum or having separate length /no-length methods.",
+      "parentUuid": "caded4a5_df5bc66c",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
