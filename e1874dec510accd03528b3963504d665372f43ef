@@ -137,6 +137,23 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f652059c_613050e7",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T15:24:47Z",
+      "side": 1,
+      "message": "Interesting, Peter is making a similar change in another in-flight CL (: https://chromium-review.googlesource.com/c/v8/v8/+/888751/1/src/builtins/builtins-iterator-gen.h",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
