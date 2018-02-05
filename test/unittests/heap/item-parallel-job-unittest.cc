@@ -199,7 +199,8 @@ class ItemB : public BaseItem {
 TEST_F(ItemParallelJobTest, SimpleTaskWithNoItemsRuns) {
   bool did_run = false;
   ItemParallelJob job(i_isolate()->cancelable_task_manager(),
-                      parallel_job_semaphore());
+                      parallel_job_semaphore(),
+                      i_isolate()->counters()->gc_parallel_task_latency());
   job.AddTask(new SimpleTask(i_isolate(), &did_run));
 
   job.Run();
@@ -209,7 +210,8 @@ TEST_F(ItemParallelJobTest, SimpleTaskWithNoItemsRuns) {
 TEST_F(ItemParallelJobTest, SimpleTaskWithSimpleItemRuns) {
   bool did_run = false;
   ItemParallelJob job(i_isolate()->cancelable_task_manager(),
-                      parallel_job_semaphore());
+                      parallel_job_semaphore(),
+                      i_isolate()->counters()->gc_parallel_task_latency());
   job.AddTask(new SimpleTask(i_isolate(), &did_run));
 
   job.AddItem(new ItemParallelJob::Item);
@@ -226,7 +228,8 @@ TEST_F(ItemParallelJobTest, MoreTasksThanItems) {
   bool did_process_an_item[kNumTasks] = {};
 
   ItemParallelJob job(i_isolate()->cancelable_task_manager(),
-                      parallel_job_semaphore());
+                      parallel_job_semaphore(),
+                      i_isolate()->counters()->gc_parallel_task_latency());
 
   // The barrier ensures that all tasks run. But only the first kNumItems tasks
   // should be assigned an item to execute.
@@ -256,7 +259,8 @@ TEST_F(ItemParallelJobTest, SingleThreadProcessing) {
   const int kItems = 111;
   bool was_processed[kItems] = {};
   ItemParallelJob job(i_isolate()->cancelable_task_manager(),
-                      parallel_job_semaphore());
+                      parallel_job_semaphore(),
+                      i_isolate()->counters()->gc_parallel_task_latency());
   job.AddTask(new EagerTask(i_isolate()));
   for (int i = 0; i < kItems; i++) {
     job.AddItem(new SimpleItem(&was_processed[i]));
@@ -272,7 +276,8 @@ TEST_F(ItemParallelJobTest, DistributeItemsMultipleTasks) {
   bool was_processed[kItemsAndTasks] = {};
   OneShotBarrier barrier(kItemsAndTasks);
   ItemParallelJob job(i_isolate()->cancelable_task_manager(),
-                      parallel_job_semaphore());
+                      parallel_job_semaphore(),
+                      i_isolate()->counters()->gc_parallel_task_latency());
   for (int i = 0; i < kItemsAndTasks; i++) {
     job.AddItem(new SimpleItem(&was_processed[i]));
 
@@ -292,7 +297,8 @@ TEST_F(ItemParallelJobTest, DifferentItems) {
   bool item_a = false;
   bool item_b = false;
   ItemParallelJob job(i_isolate()->cancelable_task_manager(),
-                      parallel_job_semaphore());
+                      parallel_job_semaphore(),
+                      i_isolate()->counters()->gc_parallel_task_latency());
   job.AddItem(new ItemA());
   job.AddItem(new ItemB());
   job.AddTask(new TaskForDifferentItems(i_isolate(), &item_a, &item_b));
