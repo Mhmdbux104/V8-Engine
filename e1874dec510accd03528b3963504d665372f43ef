@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d23d4156_8cdffd2e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T11:46:10Z",
+      "side": 1,
+      "message": "Not sure what this comment means - we will go to the runtime well before length is out of SMI range since we also need to go to the runtime if the length is too big to fit in a 500KB page (so it can be allocated in the large-object space).",
+      "range": {
+        "startLine": 1857,
+        "startChar": 6,
+        "endLine": 1858,
+        "endChar": 78
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "981824de_a15c3080",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T11:46:10Z",
+      "side": 1,
+      "message": "I think these can all be dropped (they are the default values for the CodeStubArguments(CodeStubAssembler* assembler, Node* argc, ReceiverMode receiver_mode \u003d ReceiverMode::kHasReceiver) constructor",
+      "range": {
+        "startLine": 1953,
+        "startChar": 56,
+        "endLine": 1955,
+        "endChar": 70
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cadbe9_dd34b6cd",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T11:46:10Z",
+      "side": 1,
+      "message": "empty length ?",
+      "range": {
+        "startLine": 1996,
+        "startChar": 39,
+        "endLine": 1996,
+        "endChar": 51
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adfe124_42378d51",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T11:46:10Z",
+      "side": 1,
+      "message": "Should this be moved to just above the loop? (After getting the iterator)?",
+      "range": {
+        "startLine": 1997,
+        "startChar": 4,
+        "endLine": 1997,
+        "endChar": 9
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a19b7d_af544579",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T11:46:10Z",
+      "side": 1,
+      "message": "as",
+      "range": {
+        "startLine": 2097,
+        "startChar": 18,
+        "endLine": 2097,
+        "endChar": 19
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6cf08da_82fb54cc",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-05T11:46:10Z",
+      "side": 1,
+      "message": "Finally",
+      "range": {
+        "startLine": 2162,
+        "startChar": 5,
+        "endLine": 2162,
+        "endChar": 12
+      },
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
