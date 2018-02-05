@@ -65,6 +65,10 @@ wasm::WasmValue WasmPtrValue(void* ptr) {
   return wasm::WasmValue(reinterpret_cast<int_t>(ptr));
 }
 
+constexpr std::initializer_list<ValueType> kTypes_ilf{kWasmI32, kWasmI64,
+                                                      kWasmF32};
+constexpr std::initializer_list<ValueType> kTypes_if{kWasmI32, kWasmF32};
+
 class LiftoffCompiler {
  public:
   MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(LiftoffCompiler);
@@ -141,11 +145,14 @@ class LiftoffCompiler {
     BindUnboundLabels(decoder);
   }
 
-  bool CheckSupportedType(Decoder* decoder, ValueType type,
-                          const char* context) {
+  bool CheckSupportedType(Decoder* decoder,
+                          std::initializer_list<ValueType> supported_types,
+                          ValueType type, const char* context) {
     char buffer[128];
     // Check supported types.
-    if (type == kWasmI32 || type == kWasmF32) return true;
+    for (ValueType supported : supported_types) {
+      if (type == supported) return true;
+    }
     SNPrintF(ArrayVector(buffer), "%s %s", WasmOpcodes::TypeName(type),
              context);
     unsupported(decoder, buffer);
@@ -244,7 +251,8 @@ class LiftoffCompiler {
     uint32_t num_params =
         static_cast<uint32_t>(call_desc_->ParameterCount()) - 1;
     for (uint32_t i = 0; i < __ num_locals(); ++i) {
-      if (!CheckSupportedType(decoder, __ local_type(i), "param")) return;
+      if (!CheckSupportedType(decoder, kTypes_if, __ local_type(i), "param"))
+        return;
     }
     // Input 0 is the call target, the context is at 1.
     constexpr int kContextParameterIndex = 1;
@@ -922,7 +930,7 @@ class LiftoffCompiler {
                const MemoryAccessOperand<validate>& operand,
                const Value& index_val, Value* result) {
     ValueType value_type = type.value_type();
-    if (!CheckSupportedType(decoder, value_type, "load")) return;
+    if (!CheckSupportedType(decoder, kTypes_ilf, value_type, "load")) return;
     LiftoffRegList pinned;
     Register index = pinned.set(__ PopToRegister(kGpReg)).gp();
     if (!env_->use_trap_handler) {
@@ -955,7 +963,7 @@ class LiftoffCompiler {
                 const MemoryAccessOperand<validate>& operand,
                 const Value& index_val, const Value& value_val) {
     ValueType value_type = type.value_type();
-    if (!CheckSupportedType(decoder, value_type, "store")) return;
+    if (!CheckSupportedType(decoder, kTypes_ilf, value_type, "store")) return;
     RegClass rc = reg_class_for(value_type);
     LiftoffRegList pinned;
     LiftoffRegister value = pinned.set(__ PopToRegister(rc));
@@ -994,7 +1002,8 @@ class LiftoffCompiler {
     if (operand.sig->return_count() > 1)
       return unsupported(decoder, "multi-return");
     if (operand.sig->return_count() == 1 &&
-        !CheckSupportedType(decoder, operand.sig->GetReturn(0), "return"))
+        !CheckSupportedType(decoder, kTypes_if, operand.sig->GetReturn(0),
+                            "return"))
       return;
 
     compiler::CallDescriptor* call_desc =
@@ -1037,7 +1046,8 @@ class LiftoffCompiler {
     if (operand.sig->return_count() > 1)
       return unsupported(decoder, "multi-return");
     if (operand.sig->return_count() == 1 &&
-        !CheckSupportedType(decoder, operand.sig->GetReturn(0), "return"))
+        !CheckSupportedType(decoder, kTypes_if, operand.sig->GetReturn(0),
+                            "return"))
       return;
 
     // Assume only one table for now.
