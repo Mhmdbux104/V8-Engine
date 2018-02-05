@@ -628,6 +628,8 @@
         '../src/builtins/builtins-utils.h',
         '../src/builtins/builtins.cc',
         '../src/builtins/builtins.h',
+        '../src/builtins/growable-fixed-array.cc',
+        '../src/builtins/growable-fixed-array.h',
         '../src/cached-powers.cc',
         '../src/cached-powers.h',
         '../src/callable.h',
