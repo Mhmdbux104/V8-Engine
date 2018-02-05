@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e993e504_ba60184d",
+        "filename": "src/counters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-05T09:19:07Z",
+      "side": 1,
+      "message": "Actually, decided to make it a single metric (see PS3 for proposal with many metrics), see it\u0027s all the same MajorGC phase, don\u0027t see why we\u0027d expect different numbers here. We just want to make 99th\u0027ile look good across all parallel tasks.\n\nWDYT?",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1208,
+        "endChar": 17
+      },
+      "revId": "2ca8e2f2d922b4c815924fb36141a89d494aa605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
