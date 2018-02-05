@@ -22,6 +22,30 @@
       "revId": "501688f28a38807df33ff94add9488505e17d298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c0e636_0c995607",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T10:56:24Z",
+      "side": 1,
+      "message": "Sorry, forgot to mention: this flag is only flipped here for CQ purposes - I will unflip it before landing.",
+      "parentUuid": "0eebec23_2b5e76fc",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1014,
+        "endChar": 39
+      },
+      "revId": "501688f28a38807df33ff94add9488505e17d298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
