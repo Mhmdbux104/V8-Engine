@@ -2044,7 +2044,8 @@ void Heap::Scavenge() {
   new_space_->ResetLinearAllocationArea();
 
   ItemParallelJob job(isolate()->cancelable_task_manager(),
-                      &parallel_scavenge_semaphore_);
+                      &parallel_scavenge_semaphore_,
+                      isolate()->counters()->gc_parallel_task_latency());
   const int kMainThreadId = 0;
   Scavenger* scavengers[kMaxScavengerTasks];
   const bool is_logging = IsLogging(isolate());

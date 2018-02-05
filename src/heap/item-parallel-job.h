@@ -8,8 +8,10 @@
 #include <vector>
 
 #include "src/base/macros.h"
+#include "src/base/optional.h"
 #include "src/base/platform/semaphore.h"
 #include "src/cancelable-task.h"
+#include "src/counters.h"
 #include "src/utils.h"
 #include "src/v8.h"
 
@@ -27,6 +29,9 @@ class Isolate;
 //
 // Items need to be marked as finished after processing them. Task and Item
 // ownership is transferred to the job.
+//
+// Each parallel (non-main thread) task will report the time between the job
+// being created and it being scheduled to |task_schedule_delay_histogram|.
 class ItemParallelJob {
  public:
   class Task;
@@ -63,7 +68,12 @@ class ItemParallelJob {
           cur_index_(0),
           items_considered_(0),
           on_finish_(nullptr) {}
-    virtual ~Task() {}
+    virtual ~Task() {
+      // The histogram is reset in RunInternal(). If it's still around it means
+      // this task was cancelled before being scheduled.
+      if (task_schedule_delay_histogram_)
+        task_schedule_delay_histogram_->RecordAbandon();
+    }
 
     virtual void RunInParallel() = 0;
 
@@ -90,19 +100,32 @@ class ItemParallelJob {
     // Sets up state required before invoking Run(). If
     // |start_index is >= items_.size()|, this task will not process work items
     // (some jobs have more tasks than work items in order to parallelize post-
-    // processing, e.g. scavenging).
-    void SetupInternal(base::Semaphore* on_finish, std::vector<Item*>* items,
-                       size_t start_index) {
+    // processing, e.g. scavenging). If |post_time| is non-zero, it will be used
+    // to report histograms on the time between posting the task and it being
+    // scheduled.
+    void SetupInternal(
+        base::Semaphore* on_finish, std::vector<Item*>* items,
+        size_t start_index,
+        base::Optional<TimedHistogramManual> task_schedule_delay_histogram) {
       on_finish_ = on_finish;
       items_ = items;
-      if (start_index < items->size())
+
+      if (start_index < items->size()) {
         cur_index_ = start_index;
-      else
+      } else {
         items_considered_ = items_->size();
+      }
+
+      task_schedule_delay_histogram_ = std::move(task_schedule_delay_histogram);
     }
 
     // We don't allow overriding this method any further.
     void RunInternal() final {
+      if (task_schedule_delay_histogram_) {
+        task_schedule_delay_histogram_->Stop();
+        task_schedule_delay_histogram_.reset();
+      }
+
       RunInParallel();
       on_finish_->Signal();
     }
@@ -111,6 +134,7 @@ class ItemParallelJob {
     size_t cur_index_;
     size_t items_considered_;
     base::Semaphore* on_finish_;
+    base::Optional<TimedHistogramManual> task_schedule_delay_histogram_;
 
     friend class ItemParallelJob;
     friend class Item;
@@ -119,9 +143,11 @@ class ItemParallelJob {
   };
 
   ItemParallelJob(CancelableTaskManager* cancelable_task_manager,
-                  base::Semaphore* pending_tasks)
+                  base::Semaphore* pending_tasks,
+                  TimedHistogram* task_schedule_delay_histogram)
       : cancelable_task_manager_(cancelable_task_manager),
-        pending_tasks_(pending_tasks) {}
+        pending_tasks_(pending_tasks),
+        task_schedule_delay_histogram_(task_schedule_delay_histogram) {}
 
   ~ItemParallelJob() {
     for (size_t i = 0; i < items_.size(); i++) {
@@ -174,7 +200,9 @@ class ItemParallelJob {
       // assigning work items.
       DCHECK_IMPLIES(start_index >= num_items, i >= num_tasks_processing_items);
 
-      task->SetupInternal(pending_tasks_, &items_, start_index);
+      task->SetupInternal(pending_tasks_, &items_, start_index,
+                          i > 0 ? task_schedule_delay_histogram_
+                                : base::Optional<TimedHistogramManual>());
       task_ids[i] = task->id();
       if (i > 0) {
         V8::GetCurrentPlatform()->CallOnBackgroundThread(
@@ -203,6 +231,7 @@ class ItemParallelJob {
   std::vector<Task*> tasks_;
   CancelableTaskManager* cancelable_task_manager_;
   base::Semaphore* pending_tasks_;
+  TimedHistogramManual task_schedule_delay_histogram_;
   DISALLOW_COPY_AND_ASSIGN(ItemParallelJob);
 };
 
