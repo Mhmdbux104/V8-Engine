@@ -471,6 +471,9 @@ RUNTIME_FUNCTION(Runtime_ClearFunctionFeedback) {
 }
 
 RUNTIME_FUNCTION(Runtime_CheckWasmWrapperElision) {
+  // This test function does not work with the interpreter.
+  if (FLAG_wasm_interpret_all) return isolate->heap()->ToBoolean(true);
+
   // This only supports the case where the function being exported
   // calls an intermediate function, and the intermediate function
   // calls exactly one imported function
