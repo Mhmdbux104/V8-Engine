@@ -553,6 +553,7 @@
   V(DebugBreak)                 \
   V(Comment)                    \
   V(Load)                       \
+  V(MaskedLoad)                 \
   V(Store)                      \
   V(StackSlot)                  \
   V(Word32Popcnt)               \

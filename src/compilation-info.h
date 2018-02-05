@@ -45,6 +45,7 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     kAccessorInliningEnabled = 1 << 3,
     kFunctionContextSpecializing = 1 << 4,
     kInliningEnabled = 1 << 5,
+    kMaskLoads = 1 << 5,
     kDisableFutureOptimization = 1 << 6,
     kSplittingEnabled = 1 << 7,
     kSourcePositionsEnabled = 1 << 8,
@@ -153,6 +154,9 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
 
   void MarkAsInliningEnabled() { SetFlag(kInliningEnabled); }
   bool is_inlining_enabled() const { return GetFlag(kInliningEnabled); }
+
+  void MarkAsMaskLoads() { SetFlag(kMaskLoads); }
+  bool is_mask_loads() const { return GetFlag(kMaskLoads); }
 
   void MarkAsSplittingEnabled() { SetFlag(kSplittingEnabled); }
   bool is_splitting_enabled() const { return GetFlag(kSplittingEnabled); }

@@ -446,6 +446,8 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(bool, formatting_stack_trace, false)                                      \
   /* Perform side effect checks on function call and API callbacks. */        \
   V(bool, needs_side_effect_check, false)                                     \
+  /* 1 if executing normally, 0 if CPU executes speculatively */              \
+  V(intptr_t, is_not_speculating, 1)                                          \
   /* Current code coverage mode */                                            \
   V(debug::Coverage::Mode, code_coverage_mode, debug::Coverage::kBestEffort)  \
   V(debug::TypeProfile::Mode, type_profile_mode, debug::TypeProfile::kNone)   \
@@ -988,6 +990,8 @@ class Isolate {
     return code_event_dispatcher_.get();
   }
   HeapProfiler* heap_profiler() const { return heap_profiler_; }
+
+  intptr_t* is_not_speculating_address() { return &is_not_speculating_; }
 
 #ifdef DEBUG
   static size_t non_disposed_isolates() {
