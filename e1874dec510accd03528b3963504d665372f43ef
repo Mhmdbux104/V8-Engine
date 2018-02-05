@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "caded4a5_df5bc66c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "A general comment: IMHO this class (and both templating and the base::Optional arg) are a bit overkill. \n\nIs it possible to convert `length` into a common type (e.g. IntPtr) to avoid templatization?\n\nCould we either pass in an enum value to specify whether `length` exists, or just create a second method? By my count, we only avoid duplicating ~4 statements by handling both variants in the same method.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc053537_0e19f4ad",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Nit: This is GreaterThanOrEqual, not Above (\u003d unsigned \u003e\u003d).",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d23d4156_8cdffd2e",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -49,6 +83,23 @@
     },
     {
       "key": {
+        "uuid": "7b85c129_c5bd1a72",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Nit: LoadFastJSArrayLength",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "981824de_a15c3080",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -93,6 +144,74 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "345aa2db_05ff351c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Nit: map_function",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58416690_6ab5ae4f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Might be worth creating CSA::ToObject_Inline (similar to ToInteger_Inline) to avoid the call on the fast path. Just a potential optimization for later though.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc67dc20_8ac43b1c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Nit: Just state()?",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0633d1a4_3c70ebea",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Small spec nit here: GetMethod throws if !Callable. We do too when trying to call the function later, but there\u0027s been observable steps in-between.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -190,6 +309,23 @@
     },
     {
       "key": {
+        "uuid": "7ce07540_b557c85f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "The spec says we should pass in the argument here, not the result of ToObject.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33a19b7d_af544579",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -281,6 +417,40 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff720153_bb303d86",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Nit here and elsewhere, just \u0027[\u003d]\u0027? is more concise.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0816d5c0_e3975944",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-05T17:00:54Z",
+      "side": 1,
+      "message": "Please add a TODO here to avoid the runtime call on the fast path. I\u0027d expect performance to improve drastically once that is done (and it should be fairly easy).",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
