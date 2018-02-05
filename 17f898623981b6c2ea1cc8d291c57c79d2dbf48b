@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "027ae2b0_b78d3544",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-05T09:47:30Z",
+      "side": 1,
+      "message": "Maybe say \"[...] as private field name\" to make it clearer for outsiders.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "17f898623981b6c2ea1cc8d291c57c79d2dbf48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab88e78c_86939f94",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6224,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-05T09:47:30Z",
+      "side": 1,
+      "message": "Why do we need this argument?",
+      "range": {
+        "startLine": 6224,
+        "startChar": 64,
+        "endLine": 6224,
+        "endChar": 79
+      },
+      "revId": "17f898623981b6c2ea1cc8d291c57c79d2dbf48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a81a41_063b8883",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6226,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-05T09:47:30Z",
+      "side": 1,
+      "message": "Doesn\u0027t IsPrototype() imply !is_private? Even is_static implies it from what I can tell.",
+      "range": {
+        "startLine": 6226,
+        "startChar": 33,
+        "endLine": 6226,
+        "endChar": 47
+      },
+      "revId": "17f898623981b6c2ea1cc8d291c57c79d2dbf48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
