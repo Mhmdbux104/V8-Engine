@@ -123,6 +123,24 @@
       "revId": "3adf100fca3eb7d8d051b6242d8f086c0dbce056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1c8d91_efdbb2a8",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-06T21:52:00Z",
+      "side": 1,
+      "message": "Discussed offline. A generic metric would effectively be the same as TaskScheduler.TaskLatencyMicroseconds.Renderer.* If more code ever shared this, the counter to be used would have to be plumbed as a parameter.\n\nKeep it as-is for now.",
+      "parentUuid": "83d5bc3b_ccb1b997",
+      "revId": "3adf100fca3eb7d8d051b6242d8f086c0dbce056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
