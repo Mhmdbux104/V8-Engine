@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f8dc5d6_6c00cd34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-06T17:13:23Z",
+      "side": 1,
+      "message": "The style guide recommends against a dot at the end of the subject line:\nhttps://www.chromium.org/developers/contributing-code#TOC-Writing-commit-descriptions",
+      "revId": "c8908c5a3d5091c3a53561508997201b38103a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48cc9d85_db240a1f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-06T17:13:23Z",
+      "side": 1,
+      "message": "Since this is only used in the TRACE_LAZY command below, you don\u0027t actually need to copy to an std::string.\nMaybe fix this in a follow-up CL.",
+      "revId": "c8908c5a3d5091c3a53561508997201b38103a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30294b82_a3135d75",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-06T17:13:23Z",
+      "side": 1,
+      "message": "We should ensure that this call actually patches anything, i.e. that the wasm-to-wasm wrapper called the lazy compile stub previously.\nFor the gc-heap path, there is such a check, but it\u0027s missing in the native-heap path.",
+      "revId": "c8908c5a3d5091c3a53561508997201b38103a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4159060_b11af664",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-06T17:13:23Z",
+      "side": 1,
+      "message": "Similarly here.",
+      "revId": "c8908c5a3d5091c3a53561508997201b38103a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
