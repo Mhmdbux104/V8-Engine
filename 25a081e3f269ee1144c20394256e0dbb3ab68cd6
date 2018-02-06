@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3679c0_002ac3a2",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T12:57:15Z",
+      "side": 1,
+      "message": "Just an observation: this is already checked in IterableToListCanBeElided, plus we could move this up above the fast/slow-path branch.",
+      "revId": "25a081e3f269ee1144c20394256e0dbb3ab68cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

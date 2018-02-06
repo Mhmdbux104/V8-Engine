@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "d8ef7f32_d6fc1b3a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T12:57:15Z",
+      "side": 1,
+      "message": "Hmm I assumed this was covered by IterationHasObservableEffects, but it looks like that doesn\u0027t verify the instance map itself.",
+      "parentUuid": "0342d17a_3ba61007",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d601cc35_04939316",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
