@@ -22,6 +22,30 @@
       "revId": "f5ee2ccfae87ae37116619b36aa1723410630436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65158bd7_b7be71fd",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-06T09:47:41Z",
+      "side": 0,
+      "message": "This was never allowed to throw actually.",
+      "parentUuid": "320b536c_52132730",
+      "range": {
+        "startLine": 939,
+        "startChar": 8,
+        "endLine": 939,
+        "endChar": 23
+      },
+      "revId": "f5ee2ccfae87ae37116619b36aa1723410630436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

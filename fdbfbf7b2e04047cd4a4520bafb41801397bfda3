@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0f4ac27_6e9cc82c",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-06T09:47:41Z",
+      "side": 1,
+      "message": "Yeah, but it\u0027s just three stores, so this should be fine and less confusing.",
+      "parentUuid": "07d22820_7da50821",
+      "range": {
+        "startLine": 962,
+        "startChar": 8,
+        "endLine": 962,
+        "endChar": 29
+      },
+      "revId": "fdbfbf7b2e04047cd4a4520bafb41801397bfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4728c3a_eea85ea2",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fdbfbf7b2e04047cd4a4520bafb41801397bfda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b38d856_ba4e1567",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21660,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-06T09:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4728c3a_eea85ea2",
+      "range": {
+        "startLine": 21660,
+        "startChar": 26,
+        "endLine": 21660,
+        "endChar": 43
+      },
+      "revId": "fdbfbf7b2e04047cd4a4520bafb41801397bfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
