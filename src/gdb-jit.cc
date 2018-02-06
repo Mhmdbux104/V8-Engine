@@ -1014,9 +1014,13 @@ class CodeDescription BASE_EMBEDDED {
   }
 #endif
 
-  std::unique_ptr<char[]> GetFilename() {
-    return String::cast(script()->name())->ToCString();
-  }
+  //  std::unique_ptr<char[]> GetFilename() {
+  //   return String::cast(script()->name())->ToCString();
+  //  }
+
+  const char* GetFilename() { return "src/torque/array.tq"; }
+  //  return String::cast(script()->name())->ToCString();
+  //  }
 
   int GetScriptLineNumber(int pos) { return script()->GetLineNumber(pos) + 1; }
 
@@ -1126,7 +1130,7 @@ class DebugInfoSection : public DebugSection {
     w->Write<uint8_t>(sizeof(intptr_t));
 
     w->WriteULEB128(1);  // Abbreviation code.
-    w->WriteString(desc_->GetFilename().get());
+    w->WriteString(desc_->GetFilename());
     w->Write<intptr_t>(desc_->CodeStart());
     w->Write<intptr_t>(desc_->CodeStart() + desc_->CodeSize());
     w->Write<uint32_t>(0);
@@ -1495,7 +1499,7 @@ class DebugLineSection : public DebugSection {
     w->Write<uint8_t>(1);  // DW_LNS_SET_COLUMN operands count.
     w->Write<uint8_t>(0);  // DW_LNS_NEGATE_STMT operands count.
     w->Write<uint8_t>(0);  // Empty include_directories sequence.
-    w->WriteString(desc_->GetFilename().get());  // File name.
+    w->WriteString(desc_->GetFilename());  // File name.
     w->WriteULEB128(0);  // Current directory.
     w->WriteULEB128(0);  // Unknown modification time.
     w->WriteULEB128(0);  // Unknown file size.
@@ -2111,7 +2115,7 @@ static void AddJITCodeEntry(CodeMap* map, const AddressRange& range,
   if (FLAG_gdbjit_dump && dump_if_enabled) {
     static const int kMaxFileNameSize = 64;
     char file_name[64];
-
+    printf("DUDE\n");
     SNPrintF(Vector<char>(file_name, kMaxFileNameSize), "/tmp/elfdump%s%d.o",
              (name_hint != nullptr) ? name_hint : "", file_num++);
     WriteBytes(file_name, entry->symfile_addr_,
@@ -2156,6 +2160,7 @@ static void AddCode(const char* name, Code* code, SharedFunctionInfo* shared,
     if (strlen(FLAG_gdbjit_dump_filter) == 0) {
       name_hint = name;
       should_dump = true;
+      printf("DUMP\n");
     } else if (name != nullptr) {
       name_hint = strstr(name, FLAG_gdbjit_dump_filter);
       should_dump = (name_hint != nullptr);

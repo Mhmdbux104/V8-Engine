@@ -1972,6 +1972,18 @@ Node* CodeStubAssembler::StoreObjectFieldRoot(Node* object, int offset,
   }
 }
 
+Node* CodeStubAssembler::StoreJSArrayLength(TNode<JSArray> array,
+                                            TNode<Smi> length) {
+  CSA_CHECK(this, IsJSArray(array));
+  CSA_CHECK(this, TaggedIsSmi(length));
+  return StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
+}
+
+Node* CodeStubAssembler::StoreElements(TNode<Object> object,
+                                       TNode<FixedArrayBase> elements) {
+  return StoreObjectField(object, JSObject::kElementsOffset, elements);
+}
+
 Node* CodeStubAssembler::StoreFixedArrayElement(Node* object, Node* index_node,
                                                 Node* value,
                                                 WriteBarrierMode barrier_mode,
@@ -3095,7 +3107,6 @@ Node* CodeStubAssembler::ExtractFixedArray(Node* fixed_array, Node* first,
   BIND(&empty);
   {
     Comment("Copy empty array");
-
     var_result.Bind(EmptyFixedArrayConstant());
     Goto(&done);
   }
@@ -3329,6 +3340,19 @@ void CodeStubAssembler::CopyFixedArrayElements(
 
   BIND(&done);
   Comment("] CopyFixedArrayElements");
+}
+
+TNode<FixedArray> CodeStubAssembler::ConvertFixedArrayBaseToFixedArray(
+    TNode<FixedArrayBase> base, Label* cast_fail) {
+  Label fixed_array(this);
+  GotoIf(WordEqual(LoadMap(base), LoadRoot(Heap::kFixedArrayMapRootIndex)),
+         &fixed_array);
+  GotoIf(
+      WordNotEqual(LoadMap(base), LoadRoot(Heap::kFixedCOWArrayMapRootIndex)),
+      cast_fail);
+  Goto(&fixed_array);
+  BIND(&fixed_array);
+  return UncheckedCast<FixedArray>(base);
 }
 
 void CodeStubAssembler::CopyPropertyArrayValues(Node* from_array,
@@ -5106,6 +5130,16 @@ void CodeStubAssembler::BranchIfCanDerefIndirectString(Node* string,
   Node* rhs = LoadObjectField(string, ConsString::kSecondOffset);
   GotoIf(IsEmptyString(rhs), can_deref);
   Goto(cannot_deref);
+}
+
+Node* CodeStubAssembler::DerefIndirectString(TNode<String> string,
+                                             TNode<Int32T> instance_type,
+                                             Label* cannot_deref) {
+  Label deref(this);
+  BranchIfCanDerefIndirectString(string, instance_type, &deref, cannot_deref);
+  BIND(&deref);
+  STATIC_ASSERT(ThinString::kActualOffset == ConsString::kFirstOffset);
+  return LoadObjectField(string, ThinString::kActualOffset);
 }
 
 void CodeStubAssembler::DerefIndirectString(Variable* var_string,
@@ -9032,7 +9066,8 @@ Node* CodeStubAssembler::Equal(Node* left, Node* right, Node* context,
       BIND(&if_left_string);
       {
         GotoIfNot(IsStringInstanceType(right_type), &use_symmetry);
-        result.Bind(CallBuiltin(Builtins::kStringEqual, context, left, right));
+        result.Bind(
+            CallBuiltin(Builtins::kFastStringEqual, context, left, right));
         CombineFeedback(var_type_feedback,
                         SmiOr(CollectFeedbackForString(left_type),
                               CollectFeedbackForString(right_type)));
@@ -9423,7 +9458,7 @@ Node* CodeStubAssembler::StrictEqual(Node* lhs, Node* rhs,
                     CollectFeedbackForString(rhs_instance_type);
                 var_type_feedback->Bind(SmiOr(lhs_feedback, rhs_feedback));
               }
-              result.Bind(CallBuiltin(Builtins::kStringEqual,
+              result.Bind(CallBuiltin(Builtins::kFastStringEqual,
                                       NoContextConstant(), lhs, rhs));
               Goto(&end);
             }
@@ -9633,8 +9668,8 @@ void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
         // Now we can only yield true if {rhs} is also a String
         // with the same sequence of characters.
         GotoIfNot(IsString(rhs), if_false);
-        Node* const result =
-            CallBuiltin(Builtins::kStringEqual, NoContextConstant(), lhs, rhs);
+        Node* const result = CallBuiltin(Builtins::kFastStringEqual,
+                                         NoContextConstant(), lhs, rhs);
         Branch(IsTrue(result), if_true, if_false);
       }
 
@@ -9678,7 +9713,7 @@ void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
   }
 }
 
-TNode<Oddball> CodeStubAssembler::HasProperty(SloppyTNode<HeapObject> object,
+TNode<Oddball> CodeStubAssembler::HasProperty(SloppyTNode<Object> object,
                                               SloppyTNode<Name> key,
                                               SloppyTNode<Context> context,
                                               HasPropertyLookupMode mode) {
@@ -10522,6 +10557,15 @@ Node* CodeStubAssembler::AllocateJSIteratorResultForEntry(Node* context,
   return result;
 }
 
+Node* CodeStubAssembler::ArraySpeciesCreate(TNode<Context> context,
+                                            TNode<Object> o,
+                                            TNode<Number> len) {
+  Node* constructor =
+      CallRuntime(Runtime::kArraySpeciesConstructor, context, o);
+  return ConstructJS(CodeFactory::Construct(isolate()), context, constructor,
+                     len);
+}
+
 Node* CodeStubAssembler::TypedArraySpeciesCreateByLength(Node* context,
                                                          Node* originalArray,
                                                          Node* len) {
@@ -10596,6 +10640,27 @@ TNode<Object> CodeStubArguments::GetOptionalArgumentValue(
                          assembler_->IntPtrOrSmiConstant(index, argc_mode_),
                          argc_, argc_mode_),
                      &argument_missing);
+  result = AtIndex(index);
+  assembler_->Goto(&argument_done);
+
+  assembler_->BIND(&argument_missing);
+  result = default_value;
+  assembler_->Goto(&argument_done);
+
+  assembler_->BIND(&argument_done);
+  return result;
+}
+
+TNode<Object> CodeStubArguments::GetOptionalArgumentValue(
+    Node* index, SloppyTNode<Object> default_value) {
+  CodeStubAssembler::TVariable<Object> result(assembler_);
+  CodeStubAssembler::Label argument_missing(assembler_),
+      argument_done(assembler_, &result);
+
+  assembler_->GotoIf(
+      assembler_->UintPtrOrSmiGreaterThanOrEqual(
+          assembler_->WordToParameter(index, argc_mode_), argc_, argc_mode_),
+      &argument_missing);
   result = AtIndex(index);
   assembler_->Goto(&argument_done);
 
@@ -10806,6 +10871,20 @@ Node* CodeStubAssembler::CheckEnumCache(Node* receiver, Label* if_empty,
 
   BIND(&if_fast);
   return receiver_map;
+}
+
+TNode<IntPtrT> CodeStubAssembler::GetArgumentsLength(CodeStubArguments* args) {
+  return args->GetLength();
+}
+
+TNode<Object> CodeStubAssembler::GetArgumentValue(CodeStubArguments* args,
+                                                  TNode<IntPtrT> index) {
+  return args->GetOptionalArgumentValue(index);
+}
+
+TNode<Object> CodeStubAssembler::GetArgumentValue(CodeStubArguments* args,
+                                                  TNode<Smi> index) {
+  return args->GetOptionalArgumentValue(SmiUntag(index));
 }
 
 void CodeStubAssembler::Print(const char* s) {

@@ -86,12 +86,15 @@ CodeAssemblerState::CodeAssemblerState(Isolate* isolate, Zone* zone,
           MachineType::PointerRepresentation(),
           InstructionSelector::SupportedMachineOperatorFlags(),
           InstructionSelector::AlignmentRequirements())),
+      source_position_table_(raw_assembler_->graph()),
       kind_(kind),
       name_(name),
       stub_key_(stub_key),
       builtin_index_(builtin_index),
       code_generated_(false),
-      variables_(zone) {}
+      variables_(zone) {
+  source_position_table_.AddDecorator();
+}
 
 CodeAssemblerState::~CodeAssemblerState() {}
 
@@ -131,6 +134,10 @@ class BreakOnNodeDecorator final : public GraphDecorator {
  private:
   NodeId node_id_;
 };
+
+void CodeAssembler::SetCurrentPosition(const SourcePosition& position) {
+  state_->source_position_table_.SetCurrentPosition(position);
+}
 
 void CodeAssembler::BreakOnNode(int node_id) {
   Graph* graph = raw_assembler()->graph();
@@ -183,8 +190,9 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state) {
       rasm->isolate()->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
 
   Handle<Code> code = Pipeline::GenerateCodeForCodeStub(
-      rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-      state->kind_, state->name_, state->stub_key_, state->builtin_index_,
+      rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
+      &(state->source_position_table_), schedule, state->kind_, state->name_,
+      state->stub_key_, state->builtin_index_,
       should_optimize_jumps ? &jump_opt : nullptr);
 
   if (jump_opt.is_optimizable()) {
@@ -192,9 +200,9 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state) {
 
     // Regenerate machine code
     code = Pipeline::GenerateCodeForCodeStub(
-        rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-        state->kind_, state->name_, state->stub_key_, state->builtin_index_,
-        &jump_opt);
+        rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
+        &(state->source_position_table_), schedule, state->kind_, state->name_,
+        state->stub_key_, state->builtin_index_, &jump_opt);
   }
 
   state->code_generated_ = true;
