@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "408c71ca_968b38d0",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7237,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-06T11:01:36Z",
+      "side": 1,
+      "message": "I wonder whether it makes more sense to have this as a static v8::CpuProfiler::SetIdle(bool, v8::Isolate*)",
+      "range": {
+        "startLine": 7237,
+        "startChar": 7,
+        "endLine": 7237,
+        "endChar": 14
+      },
+      "revId": "686cda3c4fd51013be8da4b7779bcdfeeeebfd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
