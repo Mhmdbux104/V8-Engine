@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ed7009bb_2af8244e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "I just benchmarked on my local machine: running an empty loop would take 312 days to reach 2^53 iterations. Somehow I doubt that Array.from will ever run that long in any valid use case.\n\nOf course overflowing an Int32 would happen much faster :( I think if we want good performance from Array.from, we\u0027ll need a very simple fast path for the common case (unmodified JSArray, Smi length -\u003e direct writes into PACKED_ELEMENTS instead of CreateDataProperty runtime calls) and bail to a slow generic implementation otherwise.",
+      "parentUuid": "f2ceb371_d822dc64",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -48,6 +66,23 @@
       "writtenOn": "2018-02-05T17:00:54Z",
       "side": 1,
       "message": "Nit: This is GreaterThanOrEqual, not Above (\u003d unsigned \u003e\u003d).",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960b769b_616989ee",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "I think the name could be improved - by default this function will just call the given constructor, which is not necessarily an array. Perhaps it would be simpler to structure this as\n\nSelect(IsConstructor, lambda_that_calls_the_constructor, ArrayCreate(len))\n\nwhere ArrayCreate is a new, non-templatized helper.",
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -327,6 +362,23 @@
     },
     {
       "key": {
+        "uuid": "91768ef2_6d88dd36",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "Nit: Please name this iterator_record.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ce07540_b557c85f",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -338,6 +390,74 @@
       "writtenOn": "2018-02-05T17:00:54Z",
       "side": 1,
       "message": "The spec says we should pass in the argument here, not the result of ToObject.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fede0f0_b6cd2085",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "Could CSA_ASSERT(IsCallable) here.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8800c6_66117c05",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "Nit: The name seems a bit misleading since we also reach it after calling the map function. Perhaps just a generic \u0027next\u0027?",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ded7503_ecee339c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "TBH I don\u0027t think we need to handle this case. It\u0027s unlikely it\u0027ll ever be reached (see above, it\u0027d take an Array.from call running for years). In the worst case, we\u0027d end up violating the spec and attempting to overwrite the \u00272**53\u0027 property over and over again. Perhaps just CSA_ASSERT(\u003c kMaxSafeInteger)?",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bf062b_7e272709",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "Suggestion: Would it make sense to add the copy operator to TVariable instead? Or, remove `index` (use `length` instead) and skip this entire block.",
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -388,6 +508,40 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7f42737_28bdea23",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "I don\u0027t think items can be a fast JSArray at this point. Otherwise it\u0027d have Symbol.iterator defined. Please also add a short note above BIND(\u0026not_iterable) that documents this.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f418063e_33c66249",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T10:51:43Z",
+      "side": 1,
+      "message": "CSA_ASSERT(IsCallable)",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
