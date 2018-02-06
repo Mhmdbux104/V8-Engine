@@ -27,6 +27,14 @@ BOOL_ACCESSORS(Symbol, flags, is_interesting_symbol, kInterestingSymbolBit)
 
 TYPE_CHECKER(Symbol, SYMBOL_TYPE)
 
+bool Symbol::is_private_field() const {
+  return BooleanBit::get(flags(), kPrivateFieldBit);
+}
+void Symbol::set_is_private_field(bool value) {
+  set_flags(BooleanBit::set(flags(), kPrivateBit, value));
+  set_flags(BooleanBit::set(flags(), kPrivateFieldBit, value));
+}
+
 bool Name::IsUniqueName() const {
   uint32_t type = map()->instance_type();
   return (type & (kIsNotStringMask | kIsNotInternalizedMask)) !=
@@ -87,6 +95,10 @@ bool Name::IsInterestingSymbol() const {
 
 bool Name::IsPrivate() {
   return this->IsSymbol() && Symbol::cast(this)->is_private();
+}
+
+bool Name::IsPrivateField() {
+  return this->IsSymbol() && Symbol::cast(this)->is_private_field();
 }
 
 bool Name::AsArrayIndex(uint32_t* index) {
