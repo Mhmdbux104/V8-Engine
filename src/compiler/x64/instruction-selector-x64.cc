@@ -307,10 +307,15 @@ void InstructionSelector::VisitLoad(Node* node) {
       g.GetEffectiveAddressMemoryOperand(node, inputs, &input_count);
   InstructionCode code = opcode | AddressingModeField::encode(mode);
   if (node->opcode() == IrOpcode::kProtectedLoad) {
-    code |= MiscField::encode(X64MemoryProtection::kProtected);
+    code |= MiscField::encode(kMemoryAccessProtected);
+  } else if (node->opcode() == IrOpcode::kMaskedLoad &&
+             load_masking_ == LoadMasking::kDoMask) {
+    code |= MiscField::encode(kMemoryAccessMasked);
   }
   Emit(code, 1, outputs, input_count, inputs);
 }
+
+void InstructionSelector::VisitMaskedLoad(Node* node) { VisitLoad(node); }
 
 void InstructionSelector::VisitProtectedLoad(Node* node) { VisitLoad(node); }
 
@@ -391,7 +396,7 @@ void InstructionSelector::VisitProtectedStore(Node* node) {
   AddressingMode addressing_mode =
       g.GetEffectiveAddressMemoryOperand(node, inputs, &input_count);
   InstructionCode code = opcode | AddressingModeField::encode(addressing_mode) |
-                         MiscField::encode(X64MemoryProtection::kProtected);
+                         MiscField::encode(kMemoryAccessProtected);
   InstructionOperand value_operand =
       g.CanBeImmediate(value) ? g.UseImmediate(value) : g.UseRegister(value);
   inputs[input_count++] = value_operand;
@@ -454,7 +459,7 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
     }
   }
 
-  if (cont->IsBranch()) {
+  if (cont->IsBranch() || cont->IsBranchAndMask()) {
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
   }
@@ -470,7 +475,7 @@ static void VisitBinop(InstructionSelector* selector, Node* node,
   DCHECK_GE(arraysize(outputs), output_count);
 
   opcode = cont->Encode(opcode);
-  if (cont->IsDeoptimize()) {
+  if (cont->IsDeoptimize() || cont->IsDeoptimizeAndMask()) {
     selector->EmitDeoptimize(opcode, output_count, outputs, input_count, inputs,
                              cont->kind(), cont->reason(), cont->feedback(),
                              cont->frame_state());
@@ -1139,7 +1144,8 @@ bool ZeroExtendsWord32ToWord64(Node* node) {
           return false;
       }
     }
-    case IrOpcode::kLoad: {
+    case IrOpcode::kLoad:
+    case IrOpcode::kMaskedLoad: {
       // The movzxbl/movsxbl/movzxwl/movsxwl/movl operations implicitly
       // zero-extend to 64-bit on x64, so the zero-extension is a no-op.
       LoadRepresentation load_rep = LoadRepresentationOf(node->op());
@@ -1525,11 +1531,11 @@ void VisitCompareWithMemoryOperand(InstructionSelector* selector,
   opcode = cont->Encode(opcode);
   inputs[input_count++] = right;
 
-  if (cont->IsBranch()) {
+  if (cont->IsBranch() || cont->IsBranchAndMask()) {
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
     selector->Emit(opcode, 0, nullptr, input_count, inputs);
-  } else if (cont->IsDeoptimize()) {
+  } else if (cont->IsDeoptimize() || cont->IsDeoptimizeAndMask()) {
     selector->EmitDeoptimize(opcode, 0, nullptr, input_count, inputs,
                              cont->kind(), cont->reason(), cont->feedback(),
                              cont->frame_state());
@@ -1549,10 +1555,10 @@ void VisitCompare(InstructionSelector* selector, InstructionCode opcode,
                   FlagsContinuation* cont) {
   X64OperandGenerator g(selector);
   opcode = cont->Encode(opcode);
-  if (cont->IsBranch()) {
+  if (cont->IsBranch() || cont->IsBranchAndMask()) {
     selector->Emit(opcode, g.NoOutput(), left, right,
                    g.Label(cont->true_block()), g.Label(cont->false_block()));
-  } else if (cont->IsDeoptimize()) {
+  } else if (cont->IsDeoptimize() || cont->IsDeoptimizeAndMask()) {
     selector->EmitDeoptimize(opcode, g.NoOutput(), left, right, cont->kind(),
                              cont->reason(), cont->feedback(),
                              cont->frame_state());
@@ -1738,7 +1744,7 @@ void VisitWord64Compare(InstructionSelector* selector, Node* node,
       // Compare(Load(js_stack_limit), LoadStackPointer)
       if (!node->op()->HasProperty(Operator::kCommutative)) cont->Commute();
       InstructionCode opcode = cont->Encode(kX64StackCheck);
-      CHECK(cont->IsBranch());
+      CHECK(cont->IsBranch() || cont->IsBranchAndMask());
       selector->Emit(opcode, g.NoOutput(), g.Label(cont->true_block()),
                      g.Label(cont->false_block()));
       return;
@@ -1927,21 +1933,32 @@ void VisitWordCompareZero(InstructionSelector* selector, Node* user,
 
 void InstructionSelector::VisitBranch(Node* branch, BasicBlock* tbranch,
                                       BasicBlock* fbranch) {
-  FlagsContinuation cont(kNotEqual, tbranch, fbranch);
+  LoadMasking masking =
+      IsSafetyCheckOf(branch->op()) == IsSafetyCheck::kSafetyCheck
+          ? load_masking_
+          : LoadMasking::kDontMask;
+  FlagsContinuation cont =
+      FlagsContinuation::ForBranch(kNotEqual, tbranch, fbranch, masking);
   VisitWordCompareZero(this, branch, branch->InputAt(0), &cont);
 }
 
 void InstructionSelector::VisitDeoptimizeIf(Node* node) {
   DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
+  LoadMasking masking = p.is_safety_check() == IsSafetyCheck::kSafetyCheck
+                            ? load_masking_
+                            : LoadMasking::kDontMask;
   FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
-      kNotEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1));
+      kNotEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1), masking);
   VisitWordCompareZero(this, node, node->InputAt(0), &cont);
 }
 
 void InstructionSelector::VisitDeoptimizeUnless(Node* node) {
   DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
+  LoadMasking masking = p.is_safety_check() == IsSafetyCheck::kSafetyCheck
+                            ? load_masking_
+                            : LoadMasking::kDontMask;
   FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
-      kEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1));
+      kEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1), masking);
   VisitWordCompareZero(this, node, node->InputAt(0), &cont);
 }
 
