@@ -22,6 +22,30 @@
       "revId": "686cda3c4fd51013be8da4b7779bcdfeeeebfd56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662f5afb_44544963",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7237,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2018-02-06T23:45:38Z",
+      "side": 1,
+      "message": "I considered that but my thinking was that the VM state is ultimately unrelated (or at best only tangentially related) to the CPU profiler.\n\nNo strong feelings, though.  I\u0027ll make the change if you think that\u0027s more cohesive.",
+      "parentUuid": "408c71ca_968b38d0",
+      "range": {
+        "startLine": 7237,
+        "startChar": 7,
+        "endLine": 7237,
+        "endChar": 14
+      },
+      "revId": "686cda3c4fd51013be8da4b7779bcdfeeeebfd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
