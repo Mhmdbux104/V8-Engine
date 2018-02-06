@@ -30,7 +30,9 @@ class ArmOperandConverter final : public InstructionOperandConverter {
   SBit OutputSBit() const {
     switch (instr_->flags_mode()) {
       case kFlags_branch:
+      case kFlags_branch_and_mask:
       case kFlags_deoptimize:
+      case kFlags_deoptimize_and_mask:
       case kFlags_set:
       case kFlags_trap:
         return SetCC;
