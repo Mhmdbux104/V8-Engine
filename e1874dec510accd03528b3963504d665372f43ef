@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "b923727e_b58b9047",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "I\u0027ve got rid of the templating and added an enum. I\u0027ve kept the Optional for now as I think it\u0027s less clunky than making the enum ternary or passing a TNode* or Node*.",
+      "parentUuid": "d7ef63a6_51b7c73c",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -108,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "97a09f83_013507ac",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "deleted method.",
+      "parentUuid": "dc053537_0e19f4ad",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "960b769b_616989ee",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -122,6 +158,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868a119e_f08dd58f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to GenerateConstructArrayLike.\n\nThis makes sense because the rest of the code treats what it constructs as if it was an array.",
+      "parentUuid": "960b769b_616989ee",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "6106fa91_fab6036a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b85c129_c5bd1a72",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981824de_a15c3080",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -253,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "36333428_8efb3455",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345aa2db_05ff351c",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58416690_6ab5ae4f",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -267,6 +357,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0290981_f184b942",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO to follow up here.",
+      "parentUuid": "58416690_6ab5ae4f",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -287,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "348d223a_cc1b8200",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc67dc20_8ac43b1c",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0633d1a4_3c70ebea",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -301,6 +427,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7938d302_f3608eae",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "I\u0027ve added a check for this at the beginning of the iterable branch.",
+      "parentUuid": "0633d1a4_3c70ebea",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -415,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "1cbc1435_9598310a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91768ef2_6d88dd36",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ce07540_b557c85f",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -426,6 +588,24 @@
       "writtenOn": "2018-02-05T17:00:54Z",
       "side": 1,
       "message": "The spec says we should pass in the argument here, not the result of ToObject.",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54be538c_76d1ceb7",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "I wondered about this too. I decided against it because:\n\na) The original JS function calls TO_OBJECT and uses that result in place of the argument\nb) I didn\u0027t think ToObject could return an object that would produce a different result as far as indexing through it. But I\u0027m fairly new to JS trickery.\n\nAm I wrong on (b)?",
+      "parentUuid": "7ce07540_b557c85f",
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -449,6 +629,24 @@
     },
     {
       "key": {
+        "uuid": "42cb7e7d_5644b116",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fede0f0_b6cd2085",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c8800c6_66117c05",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -463,6 +661,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d55a40d_e39cf646",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8800c6_66117c05",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -537,6 +753,24 @@
     },
     {
       "key": {
+        "uuid": "87816842_3c29eee8",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "I\u0027ve added an assert with a comment to say we\u0027re not meeting the spec and why. Also deleted the exception handler.",
+      "parentUuid": "d4059a1d_e8044079",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3bf062b_7e272709",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -551,6 +785,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0eb8c06_c281abd8",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d3bf062b_7e272709",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -618,6 +870,24 @@
     },
     {
       "key": {
+        "uuid": "9a6768fe_80058c53",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Unless I misunderstand what a fast JSArray is, I think there are a couple of ways to get a fast array without a Symbol.iterator:\n\nd8\u003e items \u003d new Array(10)\nd8\u003e items[Symbol.iterator] \u003d undefined\nd8\u003e %HasFastElements(items)\ntrue\n\nor you can do:\n\nd8\u003e ArrayLike.from \u003d Array.from\nd8\u003e a \u003d ArrayLike.from([1,2,3])\n{0: 1, 1: 2, 2: 3, length: 3}\nd8\u003e %HasFastElements(a)\ntrue\nd8\u003e a[Symbol.iterator]\nundefined",
+      "parentUuid": "b7f42737_28bdea23",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f418063e_33c66249",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -632,6 +902,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b2b24ac_b66f6eb9",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f418063e_33c66249",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -699,6 +987,24 @@
     },
     {
       "key": {
+        "uuid": "def235fd_4e9db3fd",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff720153_bb303d86",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0816d5c0_e3975944",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -716,6 +1022,24 @@
     },
     {
       "key": {
+        "uuid": "7a2b5be5_99c7d67f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0816d5c0_e3975944",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f652059c_613050e7",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 10
@@ -730,6 +1054,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7e53c7_7a81ad26",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T16:31:01Z",
+      "side": 1,
+      "message": "Mine is a superset of Peter\u0027s since it provides the convenience function to get the iterator method itself. I\u0027ll give him a heads-up if my commit goes first.",
+      "parentUuid": "f652059c_613050e7",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
