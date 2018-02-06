@@ -519,6 +519,24 @@
     },
     {
       "key": {
+        "uuid": "d4059a1d_e8044079",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-06T13:54:54Z",
+      "side": 1,
+      "message": "Hmm yeah good point it would be nice to avoid that block. I guess I don\u0027t feel strongly either way either, as long as we have a clear comment on why we diverge from the spec here.",
+      "parentUuid": "90f88bcc_53405b13",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3bf062b_7e272709",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
