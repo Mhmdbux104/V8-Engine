@@ -16,6 +16,24 @@
       "revId": "0ff36e3aa00181057faa40b7c5cb944e545e0a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36f1852_3f81de10",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-06T15:50:32Z",
+      "side": 1,
+      "message": "Actually brackets are correct here, the bots were complaining about size_t-\u003eint on 64-bit platforms.\n\n(I don\u0027t even know why NumberOfAvailableBackgroundThreads() is size_t actually since TaskScheduler::GetMaxConcurrentNonBlockedTasksWithTraitsDeprecated() where it comes from is int... is this a style thing or shall we fix that and avoid the casts?)",
+      "parentUuid": "d36e88b6_2760bad9",
+      "revId": "0ff36e3aa00181057faa40b7c5cb944e545e0a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
