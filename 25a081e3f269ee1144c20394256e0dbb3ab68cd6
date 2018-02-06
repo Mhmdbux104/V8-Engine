@@ -16,6 +16,24 @@
       "revId": "25a081e3f269ee1144c20394256e0dbb3ab68cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31049de0_683b53a8",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T17:04:18Z",
+      "side": 1,
+      "message": "True, I\u0027ll just remove it",
+      "parentUuid": "ba3679c0_002ac3a2",
+      "revId": "25a081e3f269ee1144c20394256e0dbb3ab68cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
