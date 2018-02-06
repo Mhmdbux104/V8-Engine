@@ -7245,6 +7245,12 @@ Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
   Isolate* isolate = receiver->GetIsolate();
 
   if (it->IsFound()) {
+    if (it->GetName()->IsPrivateField()) {
+      RETURN_FAILURE(
+          isolate, should_throw,
+          NewTypeError(MessageTemplate::kVarRedeclaration, it->GetName()));
+    }
+
     Maybe<PropertyAttributes> attributes = GetPropertyAttributes(it);
     MAYBE_RETURN(attributes, Nothing<bool>());
     if ((attributes.FromJust() & DONT_DELETE) != 0) {
@@ -7253,7 +7259,8 @@ Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
           NewTypeError(MessageTemplate::kRedefineDisallowed, it->GetName()));
     }
   } else {
-    if (!JSObject::IsExtensible(Handle<JSObject>::cast(it->GetReceiver()))) {
+    if (!JSObject::IsExtensible(Handle<JSObject>::cast(it->GetReceiver())) &&
+        !it->GetName()->IsPrivate()) {
       RETURN_FAILURE(
           isolate, should_throw,
           NewTypeError(MessageTemplate::kDefineDisallowed, it->GetName()));
