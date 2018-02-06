@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b6da2abf_419c0dd3",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Oh yeah much nicer.",
+      "parentUuid": "2a122a85_4fd3bc83",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1f4463d_f0e12074",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ba516e_2036542e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "mjsunit/es6/typedarray-construct-by-array-like.js is the main test, I added a few in there for the iterator symbol edge cases. Each test in there is run for each of the 9 constructors, so I think test coverage is good.",
+      "parentUuid": "c1f4463d_f0e12074",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8b167193_9f1d4db9",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44b33a0_a14c229f",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d302439c_c7bdd971",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44dd3009_8b3c2127",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "d302439c_c7bdd971",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "528c0dc9_bd12680a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Yeah that\u0027s much nicer. I\u0027ll add a GotoIfForceSlowPath too.",
+      "parentUuid": "de3cbb2f_a29b825d",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dec2379_ffd2507a",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0342d17a_3ba61007",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we can guarantee IsFastJSArray here, the length could be more than Smi range. We deal with that inside ConstructByArrayLike anyway so I\u0027ll just use LoadJSArrayLength here",
+      "parentUuid": "7dec2379_ffd2507a",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "089e4a8c_f4d237f6",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d601cc35_04939316",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8e78048_6dd102ee",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7515ba_0ead1f59",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e78048_6dd102ee",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "6789d050_2f398a92",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Love it",
+      "parentUuid": "5f4aab43_ec60e63a",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67ea42f6_4670db14",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -169,6 +331,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a660f7_4e476ac7",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Yep we don\u0027t need this Goto.\n\nI\u0027ll use a local var called next instead",
+      "parentUuid": "67ea42f6_4670db14",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "1c19b8be_e00d19b8",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4baaa63_8c0bb93e",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b356488_728e143f",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -203,6 +401,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3efb31a8_4613d633",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "I kept this, now that we are using GrowableFixedArray which doesn\u0027t guarantee Smi length",
+      "parentUuid": "7b356488_728e143f",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "e7e85799_c65bf96b",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0b0baa_ecb488cf",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d8d1aca_f3c24fad",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 1
@@ -237,6 +471,24 @@
       "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261c4288_3af57701",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-06T12:06:31Z",
+      "side": 1,
+      "message": "Yep, this is a correctness bug both in this CL and the current implementation. I\u0027ll fix it in this patch given it is minor and nobody noticed so far. I\u0027ll just fix it in place - changing GetMethod might be necessary, there could be bugs in other callers but it\u0027s out of scope for this CL.",
+      "parentUuid": "5d8d1aca_f3c24fad",
+      "revId": "429b2760c7ed456e8df197ac0b44495267a699a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
