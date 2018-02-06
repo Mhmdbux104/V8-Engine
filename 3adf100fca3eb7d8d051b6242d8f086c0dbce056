@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "829eebe2_75d779cc",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-06T20:20:12Z",
+      "side": 1,
+      "message": "OK, cool.",
+      "parentUuid": "d822aca6_97a51527",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "3adf100fca3eb7d8d051b6242d8f086c0dbce056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99d4ba49_8a1ef91c",
         "filename": "src/heap/item-parallel-job.h",
         "patchSetId": 8
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "Well, this is in heap/ and only used by GC tasks. I previously had a generic metric passing from users but it felt overly generic (and too many metrics) and I got rid of it, see : https://chromium-review.googlesource.com/c/v8/v8/+/899365/6/src/counters.h#1208\n\nI could opt for all callers to pass gc_parallel_task_latency() but that feels a bit overkill, again because this is in heap/ ?",
       "parentUuid": "99d4ba49_8a1ef91c",
+      "revId": "3adf100fca3eb7d8d051b6242d8f086c0dbce056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d5bc3b_ccb1b997",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-06T20:20:12Z",
+      "side": 1,
+      "message": "Let\u0027s rename it to parallel_task_latency_histogram to keep it generic. If we want to use the parallelization scheme outside of the GC we may want to move the implementation to a generic place.",
+      "parentUuid": "6f2a20ff_c158fb14",
       "revId": "3adf100fca3eb7d8d051b6242d8f086c0dbce056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
