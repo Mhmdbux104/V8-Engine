@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "870d15de_d48763dd",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "Nit: LoadObjectField / SmiLessThan(index, array_length)",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6202eeab_a17984cd",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "Nit: No return needed.",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a126a6_b7ebbd07",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "Another nit: I\u0027d prefer sticking with the \u0027args\u0027 convention, then calls like \u0027GetReceiver\u0027 below are more natural.",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0157390a_2f1c493a",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 8
@@ -13,6 +64,75 @@
       "writtenOn": "2018-02-06T15:11:00Z",
       "side": 1,
       "message": "We should be careful using macros like this in CSA because it tends to increase code size a lot. The loop itself will be repeated 9 times in the generated code, but the real killer is that all of the helpers are \u0027inlined\u0027 in a way - they aren\u0027t actual function calls. Each time you use a helper it generates the code for that helper inline. e.g. below, PrepareValueForWriteToTypedArray and StoreElement are generated 9 times each.\n\nCurrently the builtin is 5080 bytes, which makes it one of the larger builtins.\n\nYou can check the builtin size from a release build like this:\n\n    out/x64.release/d8 -e \"\" --no-lazy-deserialization --no-lazy-handler-deserialization  --print-builtin-size\n\nNot sure if we can reduce the size here, maybe Jakob has an idea, I\u0027ll add him as reviewer, too.",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4bab78_af25a6c7",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "I\u0027d suggest replacing the higher order macro dispatch with a DispatchTypedArrayByElementsKind function that in turn takes a function with the logic for each case. We could also update other similar sites in this file. Ideally, in a separate CL before landing this :)\n\nSadly I don\u0027t have any easy ideas for how to reduce code size, barring a new PrepareValueForWriteToTypedArray and StoreElement variant that takes the elements kind as a Node*. \n\nAnother alternative is calling into C and storing using the elements accessor (this is actually fairly cheap with CallCFunction).",
+      "parentUuid": "0157390a_2f1c493a",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66603c5b_c73b3dc9",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "Nit: [\u003d]",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6be46ae_79604c7b",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "ToNumber_Inline will reduce code size a bit. Could you check how large this builtin is after making this change?",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8176cd_5278bd25",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:41:50Z",
+      "side": 1,
+      "message": "Please add a short comment explaining why this is loaded inside the loop.",
       "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
