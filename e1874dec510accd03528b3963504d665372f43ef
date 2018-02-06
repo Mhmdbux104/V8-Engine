@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ec457f9b_bcb92d62",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-06T13:22:03Z",
+      "side": 1,
+      "message": "\u003e I just benchmarked on my local machine: running an empty loop would take 312 days to reach 2^53 iterations. Somehow I doubt that Array.from will ever run that long in any valid use case.\n\nAgreed, although this is of course benchmarking with a runtime call on each iteration. It could be reached much faster once we remove that runtime call :). I agree it\u0027s not a valid use-case, however I personally don\u0027t think it\u0027s worth avoiding the 2^53 check given we need to deal with overflowing 2^31 anyway (which is where most of the complexity arises).\n\n\u003e Of course overflowing an Int32 would happen much faster :( I think if we want good performance from Array.from, we\u0027ll need a very simple fast path for the common case (unmodified JSArray, Smi length -\u003e direct writes into PACKED_ELEMENTS instead of CreateDataProperty runtime calls) and bail to a slow generic implementation otherwise.\n\nTotally agreed, however this is followup work, and the generic case will need to handle double indices either way.",
+      "parentUuid": "ed7009bb_2af8244e",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -441,6 +459,24 @@
       "writtenOn": "2018-02-06T10:51:43Z",
       "side": 1,
       "message": "TBH I don\u0027t think we need to handle this case. It\u0027s unlikely it\u0027ll ever be reached (see above, it\u0027d take an Array.from call running for years). In the worst case, we\u0027d end up violating the spec and attempting to overwrite the \u00272**53\u0027 property over and over again. Perhaps just CSA_ASSERT(\u003c kMaxSafeInteger)?",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09cad7a1_636f2059",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-06T13:22:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure I agree with this. I realize that we are unlikely to ever hit this, but it is only a single comparison, is there really much benefit to avoiding this one comparison and replacing with CSA assert?",
+      "parentUuid": "5ded7503_ecee339c",
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
