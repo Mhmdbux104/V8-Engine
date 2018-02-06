@@ -466,6 +466,9 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
                                Object);
     if (it.IsFound()) {
       return result;
+    } else if (name->IsPrivateField()) {
+      return TypeError(MessageTemplate::kInvalidPrivateFieldAccess, object,
+                       name);
     } else if (!ShouldThrowReferenceError()) {
       LOG(isolate(), SuspectReadEvent(*name, *object));
       return result;
@@ -1384,6 +1387,11 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
 
   LookupIterator it = LookupIterator::ForTransitionHandler(
       isolate(), object, name, value, cached_handler, transition_map);
+
+  if (!it.IsFound() && name->IsPrivateField()) {
+    return TypeError(MessageTemplate::kInvalidPrivateFieldAccess, object, name);
+  }
+
   if (FLAG_use_ic) UpdateCaches(&it, value, store_mode, cached_handler);
 
   MAYBE_RETURN_NULL(
