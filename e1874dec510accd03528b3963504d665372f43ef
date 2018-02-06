@@ -888,6 +888,24 @@
     },
     {
       "key": {
+        "uuid": "666fa0ca_54056cd4",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T16:47:26Z",
+      "side": 1,
+      "message": "BranchIfFastJSArray is even more restricted than HasFastElements. It also means that its map and prototype chain are unmodified (see the definition of BranchIfFastJSArray). So I think my assumption above stands. I may be wrong of course :)",
+      "parentUuid": "9a6768fe_80058c53",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f418063e_33c66249",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
