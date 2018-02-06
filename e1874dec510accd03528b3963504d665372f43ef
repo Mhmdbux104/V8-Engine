@@ -612,6 +612,24 @@
     },
     {
       "key": {
+        "uuid": "363bc2e2_c0277255",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T17:36:12Z",
+      "side": 1,
+      "message": "Ross and I talked about this and we came up with:\n\nd8\u003e String \u003d function(a) { print(\"foo\"); }\nd8\u003e %_ToObject(\"sdf\")\nfoo\n{0: \"s\", 1: \"d\", 2: \"f\", length: 3}\n\nSo ToObject is observable which means we have to call it exactly the right number of times in the spec. I\u0027ll take a look at this tomorrow.",
+      "parentUuid": "54be538c_76d1ceb7",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fede0f0_b6cd2085",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -903,6 +921,24 @@
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7bf4e1_dcb50418",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-06T17:36:12Z",
+      "side": 1,
+      "message": "Ok that makes sense. Thanks for the explanation!",
+      "parentUuid": "666fa0ca_54056cd4",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
