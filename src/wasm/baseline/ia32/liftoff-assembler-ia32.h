@@ -544,7 +544,7 @@ void LiftoffAssembler::PushCallerFrameSlot(const VarState& src,
               ? (half == kLowWord ? src.reg().low() : src.reg().high())
               : src.reg());
       break;
-    case VarState::kI32Const:
+    case VarState::KIntConst:
       push(Immediate(src.i32_const()));
       break;
   }
