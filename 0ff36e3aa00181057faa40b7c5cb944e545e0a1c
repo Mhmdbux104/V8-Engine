@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d36e88b6_2760bad9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-06T15:09:43Z",
+      "side": 1,
+      "message": "\u0027)\u0027 needed, which is probably why the bots are red",
+      "revId": "0ff36e3aa00181057faa40b7c5cb944e545e0a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
