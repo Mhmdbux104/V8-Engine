@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb6d1d9a_f60c5cbc",
+        "filename": "src/counters.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-06T16:25:03Z",
+      "side": 1,
+      "message": "FYI, these become unnecessary in follow-up @ https://chromium-review.googlesource.com/c/v8/v8/+/904167 (but I\u0027d rather land this one first as they\u0027re quite intertwined and flipping which one goes first would be tedious..)",
+      "range": {
+        "startLine": 264,
+        "startChar": 6,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "54b66e346cc57436ca99e4250c7a57e51bafed61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
