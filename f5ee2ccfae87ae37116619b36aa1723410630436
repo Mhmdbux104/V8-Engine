@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320b536c_52132730",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-06T09:41:16Z",
+      "side": 0,
+      "message": "Can this no longer throw?",
+      "range": {
+        "startLine": 939,
+        "startChar": 8,
+        "endLine": 939,
+        "endChar": 23
+      },
+      "revId": "f5ee2ccfae87ae37116619b36aa1723410630436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

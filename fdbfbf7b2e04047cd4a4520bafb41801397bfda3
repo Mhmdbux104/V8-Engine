@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d22820_7da50821",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-06T09:41:16Z",
+      "side": 1,
+      "message": "Can this be deduplicated by creating a new block that simply leaves the microtask context and sets the current context?",
+      "range": {
+        "startLine": 962,
+        "startChar": 8,
+        "endLine": 962,
+        "endChar": 29
+      },
+      "revId": "fdbfbf7b2e04047cd4a4520bafb41801397bfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4728c3a_eea85ea2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21660,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-06T09:41:16Z",
+      "side": 1,
+      "message": "This is not really a microtask function. I\u0027d rename it to something else. Maybe CurrentContextWrapper.",
+      "range": {
+        "startLine": 21660,
+        "startChar": 26,
+        "endLine": 21660,
+        "endChar": 43
+      },
+      "revId": "fdbfbf7b2e04047cd4a4520bafb41801397bfda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
