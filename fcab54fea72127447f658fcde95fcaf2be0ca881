@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1213ab41_11ee4ea0",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2018-02-06T03:34:00Z",
+      "side": 1,
+      "message": "I assume that Store operation has no limit on its replacement type. So I use the replacement type of the value which will be stored. Otherwise, For WASM_SIMD_TEST(I16x8AddHoriz), LowerStoreOp will fail because input_rep_type is kInt16x8 while its rep_type is kInt32x4.\n\nIs that reasonable for you?",
+      "range": {
+        "startLine": 780,
+        "startChar": 56,
+        "endLine": 780,
+        "endChar": 0
+      },
+      "revId": "fcab54fea72127447f658fcde95fcaf2be0ca881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
