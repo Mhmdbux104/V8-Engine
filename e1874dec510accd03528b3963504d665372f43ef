@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "d7ef63a6_51b7c73c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T13:34:24Z",
+      "side": 1,
+      "message": "Just to clarify, I didn\u0027t benchmark this function - I benched an empty loop\n\n for (var i \u003d 0; true; i++) {\n   // every 10^8\u0027th iteration, call performance.now and print.\n }",
+      "parentUuid": "ec457f9b_bcb92d62",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -477,6 +495,24 @@
       "side": 1,
       "message": "I\u0027m not sure I agree with this. I realize that we are unlikely to ever hit this, but it is only a single comparison, is there really much benefit to avoiding this one comparison and replacing with CSA assert?",
       "parentUuid": "5ded7503_ecee339c",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f88bcc_53405b13",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-06T13:34:24Z",
+      "side": 1,
+      "message": "We\u0027d save the entire index_overflow block below, containing IteratorCloseOnException and 2 runtime calls. From a code-size perspective, this is probably not a huge win, but I think it\u0027d help reduce complexity.\n\nI don\u0027t feel strongly enough about this to block the CL though if that didn\u0027t convince you.",
+      "parentUuid": "09cad7a1_636f2059",
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
