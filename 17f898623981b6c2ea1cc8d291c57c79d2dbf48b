@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9345a105_83caf943",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6224,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-06T18:23:57Z",
+      "side": 1,
+      "message": "For the conditional and DHECK. Anyway, removed",
+      "parentUuid": "ab88e78c_86939f94",
+      "range": {
+        "startLine": 6224,
+        "startChar": 64,
+        "endLine": 6224,
+        "endChar": 79
+      },
+      "revId": "17f898623981b6c2ea1cc8d291c57c79d2dbf48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5a81a41_063b8883",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2018-02-05T09:47:30Z",
       "side": 1,
       "message": "Doesn\u0027t IsPrototype() imply !is_private? Even is_static implies it from what I can tell.",
+      "range": {
+        "startLine": 6226,
+        "startChar": 33,
+        "endLine": 6226,
+        "endChar": 47
+      },
+      "revId": "17f898623981b6c2ea1cc8d291c57c79d2dbf48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c066a127_50320031",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6226,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-06T18:23:57Z",
+      "side": 1,
+      "message": "is_static does for now, but could change later. Removed",
+      "parentUuid": "e5a81a41_063b8883",
       "range": {
         "startLine": 6226,
         "startChar": 33,
