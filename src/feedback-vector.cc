@@ -368,6 +368,31 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
   }
 }
 
+size_t FeedbackVector::DeepSize() const {
+  // Count arrays and WeakCells found in the vector.
+  size_t result = Size();
+  int slot_count = length();
+  for (int i = 0; i < slot_count;) {
+    FeedbackSlot slot(i);
+    FeedbackSlotKind kind =
+        shared_function_info()->feedback_metadata()->GetKind(slot);
+    int index = FeedbackVector::GetIndex(slot);
+    int entry_size = FeedbackMetadata::GetSlotSize(kind);
+
+    for (int j = 0; j < entry_size; j++) {
+      Object* obj = get(index + j);
+      if (obj->IsWeakCell()) {
+        result += WeakCell::cast(obj)->Size();
+      } else if (obj->IsFixedArray()) {
+        result += FixedArray::cast(obj)->Size();
+      }
+    }
+
+    i += entry_size;
+  }
+  return result;
+}
+
 bool FeedbackVector::ClearSlots(Isolate* isolate) {
   Object* uninitialized_sentinel =
       FeedbackVector::RawUninitializedSentinel(isolate);

@@ -206,6 +206,8 @@ class FeedbackVector : public HeapObject {
 
   FeedbackSlot GetTypeProfileSlot() const;
 
+  size_t DeepSize() const;
+
   static Handle<FeedbackVector> New(Isolate* isolate,
                                     Handle<SharedFunctionInfo> shared);
 

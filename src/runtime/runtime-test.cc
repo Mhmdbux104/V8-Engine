@@ -522,6 +522,44 @@ RUNTIME_FUNCTION(Runtime_SetAllocationTimeout) {
   return isolate->heap()->undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_VectorReport) {
+  SealHandleScope shs(isolate);
+  DCHECK_EQ(0, args.length());
+
+  OFStream os(stdout);
+  PrintF("Vector Report to follow, friend!\n");
+  size_t vectorCount = 0;
+  size_t vectorBytes = 0;
+  size_t vectorDeepBytes = 0;
+  size_t codeCount = 0;
+  size_t optimizedCodeCount = 0;
+  size_t optimizedCodeBytes = 0;
+  HeapIterator iterator(isolate->heap());
+  for (HeapObject* obj = iterator.next(); obj != nullptr;
+       obj = iterator.next()) {
+    if (obj->IsFeedbackVector()) {
+      FeedbackVector* vector = FeedbackVector::cast(obj);
+      vectorBytes += vector->Size();
+      vectorDeepBytes += vector->DeepSize();
+      vectorCount++;
+    } else if (obj->IsCode()) {
+      // How much optimized code do we have?
+      codeCount++;
+      Code* code = Code::cast(obj);
+      if (code->is_optimized_code()) {
+        optimizedCodeCount++;
+        optimizedCodeBytes += code->Size();
+      }
+    }
+  }
+  PrintF("Vector count: %ld\n", vectorCount);
+  PrintF("Vector total bytes: %ld\n", vectorBytes);
+  PrintF("Vector 'deep' total bytes: %ld\n", vectorDeepBytes);
+  PrintF("Code count: %ld\n", codeCount);
+  PrintF("Optimized code count: %ld\n", optimizedCodeCount);
+  PrintF("Optimized code total bytes: %ld\n", optimizedCodeBytes);
+  return isolate->heap()->undefined_value();
+}
 
 RUNTIME_FUNCTION(Runtime_DebugPrint) {
   SealHandleScope shs(isolate);
