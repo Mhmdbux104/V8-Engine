@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df3fa19e_76e6ad3b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:21:14Z",
+      "side": 1,
+      "message": "I generally agree but now we have this \"maybe preparser doesn\u0027t track variable references\" complication in place, so it might not be feasible. But worth looking into. Afaics that would also resolve your other comment.",
+      "parentUuid": "4374dda9_a95c092f",
+      "revId": "f6827c39b32d8e90b38421daeb2cbe74ebd61efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0f7093d_eb006cf5",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 1
