@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a8dd671_61194ecf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-07T10:06:45Z",
+      "side": 1,
+      "message": "Probably a merge error: Please keep the UNREACHABLE.",
+      "revId": "311bec47e9fd4f2e9cc3c6a3a43a930498818a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8fc884_49083510",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-07T10:06:45Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "311bec47e9fd4f2e9cc3c6a3a43a930498818a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
