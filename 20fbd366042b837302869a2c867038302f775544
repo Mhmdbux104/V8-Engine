@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "2bf766a8_2e41b544",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-07T12:45:38Z",
+      "side": 1,
+      "message": "typo ;)",
+      "range": {
+        "startLine": 1375,
+        "startChar": 20,
+        "endLine": 1375,
+        "endChar": 35
+      },
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff2cf306_0d031bca",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-07T12:45:38Z",
+      "side": 1,
+      "message": "The style guide recommends against \"else after return\":\nhttps://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#code-formatting",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eae9f0c_c1e54a51",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 2
