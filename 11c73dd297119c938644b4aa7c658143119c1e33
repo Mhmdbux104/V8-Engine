@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb550cc8_e49549c5",
+        "filename": "src/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "Nit: return (name_-\u003eIsPrivateField() ? ... : ...);\nAlso below.",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0911ce2_c7295a94",
+        "filename": "src/lookup.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "It\u0027s suspicious that this returns true when state_ is NOT_FOUND.",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7171afad_797abff0",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "I\u0027m confused, why will the initial creation always fail?",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243adbef_4c4987eb",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "I\u0027d prefer AddPrivateField or CreatePrivateField.",
+      "range": {
+        "startLine": 2123,
+        "startChar": 37,
+        "endLine": 2123,
+        "endChar": 52
+      },
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c26312_5a7e5e72",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "This is duplicated.",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ebc973_daa29fd7",
+        "filename": "src/objects/name.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 168,
+        "startChar": 35,
+        "endLine": 168,
+        "endChar": 36
+      },
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1d32b3_f3343758",
+        "filename": "src/objects/name.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "Please add a CHECK to Symbol::SymbolVerify() asserting that is_private_field implies is_private.",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b87f0b6_5167b84a",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "This can\u0027t happen, right? You can use the PropertyOrElement variant that doesn\u0027t take the success argument.",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0488de_17877839",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-07T11:42:16Z",
+      "side": 1,
+      "message": "Do we understand if this can throw at all?",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
