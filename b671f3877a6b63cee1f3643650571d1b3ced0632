@@ -22,6 +22,30 @@
       "revId": "b671f3877a6b63cee1f3643650571d1b3ced0632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8e49e9_6860b239",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T13:55:36Z",
+      "side": 1,
+      "message": "Right, sorry bout the noisy diff. I edited the commit message. \n\nThe major change here is that INCBIN_RODATA and INCBIN_TEXT macros have been removed along with the two associated tests. Otherwise, I just move things around to be closer to their uses.",
+      "parentUuid": "4e81f399_fd34d81f",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 69
+      },
+      "revId": "b671f3877a6b63cee1f3643650571d1b3ced0632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
