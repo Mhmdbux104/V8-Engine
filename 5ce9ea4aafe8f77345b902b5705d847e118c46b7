@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cae3264_c1b08203",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-07T07:08:31Z",
+      "side": 1,
+      "message": "Nit: Are not you writing at index 3 + i twice? First in the loop above and then here. Perhaps the loop could be something like\n\nfor (; count_written \u003c i; ++count_written) { ... }\n\nOr if you into the brevity thing, then \n\nwhile (count_written \u003c i) { \n  value_inputs[3 + count_written++] \u003d jsgraph()-\u003eOptimizedOutConstant(); \n}\nvalue_inputs[3 + count_written++] \u003d \n  environment()-\u003eLookupRegister(interpreter::Register(i));",
+      "range": {
+        "startLine": 2775,
+        "startChar": 6,
+        "endLine": 2775,
+        "endChar": 25
+      },
+      "revId": "5ce9ea4aafe8f77345b902b5705d847e118c46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c020ac6_0bb6bee3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-07T07:08:31Z",
+      "side": 1,
+      "message": "Should not count_written already have the right value because of the loop above?\n\nIf you agree, how about DCHECK_EQ(count_written, i + 1).",
+      "range": {
+        "startLine": 2777,
+        "startChar": 5,
+        "endLine": 2777,
+        "endChar": 27
+      },
+      "revId": "5ce9ea4aafe8f77345b902b5705d847e118c46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
