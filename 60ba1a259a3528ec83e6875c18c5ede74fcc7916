@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a08cf0a_c1c7ede0",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T12:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7437070e_8c5ce654",
+      "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a298e4bf_d3618bc7",
         "filename": "src/debug/debug.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "eff13618_feca79bb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T12:28:39Z",
+      "side": 1,
+      "message": "That\u0027s not true for builtins we still implement in JS.",
+      "parentUuid": "a298e4bf_d3618bc7",
+      "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5d10a8e_7abb34f8",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-02-07T09:58:58Z",
       "side": 1,
       "message": "I suppose debug_hook_active always implies debug_is_active?",
+      "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "235a8cfe_fe03ffe2",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T12:28:39Z",
+      "side": 1,
+      "message": "Yes. I\u0027ll add a DCHECK for this.",
+      "parentUuid": "d5d10a8e_7abb34f8",
       "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
