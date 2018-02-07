@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cf99d58_43a5f39f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-07T17:08:04Z",
+      "side": 1,
+      "message": "unused, please delete.",
+      "range": {
+        "startLine": 1816,
+        "startChar": 2,
+        "endLine": 1816,
+        "endChar": 48
+      },
+      "revId": "80d1a0d6404506dea93dc328a912c4a73ace78b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44de3332_2d88c7cf",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-07T17:08:04Z",
+      "side": 1,
+      "message": "What is \"this case\"?",
+      "range": {
+        "startLine": 2077,
+        "startChar": 59,
+        "endLine": 2077,
+        "endChar": 67
+      },
+      "revId": "80d1a0d6404506dea93dc328a912c4a73ace78b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
