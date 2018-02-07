@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "0eac99ee_73223f70",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbb6bfa3_b4be2619",
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2482b676_a8fed87d",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bf766a8_2e41b544",
+      "range": {
+        "startLine": 1375,
+        "startChar": 20,
+        "endLine": 1375,
+        "endChar": 35
+      },
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2cf306_0d031bca",
         "filename": "src/debug/debug.cc",
         "patchSetId": 2
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "2f9c6264_1d8e2858",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T17:09:35Z",
+      "side": 1,
+      "message": "No strong opinion here. I\u0027m removing the else block.",
+      "parentUuid": "1c127635_ac4d939d",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eae9f0c_c1e54a51",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 2
@@ -103,6 +169,24 @@
       "revId": "20fbd366042b837302869a2c867038302f775544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcab3a6a_aae83968",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-07T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eae9f0c_c1e54a51",
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
