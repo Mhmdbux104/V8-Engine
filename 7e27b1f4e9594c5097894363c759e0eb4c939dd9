@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4119bf30_73f79dd0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "993bc1f6_22109a40",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 39
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c09bbeb9_82fbb67c",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 32
@@ -177,6 +201,30 @@
       "writtenOn": "2018-01-31T13:33:48Z",
       "side": 1,
       "message": "heap_obj is tagged. I think we want heap_obj-\u003eaddress().",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 73
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab81e7a4_6acfb4c9",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t see why that would be correct and this version would be wrong. map_word.ToForwardingAddress() is tagged too.\n\nThe distance between the slot and the tagged address in the old object is\nslot_in.second - slot_in.first, and then we just add that to the new tagged address, map_word.ToForwardingAddress.\n\nAlso the test I wrote for this starts to fail if I do that change :)",
+      "parentUuid": "c09bbeb9_82fbb67c",
       "range": {
         "startLine": 651,
         "startChar": 32,
@@ -232,6 +280,30 @@
       "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77982f5e_f16f7c4a",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "According to the measurements, the number of weak references to track will increase by 30%.\n\nAs discussed offline, leaving this as is, in the first version.",
+      "parentUuid": "49e0fb09_d1d7cb87",
+      "range": {
+        "startLine": 497,
+        "startChar": 2,
+        "endLine": 497,
+        "endChar": 69
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

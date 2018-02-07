@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d0d4c51_30fa4ef7",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d45c25_2e472143",
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "299e9660_56d4a617",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 39
@@ -39,6 +57,30 @@
       "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068c837f_911bcb5b",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299e9660_56d4a617",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "cbf67d87_c935da74",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "Figured out w/ ulan@ that this doesn\u0027t happen (in the current state), so added a comment + kept the UNREACHABLE():\n\n      // This should never happen, because we don\u0027t use snapshotting for objects\n      // which contain weak references.\n      UNREACHABLE();",
+      "parentUuid": "c85b634c_1c8f5b50",
+      "range": {
+        "startLine": 374,
+        "startChar": 9,
+        "endLine": 374,
+        "endChar": 14
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "113f2baf_6673f2e3",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 39
@@ -76,6 +142,30 @@
       "writtenOn": "2018-02-02T15:46:01Z",
       "side": 1,
       "message": "Not sure that is the right direction to case. I would actually assume that calling the Object* version means that we are sure there is no weakness involved, so the upcast is not needed.",
+      "range": {
+        "startLine": 413,
+        "startChar": 37,
+        "endLine": 413,
+        "endChar": 48
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972bdbcb_3ddc9cf3",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "This is semantically correct, as in, it\u0027s OK to lose the information that there\u0027s no weakness involved, and pretend there might be.\n\nWould you prefer a separate implementation (which doesn\u0027t check for weakness) for the Object* case?\n\nIn any case, I added a DCHECK here to assert there\u0027s no weakness, since, indeed, as you pointed out, this version should only be called when there\u0027s no weakness.",
+      "parentUuid": "113f2baf_6673f2e3",
       "range": {
         "startLine": 413,
         "startChar": 37,
@@ -108,6 +198,30 @@
       "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b44890_2be1b4ab",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 6647,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-07T09:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d928218_00ccbc5d",
+      "range": {
+        "startLine": 6647,
+        "startChar": 5,
+        "endLine": 6647,
+        "endChar": 10
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
