@@ -119,6 +119,12 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                                                TNode<JSTypedArray> dest,
                                                TNode<IntPtrT> source_length,
                                                TNode<IntPtrT> offset);
+
+  typedef std::unordered_map<ElementsKind, std::function<void(void)>>
+      TypedArraySwitchCaseMap;
+
+  void DispatchTypedArrayByElementsKind(TNode<Word32T> elements_kind,
+                                        TypedArraySwitchCaseMap functions);
 };
 
 TNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
@@ -920,45 +926,15 @@ TNode<IntPtrT> TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
   TVARIABLE(IntPtrT, element_size);
   Label next(this), if_unknown_type(this, Label::kDeferred);
 
-  size_t const kTypedElementsKindCount = LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND -
-                                         FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND +
-                                         1;
+  TypedArraySwitchCaseMap functions = {
+#define TYPED_ARRAY_SWITCH_CASE(Type, type, TYPE, ctype, size) \
+  {TYPE##_ELEMENTS, [&] { element_size = IntPtrConstant(size); }},
 
-  int32_t elements_kinds[kTypedElementsKindCount] = {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) TYPE##_ELEMENTS,
-      TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
+      TYPED_ARRAYS(TYPED_ARRAY_SWITCH_CASE)
+#undef TYPED_ARRAY_SWITCH_CASE
   };
+  DispatchTypedArrayByElementsKind(elements_kind, functions);
 
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) \
-  Label if_##type##array(this);
-  TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
-
-  Label* elements_kind_labels[kTypedElementsKindCount] = {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) &if_##type##array,
-      TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
-  };
-
-  Switch(elements_kind, &if_unknown_type, elements_kinds, elements_kind_labels,
-         kTypedElementsKindCount);
-
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) \
-  BIND(&if_##type##array);                              \
-  {                                                     \
-    element_size = IntPtrConstant(size);                \
-    Goto(&next);                                        \
-  }
-  TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
-
-  BIND(&if_unknown_type);
-  {
-    element_size = IntPtrConstant(0);
-    Goto(&next);
-  }
-  BIND(&next);
   return element_size;
 }
 
@@ -967,46 +943,16 @@ TNode<Object> TypedArrayBuiltinsAssembler::GetDefaultConstructor(
   TVARIABLE(IntPtrT, context_slot);
   TNode<Word32T> elements_kind = LoadElementsKind(exemplar);
 
-  Label next(this), constructor_found(this),
-      if_unknown_type(this, Label::kDeferred);
-
-  size_t const kTypedElementsKindCount = LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND -
-                                         FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND +
-                                         1;
-
-  int32_t elements_kinds[kTypedElementsKindCount] = {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) TYPE##_ELEMENTS,
-      TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
-  };
-
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) \
-  Label if_##type##array(this);
-  TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
-
-  Label* elements_kind_labels[kTypedElementsKindCount] = {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) &if_##type##array,
-      TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
-  };
-
-  Switch(elements_kind, &if_unknown_type, elements_kinds, elements_kind_labels,
-         kTypedElementsKindCount);
-
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)             \
-  BIND(&if_##type##array);                                          \
-  {                                                                 \
+  TypedArraySwitchCaseMap functions;
+#define TYPED_ARRAY_SWITCH_CASE(Type, type, TYPE, ctype, size)      \
+  functions[TYPE##_ELEMENTS] = [&] {                                \
     context_slot = IntPtrConstant(Context::TYPE##_ARRAY_FUN_INDEX); \
-    Goto(&next);                                                    \
-  }
-  TYPED_ARRAYS(TYPED_ARRAY_CASE)
-#undef TYPED_ARRAY_CASE
+  };
 
-  BIND(&if_unknown_type);
-  Unreachable();
+  TYPED_ARRAYS(TYPED_ARRAY_SWITCH_CASE)
+#undef TYPED_ARRAY_SWITCH_CASE
+  DispatchTypedArrayByElementsKind(elements_kind, functions);
 
-  BIND(&next);
   return LoadContextElement(LoadNativeContext(context), context_slot);
 }
 
@@ -1269,6 +1215,47 @@ void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsToTypedArray(
                  MachineType::AnyTagged(), MachineType::UintPtr(),
                  MachineType::UintPtr(), f, source, dest, source_length,
                  offset);
+}
+
+void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
+    TNode<Word32T> elements_kind, TypedArraySwitchCaseMap functions) {
+  Label next(this), if_unknown_type(this, Label::kDeferred);
+
+  int32_t elements_kinds[] = {
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) TYPE##_ELEMENTS,
+      TYPED_ARRAYS(TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+  };
+
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) \
+  Label if_##type##array(this);
+  TYPED_ARRAYS(TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+
+  Label* elements_kind_labels[] = {
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) &if_##type##array,
+      TYPED_ARRAYS(TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+  };
+  STATIC_ASSERT(arraysize(elements_kinds) == arraysize(elements_kind_labels));
+
+  Switch(elements_kind, &if_unknown_type, elements_kinds, elements_kind_labels,
+         arraysize(elements_kinds));
+
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)       \
+  DCHECK(functions.find(TYPE##_ELEMENTS) != functions.end()); \
+  BIND(&if_##type##array);                                    \
+  {                                                           \
+    functions[TYPE##_ELEMENTS]();                             \
+    Goto(&next);                                              \
+  }
+  TYPED_ARRAYS(TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+
+  BIND(&if_unknown_type);
+  Unreachable();
+
+  BIND(&next);
 }
 
 // ES #sec-get-%typedarray%.prototype.set
