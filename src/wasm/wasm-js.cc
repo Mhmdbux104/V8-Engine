@@ -20,6 +20,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-serialization.h"
 
 using v8::internal::wasm::ErrorThrower;
 
@@ -252,25 +253,38 @@ void WebAssemblyModule(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (thrower.error()) {
     return;
   }
-  i::MaybeHandle<i::Object> module_obj;
+  i::MaybeHandle<i::WasmModuleObject> maybe_module_obj;
   if (is_shared) {
     // Make a copy of the wire bytes to avoid concurrent modification.
     std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
     memcpy(copy.get(), bytes.start(), bytes.length());
     i::wasm::ModuleWireBytes bytes_copy(copy.get(),
                                         copy.get() + bytes.length());
-    module_obj =
+    maybe_module_obj =
         i_isolate->wasm_engine()->SyncCompile(i_isolate, &thrower, bytes_copy);
   } else {
     // The wire bytes are not shared, OK to use them directly.
-    module_obj =
+    maybe_module_obj =
         i_isolate->wasm_engine()->SyncCompile(i_isolate, &thrower, bytes);
   }
 
-  if (module_obj.is_null()) return;
+  i::Handle<i::WasmModuleObject> module_obj;
+  if (!maybe_module_obj.ToHandle(&module_obj)) return;
+
+  if (i::FLAG_wasm_stress_serialization) {
+    i::Handle<i::WasmCompiledModule> compiled_module(
+        module_obj->compiled_module());
+    auto serialized =
+        i::wasm::SerializeNativeModule(i_isolate, compiled_module);
+    i::Vector<const i::byte> serialized_module(serialized.first.get(),
+                                               serialized.second);
+    CHECK(!i::wasm::DeserializeNativeModule(i_isolate, serialized_module,
+                                            bytes.module_bytes())
+               .is_null());
+  }
 
   v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
-  return_value.Set(Utils::ToLocal(module_obj.ToHandleChecked()));
+  return_value.Set(Utils::ToLocal(i::Handle<i::Object>::cast(module_obj)));
 }
 
 // WebAssembly.Module.imports(module) -> Array<Import>

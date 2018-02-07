@@ -518,6 +518,9 @@ DEFINE_BOOL(wasm_jit_to_native, true,
 DEFINE_IMPLICATION(future, wasm_jit_to_native)
 DEFINE_BOOL(wasm_trace_serialization, false,
             "trace serialization/deserialization")
+// TODO(mstarzinger): Switch to false before landing!
+DEFINE_BOOL(wasm_stress_serialization, true,
+            "stress (de)serialization, round-trip after module compilation")
 DEFINE_BOOL(wasm_async_compilation, true,
             "enable actual asynchronous compilation for WebAssembly.compile")
 DEFINE_BOOL(wasm_stream_compilation, true,
