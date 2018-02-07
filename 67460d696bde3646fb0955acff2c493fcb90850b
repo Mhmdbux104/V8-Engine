@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd935224_0f76f397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-07T16:13:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e99f50_ec5773e3",
+      "revId": "67460d696bde3646fb0955acff2c493fcb90850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17e089b_08365216",
         "filename": "src/builtins/builtins-date-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "67460d696bde3646fb0955acff2c493fcb90850b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed424ce_7306dd70",
+        "filename": "src/builtins/builtins-date-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-07T16:13:29Z",
+      "side": 1,
+      "message": "We need to wrap it because we pass another argument here after it, so we are using\n\n    CodeStubAssembler::ThrowTypeError(Node* context,\n                                       MessageTemplate::Template message,\n                                       Node* arg0, Node* arg1, Node* arg2)\n\nWhich means all the args after the message template need to be Node*s",
+      "parentUuid": "d17e089b_08365216",
+      "revId": "67460d696bde3646fb0955acff2c493fcb90850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
