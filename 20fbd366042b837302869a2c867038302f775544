@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "1c127635_ac4d939d",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T12:50:38Z",
+      "side": 1,
+      "message": "My 2c: In this case I think it clarifies that these are 2 distinct cases, which wouldn\u0027t be as clear with\n\n  if (cond) return\n  // second block in same scope.",
+      "parentUuid": "ff2cf306_0d031bca",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eae9f0c_c1e54a51",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 2
