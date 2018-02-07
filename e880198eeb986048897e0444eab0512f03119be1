@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37cf3d56_0fabfa7d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-07T16:20:00Z",
+      "side": 1,
+      "message": "Could you add comments that the cache can only store 32 bit values, and therefore also 64 constants only as long as they are not bigger than uint32_max?",
+      "revId": "e880198eeb986048897e0444eab0512f03119be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de62f2b1_f036a774",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-07T16:20:00Z",
+      "side": 1,
+      "message": "Please add a comment here to say why you don\u0027t use movq.",
+      "revId": "e880198eeb986048897e0444eab0512f03119be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
