@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "5a7307a6_7508122c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "You\u0027ve convinced me:)",
+      "parentUuid": "725a482b_511cfe9c",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
@@ -660,6 +678,24 @@
       "side": 1,
       "message": "items is now the original object.\narray_like is now ToObject(object)\n\nSo this code now works on the original object.",
       "parentUuid": "363bc2e2_c0277255",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5655b75f_be58ab99",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "Just a comment on a previous comment:\n\nd8\u003e String \u003d function(a) { print(\"foo\"); }\nd8\u003e %_ToObject(\"sdf\")\nfoo\n{0: \"s\", 1: \"d\", 2: \"f\", length: 3}\n\nToObject isn\u0027t actually observable. The String constructor is being called by d8, when it displays the result, not when ToObject is called. However I\u0027ve still made the change you suggested.",
+      "parentUuid": "2e827973_06a1796b",
       "revId": "e1874dec510accd03528b3963504d665372f43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

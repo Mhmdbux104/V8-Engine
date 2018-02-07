@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0b1c5bc1_f2907e31",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "This is a simplification of\n\nif (length \u003c JSArray::kInitialMaxFastElementArray \u0026\u0026 length \u003c Smi::kMaxValue)\n\nbut the second part is redundant by transitivity as kMaxValue is much larger.\n\nYes it is guaranteed to be non-negative due to the use of ToLength. I\u0027ve added the CSA_ASSERT.",
+      "parentUuid": "6321e822_5ff46156",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e2c72e6_f679376b",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 15
@@ -50,6 +68,24 @@
       "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bad9abd_397bbb91",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "I\u0027ve added a new macro CSA_ASSERT_BRANCH that wraps a lambda taking two Labels, ok and not_ok.",
+      "parentUuid": "7e2c72e6_f679376b",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "9ec16d30_fc9f5854",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6388633_98a28471",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9766b6e0_8860bb3b",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 15
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "2615de3a_807b15c6",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9766b6e0_8860bb3b",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ac74de9_680ceb56",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 15
@@ -101,6 +173,24 @@
       "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8162e5_f166f840",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T16:41:08Z",
+      "side": 1,
+      "message": "We can now I\u0027ve created CSA_ASSERT_BRANCH...\n\nAlso I added this because of your comment here: https://chromium-review.googlesource.com/c/v8/v8/+/887066/10/src/builtins/builtins-array-gen.cc#2100\n\nI guess this CL has been going round for a while.",
+      "parentUuid": "4ac74de9_680ceb56",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
