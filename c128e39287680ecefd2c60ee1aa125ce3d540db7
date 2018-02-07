@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "33aff64d_057d9320",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T08:24:33Z",
+      "side": 1,
+      "message": "For this two functions (GetTypedArrayElementSize and GetDefaultConstructor), it\u0027s fine to pass only \"size\" and \"Context::TYPE##_ARRAY_FUN_INDEX\" as arguments to the lambda function. But, for https://crrev.com/c/897227, we also need to pass TYPE##_ELEMENTS. so, I mean it cannot be generalized. If we\u0027re sure that we have only this three functions to use typed array switch statement, then it\u0027s definitely better to use your suggestion. But, I\u0027m not sure now.",
+      "parentUuid": "715d55bd_71c5bf49",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b77d925_a305503a",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "dbbb5d73_49641db4",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T08:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b77d925_a305503a",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cb8faa8_6c3dc28f",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 2
@@ -67,6 +103,24 @@
       "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c60463_5a6a8ebc",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T08:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb8faa8_6c3dc28f",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
