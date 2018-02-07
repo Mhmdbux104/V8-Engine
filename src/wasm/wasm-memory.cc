@@ -15,6 +15,7 @@ namespace wasm {
 WasmAllocationTracker::~WasmAllocationTracker() {
   // All reserved address space should be released before the allocation tracker
   // is destroyed.
+  DCHECK_EQ(reserved_address_space_, 0u);
   DCHECK_EQ(allocated_address_space_, 0u);
 }
 
@@ -25,19 +26,68 @@ bool WasmAllocationTracker::ReserveAddressSpace(size_t num_bytes) {
 #if V8_TARGET_ARCH_64_BIT
   static constexpr size_t kAddressSpaceLimit = 0x10000000000L;  // 1 TiB
 
-  size_t const old_count = allocated_address_space_.fetch_add(num_bytes);
+  size_t const old_count = reserved_address_space_.fetch_add(num_bytes);
   DCHECK_GE(old_count + num_bytes, old_count);
   if (old_count + num_bytes <= kAddressSpaceLimit) {
     return true;
   }
-  allocated_address_space_ -= num_bytes;
+  reserved_address_space_ -= num_bytes;
 #endif
   return false;
 }
 
-void WasmAllocationTracker::ReleaseAddressSpace(size_t num_bytes) {
-  DCHECK_LE(num_bytes, allocated_address_space_);
-  allocated_address_space_ -= num_bytes;
+void WasmAllocationTracker::ReleaseReservation(size_t num_bytes) {
+  size_t const old_reserved = reserved_address_space_.fetch_sub(num_bytes);
+  DCHECK_LE(num_bytes, old_reserved);
+  DCHECK_GE(old_reserved - num_bytes, allocated_address_space_);
+}
+
+void WasmAllocationTracker::RegisterAllocation(void* allocation_base,
+                                               size_t allocation_length,
+                                               void* buffer_start,
+                                               size_t buffer_length) {
+  // Make sure the caller has reserved the address space before registering the
+  // allocation.
+  DCHECK_LE(allocated_address_space_ + allocation_length,
+            reserved_address_space_);
+
+  allocated_address_space_ += allocation_length;
+
+  allocations_.emplace(buffer_start,
+                       AllocationData{allocation_base, allocation_length,
+                                      buffer_start, buffer_length});
+}
+
+WasmAllocationTracker::AllocationData WasmAllocationTracker::ReleaseAllocation(
+    const void* buffer_start) {
+  auto find_result = allocations_.find(buffer_start);
+  CHECK_NE(find_result, allocations_.end());
+
+  if (find_result != allocations_.end()) {
+    size_t num_bytes = find_result->second.allocation_length;
+    DCHECK_LE(num_bytes, reserved_address_space_);
+    DCHECK_LE(num_bytes, allocated_address_space_);
+    reserved_address_space_ -= num_bytes;
+    allocated_address_space_ -= num_bytes;
+
+    AllocationData allocation_data = find_result->second;
+    allocations_.erase(find_result);
+    return allocation_data;
+  }
+  UNREACHABLE();
+}
+
+bool WasmAllocationTracker::IsWasmBuffer(const void* buffer_start) const {
+  return allocations_.find(buffer_start) != allocations_.end();
+}
+
+const WasmAllocationTracker::AllocationData*
+WasmAllocationTracker::FindAllocationData(const void* buffer_start) const {
+  const auto& result = allocations_.find(buffer_start);
+  if (result != allocations_.end()) {
+    return &result->second;
+  }
+  return nullptr;
 }
 
 void* TryAllocateBackingStore(Isolate* isolate, size_t size,
@@ -71,7 +121,7 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
     *allocation_base =
         isolate->array_buffer_allocator()->Reserve(*allocation_length);
     if (*allocation_base == nullptr) {
-      allocation_tracker->ReleaseAddressSpace(*allocation_length);
+      allocation_tracker->ReleaseReservation(*allocation_length);
       return nullptr;
     }
 
@@ -83,6 +133,9 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     reinterpret_cast<v8::Isolate*>(isolate)
         ->AdjustAmountOfExternalAllocatedMemory(size);
+
+    allocation_tracker->RegisterAllocation(*allocation_base, *allocation_length,
+                                           memory, size);
 
     return memory;
   } else {
@@ -109,12 +162,10 @@ Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* allocation_base,
       isolate->factory()->NewJSArrayBuffer(shared, TENURED);
   DCHECK_GE(kMaxInt, size);
   if (shared == SharedFlag::kShared) DCHECK(FLAG_experimental_wasm_threads);
-  JSArrayBuffer::Setup(buffer, isolate, is_external, allocation_base,
-                       allocation_length, backing_store, static_cast<int>(size),
-                       shared);
+  JSArrayBuffer::Setup(buffer, isolate, is_external, backing_store,
+                       static_cast<int>(size), shared);
   buffer->set_is_neuterable(false);
   buffer->set_is_growable(true);
-  buffer->set_has_guard_region(enable_guard_regions);
   return buffer;
 }
 
