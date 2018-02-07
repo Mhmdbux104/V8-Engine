@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e81f399_fd34d81f",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T13:50:18Z",
+      "side": 1,
+      "message": "It\u0027s hard to see from the diff, but I think this section is just the same as .incbin section from the original minus the INCBIN_* macros.\n\nCouldn\u0027t you just leave this in the same part of the file to make the diff more readable? Then it would become much clearer that you\u0027re just removing something rather significantly modifying it.\n\nI appreciate that then this bit would then be separated from the place it was used, so alternatively you could change the description to highlight that this is really just a deletion combined with a move.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 69
+      },
+      "revId": "b671f3877a6b63cee1f3643650571d1b3ced0632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
