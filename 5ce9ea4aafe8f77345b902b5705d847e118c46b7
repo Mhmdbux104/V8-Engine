@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbd271ea_3c3d5ebf",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-02-07T17:34:51Z",
+      "side": 1,
+      "message": "Oops, yes, that double write was left over from a previous approach. I like your brief approach, feels more consistent, done.",
+      "parentUuid": "9cae3264_c1b08203",
+      "range": {
+        "startLine": 2775,
+        "startChar": 6,
+        "endLine": 2775,
+        "endChar": 25
+      },
+      "revId": "5ce9ea4aafe8f77345b902b5705d847e118c46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c020ac6_0bb6bee3",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5ce9ea4aafe8f77345b902b5705d847e118c46b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287067de_23d9d908",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-02-07T17:34:51Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "4c020ac6_0bb6bee3",
+      "range": {
+        "startLine": 2777,
+        "startChar": 5,
+        "endLine": 2777,
+        "endChar": 27
+      },
+      "revId": "5ce9ea4aafe8f77345b902b5705d847e118c46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
