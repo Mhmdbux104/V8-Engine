@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a314564_ac42dab6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-07T01:35:44Z",
+      "side": 1,
+      "message": "Why does this only throw in the !it.IsFound() case? Why does it patch the IC (\"UpdateCaches(\u0026it)\" above) before throwing?",
+      "range": {
+        "startLine": 469,
+        "startChar": 6,
+        "endLine": 469,
+        "endChar": 38
+      },
+      "revId": "f9faa9b1d16d21c86f2650145ccae7fb7a146676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca39fca_86f2482b",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-07T01:35:44Z",
+      "side": 1,
+      "message": "You probably meant to deref this pointer. However, AFAICT, no callers pass it, so it\u0027s always nullptr.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "f9faa9b1d16d21c86f2650145ccae7fb7a146676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
