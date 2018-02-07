@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbb6bfa3_b4be2619",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T12:41:42Z",
+      "side": 1,
+      "message": "Nit: active",
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eae9f0c_c1e54a51",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T12:41:42Z",
+      "side": 1,
+      "message": "Maybe worth adding a brief comment in the header that ecx is clobbered.",
+      "revId": "20fbd366042b837302869a2c867038302f775544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
