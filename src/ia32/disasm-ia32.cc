@@ -2560,7 +2560,13 @@ Disassembler::~Disassembler() {}
 
 int Disassembler::InstructionDecode(v8::internal::Vector<char> buffer,
                                     byte* instruction) {
-  DisassemblerIA32 d(converter_, false /*do not crash if unimplemented*/);
+  DisassemblerIA32 d(converter_, true /*do not crash if unimplemented*/);
+  return d.InstructionDecode(buffer, instruction);
+}
+
+int Disassembler::InstructionDecodeForTesting(v8::internal::Vector<char> buffer,
+                                              byte* instruction) {
+  DisassemblerIA32 d(converter_, false /*crash if unimplemented*/);
   return d.InstructionDecode(buffer, instruction);
 }
 
