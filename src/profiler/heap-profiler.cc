@@ -19,25 +19,20 @@ HeapProfiler::HeapProfiler(Heap* heap)
       names_(new StringsStorage(heap)),
       is_tracking_object_moves_(false) {}
 
-static void DeleteHeapSnapshot(HeapSnapshot* snapshot_ptr) {
-  delete snapshot_ptr;
-}
-
-
-HeapProfiler::~HeapProfiler() {
-  std::for_each(snapshots_.begin(), snapshots_.end(), &DeleteHeapSnapshot);
-}
-
+HeapProfiler::~HeapProfiler() = default;
 
 void HeapProfiler::DeleteAllSnapshots() {
-  std::for_each(snapshots_.begin(), snapshots_.end(), &DeleteHeapSnapshot);
   snapshots_.clear();
   names_.reset(new StringsStorage(heap()));
 }
 
 
 void HeapProfiler::RemoveSnapshot(HeapSnapshot* snapshot) {
-  snapshots_.erase(std::find(snapshots_.begin(), snapshots_.end(), snapshot));
+  snapshots_.erase(
+      std::find_if(snapshots_.begin(), snapshots_.end(),
+                   [&](const std::unique_ptr<HeapSnapshot>& entry) {
+                     return entry.get() == snapshot;
+                   }));
 }
 
 
@@ -89,14 +84,13 @@ void HeapProfiler::BuildEmbedderGraph(Isolate* isolate,
 HeapSnapshot* HeapProfiler::TakeSnapshot(
     v8::ActivityControl* control,
     v8::HeapProfiler::ObjectNameResolver* resolver) {
-  HeapSnapshot* result = new HeapSnapshot(this);
+  std::unique_ptr<HeapSnapshot> result(new HeapSnapshot(this));
   {
-    HeapSnapshotGenerator generator(result, control, resolver, heap());
+    HeapSnapshotGenerator generator(result.get(), control, resolver, heap());
     if (!generator.GenerateSnapshot()) {
-      delete result;
-      result = nullptr;
+      result.reset(nullptr);
     } else {
-      snapshots_.push_back(result);
+      snapshots_.push_back(std::move(result));
     }
   }
   ids_->RemoveDeadEntries();
@@ -105,7 +99,7 @@ HeapSnapshot* HeapProfiler::TakeSnapshot(
   heap()->isolate()->debug()->feature_tracker()->Track(
       DebugFeatureTracker::kHeapSnapshot);
 
-  return result;
+  return result.get();
 }
 
 bool HeapProfiler::StartSamplingHeapProfiler(
@@ -164,7 +158,7 @@ int HeapProfiler::GetSnapshotsCount() {
 }
 
 HeapSnapshot* HeapProfiler::GetSnapshot(int index) {
-  return snapshots_.at(index);
+  return snapshots_.at(index).get();
 }
 
 SnapshotObjectId HeapProfiler::GetSnapshotObjectId(Handle<Object> obj) {
