@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd6da0e6_3a9084e4",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T07:58:26Z",
+      "side": 1,
+      "message": "Could this take a `const std::function\u003cvoid(ElementsKind, int)\u003e\u0026` instead?",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "715d55bd_71c5bf49",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T07:58:26Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the macro list here, we could just pass the needed elements kinds to the function as an argument:\n\n DispatchTypedArrayByElementsKind(elements_kind, [\u003d] (ElementsKind kind, int typed_array_function_index) {\n   // ...\n });",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b77d925_a305503a",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T07:58:26Z",
+      "side": 1,
+      "message": "Nit: We probably don\u0027t need to calculate this explicitly. Array sizes can be implicit below and we can then pass `arraysize(elements_kinds)` to Switch.",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb8faa8_6c3dc28f",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T07:58:26Z",
+      "side": 1,
+      "message": "STATIC_ASSERT(arraysize(elements_kinds) \u003d\u003d arraysize(elements_kind_labels))",
+      "revId": "c128e39287680ecefd2c60ee1aa125ce3d540db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
