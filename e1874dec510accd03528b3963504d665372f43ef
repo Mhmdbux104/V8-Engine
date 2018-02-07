@@ -630,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "2e827973_06a1796b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-07T10:58:51Z",
+      "side": 1,
+      "message": "items is now the original object.\narray_like is now ToObject(object)\n\nSo this code now works on the original object.",
+      "parentUuid": "363bc2e2_c0277255",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fede0f0_b6cd2085",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10
