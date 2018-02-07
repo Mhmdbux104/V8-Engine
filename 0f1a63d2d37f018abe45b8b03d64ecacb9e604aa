@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c53dd9fb_19cdf00e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870d15de_d48763dd",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6202eeab_a17984cd",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "68ec9287_38b0bbaa",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6202eeab_a17984cd",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a126a6_b7ebbd07",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a828460_017538fc",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a126a6_b7ebbd07",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "f3a51343_ea7f3455",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "I also prefer function rather than macros, but I don\u0027t have a good idea. we may need to pass a elements_kind - function mapping argument. I expect following scenario:\n\nstd::unordered_map\u003cElementsKind, function\u003e map \u003d {\n#define V(Type, type, TYPE, ctype, size) \\\n    { TYPE##_ELEMENTS, \\\n    [\u003d] { /* CSA code */ }};\n  TYPED_ARRAYS(V);\n#undef V\n};\nDispatchTypedArrayByElementsKind(map);\n\nbut I\u0027m not sure if this is a better approach. it seems similar with current approach.",
+      "parentUuid": "2b4bab78_af25a6c7",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66603c5b_c73b3dc9",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 8
@@ -102,6 +174,24 @@
       "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e22287d_21158966",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66603c5b_c73b3dc9",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "84d3b014_e19fa7ac",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "Done. now it\u0027s 3232 bytes. reduced about 1800 bytes.",
+      "parentUuid": "a6be46ae_79604c7b",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca8176cd_5278bd25",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 8
@@ -136,6 +244,24 @@
       "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1043cff7_8332de87",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-07T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca8176cd_5278bd25",
+      "revId": "0f1a63d2d37f018abe45b8b03d64ecacb9e604aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
