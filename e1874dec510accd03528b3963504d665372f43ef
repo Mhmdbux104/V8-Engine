@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "725a482b_511cfe9c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "My point is just that I\u0027m not sure all this complexity of a custom ArrayPopulatorAssembler, and then switches for length_type and an optional length arguments is really worth it.\n\nThere\u0027s very little code that\u0027s actually reused, but in return it becomes messy to read due to all the `if lengthType` and `if length` branches.\n\nThe Smi/Number distinction doesn\u0027t seem that important to me since we only save two Smi checks (\u003d very cheap).\n\nSee https://paste.googleplex.com/5100663457447936 for what it would look like if we just had two simple methods:\n\n  ConstructArrayLike(TNode\u003cContext\u003e context, TNode\u003cObject\u003e receiver)\n  ConstructArrayLike(TNode\u003cContext\u003e context, TNode\u003cObject\u003e receiver,\n                     TNode\u003cNumber\u003e length)\n\nMaybe it\u0027s just me, but I find straight-line code like this much easier to understand. The array allocation could be made less noisy with a small helper that calls CSA::AllocateJSArray.\n\nAnyways, I don\u0027t want to block your CL over this. Feel free to land as-is if you\u0027re not convinced.",
+      "parentUuid": "b923727e_b58b9047",
+      "revId": "e1874dec510accd03528b3963504d665372f43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc053537_0e19f4ad",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 10

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56cf7787_909e6e86",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "We could assert NumberIsNormalized to ensure it\u0027s a Smi if in range.",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6321e822_5ff46156",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "Why? Due to this address range being in kernel address space? Does that work for 32 and 64-bit arches and all OS\u0027s? AFAICT with kSmiLength length is guaranteed to be a non-negative smi, maybe we could just assert that.",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2c72e6_f679376b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "Please also assert length \u003e\u003d 0 here.",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6388633_98a28471",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "Please add a `TNode\u003cSmi\u003e length_smi` just for clarity, otherwise we\u0027re passing a Number to SmiLessThan below.",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9766b6e0_8860bb3b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "Nit: TNode\u003cSmi\u003e",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac74de9_680ceb56",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T11:10:17Z",
+      "side": 1,
+      "message": "Nit: We could assert that :)",
+      "revId": "1a3b1a397b11cf31b6cd979e9b5a437e7e40c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
