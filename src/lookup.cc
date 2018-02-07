@@ -981,6 +981,7 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
     case INTEGER_INDEXED_EXOTIC:
     case JSPROXY:
     case TRANSITION:
+    case MISSING_PRIVATE_FIELD:
       UNREACHABLE();
   }
   UNREACHABLE();
@@ -1007,13 +1008,19 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
   } else if (!map->is_dictionary_map()) {
     DescriptorArray* descriptors = map->instance_descriptors();
     int number = descriptors->SearchWithCache(isolate_, *name_, map);
-    if (number == DescriptorArray::kNotFound) return NotFound(holder);
+    if (number == DescriptorArray::kNotFound) {
+      if (name_->IsPrivateField()) return MISSING_PRIVATE_FIELD;
+      return NotFound(holder);
+    }
     number_ = static_cast<uint32_t>(number);
     property_details_ = descriptors->GetDetails(number_);
   } else {
     NameDictionary* dict = holder->property_dictionary();
     int number = dict->FindEntry(name_);
-    if (number == NameDictionary::kNotFound) return NotFound(holder);
+    if (number == NameDictionary::kNotFound) {
+      if (name_->IsPrivateField()) return MISSING_PRIVATE_FIELD;
+      return NotFound(holder);
+    }
     number_ = static_cast<uint32_t>(number);
     property_details_ = dict->DetailsAt(number_);
   }

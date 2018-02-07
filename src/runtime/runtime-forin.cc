@@ -53,6 +53,7 @@ MaybeHandle<Object> HasEnumerableProperty(Isolate* isolate,
     switch (it.state()) {
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         UNREACHABLE();
       case LookupIterator::JSPROXY: {
         // For proxies we have to invoke the [[GetOwnProperty]] trap.

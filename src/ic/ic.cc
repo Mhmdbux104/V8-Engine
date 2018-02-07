@@ -247,6 +247,7 @@ static void LookupForRead(LookupIterator* it) {
       case LookupIterator::ACCESSOR:
       case LookupIterator::INTEGER_INDEXED_EXOTIC:
       case LookupIterator::DATA:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         return;
     }
   }
@@ -946,6 +947,10 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
       return LoadHandler::LoadFromPrototype(isolate(), map, holder_proxy,
                                             smi_handler);
     }
+    case LookupIterator::MISSING_PRIVATE_FIELD:
+      // TODO(gsathya): Add TRACE_HANDLER_STATS
+      // Also.. is this correct?
+      return LoadHandler::LoadNonExistent(isolate());
     case LookupIterator::ACCESS_CHECK:
     case LookupIterator::NOT_FOUND:
     case LookupIterator::TRANSITION:
@@ -1286,6 +1291,8 @@ bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
             receiver, value, NONE, store_mode);
         return it->IsCacheableTransition();
       }
+      case LookupIterator::MISSING_PRIVATE_FIELD:
+        return false;
     }
   }
 
@@ -1384,6 +1391,7 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
 
   LookupIterator it = LookupIterator::ForTransitionHandler(
       isolate(), object, name, value, cached_handler, transition_map);
+
   if (FLAG_use_ic) UpdateCaches(&it, value, store_mode, cached_handler);
 
   MAYBE_RETURN_NULL(
@@ -1637,6 +1645,7 @@ Handle<Object> StoreIC::ComputeHandler(LookupIterator* lookup) {
                                       receiver);
     }
 
+    case LookupIterator::MISSING_PRIVATE_FIELD:
     case LookupIterator::INTEGER_INDEXED_EXOTIC:
     case LookupIterator::ACCESS_CHECK:
     case LookupIterator::NOT_FOUND:

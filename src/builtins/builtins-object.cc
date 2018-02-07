@@ -140,6 +140,7 @@ Object* ObjectLookupAccessor(Isolate* isolate, Handle<Object> object,
       case LookupIterator::INTERCEPTOR:
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         UNREACHABLE();
 
       case LookupIterator::ACCESS_CHECK:

@@ -2120,6 +2120,9 @@ class JSReceiver: public HeapObject {
   MUST_USE_RESULT static Maybe<bool> CreateDataProperty(
       LookupIterator* it, Handle<Object> value, ShouldThrow should_throw);
 
+  MUST_USE_RESULT static Maybe<bool> PrivateFieldAdd(LookupIterator* it,
+                                                     Handle<Object> value);
+
   // ES6 9.1.6.1
   MUST_USE_RESULT static Maybe<bool> OrdinaryDefineOwnProperty(
       Isolate* isolate, Handle<JSObject> object, Handle<Object> key,
@@ -2357,6 +2360,9 @@ class JSObject: public JSReceiver {
   MUST_USE_RESULT static Maybe<bool> CreateDataProperty(
       LookupIterator* it, Handle<Object> value,
       ShouldThrow should_throw = kDontThrow);
+
+  MUST_USE_RESULT static Maybe<bool> PrivateFieldAdd(LookupIterator* it,
+                                                     Handle<Object> value);
 
   static void AddProperty(Handle<JSObject> object, Handle<Name> name,
                           Handle<Object> value, PropertyAttributes attributes);

@@ -1171,6 +1171,28 @@ RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
   return *value;
 }
 
+RUNTIME_FUNCTION(Runtime_PrivateFieldAdd) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, o, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Symbol, key, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  bool success;
+  LookupIterator it = LookupIterator::PropertyOrElement(
+      isolate, o, key, &success, LookupIterator::OWN);
+  if (!success) return isolate->heap()->exception();
+
+  if (it.PrivateFieldFound()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kVarRedeclaration, it.GetName()));
+  }
+
+  MAYBE_RETURN(JSReceiver::PrivateFieldAdd(&it, value),
+               isolate->heap()->exception());
+  return *value;
+}
+
 // Checks that 22.2.2.1.1 Runtime Semantics: IterableToList produces exactly the
 // same result as doing nothing.
 RUNTIME_FUNCTION(Runtime_IterableToListCanBeElided) {

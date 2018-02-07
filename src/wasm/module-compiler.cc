@@ -2488,6 +2488,7 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
     case LookupIterator::JSPROXY:
     case LookupIterator::ACCESSOR:
     case LookupIterator::TRANSITION:
+    case LookupIterator::MISSING_PRIVATE_FIELD:
       return ReportLinkError("not a data property", index, import_name);
     case LookupIterator::NOT_FOUND:
       // Accepting missing properties as undefined does not cause any

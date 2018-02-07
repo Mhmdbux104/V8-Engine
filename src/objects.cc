@@ -1053,6 +1053,7 @@ Maybe<bool> JSReceiver::HasProperty(LookupIterator* it) {
     switch (it->state()) {
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         UNREACHABLE();
       case LookupIterator::JSPROXY:
         return JSProxy::HasProperty(it->isolate(), it->GetHolder<JSProxy>(),
@@ -1136,6 +1137,12 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it) {
         return it->isolate()->factory()->undefined_value();
       case LookupIterator::DATA:
         return it->GetDataValue();
+      case LookupIterator::MISSING_PRIVATE_FIELD:
+        THROW_NEW_ERROR(
+            it->isolate(),
+            NewTypeError(MessageTemplate::kInvalidPrivateFieldAccess,
+                         it->GetName()),
+            Object);
     }
   }
   return it->isolate()->factory()->undefined_value();
@@ -1267,6 +1274,7 @@ Handle<Object> JSReceiver::GetDataProperty(LookupIterator* it) {
       case LookupIterator::INTERCEPTOR:
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         UNREACHABLE();
       case LookupIterator::ACCESS_CHECK:
         // Support calling this method without an active context, but refuse
@@ -4884,7 +4892,10 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
       case LookupIterator::INTEGER_INDEXED_EXOTIC:
         // TODO(verwaest): We should throw an exception if holder is receiver.
         return Just(true);
-
+      case LookupIterator::MISSING_PRIVATE_FIELD:
+        it->isolate()->Throw(*it->isolate()->factory()->NewTypeError(
+            MessageTemplate::kInvalidPrivateFieldAccess, it->GetName()));
+        return Nothing<bool>();
       case LookupIterator::DATA:
         if (it->IsReadOnly()) {
           return WriteToReadOnlyProperty(it, value, should_throw);
@@ -5010,6 +5021,10 @@ Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
         return JSReceiver::DefineOwnProperty(isolate, receiver, it->GetName(),
                                              &value_desc, should_throw);
       }
+      case LookupIterator::MISSING_PRIVATE_FIELD:
+        isolate->Throw(*isolate->factory()->NewTypeError(
+            MessageTemplate::kInvalidPrivateFieldAccess, it->GetName()));
+        return Nothing<bool>();
 
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
@@ -6114,6 +6129,12 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
 
         return Just(true);
       }
+      // This is called from CreateDataProperty for the initial
+      // creation of the private field which will always fail and
+      // must not throw.
+      case LookupIterator::MISSING_PRIVATE_FIELD:
+        it->NotFound();
+        break;
     }
   }
 
@@ -6157,6 +6178,7 @@ Maybe<PropertyAttributes> JSReceiver::GetPropertyAttributes(
     switch (it->state()) {
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         UNREACHABLE();
       case LookupIterator::JSPROXY:
         return JSProxy::GetPropertyAttributes(it);
@@ -6669,6 +6691,7 @@ Maybe<bool> JSReceiver::DeleteProperty(LookupIterator* it,
       case LookupIterator::JSPROXY:
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+      case LookupIterator::MISSING_PRIVATE_FIELD:
         UNREACHABLE();
       case LookupIterator::ACCESS_CHECK:
         if (it->HasAccess()) break;
@@ -7245,6 +7268,12 @@ Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
   Isolate* isolate = receiver->GetIsolate();
 
   if (it->IsFound()) {
+    if (it->GetName()->IsPrivateField()) {
+      RETURN_FAILURE(
+          isolate, should_throw,
+          NewTypeError(MessageTemplate::kVarRedeclaration, it->GetName()));
+    }
+
     Maybe<PropertyAttributes> attributes = GetPropertyAttributes(it);
     MAYBE_RETURN(attributes, Nothing<bool>());
     if ((attributes.FromJust() & DONT_DELETE) != 0) {
@@ -7253,7 +7282,8 @@ Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
           NewTypeError(MessageTemplate::kRedefineDisallowed, it->GetName()));
     }
   } else {
-    if (!JSObject::IsExtensible(Handle<JSObject>::cast(it->GetReceiver()))) {
+    if (!JSObject::IsExtensible(Handle<JSObject>::cast(it->GetReceiver())) &&
+        !it->GetName()->IsPrivate()) {
       RETURN_FAILURE(
           isolate, should_throw,
           NewTypeError(MessageTemplate::kDefineDisallowed, it->GetName()));
@@ -7267,6 +7297,36 @@ Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
   return Just(true);
 }
 
+// static
+Maybe<bool> JSReceiver::PrivateFieldAdd(LookupIterator* it,
+                                        Handle<Object> value) {
+  DCHECK(!it->check_prototype_chain());
+  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
+  Isolate* isolate = receiver->GetIsolate();
+
+  if (receiver->IsJSObject()) {
+    return JSObject::PrivateFieldAdd(it, value);
+  }
+
+  PropertyDescriptor new_desc;
+  new_desc.set_value(value);
+  new_desc.set_writable(false);
+  new_desc.set_enumerable(false);
+  new_desc.set_configurable(true);
+
+  return JSReceiver::DefineOwnProperty(isolate, receiver, it->GetName(),
+                                       &new_desc, kThrowOnError);
+}
+
+Maybe<bool> JSObject::PrivateFieldAdd(LookupIterator* it,
+                                      Handle<Object> value) {
+  DCHECK(it->GetReceiver()->IsJSObject());
+  RETURN_ON_EXCEPTION_VALUE(it->isolate(),
+                            DefineOwnPropertyIgnoreAttributes(it, value, NONE),
+                            Nothing<bool>());
+
+  return Just(true);
+}
 
 // TODO(jkummerow): Consider unification with FastAsArrayLength() in
 // accessors.cc.

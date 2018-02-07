@@ -437,7 +437,8 @@ namespace internal {
   F(CreateIterResultObject, 2, 1)                               \
   F(CreateDataProperty, 3, 1)                                   \
   F(IterableToListCanBeElided, 1, 1)                            \
-  F(GetOwnPropertyDescriptor, 2, 1)
+  F(GetOwnPropertyDescriptor, 2, 1)                             \
+  F(PrivateFieldAdd, 3, 1)
 
 #define FOR_EACH_INTRINSIC_OPERATORS(F) \
   F(Multiply, 2, 1)                     \
@@ -550,6 +551,7 @@ namespace internal {
 #define FOR_EACH_INTRINSIC_SYMBOL(F)       \
   F(CreateSymbol, 1, 1)                    \
   F(CreatePrivateSymbol, -1 /* <= 1 */, 1) \
+  F(CreatePrivateFieldSymbol, 0, 1)        \
   F(SymbolDescription, 1, 1)               \
   F(SymbolDescriptiveString, 1, 1)         \
   F(SymbolIsPrivate, 1, 1)

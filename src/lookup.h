@@ -39,6 +39,7 @@ class V8_EXPORT_PRIVATE LookupIterator final BASE_EMBEDDED {
     ACCESSOR,
     DATA,
     TRANSITION,
+    MISSING_PRIVATE_FIELD,
     // Set state_ to BEFORE_PROPERTY to ensure that the next lookup will be a
     // PROPERTY lookup.
     BEFORE_PROPERTY = INTERCEPTOR
@@ -165,6 +166,7 @@ class V8_EXPORT_PRIVATE LookupIterator final BASE_EMBEDDED {
 
   bool IsElement() const { return index_ != kMaxUInt32; }
 
+  bool PrivateFieldFound() const { return state_ != MISSING_PRIVATE_FIELD; }
   bool IsFound() const { return state_ != NOT_FOUND; }
   void Next();
   void NotFound() {
