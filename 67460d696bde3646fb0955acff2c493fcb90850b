@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29e99f50_ec5773e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2018-02-07T16:03:43Z",
+      "side": 1,
+      "message": "Not a huge fan of the regexp in the first line (when you don\u0027t read carefully it looks like missing whitespaces).",
+      "revId": "67460d696bde3646fb0955acff2c493fcb90850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17e089b_08365216",
+        "filename": "src/builtins/builtins-date-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2018-02-07T16:03:43Z",
+      "side": 1,
+      "message": "When do you need to wrap the string in StringConstant? Looks like you\u0027re not using it in all ThrowTypeErrors?",
+      "revId": "67460d696bde3646fb0955acff2c493fcb90850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
