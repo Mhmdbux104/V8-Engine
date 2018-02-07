@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b47384b_ffc2dd20",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-07T08:19:58Z",
+      "side": 1,
+      "message": "Is this tested to work?",
+      "range": {
+        "startLine": 2588,
+        "startChar": 22,
+        "endLine": 2588,
+        "endChar": 27
+      },
+      "revId": "6232648fd64a61822c186a35122c6963779c4ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
