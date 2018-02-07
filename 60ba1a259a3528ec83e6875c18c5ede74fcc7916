@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7437070e_8c5ce654",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T09:58:58Z",
+      "side": 1,
+      "message": "Should we assert position_ \u003d\u003d kBreakAtEntryPosition here?",
+      "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a298e4bf_d3618bc7",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T09:58:58Z",
+      "side": 1,
+      "message": "Perhaps also shared-\u003ecode()-\u003ekind() \u003d\u003d Code::BUILTIN?",
+      "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5d10a8e_7abb34f8",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-07T09:58:58Z",
+      "side": 1,
+      "message": "I suppose debug_hook_active always implies debug_is_active?",
+      "revId": "60ba1a259a3528ec83e6875c18c5ede74fcc7916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
