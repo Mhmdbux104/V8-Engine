@@ -14,11 +14,13 @@
 #include "src/base/template-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
+#include "src/compiler/compiler-source-position-table.h"
 #include "src/globals.h"
 #include "src/heap/heap.h"
 #include "src/machine-type.h"
 #include "src/objects/data-handler.h"
 #include "src/runtime/runtime.h"
+#include "src/source-position.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -630,6 +632,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 #define CAST(x) Cast(x, "")
 #endif
 
+  // Source positions
+  void SetCurrentPosition(const SourcePosition& position);
+
   // Constants.
   TNode<Int32T> Int32Constant(int32_t value);
   TNode<Int64T> Int64Constant(int64_t value);
@@ -1147,7 +1152,10 @@ class TypedCodeAssemblerVariable : public CodeAssemblerVariable {
   template <class U, class = typename std::enable_if<
                          std::is_convertible<TNode<T>, TNode<U>>::value>::type>
   operator TNode<U>() const {
-    return TNode<T>::UncheckedCast(value());
+    return value();
+  }
+  TNode<T> value() const {
+    return TNode<T>::UncheckedCast(CodeAssemblerVariable::value());
   }
   template <class U, class = typename std::enable_if<
                          std::is_convertible<TNode<T>, TNode<U>>::value>::type>
@@ -1255,6 +1263,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
                      int32_t builtin_index);
 
   std::unique_ptr<RawMachineAssembler> raw_assembler_;
+  SourcePositionTable source_position_table_;
   Code::Kind kind_;
   const char* name_;
   uint32_t stub_key_;
