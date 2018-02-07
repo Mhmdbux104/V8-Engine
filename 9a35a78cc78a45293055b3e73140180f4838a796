@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a5fc7ee_6b201658",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-02-07T18:24:49Z",
+      "side": 1,
+      "message": "Nit: No need for the \"-8\" on Arm64.",
+      "revId": "9a35a78cc78a45293055b3e73140180f4838a796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
