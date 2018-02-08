@@ -839,7 +839,12 @@ void Debug::PrepareStepIn(Handle<JSFunction> function) {
   if (in_debug_scope()) return;
   if (break_disabled()) return;
   Handle<SharedFunctionInfo> shared(function->shared());
-  if (IsBlackboxed(shared)) return;
+  if (IsBlackboxed(shared)) {
+    // Deoptimize the blackboxed function since it might inline call to
+    // non-blackboxed functions into which we want to step.
+    Deoptimizer::DeoptimizeFunction(*function);
+    return;
+  }
   if (*function == thread_local_.ignore_step_into_function_) return;
   thread_local_.ignore_step_into_function_ = Smi::kZero;
   FloodWithOneShot(Handle<SharedFunctionInfo>(function->shared(), isolate_));
