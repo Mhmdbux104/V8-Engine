@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3c8bce6_e59d23e4",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-02-08T14:35:52Z",
+      "side": 1,
+      "message": "IIUC this is not really creating, but transforming expected outcomes from statusfile to whatever is used by the runner. How about naming it \"_transform_expected_outcomes_func\"? Note the added \"c\" in the end :-). Alternatively you can use \"_fn\". Also please rename create_expected_outcomes into transform_expected_outcomes on other files.",
+      "range": {
+        "startLine": 660,
+        "startChar": 6,
+        "endLine": 660,
+        "endChar": 35
+      },
+      "revId": "5b4b9cdc0fd39f88109c41880370dff477f24c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
