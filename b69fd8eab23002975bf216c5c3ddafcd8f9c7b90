@@ -16,6 +16,24 @@
       "revId": "b69fd8eab23002975bf216c5c3ddafcd8f9c7b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb70ed1e_e8fdc675",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-08T17:28:26Z",
+      "side": 1,
+      "message": "Thanks. I was sure I\u0027d searched for that...",
+      "parentUuid": "cbd9c6f4_4a3e5e6a",
+      "revId": "b69fd8eab23002975bf216c5c3ddafcd8f9c7b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
