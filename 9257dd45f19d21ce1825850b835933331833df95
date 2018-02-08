@@ -118,6 +118,30 @@
       "revId": "9257dd45f19d21ce1825850b835933331833df95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58dd9727_ff61f649",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-08T17:12:32Z",
+      "side": 1,
+      "message": "To be more precise: Combiners hard-code PASS_OR_TIMEOUT anyways.",
+      "parentUuid": "d9a4a148_fa68cd7b",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "9257dd45f19d21ce1825850b835933331833df95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
