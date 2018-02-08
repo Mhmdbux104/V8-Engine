@@ -609,6 +609,16 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     function->ClearOptimizationMarker();
   }
 
+  // Do not optimize code when performing side-effect free execution.
+  if (isolate->needs_side_effect_check()) {
+    if (FLAG_trace_opt) {
+      PrintF("[aborted optimization for ");
+      function->ShortPrint();
+      PrintF(" due to side-effect free evaluation]\n");
+    }
+    return MaybeHandle<Code>();
+  }
+
   Handle<Code> cached_code;
   if (GetCodeFromOptimizedCodeCache(function, osr_offset)
           .ToHandle(&cached_code)) {
