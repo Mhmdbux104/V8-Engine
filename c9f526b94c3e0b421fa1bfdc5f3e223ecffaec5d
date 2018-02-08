@@ -1,0 +1,254 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f6af023_341102f5",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "I think it would be better to move this code down into the i64 load case. I think there is value in keeping the i64 handling local. It is not even more work, because you have to calculate the second src below anyways, just use different names, as it is done in the compiler anyways. Also the comment above should be in the handling of the i64 case.",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2341278_07e7a841",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "Why do you use a different condition here than in the DCHECK_EQ above?",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e310e5_db82eeb8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "could you use std::numeric_limits\u003cint32_t\u003e::max() here to make the type more obvious? It looks weird that you check an integer if it is bigger than another integer. Is it even guaranteed that it uses the correct kind of comparison?",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a1e882_2ec52eac",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77432635_53fa1136",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9461a84a_f05c78d8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "I think we should start using the FALLTHROUGH macro: https://chromium-review.googlesource.com/c/chromium/src/+/895726 (Sorry, I could not find a better link)",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d8155dd_054d1330",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd198e4b_fc175e0d",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4c03e4_cffc5097",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "I think we should start using the FALLTHROUGH macro: https://chromium-review.googlesource.com/c/chromium/src/+/895726 (Sorry, I could not find a better link)",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad220fc3_0d4b01e0",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd4d1b9_aa2862a3",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da15374c_6b1ae6ce",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab92d157_50bd1ace",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d84828_0e4ad416",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-08T09:49:56Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
