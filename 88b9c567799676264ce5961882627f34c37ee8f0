@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ac96750a_820cb6e4",
+        "filename": "src/arm64/assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-08T21:57:36Z",
+      "side": 1,
+      "message": "Turns out, the code in question was already dead. You are right. Please see the following follow-up CL:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/909531",
+      "parentUuid": "4bdbd3b4_3dc6182e",
+      "range": {
+        "startLine": 3706,
+        "startChar": 4,
+        "endLine": 3706,
+        "endChar": 29
+      },
+      "revId": "88b9c567799676264ce5961882627f34c37ee8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447499e5_cadc47a4",
         "filename": "src/ppc/macro-assembler-ppc.cc",
         "patchSetId": 2
