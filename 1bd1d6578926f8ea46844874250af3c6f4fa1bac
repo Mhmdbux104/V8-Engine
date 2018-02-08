@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b150555_ad726b8f",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2018-02-08T14:21:49Z",
+      "side": 1,
+      "message": "Do we need to make the cast explicit in objects.h? \n\n \n\nenum class GetKeysConversion { \n kKeepNumbers \u003d static_cast\u003cint\u003e(v8::KeyConversionMode::kKeepNumbers),\n kConvertToString \u003d static_cast\u003cint\u003e(v8::KeyConversionMode::kConvertToString)\n};",
+      "revId": "1bd1d6578926f8ea46844874250af3c6f4fa1bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9064499_146921d2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14601,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2018-02-08T14:21:49Z",
+      "side": 1,
+      "message": "I can\u0027t find a single FATAL in the other tests. Shouldn\u0027t this be a CHECK_EQ?",
+      "revId": "1bd1d6578926f8ea46844874250af3c6f4fa1bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
