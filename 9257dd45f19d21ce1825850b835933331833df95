@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8287a678_1f144a16",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-08T15:45:07Z",
+      "side": 1,
+      "message": "Maybe override __init__ for ForgiveTimeoutProc and set processor name there?",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "9257dd45f19d21ce1825850b835933331833df95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
