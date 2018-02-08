@@ -17,6 +17,7 @@ from testrunner.testproc import fuzzer
 from testrunner.testproc.base import TestProcProducer
 from testrunner.testproc.combiner import CombinerProc
 from testrunner.testproc.execution import ExecutionProc
+from testrunner.testproc.expectation import ForgiveTimeoutProc
 from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
 from testrunner.testproc.loader import LoadProc
 from testrunner.testproc.progress import ResultsTracker, TestsCounter
@@ -137,6 +138,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
       self._create_shard_proc(options),
       combiner,
       self._create_fuzzer(fuzzer_rng, options),
+      ForgiveTimeoutProc('no-timeout'),
       self._create_signal_proc(),
     ] + indicators + [
       results,
