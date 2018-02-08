@@ -16,6 +16,24 @@
       "revId": "ca59064aa32b695f95deaaa129b3ea8c296b449b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fad040f_d643ae36",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-02-08T20:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4536dc34_affedcc5",
+      "revId": "ca59064aa32b695f95deaaa129b3ea8c296b449b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
