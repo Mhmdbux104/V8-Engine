@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f33a3b6_ff126866",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-08T14:45:02Z",
+      "side": 1,
+      "message": "Have you tried a cmovCC (or setCC) version of this?\n\nSomething like:\n\n__ mov(kSpeculationPoisonRegister, Immediate(0));\n__ cmp(kJavaScriptCallCodeStartRegister, eax);\n__ mov(eax, Immediate(-1));\n__ cmov(equal, kSpeculationPoisonRegister, eax);",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 38
+      },
+      "revId": "62427f2ed008b0be5a8db63d0445bf2b811f968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6d854a_44b26a8c",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-08T14:45:02Z",
+      "side": 1,
+      "message": "Nit: Perhaps it would be better to say which register. Something like:\n\n// Use the kJavaScriptCallCodeStartRegister (fixed) register for the indirect target address when calling.",
+      "range": {
+        "startLine": 188,
+        "startChar": 11,
+        "endLine": 188,
+        "endChar": 27
+      },
+      "revId": "62427f2ed008b0be5a8db63d0445bf2b811f968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
