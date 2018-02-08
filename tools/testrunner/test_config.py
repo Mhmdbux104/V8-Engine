@@ -18,7 +18,8 @@ class TestConfig(object):
                random_seed,
                shell_dir,
                timeout,
-               verbose):
+               verbose,
+               create_expected_outcomes):
     self.command_prefix = command_prefix
     self.extra_flags = extra_flags
     self.isolates = isolates
@@ -30,3 +31,4 @@ class TestConfig(object):
     self.shell_dir = shell_dir
     self.timeout = timeout
     self.verbose = verbose
+    self.create_expected_outcomes = create_expected_outcomes
