@@ -233,10 +233,6 @@ class LiftoffCompiler {
   }
 
   void StartFunctionBody(Decoder* decoder, Control* block) {
-    if (!kLiftoffAssemblerImplementedOnThisPlatform) {
-      unsupported(decoder, "platform");
-      return;
-    }
     __ EnterFrame(StackFrame::WASM_COMPILED);
     __ set_has_frame(true);
     __ ReserveStackSpace(__ GetTotalFrameSlotCount());
@@ -336,6 +332,9 @@ class LiftoffCompiler {
       GenerateOutOfLineCode(ool);
     }
     safepoint_table_builder_.Emit(asm_, __ GetTotalFrameSlotCount());
+    if (decoder->ok() && asm_->did_bailout()) {
+      unsupported(decoder, asm_->bailout_reason());
+    }
   }
 
   void OnFirstError(Decoder* decoder) {
