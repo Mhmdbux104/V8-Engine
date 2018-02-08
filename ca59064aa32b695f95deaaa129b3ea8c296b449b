@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4536dc34_affedcc5",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-02-08T19:33:05Z",
+      "side": 1,
+      "message": "If we\u0027re only comparing a byte against zero, can we use TM 0xF and or ICM instead to save an instruction?",
+      "revId": "ca59064aa32b695f95deaaa129b3ea8c296b449b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
