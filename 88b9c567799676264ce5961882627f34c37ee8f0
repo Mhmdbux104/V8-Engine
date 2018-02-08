@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4bdbd3b4_3dc6182e",
+        "filename": "src/arm64/assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-08T21:32:20Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t want to change semantics and make instances of the {PatchingAssembler} now start flushing the cache, if they didn\u0027t do it before (at least as part of this CL). That being said, there is potential for further cleanup (e.g. removing Isolate parameters from RelocInfo and PatchingAssember methods) and I plan to follow-up with some cleanup CLs. WDYT?",
+      "parentUuid": "63315beb_3b0ac505",
+      "range": {
+        "startLine": 3706,
+        "startChar": 4,
+        "endLine": 3706,
+        "endChar": 29
+      },
+      "revId": "88b9c567799676264ce5961882627f34c37ee8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447499e5_cadc47a4",
         "filename": "src/ppc/macro-assembler-ppc.cc",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-02-08T18:45:34Z",
       "side": 1,
       "message": "Good catch! Wondering how this even compiled...",
+      "revId": "88b9c567799676264ce5961882627f34c37ee8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46bf07ca_da22c2c5",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-08T21:32:20Z",
+      "side": 1,
+      "message": "Ack. It did, in fact, not compile. We just don\u0027t have a PPC debug-mode build on the waterfall. :)",
+      "parentUuid": "447499e5_cadc47a4",
       "revId": "88b9c567799676264ce5961882627f34c37ee8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
