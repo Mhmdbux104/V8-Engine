@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbd9c6f4_4a3e5e6a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-08T17:16:26Z",
+      "side": 1,
+      "message": "fyi there\u0027s a IsFastJSArray helper that does the same thing :)",
+      "revId": "b69fd8eab23002975bf216c5c3ddafcd8f9c7b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
