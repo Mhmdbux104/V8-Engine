@@ -609,6 +609,17 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     function->ClearOptimizationMarker();
   }
 
+  // Do not optimize code when we need to perform debug check on every call,
+  // since optimized code often inlines calls and bypasses the check.
+  if (isolate->debug()->needs_check_on_function_call()) {
+    if (FLAG_trace_opt) {
+      PrintF("[aborted optimization for ");
+      function->ShortPrint();
+      PrintF(" due to side-effect free evaluation]\n");
+    }
+    return MaybeHandle<Code>();
+  }
+
   Handle<Code> cached_code;
   if (GetCodeFromOptimizedCodeCache(function, osr_offset)
           .ToHandle(&cached_code)) {
