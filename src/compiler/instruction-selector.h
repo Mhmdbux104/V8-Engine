@@ -41,7 +41,6 @@ struct PushParameter {
 };
 
 enum class FrameStateInputKind { kAny, kStackSlot };
-
 // Instruction selection generates an InstructionSequence for a given Schedule.
 class V8_EXPORT_PRIVATE InstructionSelector final {
  public:
@@ -66,7 +65,8 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
       EnableScheduling enable_scheduling = FLAG_turbo_instruction_scheduling
                                                ? kEnableScheduling
                                                : kDisableScheduling,
-      EnableSerialization enable_serialization = kDisableSerialization);
+      EnableSerialization enable_serialization = kDisableSerialization,
+      LoadMasking masking = LoadMasking::kDontMask);
 
   // Visit code for the entire graph with the included schedule.
   bool SelectInstructions();
@@ -453,6 +453,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   EnableScheduling enable_scheduling_;
   EnableSerialization enable_serialization_;
   EnableSwitchJumpTable enable_switch_jump_table_;
+  LoadMasking load_masking_;
   Frame* frame_;
   bool instruction_selection_failed_;
 };

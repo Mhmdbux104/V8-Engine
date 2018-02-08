@@ -27,7 +27,7 @@ InstructionSelector::InstructionSelector(
     EnableSwitchJumpTable enable_switch_jump_table,
     SourcePositionMode source_position_mode, Features features,
     EnableScheduling enable_scheduling,
-    EnableSerialization enable_serialization)
+    EnableSerialization enable_serialization, LoadMasking load_masking)
     : zone_(zone),
       linkage_(linkage),
       sequence_(sequence),
@@ -47,6 +47,7 @@ InstructionSelector::InstructionSelector(
       enable_scheduling_(enable_scheduling),
       enable_serialization_(enable_serialization),
       enable_switch_jump_table_(enable_switch_jump_table),
+      load_masking_(load_masking),
       frame_(frame),
       instruction_selection_failed_(false) {
   instructions_.reserve(node_count);
@@ -995,7 +996,6 @@ void InstructionSelector::VisitControl(BasicBlock* block) {
       return VisitTailCall(input);
     }
     case BasicBlock::kBranch: {
-      DCHECK_EQ(IrOpcode::kBranch, input->opcode());
       BasicBlock* tbranch = block->SuccessorAt(0);
       BasicBlock* fbranch = block->SuccessorAt(1);
       if (tbranch == fbranch) return VisitGoto(tbranch);
@@ -1162,6 +1162,11 @@ void InstructionSelector::VisitNode(Node* node) {
       LoadRepresentation type = LoadRepresentationOf(node->op());
       MarkAsRepresentation(type.representation(), node);
       return VisitLoad(node);
+    }
+    case IrOpcode::kMaskedLoad: {
+      LoadRepresentation type = LoadRepresentationOf(node->op());
+      MarkAsRepresentation(type.representation(), node);
+      return VisitMaskedLoad(node);
     }
     case IrOpcode::kStore:
       return VisitStore(node);
@@ -2522,21 +2527,32 @@ void InstructionSelector::VisitReturn(Node* ret) {
 
 void InstructionSelector::VisitBranch(Node* branch, BasicBlock* tbranch,
                                       BasicBlock* fbranch) {
-  FlagsContinuation cont(kNotEqual, tbranch, fbranch);
+  LoadMasking masking =
+      IsSafetyCheckOf(branch->op()) == IsSafetyCheck::kSafetyCheck
+          ? load_masking_
+          : LoadMasking::kDontMask;
+  FlagsContinuation cont =
+      FlagsContinuation::ForBranch(kNotEqual, tbranch, fbranch, masking);
   VisitWordCompareZero(branch, branch->InputAt(0), &cont);
 }
 
 void InstructionSelector::VisitDeoptimizeIf(Node* node) {
   DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
+  LoadMasking masking = p.is_safety_check() == IsSafetyCheck::kSafetyCheck
+                            ? load_masking_
+                            : LoadMasking::kDontMask;
   FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
-      kNotEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1));
+      kNotEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1), masking);
   VisitWordCompareZero(node, node->InputAt(0), &cont);
 }
 
 void InstructionSelector::VisitDeoptimizeUnless(Node* node) {
   DeoptimizeParameters p = DeoptimizeParametersOf(node->op());
+  LoadMasking masking = p.is_safety_check() == IsSafetyCheck::kSafetyCheck
+                            ? load_masking_
+                            : LoadMasking::kDontMask;
   FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
-      kEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1));
+      kEqual, p.kind(), p.reason(), p.feedback(), node->InputAt(1), masking);
   VisitWordCompareZero(node, node->InputAt(0), &cont);
 }
 
