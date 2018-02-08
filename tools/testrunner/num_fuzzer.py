@@ -137,6 +137,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
       self._create_shard_proc(options),
       combiner,
       self._create_fuzzer(fuzzer_rng, options),
+      ForgiveTimeoutProc,
       self._create_signal_proc(),
     ] + indicators + [
       results,
