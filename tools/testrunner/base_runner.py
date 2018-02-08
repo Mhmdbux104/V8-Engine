@@ -641,6 +641,7 @@ class BaseTestRunner(object):
         shell_dir=self.outdir,
         timeout=timeout,
         verbose=options.verbose,
+        create_expected_outcomes=self._create_expected_outcomes_fun()
     )
 
   def _timeout_scalefactor(self, options):
@@ -655,6 +656,17 @@ class BaseTestRunner(object):
       factor *= 2
 
     return factor
+
+  def _create_expected_outcomes_fun(self):
+    """Returns a function that accepts expected outcomes of a test and returns
+    the desired expected outcomes.
+
+    This function exists once globally at test_config level. It can be used to
+    overwrite or transform the expected outcomes for all test suites.
+
+    Returns: An identity function by default.
+    """
+    return lambda expected_outcomes: expected_outcomes
 
   # TODO(majeski): remove options & args parameters
   def _do_execute(self, suites, args, options):

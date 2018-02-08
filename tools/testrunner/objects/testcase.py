@@ -94,7 +94,9 @@ class TestCase(object):
       self._statusfile_outcomes = filter(not_flag, outcomes)
       self._statusfile_flags = filter(is_flag, outcomes)
     self.expected_outcomes = (
-      self._parse_status_file_outcomes(self._statusfile_outcomes))
+        self._parse_status_file_outcomes(self._statusfile_outcomes))
+    self.expected_outcomes = self._test_config.create_expected_outcomes(
+        self.expected_outcomes)
 
   def _parse_status_file_outcomes(self, outcomes):
     if (statusfile.FAIL_SLOPPY in outcomes and

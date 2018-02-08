@@ -11,8 +11,9 @@ import sys
 # Adds testrunner to the path hence it has to be imported at the beggining.
 import base_runner
 
+from testrunner.local import statusfile
 from testrunner.local import utils
-
+from testrunner.outproc import base as outproc
 from testrunner.testproc import fuzzer
 from testrunner.testproc.base import TestProcProducer
 from testrunner.testproc.combiner import CombinerProc
@@ -105,6 +106,18 @@ class NumFuzzer(base_runner.BaseTestRunner):
       # Fuzzers have too much timeout in debug mode.
       factor = max(int(factor * 0.25), 1)
     return factor
+
+  def _create_expected_outcomes_fun(self):
+    """Generally forgive timeouts in all fuzzer test cases."""
+    def fun(expected_outcomes):
+      if expected_outcomes == outproc.OUTCOMES_PASS:
+        return outproc.OUTCOMES_PASS_OR_TIMEOUT
+      if expected_outcomes == outproc.OUTCOMES_FAIL:
+        return outproc.OUTCOMES_FAIL_OR_TIMEOUT
+      if statusfile.TIMEOUT in expected_outcomes:
+        return expected_outcomes
+      return expected_outcomes + [statusfile.TIMEOUT]
+    return fun
 
   def _get_statusfile_variables(self, options):
     variables = (
