@@ -70,6 +70,30 @@
       "revId": "9257dd45f19d21ce1825850b835933331833df95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ce56efa_5e2dcd9e",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-08T17:05:36Z",
+      "side": 1,
+      "message": "Before fuzzer sounds good, but I think it should be after the combiner since combined test can be created with constant expected outcomes independent of tests inside.",
+      "parentUuid": "c23d561a_7a23ce1d",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "9257dd45f19d21ce1825850b835933331833df95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
