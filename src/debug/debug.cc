@@ -888,7 +888,7 @@ void Debug::PrepareStepOnThrow() {
   for (; !it.done(); it.Advance()) {
     JavaScriptFrame* frame = JavaScriptFrame::cast(it.frame());
     if (last_step_action() == StepIn) {
-      // Deoptimize frame to ensure calls are checked for step-in.
+      // Deoptimize to ensure we perfom debug checks on function calls.
       Deoptimizer::DeoptimizeFunction(frame->function());
     }
     std::vector<FrameSummary> summaries;
@@ -1022,7 +1022,7 @@ void Debug::PrepareStep(StepAction step_action) {
         if (frames_it.frame()->is_wasm()) continue;
         JavaScriptFrame* frame = JavaScriptFrame::cast(frames_it.frame());
         if (last_step_action() == StepIn) {
-          // Deoptimize frame to ensure calls are checked for step-in.
+          // Deoptimize to ensure we perfom debug checks on function calls.
           Deoptimizer::DeoptimizeFunction(frame->function());
         }
         HandleScope scope(isolate_);
@@ -2234,7 +2234,6 @@ bool Debug::PerformSideEffectCheck(Handle<JSFunction> function) {
       !Compiler::Compile(function, Compiler::KEEP_EXCEPTION)) {
     return false;
   }
-  Deoptimizer::DeoptimizeFunction(*function);
   if (!SharedFunctionInfo::HasNoSideEffect(handle(function->shared()))) {
     if (FLAG_trace_side_effect_free_debug_evaluate) {
       PrintF("[debug-evaluate] Function %s failed side effect check.\n",

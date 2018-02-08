@@ -2763,6 +2763,15 @@ void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,
   }
   j(cc, condition_met, condition_met_distance);
 }
+
+void TurboAssembler::CheckDebugHookDisabled() {
+  LoadAddress(
+      kScratchRegister,
+      ExternalReference::debug_hook_on_function_call_address(isolate()));
+  cmpb(kScratchRegister, Immediate(0));
+  Check(equal, AbortReason::kDebugHookIsEnabled);
+}
+
 }  // namespace internal
 }  // namespace v8
 
