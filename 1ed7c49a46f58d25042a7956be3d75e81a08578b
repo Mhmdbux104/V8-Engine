@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af8fc157_aa8e2d00",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-08T08:57:53Z",
+      "side": 1,
+      "message": "I think we should retain the current behavior, where TurboFan just creates the template object if it doesn\u0027t exist already.",
+      "revId": "1ed7c49a46f58d25042a7956be3d75e81a08578b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
