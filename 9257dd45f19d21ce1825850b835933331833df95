@@ -94,6 +94,30 @@
       "revId": "9257dd45f19d21ce1825850b835933331833df95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9a4a148_fa68cd7b",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-08T17:09:52Z",
+      "side": 1,
+      "message": "It shouldn\u0027t have any impact on combiners right now, since they overwrite expected_outcomes anyways, right?",
+      "parentUuid": "4ce56efa_5e2dcd9e",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "9257dd45f19d21ce1825850b835933331833df95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
