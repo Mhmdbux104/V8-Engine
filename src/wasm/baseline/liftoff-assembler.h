@@ -299,7 +299,8 @@ class LiftoffAssembler : public TurboAssembler {
   // TODO(clemensh): Remove {max_used_spill_slot} once we support arbitrary
   // stack sizes.
   void PrepareCall(wasm::FunctionSig*, compiler::CallDescriptor*,
-                   uint32_t* max_used_spill_slot, Register* target = nullptr);
+                   uint32_t* max_used_spill_slot, Register* target = nullptr,
+                   LiftoffRegister* explicit_context = nullptr);
   // Process return values of the call.
   void FinishCall(wasm::FunctionSig*, compiler::CallDescriptor*);
 
@@ -400,7 +401,8 @@ class LiftoffAssembler : public TurboAssembler {
   // stack sizes.
   inline void CallIndirect(wasm::FunctionSig* sig,
                            compiler::CallDescriptor* call_desc, Register target,
-                           uint32_t* max_used_spill_slot);
+                           uint32_t* max_used_spill_slot,
+                           LiftoffRegister* explicit_context);
 
   // Reserve space in the current frame, store address to space in {addr}.
   inline void AllocateStackSlot(Register addr, uint32_t size);
