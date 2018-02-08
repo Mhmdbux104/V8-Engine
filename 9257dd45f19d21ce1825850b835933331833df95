@@ -142,6 +142,30 @@
       "revId": "9257dd45f19d21ce1825850b835933331833df95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53feb5e3_8e5f98fe",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-08T17:17:18Z",
+      "side": 1,
+      "message": "Right, it doesn\u0027t make any difference if it\u0027s before of after the combiner, at least for now when we always set expected TIMEOUT for combined tests.",
+      "parentUuid": "d9a4a148_fa68cd7b",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "9257dd45f19d21ce1825850b835933331833df95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
