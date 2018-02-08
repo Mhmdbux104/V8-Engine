@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f50528_ce67e3f7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-08T09:50:34Z",
+      "side": 1,
+      "message": "Wow, this is great! This should catch the errors we still have with functions tables modified externally.",
+      "revId": "a0076c43d193201e410b701cc107480a1970e79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
