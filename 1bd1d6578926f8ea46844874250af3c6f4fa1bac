@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13571701_2b41c642",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-02-08T15:28:57Z",
+      "side": 1,
+      "message": "You\u0027re right, that looks nicer!",
+      "parentUuid": "3b150555_ad726b8f",
+      "revId": "1bd1d6578926f8ea46844874250af3c6f4fa1bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9064499_146921d2",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-08T14:21:49Z",
       "side": 1,
       "message": "I can\u0027t find a single FATAL in the other tests. Shouldn\u0027t this be a CHECK_EQ?",
+      "revId": "1bd1d6578926f8ea46844874250af3c6f4fa1bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56eccce7_52c5ef18",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14601,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-02-08T15:28:57Z",
+      "side": 1,
+      "message": "Actually yes. Buuut, you don\u0027t get any useful error message with the `CHECK_EQ(0, strcmp(name, *symbol_name));` (which I forgot to remove above).\nI\u0027ve added manual FATAL errors in a couple of places to speed up debugging, mainly in helper functions which are used repeatedly.\nNo strong feelings about this though.",
+      "parentUuid": "c9064499_146921d2",
       "revId": "1bd1d6578926f8ea46844874250af3c6f4fa1bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
