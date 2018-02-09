@@ -30,6 +30,7 @@ constexpr Register kJavaScriptCallNewTargetRegister = a3;
 constexpr Register kOffHeapTrampolineRegister = at;
 constexpr Register kRuntimeCallFunctionRegister = a1;
 constexpr Register kRuntimeCallArgCountRegister = a0;
+constexpr Register kSpeculationPoisonRegister = Register::no_reg();
 
 // Forward declaration.
 class JumpTarget;
@@ -846,6 +847,8 @@ class TurboAssembler : public Assembler {
                       Condition cc, FPURegister cmp1, FPURegister cmp2) {
     BranchF64(bd, target, nan, cc, cmp1, cmp2);
   }
+
+  void ResetSpeculationPoisonRegister();
 
  protected:
   void BranchLong(Label* L, BranchDelaySlot bdslot);

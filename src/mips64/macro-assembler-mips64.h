@@ -30,6 +30,7 @@ constexpr Register kJavaScriptCallNewTargetRegister = a3;
 constexpr Register kOffHeapTrampolineRegister = at;
 constexpr Register kRuntimeCallFunctionRegister = a1;
 constexpr Register kRuntimeCallArgCountRegister = a0;
+constexpr Register kSpeculationPoisonRegister = Register::no_reg();
 
 // Forward declaration.
 class JumpTarget;
@@ -877,6 +878,8 @@ class TurboAssembler : public Assembler {
            Register scratch = at);
   void Dlsa(Register rd, Register rs, Register rt, uint8_t sa,
             Register scratch = at);
+
+  void ResetSpeculationPoisonRegister();
 
  protected:
   inline Register GetRtAsRegisterHelper(const Operand& rt, Register scratch);
