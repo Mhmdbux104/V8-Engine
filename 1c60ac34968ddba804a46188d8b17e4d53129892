@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "efa0d1f4_c7ddae2e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5913,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-09T17:15:53Z",
+      "side": 1,
+      "message": "Now i\u0027ve changed it to replace all ToObject calls, this is no longer true:(",
+      "parentUuid": "444f1d41_db890a9c",
+      "revId": "1c60ac34968ddba804a46188d8b17e4d53129892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51bd2715_6761f4ec",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "1c60ac34968ddba804a46188d8b17e4d53129892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06f845e_320d3270",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5915,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-09T17:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51bd2715_6761f4ec",
+      "revId": "1c60ac34968ddba804a46188d8b17e4d53129892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
