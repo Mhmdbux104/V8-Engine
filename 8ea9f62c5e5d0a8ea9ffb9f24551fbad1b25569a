@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bde33ee8_a211d63e",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-09T14:45:46Z",
+      "side": 1,
+      "message": "I am not happy about inserting this here and below. Any suggestion on how to make this more automatic/robust is welcome.",
+      "range": {
+        "startLine": 1764,
+        "startChar": 6,
+        "endLine": 1764,
+        "endChar": 35
+      },
+      "revId": "8ea9f62c5e5d0a8ea9ffb9f24551fbad1b25569a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
