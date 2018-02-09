@@ -524,7 +524,7 @@ config("toolchain") {
       "-Winconsistent-missing-override",
 
       # TODO(thakis): Consider enabling this, https://crbug.com/807632
-      "-Wno-implicit-fallthrough",
+      #"-Wno-implicit-fallthrough",
     ]
 
     if (v8_current_cpu != "mips" && v8_current_cpu != "mipsel") {
