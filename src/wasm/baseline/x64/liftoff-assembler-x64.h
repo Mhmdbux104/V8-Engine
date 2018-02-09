@@ -649,9 +649,7 @@ void LiftoffAssembler::CallRuntime(Zone* zone, Runtime::FunctionId fid) {
 
 void LiftoffAssembler::CallIndirect(wasm::FunctionSig* sig,
                                     compiler::CallDescriptor* call_desc,
-                                    Register target,
-                                    uint32_t* max_used_spill_slot) {
-  PrepareCall(sig, call_desc, max_used_spill_slot, &target);
+                                    Register target) {
   if (target == no_reg) {
     popq(kScratchRegister);
     target = kScratchRegister;

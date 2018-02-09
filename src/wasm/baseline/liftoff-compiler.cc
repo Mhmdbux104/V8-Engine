@@ -1170,7 +1170,9 @@ class LiftoffCompiler {
     }
 
     uint32_t max_used_spill_slot = 0;
-    __ CallIndirect(operand.sig, call_desc, scratch.gp(), &max_used_spill_slot);
+    Register target = scratch.gp();
+    __ PrepareCall(operand.sig, call_desc, &max_used_spill_slot, &target);
+    __ CallIndirect(operand.sig, call_desc, target);
     if (max_used_spill_slot >
         __ num_locals() + LiftoffAssembler::kMaxValueStackHeight) {
       unsupported(decoder, "value stack grows too large in indirect call");
