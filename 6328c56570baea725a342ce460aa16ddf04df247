@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df09631_a2c684ab",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-02-09T17:03:38Z",
+      "side": 1,
+      "message": "This is missing a break statement, so this will fall through and set result to LowerStringFromCharCode(node). You might be missing some test coverage here :-)",
+      "revId": "6328c56570baea725a342ce460aa16ddf04df247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
