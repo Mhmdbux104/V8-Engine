@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "18e77ffe_7477a1d4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-09T01:55:03Z",
+      "side": 1,
+      "message": "IIUC we have to throw a TypeError. LoadNonExistent doesn\u0027t do that. I think you probably don\u0027t even want to end up here in this case.",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb550cc8_e49549c5",
         "filename": "src/lookup.cc",
         "patchSetId": 8
@@ -47,6 +64,47 @@
       "writtenOn": "2018-02-07T11:42:16Z",
       "side": 1,
       "message": "I\u0027m confused, why will the initial creation always fail?",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e53ad9e_35058000",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-09T01:55:03Z",
+      "side": 1,
+      "message": "Because writing to nonexistent private fields is usually disallowed, initial creation is the one case where we (obviously) have to do it.\nI think Runtime_PrivateFieldAdd should call AddDataProperty directly to sidestep this issue. (Or am I missing something why that wouldn\u0027t work?)",
+      "parentUuid": "7171afad_797abff0",
+      "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0948db08_0120db76",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7307,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-09T01:55:03Z",
+      "side": 1,
+      "message": "IIUC, this can only be false if someone tries to add a private field to a JSProxy. I don\u0027t think that should ever happen. Can that happen?",
+      "range": {
+        "startLine": 7307,
+        "startChar": 6,
+        "endLine": 7307,
+        "endChar": 28
+      },
       "revId": "11c73dd297119c938644b4aa7c658143119c1e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
