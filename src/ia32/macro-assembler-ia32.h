@@ -31,6 +31,7 @@ constexpr Register kJavaScriptCallNewTargetRegister = edx;
 constexpr Register kOffHeapTrampolineRegister = ecx;
 constexpr Register kRuntimeCallFunctionRegister = ebx;
 constexpr Register kRuntimeCallArgCountRegister = eax;
+constexpr Register kSpeculationPoisonRegister = Register::no_reg();
 
 // Convenience for platform-independent signatures.  We do not normally
 // distinguish memory operands from other operands on ia32.
@@ -327,6 +328,8 @@ class TurboAssembler : public Assembler {
   int PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1 = no_reg,
                      Register exclusion2 = no_reg,
                      Register exclusion3 = no_reg);
+
+  void ResetSpeculationPoisonRegister();
 
  private:
   bool has_frame_ = false;
