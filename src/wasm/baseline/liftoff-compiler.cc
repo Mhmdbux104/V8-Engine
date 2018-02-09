@@ -253,10 +253,6 @@ class LiftoffCompiler {
   }
 
   void StartFunctionBody(Decoder* decoder, Control* block) {
-    if (!kLiftoffAssemblerImplementedOnThisPlatform) {
-      unsupported(decoder, "platform");
-      return;
-    }
     __ EnterFrame(StackFrame::WASM_COMPILED);
     __ set_has_frame(true);
     __ ReserveStackSpace(__ GetTotalFrameSlotCount());
@@ -353,6 +349,10 @@ class LiftoffCompiler {
   }
 
   void FinishFunction(Decoder* decoder) {
+    if (decoder->ok() && asm_->did_bailout()) {
+      unsupported(decoder, asm_->bailout_reason());
+      return;
+    }
     for (OutOfLineCode& ool : out_of_line_code_) {
       GenerateOutOfLineCode(ool);
     }
