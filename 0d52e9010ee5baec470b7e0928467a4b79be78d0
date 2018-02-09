@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89b7b7da_bc259965",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5819,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T08:24:25Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be part of this CL, but will disappear after rebase anyway :)",
+      "revId": "0d52e9010ee5baec470b7e0928467a4b79be78d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
