@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "76106e4b_8f879d0d",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "Because we also get a pair passed for kI64Load8S and others (but we don\u0027t need to emit two movs there).",
+      "parentUuid": "f2341278_07e7a841",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6961a1d7_7149f768",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6af023_341102f5",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09e310e5_db82eeb8",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "586214f3_8348d6bd",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e310e5_db82eeb8",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49a1e882_2ec52eac",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -79,6 +145,24 @@
       "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601e1b12_95592fb0",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a1e882_2ec52eac",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "9e63d228_c317dcd6",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77432635_53fa1136",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9461a84a_f05c78d8",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -113,6 +215,24 @@
       "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a51ec1_01fd1735",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "As discussed offline: This macro currently only exists in chromium. There is a code health backlog entry for this.",
+      "parentUuid": "9461a84a_f05c78d8",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "e9b00951_11b25416",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "3d8155dd_054d1330",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd198e4b_fc175e0d",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -147,6 +285,24 @@
       "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe99a4ed_0283e97e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "fd198e4b_fc175e0d",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "dd9958a7_e743a25b",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "2c4c03e4_cffc5097",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad220fc3_0d4b01e0",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -181,6 +355,24 @@
       "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53dab7f_0ba0384b",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "ad220fc3_0d4b01e0",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "ab0dce6f_f75d867e",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "5fd4d1b9_aa2862a3",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da15374c_6b1ae6ce",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -215,6 +425,24 @@
       "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7a0c44_3e3b1d73",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "da15374c_6b1ae6ce",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "9392c62a_84242b2e",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "ab92d157_50bd1ace",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d84828_0e4ad416",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -249,6 +495,24 @@
       "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e42ff3_f31b4425",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-09T11:16:57Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "a5d84828_0e4ad416",
+      "revId": "c9f526b94c3e0b421fa1bfdc5f3e223ecffaec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
