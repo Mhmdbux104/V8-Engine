@@ -824,6 +824,9 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl() {
 
 PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl(
     Isolate* isolate) {
+  if (isolate->debug()->needs_check_on_function_call()) {
+    return RetryOptimization(BailoutReason::kDebugHookIsEnabled);
+  }
   Handle<Code> code = pipeline_.FinalizeCode();
   if (code.is_null()) {
     if (compilation_info()->bailout_reason() == BailoutReason::kNoReason) {

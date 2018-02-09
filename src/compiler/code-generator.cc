@@ -158,6 +158,10 @@ void CodeGenerator::AssembleCode() {
     BailoutIfDeoptimized();
   }
 
+  if (FLAG_debug_code && info->IsOptimizing()) {
+    tasm()->CheckDebugHookDisabled();
+  }
+
   // Define deoptimization literals for all inlined functions.
   DCHECK_EQ(0u, deoptimization_literals_.size());
   for (CompilationInfo::InlinedFunctionHolder& inlined :

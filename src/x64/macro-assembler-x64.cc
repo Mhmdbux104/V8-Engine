@@ -2763,6 +2763,15 @@ void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,
   }
   j(cc, condition_met, condition_met_distance);
 }
+
+void TurboAssembler::CheckDebugHookDisabled() {
+  ExternalReference debug_hook_active =
+      ExternalReference::debug_hook_on_function_call_address(isolate());
+  Operand debug_hook_active_operand = ExternalOperand(debug_is_active);
+  cmpb(debug_hook_active_operand, Immediate(0));
+  Check(equal, AbortReason::kDebugHookIsEnabled);
+}
+
 }  // namespace internal
 }  // namespace v8
 
