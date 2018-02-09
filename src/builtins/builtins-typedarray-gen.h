@@ -120,6 +120,9 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
 
   void DebugSanityCheckTypedArrayIndex(TNode<JSTypedArray> array,
                                        SloppyTNode<Smi> index);
+
+  TNode<JSArray> IterableToList(TNode<Context> context, TNode<Object> iterable,
+                                TNode<Object> iterator_fn);
 };
 
 }  // namespace internal

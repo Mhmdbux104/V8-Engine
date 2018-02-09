@@ -14,6 +14,11 @@ var typedArrayConstructors = [
   Float64Array
 ];
 
+function defaultValue(constr) {
+  if (constr == Float32Array || constr == Float64Array) return NaN;
+  return 0;
+}
+
 for (var constructor of typedArrayConstructors) {
   assertEquals(1, constructor.from.length);
 
@@ -46,6 +51,14 @@ for (var constructor of typedArrayConstructors) {
   assertThrows(function() {constructor.from.call([], [])}, TypeError);
   assertThrows(function() {constructor.from.call(1, [])}, TypeError);
   assertThrows(function() {constructor.from.call(undefined, [])}, TypeError);
+
+  // Use a map function that returns non-numbers.
+  function mapper(value, index) {
+    return String.fromCharCode(value);
+  }
+  var d = defaultValue(constructor);
+  assertArrayLikeEquals(
+      constructor.from([72, 69, 89], mapper), [d, d, d], constructor);
 
   // Converting from various other types, demonstrating that it can
   // operate on array-like objects as well as iterables.
