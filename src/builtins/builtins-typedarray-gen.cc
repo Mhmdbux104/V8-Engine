@@ -621,66 +621,9 @@ void TypedArrayBuiltinsAssembler::ConstructByIterable(
   CSA_ASSERT(this, IsCallable(iterator_fn));
   Label fast_path(this), slow_path(this), done(this);
 
-  TVARIABLE(JSReceiver, array_like);
-  TVARIABLE(Object, initial_length);
-
-  // This is a fast-path for ignoring the iterator.
-  // TODO(petermarshall): Port to CSA.
-  Node* elided =
-      CallRuntime(Runtime::kIterableToListCanBeElided, context, iterable);
-  CSA_ASSERT(this, IsBoolean(elided));
-  Branch(IsTrue(elided), &fast_path, &slow_path);
-
-  BIND(&fast_path);
-  {
-    TNode<JSArray> js_array_iterable = CAST(iterable);
-    // This .length access is unobservable, because it being observable would
-    // mean that iteration has side effects, and we wouldn't reach this path.
-    array_like = js_array_iterable;
-    initial_length = LoadJSArrayLength(js_array_iterable);
-    Goto(&done);
-  }
-
-  BIND(&slow_path);
-  {
-    IteratorBuiltinsAssembler iterator_assembler(state());
-
-    // 1. Let iteratorRecord be ? GetIterator(items, method).
-    IteratorRecord iterator_record =
-        iterator_assembler.GetIterator(context, iterable, iterator_fn);
-
-    // 2. Let values be a new empty List.
-    GrowableFixedArray values(state());
-
-    Variable* vars[] = {values.var_array(), values.var_length(),
-                        values.var_capacity()};
-    Label loop_start(this, 3, vars), loop_end(this);
-    Goto(&loop_start);
-    // 3. Let next be true.
-    // 4. Repeat, while next is not false
-    BIND(&loop_start);
-    {
-      //  a. Set next to ? IteratorStep(iteratorRecord).
-      TNode<Object> next = CAST(
-          iterator_assembler.IteratorStep(context, iterator_record, &loop_end));
-      //  b. If next is not false, then
-      //   i. Let nextValue be ? IteratorValue(next).
-      TNode<Object> next_value =
-          CAST(iterator_assembler.IteratorValue(context, next));
-      //   ii. Append nextValue to the end of the List values.
-      values.Push(next_value);
-      Goto(&loop_start);
-    }
-    BIND(&loop_end);
-
-    // 5. Return values.
-    TNode<JSArray> js_array_values = values.ToJSArray(context);
-    array_like = js_array_values;
-    initial_length = LoadJSArrayLength(js_array_values);
-    Goto(&done);
-  }
-
-  BIND(&done);
+  TNode<JSArray> array_like = CAST(
+      CallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn));
+  TNode<Object> initial_length = LoadJSArrayLength(array_like);
   ConstructByArrayLike(context, holder, array_like, initial_length,
                        element_size);
 }
@@ -1608,6 +1551,225 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 
   BIND(&if_not_constructor);
   ThrowTypeError(context, MessageTemplate::kNotConstructor, receiver);
+}
+
+TF_BUILTIN(IterableToList, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
+  TNode<Object> iterator_fn = CAST(Parameter(Descriptor::kIteratorFn));
+
+  Label fast_path(this), slow_path(this), done(this);
+
+  TVARIABLE(JSArray, created_list);
+
+  // This is a fast-path for ignoring the iterator.
+  // TODO(petermarshall): Port to CSA.
+  Node* elided =
+      CallRuntime(Runtime::kIterableToListCanBeElided, context, iterable);
+  CSA_ASSERT(this, IsBoolean(elided));
+  Branch(IsTrue(elided), &fast_path, &slow_path);
+
+  BIND(&fast_path);
+  {
+    created_list = CAST(iterable);
+    Goto(&done);
+  }
+
+  BIND(&slow_path);
+  {
+    IteratorBuiltinsAssembler iterator_assembler(state());
+
+    // 1. Let iteratorRecord be ? GetIterator(items, method).
+    IteratorRecord iterator_record =
+        iterator_assembler.GetIterator(context, iterable, iterator_fn);
+
+    // 2. Let values be a new empty List.
+    GrowableFixedArray values(state());
+
+    Variable* vars[] = {values.var_array(), values.var_length(),
+                        values.var_capacity()};
+    Label loop_start(this, 3, vars), loop_end(this);
+    Goto(&loop_start);
+    // 3. Let next be true.
+    // 4. Repeat, while next is not false
+    BIND(&loop_start);
+    {
+      //  a. Set next to ? IteratorStep(iteratorRecord).
+      TNode<Object> next = CAST(
+          iterator_assembler.IteratorStep(context, iterator_record, &loop_end));
+      //  b. If next is not false, then
+      //   i. Let nextValue be ? IteratorValue(next).
+      TNode<Object> next_value =
+          CAST(iterator_assembler.IteratorValue(context, next));
+      //   ii. Append nextValue to the end of the List values.
+      values.Push(next_value);
+      Goto(&loop_start);
+    }
+    BIND(&loop_end);
+
+    // 5. Return values.
+    TNode<JSArray> js_array_values = values.ToJSArray(context);
+    created_list = js_array_values;
+    Goto(&done);
+  }
+
+  BIND(&done);
+  Return(created_list);
+}
+
+// ES6 #sec-%typedarray%.from
+TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(BuiltinDescriptor::kContext));
+
+  Label check_iterator(this), if_iterator_undefined(this),
+      if_not_constructor(this, Label::kDeferred),
+      if_map_fn_not_callable(this, Label::kDeferred),
+      if_iterator_fn_not_callable(this, Label::kDeferred),
+      unreachable(this, Label::kDeferred);
+
+  CodeStubArguments args(
+      this, ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount)));
+  TNode<Object> source = args.GetOptionalArgumentValue(0, UndefinedConstant());
+
+  // 1. Let C be the this value.
+  // 2. If IsConstructor(C) is false, throw a TypeError exception.
+  TNode<Object> receiver = args.GetReceiver();
+  GotoIf(TaggedIsSmi(receiver), &if_not_constructor);
+  GotoIfNot(IsConstructor(receiver), &if_not_constructor);
+
+  // 3. If mapfn is present and mapfn is not undefined, then
+  TNode<Object> map_fn = args.GetOptionalArgumentValue(1, UndefinedConstant());
+  TVARIABLE(BoolT, mapping, Int32FalseConstant());
+  GotoIf(IsUndefined(map_fn), &check_iterator);
+
+  //  a. If IsCallable(mapfn) is false, throw a TypeError exception.
+  //  b. Let mapping be true.
+  // 4. Else, let mapping be false.
+  GotoIf(TaggedIsSmi(map_fn), &if_map_fn_not_callable);
+  GotoIfNot(IsCallable(map_fn), &if_map_fn_not_callable);
+  mapping = Int32TrueConstant();
+  Goto(&check_iterator);
+
+  BIND(&check_iterator);
+  {
+    // 6. Let usingIterator be ? GetMethod(source, @@iterator).
+    TNode<Object> iterator_fn =
+        CAST(GetMethod(context, source, isolate()->factory()->iterator_symbol(),
+                       &if_iterator_undefined));
+    GotoIf(TaggedIsSmi(iterator_fn), &if_iterator_fn_not_callable);
+    GotoIfNot(IsCallable(iterator_fn), &if_iterator_fn_not_callable);
+
+    // We are using the iterator.
+
+    // 7. If usingIterator is not undefined, then
+    //  a. Let values be ? IterableToList(source, usingIterator).
+    //  b. Let len be the number of elements in values.
+    TNode<JSArray> values = CAST(
+        CallBuiltin(Builtins::kIterableToList, context, source, iterator_fn));
+    // TODO(petermarshall): This cast is wrong - we can't guarantee that the
+    // length is in smi range.
+    TNode<Smi> len = CAST(LoadJSArrayLength(values));
+
+    //  c. Let targetObj be ? TypedArrayCreate(C, «len»).
+    TNode<JSTypedArray> target_obj =
+        CreateByLength(context, receiver, len, "%TypedArray%.from");
+
+    TNode<Word32T> elements_kind = LoadElementsKind(target_obj);
+    TNode<FixedArrayBase> elements = LoadElements(values);
+
+    // 5. If thisArg is present, let T be thisArg; else let T be undefined.
+    TNode<Object> this_arg =
+        args.GetOptionalArgumentValue(2, UndefinedConstant());
+
+    //  d. Let k be 0.
+    //  e. Repeat, while k < len
+    //   i. Let Pk be ! ToString(k).
+    //   ii. Let kValue be the first element of values and remove that element
+    //       from values.
+    //   iii. If mapping is true, then
+    //    1. Let mappedValue be ? Call(mapfn, T, « kValue, k »).
+    //   iv. Else, let mappedValue be kValue.
+    //   v. Perform ? Set(targetObj, Pk, mappedValue, true).
+    //   vi. Increase k by 1.
+    //  f. Assert: values is now an empty List.
+    DispatchTypedArrayByElementsKind(
+        elements_kind,
+        [&](ElementsKind kind, int size, int typed_array_fun_index) {
+          BuildFastLoop(
+              SmiConstant(0), len,
+              [&](Node* index) {
+                Label set(this);
+
+                TNode<Object> k_value = CAST(
+                    LoadFixedArrayElement(elements, index, 0, SMI_PARAMETERS));
+
+                TVARIABLE(Object, mapped_value, k_value);
+                GotoIfNot(mapping, &set);
+
+                mapped_value =
+                    CAST(CallJS(CodeFactory::Call(isolate()), context, map_fn,
+                                this_arg, k_value, index));
+                Goto(&set);
+
+                BIND(&set);
+                TNode<Number> number_value =
+                    ToNumber_Inline(context, mapped_value);
+                // map_fn or ToNumber could have executed JavaScript code, but
+                // they could not have accessed the new typed array.
+                DebugSanityCheckTypedArrayIndex(target_obj, index);
+                // Since we can guarantee that "number_value" is Number type,
+                // PrepareValueForWriteToTypedArray cannot bail out.
+                Node* value = PrepareValueForWriteToTypedArray(
+                    number_value, kind, &unreachable);
+
+                // GC may move backing store in map_fn, thus load backing
+                // store in each iteration of this loop.
+                TNode<IntPtrT> backing_store =
+                    UncheckedCast<IntPtrT>(LoadDataPtr(target_obj));
+                StoreElement(backing_store, kind, index, value, SMI_PARAMETERS);
+              },
+              1, ParameterMode::SMI_PARAMETERS, IndexAdvanceMode::kPost);
+        });
+    //  g. Return targetObj.
+    args.PopAndReturn(target_obj);
+  }
+
+  BIND(&if_iterator_undefined);
+  {
+    Label if_length_not_smi(this, Label::kDeferred);
+    // TODO(me): Find ToObject...
+    TNode<Object> array_like = CAST(source);
+
+    // 10. Let len be ? ToLength(? Get(arrayLike, "length")).
+    Node* array_length =
+        GetProperty(context, array_like, LengthStringConstant());
+    TNode<Smi> len =
+        CAST(ToSmiLength(array_length, context, &if_length_not_smi));
+    // 11. Let targetObj be ? TypedArrayCreate(C, « len »).
+    TNode<JSTypedArray> target_obj =
+        CreateByLength(context, receiver, len, "%TypedArray%.from");
+
+    // Copy using the elements accessor.
+    CallRuntime(Runtime::kTypedArrayCopyElements, context, target_obj,
+                array_like, len);
+    args.PopAndReturn(target_obj);
+
+    BIND(&if_length_not_smi);
+    ThrowRangeError(context, MessageTemplate::kInvalidTypedArrayLength,
+                    array_length);
+  }
+
+  BIND(&if_not_constructor);
+  ThrowTypeError(context, MessageTemplate::kNotConstructor, receiver);
+
+  BIND(&if_map_fn_not_callable);
+  ThrowTypeError(context, MessageTemplate::kCalledNonCallable, map_fn);
+
+  BIND(&if_iterator_fn_not_callable);
+  ThrowTypeError(context, MessageTemplate::kIteratorSymbolNonCallable);
+
+  BIND(&unreachable);
+  Unreachable();
 }
 
 #undef V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP
