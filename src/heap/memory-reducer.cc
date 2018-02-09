@@ -53,6 +53,14 @@ void MemoryReducer::TimerTask::RunInternal() {
   memory_reducer_->NotifyTimer(event);
 }
 
+MemoryReducer::MemoryReducer(Heap* heap)
+    : heap_(heap),
+      state_(kDone, 0, 0.0, 0.0, 0),
+      js_calls_counter_(0),
+      js_calls_sample_time_ms_(0.0) {
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(heap_->isolate());
+  task_runner_ = V8::GetCurrentPlatform()->GetForegroundTaskRunner(v8_isolate);
+}
 
 void MemoryReducer::NotifyTimer(const Event& event) {
   DCHECK_EQ(kTimer, event.type);
@@ -204,10 +212,9 @@ void MemoryReducer::ScheduleTimer(double time_ms, double delay_ms) {
   DCHECK_LT(0, delay_ms);
   // Leave some room for precision error in task scheduler.
   const double kSlackMs = 100;
-  v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap()->isolate());
-  auto timer_task = new MemoryReducer::TimerTask(this);
-  V8::GetCurrentPlatform()->CallDelayedOnForegroundThread(
-      isolate, timer_task, (delay_ms + kSlackMs) / 1000.0);
+  std::unique_ptr<Task> timer_task(new MemoryReducer::TimerTask(this));
+  task_runner_->PostDelayedTask(std::move(timer_task),
+                                (delay_ms + kSlackMs) / 1000.0);
 }
 
 void MemoryReducer::TearDown() { state_ = State(kDone, 0, 0, 0.0, 0); }
