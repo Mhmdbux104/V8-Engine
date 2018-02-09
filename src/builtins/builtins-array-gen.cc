@@ -1995,9 +1995,7 @@ TF_BUILTIN(ArrayFrom, ArrayPopulatorAssembler) {
   TNode<Object> items = args.GetOptionalArgumentValue(0);
   // The spec doesn't require ToObject to be called directly on the iterable
   // branch, but it's part of GetMethod that is in the spec.
-  // TODO(delphick): Create ToObject_Inline to fast-path the expected case.
-  TNode<Object> array_like =
-      CAST(CallBuiltin(Builtins::kToObject, context, items));
+  TNode<JSReceiver> array_like = ToObject_Inline(context, items);
 
   TVARIABLE(Object, array);
   TVARIABLE(Number, length);

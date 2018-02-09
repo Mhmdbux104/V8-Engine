@@ -5909,6 +5909,23 @@ Node* CodeStubAssembler::JSReceiverToPrimitive(Node* context, Node* input) {
   return result.value();
 }
 
+TNode<JSReceiver> CodeStubAssembler::ToObject_Inline(
+    SloppyTNode<Context> context, SloppyTNode<Object> input) {
+  TVARIABLE(Object, var_result, input);
+  Label done(this), runtime(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(input), &runtime);
+  Branch(IsJSReceiver(input), &done, &runtime);
+
+  BIND(&runtime);
+  {
+    var_result = CAST(CallBuiltin(Builtins::kToObject, context, input));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return CAST(var_result);
+}
+
 Node* CodeStubAssembler::ToSmiIndex(Node* const input, Node* const context,
                                     Label* range_error) {
   VARIABLE(result, MachineRepresentation::kTagged, input);
