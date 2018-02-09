@@ -17,6 +17,7 @@ namespace internal {
   V(kAllocatingNonEmptyPackedArray, "Allocating non-empty packed array")       \
   V(kAllocationIsNotDoubleAligned, "Allocation is not double aligned")         \
   V(kCodeObjectNotProperlyPatched, "Code object not properly patched")         \
+  V(kDebugHookIsEnabled, "Debug hook is enabled")                              \
   V(kExpectedAllocationSite, "Expected allocation site")                       \
   V(kExpectedFeedbackVector, "Expected feedback vector")                       \
   V(kExpectedOptimizationSentinel,                                             \
@@ -98,6 +99,7 @@ namespace internal {
   V(kCodeGenerationFailed, "Code generation failed")                        \
   V(kCyclicObjectStateDetectedInEscapeAnalysis,                             \
     "Cyclic object state detected by escape analysis")                      \
+  V(kDebugHookIsEnabled, "Debug hook is enabled")                           \
   V(kFunctionBeingDebugged, "Function is being debugged")                   \
   V(kGraphBuildingFailed, "Optimized graph construction failed")            \
   V(kLiveEdit, "LiveEdit")                                                  \
