@@ -31,6 +31,7 @@ constexpr Register kJavaScriptCallNewTargetRegister = r3;
 constexpr Register kOffHeapTrampolineRegister = r4;
 constexpr Register kRuntimeCallFunctionRegister = r1;
 constexpr Register kRuntimeCallArgCountRegister = r0;
+constexpr Register kSpeculationPoisonRegister = Register::no_reg();
 
 // ----------------------------------------------------------------------------
 // Static helper functions
@@ -533,6 +534,8 @@ class TurboAssembler : public Assembler {
     return false;
 #endif
   }
+
+  void ResetSpeculationPoisonRegister();
 
  private:
   bool has_frame_ = false;
