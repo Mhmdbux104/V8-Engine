@@ -58,6 +58,7 @@ namespace internal {
 #define kOffHeapTrampolineRegister ip0
 #define kRuntimeCallFunctionRegister x1
 #define kRuntimeCallArgCountRegister x0
+#define kSpeculationPoisonRegister (Register::no_reg())
 
 #define LS_MACRO_LIST(V)                                     \
   V(Ldrb, Register&, rt, LDRB_w)                             \
@@ -1194,6 +1195,8 @@ class TurboAssembler : public Assembler {
   inline void Fcvtmu(const Register& rd, const VRegister& fn);
   inline void Fcvtas(const Register& rd, const VRegister& fn);
   inline void Fcvtau(const Register& rd, const VRegister& fn);
+
+  void ResetSpeculationPoisonRegister();
 
  protected:
   // The actual Push and Pop implementations. These don't generate any code
