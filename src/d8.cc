@@ -84,15 +84,37 @@ class ArrayBufferAllocatorBase : public v8::ArrayBuffer::Allocator {
     allocator_->Free(data, length);
   }
 
-  void* Reserve(size_t length) override { return allocator_->Reserve(length); }
+  void* Reserve(size_t length) override {
+    size_t page_size = i::AllocatePageSize();
+    size_t allocated = RoundUp(length, page_size);
+    void* address = i::AllocatePages(i::GetRandomMmapAddr(), allocated,
+                                     page_size, PageAllocator::kNoAccess);
+    return address;
+  }
 
   void Free(void* data, size_t length, AllocationMode mode) override {
-    allocator_->Free(data, length, mode);
+    switch (mode) {
+      case v8::ArrayBuffer::Allocator::AllocationMode::kNormal: {
+        return Free(data, length);
+      }
+      case v8::ArrayBuffer::Allocator::AllocationMode::kReservation: {
+        size_t page_size = i::AllocatePageSize();
+        size_t allocated = RoundUp(length, page_size);
+        CHECK(i::FreePages(data, allocated));
+        return;
+      }
+    }
   }
 
   void SetProtection(void* data, size_t length,
                      Protection protection) override {
-    allocator_->SetProtection(data, length, protection);
+    DCHECK(protection == v8::ArrayBuffer::Allocator::Protection::kNoAccess ||
+           protection == v8::ArrayBuffer::Allocator::Protection::kReadWrite);
+    PageAllocator::Permission permission =
+        (protection == v8::ArrayBuffer::Allocator::Protection::kReadWrite)
+            ? PageAllocator::kReadWrite
+            : PageAllocator::kNoAccess;
+    CHECK(i::SetPermissions(data, length, permission));
   }
 
  private:
@@ -119,18 +141,6 @@ class ShellArrayBufferAllocator : public ArrayBufferAllocatorBase {
     } else {
       ArrayBufferAllocatorBase::Free(data, length);
     }
-  }
-
-  void* Reserve(size_t length) override {
-    // |length| must be over the threshold so we can distinguish VM from
-    // malloced memory.
-    DCHECK_LE(kVMThreshold, length);
-    return ArrayBufferAllocatorBase::Reserve(length);
-  }
-
-  void Free(void* data, size_t length, AllocationMode) override {
-    // Ignore allocation mode; the appropriate action is determined by |length|.
-    Free(data, length);
   }
 
  private:
@@ -170,14 +180,6 @@ class MockArrayBufferAllocator : public ArrayBufferAllocatorBase {
 
   void Free(void* data, size_t length) override {
     return ArrayBufferAllocatorBase::Free(data, Adjust(length));
-  }
-
-  void* Reserve(size_t length) override {
-    return ArrayBufferAllocatorBase::Reserve(Adjust(length));
-  }
-
-  void Free(void* data, size_t length, AllocationMode mode) override {
-    return ArrayBufferAllocatorBase::Free(data, Adjust(length), mode);
   }
 
  private:
