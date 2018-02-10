@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "858d5002_6e07bcdd",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1002541
+      },
+      "writtenOn": "2018-02-10T15:27:29Z",
+      "side": 1,
+      "message": "Given that CallCountField has shift defined as 1, CallCountField::decode shifts by one bit down. Does it not need to be wrapped in a corresponding encode() call to do the opposite shift (resulting in just masking |value| against the call-count bits)? This seems like it would divide the call count by 2 on each execution.",
+      "range": {
+        "startLine": 689,
+        "startChar": 32,
+        "endLine": 689,
+        "endChar": 61
+      },
+      "revId": "7be22a8c620d73e976ebdfd6f8c2e95af918e66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
