@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "640d4f1b_3876e474",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-12T14:43:10Z",
+      "side": 1,
+      "message": "We cannot trust this length value, so it is not safe to call TypedArrayCopyElements for this case. Also, when the source is a typed array, the typed array can be detached when accessing length property. Check this example:\n\n```\nlet ta1 \u003d new Uint8Array(1024).fill(1);\nObject.defineProperty(ta1, \"length\", {get: function() {\n  // %ArrayBufferNeuter(ta1.buffer);\n  // let ta3 \u003d new Uint8Array(1024).fill(2);\n  return 10000000;\n}});\ndelete ta1[Symbol.iterator];\ndelete ta1.__proto__[Symbol.iterator];\ndelete ta1.__proto__.__proto__[Symbol.iterator];\nlet ta2 \u003d Uint8Array.from(ta1);\nconsole.log(ta2);\nconsole.log(ta2.length);\n```",
+      "revId": "cd15d3fda3b50930a7427cf362a5d4cb87767997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
