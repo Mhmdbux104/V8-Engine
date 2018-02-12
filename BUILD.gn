@@ -1863,6 +1863,8 @@ v8_source_set("v8_base") {
     "src/objects/literal-objects.h",
     "src/objects/map-inl.h",
     "src/objects/map.h",
+    "src/objects/maybe-object-inl.h",
+    "src/objects/maybe-object.h",
     "src/objects/module-inl.h",
     "src/objects/module.cc",
     "src/objects/module.h",
@@ -2595,7 +2597,7 @@ v8_component("v8_libbase") {
     if (current_os != "aix") {
       sources += [
         "src/base/platform/platform-posix-time.cc",
-        "src/base/platform/platform-posix-time.h"
+        "src/base/platform/platform-posix-time.h",
       ]
     }
   }

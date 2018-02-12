@@ -28,29 +28,52 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
          slot_address += kPointerSize) {
       Object** slot = reinterpret_cast<Object**>(slot_address);
       Object* target = *slot;
+      DCHECK(!Internals::HasWeakHeapObjectTag(target));
+      if (target->IsHeapObject()) {
+        HandleSlot(host, slot_address, HeapObject::cast(target));
+      }
+    }
+  }
+
+  inline void VisitPointers(HeapObject* host, MaybeObject** start,
+                            MaybeObject** end) final {
+    // Treat weak references as strong.
+    for (Address slot_address = reinterpret_cast<Address>(start);
+         slot_address < reinterpret_cast<Address>(end);
+         slot_address += kPointerSize) {
+      MaybeObject** slot = reinterpret_cast<MaybeObject**>(slot_address);
+      MaybeObject* target = *slot;
+      HeapObject* heap_object;
+      if (target->IsStrongOrWeakHeapObject(&heap_object)) {
+        HandleSlot(host, slot_address, heap_object);
+      }
+    }
+  }
+
+  inline void HandleSlot(HeapObject* host, Address slot_address,
+                         HeapObject* target) {
+    HeapObjectReference** slot =
+        reinterpret_cast<HeapObjectReference**>(slot_address);
+    scavenger_->PageMemoryFence(target);
+
+    if (heap_->InFromSpace(target)) {
+      scavenger_->ScavengeObject(slot, target);
+      bool success = (*slot)->IsStrongOrWeakHeapObject(&target);
+      USE(success);
+      DCHECK(success);
       scavenger_->PageMemoryFence(target);
 
-      if (target->IsHeapObject()) {
-        if (heap_->InFromSpace(target)) {
-          scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(slot),
-                                     HeapObject::cast(target));
-          target = *slot;
-          scavenger_->PageMemoryFence(target);
-
-          if (heap_->InNewSpace(target)) {
-            SLOW_DCHECK(target->IsHeapObject());
-            SLOW_DCHECK(heap_->InToSpace(target));
-            RememberedSet<OLD_TO_NEW>::Insert(Page::FromAddress(slot_address),
-                                              slot_address);
-          }
-          SLOW_DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(
-              HeapObject::cast(target)));
-        } else if (record_slots_ &&
-                   MarkCompactCollector::IsOnEvacuationCandidate(
-                       HeapObject::cast(target))) {
-          heap_->mark_compact_collector()->RecordSlot(host, slot, target);
-        }
+      if (heap_->InNewSpace(target)) {
+        SLOW_DCHECK(target->IsHeapObject());
+        SLOW_DCHECK(heap_->InToSpace(target));
+        RememberedSet<OLD_TO_NEW>::Insert(Page::FromAddress(slot_address),
+                                          slot_address);
       }
+      SLOW_DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(
+          HeapObject::cast(target)));
+    } else if (record_slots_ && MarkCompactCollector::IsOnEvacuationCandidate(
+                                    HeapObject::cast(target))) {
+      heap_->mark_compact_collector()->RecordSlot(host, slot, target);
     }
   }
 
@@ -161,6 +184,7 @@ void Scavenger::Finalize() {
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, Object** p) {
+  DCHECK(!Internals::HasWeakHeapObjectTag(*p));
   ScavengePointer(p);
 }
 
@@ -174,7 +198,7 @@ void RootScavengeVisitor::ScavengePointer(Object** p) {
   Object* object = *p;
   if (!heap_->InNewSpace(object)) return;
 
-  scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(p),
+  scavenger_->ScavengeObject(reinterpret_cast<HeapObjectReference**>(p),
                              reinterpret_cast<HeapObject*>(object));
 }
 
