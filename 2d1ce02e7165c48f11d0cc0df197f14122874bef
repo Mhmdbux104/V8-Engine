@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7625161f_21de681a",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-12T12:22:13Z",
+      "side": 1,
+      "message": "Non-actionable comment, just for posterity: Note that there are corner-cases where JIT-generated code is allocated outside of the code region. For example on some architectures (e.g. I think MIPS64) only large code objects end up there. That being said, I think for ia32 and x64 (the ones where {IsNoFrameRegion} is actually implemented) this should work.",
+      "range": {
+        "startLine": 210,
+        "startChar": 57,
+        "endLine": 210,
+        "endChar": 65
+      },
+      "revId": "2d1ce02e7165c48f11d0cc0df197f14122874bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
