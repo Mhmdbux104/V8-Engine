@@ -34,6 +34,24 @@
       "revId": "8b8e353ca17e059f97ce3efd8f376a97bb0e5a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa1235d_70039c2a",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-12T19:34:05Z",
+      "side": 1,
+      "message": "Will do. Filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d7442 to track this work (since there\u0027ll be some cleanup to do if the removal sticks).",
+      "parentUuid": "029b3edf_b46e71b4",
+      "revId": "8b8e353ca17e059f97ce3efd8f376a97bb0e5a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
