@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1c24cd7_957293f2",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-12T08:27:46Z",
+      "side": 1,
+      "message": "Nice catch :)",
+      "revId": "d02951fc4b2ade53e6e638c8a4f17cb115fc29ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9de010e_40eb48bf",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-12T08:27:46Z",
+      "side": 1,
+      "message": "Let\u0027s make this a normal checked CAST instead?",
+      "revId": "d02951fc4b2ade53e6e638c8a4f17cb115fc29ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
