@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12561530_c0f0172e",
+        "filename": "src/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-12T09:46:49Z",
+      "side": 0,
+      "message": "Afais the new code path doesn\u0027t preserve this property (that we first allocate, and only then get the raw pointer from the string and use it). Why\u0027s that?",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 66
+      },
+      "revId": "738b5c273fd64eafa5aedf065b68541c845f219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

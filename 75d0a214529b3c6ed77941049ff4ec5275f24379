@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c87558d2_af4eb921",
+        "filename": "src/unicode-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-12T09:46:49Z",
+      "side": 1,
+      "message": "This is slightly surprising choice of the return value, as the ++ operator usually returns the iterator type, not the value type.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "75d0a214529b3c6ed77941049ff4ec5275f24379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
