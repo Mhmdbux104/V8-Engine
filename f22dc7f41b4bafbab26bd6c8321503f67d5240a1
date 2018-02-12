@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "185d067e_6e3177e5",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-12T14:35:21Z",
+      "side": 1,
+      "message": "It might be better to use the GrowableFixedArray like in ConstructByIterable - then if the filter function returns false a lot, you\u0027ll save a lot of space. But of course the downsides are that we have to reallocate and copy the fixed array when it is growable. Could you implement it using that in another patchset and we could compare them for a few different cases? Not sure if it will affect size as well - currently this builtin is 9220 bytes.",
+      "range": {
+        "startLine": 1646,
+        "startChar": 2,
+        "endLine": 1648,
+        "endChar": 43
+      },
+      "revId": "f22dc7f41b4bafbab26bd6c8321503f67d5240a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
