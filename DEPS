@@ -14,8 +14,6 @@ vars = {
 deps = {
   'v8/build':
     Var('chromium_url') + '/chromium/src/build.git' + '@' + '792040c9f0593454829f105d58ea08a3c6d9d491',
-  'v8/tools/gyp':
-    Var('chromium_url') + '/external/gyp.git' + '@' + 'd61a9397e668fa9843c4aa7da9e79460fe590bfb',
   'v8/third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + 'd888fd2a1be890f4d35e43f68d6d79f42519a357',
   'v8/third_party/instrumented_libraries':
