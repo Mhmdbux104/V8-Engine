@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d20b156d_00faea3e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-12T17:07:04Z",
+      "side": 1,
+      "message": "maybe an opportunity for future simplification:\n\nQ: Is the memory cost of allocating the Template Object during bytecode generation (rather than at runtime when the path is reached) really that bad, compared to only allocating the TemplateObjectDescriptor?\n\nI don\u0027t 100% know if this would work, but:\n\n- Store TemplateObjectDescriptor in FeedbackMetaData (ideally, don\u0027t include this extra slot in the slot count, as it\u0027s not needed by individual feedback vectors)\n- During feedback vector allocation, create a new copy of the template object using the descriptor in FeedbackMetaData\n- eliminate the constant pool operand, and simplify this handler to always return the cached value (never uninitialized)",
+      "revId": "ba54171be6c14fb95b25be6f4ffdd98d60e8d172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
