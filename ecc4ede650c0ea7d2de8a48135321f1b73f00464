@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eac63da_65c9dcc9",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-12T08:42:17Z",
+      "side": 1,
+      "message": "As per offline discussion: LGTM in general, but it would be even better to limit this to the code range on 64-bit architectures.",
+      "revId": "ecc4ede650c0ea7d2de8a48135321f1b73f00464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
