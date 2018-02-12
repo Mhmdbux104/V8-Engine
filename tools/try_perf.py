@@ -22,7 +22,9 @@ BOTS = {
 
 # This list will contain builder names that should be triggered on an internal
 # swarming bucket instead of internal Buildbot master.
-SWARMING_BOTS = []
+SWARMING_BOTS = [
+  'v8_linux64_perf_try'
+]
 
 DEFAULT_BOTS = [
   'v8_arm32_perf_try',
@@ -110,7 +112,7 @@ def main():
 
   swarming_bots = [bot for bot in options.bots if bot in SWARMING_BOTS]
   if swarming_bots:
-    _trigger_bots('luci.v8-internal', swarming_bots, options)
+    _trigger_bots('luci.v8-internal.try', swarming_bots, options)
 
 
 if __name__ == '__main__':  # pragma: no cover
