@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2327c62f_f6a95fab",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-12T15:56:10Z",
+      "side": 1,
+      "message": "Please mention here the difference to PromiseCapabilityDefaultResolve, namely that it assumes the given promise has not yet been resolved.",
+      "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ca2b9f9_55be62a7",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 1
