@@ -22,6 +22,30 @@
       "revId": "738b5c273fd64eafa5aedf065b68541c845f219a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fa6175_83dafa14",
+        "filename": "src/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1191225
+      },
+      "writtenOn": "2018-02-12T18:42:37Z",
+      "side": 0,
+      "message": "I\u0027m afraid I don\u0027t follow. Does allocation of the SeqTwoByteString somehow affect ascii_data? Or are we worried about non_ascii_start inside NewStringFromUTf8?",
+      "parentUuid": "12561530_c0f0172e",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 66
+      },
+      "revId": "738b5c273fd64eafa5aedf065b68541c845f219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
