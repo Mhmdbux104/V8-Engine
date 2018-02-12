@@ -16005,7 +16005,7 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
   MaybeHandle<Object> then;
   if (isolate->IsPromiseThenLookupChainIntact(
           Handle<JSReceiver>::cast(resolution))) {
-    // We can skip the "then" lookup on {resolution} if it's [[Prototype]]
+    // We can skip the "then" lookup on {resolution} if its [[Prototype]]
     // is the (initial) Promise.prototype and the Promise#then protector
     // is intact, as that guards the lookup path for the "then" property
     // on JSPromise instances which have the (initial) %PromisePrototype%.

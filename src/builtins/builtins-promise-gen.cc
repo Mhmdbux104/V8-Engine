@@ -1055,7 +1055,7 @@ TF_BUILTIN(PromiseRejectReactionJob, PromiseBuiltinsAssembler) {
                      PromiseReaction::kReject);
 }
 
-TF_BUILTIN(PromiseResolveWrapper, PromiseBuiltinsAssembler) {
+TF_BUILTIN(PromiseResolveTrampoline, PromiseBuiltinsAssembler) {
   //  1. Let C be the this value.
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* value = Parameter(Descriptor::kValue);
@@ -1530,7 +1530,7 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
   Node* const result_map = LoadMap(resolution);
   GotoIfNot(IsJSReceiverMap(result_map), &if_fulfill);
 
-  // We can skip the "then" lookup on {resolution} if it's [[Prototype]]
+  // We can skip the "then" lookup on {resolution} if its [[Prototype]]
   // is the (initial) Promise.prototype and the Promise#then protector
   // is intact, as that guards the lookup path for the "then" property
   // on JSPromise instances which have the (initial) %PromisePrototype%.
