@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca2b9f9_55be62a7",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-12T14:15:38Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 1533,
+        "startChar": 54,
+        "endLine": 1533,
+        "endChar": 58
+      },
+      "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b333dd0_f7f249c7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4065,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-12T14:15:38Z",
+      "side": 1,
+      "message": "Have you thought of merging these two? They are almost identical.",
+      "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
