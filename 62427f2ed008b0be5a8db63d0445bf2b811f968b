@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f220ad2f_e0f1511e",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-12T08:45:40Z",
+      "side": 1,
+      "message": "I\u0027d like to try this, but as a separate CL to keep roughly the bytecode handlers using roughly the same codegen as they do now.",
+      "parentUuid": "3f33a3b6_ff126866",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 38
+      },
+      "revId": "62427f2ed008b0be5a8db63d0445bf2b811f968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f6d854a_44b26a8c",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 6
@@ -69,6 +93,30 @@
       "revId": "62427f2ed008b0be5a8db63d0445bf2b811f968b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89be80e0_37f16309",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-12T08:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c44cc1_c5d6efee",
+      "range": {
+        "startLine": 188,
+        "startChar": 11,
+        "endLine": 188,
+        "endChar": 27
+      },
+      "revId": "62427f2ed008b0be5a8db63d0445bf2b811f968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
