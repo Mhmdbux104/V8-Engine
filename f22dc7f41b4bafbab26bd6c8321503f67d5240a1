@@ -22,6 +22,29 @@
       "revId": "f22dc7f41b4bafbab26bd6c8321503f67d5240a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7af425c_f3af955e",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-12T14:38:21Z",
+      "side": 1,
+      "message": "If you use GrowableFixedArray and then call ToArray, you could call into the elements accessor via TypedArrayCopyElements - it is already very optimized so hopefully the call to C++ overhead would not hurt too much. Could you try it and see if it hurts performance too much? We would save on the size of the function by avoiding this 9x multiplier in size of EmitElementStore and LoadFixedArrayElement.",
+      "range": {
+        "startLine": 1702,
+        "startChar": 2,
+        "endLine": 1702,
+        "endChar": 34
+      },
+      "revId": "f22dc7f41b4bafbab26bd6c8321503f67d5240a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
