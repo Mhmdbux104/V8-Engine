@@ -22,6 +22,30 @@
       "revId": "7be22a8c620d73e976ebdfd6f8c2e95af918e66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f14dac4_c2312b01",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1119593
+      },
+      "writtenOn": "2018-02-12T06:17:04Z",
+      "side": 1,
+      "message": "You\u0027re right, this is bug. I\u0027m preparing a CL to fix it. Thanks for spotting!",
+      "parentUuid": "858d5002_6e07bcdd",
+      "range": {
+        "startLine": 689,
+        "startChar": 32,
+        "endLine": 689,
+        "endChar": 61
+      },
+      "revId": "7be22a8c620d73e976ebdfd6f8c2e95af918e66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
