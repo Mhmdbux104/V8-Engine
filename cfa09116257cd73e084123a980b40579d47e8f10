@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22555fe2_b880b86a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-02-12T10:26:57Z",
+      "side": 1,
+      "message": "This assert read IsFixedArray in the original CL.",
+      "revId": "cfa09116257cd73e084123a980b40579d47e8f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
