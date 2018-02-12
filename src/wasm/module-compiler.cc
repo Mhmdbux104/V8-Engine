@@ -3007,6 +3007,25 @@ void InstanceBuilder::ProcessExports(
     // Fill the table to cache the exported JSFunction wrappers.
     js_wrappers_.insert(js_wrappers_.begin(), module_->functions.size(),
                         Handle<JSFunction>::null());
+
+    // If an imported WebAssembly function gets exported, the exported function
+    // has to be identical to to imported function. Therefore we put all
+    // imported WebAssembly functions into the js_wrappers_ list.
+    //
+    // Not all imports are functions, so we have to count the number of
+    // functions we see.
+    int func_index = 0;
+    for (int index = 0; index < static_cast<int>(module_->import_table.size());
+         ++index) {
+      if (module_->import_table[index].kind == kExternalFunction) {
+        Handle<Object> value = sanitized_imports_[index].value;
+        if (WasmExportedFunction::IsWasmExportedFunction(*value)) {
+          js_wrappers_[func_index] =
+              Handle<JSFunction>::cast(sanitized_imports_[index].value);
+        }
+        ++func_index;
+      }
+    }
   }
 
   Handle<JSObject> exports_object;
