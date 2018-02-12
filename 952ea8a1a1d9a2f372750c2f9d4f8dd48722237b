@@ -22,6 +22,30 @@
       "revId": "952ea8a1a1d9a2f372750c2f9d4f8dd48722237b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c705e76b_35b0f7de",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-12T08:10:26Z",
+      "side": 1,
+      "message": "I can guard it with Heap::use_tasks_, but it would be useless. Heap::use_tasks_ is true when this code is executed in the crash. It is only set to false later in Isolate::Deinit.\n\nAs far as I know it is a long-term goal to switch to the task_runner eventually.\n\nThe reason why the task_runner fixes the crash is that with the task_runner we can still post tasks in the beginning of Isolate::Deinit. Posting a task at that time is a nop, the task will actually immediately be canceled again.\n\nIf you remember, you brought up the argument in the task_runner discussion that actually the gin platform does not implement the platform API correctly because the main thread cannot post tasks within Isolate::Deinit anymore. This is what is happening here.",
+      "parentUuid": "1d1579a6_1d546083",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "952ea8a1a1d9a2f372750c2f9d4f8dd48722237b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
