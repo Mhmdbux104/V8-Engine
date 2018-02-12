@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15bf35be_44579f88",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-02-12T23:49:15Z",
+      "side": 1,
+      "message": "nit: this can be constexpr. Also, isn\u0027t this constant already defined somewhere else?",
+      "revId": "c38110220c408aa36d139de5b1bfd785f3d1ce92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
