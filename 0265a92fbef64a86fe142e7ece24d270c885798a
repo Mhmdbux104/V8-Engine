@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ebc8a3a_0d7725b8",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-12T15:03:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4a95b0b_1952aa28",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 51
+      },
+      "revId": "0265a92fbef64a86fe142e7ece24d270c885798a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a59322b8_085417ad",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-12T14:25:48Z",
       "side": 1,
       "message": "In the future we will have to extend this for float values, so please just pass the ValueType directly here.",
+      "range": {
+        "startLine": 382,
+        "startChar": 52,
+        "endLine": 382,
+        "endChar": 67
+      },
+      "revId": "0265a92fbef64a86fe142e7ece24d270c885798a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36217af1_b0cd7b54",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-12T15:03:41Z",
+      "side": 1,
+      "message": "Do you think this should be parameter with default value (which would be kWasmI32, I guess?) or should it always be sent from caller?",
+      "parentUuid": "a59322b8_085417ad",
       "range": {
         "startLine": 382,
         "startChar": 52,
