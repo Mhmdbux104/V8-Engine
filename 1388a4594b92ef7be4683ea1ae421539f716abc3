@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "989376e9_90b7e301",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-12T12:50:15Z",
+      "side": 1,
+      "message": "If you call the function DidAssemblerBailout, it would be more obvious if \"true\" or \"false\" mean a positive outcome.",
+      "range": {
+        "startLine": 160,
+        "startChar": 7,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "1388a4594b92ef7be4683ea1ae421539f716abc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f54784_bfa7133b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-12T12:50:15Z",
+      "side": 1,
+      "message": "Why is this the only place where you have to put this check? How can we make sure that we are not missing some bailout checks?\n\nAs discussed offline, please add a comment which says that ReserverStackSpace is the first call to the platform specific liftoff assembler, and if the implementation of the assembler has not started yet, it should immediately bailout. No later checks should be necessary because if there is no bailout is happening here, an unimplemented assembler should not cause any problems until the execution of FinishFunction.",
+      "revId": "1388a4594b92ef7be4683ea1ae421539f716abc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
