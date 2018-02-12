@@ -324,6 +324,7 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryTask : public CancelableTask {
     TRACE_BACKGROUND_GC(tracer_,
                         GCTracer::BackgroundScope::BACKGROUND_UNMAPPER);
     unmapper_->PerformFreeMemoryOnQueuedChunks<FreeMode::kUncommitPooled>();
+    unmapper_->TaskDone(id());
     unmapper_->pending_unmapping_tasks_semaphore_.Signal();
   }
 
@@ -334,11 +335,19 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryTask : public CancelableTask {
 
 void MemoryAllocator::Unmapper::FreeQueuedChunks() {
   if (heap_->use_tasks() && FLAG_concurrent_sweeping) {
-    if (concurrent_unmapping_tasks_active_ >= kMaxUnmapperTasks) {
+    if (!MakeRoomForNewTask()) {
       // kMaxUnmapperTasks are already running. Avoid creating any more.
+      if (FLAG_trace_unmapper)
+        PrintIsolate(heap_->isolate(),
+                     "Unmapper::FreeQueuedChunks: reached task limit (%d)\n",
+                     kMaxUnmapperTasks);
       return;
     }
     UnmapFreeMemoryTask* task = new UnmapFreeMemoryTask(heap_->isolate(), this);
+    if (FLAG_trace_unmapper)
+      PrintIsolate(heap_->isolate(),
+                   "Unmapper::FreeQueuedChunks: new task id=%" PRIu64 "\n",
+                   task->id());
     DCHECK_LT(concurrent_unmapping_tasks_active_, kMaxUnmapperTasks);
     task_ids_[concurrent_unmapping_tasks_active_++] = task->id();
     V8::GetCurrentPlatform()->CallOnBackgroundThread(
@@ -356,11 +365,72 @@ void MemoryAllocator::Unmapper::WaitUntilCompleted() {
     }
   }
   concurrent_unmapping_tasks_active_ = 0;
+
+  if (FLAG_evict_finished_unmapping_tasks) {
+    base::LockGuard<base::Mutex> guard(&mutex_);
+    concurrent_unmapping_tasks_finished_ = 0;
+  }
+
+  if (FLAG_trace_unmapper)
+    PrintIsolate(heap_->isolate(),
+                 "Unmapper::WaitUntilCompleted: no tasks remaining\n");
+}
+
+void MemoryAllocator::Unmapper::TaskDone(CancelableTaskManager::Id id) {
+  if (FLAG_trace_unmapper)
+    PrintIsolate(heap_->isolate(), "Unmapper::TaskDone: id=%" PRIu64 "\n", id);
+
+  if (FLAG_evict_finished_unmapping_tasks) {
+    base::LockGuard<base::Mutex> guard(&mutex_);
+    DCHECK_LT(concurrent_unmapping_tasks_finished_, kMaxUnmapperTasks);
+    finished_task_ids_[concurrent_unmapping_tasks_finished_] = id;
+    concurrent_unmapping_tasks_finished_++;
+  }
+}
+
+bool MemoryAllocator::Unmapper::MakeRoomForNewTask() {
+  DCHECK_LE(concurrent_unmapping_tasks_active_, kMaxUnmapperTasks);
+  if (concurrent_unmapping_tasks_active_ != kMaxUnmapperTasks) return true;
+
+  if (!FLAG_evict_finished_unmapping_tasks) return false;
+
+  CancelableTaskManager::Id id;
+  {
+    base::LockGuard<base::Mutex> guard(&mutex_);
+    if (concurrent_unmapping_tasks_finished_ == 0) return false;
+    concurrent_unmapping_tasks_finished_--;
+    id = finished_task_ids_[concurrent_unmapping_tasks_finished_];
+  }
+
+  int i = kMaxUnmapperTasks - 1;
+  while (task_ids_[i] != id) {
+    i--;
+    DCHECK_GE(i, 0);
+  }
+  concurrent_unmapping_tasks_active_ = kMaxUnmapperTasks - 1;
+  task_ids_[i] = task_ids_[kMaxUnmapperTasks - 1];
+
+  // The task signaled the semaphore when it finished. We need a wait
+  // to keep the semaphore balanced. The semaphore has already been
+  // signaled, so the wait should succeed immediately.
+  pending_unmapping_tasks_semaphore_.Wait();
+
+  if (FLAG_trace_unmapper)
+    PrintIsolate(heap_->isolate(),
+                 "Unmapper::MakeRoomForNewTask: evicted id=%" PRIu64 "\n", id);
+
+  return true;
 }
 
 template <MemoryAllocator::Unmapper::FreeMode mode>
 void MemoryAllocator::Unmapper::PerformFreeMemoryOnQueuedChunks() {
   MemoryChunk* chunk = nullptr;
+  if (FLAG_trace_unmapper) {
+    base::LockGuard<base::Mutex> guard(&mutex_);
+    PrintIsolate(heap_->isolate(),
+                 "Unmapper::PerformFreeMemoryOnQueuedChunks: chunk_count_=%d\n",
+                 chunk_count_);
+  }
   // Regular chunks.
   while ((chunk = GetMemoryChunkSafe<kRegular>()) != nullptr) {
     bool pooled = chunk->IsFlagSet(MemoryChunk::POOLED);
