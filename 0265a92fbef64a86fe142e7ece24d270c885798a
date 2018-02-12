@@ -93,6 +93,30 @@
       "revId": "0265a92fbef64a86fe142e7ece24d270c885798a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47f847c_605b512f",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-12T15:10:58Z",
+      "side": 1,
+      "message": "I think always sending it is better, otherwise we might forget to set it properly :)",
+      "parentUuid": "36217af1_b0cd7b54",
+      "range": {
+        "startLine": 382,
+        "startChar": 52,
+        "endLine": 382,
+        "endChar": 67
+      },
+      "revId": "0265a92fbef64a86fe142e7ece24d270c885798a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
