@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1d6098_ef794d47",
+        "filename": "infra/testing/client.v8.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-12T12:13:09Z",
+      "side": 1,
+      "message": "The CL was reverted because of test failures of below variants. Sadly we couldn\u0027t see the tests above because of another small oops here.\n\nPlease don\u0027t specify the builder key again on reland, but just add the steps below to the builder config above.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "9808093ef673f79036ec2c6d6636ea372223169f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
