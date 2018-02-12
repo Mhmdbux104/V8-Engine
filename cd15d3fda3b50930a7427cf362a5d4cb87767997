@@ -16,6 +16,24 @@
       "revId": "cd15d3fda3b50930a7427cf362a5d4cb87767997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092dc707_2a3d89ef",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-12T16:08:02Z",
+      "side": 1,
+      "message": "ohhhh good point, thanks. I guess if we make sure the typed array backing store is initialized to 0s, we could loosen the checks in TypedArrayCopyElements. I\u0027ll think about it a bit more",
+      "parentUuid": "640d4f1b_3876e474",
+      "revId": "cd15d3fda3b50930a7427cf362a5d4cb87767997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
