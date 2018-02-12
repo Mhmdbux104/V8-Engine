@@ -11,11 +11,12 @@
 #include "src/base/hashmap.h"
 #include "src/collector.h"
 #include "src/messages.h"
-#include "src/parsing/preparse-data-format.h"
-
 namespace v8 {
 namespace internal {
 
+// (TODO:mythria) We should move somewhere else. This is used
+// by code serializer and after parser cache is removed
+// it is not used in parser anymore.
 class ScriptData {
  public:
   ScriptData(const byte* data, int length);
@@ -72,25 +73,6 @@ class PreParserLogger final {
   // For function entries.
   int num_parameters_;
   int num_inner_functions_;
-};
-
-class ParserLogger final {
- public:
-  ParserLogger();
-
-  void LogFunction(int start, int end, int num_parameters,
-                   LanguageMode language_mode, bool uses_super_property,
-                   int num_inner_functions);
-
-  ScriptData* GetScriptData();
-
- private:
-  Collector<unsigned> function_store_;
-  unsigned preamble_[PreparseDataConstants::kHeaderSize];
-
-#ifdef DEBUG
-  int prev_start_;
-#endif
 };
 
 class PreParseData final {
