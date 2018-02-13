@@ -91,6 +91,30 @@
       "revId": "204811293f0e258378a8bb391bce9f5029669257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919eb3ca_ae54e887",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-13T16:36:01Z",
+      "side": 1,
+      "message": "This was my suggestion (based on https://chromium-review.googlesource.com/c/v8/v8/+/916561),\n\nThere is a bug here though - it should be:\n __ eor(kSpeculationPoisonRegister, kSpeculationPoisonRegister, Operand(kSpeculationPoisonRegister) ...\n\nThis should still maintain zero when it\u0027s applied multiple times, and saves us an instruction compared to Movcc, but I agree it would be good to be sure this is safe given it\u0027s not mentioned in the white paper.\n\nRodolph - would you be able to verify this is speculation safe? Also, do we need to use the CSDB barrier instruction as specified in the whitepaper?",
+      "parentUuid": "3b949ec5_a024a280",
+      "range": {
+        "startLine": 2738,
+        "startChar": 2,
+        "endLine": 2738,
+        "endChar": 8
+      },
+      "revId": "204811293f0e258378a8bb391bce9f5029669257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
