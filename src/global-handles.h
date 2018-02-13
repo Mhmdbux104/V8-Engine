@@ -77,6 +77,9 @@ class GlobalHandles {
 
   static void MakeWeak(Object*** location_addr);
 
+  static void SetStrongRetainerDescription(Object** location,
+                                           const char* description);
+
   void RecordStats(HeapStats* stats);
 
   // Returns the current number of handles to global objects.
