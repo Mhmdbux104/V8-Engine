@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9001733c_1a41ccbf",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-02-13T21:07:51Z",
+      "side": 1,
+      "message": "Stylewise, I like the (cmp moveq movne) sequence. It really telegraphs meaning!",
+      "parentUuid": "766c183e_96984077",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 65
+      },
+      "revId": "1a1e6a13788af9e79340a3b74733b701228288af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5791d4f1_830232ee",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 1
