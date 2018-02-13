@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e25c9709_6968146f",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "nit: Can we move this down to after the entry-hook? I am not sure if the entry hook preserves this register. Also eventually we want this to be initialized by {GenerateSpeculationPoison}, so right before or after that call seems to be the right place.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 36
+      },
+      "revId": "8c9f11ef1eec7a8562baffda222611cd8d55fd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30cb1b46_8be5b26a",
+        "filename": "src/compiler/jump-threading.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "nit: Indentation is off.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "8c9f11ef1eec7a8562baffda222611cd8d55fd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe34a696_f53573b3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "nit: After rebasing this register is specified on every port, I think we can drop this CHECK by now.",
+      "range": {
+        "startLine": 2210,
+        "startChar": 4,
+        "endLine": 2210,
+        "endChar": 61
+      },
+      "revId": "8c9f11ef1eec7a8562baffda222611cd8d55fd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42fa39e4_2b7f77d3",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "nit: CHECK_EQ",
+      "range": {
+        "startLine": 273,
+        "startChar": 6,
+        "endLine": 273,
+        "endChar": 11
+      },
+      "revId": "8c9f11ef1eec7a8562baffda222611cd8d55fd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

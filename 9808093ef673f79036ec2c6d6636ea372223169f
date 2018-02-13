@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94cb0ef8_5f21cce2",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 0,
+      "message": "question: Why this change? Could we get the DCHECK back?",
+      "range": {
+        "startLine": 1007,
+        "startChar": 6,
+        "endLine": 1007,
+        "endChar": 52
+      },
+      "revId": "9808093ef673f79036ec2c6d6636ea372223169f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153c131f_e2af85af",
+        "filename": "src/compiler/instruction-selector.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 0,
+      "message": "nit: Stray change.",
+      "range": {
+        "startLine": 43,
+        "startChar": 51,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "9808093ef673f79036ec2c6d6636ea372223169f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

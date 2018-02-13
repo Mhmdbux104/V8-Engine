@@ -22,6 +22,76 @@
       "revId": "8ea9f62c5e5d0a8ea9ffb9f24551fbad1b25569a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df42c77f_b90d97f8",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "Ack. Can\u0027t come up with something nicer (or more automatic/robust) either at the moment.",
+      "parentUuid": "bde33ee8_a211d63e",
+      "range": {
+        "startLine": 1764,
+        "startChar": 6,
+        "endLine": 1764,
+        "endChar": 35
+      },
+      "revId": "8ea9f62c5e5d0a8ea9ffb9f24551fbad1b25569a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dedf979_f7dbed31",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "nit: s/ArchDefaultPoisoning/ArchPoisoning/",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "8ea9f62c5e5d0a8ea9ffb9f24551fbad1b25569a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a2567a_ae4df996",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T10:08:24Z",
+      "side": 1,
+      "message": "nit: s/kDefaultPoisoning/kPoisoning/",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 42
+      },
+      "revId": "8ea9f62c5e5d0a8ea9ffb9f24551fbad1b25569a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
