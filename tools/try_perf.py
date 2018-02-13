@@ -22,7 +22,9 @@ BOTS = {
 
 # This list will contain builder names that should be triggered on an internal
 # swarming bucket instead of internal Buildbot master.
-SWARMING_BOTS = []
+SWARMING_BOTS = [
+  'v8_linux64_perf_try'
+]
 
 DEFAULT_BOTS = [
   'v8_arm32_perf_try',
@@ -63,6 +65,7 @@ def _trigger_bots(bucket, bots, options):
   cmd += ['-p \'testfilter=[%s]\'' % ','.join(benchmarks)]
   if options.extra_flags:
     cmd += ['-p \'extra_flags="%s"\'' % options.extra_flags]
+  cmd += ['-p \'luci_experimental=true\'']
   subprocess.check_call(' '.join(cmd), shell=True, cwd=V8_BASE)
 
 def main():
