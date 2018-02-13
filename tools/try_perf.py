@@ -24,6 +24,7 @@ BOTS = {
 # swarming bucket instead of internal Buildbot master.
 SWARMING_BOTS = [
   'v8_linux64_perf_try',
+  'v8_arm32_perf_try',
 ]
 
 DEFAULT_BOTS = [
