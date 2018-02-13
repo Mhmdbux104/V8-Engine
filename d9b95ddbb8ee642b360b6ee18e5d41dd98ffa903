@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688244f2_ae4fa7eb",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16112,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-13T03:02:57Z",
+      "side": 1,
+      "message": "I guess duplicating all this was inevitable.",
+      "revId": "d9b95ddbb8ee642b360b6ee18e5d41dd98ffa903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
