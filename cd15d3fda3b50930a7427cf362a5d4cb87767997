@@ -34,6 +34,24 @@
       "revId": "cd15d3fda3b50930a7427cf362a5d4cb87767997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5eda021_15461ee0",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-13T11:42:54Z",
+      "side": 1,
+      "message": "So I just sent the case where the length doesn\u0027t match the source length to the slow path, then the full property get/sets will handle everything properly.",
+      "parentUuid": "092dc707_2a3d89ef",
+      "revId": "cd15d3fda3b50930a7427cf362a5d4cb87767997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
