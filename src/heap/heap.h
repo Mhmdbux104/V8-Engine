@@ -2630,7 +2630,7 @@ class Heap {
 class HeapStats {
  public:
   static const int kStartMarker = 0xDECADE00;
-  static const int kEndMarker = 0xDECADE01;
+  static const int kEndMarker = kStartMarker + 1;
 
   intptr_t* start_marker;                  //  0
   size_t* new_space_size;                  //  1
@@ -2658,7 +2658,6 @@ class HeapStats {
   char* js_stacktrace;                     // 23
   intptr_t* end_marker;                    // 24
 };
-
 
 class AlwaysAllocateScope {
  public:
