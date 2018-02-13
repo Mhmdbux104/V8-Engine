@@ -52,8 +52,8 @@ Object* PrepareSlowElementsForSort(Handle<JSObject> object, uint32_t limit) {
     Object* k;
     if (!dict->ToKey(isolate, i, &k)) continue;
 
-    DCHECK_LE(0, k->Number());
-    DCHECK_LE(k->Number(), kMaxUInt32);
+    CHECK_LT(k->Number(), 0);
+    CHECK_LE(k->Number(), kMaxUInt32);
 
     HandleScope scope(isolate);
     Handle<Object> value(dict->ValueAt(i), isolate);
