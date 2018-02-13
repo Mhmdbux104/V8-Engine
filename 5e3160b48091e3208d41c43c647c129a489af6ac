@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccb42f23_cb40c561",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-13T09:28:51Z",
+      "side": 1,
+      "message": "There already is kWasmIntPtr defined in LiftoffAssembler.h: https://cs.chromium.org/chromium/src/v8/src/wasm/baseline/liftoff-assembler.h?type\u003dcs\u0026q\u003dkwasmintptr\u0026sq\u003dpackage:chromium\u0026l\u003d37",
+      "revId": "5e3160b48091e3208d41c43c647c129a489af6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
