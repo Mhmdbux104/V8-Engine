@@ -42,6 +42,7 @@ enum class FeedbackSlotKind {
   kStoreNamedStrict,
   kStoreOwnNamed,
   kStoreKeyedStrict,
+  kStoreArrayElement,
   kBinaryOp,
   kCompareOp,
   kStoreDataPropertyInLiteral,
@@ -93,6 +94,10 @@ inline bool IsStoreDataPropertyInLiteralKind(FeedbackSlotKind kind) {
 inline bool IsKeyedStoreICKind(FeedbackSlotKind kind) {
   return kind == FeedbackSlotKind::kStoreKeyedSloppy ||
          kind == FeedbackSlotKind::kStoreKeyedStrict;
+}
+
+inline bool IsStoreArrayElementICKind(FeedbackSlotKind kind) {
+  return kind == FeedbackSlotKind::kStoreArrayElement;
 }
 
 inline bool IsGlobalICKind(FeedbackSlotKind kind) {
@@ -363,6 +368,10 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
     return AddSlot(is_strict(language_mode)
                        ? FeedbackSlotKind::kStoreKeyedStrict
                        : FeedbackSlotKind::kStoreKeyedSloppy);
+  }
+
+  FeedbackSlot AddStoreArrayElementICSlot() {
+    return AddSlot(FeedbackSlotKind::kStoreArrayElement);
   }
 
   FeedbackSlot AddBinaryOpICSlot() {

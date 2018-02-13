@@ -20,3 +20,14 @@
   delete Array.prototype[3];
   delete Array.prototype[4];
 })();
+
+// XXX
+// This passes even when TF treats my IC like KeyedStoreIC because TF doesn't
+// optimize when it sees that a prototype has slow elements. Instead it just
+// calls into the KeyedStoreIC stub which already does the right thing.
+
+// Comparing results of my benchmark.
+// ForOfPush TF code does not contain call to CopyFastSmiOrObjectElements, the
+// others do (two each). Doesn't seem to get called though.
+// Couldn't see anything interesting via both --prof and linux perf. Maybe just
+// due to slightly larger code? Or GC characteristics.

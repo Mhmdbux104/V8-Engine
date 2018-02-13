@@ -57,8 +57,10 @@ class IC {
     return IsLoadIC() || IsLoadGlobalIC() || IsKeyedLoadIC();
   }
   bool IsAnyStore() const {
+    // XXX StoreArrayElement shouldn't be here unless its subclassing StoreIC,
+    // so the name is misleading.
     return IsStoreIC() || IsStoreOwnIC() || IsStoreGlobalIC() ||
-           IsKeyedStoreIC();
+           IsKeyedStoreIC() || IsStoreArrayElementICKind(kind());
   }
 
   static inline bool IsHandler(Object* object);
@@ -131,7 +133,10 @@ class IC {
   bool IsStoreIC() const { return IsStoreICKind(kind_); }
   bool IsStoreOwnIC() const { return IsStoreOwnICKind(kind_); }
   bool IsKeyedStoreIC() const { return IsKeyedStoreICKind(kind_); }
-  bool is_keyed() const { return IsKeyedLoadIC() || IsKeyedStoreIC(); }
+  bool is_keyed() const {
+    return IsKeyedLoadIC() || IsKeyedStoreIC() ||
+           IsStoreArrayElementICKind(kind_);
+  }
   bool ShouldRecomputeHandler(Handle<String> name);
 
   Handle<Map> receiver_map() { return receiver_map_; }
@@ -378,6 +383,26 @@ class KeyedStoreIC : public StoreIC {
   void StoreElementPolymorphicHandlers(MapHandles* receiver_maps,
                                        ObjectHandles* handlers,
                                        KeyedAccessStoreMode store_mode);
+
+  friend class IC;
+};
+
+class StoreArrayElementIC : public KeyedStoreIC {
+ public:
+  StoreArrayElementIC(Isolate* isolate, Handle<FeedbackVector> vector,
+                      FeedbackSlot slot)
+      : KeyedStoreIC(isolate, vector, slot) {
+    DCHECK(IsStoreArrayElementICKind(kind()));
+  }
+
+  // XXX Does GetKeyedAccessStoreMode always take the allow_growth branch?
+
+  void Store(Handle<JSArray> array, Handle<Object> index, Handle<Object> value);
+
+ protected:
+ private:
+  // void UpdateStoreElement(Handle<Map> array_map,
+  //                        KeyedAccessStoreMode store_mode);
 
   friend class IC;
 };
