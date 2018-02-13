@@ -16,6 +16,24 @@
       "revId": "d9b95ddbb8ee642b360b6ee18e5d41dd98ffa903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f371a995_e9cb338d",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16112,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-13T04:13:38Z",
+      "side": 1,
+      "message": "The alternative was what we had before, with artificial entry TFJ entry points and crossing the C++ \u003c-\u003e JS boundary all the time. Since the logic is actually pretty much straight-forward I\u0027d say code duplication is the lesser evil in this case.",
+      "parentUuid": "688244f2_ae4fa7eb",
+      "revId": "d9b95ddbb8ee642b360b6ee18e5d41dd98ffa903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

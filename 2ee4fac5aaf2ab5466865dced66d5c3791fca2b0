@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c6dc291_df02bfb8",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-13T04:13:38Z",
+      "side": 1,
+      "message": "Added a note that ResolvePromise is the algorithm for \"Promise Resolve Functions\" starting at step 6.",
+      "parentUuid": "2327c62f_f6a95fab",
+      "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ca2b9f9_55be62a7",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "09bb3785_207fc2a6",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-13T04:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca2b9f9_55be62a7",
+      "range": {
+        "startLine": 1533,
+        "startChar": 54,
+        "endLine": 1533,
+        "endChar": 58
+      },
+      "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b333dd0_f7f249c7",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2018-02-12T14:15:38Z",
       "side": 1,
       "message": "Have you thought of merging these two? They are almost identical.",
+      "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a5f6d5_6945c030",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4065,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-13T04:13:38Z",
+      "side": 1,
+      "message": "That\u0027s what I had initially, but it was kinda cumbersome to read. So duplicating the code was a lot easier to understand and looked less artificial. Since this code is unlikely to change a lot / at all, I went for this.",
+      "parentUuid": "7b333dd0_f7f249c7",
       "revId": "2ee4fac5aaf2ab5466865dced66d5c3791fca2b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
