@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef1c19b9_77d79373",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-13T16:30:54Z",
+      "side": 1,
+      "message": "A note for future cleanup as we integrate this with the indirect call poisoning - we shouldn\u0027t reset the speculation poison if info-\u003eis_speculation_poison_enabled() is true here, since in that case the poison register will already be initialized based on the code in the prologue.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 2,
+        "endLine": 1199,
+        "endChar": 52
+      },
+      "revId": "8f489e73b23f764801a35abaaf10772406fd4209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
