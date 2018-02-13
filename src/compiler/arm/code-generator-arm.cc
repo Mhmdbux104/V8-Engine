@@ -619,20 +619,12 @@ void CodeGenerator::GenerateSpeculationPoison() {
   int pc_offset = __ pc_offset();
   __ sub(scratch, pc, Operand(pc_offset + TurboAssembler::kPcLoadDelta));
 
-  // Calculate a mask which has all bits set in the normal case, but has all
+  // Set a mask which has all bits set in the normal case, but has all
   // bits cleared if we are speculatively executing the wrong PC.
-  //    difference = (current - expected) | (expected - current)
-  //    poison = ~(difference >> (kBitsPerPointer - 1))
-  __ mov(kSpeculationPoisonRegister, scratch);
-  __ sub(kSpeculationPoisonRegister, kSpeculationPoisonRegister,
-         kJavaScriptCallCodeStartRegister);
-  __ sub(kJavaScriptCallCodeStartRegister, kJavaScriptCallCodeStartRegister,
-         scratch);
-  __ orr(kSpeculationPoisonRegister, kSpeculationPoisonRegister,
-         kJavaScriptCallCodeStartRegister);
-  __ asr(kSpeculationPoisonRegister, kSpeculationPoisonRegister,
-         Operand(kBitsPerPointer - 1));
-  __ mvn(kSpeculationPoisonRegister, Operand(kSpeculationPoisonRegister));
+  __ mov(kSpeculationPoisonRegister, Operand(-1));
+  __ cmp(kJavaScriptCallCodeStartRegister, scratch);
+  __ eor(kSpeculationPoisonRegister, kSpeculationPoisonRegister,
+         Operand(kSpeculationPoisonRegister), SBit::LeaveCC, ne);
 }
 
 // Assembles an instruction after register allocation, producing machine code.

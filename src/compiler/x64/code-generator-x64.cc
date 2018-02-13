@@ -611,10 +611,6 @@ void CodeGenerator::BailoutIfDeoptimized() {
 }
 
 void CodeGenerator::GenerateSpeculationPoison() {
-  // Calculate a mask which has all bits set in the normal case, but has all
-  // bits cleared if we are speculatively executing the wrong PC.
-  //    difference = (current - expected) | (expected - current)
-  //    poison = ~(difference >> (kBitsPerPointer - 1))
   Label current;
   __ bind(&current);
   int pc = __ pc_offset();
@@ -622,12 +618,12 @@ void CodeGenerator::GenerateSpeculationPoison() {
   if (pc != 0) {
     __ subq(rbx, Immediate(pc));
   }
-  __ movp(kSpeculationPoisonRegister, rbx);
-  __ subq(kSpeculationPoisonRegister, kJavaScriptCallCodeStartRegister);
-  __ subq(kJavaScriptCallCodeStartRegister, rbx);
-  __ orq(kSpeculationPoisonRegister, kJavaScriptCallCodeStartRegister);
-  __ sarq(kSpeculationPoisonRegister, Immediate(kBitsPerPointer - 1));
-  __ notq(kSpeculationPoisonRegister);
+  // Set a mask which has all bits set in the normal case, but has all
+  // bits cleared if we are speculatively executing the wrong PC.
+  __ movp(kSpeculationPoisonRegister, Immediate(0));
+  __ cmpp(kJavaScriptCallCodeStartRegister, rbx);
+  __ movp(rbx, Immediate(-1));
+  __ cmovq(equal, kSpeculationPoisonRegister, rbx);
 }
 
 // Assembles an instruction after register allocation, producing machine code.
