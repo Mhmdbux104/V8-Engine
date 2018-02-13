@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0419a154_80d50443",
+        "filename": "src/torque/array.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-13T20:27:53Z",
+      "side": 1,
+      "message": "Copy/pasting spec text isn\u0027t as easy as it looks, eh? :-P\n\nAlso, we have kMaxSafeInteger.",
+      "range": {
+        "startLine": 131,
+        "startChar": 24,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "b9d29b6913729f32faf8908c8eacffd3d82ab33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
