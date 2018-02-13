@@ -1172,7 +1172,9 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
         : heap_(heap),
           allocator_(allocator),
           pending_unmapping_tasks_semaphore_(0),
-          concurrent_unmapping_tasks_active_(0) {
+          concurrent_unmapping_tasks_active_(0),
+          num_unmapping_tasks_(0),
+          chunk_count_(0) {
       chunks_[kRegular].reserve(kReservedQueueingSlots);
       chunks_[kPooled].reserve(kReservedQueueingSlots);
     }
@@ -1229,6 +1231,7 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
     void AddMemoryChunkSafe(MemoryChunk* chunk) {
       base::LockGuard<base::Mutex> guard(&mutex_);
       chunks_[type].push_back(chunk);
+      chunk_count_++;
     }
 
     template <ChunkQueueType type>
@@ -1237,8 +1240,11 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
       if (chunks_[type].empty()) return nullptr;
       MemoryChunk* chunk = chunks_[type].back();
       chunks_[type].pop_back();
+      chunk_count_--;
       return chunk;
     }
+
+    bool MakeRoomForNewTasks();
 
     template <FreeMode mode>
     void PerformFreeMemoryOnQueuedChunks();
@@ -1250,6 +1256,8 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
     CancelableTaskManager::Id task_ids_[kMaxUnmapperTasks];
     base::Semaphore pending_unmapping_tasks_semaphore_;
     intptr_t concurrent_unmapping_tasks_active_;
+    base::AtomicNumber<intptr_t> num_unmapping_tasks_;
+    int chunk_count_;
 
     friend class MemoryAllocator;
   };
