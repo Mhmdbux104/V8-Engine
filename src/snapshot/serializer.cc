@@ -892,6 +892,16 @@ void Serializer<AllocatorT>::ObjectSerializer::OutputCode(int size) {
     code->WipeOutHeader();
   }
 
+#ifdef DEBUG
+  int mode_mask = RelocInfo::ModeMask(RelocInfo::COMMENT);
+  for (RelocIterator it(code, mode_mask); !it.done(); it.next()) {
+    // Comments store pointers to arbitrary C-strings on the C++ heap. These
+    // are unhandled by serialization and might not exist in the final address
+    // space at all.
+    UNREACHABLE();
+  }
+#endif
+
   Address start = code->address() + Code::kDataStart;
   int bytes_to_output = size - Code::kDataStart;
 
