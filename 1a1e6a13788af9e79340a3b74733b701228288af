@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "766c183e_96984077",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-13T19:19:39Z",
+      "side": 1,
+      "message": "Hmm good point. I figured two conditional moves would be more expensive than one unconditional move and a conditional xor, but I might be wrong. Will check perf locally tomorrow and do this if it\u0027s performance.",
+      "parentUuid": "52f4e424_332e64f5",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 65
+      },
+      "revId": "1a1e6a13788af9e79340a3b74733b701228288af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5791d4f1_830232ee",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-13T17:57:36Z",
       "side": 1,
       "message": "arm64 has a \"conditional set mask instruction\" (csetm) which sets all bits of the destination register to 1 if the condition is true, and otherwise sets all bits to 0. Here it would save you the mov at the beginning of the sequence.",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 14
+      },
+      "revId": "1a1e6a13788af9e79340a3b74733b701228288af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da08b93_2f54084c",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-13T19:19:39Z",
+      "side": 1,
+      "message": "Good to know, thanks!",
+      "parentUuid": "5791d4f1_830232ee",
       "range": {
         "startLine": 578,
         "startChar": 0,
