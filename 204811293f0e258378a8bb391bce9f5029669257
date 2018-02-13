@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96f76934_8e219d8f",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T16:26:11Z",
+      "side": 1,
+      "message": "nit: Stray edit?",
+      "range": {
+        "startLine": 603,
+        "startChar": 36,
+        "endLine": 605,
+        "endChar": 5
+      },
+      "revId": "204811293f0e258378a8bb391bce9f5029669257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef39dcf1_f9ce0e41",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T16:26:11Z",
+      "side": 1,
+      "message": "nit: Lets move it up to before the ASSEMBLE_FOO macros so that it is roughly in the same location within this file in all ports (e.g. around line 325).",
+      "range": {
+        "startLine": 641,
+        "startChar": 5,
+        "endLine": 641,
+        "endChar": 34
+      },
+      "revId": "204811293f0e258378a8bb391bce9f5029669257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdf65a1_1f59a2ff",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T16:26:11Z",
+      "side": 1,
+      "message": "I am not sure this load is susceptible to speculation, the offset doesn\u0027t seem to be user controllable. Also, we didn\u0027t mask this one in the x64 port. Could we skip masking here?",
+      "range": {
+        "startLine": 1706,
+        "startChar": 8,
+        "endLine": 1706,
+        "endChar": 59
+      },
+      "revId": "204811293f0e258378a8bb391bce9f5029669257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b949ec5_a024a280",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-13T16:26:11Z",
+      "side": 1,
+      "message": "The ARM whitepaper specifically mentions a \"conditional move\" instruction for masking and the example also uses {MOVcc Rx, #0} for the poisoning operation. Is there a particular reason we should use a {EORcc} instead here? Admittedly, our approach is vastly different from the whitepaper because it uses a dedicated poison register and masks that into the load target registers, whereas the whitepaper only mentions poisoning the load target registers directly. I\u0027d still vote for sticking with a {MOVcc} here though. Also, the {EORcc} seems dangerous because if it is applied twice, then the poison would be {-1} I think. WDYT?\n\nAlso, isn\u0027t {x \u003d x ^ 0} a NOP anyways? I think this was meant to be {x \u003d x ^ -1}, correct?",
+      "range": {
+        "startLine": 2738,
+        "startChar": 2,
+        "endLine": 2738,
+        "endChar": 8
+      },
+      "revId": "204811293f0e258378a8bb391bce9f5029669257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
