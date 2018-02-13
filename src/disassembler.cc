@@ -257,6 +257,7 @@ static int DecodeIt(Isolate* isolate, std::ostream* os,
     for (size_t i = 0; i < pcs.size(); i++) {
       // Put together the reloc info
       RelocInfo relocinfo(pcs[i], rmodes[i], datas[i], converter.code());
+      relocinfo.set_constant_pool(converter.code()->constant_pool());
 
       bool first_reloc_info = (i == 0);
       PrintRelocInfo(&out, isolate, ref_encoder, os, &relocinfo,
