@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "316dd01e_ae0e8dcf",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-13T18:36:17Z",
+      "side": 0,
+      "message": "This DCHECK was overly strict since SetNamedReference can handle kWeak edges.",
+      "range": {
+        "startLine": 1854,
+        "startChar": 4,
+        "endLine": 1854,
+        "endChar": 21
+      },
+      "revId": "860cd07ec8ca73d1d065b41974fe8375c5debd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
