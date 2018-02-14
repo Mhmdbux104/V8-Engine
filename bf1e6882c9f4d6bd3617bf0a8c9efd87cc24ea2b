@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d513f604_e4af1dbc",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-14T09:26:30Z",
+      "side": 1,
+      "message": "There is no need for flag. The fix should be always on.",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 42
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b2b405_bf1e8a59",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-14T09:26:30Z",
+      "side": 1,
+      "message": "Please add {} around the if-body here and below.",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 329,
+        "endChar": 27
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67cc255_c6320e15",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-14T09:26:30Z",
+      "side": 1,
+      "message": "How about renaming this to active_unmapping_tasks_\nand renaming concurrent_unmapping_tasks_active_ to pending_unmapping_tasks_?",
+      "range": {
+        "startLine": 1176,
+        "startChar": 10,
+        "endLine": 1176,
+        "endChar": 30
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa37b317_31f406e8",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-14T09:26:30Z",
+      "side": 1,
+      "message": "Since this is used only for tracing, let\u0027s have a helper method NumberOfChunks that sums ups chunks_[i].size(). That way we don\u0027t have to maintain the counter.",
+      "range": {
+        "startLine": 1234,
+        "startChar": 6,
+        "endLine": 1234,
+        "endChar": 18
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
