@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82792fc9_13925313",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "I think you can use assertArrayEquals.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee8e8df_54804448",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please add the TypeError expectation, also in other places.",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf86c05_10098b7a",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please also test the other way around, and with inputs that wrap around.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af61dc7_78d87868",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please also test the other way around (creating non-BigInt array from BigInt array).",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3877a490_cfe88ec8",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Looks like this one should not throw but fill with 1n.\nhttps://tc39.github.io/proposal-bigint/#sec-%typedarray%.prototype.fill",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5152026_910f4548",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "This goes through [[Set]], so I think the values should get converted.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877cc020_e0228e25",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please also test BigInt64Array.from with a BigUInt64Array, and vice versa.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5f73bc_4717d348",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please add something like a.includes(2**64), where the input has more than 64 bits but is found due to modulus. (The comment above is a little misleading.)\n\nAlso for indexOf and lastIndexOf.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443b9315_944a1628",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please add a test involving non-BigInt arguments to .of.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5deb408_5c5c1a08",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Looks like this should be working too.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2ac000_c3d6ebaa",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "Please add tests that mix the two bigint typed arrays.\nPlease add tests that mix a bigint typed array with a non-bigint typed array (must throw).",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72e551f_d613b18f",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-14T14:53:21Z",
+      "side": 1,
+      "message": "If one of srcType and targetType contains the substring \"Big\" and the other does not, throw a TypeError exception.",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
