@@ -7267,6 +7267,27 @@ Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
   return Just(true);
 }
 
+// static
+void JSReceiver::PrivateFieldAdd(LookupIterator* it, Handle<Object> value) {
+  DCHECK(!it->check_prototype_chain());
+  DCHECK(it->GetName()->IsPrivateField());
+  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
+
+  if (receiver->IsJSObject()) {
+    CHECK(AddDataProperty(it, value, NONE, kDontThrow,
+                          CERTAINLY_NOT_STORE_FROM_KEYED)
+              .FromJust());
+    return;
+  }
+
+  Handle<Symbol> key = Handle<Symbol>::cast(it->GetName());
+  Handle<JSProxy> proxy = Handle<JSProxy>::cast(receiver);
+  Handle<NameDictionary> dict(proxy->property_dictionary());
+  PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell);
+  Handle<NameDictionary> result =
+      NameDictionary::Add(dict, key, value, details);
+  if (!dict.is_identical_to(result)) proxy->SetProperties(*result);
+}
 
 // TODO(jkummerow): Consider unification with FastAsArrayLength() in
 // accessors.cc.

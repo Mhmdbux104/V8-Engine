@@ -2121,6 +2121,8 @@ class JSReceiver: public HeapObject {
   MUST_USE_RESULT static Maybe<bool> CreateDataProperty(
       LookupIterator* it, Handle<Object> value, ShouldThrow should_throw);
 
+  static void PrivateFieldAdd(LookupIterator* it, Handle<Object> value);
+
   // ES6 9.1.6.1
   MUST_USE_RESULT static Maybe<bool> OrdinaryDefineOwnProperty(
       Isolate* isolate, Handle<JSObject> object, Handle<Object> key,
