@@ -927,6 +927,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
         factory()->NewThrow(exception, pos), pos);
   }
 
+  V8_INLINE Expression* NewThrowExpression(Expression* exception, int pos) {
+    DCHECK(FLAG_harmony_throw_expression);
+    return factory()->NewThrow(exception, pos);
+  }
+
   V8_INLINE void AddParameterInitializationBlock(
       const ParserFormalParameters& parameters, ZoneList<Statement*>* body,
       bool is_async, bool* ok) {
@@ -1105,11 +1110,18 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
         new (zone()) SwitchStatementSourceRanges(continuation_position));
   }
 
-  V8_INLINE void RecordThrowSourceRange(Statement* node,
+  V8_INLINE void RecordThrowSourceRange(AstNode* node,
                                         int32_t continuation_position) {
     if (source_range_map_ == nullptr) return;
-    ExpressionStatement* expr_stmt = static_cast<ExpressionStatement*>(node);
-    Throw* throw_expr = expr_stmt->expression()->AsThrow();
+
+    Throw* throw_expr = nullptr;
+    if (node->IsExpressionStatement()) {
+      throw_expr = node->AsExpressionStatement()->expression()->AsThrow();
+      DCHECK_NOT_NULL(throw_expr);
+    } else {
+      DCHECK(node->IsThrow());
+      throw_expr = node->AsThrow();
+    }
     source_range_map_->Insert(
         throw_expr, new (zone()) ThrowSourceRanges(continuation_position));
   }
