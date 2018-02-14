@@ -152,6 +152,12 @@ class ActualScript : public V8DebuggerScript {
   bool isLiveEdit() const override { return m_isLiveEdit; }
   bool isModule() const override { return m_isModule; }
 
+  const String16& source() override { return m_source; }
+  int startLine() override { return m_startLine; }
+  int startColumn() override { return m_startColumn; }
+  int endLine() override { return m_endLine; }
+  int endColumn() override { return m_endColumn; }
+
   const String16& sourceMappingURL() const override {
     return m_sourceMappingURL;
   }
@@ -251,6 +257,11 @@ class ActualScript : public V8DebuggerScript {
   String16 m_sourceMappingURL;
   bool m_isLiveEdit = false;
   bool m_isModule = false;
+  String16 m_source;
+  int m_startLine = 0;
+  int m_startColumn = 0;
+  int m_endLine = 0;
+  int m_endColumn = 0;
   v8::Global<v8::debug::Script> m_script;
 };
 
@@ -260,21 +271,12 @@ class WasmVirtualScript : public V8DebuggerScript {
  public:
   WasmVirtualScript(v8::Isolate* isolate, WasmTranslation* wasmTranslation,
                     v8::Local<v8::debug::WasmScript> script, String16 id,
-                    String16 url, String16 source)
+                    String16 url,
+                    std::shared_ptr<WasmSourceSupplier> sourceSupplier)
       : V8DebuggerScript(isolate, std::move(id), std::move(url)),
         m_script(isolate, script),
-        m_wasmTranslation(wasmTranslation) {
-    int num_lines = 0;
-    int last_newline = -1;
-    size_t next_newline = source.find('\n', last_newline + 1);
-    while (next_newline != String16::kNotFound) {
-      last_newline = static_cast<int>(next_newline);
-      next_newline = source.find('\n', last_newline + 1);
-      ++num_lines;
-    }
-    m_endLine = num_lines;
-    m_endColumn = static_cast<int>(source.length()) - last_newline - 1;
-    m_source = std::move(source);
+        m_wasmTranslation(wasmTranslation),
+        source_supplier_(std::move(sourceSupplier)) {
     m_executionContextId = script->ContextId().ToChecked();
   }
 
@@ -283,6 +285,12 @@ class WasmVirtualScript : public V8DebuggerScript {
   bool isModule() const override { return false; }
   void setSourceMappingURL(const String16&) override {}
   void setSource(const String16&, bool, bool*) override { UNREACHABLE(); }
+
+  const String16& source() override { return source_supplier_->source(); }
+  int startLine() override { return source_supplier_->startLine(); }
+  int startColumn() override { return source_supplier_->startColumn(); }
+  int endLine() override { return source_supplier_->endLine(); }
+  int endColumn() override { return source_supplier_->endColumn(); }
 
   bool getPossibleBreakpoints(
       const v8::debug::Location& start, const v8::debug::Location& end,
@@ -353,6 +361,7 @@ class WasmVirtualScript : public V8DebuggerScript {
 
   v8::Global<v8::debug::WasmScript> m_script;
   WasmTranslation* m_wasmTranslation;
+  std::shared_ptr<WasmSourceSupplier> source_supplier_;
 };
 
 }  // namespace
@@ -367,10 +376,10 @@ std::unique_ptr<V8DebuggerScript> V8DebuggerScript::Create(
 std::unique_ptr<V8DebuggerScript> V8DebuggerScript::CreateWasm(
     v8::Isolate* isolate, WasmTranslation* wasmTranslation,
     v8::Local<v8::debug::WasmScript> underlyingScript, String16 id,
-    String16 url, String16 source) {
-  return std::unique_ptr<WasmVirtualScript>(
-      new WasmVirtualScript(isolate, wasmTranslation, underlyingScript,
-                            std::move(id), std::move(url), std::move(source)));
+    String16 url, std::shared_ptr<WasmSourceSupplier> sourceSupplier) {
+  return std::unique_ptr<WasmVirtualScript>(new WasmVirtualScript(
+      isolate, wasmTranslation, underlyingScript, std::move(id), std::move(url),
+      std::move(sourceSupplier)));
 }
 
 V8DebuggerScript::V8DebuggerScript(v8::Isolate* isolate, String16 id,
@@ -383,7 +392,8 @@ const String16& V8DebuggerScript::sourceURL() const {
   return m_sourceURL.isEmpty() ? m_url : m_sourceURL;
 }
 
-const String16& V8DebuggerScript::hash() const {
+const String16& V8DebuggerScript::hash() {
+  // TODO(herhut): Should this depend on source and trigger loading?
   if (m_hash.isEmpty()) m_hash = calculateHash(source());
   DCHECK(!m_hash.isEmpty());
   return m_hash;

@@ -15,6 +15,8 @@
 
 namespace v8_inspector {
 
+using OffsetTable = v8::debug::WasmDisassembly::OffsetTable;
+
 class WasmTranslation::TranslatorImpl {
  public:
   struct TransLocation {
@@ -49,7 +51,6 @@ class WasmTranslation::TranslatorImpl::RawTranslator
 
 class WasmTranslation::TranslatorImpl::DisassemblingTranslator
     : public WasmTranslation::TranslatorImpl {
-  using OffsetTable = v8::debug::WasmDisassembly::OffsetTable;
 
  public:
   DisassemblingTranslator(v8::Isolate* isolate,
@@ -101,17 +102,16 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
 
   void TranslateBack(TransLocation* loc) override {
     int func_index = GetFunctionIndexFromFakeScriptId(loc->script_id);
-    const OffsetTable* reverse_table = GetReverseTable(func_index);
-    if (!reverse_table) return;
-    DCHECK(!reverse_table->empty());
+    const OffsetTable& reverse_table = GetReverseTable(func_index);
+    if (reverse_table.empty()) return;
     v8::Isolate* isolate = loc->translation->isolate_;
 
     // Binary search for the given line and column.
     unsigned left = 0;                                              // inclusive
-    unsigned right = static_cast<unsigned>(reverse_table->size());  // exclusive
+    unsigned right = static_cast<unsigned>(reverse_table.size());   // exclusive
     while (right - left > 1) {
       unsigned mid = (left + right) / 2;
-      auto& entry = (*reverse_table)[mid];
+      auto& entry = reverse_table[mid];
       if (entry.line < loc->line ||
           (entry.line == loc->line && entry.column <= loc->column)) {
         left = mid;
@@ -127,16 +127,15 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
     // If we don't find such an entry, we might have hit the special case of
     // pointing after the last line, which is translated to the end of the
     // function (one byte after the last function byte).
-    if ((*reverse_table)[left].line == loc->line &&
-        (*reverse_table)[left].column >= loc->column) {
-      found_byte_offset = (*reverse_table)[left].byte_offset;
-    } else if (left + 1 < reverse_table->size() &&
-               (*reverse_table)[left + 1].line == loc->line &&
-               (*reverse_table)[left + 1].column >= loc->column) {
-      found_byte_offset = (*reverse_table)[left + 1].byte_offset;
-    } else if (left == reverse_table->size() - 1 &&
-               (*reverse_table)[left].line == loc->line - 1 &&
-               loc->column == 0) {
+    if (reverse_table[left].line == loc->line &&
+        reverse_table[left].column >= loc->column) {
+      found_byte_offset = reverse_table[left].byte_offset;
+    } else if (left + 1 < reverse_table.size() &&
+               reverse_table[left + 1].line == loc->line &&
+               reverse_table[left + 1].column >= loc->column) {
+      found_byte_offset = reverse_table[left + 1].byte_offset;
+    } else if (left == reverse_table.size() - 1 &&
+               reverse_table[left].line == loc->line - 1 && loc->column == 0) {
       std::pair<int, int> func_range =
           script_.Get(isolate)->GetFunctionRange(func_index);
       DCHECK_LE(func_range.first, func_range.second);
@@ -182,20 +181,16 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
     String16 fake_script_id = GetFakeScriptId(underlyingScriptId, func_idx);
     String16 fake_script_url = GetFakeScriptUrl(isolate, func_idx);
 
-    v8::Local<v8::debug::WasmScript> script = script_.Get(isolate);
-    // TODO(clemensh): Generate disassembly lazily when queried by the frontend.
-    v8::debug::WasmDisassembly disassembly =
-        script->DisassembleFunction(func_idx);
+    std::shared_ptr<WasmSourceSupplier> source_supplier(
+        new WasmSourceSupplier(isolate, script_.Get(isolate), func_idx));
 
-    DCHECK_EQ(0, offset_tables_.count(func_idx));
-    offset_tables_.insert(
-        std::make_pair(func_idx, std::move(disassembly.offset_table)));
-    String16 source(disassembly.disassembly.data(),
-                    disassembly.disassembly.length());
+    DCHECK_EQ(0, source_suppliers_.count(func_idx));
+    source_suppliers_.insert(std::make_pair(func_idx, source_supplier));
+
     std::unique_ptr<V8DebuggerScript> fake_script =
-        V8DebuggerScript::CreateWasm(isolate, translation, script,
+        V8DebuggerScript::CreateWasm(isolate, translation, script_.Get(isolate),
                                      fake_script_id, std::move(fake_script_url),
-                                     source);
+                                     source_supplier);
 
     translation->AddFakeScript(fake_script->scriptId(), this);
     agent->didParseSource(std::move(fake_script), true);
@@ -212,42 +207,23 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
 
   const OffsetTable& GetOffsetTable(const TransLocation* loc) {
     int func_index = loc->line;
-    auto it = offset_tables_.find(func_index);
-    // TODO(clemensh): Once we load disassembly lazily, the offset table
-    // might not be there yet. Load it lazily then.
-    DCHECK(it != offset_tables_.end());
-    return it->second;
+    auto it = source_suppliers_.find(func_index);
+    DCHECK(it != source_suppliers_.end());
+    return it->second->offsetTable();
   }
 
-  const OffsetTable* GetReverseTable(int func_index) {
-    auto it = reverse_tables_.find(func_index);
-    if (it != reverse_tables_.end()) return &it->second;
-
-    // Find offset table, copy and sort it to get reverse table.
-    it = offset_tables_.find(func_index);
-    if (it == offset_tables_.end()) return nullptr;
-
-    OffsetTable reverse_table = it->second;
-    // Order by line, column, then byte offset.
-    auto cmp = [](OffsetTable::value_type el1, OffsetTable::value_type el2) {
-      if (el1.line != el2.line) return el1.line < el2.line;
-      if (el1.column != el2.column) return el1.column < el2.column;
-      return el1.byte_offset < el2.byte_offset;
-    };
-    std::sort(reverse_table.begin(), reverse_table.end(), cmp);
-
-    auto inserted = reverse_tables_.insert(
-        std::make_pair(func_index, std::move(reverse_table)));
-    DCHECK(inserted.second);
-    return &inserted.first->second;
+  const OffsetTable& GetReverseTable(int func_index) {
+    auto it = source_suppliers_.find(func_index);
+    DCHECK(it != source_suppliers_.end());
+    return it->second->reverseOffsetTable();
   }
 
   v8::Global<v8::debug::WasmScript> script_;
 
   // We assume to only disassemble a subset of the functions, so store them in a
   // map instead of an array.
-  std::unordered_map<int, const OffsetTable> offset_tables_;
-  std::unordered_map<int, const OffsetTable> reverse_tables_;
+  std::unordered_map<int, std::shared_ptr<WasmSourceSupplier>>
+      source_suppliers_;
 };
 
 WasmTranslation::WasmTranslation(v8::Isolate* isolate)
@@ -327,4 +303,66 @@ void WasmTranslation::AddFakeScript(const String16& scriptId,
   fake_scripts_.insert(std::make_pair(scriptId, translator));
 }
 
+WasmSourceSupplier::WasmSourceSupplier(v8::Isolate* isolate,
+                                       v8::Local<v8::debug::WasmScript> script,
+                                       int func_idx)
+    : isolate_(isolate), script_(isolate, script), func_idx_(func_idx) {}
+
+const String16& WasmSourceSupplier::source() {
+  ensureSourceLoaded();
+  return source_;
+}
+
+int WasmSourceSupplier::startLine() { return 0; }
+int WasmSourceSupplier::startColumn() { return 0; }
+int WasmSourceSupplier::endLine() {
+  ensureSourceLoaded();
+  return end_line_;
+}
+int WasmSourceSupplier::endColumn() {
+  ensureSourceLoaded();
+  return end_column_;
+}
+
+const OffsetTable& WasmSourceSupplier::offsetTable() {
+  ensureSourceLoaded();
+  return offset_table_;
+}
+
+const OffsetTable& WasmSourceSupplier::reverseOffsetTable() {
+  ensureSourceLoaded();
+  if (!reverse_offset_table_.empty() || offset_table_.empty()) {
+    return reverse_offset_table_;
+  }
+  reverse_offset_table_ = offset_table_;
+  // Order by line, column, then byte offset.
+  auto cmp = [](OffsetTable::value_type el1, OffsetTable::value_type el2) {
+    if (el1.line != el2.line) return el1.line < el2.line;
+    if (el1.column != el2.column) return el1.column < el2.column;
+    return el1.byte_offset < el2.byte_offset;
+  };
+  std::sort(reverse_offset_table_.begin(), reverse_offset_table_.end(), cmp);
+  return reverse_offset_table_;
+}
+
+void WasmSourceSupplier::ensureSourceLoaded() {
+  if (!source_.isEmpty()) return;
+  v8::Local<v8::debug::WasmScript> script = script_.Get(isolate_);
+  v8::debug::WasmDisassembly disassembly =
+      script->DisassembleFunction(func_idx_);
+
+  offset_table_ = std::move(disassembly.offset_table);
+  source_ = {disassembly.disassembly.data(), disassembly.disassembly.length()};
+
+  int num_lines = 0;
+  int last_newline = -1;
+  size_t next_newline = source_.find('\n', last_newline + 1);
+  while (next_newline != String16::kNotFound) {
+    last_newline = static_cast<int>(next_newline);
+    next_newline = source_.find('\n', last_newline + 1);
+    ++num_lines;
+  }
+  end_line_ = num_lines;
+  end_column_ = static_cast<int>(source_.length()) - last_newline - 1;
+}
 }  // namespace v8_inspector
