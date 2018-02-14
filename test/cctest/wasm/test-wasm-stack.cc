@@ -199,6 +199,8 @@ WASM_EXEC_TEST(CollectDetailedWasmStack_WasmError) {
   }
 }
 
+WASM_EXEC_TEST(TailCallTurbofan) { WasmRunner<int32_t> r(kExecuteTurbofan); }
+
 }  // namespace test_wasm_stack
 }  // namespace wasm
 }  // namespace internal
