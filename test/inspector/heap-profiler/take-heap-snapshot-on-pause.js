@@ -19,6 +19,11 @@ Protocol.Debugger.onScriptParsed(message => {
 
 Protocol.Debugger.enable();
 Protocol.HeapProfiler.enable();
+
+let snapshot_string = "";
+Protocol.HeapProfiler.addHeapSnapshotChunk =
+    (params) => snapshot_string += params.chunk;
+
 Protocol.Runtime.evaluate({ expression: 'testFunction()' })
   .then(() => InspectorTest.log('Successfully finished'))
   .then(InspectorTest.completeTest);
