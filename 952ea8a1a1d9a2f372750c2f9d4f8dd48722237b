@@ -46,6 +46,30 @@
       "revId": "952ea8a1a1d9a2f372750c2f9d4f8dd48722237b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ac2d38_b1dd7333",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-14T09:49:50Z",
+      "side": 1,
+      "message": "Now that you moved use_tasks_ setting in Isolate::Deinit, let\u0027s guard lines 215-216 to be consistent with other GC tasks.",
+      "parentUuid": "c705e76b_35b0f7de",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "952ea8a1a1d9a2f372750c2f9d4f8dd48722237b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
