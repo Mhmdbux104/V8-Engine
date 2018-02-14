@@ -4934,7 +4934,7 @@ Node* CodeStubAssembler::SubString(Node* string, Node* from, Node* to) {
   // Fall back to a runtime call.
   BIND(&runtime);
   {
-    var_result.Bind(CallRuntime(Runtime::kSubString, NoContextConstant(),
+    var_result.Bind(CallRuntime(Runtime::kStringSubstring, NoContextConstant(),
                                 string, from, to));
     Goto(&end);
   }
