@@ -211,9 +211,17 @@ void LiftoffAssembler::CallRuntime(Zone* zone, Runtime::FunctionId fid) {
 }
 
 void LiftoffAssembler::CallIndirect(wasm::FunctionSig* sig,
+<<<<<<< HEAD
                                     compiler::CallDescriptor* call_descriptor,
                                     Register target) {
   BAILOUT("CallIndirect");
+=======
+                                    compiler::CallDescriptor* call_desc,
+                                    Register target,
+                                    uint32_t* max_used_spill_slot,
+                                    LiftoffRegister* explicit_context) {
+  UNIMPLEMENTED();
+>>>>>>> [wasm] Move indirect function tables into the WasmContext
 }
 
 void LiftoffAssembler::AllocateStackSlot(Register addr, uint32_t size) {
