@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ec6a87a8_c82c9632",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-14T19:21:18Z",
+      "side": 1,
+      "message": "It looks like you\u0027re removing both parser caching and other code caching options, but the linked bug is only about the parser cache. Why are the code cache options going away too?",
+      "revId": "b07195e25a29cc1b5896fad61eaea22e3eb44303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a820c60_9fa72aa9",
         "filename": "src/parsing/preparse-data.h",
         "patchSetId": 2
