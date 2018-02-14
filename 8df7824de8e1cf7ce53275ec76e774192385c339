@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a8a5ac9_41fd1926",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T00:39:47Z",
+      "side": 1,
+      "message": "Computing the difference between two pointers is undefined behavior unless both point to elements of the same array. Maybe instead of code_object{1,2,3,4}_ you should have an array code_objects_[4] in the class?\nAlso, I think this undercounts, because it returns 3 when you have 4 code objects.",
+      "range": {
+        "startLine": 346,
+        "startChar": 34,
+        "endLine": 346,
+        "endChar": 65
+      },
+      "revId": "8df7824de8e1cf7ce53275ec76e774192385c339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
