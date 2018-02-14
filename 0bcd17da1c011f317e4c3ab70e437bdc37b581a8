@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "440c78be_812322b0",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82792fc9_13925313",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ee8e8df_54804448",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8a00ce89_7aeb7277",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee8e8df_54804448",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf86c05_10098b7a",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aeab6bc_e6b04207",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf86c05_10098b7a",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "8f07424b_16a57e59",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af61dc7_78d87868",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3877a490_cfe88ec8",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -90,6 +168,24 @@
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7415a41_d6775fc3",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "I think it must throw? From the spec:\n\n4. If O.[[TypedArrayName]] is \"BigUint64Array\" or \"BigInt64Array\", let value be ? ToBigInt(value).\n\nToBigInt throws for Number inputs.",
+      "parentUuid": "3877a490_cfe88ec8",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "ddcb7941_15c40f00",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "No, https://tc39.github.io/proposal-bigint/#sec-integerindexedelementset calls ToBigInt, which throws for Numbers.",
+      "parentUuid": "c5152026_910f4548",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "877cc020_e0228e25",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -124,6 +238,24 @@
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de72275_9b16113a",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877cc020_e0228e25",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "4751406c_1200e44b",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "There is no modulus. \"includes\" uses SameValueZero, which in turn calls BigInt::equal. This is consistent with other TypedArrays:\n\nvar a \u003d new Uint8Array([0x23]);\na.includes(0x100023);  // false",
+      "parentUuid": "9d5f73bc_4717d348",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443b9315_944a1628",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -158,6 +308,24 @@
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a5ca871_177fe379",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443b9315_944a1628",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "04e07386_d1f1ddb4",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Nope, step 21d in https://tc39.github.io/proposal-bigint/#sec-%typedarray%.prototype.set-array-offset calls ToBigInt which throws for Numbers.",
+      "parentUuid": "f5deb408_5c5c1a08",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2ac000_c3d6ebaa",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "705383d3_9db8a3f1",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2ac000_c3d6ebaa",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c72e551f_d613b18f",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -209,6 +413,24 @@
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93c8033a_665c4904",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-14T20:15:36Z",
+      "side": 1,
+      "message": "Not sure what this comment refers to. This snippet of spec text shows up in \"set(array)\" and \"TypedArray(typedArray)\", both of which now have tests covering that path.",
+      "parentUuid": "c72e551f_d613b18f",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
