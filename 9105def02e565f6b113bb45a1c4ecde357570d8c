@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d46aa48b_bd21ab0b",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-02-14T15:10:33Z",
+      "side": 1,
+      "message": "The same code is used in code-generator-mips.cc. Create a macro-assembler Ctz instruction and move the common code there.",
+      "revId": "9105def02e565f6b113bb45a1c4ecde357570d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be1b6cf_a69e7694",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-02-14T15:10:33Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "9105def02e565f6b113bb45a1c4ecde357570d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
