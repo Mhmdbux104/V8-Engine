@@ -8005,7 +8005,8 @@ Node* CodeStubAssembler::CheckForCapacityGrow(
     KeyedAccessStoreMode store_mode, Node* length, Node* key,
     ParameterMode mode, bool is_js_array, Label* bailout) {
   VARIABLE(checked_elements, MachineRepresentation::kTagged);
-  Label grow_case(this), no_grow_case(this), done(this);
+  Label grow_case(this), no_grow_case(this), done(this),
+      grow_bailout(this, Label::kDeferred);
 
   Node* condition;
   if (IsHoleyOrDictionaryElementsKind(kind)) {
@@ -8026,8 +8027,19 @@ Node* CodeStubAssembler::CheckForCapacityGrow(
 
     {
       Node* new_elements = TryGrowElementsCapacity(
-          object, elements, kind, key, current_capacity, mode, bailout);
+          object, elements, kind, key, current_capacity, mode, &grow_bailout);
       checked_elements.Bind(new_elements);
+      Goto(&fits_capacity);
+    }
+
+    BIND(&grow_bailout);
+    {
+      Node* maybe_elements =
+          CallRuntime(Runtime::kGrowArrayElements, NoContextConstant(), object,
+                      ParameterToTagged(key, mode));
+      GotoIf(WordEqual(maybe_elements, SmiConstant(0)), bailout);
+      CSA_ASSERT(this, IsFixedArrayWithKind(maybe_elements, kind));
+      checked_elements.Bind(maybe_elements);
       Goto(&fits_capacity);
     }
 
