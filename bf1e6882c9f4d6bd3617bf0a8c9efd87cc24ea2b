@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d8390cc_71099489",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1264534
+      },
+      "writtenOn": "2018-02-14T10:19:11Z",
+      "side": 1,
+      "message": "Sgtm",
+      "parentUuid": "d513f604_e4af1dbc",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 42
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3b2b405_bf1e8a59",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-14T09:26:30Z",
       "side": 1,
       "message": "Please add {} around the if-body here and below.",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 329,
+        "endChar": 27
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c49f91_082d4138",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1264534
+      },
+      "writtenOn": "2018-02-14T10:19:11Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "d3b2b405_bf1e8a59",
       "range": {
         "startLine": 329,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "833b8b68_0e272961",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1264534
+      },
+      "writtenOn": "2018-02-14T10:19:11Z",
+      "side": 1,
+      "message": "I like it. It makes it much clearer what is going on.",
+      "parentUuid": "d67cc255_c6320e15",
+      "range": {
+        "startLine": 1176,
+        "startChar": 10,
+        "endLine": 1176,
+        "endChar": 30
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa37b317_31f406e8",
         "filename": "src/heap/spaces.h",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-14T09:26:30Z",
       "side": 1,
       "message": "Since this is used only for tracing, let\u0027s have a helper method NumberOfChunks that sums ups chunks_[i].size(). That way we don\u0027t have to maintain the counter.",
+      "range": {
+        "startLine": 1234,
+        "startChar": 6,
+        "endLine": 1234,
+        "endChar": 18
+      },
+      "revId": "bf1e6882c9f4d6bd3617bf0a8c9efd87cc24ea2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579a66bd_b0312881",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1264534
+      },
+      "writtenOn": "2018-02-14T10:19:11Z",
+      "side": 1,
+      "message": "Sounds good. Oh! It seems like the function is already there, so I won\u0027t even have to add it. Nice!",
+      "parentUuid": "aa37b317_31f406e8",
       "range": {
         "startLine": 1234,
         "startChar": 6,
