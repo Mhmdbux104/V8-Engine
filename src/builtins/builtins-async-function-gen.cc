@@ -108,6 +108,30 @@ void AsyncFunctionBuiltinsAssembler::AsyncFunctionAwait(
   CSA_SLOW_ASSERT(this, HasInstanceType(generator, JS_GENERATOR_OBJECT_TYPE));
   CSA_SLOW_ASSERT(this, HasInstanceType(outer_promise, JS_PROMISE_TYPE));
 
+  Label if_fast(this), if_slow(this, Label::kDeferred);
+  Branch(IsPromiseHookEnabledOrDebugIsActive(), &if_slow, &if_fast);
+
+  BIND(&if_fast);
+  {
+    Node* native_context = LoadNativeContext(context);
+    Node* promise = AllocateAndInitJSPromise(native_context);
+
+    Node* const promise_reactions =
+        LoadObjectField(promise, JSPromise::kReactionsOrResultOffset);
+    Node* const reaction = AllocatePromiseReaction(
+        promise_reactions, generator, AsyncFunctionResumeSymbolConstant(),
+        AsyncFunctionResumeSymbolConstant());
+    StoreObjectField(promise, JSPromise::kReactionsOrResultOffset, reaction);
+    PromiseSetHasHandler(promise);
+
+    // Perform ! Call(promiseCapability.[[Resolve]], undefined, « value »).
+    CallBuiltin(Builtins::kResolvePromise, native_context, promise, awaited);
+
+    Return(outer_promise);
+  }
+
+  BIND(&if_slow);
+
   ContextInitializer init_closure_context = [&](Node* context) {
     StoreContextElementNoWriteBarrier(context, AwaitContext::kGeneratorSlot,
                                       generator);

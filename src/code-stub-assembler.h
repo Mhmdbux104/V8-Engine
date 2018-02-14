@@ -26,6 +26,8 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(AccessorInfoMap, accessor_info_map, AccessorInfoMap)                 \
   V(AccessorPairMap, accessor_pair_map, AccessorPairMap)                 \
   V(AllocationSiteMap, allocation_site_map, AllocationSiteMap)           \
+  V(async_function_resume_symbol, async_function_resume_symbol,          \
+    AsyncFunctionResumeSymbol)                                           \
   V(BooleanMap, boolean_map, BooleanMap)                                 \
   V(CodeMap, code_map, CodeMap)                                          \
   V(EmptyPropertyDictionary, empty_property_dictionary,                  \
