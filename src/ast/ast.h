@@ -2678,7 +2678,10 @@ class AstVisitor BASE_EMBEDDED {
       // undefined expression or literal? Revisit this code if this
       // changes.
       Expression* expression = expressions->at(i);
-      if (expression != nullptr) Visit(expression);
+      if (expression != nullptr) {
+        Visit(expression);
+        if (expression->IsThrow()) break;
+      }
     }
   }
 

@@ -3181,6 +3181,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
   //   PostfixExpression
   //   'delete' UnaryExpression
   //   'void' UnaryExpression
+  //   'throw' UnaryExpression[?Yeild, Await]
   //   'typeof' UnaryExpression
   //   '++' UnaryExpression
   //   '--' UnaryExpression
@@ -3256,6 +3257,19 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
     ExpressionT expr = factory()->NewAwait(value, await_pos);
     function_state_->AddSuspend();
     impl()->RecordSuspendSourceRange(expr, PositionAfterSemicolon());
+    return expr;
+  } else if (FLAG_harmony_throw_expression && op == Token::THROW) {
+    Expect(Token::THROW, CHECK_OK);
+    int pos = position();
+    if (scanner()->HasAnyLineTerminatorBeforeNext()) {
+      ReportMessage(MessageTemplate::kNewlineAfterThrow);
+      *ok = false;
+      return impl()->NullExpression();
+    }
+    ExpressionT exception = ParseUnaryExpression(ok);
+
+    ExpressionT expr = impl()->NewThrowExpression(exception, pos);
+    impl()->RecordThrowSourceRange(expr, scanner_->location().end_pos);
     return expr;
   } else {
     return ParsePostfixExpression(ok);
@@ -5183,7 +5197,8 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   //   Identifier ':' Statement
   //
   // ExpressionStatement[Yield] :
-  //   [lookahead notin {{, function, class, let [}] Expression[In, ?Yield] ;
+  //   [lookahead notin {{, function, class, let [, throw}] Expression[In,
+  //   ?Yield] ;
 
   int pos = peek_position();
 
@@ -5505,7 +5520,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseThrowStatement(
   ExpectSemicolon(CHECK_OK);
 
   StatementT stmt = impl()->NewThrowStatement(exception, pos);
-  impl()->RecordThrowSourceRange(stmt, scanner_->location().end_pos);
+  impl()->RecordThrowSourceRange(exception, scanner_->location().end_pos);
 
   return stmt;
 }

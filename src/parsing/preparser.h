@@ -1595,6 +1595,11 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Jump();
   }
 
+  V8_INLINE PreParserExpression
+  NewThrowExpression(const PreParserExpression& exception, int pos) {
+    return PreParserExpression::Default();
+  }
+
   V8_INLINE void AddParameterInitializationBlock(
       const PreParserFormalParameters& parameters, PreParserStatementList body,
       bool is_async, bool* ok) {
