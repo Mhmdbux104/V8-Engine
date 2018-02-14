@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ac37afd_fce7e862",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-14T16:56:05Z",
+      "side": 1,
+      "message": "I just realized - is this Array.p.length load observable? If so, that\u0027d be a spec violation :(\n\nWould it be very inconvenient for IterableToList to return a FixedArray instead of the JSArray?",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d665fb9_9996de46",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-14T16:56:05Z",
+      "side": 1,
+      "message": "Nit: UndefinedConstant() can be omitted (it\u0027s the default value). Also elsewhere.",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2844552_890682de",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-14T16:56:05Z",
+      "side": 1,
+      "message": "FYI there\u0027s now IteratorBuiltinsAssembler::GetIteratorMethod, but this way may be better since it also handles the null/undefined normalization.",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e72b93f_e6564804",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-14T16:56:05Z",
+      "side": 1,
+      "message": "As discussed offline, it\u0027s probably better not to dispatch on each iteration. Maybe we can get away with dispatching outside the loop if we use the NumberToString builtin instead of inlining it. Wdyt?",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf9ada9_bb085c0e",
+        "filename": "test/mjsunit/es6/typedarray-from.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-14T16:56:05Z",
+      "side": 1,
+      "message": "Since the iterator symbol is modified in the loop above, should we move these tests above that to avoid testing the slow/no-iterator path?",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
