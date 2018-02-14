@@ -70,6 +70,38 @@ class WasmTranslation {
   DISALLOW_COPY_AND_ASSIGN(WasmTranslation);
 };
 
+class WasmSourceSupplier {
+  using OffsetTable = v8::debug::WasmDisassembly::OffsetTable;
+
+ public:
+  WasmSourceSupplier(v8::Isolate* isolate,
+                     v8::Local<v8::debug::WasmScript> script, int func_idx);
+
+  const String16& source();
+  int startLine();
+  int startColumn();
+  int endLine();
+  int endColumn();
+
+  const OffsetTable& offsetTable();
+  const OffsetTable& reverseOffsetTable();
+
+ private:
+  void ensureSourceLoaded();
+
+  v8::Isolate* isolate_;
+  v8::Global<v8::debug::WasmScript> script_;
+  int func_idx_;
+  String16 source_;
+  int end_line_ = 0;
+  int end_column_ = 0;
+
+  OffsetTable offset_table_;
+  OffsetTable reverse_offset_table_;
+
+  DISALLOW_COPY_AND_ASSIGN(WasmSourceSupplier);
+};
+
 }  // namespace v8_inspector
 
 #endif  // V8_INSPECTOR_WASM_TRANSLATION_H_
