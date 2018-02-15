@@ -1072,7 +1072,9 @@ Token::Value Scanner::ScanString() {
   }
 
   while (c0_ != quote && c0_ != kEndOfInput &&
-         !unibrow::IsLineTerminator(c0_)) {
+         (FLAG_harmony_subsume_json
+              ? !unibrow::IsStringLiteralLineTerminator(c0_)
+              : !unibrow::IsLineTerminator(c0_))) {
     uc32 c = c0_;
     Advance();
     if (c == '\\') {
