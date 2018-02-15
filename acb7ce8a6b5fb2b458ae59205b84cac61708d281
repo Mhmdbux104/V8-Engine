@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec4450a2_f5b50849",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-15T14:26:19Z",
+      "side": 1,
+      "message": "Given the overloading in terms now, could we update this to something like GenerateSpeculationPoisonOnEntry or something similar (and similar renames elsewhere) - WDYT?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "acb7ce8a6b5fb2b458ae59205b84cac61708d281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84dffa85_408e572e",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-15T14:26:19Z",
+      "side": 1,
+      "message": "I originally had this before BailoutIfDeoptimized so that we could make the BailoutIfDeoptimized update the speculation poison register based on whether the bailout check speculates or not. WDYT?",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "acb7ce8a6b5fb2b458ae59205b84cac61708d281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
