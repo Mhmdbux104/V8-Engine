@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e26e3928_d4fe19a9",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-15T14:15:07Z",
+      "side": 1,
+      "message": "Alternative implementation idea (not sure if overkill or makes sense anyway):\n\nbool (*line_terminator_func)(uchar) \u003d FLAG_harmony_subsume_json ? \u0026unibrow::IsStringLiteralLineTerminator : \u0026unibrow::IsLineTerminator;\n\nwhile (... \u0026\u0026 line_terminator_func(c0_)) { ...",
+      "revId": "00325dff8ac69d8601bb4e958622beea35a79680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
