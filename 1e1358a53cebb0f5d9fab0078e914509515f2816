@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f8e2c31_fbf04f1f",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-02-15T03:52:54Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "1e1358a53cebb0f5d9fab0078e914509515f2816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
