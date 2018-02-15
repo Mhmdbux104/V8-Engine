@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0dd87ab_32d8118f",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4074,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-15T18:08:53Z",
+      "side": 1,
+      "message": "Thanks for the CL! I think TODOs and things that aren\u0027t documenting a particular API don\u0027t need this change. So this one could stay as-is. If you want to get fancy, you could actually add documentation here for this class.",
+      "revId": "c32deef0e7f31b76304c4c0114c88f20105d5266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90f96fd_53fd16da",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-15T18:08:53Z",
+      "side": 1,
+      "message": "Same note here: TODOs alone don\u0027t need the treatment, but if you do want to do it, you could add documentation for the class.",
+      "revId": "c32deef0e7f31b76304c4c0114c88f20105d5266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85020cea_5c6d6d5d",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4211,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-15T18:08:53Z",
+      "side": 1,
+      "message": "Since this isn\u0027t attached to any code, no need for a doc comment.",
+      "revId": "c32deef0e7f31b76304c4c0114c88f20105d5266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b21515_0a13b166",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4419,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-15T18:08:53Z",
+      "side": 1,
+      "message": "And same here as above.",
+      "revId": "c32deef0e7f31b76304c4c0114c88f20105d5266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
