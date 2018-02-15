@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a86a41c5_0e208896",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-15T12:47:29Z",
+      "side": 1,
+      "message": "This identifier should use the same naming scheme as existing fields.\nBut I am thinking whether we need this shared_ptr at all. WasmVirtualScript has a pointer to the WasmTranslation and knows its id (via WasmScript) containing the function index. WasmTranslation already has a mapping from function index to WasmSourceSupplier.\nHence we could route everything through the WasmTranslation. This avoids the shared_ptrs, and the whole WasmSourceSupplier could be private (i.e. not declared in the header file).\nWasmSourceSupplier then would not have to store the WasmScript, since WasmTranslation already knows it. We could probably make it a POD struct, and put all logic (especially ensureSourceLoaded) in the WasmTranslation directly.\n\nWhat do you think about that design?",
+      "range": {
+        "startLine": 364,
+        "startChar": 38,
+        "endLine": 364,
+        "endChar": 54
+      },
+      "revId": "3761a81fedbd7e4c29e6df7c9f4d8dbc2b4a0ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
