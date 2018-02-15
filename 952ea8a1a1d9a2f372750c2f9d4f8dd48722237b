@@ -70,6 +70,30 @@
       "revId": "952ea8a1a1d9a2f372750c2f9d4f8dd48722237b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992c8cdf_464d0ab8",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-15T10:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ac2d38_b1dd7333",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "952ea8a1a1d9a2f372750c2f9d4f8dd48722237b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
