@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "b0fb0dfe_abe93c8b",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-15T10:35:20Z",
+      "side": 1,
+      "message": "Oops, at some point during the review I suddenly forgot how ToBigInt works.",
+      "parentUuid": "a7415a41_d6775fc3",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5152026_910f4548",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "No, https://tc39.github.io/proposal-bigint/#sec-integerindexedelementset calls ToBigInt, which throws for Numbers.",
       "parentUuid": "c5152026_910f4548",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1a13024_88835987",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-15T10:35:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddcb7941_15c40f00",
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -294,6 +330,24 @@
     },
     {
       "key": {
+        "uuid": "f4a31293_773ca585",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-15T10:35:20Z",
+      "side": 1,
+      "message": "Thanks, my misunderstanding.",
+      "parentUuid": "4751406c_1200e44b",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443b9315_944a1628",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -364,6 +418,24 @@
     },
     {
       "key": {
+        "uuid": "0f65d4e2_1f863e55",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-15T10:35:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04e07386_d1f1ddb4",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2ac000_c3d6ebaa",
         "filename": "test/mjsunit/harmony/bigint/typedarray.js",
         "patchSetId": 1
@@ -428,6 +500,24 @@
       "side": 1,
       "message": "Not sure what this comment refers to. This snippet of spec text shows up in \"set(array)\" and \"TypedArray(typedArray)\", both of which now have tests covering that path.",
       "parentUuid": "c72e551f_d613b18f",
+      "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d775a628_0c73089b",
+        "filename": "test/mjsunit/harmony/bigint/typedarray.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-15T10:35:20Z",
+      "side": 1,
+      "message": "Sorry, was not intended to be there.",
+      "parentUuid": "93c8033a_665c4904",
       "revId": "0bcd17da1c011f317e4c3ab70e437bdc37b581a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
