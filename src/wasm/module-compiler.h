@@ -203,6 +203,8 @@ class AsyncCompileJob {
 
   // Counts the number of pending foreground tasks.
   int32_t num_pending_foreground_tasks_ = 0;
+  // Flag to indicate that the AsyncCompileJob has been aborted.
+  bool aborted_ = false;
 
   // The AsyncCompileJob owns the StreamingDecoder because the StreamingDecoder
   // contains data which is needed by the AsyncCompileJob for streaming

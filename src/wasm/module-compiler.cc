@@ -3451,6 +3451,7 @@ void AsyncCompileJob::Start() {
 }
 
 void AsyncCompileJob::Abort() {
+  aborted_ = true;
   background_task_manager_.CancelAndWait();
   if (num_pending_foreground_tasks_ == 0) {
     // No task is pending, we can just remove the AsyncCompileJob.
@@ -3798,7 +3799,7 @@ class AsyncCompileJob::ExecuteAndFinishCompilationUnits : public CompileStep {
     };
 
     TRACE_COMPILE("(3) Compiling...\n");
-    while (job_->compiler_->CanAcceptWork()) {
+    while (job_->compiler_->CanAcceptWork() && !job_->aborted_) {
       if (failed_) break;
       DisallowHandleAllocation no_handle;
       DisallowHeapAllocation no_allocation;
