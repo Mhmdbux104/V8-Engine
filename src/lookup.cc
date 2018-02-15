@@ -321,6 +321,7 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
   DCHECK(state_ == DATA || state_ == ACCESSOR);
   DCHECK(HolderIsReceiverOrHiddenPrototype());
 
+  if (!GetHolder<JSReceiver>()->IsJSObject()) return;
   Handle<JSObject> holder = GetHolder<JSObject>();
 
   if (IsElement()) {
