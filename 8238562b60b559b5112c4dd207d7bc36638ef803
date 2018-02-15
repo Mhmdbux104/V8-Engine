@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c490731_261b2476",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-15T11:33:46Z",
+      "side": 0,
+      "message": "2 ways :)",
+      "range": {
+        "startLine": 2865,
+        "startChar": 29,
+        "endLine": 2865,
+        "endChar": 30
+      },
+      "revId": "8238562b60b559b5112c4dd207d7bc36638ef803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
