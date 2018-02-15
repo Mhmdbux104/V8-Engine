@@ -54,6 +54,7 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     kUntrustedCodeMitigations = 1 << 12,
     kSwitchJumpTableEnabled = 1 << 13,
     kGenerateSpeculationPoison = 1 << 14,
+    kPoisonRegisterArguments = 1 << 15,
   };
 
   // TODO(mtrofin): investigate if this might be generalized outside wasm, with
@@ -179,6 +180,17 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
 
   bool is_speculation_poison_enabled() const {
     bool enabled = GetFlag(kGenerateSpeculationPoison);
+    DCHECK_IMPLIES(enabled, has_untrusted_code_mitigations());
+    return enabled;
+  }
+
+  void MarkAsPoisoningRegisterArguments() {
+    DCHECK(has_untrusted_code_mitigations());
+    SetFlag(kGenerateSpeculationPoison);
+    SetFlag(kPoisonRegisterArguments);
+  }
+  bool is_poisoning_register_arguments() const {
+    bool enabled = GetFlag(kPoisonRegisterArguments);
     DCHECK_IMPLIES(enabled, has_untrusted_code_mitigations());
     return enabled;
   }
