@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9140e5e_efe2fd82",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-02-15T10:12:03Z",
+      "side": 1,
+      "message": "Yes, after we have added an explicit API (ScriptCompiler::CreateCodeCache) to request code cache, we no longer need to produce code cache along with compile (crbug.com/783124). I updated chrome and node to not use the code cache options anymore. I am happy to split this cl into two cls: 1. That removes parser cache option 2. That removes code cache options to make it clear.",
+      "parentUuid": "ec6a87a8_c82c9632",
+      "revId": "b07195e25a29cc1b5896fad61eaea22e3eb44303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a820c60_9fa72aa9",
         "filename": "src/parsing/preparse-data.h",
         "patchSetId": 2
