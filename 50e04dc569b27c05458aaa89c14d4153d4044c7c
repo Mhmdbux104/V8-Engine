@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc90a4bd_4d1a2625",
+        "filename": "src/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1191225
+      },
+      "writtenOn": "2018-02-16T20:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "061d3b6f_67cb015e",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 455,
+        "endChar": 75
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ef0577e_fcc67ea7",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2d1356c8_3c850417",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1191225
+      },
+      "writtenOn": "2018-02-16T20:22:08Z",
+      "side": 1,
+      "message": "I think it was originally debug checks, too, but they added breaks to account for off-by-one errors.\n\nGiven the original DCHECK_EQ(0 \u003d\u003d stream_length \u003d\u003d len) (last line of old code), it seems to me that len should always equal the number of decoded uc16 chars. Running through the loop, it seems the final value of len can only be negative, or zero (stream_length is consumed without breaks, so it\u0027s always zero unless the debug check inside the loop throws). So if it\u0027s negative, it\u0027s serving as a buffer-overflow break and debug check, and if it\u0027s zero, it is just a debug check.",
+      "parentUuid": "5ef0577e_fcc67ea7",
+      "range": {
+        "startLine": 3594,
+        "startChar": 4,
+        "endLine": 3595,
+        "endChar": 13
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46878b2d_3fd90991",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-02-16T09:31:15Z",
       "side": 1,
       "message": "Nit:\n\nThis could be:\n\nuint16_t c \u003d *it++;\n\n(Or *(it++) )\n\nRight?",
+      "range": {
+        "startLine": 12113,
+        "startChar": 4,
+        "endLine": 12114,
+        "endChar": 9
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451c6d5b_b0d6353d",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12114,
+      "author": {
+        "id": 1191225
+      },
+      "writtenOn": "2018-02-16T20:22:08Z",
+      "side": 1,
+      "message": "Yes, but my worry was the iterator copy in postfix. I wasn\u0027t sure if the compiler would be able to optimize that away, or if we\u0027d suddenly get n copy allocations.",
+      "parentUuid": "46878b2d_3fd90991",
       "range": {
         "startLine": 12113,
         "startChar": 4,
