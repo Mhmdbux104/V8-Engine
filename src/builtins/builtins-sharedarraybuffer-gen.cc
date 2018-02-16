@@ -165,27 +165,27 @@ TF_BUILTIN(AtomicsLoad, SharedArrayBufferBuiltinsAssembler) {
 
   BIND(&i8);
   Return(SmiFromWord32(
-      AtomicLoad(MachineType::Int8(), backing_store, index_word)));
+      Int32AtomicLoad(MachineType::Int8(), backing_store, index_word)));
 
   BIND(&u8);
   Return(SmiFromWord32(
-      AtomicLoad(MachineType::Uint8(), backing_store, index_word)));
+      Int32AtomicLoad(MachineType::Uint8(), backing_store, index_word)));
 
   BIND(&i16);
-  Return(SmiFromWord32(
-      AtomicLoad(MachineType::Int16(), backing_store, WordShl(index_word, 1))));
+  Return(SmiFromWord32(Int32AtomicLoad(MachineType::Int16(), backing_store,
+                                       WordShl(index_word, 1))));
 
   BIND(&u16);
-  Return(SmiFromWord32(AtomicLoad(MachineType::Uint16(), backing_store,
-                                  WordShl(index_word, 1))));
+  Return(SmiFromWord32(Int32AtomicLoad(MachineType::Uint16(), backing_store,
+                                       WordShl(index_word, 1))));
 
   BIND(&i32);
-  Return(ChangeInt32ToTagged(
-      AtomicLoad(MachineType::Int32(), backing_store, WordShl(index_word, 2))));
+  Return(ChangeInt32ToTagged(Int32AtomicLoad(
+      MachineType::Int32(), backing_store, WordShl(index_word, 2))));
 
   BIND(&u32);
-  Return(ChangeUint32ToTagged(AtomicLoad(MachineType::Uint32(), backing_store,
-                                         WordShl(index_word, 2))));
+  Return(ChangeUint32ToTagged(Int32AtomicLoad(
+      MachineType::Uint32(), backing_store, WordShl(index_word, 2))));
 
   // This shouldn't happen, we've already validated the type.
   BIND(&other);
@@ -227,18 +227,18 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
          arraysize(case_labels));
 
   BIND(&u8);
-  AtomicStore(MachineRepresentation::kWord8, backing_store, index_word,
-              value_word32);
+  Int32AtomicStore(MachineRepresentation::kWord8, backing_store, index_word,
+                   value_word32);
   Return(value_integer);
 
   BIND(&u16);
-  AtomicStore(MachineRepresentation::kWord16, backing_store,
-              WordShl(index_word, 1), value_word32);
+  Int32AtomicStore(MachineRepresentation::kWord16, backing_store,
+                   WordShl(index_word, 1), value_word32);
   Return(value_integer);
 
   BIND(&u32);
-  AtomicStore(MachineRepresentation::kWord32, backing_store,
-              WordShl(index_word, 2), value_word32);
+  Int32AtomicStore(MachineRepresentation::kWord32, backing_store,
+                   WordShl(index_word, 2), value_word32);
   Return(value_integer);
 
   // This shouldn't happen, we've already validated the type.
@@ -288,30 +288,32 @@ TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
          arraysize(case_labels));
 
   BIND(&i8);
-  Return(SmiFromWord32(AtomicExchange(MachineType::Int8(), backing_store,
-                                      index_word, value_word32)));
+  Return(SmiFromWord32(Int32AtomicExchange(MachineType::Int8(), backing_store,
+                                           index_word, value_word32)));
 
   BIND(&u8);
-  Return(SmiFromWord32(AtomicExchange(MachineType::Uint8(), backing_store,
-                                      index_word, value_word32)));
+  Return(SmiFromWord32(Int32AtomicExchange(MachineType::Uint8(), backing_store,
+                                           index_word, value_word32)));
 
   BIND(&i16);
-  Return(SmiFromWord32(AtomicExchange(MachineType::Int16(), backing_store,
-                                      WordShl(index_word, 1), value_word32)));
+  Return(
+      SmiFromWord32(Int32AtomicExchange(MachineType::Int16(), backing_store,
+                                        WordShl(index_word, 1), value_word32)));
 
   BIND(&u16);
-  Return(SmiFromWord32(AtomicExchange(MachineType::Uint16(), backing_store,
-                                      WordShl(index_word, 1), value_word32)));
+  Return(
+      SmiFromWord32(Int32AtomicExchange(MachineType::Uint16(), backing_store,
+                                        WordShl(index_word, 1), value_word32)));
 
   BIND(&i32);
-  Return(ChangeInt32ToTagged(AtomicExchange(MachineType::Int32(), backing_store,
-                                            WordShl(index_word, 2),
-                                            value_word32)));
+  Return(ChangeInt32ToTagged(
+      Int32AtomicExchange(MachineType::Int32(), backing_store,
+                          WordShl(index_word, 2), value_word32)));
 
   BIND(&u32);
   Return(ChangeUint32ToTagged(
-      AtomicExchange(MachineType::Uint32(), backing_store,
-                     WordShl(index_word, 2), value_word32)));
+      Int32AtomicExchange(MachineType::Uint32(), backing_store,
+                          WordShl(index_word, 2), value_word32)));
 
   // This shouldn't happen, we've already validated the type.
   BIND(&other);
@@ -366,32 +368,32 @@ TF_BUILTIN(AtomicsCompareExchange, SharedArrayBufferBuiltinsAssembler) {
          arraysize(case_labels));
 
   BIND(&i8);
-  Return(SmiFromWord32(AtomicCompareExchange(MachineType::Int8(), backing_store,
-                                             index_word, old_value_word32,
-                                             new_value_word32)));
+  Return(SmiFromWord32(
+      Int32AtomicCompareExchange(MachineType::Int8(), backing_store, index_word,
+                                 old_value_word32, new_value_word32)));
 
   BIND(&u8);
-  Return(SmiFromWord32(
-      AtomicCompareExchange(MachineType::Uint8(), backing_store, index_word,
-                            old_value_word32, new_value_word32)));
+  Return(SmiFromWord32(Int32AtomicCompareExchange(
+      MachineType::Uint8(), backing_store, index_word, old_value_word32,
+      new_value_word32)));
 
   BIND(&i16);
-  Return(SmiFromWord32(AtomicCompareExchange(
+  Return(SmiFromWord32(Int32AtomicCompareExchange(
       MachineType::Int16(), backing_store, WordShl(index_word, 1),
       old_value_word32, new_value_word32)));
 
   BIND(&u16);
-  Return(SmiFromWord32(AtomicCompareExchange(
+  Return(SmiFromWord32(Int32AtomicCompareExchange(
       MachineType::Uint16(), backing_store, WordShl(index_word, 1),
       old_value_word32, new_value_word32)));
 
   BIND(&i32);
-  Return(ChangeInt32ToTagged(AtomicCompareExchange(
+  Return(ChangeInt32ToTagged(Int32AtomicCompareExchange(
       MachineType::Int32(), backing_store, WordShl(index_word, 2),
       old_value_word32, new_value_word32)));
 
   BIND(&u32);
-  Return(ChangeUint32ToTagged(AtomicCompareExchange(
+  Return(ChangeUint32ToTagged(Int32AtomicCompareExchange(
       MachineType::Uint32(), backing_store, WordShl(index_word, 2),
       old_value_word32, new_value_word32)));
 
@@ -409,7 +411,7 @@ TF_BUILTIN(AtomicsCompareExchange, SharedArrayBufferBuiltinsAssembler) {
     Node* value = Parameter(Descriptor::kValue);                \
     Node* context = Parameter(Descriptor::kContext);            \
     AtomicBinopBuiltinCommon(array, index, value, context,      \
-                             &CodeAssembler::Atomic##op,        \
+                             &CodeAssembler::Int32Atomic##op,   \
                              Runtime::kAtomics##op);            \
   }
 BINOP_BUILTIN(Add)

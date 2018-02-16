@@ -1660,15 +1660,15 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kLoadParentFramePointer:
     case IrOpcode::kUnalignedLoad:
     case IrOpcode::kUnalignedStore:
-    case IrOpcode::kAtomicLoad:
-    case IrOpcode::kAtomicStore:
-    case IrOpcode::kAtomicExchange:
-    case IrOpcode::kAtomicCompareExchange:
-    case IrOpcode::kAtomicAdd:
-    case IrOpcode::kAtomicSub:
-    case IrOpcode::kAtomicAnd:
-    case IrOpcode::kAtomicOr:
-    case IrOpcode::kAtomicXor:
+    case IrOpcode::kInt32AtomicLoad:
+    case IrOpcode::kInt32AtomicStore:
+    case IrOpcode::kInt32AtomicExchange:
+    case IrOpcode::kInt32AtomicCompareExchange:
+    case IrOpcode::kInt32AtomicAdd:
+    case IrOpcode::kInt32AtomicSub:
+    case IrOpcode::kInt32AtomicAnd:
+    case IrOpcode::kInt32AtomicOr:
+    case IrOpcode::kInt32AtomicXor:
     case IrOpcode::kSpeculationFence:
     case IrOpcode::kSignExtendWord8ToInt32:
     case IrOpcode::kSignExtendWord16ToInt32:

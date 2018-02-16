@@ -616,15 +616,15 @@
   V(Word32PairSar)              \
   V(ProtectedLoad)              \
   V(ProtectedStore)             \
-  V(AtomicLoad)                 \
-  V(AtomicStore)                \
-  V(AtomicExchange)             \
-  V(AtomicCompareExchange)      \
-  V(AtomicAdd)                  \
-  V(AtomicSub)                  \
-  V(AtomicAnd)                  \
-  V(AtomicOr)                   \
-  V(AtomicXor)                  \
+  V(Int32AtomicLoad)            \
+  V(Int32AtomicStore)           \
+  V(Int32AtomicExchange)        \
+  V(Int32AtomicCompareExchange) \
+  V(Int32AtomicAdd)             \
+  V(Int32AtomicSub)             \
+  V(Int32AtomicAnd)             \
+  V(Int32AtomicOr)              \
+  V(Int32AtomicXor)             \
   V(SpeculationFence)           \
   V(SignExtendWord8ToInt32)     \
   V(SignExtendWord16ToInt32)    \

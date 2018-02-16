@@ -304,53 +304,53 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
     case kArchStoreWithWriteBarrier:
       return kHasSideEffect;
 
-    case kAtomicLoadInt8:
-    case kAtomicLoadUint8:
-    case kAtomicLoadInt16:
-    case kAtomicLoadUint16:
-    case kAtomicLoadWord32:
+    case kInt32AtomicLoadInt8:
+    case kInt32AtomicLoadUint8:
+    case kInt32AtomicLoadInt16:
+    case kInt32AtomicLoadUint16:
+    case kInt32AtomicLoadWord32:
       return kIsLoadOperation;
 
-    case kAtomicStoreWord8:
-    case kAtomicStoreWord16:
-    case kAtomicStoreWord32:
+    case kInt32AtomicStoreWord8:
+    case kInt32AtomicStoreWord16:
+    case kInt32AtomicStoreWord32:
       return kHasSideEffect;
 
-    case kAtomicExchangeInt8:
-    case kAtomicExchangeUint8:
-    case kAtomicExchangeInt16:
-    case kAtomicExchangeUint16:
-    case kAtomicExchangeWord32:
-    case kAtomicCompareExchangeInt8:
-    case kAtomicCompareExchangeUint8:
-    case kAtomicCompareExchangeInt16:
-    case kAtomicCompareExchangeUint16:
-    case kAtomicCompareExchangeWord32:
-    case kAtomicAddInt8:
-    case kAtomicAddUint8:
-    case kAtomicAddInt16:
-    case kAtomicAddUint16:
-    case kAtomicAddWord32:
-    case kAtomicSubInt8:
-    case kAtomicSubUint8:
-    case kAtomicSubInt16:
-    case kAtomicSubUint16:
-    case kAtomicSubWord32:
-    case kAtomicAndInt8:
-    case kAtomicAndUint8:
-    case kAtomicAndInt16:
-    case kAtomicAndUint16:
-    case kAtomicAndWord32:
-    case kAtomicOrInt8:
-    case kAtomicOrUint8:
-    case kAtomicOrInt16:
-    case kAtomicOrUint16:
-    case kAtomicOrWord32:
-    case kAtomicXorInt8:
-    case kAtomicXorUint8:
-    case kAtomicXorInt16:
-    case kAtomicXorUint16:
-    case kAtomicXorWord32:
+    case kInt32AtomicExchangeInt8:
+    case kInt32AtomicExchangeUint8:
+    case kInt32AtomicExchangeInt16:
+    case kInt32AtomicExchangeUint16:
+    case kInt32AtomicExchangeWord32:
+    case kInt32AtomicCompareExchangeInt8:
+    case kInt32AtomicCompareExchangeUint8:
+    case kInt32AtomicCompareExchangeInt16:
+    case kInt32AtomicCompareExchangeUint16:
+    case kInt32AtomicCompareExchangeWord32:
+    case kInt32AtomicAddInt8:
+    case kInt32AtomicAddUint8:
+    case kInt32AtomicAddInt16:
+    case kInt32AtomicAddUint16:
+    case kInt32AtomicAddWord32:
+    case kInt32AtomicSubInt8:
+    case kInt32AtomicSubUint8:
+    case kInt32AtomicSubInt16:
+    case kInt32AtomicSubUint16:
+    case kInt32AtomicSubWord32:
+    case kInt32AtomicAndInt8:
+    case kInt32AtomicAndUint8:
+    case kInt32AtomicAndInt16:
+    case kInt32AtomicAndUint16:
+    case kInt32AtomicAndWord32:
+    case kInt32AtomicOrInt8:
+    case kInt32AtomicOrUint8:
+    case kInt32AtomicOrInt16:
+    case kInt32AtomicOrUint16:
+    case kInt32AtomicOrWord32:
+    case kInt32AtomicXorInt8:
+    case kInt32AtomicXorUint8:
+    case kInt32AtomicXorInt16:
+    case kInt32AtomicXorUint16:
+    case kInt32AtomicXorWord32:
       return kHasSideEffect;
 
 #define CASE(Name) case k##Name:
