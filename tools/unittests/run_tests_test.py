@@ -20,6 +20,7 @@ with different test suite extensions and build configurations.
 import collections
 import contextlib
 import json
+import mock
 import os
 import shutil
 import subprocess
@@ -156,6 +157,7 @@ class SystemTest(unittest.TestCase):
       cls._cov.stop()
       print ''
       print cls._cov.report(show_missing=True)
+    mock.patch.stopall()
 
   def testPass(self):
     """Test running only passing tests in two variants.
