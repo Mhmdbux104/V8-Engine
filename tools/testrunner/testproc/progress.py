@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import datetime
 import json
 import os
 import sys
@@ -103,6 +104,14 @@ class SimpleProgressIndicator(ProgressIndicator):
 
 
 class VerboseProgressIndicator(SimpleProgressIndicator):
+  @staticmethod
+  def _log_prefix():
+    return '%s UTC  ' % datetime.datetime.utcnow()
+
+  def _on_next_test(self, test):
+    super(VerboseProgressIndicator, self)._on_next_test(test)
+    print '%sStarting test %s' % (self._log_prefix(), test)
+
   def _on_result_for(self, test, result):
     super(VerboseProgressIndicator, self)._on_result_for(test, result)
     # TODO(majeski): Support for dummy/grouped results
@@ -113,11 +122,11 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
         outcome = 'FAIL'
     else:
       outcome = 'pass'
-    print 'Done running %s: %s' % (test, outcome)
+    print '%sDone running %s: %s' % (self._log_prefix(), test, outcome)
     sys.stdout.flush()
 
   def _on_heartbeat(self):
-    print 'Still working...'
+    print '%sStill working...' % self._log_prefix()
     sys.stdout.flush()
 
 
