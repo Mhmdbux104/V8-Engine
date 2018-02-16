@@ -22,6 +22,30 @@
       "revId": "78835fdc5300c6e26761bec2150245eb8582d79a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4b18f99_ef7cdf08",
+        "filename": "tools/whitespace.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-16T18:03:40Z",
+      "side": 0,
+      "message": "reached 80 chars :)",
+      "parentUuid": "44052b8d_62cd4fdb",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 79
+      },
+      "revId": "78835fdc5300c6e26761bec2150245eb8582d79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
