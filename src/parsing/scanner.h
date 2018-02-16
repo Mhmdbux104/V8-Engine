@@ -366,6 +366,12 @@ class Scanner {
   void set_allow_harmony_private_fields(bool allow) {
     allow_harmony_private_fields_ = allow;
   }
+  bool allow_harmony_numeric_separator() const {
+    return allow_harmony_numeric_separator_;
+  }
+  void allow_harmony_numeric_separator(bool allow) {
+    allow_harmony_numeric_separator_ = allow;
+  }
 
  private:
   // Scoped helper for saving & restoring scanner error state.
@@ -720,7 +726,22 @@ class Scanner {
   // Scans a possible HTML comment -- begins with '<!'.
   Token::Value ScanHtmlComment();
 
-  void ScanDecimalDigits();
+  bool ScanDecimalDigits(int start_pos);
+
+  template <class T, class U>
+  bool ScanDigit(int start_pos, T condition_without_separator,
+                 U condition_with_separator);
+
+  template <class T, class U, class V>
+  bool ScanDigit(int start_pos, T condition_without_separator,
+                 U condition_with_separator, V predicate);
+
+  template <class T, class U>
+  bool ScanDigitWithoutSeparator(int start_pos, T condition, U predicate);
+
+  template <class T, class U>
+  bool ScanDigitWithSeparator(int start_pos, T condition, U predicate);
+
   Token::Value ScanNumber(bool seen_period);
   Token::Value ScanIdentifierOrKeyword();
   Token::Value ScanIdentifierOrKeywordInner(LiteralScope* literal);
@@ -811,6 +832,7 @@ class Scanner {
   // Harmony flags to allow ESNext features.
   bool allow_harmony_bigint_;
   bool allow_harmony_private_fields_;
+  bool allow_harmony_numeric_separator_;
 
   MessageTemplate::Template scanner_error_;
   Location scanner_error_location_;
