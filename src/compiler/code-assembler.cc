@@ -867,8 +867,9 @@ Node* CodeAssembler::Load(MachineType rep, Node* base, Node* offset) {
   return raw_assembler()->Load(rep, base, offset);
 }
 
-Node* CodeAssembler::AtomicLoad(MachineType rep, Node* base, Node* offset) {
-  return raw_assembler()->AtomicLoad(rep, base, offset);
+Node* CodeAssembler::Int32AtomicLoad(MachineType rep, Node* base,
+                                     Node* offset) {
+  return raw_assembler()->Int32AtomicLoad(rep, base, offset);
 }
 
 TNode<Object> CodeAssembler::LoadRoot(Heap::RootListIndex root_index) {
@@ -913,15 +914,15 @@ Node* CodeAssembler::StoreNoWriteBarrier(MachineRepresentation rep, Node* base,
   return raw_assembler()->Store(rep, base, offset, value, kNoWriteBarrier);
 }
 
-Node* CodeAssembler::AtomicStore(MachineRepresentation rep, Node* base,
-                                 Node* offset, Node* value) {
-  return raw_assembler()->AtomicStore(rep, base, offset, value);
+Node* CodeAssembler::Int32AtomicStore(MachineRepresentation rep, Node* base,
+                                      Node* offset, Node* value) {
+  return raw_assembler()->Int32AtomicStore(rep, base, offset, value);
 }
 
-#define ATOMIC_FUNCTION(name)                                        \
-  Node* CodeAssembler::Atomic##name(MachineType type, Node* base,    \
-                                    Node* offset, Node* value) {     \
-    return raw_assembler()->Atomic##name(type, base, offset, value); \
+#define ATOMIC_FUNCTION(name)                                             \
+  Node* CodeAssembler::Int32Atomic##name(MachineType type, Node* base,    \
+                                         Node* offset, Node* value) {     \
+    return raw_assembler()->Int32Atomic##name(type, base, offset, value); \
   }
 ATOMIC_FUNCTION(Exchange);
 ATOMIC_FUNCTION(Add);
@@ -931,11 +932,11 @@ ATOMIC_FUNCTION(Or);
 ATOMIC_FUNCTION(Xor);
 #undef ATOMIC_FUNCTION
 
-Node* CodeAssembler::AtomicCompareExchange(MachineType type, Node* base,
-                                           Node* offset, Node* old_value,
-                                           Node* new_value) {
-  return raw_assembler()->AtomicCompareExchange(type, base, offset, old_value,
-                                                new_value);
+Node* CodeAssembler::Int32AtomicCompareExchange(MachineType type, Node* base,
+                                                Node* offset, Node* old_value,
+                                                Node* new_value) {
+  return raw_assembler()->Int32AtomicCompareExchange(type, base, offset,
+                                                     old_value, new_value);
 }
 
 Node* CodeAssembler::StoreRoot(Heap::RootListIndex root_index, Node* value) {
