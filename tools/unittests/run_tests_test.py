@@ -20,6 +20,7 @@ with different test suite extensions and build configurations.
 import collections
 import contextlib
 import json
+import mock
 import os
 import shutil
 import subprocess
@@ -149,6 +150,9 @@ class SystemTest(unittest.TestCase):
     from testrunner import standard_runner
     from testrunner.local import pool
     pool.setup_testing()
+    mock.patch(
+        'testrunner.testproc.progress.VerboseProgressIndicator._log_prefix',
+        lambda _: '2018-02-16 17:34:07 UTC  ').start()
 
   @classmethod
   def tearDownClass(cls):
@@ -156,6 +160,21 @@ class SystemTest(unittest.TestCase):
       cls._cov.stop()
       print ''
       print cls._cov.report(show_missing=True)
+    mock.patch.stopall()
+
+  def testTimestamp(self):
+    """Test that log lines come with a timestamp."""
+    with temp_base() as basedir:
+      result = run_tests(
+          basedir,
+          '--mode=Release',
+          '--progress=verbose',
+          '--variants=default,stress',
+          '--time',
+          'sweet/bananas',
+          'sweet/raspberries',
+      )
+      self.assertIn('2018-02-16 17:34:07 UTC  ', result.stdout, result)
 
   def testPass(self):
     """Test running only passing tests in two variants.
@@ -173,6 +192,7 @@ class SystemTest(unittest.TestCase):
           'sweet/raspberries',
       )
       self.assertIn('Running 2 base tests', result.stdout, result)
+      self.assertIn('Starting test sweet/bananas', result.stdout, result)
       self.assertIn('Done running sweet/bananas: pass', result.stdout, result)
       # TODO(majeski): Implement for test processors
       # self.assertIn('Total time:', result.stderr, result)
