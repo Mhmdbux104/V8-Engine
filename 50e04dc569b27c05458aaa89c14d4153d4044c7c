@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "061d3b6f_67cb015e",
+        "filename": "src/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-16T09:31:15Z",
+      "side": 1,
+      "message": "Nit: it\u0027s unclear what\u0027s the \"they\" in this comment.\n\nHow about this combo:\n\nUpdate pointer references, since the original string may have moved after allocation.",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 455,
+        "endChar": 75
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef0577e_fcc67ea7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-16T09:31:15Z",
+      "side": 1,
+      "message": "The diff looks a bit weird. In the previous version, \"len\" has a meaning, but in the new version, it\u0027s only used for debug mode checking. Why is that? That doesn\u0027t sound correct.",
+      "range": {
+        "startLine": 3594,
+        "startChar": 4,
+        "endLine": 3595,
+        "endChar": 13
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46878b2d_3fd90991",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12114,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-16T09:31:15Z",
+      "side": 1,
+      "message": "Nit:\n\nThis could be:\n\nuint16_t c \u003d *it++;\n\n(Or *(it++) )\n\nRight?",
+      "range": {
+        "startLine": 12113,
+        "startChar": 4,
+        "endLine": 12114,
+        "endChar": 9
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44aac844_1897ca12",
+        "filename": "src/unicode-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-16T09:31:15Z",
+      "side": 1,
+      "message": "Ditto (and in other places too)",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
