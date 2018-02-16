@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b6223811_4dd22774",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-16T13:36:30Z",
+      "side": 1,
+      "message": "Can we make this V8_DEPRECATED?",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 19
+      },
+      "revId": "686cda3c4fd51013be8da4b7779bcdfeeeebfd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "408c71ca_968b38d0",
         "filename": "include/v8.h",
         "patchSetId": 4
