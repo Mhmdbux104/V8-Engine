@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6441b65d_029843c8",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-16T12:43:58Z",
+      "side": 1,
+      "message": "LoadJSArrayLength is not an observable load as far as I can tell, it just loads the field at the length offset without getters etc.\n\nThe spec requires a non-observable load for the length:\n\n22.2.2.1\n7a. Let values be ? IterableToList(source, usingIterator).\n7b. Let len be the number of elements in values.\n\nand that\u0027s the same in ConstructByIterable. So I think we are all good?",
+      "parentUuid": "2ac37afd_fce7e862",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d665fb9_9996de46",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9d835a_7aa3e961",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-16T12:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d665fb9_9996de46",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6e11379e_20e78dd9",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-16T12:43:58Z",
+      "side": 1,
+      "message": "Ah yeah. That uses GetProperty, so yeah I\u0027ll stick with this way of doing it so that we don\u0027t accidentally break anything.",
+      "parentUuid": "e2844552_890682de",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e72b93f_e6564804",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 16
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "778611ea_71060e53",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-16T12:43:58Z",
+      "side": 1,
+      "message": "I did some basic benchmarking of three options - Having the dispatch outside the loop, dispatch inside the loop (only wrapping the operations that need the dispatch) and a prototype which provides \u0027WriteValueToTypedArray\u0027 that takes a non-constant elements kind.\n\nActually the performance for all three was pretty similar in the end - within noise - even for a few different elements types/length combos. Dispatching inside the loop reduced code size from 6268 to 3188 so that\u0027s why I went with that. The prototype write function was even better at 2524 total size, but introduces more complexity so we can decide if we want that later.",
+      "parentUuid": "1e72b93f_e6564804",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cf9ada9_bb085c0e",
         "filename": "test/mjsunit/es6/typedarray-from.js",
         "patchSetId": 16
@@ -84,6 +156,24 @@
       "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12bb20ed_002acef6",
+        "filename": "test/mjsunit/es6/typedarray-from.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-16T12:43:58Z",
+      "side": 1,
+      "message": "Yep good idea",
+      "parentUuid": "8cf9ada9_bb085c0e",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
