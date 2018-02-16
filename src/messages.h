@@ -556,6 +556,10 @@ class ErrorUtils : public AllStatic {
   T(LocaleMatcher, "Illegal value for localeMatcher:%")                        \
   T(NormalizationForm, "The normalization form should be one of %.")           \
   T(NumberFormatRange, "% argument must be between 0 and 100")                 \
+  T(ExtraNumericSeparator,                                                     \
+    "The numeric separator at the end of number literal not allowed")          \
+  T(ContinuousNumericSeparator,                                                \
+    "Only one underscore is allowed as numeric separator.")                    \
   T(PropertyValueOutOfRange, "% value is out of range.")                       \
   T(StackOverflow, "Maximum call stack size exceeded")                         \
   T(ToPrecisionFormatRange,                                                    \
