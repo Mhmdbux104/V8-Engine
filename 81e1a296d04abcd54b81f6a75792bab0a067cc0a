@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68a5fb57_b7fa2bce",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-16T14:07:25Z",
+      "side": 1,
+      "message": "One thing: Ulan thought that this only needed to happen in the COMPLETE_TASKS case but if I don\u0027t leave it in unconditionally, tests break. Thoughts?",
+      "range": {
+        "startLine": 905,
+        "startChar": 4,
+        "endLine": 905,
+        "endChar": 77
+      },
+      "revId": "81e1a296d04abcd54b81f6a75792bab0a067cc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
