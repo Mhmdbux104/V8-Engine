@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb7e939_d492b0dd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-16T04:14:31Z",
+      "side": 1,
+      "message": "You can relax this to arity \u003e 0, as we will just ignore the remaining inputs. And can you move this line right after the definition of arity above?",
+      "revId": "fa61def3f2755ffb895a1b333006c76d367d8134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c88ada_f09eda07",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4088,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-16T04:14:31Z",
+      "side": 1,
+      "message": "Can you group these 3 calls to GetValueInput (including the executor below) in the beginning right after the arity check?",
+      "revId": "fa61def3f2755ffb895a1b333006c76d367d8134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9200c5_4d80b16f",
+        "filename": "test/mjsunit/compiler/promise-constructor.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-16T04:14:31Z",
+      "side": 1,
+      "message": "We need the same test w/o the throw new Error, so returning normally to the inlined version in foo.",
+      "revId": "fa61def3f2755ffb895a1b333006c76d367d8134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
