@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6548d5e_1266f341",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-02-16T17:25:50Z",
+      "side": 1,
+      "message": "\u0026 console.",
+      "revId": "c2218ce392d12954a4e97656041ee8559624128d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7bdf51_5a91c164",
+        "filename": "test/inspector/heap-profiler/console-retaining-path-expected.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-02-16T17:25:50Z",
+      "side": 1,
+      "message": "Where does the extra space come from? Looks like the name is \" DevTools console\".",
+      "revId": "c2218ce392d12954a4e97656041ee8559624128d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a752b83_ced08b13",
+        "filename": "test/inspector/heap-profiler/console-retaining-path.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-02-16T17:25:50Z",
+      "side": 1,
+      "message": "can you also check: console.log(new MyClass());",
+      "revId": "c2218ce392d12954a4e97656041ee8559624128d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
