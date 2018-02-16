@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4bf9a5db_bf1bde6a",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-02-16T16:45:09Z",
+      "side": 1,
+      "message": "Hello,\n\nI\u0027ve been experimenting with an Arm64 port of this patch and I believe I may have a found a bug. I was getting crashes when running web-tooling.\n\nAfter some investigation, it turned out some calls may return to a different block, one which starts with a \"IfException\" node. I assume this represents a catch, is that right? In that case, I suppose we also need to reset the poison register on those blocks, what do you think?\n\nI have a WIP fix for this that I can submit beginning of next week, but we thought we\u0027d bring up the issue first. The fix I am working on marks the instruction emitted from IfException as a \"catch\", so that we can look it up right here. Does this sound like the right thing to do? I\u0027m not yet familiar with how try-catch is implemented in TF.\n\nBTW, strangely enough, I have only been able to reproduce crashes on arm64, both x64 and arm do not show the problem, although I suspect it\u0027s there.\n\nHope this makes sense!\nThanks,\nPierre",
+      "revId": "8f489e73b23f764801a35abaaf10772406fd4209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1c19b9_77d79373",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
