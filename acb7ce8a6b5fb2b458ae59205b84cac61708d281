@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "820bc92c_55c2e170",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-16T14:26:24Z",
+      "side": 1,
+      "message": "Done. Good idea!",
+      "parentUuid": "ec4450a2_f5b50849",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "acb7ce8a6b5fb2b458ae59205b84cac61708d281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84dffa85_408e572e",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "acb7ce8a6b5fb2b458ae59205b84cac61708d281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17a140e_84892925",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-16T14:26:24Z",
+      "side": 1,
+      "message": "Ack. Yes, I agree initializing it earlier makes sense once the bailout check participates in the masking. Currently {GenerateSpeculationPoison} destroys the {kJavaScriptCallCodeStartRegister} though and in the current form I would need to add another scratch register to avoid that. I think it is easier to do that once your CL that changes {GenerateSpeculationPoison} landed. Would you be fine with landing this in the current form for now?",
+      "parentUuid": "84dffa85_408e572e",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "acb7ce8a6b5fb2b458ae59205b84cac61708d281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
