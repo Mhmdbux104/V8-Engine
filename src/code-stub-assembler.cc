@@ -4806,18 +4806,18 @@ Node* CodeStubAssembler::AllocAndCopyStringCharacters(
   return var_result.value();
 }
 
-Node* CodeStubAssembler::SubString(Node* string, Node* from, Node* to) {
+TNode<String> CodeStubAssembler::SubString(TNode<String> string,
+                                           TNode<IntPtrT> fromi,
+                                           TNode<IntPtrT> toi) {
   VARIABLE(var_result, MachineRepresentation::kTagged);
   ToDirectStringAssembler to_direct(state(), string);
   Label end(this), runtime(this);
+  TNode<Smi> from = SmiTag(fromi);
+  TNode<Smi> to = SmiTag(toi);
 
   // Make sure first argument is a string.
   CSA_ASSERT(this, TaggedIsNotSmi(string));
   CSA_ASSERT(this, IsString(string));
-
-  // Make sure that both from and to are non-negative smis.
-  CSA_ASSERT(this, TaggedIsPositiveSmi(from));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(to));
 
   TNode<Smi> const substr_length = SmiSub(to, from);
   TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
@@ -4940,8 +4940,7 @@ Node* CodeStubAssembler::SubString(Node* string, Node* from, Node* to) {
   }
 
   BIND(&end);
-  CSA_ASSERT(this, IsString(var_result.value()));
-  return var_result.value();
+  return CAST(var_result.value());
 }
 
 ToDirectStringAssembler::ToDirectStringAssembler(
@@ -4961,7 +4960,7 @@ ToDirectStringAssembler::ToDirectStringAssembler(
   var_is_external_.Bind(Int32Constant(0));
 }
 
-Node* ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
+TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   VariableList vars({&var_string_, &var_offset_, &var_instance_type_}, zone());
   Label dispatch(this, vars);
   Label if_iscons(this);
@@ -5044,7 +5043,8 @@ Node* ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   Goto(&out);
 
   BIND(&out);
-  return var_string_.value();
+  CSA_ASSERT(this, IsString(var_string_.value()));
+  return CAST(var_string_.value());
 }
 
 Node* ToDirectStringAssembler::TryToSequential(StringPointerKind ptr_kind,
