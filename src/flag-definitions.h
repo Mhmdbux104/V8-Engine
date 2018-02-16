@@ -217,10 +217,11 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_private_fields)
   V(harmony_private_fields, "harmony private fields in class literals")
 
 // Features that are complete (but still behind --harmony/es-staging flag).
-#define HARMONY_STAGED(V)                                               \
-  V(harmony_restrict_constructor_return,                                \
-    "harmony disallow non undefined primitive return value from class " \
-    "constructor")                                                      \
+#define HARMONY_STAGED(V)                                                  \
+  V(harmony_restrict_constructor_return,                                   \
+    "harmony disallow non undefined primitive return value from class "    \
+    "constructor")                                                         \
+  V(harmony_numeric_separator, "harmony numeric separator between digits") \
   V(harmony_public_fields, "harmony public fields in class literals")
 
 // Features that are shipping (turned on by default, but internal flag remains).
