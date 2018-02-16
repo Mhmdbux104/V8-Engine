@@ -34,6 +34,24 @@
       "revId": "61b88fa69ff3778abe0af1a4792cedf27d81d632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7898688_4f7aa278",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-16T18:56:45Z",
+      "side": 1,
+      "message": "Just in terms of eliding the allocation of handler closures, using already-allocated Code instead. Assuming we get the right Context from the reaction, that works right?",
+      "parentUuid": "a1100b1a_92b0485d",
+      "revId": "61b88fa69ff3778abe0af1a4792cedf27d81d632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
