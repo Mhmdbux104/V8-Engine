@@ -106,6 +106,7 @@ static const int kHasReturnedMinusZeroSentinel = 1;
 
 class CodeStub : public ZoneObject {
  public:
+  // clang-format off
   enum Major {
     // TODO(mvstanton): eliminate the NoCache key by getting rid
     //                  of the non-monomorphic-cache.
@@ -113,8 +114,10 @@ class CodeStub : public ZoneObject {
 #define DEF_ENUM(name) name,
     CODE_STUB_LIST(DEF_ENUM)
 #undef DEF_ENUM
-    NUMBER_OF_IDS
+    NUMBER_OF_IDS,
+    LAST_CODE_STUB_ID = NUMBER_OF_IDS - 1,
   };
+  // clang-format on
 
   // Retrieve the code for the stub. Generate the code if needed.
   Handle<Code> GetCode();
