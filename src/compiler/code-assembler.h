@@ -726,7 +726,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return UncheckedCast<Type>(Load(rep, static_cast<Node*>(base)));
   }
   Node* Load(MachineType rep, Node* base, Node* offset);
-  Node* AtomicLoad(MachineType rep, Node* base, Node* offset);
+  Node* Int32AtomicLoad(MachineType rep, Node* base, Node* offset);
 
   // Load a value from the root array.
   TNode<Object> LoadRoot(Heap::RootListIndex root_index);
@@ -738,25 +738,26 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* StoreNoWriteBarrier(MachineRepresentation rep, Node* base, Node* value);
   Node* StoreNoWriteBarrier(MachineRepresentation rep, Node* base, Node* offset,
                             Node* value);
-  Node* AtomicStore(MachineRepresentation rep, Node* base, Node* offset,
-                    Node* value);
+  Node* Int32AtomicStore(MachineRepresentation rep, Node* base, Node* offset,
+                         Node* value);
 
   // Exchange value at raw memory location
-  Node* AtomicExchange(MachineType type, Node* base, Node* offset, Node* value);
+  Node* Int32AtomicExchange(MachineType type, Node* base, Node* offset,
+                            Node* value);
 
   // Compare and Exchange value at raw memory location
-  Node* AtomicCompareExchange(MachineType type, Node* base, Node* offset,
-                              Node* old_value, Node* new_value);
+  Node* Int32AtomicCompareExchange(MachineType type, Node* base, Node* offset,
+                                   Node* old_value, Node* new_value);
 
-  Node* AtomicAdd(MachineType type, Node* base, Node* offset, Node* value);
+  Node* Int32AtomicAdd(MachineType type, Node* base, Node* offset, Node* value);
 
-  Node* AtomicSub(MachineType type, Node* base, Node* offset, Node* value);
+  Node* Int32AtomicSub(MachineType type, Node* base, Node* offset, Node* value);
 
-  Node* AtomicAnd(MachineType type, Node* base, Node* offset, Node* value);
+  Node* Int32AtomicAnd(MachineType type, Node* base, Node* offset, Node* value);
 
-  Node* AtomicOr(MachineType type, Node* base, Node* offset, Node* value);
+  Node* Int32AtomicOr(MachineType type, Node* base, Node* offset, Node* value);
 
-  Node* AtomicXor(MachineType type, Node* base, Node* offset, Node* value);
+  Node* Int32AtomicXor(MachineType type, Node* base, Node* offset, Node* value);
 
   // Store a value to the root array.
   Node* StoreRoot(Heap::RootListIndex root_index, Node* value);
