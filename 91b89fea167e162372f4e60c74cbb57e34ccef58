@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e00263_369d889d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-16T16:46:16Z",
+      "side": 1,
+      "message": "started",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "91b89fea167e162372f4e60c74cbb57e34ccef58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c340a95_e630fdc9",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-16T16:46:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this will do what you want. This callback will print when the test is send to the queue. Not when it\u0027s started.\n\nIt\u0027ll probably print for a few 1000 tests that they are started, though they are just queued...\n\nTo print when a test actually starts is much more involved. The worker process would need to put a message on an event queue and the main process could read that and print it.\n\nEven if that\u0027s done properly, finding the test in the output is a bit needle in the haystack search. You\u0027d need to find a test that stated but didn\u0027t end yet. If the test is log running, the starting line could be anywhere in the output.\n\nThoughts?",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 59
+      },
+      "revId": "91b89fea167e162372f4e60c74cbb57e34ccef58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
