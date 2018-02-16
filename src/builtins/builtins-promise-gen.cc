@@ -989,16 +989,45 @@ void PromiseBuiltinsAssembler::PromiseReactionJob(Node* context, Node* argument,
                                                   Node* promise_or_capability,
                                                   PromiseReaction::Type type) {
   CSA_ASSERT(this, TaggedIsNotSmi(handler));
-  CSA_ASSERT(this, Word32Or(IsUndefined(handler), IsCallable(handler)));
+  // CSA_ASSERT(this, Word32Or(IsUndefined(handler), IsCallable(handler)));
   CSA_ASSERT(this, TaggedIsNotSmi(promise_or_capability));
-  CSA_ASSERT(this, Word32Or(IsJSPromise(promise_or_capability),
-                            IsPromiseCapability(promise_or_capability)));
+  /*CSA_ASSERT(this, Word32Or(IsJSPromise(promise_or_capability),
+                            IsPromiseCapability(promise_or_capability)));*/
 
   VARIABLE(var_handler_result, MachineRepresentation::kTagged, argument);
-  Label if_handler_callable(this), if_fulfill(this), if_reject(this);
-  Branch(IsUndefined(handler),
-         type == PromiseReaction::kFulfill ? &if_fulfill : &if_reject,
-         &if_handler_callable);
+  Label if_handler_callable(this), if_fulfill(this), if_reject(this),
+      if_async_function(this);
+
+  GotoIf(IsUndefined(handler),
+         type == PromiseReaction::kFulfill ? &if_fulfill : &if_reject);
+  Branch(WordEqual(handler, AsyncFunctionResumeSymbolConstant()),
+         &if_async_function, &if_handler_callable);
+
+  BIND(&if_async_function);
+  {
+    Node* const generator = promise_or_capability;
+    CSA_ASSERT(this, HasInstanceType(generator, JS_GENERATOR_OBJECT_TYPE));
+
+    // Ensure that the generator is neither closed nor running.
+    CSA_SLOW_ASSERT(
+        this,
+        SmiGreaterThan(
+            LoadObjectField(generator, JSGeneratorObject::kContinuationOffset),
+            SmiConstant(JSGeneratorObject::kGeneratorClosed)));
+
+    // Remember the {resume_mode} for the {generator}.
+    JSGeneratorObject::ResumeMode resume_mode =
+        (type == PromiseReaction::kReject) ? JSGeneratorObject::kThrow
+                                           : JSGeneratorObject::kNext;
+    StoreObjectFieldNoWriteBarrier(generator,
+                                   JSGeneratorObject::kResumeModeOffset,
+                                   SmiConstant(resume_mode));
+
+    // Resume the {receiver} using our trampoline.
+    Callable callable = CodeFactory::ResumeGenerator(isolate());
+    CallStub(callable, context, argument, generator);
+    Return(UndefinedConstant());
+  }
 
   BIND(&if_handler_callable);
   {

@@ -1088,9 +1088,11 @@ void PromiseReactionJobTask::PromiseReactionJobTaskVerify() {
   VerifyHeapPointer(context());
   CHECK(context()->IsContext());
   VerifyHeapPointer(handler());
-  CHECK(handler()->IsUndefined(isolate) || handler()->IsCallable());
+  CHECK(handler()->IsUndefined(isolate) || handler()->IsCallable() ||
+        handler()->IsSymbol());
   VerifyHeapPointer(promise_or_capability());
   CHECK(promise_or_capability()->IsJSPromise() ||
+        promise_or_capability()->IsJSGeneratorObject() ||
         promise_or_capability()->IsPromiseCapability());
 }
 
@@ -1134,12 +1136,13 @@ void PromiseReaction::PromiseReactionVerify() {
   CHECK(next()->IsSmi() || next()->IsPromiseReaction());
   VerifyHeapPointer(reject_handler());
   CHECK(reject_handler()->IsUndefined(isolate) ||
-        reject_handler()->IsCallable());
+        reject_handler()->IsCallable() || reject_handler()->IsSymbol());
   VerifyHeapPointer(fulfill_handler());
   CHECK(fulfill_handler()->IsUndefined(isolate) ||
-        fulfill_handler()->IsCallable());
+        fulfill_handler()->IsCallable() || fulfill_handler()->IsSymbol());
   VerifyHeapPointer(promise_or_capability());
   CHECK(promise_or_capability()->IsJSPromise() ||
+        promise_or_capability()->IsJSGeneratorObject() ||
         promise_or_capability()->IsPromiseCapability());
 }
 

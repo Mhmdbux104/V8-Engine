@@ -26,6 +26,8 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(AccessorInfoMap, accessor_info_map, AccessorInfoMap)                 \
   V(AccessorPairMap, accessor_pair_map, AccessorPairMap)                 \
   V(AllocationSiteMap, allocation_site_map, AllocationSiteMap)           \
+  V(async_function_resume_symbol, async_function_resume_symbol,          \
+    AsyncFunctionResumeSymbol)                                           \
   V(BooleanMap, boolean_map, BooleanMap)                                 \
   V(CodeMap, code_map, CodeMap)                                          \
   V(EmptyPropertyDictionary, empty_property_dictionary,                  \
@@ -1115,6 +1117,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsJSFunctionInstanceType(Node* instance_type);
   Node* IsJSFunctionMap(Node* object);
   Node* IsJSFunction(Node* object);
+  Node* IsJSGeneratorObject(Node* object);
   Node* IsJSGlobalProxyInstanceType(Node* instance_type);
   Node* IsJSGlobalProxy(Node* object);
   Node* IsJSObjectInstanceType(Node* instance_type);

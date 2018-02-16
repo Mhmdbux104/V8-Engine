@@ -755,6 +755,8 @@ void InternalBuiltinsAssembler::RunPromiseHook(
   Branch(IsPromiseHookEnabledOrDebugIsActive(), &hook, &done_hook);
   BIND(&hook);
   {
+    GotoIf(IsJSGeneratorObject(promise_or_capability), &done_hook);
+
     // Get to the underlying JSPromise instance.
     Node* const promise =
         Select(IsJSPromise(promise_or_capability),
