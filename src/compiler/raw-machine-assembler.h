@@ -160,17 +160,18 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     }
   }
 
-  // Atomic memory operations.
-  Node* AtomicLoad(MachineType type, Node* base, Node* index) {
-    return AddNode(machine()->AtomicLoad(type), base, index);
+  // Int32Atomic memory operations.
+  Node* Int32AtomicLoad(MachineType type, Node* base, Node* index) {
+    return AddNode(machine()->Int32AtomicLoad(type), base, index);
   }
-  Node* AtomicStore(MachineRepresentation rep, Node* base, Node* index,
-                    Node* value) {
-    return AddNode(machine()->AtomicStore(rep), base, index, value);
+  Node* Int32AtomicStore(MachineRepresentation rep, Node* base, Node* index,
+                         Node* value) {
+    return AddNode(machine()->Int32AtomicStore(rep), base, index, value);
   }
-#define ATOMIC_FUNCTION(name)                                                 \
-  Node* Atomic##name(MachineType rep, Node* base, Node* index, Node* value) { \
-    return AddNode(machine()->Atomic##name(rep), base, index, value);         \
+#define ATOMIC_FUNCTION(name)                                              \
+  Node* Int32Atomic##name(MachineType rep, Node* base, Node* index,        \
+                          Node* value) {                                   \
+    return AddNode(machine()->Int32Atomic##name(rep), base, index, value); \
   }
   ATOMIC_FUNCTION(Exchange);
   ATOMIC_FUNCTION(Add);
@@ -180,9 +181,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   ATOMIC_FUNCTION(Xor);
 #undef ATOMIC_FUNCTION
 
-  Node* AtomicCompareExchange(MachineType rep, Node* base, Node* index,
-                              Node* old_value, Node* new_value) {
-    return AddNode(machine()->AtomicCompareExchange(rep), base, index,
+  Node* Int32AtomicCompareExchange(MachineType rep, Node* base, Node* index,
+                                   Node* old_value, Node* new_value) {
+    return AddNode(machine()->Int32AtomicCompareExchange(rep), base, index,
                    old_value, new_value);
   }
 
