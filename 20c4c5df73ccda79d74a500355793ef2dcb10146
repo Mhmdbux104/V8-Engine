@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d74a93d6_4f485e85",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-16T12:09:19Z",
+      "side": 1,
+      "message": "Please add a DCHECK_IMPLIES(IsPropertyWith..., is_strict(language_mode())) outside this, or move the strictness condition into the first check only.",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae5170f_12212068",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-16T12:09:19Z",
+      "side": 1,
+      "message": "Please add a DCHECK(IsPropertyWith...(expression)) after this line.",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29d5f36_9ded5f07",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-16T12:09:19Z",
+      "side": 1,
+      "message": "Here and below please add DCHECK that result IsPropertyWith...",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa94227_3e506bfb",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-16T12:09:19Z",
+      "side": 1,
+      "message": "I\u0027d name them ...PropertyExpressionWithPrivateFieldKey",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8839351a_88c55070",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5167,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-16T12:09:19Z",
+      "side": 1,
+      "message": "This one seems to throw for the wrong reason. Even something like foo() { return this.x().#a } (or just { return x().#a }) currently always throws, which is not right.",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
