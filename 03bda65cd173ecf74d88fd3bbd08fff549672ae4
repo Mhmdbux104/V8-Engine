@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6165dcf4_962c28dc",
+        "filename": "src/inspector/v8-debugger-script.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:58:15Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "revId": "03bda65cd173ecf74d88fd3bbd08fff549672ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d5a63a_f8239d9d",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:58:15Z",
+      "side": 1,
+      "message": "C++11 style would be:\nWasmSourceInformation() \u003d default;",
+      "revId": "03bda65cd173ecf74d88fd3bbd08fff549672ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1f023a_3f6714da",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:58:15Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s a bit controversial whether we want those names or not. Even the style guide is not clear on this. I tend to skip them if they don\u0027t provide any meaning, like in this case. Similar for \"Isolate* isolate\" below (and above).",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 35
+      },
+      "revId": "03bda65cd173ecf74d88fd3bbd08fff549672ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf4c4ca_276bb20c",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:58:15Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "revId": "03bda65cd173ecf74d88fd3bbd08fff549672ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
