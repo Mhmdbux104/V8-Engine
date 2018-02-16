@@ -3211,6 +3211,12 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
         *ok = false;
         return impl()->NullExpression();
       }
+
+      if (impl()->IsPropertyWithPrivateFieldKey(expression)) {
+        ReportMessage(MessageTemplate::kDeletePrivateField);
+        *ok = false;
+        return impl()->NullExpression();
+      }
     }
 
     if (peek() == Token::EXP) {
@@ -3722,11 +3728,13 @@ ParserBase<Impl>::ParseMemberExpressionContinuation(ExpressionT expression,
               impl()->ExpressionFromIdentifier(name, pos, InferName::kNo);
           key_proxy->set_is_private_field();
           key = key_proxy;
+          expression =
+              factory()->NewPropertyWithPrivateFieldKey(expression, key, pos);
         } else {
           name = ParseIdentifierName(CHECK_OK);
           key = factory()->NewStringLiteral(name, pos);
+          expression = factory()->NewProperty(expression, key, pos);
         }
-        expression = factory()->NewProperty(expression, key, pos);
         impl()->PushLiteralName(name);
         break;
       }

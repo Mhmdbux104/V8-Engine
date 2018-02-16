@@ -175,10 +175,22 @@ class PreParserExpression {
         ExpressionTypeField::encode(kThisPropertyExpression));
   }
 
+  static PreParserExpression ThisPropertyWithPrivateFieldKey() {
+    return PreParserExpression(TypeField::encode(kExpression) |
+                               ExpressionTypeField::encode(
+                                   kThisPropertyWithPrivateFieldKeyExpression));
+  }
+
   static PreParserExpression Property() {
     return PreParserExpression(
         TypeField::encode(kExpression) |
         ExpressionTypeField::encode(kPropertyExpression));
+  }
+
+  static PreParserExpression PropertyWithPrivateFieldKey() {
+    return PreParserExpression(
+        TypeField::encode(kExpression) |
+        ExpressionTypeField::encode(kPropertyWithPrivateFieldKeyExpression));
   }
 
   static PreParserExpression Call() {
@@ -254,13 +266,27 @@ class PreParserExpression {
 
   bool IsThisProperty() const {
     return TypeField::decode(code_) == kExpression &&
-           ExpressionTypeField::decode(code_) == kThisPropertyExpression;
+           (ExpressionTypeField::decode(code_) == kThisPropertyExpression ||
+            ExpressionTypeField::decode(code_) ==
+                kThisPropertyWithPrivateFieldKeyExpression);
   }
 
   bool IsProperty() const {
     return TypeField::decode(code_) == kExpression &&
            (ExpressionTypeField::decode(code_) == kPropertyExpression ||
-            ExpressionTypeField::decode(code_) == kThisPropertyExpression);
+            ExpressionTypeField::decode(code_) == kThisPropertyExpression ||
+            ExpressionTypeField::decode(code_) ==
+                kPropertyWithPrivateFieldKeyExpression ||
+            ExpressionTypeField::decode(code_) ==
+                kThisPropertyWithPrivateFieldKeyExpression);
+  }
+
+  bool IsPropertyWithPrivateFieldKey() const {
+    return TypeField::decode(code_) == kExpression &&
+           (ExpressionTypeField::decode(code_) ==
+                kPropertyWithPrivateFieldKeyExpression ||
+            ExpressionTypeField::decode(code_) ==
+                kThisPropertyWithPrivateFieldKeyExpression);
   }
 
   bool IsCall() const {
@@ -328,7 +354,9 @@ class PreParserExpression {
   enum ExpressionType {
     kThisExpression,
     kThisPropertyExpression,
+    kThisPropertyWithPrivateFieldKeyExpression,
     kPropertyExpression,
+    kPropertyWithPrivateFieldKeyExpression,
     kCallExpression,
     kCallEvalExpression,
     kCallTaggedTemplateExpression,
@@ -589,6 +617,15 @@ class PreParserFactory {
   PreParserExpression NewVariableProxy(void* variable) {
     return PreParserExpression::Default();
   }
+
+  PreParserExpression NewPropertyWithPrivateFieldKey(
+      const PreParserExpression& obj, const PreParserExpression& key, int pos) {
+    if (obj.IsThis()) {
+      return PreParserExpression::ThisPropertyWithPrivateFieldKey();
+    }
+    return PreParserExpression::PropertyWithPrivateFieldKey();
+  }
+
   PreParserExpression NewProperty(const PreParserExpression& obj,
                                   const PreParserExpression& key, int pos) {
     if (obj.IsThis()) {
@@ -994,6 +1031,11 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserExpression::Default();
   }
   V8_INLINE void CheckConflictingVarDeclarations(Scope* scope, bool* ok) {}
+
+  V8_INLINE bool IsPropertyWithPrivateFieldKey(
+      const PreParserExpression& expression) {
+    return expression.IsPropertyWithPrivateFieldKey();
+  }
 
   V8_INLINE void SetLanguageMode(Scope* scope, LanguageMode mode) {
     scope->SetLanguageMode(mode);
