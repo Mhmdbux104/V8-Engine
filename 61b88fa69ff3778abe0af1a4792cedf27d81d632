@@ -52,6 +52,24 @@
       "revId": "61b88fa69ff3778abe0af1a4792cedf27d81d632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e838c4_f20c3471",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-16T18:59:36Z",
+      "side": 1,
+      "message": "The context on the reaction is always the context in which the microtask was enqueued (as per spec). So it might not always match the closure\u0027s native context.",
+      "parentUuid": "e7898688_4f7aa278",
+      "revId": "61b88fa69ff3778abe0af1a4792cedf27d81d632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
