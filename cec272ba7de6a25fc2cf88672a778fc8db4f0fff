@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9270d2e_e2c96e01",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-02-16T02:20:16Z",
+      "side": 1,
+      "message": "It\u0027s not clear that 100 \u003c\u003d kMaxScriptFailedToParseScripts. Can we have a static_assert?",
+      "revId": "cec272ba7de6a25fc2cf88672a778fc8db4f0fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c4680e_2515368a",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-02-16T02:20:16Z",
+      "side": 1,
+      "message": "Perhaps a deque would simplify the code.",
+      "revId": "cec272ba7de6a25fc2cf88672a778fc8db4f0fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
