@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e76bac_b0350c12",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-16T17:10:42Z",
+      "side": 1,
+      "message": "Could you leave this uninitialized and explicitly initialize to true in the \"if (eval_result.has_shared()) {..}\" block.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 24,
+        "endLine": 1091,
+        "endChar": 30
+      },
+      "revId": "05beb2cf92536fd4c0686c198324aaeeabde7606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
