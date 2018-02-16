@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e335d22_13c89e3c",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "how about:\n\n  key-\u003eIsSymbol() \u0026\u0026 Symbol::cast(*key)-\u003eis_private_field()\n\nAgain below.",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a30b0c_a3375e51",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "DCHECK(key-\u003eis_private_field());",
+      "range": {
+        "startLine": 1280,
+        "startChar": 37,
+        "endLine": 1280,
+        "endChar": 40
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844edfef_af28e96a",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "What kind of transition is this? Don\u0027t {x1} and {x2} have the same map at this point? What is this testing?",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c3a624_bd85fc25",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "same question here",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8ba685_558a390b",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "nit: unnecessary empty lines",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe94a016_7f579ca2",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "Looks like if you simply move the \". -\u003e Error\", \"Monomorphic -\u003e Error\", and \"Polymorphic -\u003e Error\" sections down here, then this test can subsume all the ones above.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 1
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e08d8de_6c36070a",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "nit: are these lines needed?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc87703_1cc518b2",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "nit: can go on the previous line",
+      "range": {
+        "startLine": 301,
+        "startChar": 6,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aca0d6f_0e50f5d1",
+        "filename": "test/mjsunit/harmony/private-fields-special-object.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-16T02:39:27Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
