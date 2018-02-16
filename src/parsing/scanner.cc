@@ -1223,11 +1223,68 @@ Handle<String> Scanner::SourceMappingUrl(Isolate* isolate) const {
   return tmp;
 }
 
-void Scanner::ScanDecimalDigits() {
-  while (IsDecimalDigit(c0_))
-    AddLiteralCharAdvance();
+bool Scanner::ScanDecimalDigits(int start_pos) {
+  return ScanDigit(start_pos, [this](uc32 uc) { return IsDecimalDigit(uc); },
+                   [this](uc32 uc) { return IsDecimalDigitWithSeparator(uc); });
 }
 
+template <class T, class U>
+bool Scanner::ScanDigit(int start_pos, T condition_without_separator,
+                        U condition_with_separator) {
+  auto predicate = [this](uc32 _) { AddLiteralCharAdvance(); };
+  if (!allow_harmony_numeric_separator()) {
+    return ScanDigitWithoutSeparator(start_pos, condition_without_separator,
+                                     predicate);
+  }
+  return ScanDigitWithSeparator(start_pos, condition_with_separator, predicate);
+}
+
+template <class T, class U, class V>
+bool Scanner::ScanDigit(int start_pos, T condition_without_separator,
+                        U condition_with_separator, V predicate) {
+  if (!allow_harmony_numeric_separator()) {
+    return ScanDigitWithoutSeparator(start_pos, condition_without_separator,
+                                     predicate);
+  }
+  return ScanDigitWithSeparator(start_pos, condition_with_separator, predicate);
+}
+
+template <class T, class U>
+bool Scanner::ScanDigitWithoutSeparator(int start_pos, T condition,
+                                        U predicate) {
+  while (condition(c0_)) {
+    predicate(c0_);
+  }
+  return true;
+}
+
+template <class T, class U>
+bool Scanner::ScanDigitWithSeparator(int start_pos, T condition, U predicate) {
+  bool separator_seen = false;
+  while (condition(c0_)) {
+    if (c0_ == '_') {
+      Advance<false, false>();
+      if (separator_seen) {
+        ReportScannerError(Location(start_pos, source_pos()),
+                           MessageTemplate::kContinuousNumericSeparator);
+        return false;
+      }
+      separator_seen = true;
+      continue;
+    } else {
+      separator_seen = false;
+    }
+    predicate(c0_);
+  }
+
+  if (separator_seen) {
+    ReportScannerError(Location(start_pos, source_pos()),
+                       MessageTemplate::kExtraNumericSeparator);
+    return false;
+  }
+
+  return true;
+}
 
 Token::Value Scanner::ScanNumber(bool seen_period) {
   DCHECK(IsDecimalDigit(c0_));  // the first digit of the number or the fraction
@@ -1247,8 +1304,11 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
   if (seen_period) {
     // we have already seen a decimal point of the float
     AddLiteralChar('.');
-    ScanDecimalDigits();  // we know we have at least one digit
-
+    // we know we have at least one digit
+    auto ok = ScanDecimalDigits(start_pos);
+    if (!ok) {
+      return Token::ILLEGAL;
+    }
   } else {
     // if the first character is '0' we must check for octals and hex
     if (c0_ == '0') {
@@ -1264,8 +1324,15 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
           // we must have at least one hex digit after 'x'/'X'
           return Token::ILLEGAL;
         }
-        while (IsHexDigit(c0_)) {
-          AddLiteralCharAdvance();
+
+        // scan subsequent hex digits
+        auto ok = ScanDigit(start_pos, [](uc32 uc) { return IsHexDigit(uc); },
+                            [](uc32 uc) {
+                              // case harmony_numeric_separator specified
+                              return IsHexDigitWithSeparator(uc);
+                            });
+        if (!ok) {
+          return Token::ILLEGAL;
         }
       } else if (c0_ == 'o' || c0_ == 'O') {
         kind = OCTAL;
@@ -1274,8 +1341,15 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
           // we must have at least one octal digit after 'o'/'O'
           return Token::ILLEGAL;
         }
-        while (IsOctalDigit(c0_)) {
-          AddLiteralCharAdvance();
+
+        // scan subsequent octal digits
+        auto ok = ScanDigit(start_pos, [](uc32 uc) { return IsOctalDigit(uc); },
+                            [](uc32 uc) {
+                              // case harmony_numeric_separator specified
+                              return IsOctalDigitWithSeparator(uc);
+                            });
+        if (!ok) {
+          return Token::ILLEGAL;
         }
       } else if (c0_ == 'b' || c0_ == 'B') {
         kind = BINARY;
@@ -1284,25 +1358,44 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
           // we must have at least one binary digit after 'b'/'B'
           return Token::ILLEGAL;
         }
-        while (IsBinaryDigit(c0_)) {
-          AddLiteralCharAdvance();
+        // scan subsequent binary digits
+        auto ok =
+            ScanDigit(start_pos, [](uc32 uc) { return IsBinaryDigit(uc); },
+                      [](uc32 uc) {
+                        // case harmony_numeric_separator specified
+                        return IsBinaryDigitWithSeparator(uc);
+                      });
+        if (!ok) {
+          return Token::ILLEGAL;
         }
       } else if ('0' <= c0_ && c0_ <= '7') {
         // (possible) octal number
         kind = IMPLICIT_OCTAL;
-        while (true) {
-          if (c0_ == '8' || c0_ == '9') {
+        auto scan_octal = [&, this](uc32 c) {
+          if (c == '8' || c == '9') {
             at_start = false;
             kind = DECIMAL_WITH_LEADING_ZERO;
-            break;
+            return false;
           }
-          if (c0_  < '0' || '7'  < c0_) {
+          if (c < '0' || '7' < c) {
             // Octal literal finished.
             octal_pos_ = Location(start_pos, source_pos());
             octal_message_ = MessageTemplate::kStrictOctalLiteral;
-            break;
+            return false;
           }
-          AddLiteralCharAdvance();
+          return true;
+        };
+
+        // scan subsequent octal digits
+        auto ok = ScanDigit(start_pos, scan_octal, [&, this](uc32 uc) {
+          // case harmony_numeric_separator specified
+          if (uc == '_') {
+            return true;
+          }
+          return scan_octal(uc);
+        });
+        if (!ok) {
+          return Token::ILLEGAL;
         }
       } else if (c0_ == '8' || c0_ == '9') {
         kind = DECIMAL_WITH_LEADING_ZERO;
@@ -1313,12 +1406,21 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
     if (kind == DECIMAL || kind == DECIMAL_WITH_LEADING_ZERO) {
       if (at_start) {
         uint64_t value = 0;
-        while (IsDecimalDigit(c0_)) {
-          value = 10 * value + (c0_ - '0');
+        // scan subsequent decimal digits
+        auto ok =
+            ScanDigit(start_pos, [](uc32 uc) { return IsDecimalDigit(uc); },
+                      [](uc32 uc) {
+                        // case harmony_numeric_separator specified
+                        return IsDecimalDigitWithSeparator(uc);
+                      },
+                      [&, this](uc32 uc) {
+                        value = 10 * value + (uc - '0');
 
-          uc32 first_char = c0_;
-          Advance<false, false>();
-          AddLiteralChar(first_char);
+                        Advance<false, false>();
+                        AddLiteralChar(uc);
+                      });
+        if (!ok) {
+          return Token::ILLEGAL;
         }
 
         if (next_.literal_chars->one_byte_literal().length() <= 10 &&
@@ -1337,11 +1439,17 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
         HandleLeadSurrogate();
       }
 
-      ScanDecimalDigits();  // optional
+      auto ok = ScanDecimalDigits(start_pos);  // optional
+      if (!ok) {
+        return Token::ILLEGAL;
+      }
       if (c0_ == '.') {
         seen_period = true;
         AddLiteralCharAdvance();
-        ScanDecimalDigits();  // optional
+        ok = ScanDecimalDigits(start_pos);  // optional
+        if (!ok) {
+          return Token::ILLEGAL;
+        }
       }
     }
   }
@@ -1375,7 +1483,10 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
       // we must have at least one decimal digit after 'e'/'E'
       return Token::ILLEGAL;
     }
-    ScanDecimalDigits();
+    auto ok = ScanDecimalDigits(start_pos);
+    if (!ok) {
+      return Token::ILLEGAL;
+    }
   }
 
   // The source character immediately following a numeric literal must
