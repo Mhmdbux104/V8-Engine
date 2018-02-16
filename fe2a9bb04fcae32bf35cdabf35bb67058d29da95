@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca2e6221_7ad7a4af",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-02-16T13:39:15Z",
+      "side": 1,
+      "message": "Please add:\n\n DCHECK_EQ(destination-\u003eGetElementsKind(), kind());",
+      "revId": "fe2a9bb04fcae32bf35cdabf35bb67058d29da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2644279_63c9a187",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-02-16T13:39:15Z",
+      "side": 1,
+      "message": "Plase undef TYPED_ARRAY_CASE here (makes it easier to read).",
+      "revId": "fe2a9bb04fcae32bf35cdabf35bb67058d29da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b279f8_05af31c2",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4449,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-02-16T13:39:15Z",
+      "side": 1,
+      "message": "I would prefer doing it the \"classical\" way here and inside CopyTypedArrayElementsSlice:\n\n  destation-\u003eGetElementsAccessor()-\u003eCopyTypedArrayElementsSlice(source, ...);\n\nYou can always implement the default case as UNREACHABLE and only provide it for the TypedArray case.\nWhat do you think?",
+      "revId": "fe2a9bb04fcae32bf35cdabf35bb67058d29da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
