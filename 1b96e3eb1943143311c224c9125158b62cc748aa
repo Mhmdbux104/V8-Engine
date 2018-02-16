@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f96c1647_d1178bd1",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-16T14:20:53Z",
+      "side": 1,
+      "message": "Hmm, I see. Are element accesses also not observable? (In train, can\u0027t check :) If so, I guess we should be good, although I\u0027m not totally comfortable with using a JSArray for the spec List.",
+      "parentUuid": "6441b65d_029843c8",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d665fb9_9996de46",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 16
