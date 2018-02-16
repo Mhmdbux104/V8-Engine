@@ -1326,6 +1326,8 @@ v8_source_set("v8_base") {
     "src/builtins/builtins-utils.h",
     "src/builtins/builtins.cc",
     "src/builtins/builtins.h",
+    "src/builtins/constants-cache-builder.cc",
+    "src/builtins/constants-cache-builder.h",
     "src/cached-powers.cc",
     "src/cached-powers.h",
     "src/callable.h",
