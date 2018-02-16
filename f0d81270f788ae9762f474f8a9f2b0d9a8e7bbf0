@@ -1,0 +1,277 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760d63f9_5f57af22",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Just declare this where you initialize it (once in the if and once afterwards).",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5185c3_c1d5168e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "For a 64-bit add, you need to {ChangeUint32ToUint64} the scaled_key.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd7ad33_28af1856",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "After this instruction, add \"*effect_ \u003d loaded_sig;\" to keep the effect chain intact.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d45468f2_d935fbf1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2654,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e18c9b_4f176570",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bfc700_21648cc2",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "You can use LiftoffAssembler::kWasmIntPtr here.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aeb310e_44332254",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Reintroducing this parameter looks like a merge error.",
+      "range": {
+        "startLine": 421,
+        "startChar": 44,
+        "endLine": 421,
+        "endChar": 74
+      },
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf11689_b30a8a39",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Again LiftoffAssembler::kWasmIntPtr.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf2b603_93b90ed6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Can we \"DCHECK_EQ(wasm_context-\u003etable_size, table_size)\" here?",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9d66aa_bb40ef04",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "This comment does not really make sense here. I think we can just remove it.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d5e17b_6bfa1b97",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Hm, missing newline before this method definition? (would have expected clang-format to fix this...)",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4848fa36_88b68cd5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Indentation broken.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18abc51c_8659cc04",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "We could make this MOVE_ONLY_WITH_DEFAULT_CONSTRUCTORS, to avoid accidentally working with a copy of this struct instead of a reference.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00039f3a_6a75bdcc",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "AFAIK this \"inline\" keyword is implicit here, and should hence be omitted (also for {SetRawMemory}).",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 8
+      },
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750a5ffe_d909f6f6",
+        "filename": "test/mjsunit/wasm/indirect-tables.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-16T13:44:53Z",
+      "side": 1,
+      "message": "Trailing whitespaces (four times in this file). Plus trailing newline.\nDon\u0027t know how that works in your editor, but clang-format is actually quite good at formatting JS code. You have to invoke it manually though.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
