@@ -473,6 +473,9 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
       base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes,
                                                 marked_bytes);
       if (task_state->preemption_request.Value()) {
+        TRACE_EVENT_INSTANT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                             "ConcurrentMarking::Run Preempted",
+                             TRACE_EVENT_SCOPE_THREAD);
         break;
       }
     }
