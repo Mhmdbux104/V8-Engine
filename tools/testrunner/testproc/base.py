@@ -93,13 +93,19 @@ class TestProc(object):
     if self._prev_proc:
       self._prev_proc.heartbeat()
 
-  def stop(self):
+  def stop(self, kill=False):
+    """Make all test processors stop creating new tests.
+
+    Args:
+      kill: If kill is True, ongoing tests will be killed aggressively to
+          ensure fast termination. 
+    """
     if not self._stopped:
       self._stopped = True
       if self._prev_proc:
-        self._prev_proc.stop()
+        self._prev_proc.stop(kill)
       if self._next_proc:
-        self._next_proc.stop()
+        self._next_proc.stop(kill)
 
   @property
   def is_stopped(self):

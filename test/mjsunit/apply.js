@@ -30,6 +30,14 @@
 function f0() {
   return this;
 }
+function pausecomp(millis)
+{
+    var date = new Date();
+    var curDate = null;
+    do { curDate = new Date(); }
+    while(curDate-date < millis);
+}
+pausecomp(5000);
 
 function f1(a) {
   return a;

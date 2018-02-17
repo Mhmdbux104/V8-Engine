@@ -79,10 +79,10 @@ class ExecutionProc(base.TestProc):
   def result_for(self, test, result):
     assert False, 'ExecutionProc cannot receive results'
 
-  def stop(self):
-    super(ExecutionProc, self).stop()
+  def stop(self, kill):
+    super(ExecutionProc, self).stop(kill)
 
-    for pool_result in self._pool.terminate_with_results():
+    for pool_result in self._pool.terminate_with_results(kill):
       self._unpack_result(pool_result)
 
   def _unpack_result(self, pool_result):

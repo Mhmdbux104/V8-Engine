@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 
 import signal
+import sys
+import time
 
 from . import base
 
@@ -26,8 +28,11 @@ class SignalProc(base.TestProcObserver):
 
   def _on_ctrlc(self, _signum, _stack_frame):
     print '>>> Ctrl-C detected, waiting for ongoing tests to finish...'
+    sys.stderr.write('about to %.1f\n' % time.time())
+    sys.stderr.flush()
     self._ctrlc = True
+    self.stop(True)
 
   def _on_event(self):
     if self._ctrlc:
-      self.stop()
+      self.stop(True)

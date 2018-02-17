@@ -4,6 +4,7 @@
 
 
 import os
+import signal
 import subprocess
 import sys
 import threading
@@ -41,7 +42,18 @@ class BaseCommand(object):
         self.timeout, self._on_timeout, [process, timeout_occured])
     timer.start()
 
+    #term_timer = [None]
+    #def tt():
+    #  term_timer[0] = threading.Timer(
+    #      0.1, tt, [process, timeout_occured])
+    #timer.start()
+
     start_time = time.time()
+    def handler(signum, frame):
+      sys.stderr.write('killing %.1f\n' % time.time())
+      sys.stderr.flush()
+      process.kill()
+    signal.signal(signal.SIGTERM, handler)
     stdout, stderr = process.communicate()
     duration = time.time() - start_time
 

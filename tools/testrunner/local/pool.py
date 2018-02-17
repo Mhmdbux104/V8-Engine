@@ -197,15 +197,21 @@ class Pool():
     self.work_queue.put(args)
     self.processing_count += 1
 
+  def kill(self):
+    self.kill
+
   def terminate(self):
     """Terminates execution and waits for ongoing jobs."""
     # Iteration but ignore the results
     list(self.terminate_with_results())
 
-  def terminate_with_results(self):
+  def terminate_with_results(self, kill=False):
     """Terminates execution and waits for ongoing jobs. It's a generator
     returning heartbeats and results for all jobs that started before calling
     terminate.
+
+    Args:
+      kill: If True, it tries to terminate ongoing jobs.
     """
     if self.terminated:
       return
@@ -243,9 +249,10 @@ class Pool():
 
   def _get_result_from_queue(self):
     try:
-      result = self.done_queue.get(timeout=self.heartbeat_timeout)
+      result = self.done_queue.get(timeout=0.5)
       self.processing_count -= 1
     except Empty:
+      # TODO(machenbach): Check for termination somehow.
       return MaybeResult.create_heartbeat()
 
     if result.exception:
