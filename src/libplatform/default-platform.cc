@@ -107,6 +107,17 @@ void DefaultPlatform::SetThreadPoolSize(int thread_pool_size) {
   DCHECK_GE(thread_pool_size, 0);
   if (thread_pool_size < 1) {
     thread_pool_size = base::SysInfo::NumberOfProcessors() - 1;
+#if defined(DEBUG)
+    // In Debug builds, cap the number of workers to increase likelihood of not
+    // completing parallel work before other phases and hence of various
+    // asynchronous phases running at the same time and stressing
+    // synchronization primitives. 3 is a key number as it matches what a 4 core
+    // machine (most popular user configuration) would get and it's the smallest
+    // number which allows two phases to race with themselves and each other
+    // (i.e. a concurrent phase with 2 workers and a main thread parallel phase
+    // with main thread + 1 worker).
+    thread_pool_size = std::min(3, thread_pool_size);
+#endif
   }
   thread_pool_size_ =
       std::max(std::min(thread_pool_size, kMaxThreadPoolSize), 1);
