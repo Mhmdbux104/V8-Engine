@@ -36,6 +36,10 @@ import subprocess
 import urllib2
 
 
+class AbortException(Exception):
+  pass
+
+
 def GetSuitePaths(test_root):
   return [ f for f in os.listdir(test_root) if isdir(join(test_root, f)) ]
 
