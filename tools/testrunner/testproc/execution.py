@@ -81,9 +81,7 @@ class ExecutionProc(base.TestProc):
 
   def stop(self):
     super(ExecutionProc, self).stop()
-
-    for pool_result in self._pool.terminate_with_results():
-      self._unpack_result(pool_result)
+    self._pool.terminate()
 
   def _unpack_result(self, pool_result):
     if pool_result.heartbeat:

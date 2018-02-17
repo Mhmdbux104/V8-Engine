@@ -49,7 +49,7 @@ class MaybeResult():
     return MaybeResult(False, value)
 
 
-def Worker(fn, work_queue, done_queue, pause_event, read_again_event,
+def Worker(fn, work_queue, done_queue, done,
            process_context_fn=None, process_context_args=None):
   """Worker to be run in a child process.
   The worker stops when the poison pill "STOP" is reached.
@@ -60,10 +60,8 @@ def Worker(fn, work_queue, done_queue, pause_event, read_again_event,
     if process_context_fn and process_context_args is not None:
       kwargs.update(process_context=process_context_fn(*process_context_args))
     for args in iter(work_queue.get, "STOP"):
-      if pause_event.is_set():
-        done_queue.put(NormalResult(None))
-        read_again_event.wait()
-        continue
+      if done.is_set():
+        break
 
       try:
         done_queue.put(NormalResult(fn(*args, **kwargs)))
@@ -112,8 +110,7 @@ class Pool():
     with without_sigint():
       self.work_queue = Queue()
       self.done_queue = Queue()
-      self.pause_event = Event()
-      self.read_again_event = Event()
+      self.done = Event()
 
   def imap_unordered(self, fn, gen,
                      process_context_fn=None, process_context_args=None):
@@ -145,8 +142,7 @@ class Pool():
           p = Process(target=Worker, args=(fn,
                                           self.work_queue,
                                           self.done_queue,
-                                          self.pause_event,
-                                          self.read_again_event,
+                                          self.done,
                                           process_context_fn,
                                           process_context_args))
           p.start()
@@ -162,12 +158,17 @@ class Pool():
             # gracefully, e.g. missing test files.
             internal_error = True
             continue
+
+          if self.terminated:
+            # We might have early terminated while processing the last yield.
+            return
+
           yield result
           break
 
         self.advance(gen)
     except KeyboardInterrupt:
-      raise
+      assert False, 'Unreachable'
     except Exception as e:
       traceback.print_exc()
       print(">>> EXCEPTION: %s" % e)
@@ -199,27 +200,13 @@ class Pool():
 
   def terminate(self):
     """Terminates execution and waits for ongoing jobs."""
-    # Iteration but ignore the results
-    list(self.terminate_with_results())
-
-  def terminate_with_results(self):
-    """Terminates execution and waits for ongoing jobs. It's a generator
-    returning heartbeats and results for all jobs that started before calling
-    terminate.
-    """
     if self.terminated:
       return
     self.terminated = True
 
-    self.pause_event.set()
-
-    # Drain out work queue from tests
-    try:
-      while self.processing_count > 0:
-        self.work_queue.get(True, 1)
-        self.processing_count -= 1
-    except Empty:
-      pass
+    # For exceptional tear down set the "done" event to stop the workers before
+    # they empty the queue buffer.
+    self.done.set()
 
     # Make sure all processes stop
     for _ in self.processes:
@@ -227,23 +214,22 @@ class Pool():
       # per worker to make them stop.
       self.work_queue.put("STOP")
 
-    # Workers stopped reading work queue if stop event is true to not overtake
-    # main process that drains the queue. They should read again to consume
-    # poison pill and possibly more tests that we couldn't get during draining.
-    self.read_again_event.set()
-
-    # Wait for results
-    while self.processing_count:
-      result = self._get_result_from_queue()
-      if result.heartbeat or result.value:
-        yield result
-
     for p in self.processes:
       p.join()
 
+    # Drain the queues to prevent failures when queues are garbage collected.
+    try:
+      while True: self.work_queue.get(False)
+    except:
+      pass
+    try:
+      while True: self.done_queue.get(False)
+    except:
+      pass
+
   def _get_result_from_queue(self):
     try:
-      result = self.done_queue.get(timeout=self.heartbeat_timeout)
+      result = self.done_queue.get(timeout=1)
       self.processing_count -= 1
     except Empty:
       return MaybeResult.create_heartbeat()
