@@ -284,6 +284,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       if self.build_config.predictable:
         outproc_factory = predictable.get_outproc
       execproc = ExecutionProc(jobs, outproc_factory)
+      sigproc = self._create_signal_proc()
 
       procs = [
         loader,
@@ -295,7 +296,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
         self._create_predictable_filter(),
         self._create_seed_proc(options),
-        self._create_signal_proc(),
+        sigproc,
       ] + indicators + [
         results,
         self._create_timeout_proc(options),
@@ -324,6 +325,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       if not results.total:
         exit_code = 3
 
+      # Indicate if a SIGINT or SIGTERM happened.
+      exit_code = max(exit_code, sigproc.exit_code)
+
       if exit_code == 1 and options.json_test_results:
         print("Force exit code 0 after failures. Json test results file "
               "generated with failure information.")
@@ -334,7 +338,6 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       if not self.build_config.predictable:
         return None
       return predictable.PredictableFilterProc()
-
 
     def _create_seed_proc(self, options):
       if options.random_seed_stress_count == 1:
