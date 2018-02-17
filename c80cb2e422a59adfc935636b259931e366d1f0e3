@@ -22,6 +22,30 @@
       "revId": "c80cb2e422a59adfc935636b259931e366d1f0e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3b7a96_0bceca33",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4499,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-17T00:35:24Z",
+      "side": 1,
+      "message": "I agree, I realize I added them as in the Spec overview without giving them much thought. Landing this CL for now, I\u0027ll follow up with an issue on the spec repository to fix it.",
+      "parentUuid": "59d60d85_a221dc8b",
+      "range": {
+        "startLine": 4499,
+        "startChar": 4,
+        "endLine": 4499,
+        "endChar": 18
+      },
+      "revId": "c80cb2e422a59adfc935636b259931e366d1f0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
