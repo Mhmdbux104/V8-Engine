@@ -132,6 +132,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
     combiner = self._create_combiner(fuzzer_rng, options)
     results = ResultsTracker()
     execproc = ExecutionProc(options.j)
+    sigproc = self._create_signal_proc()
     indicators = self._create_progress_indicators(options)
     procs = [
       loader,
@@ -143,7 +144,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
       ForgiveTimeoutProc(),
       combiner,
       self._create_fuzzer(fuzzer_rng, options),
-      self._create_signal_proc(),
+      sigproc,
     ] + indicators + [
       results,
       self._create_timeout_proc(options),
@@ -167,6 +168,11 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
     if results.failed:
       return 1
+
+    if sigproc.exit_code:
+      # Indicate if a SIGINT or SIGTERM happened.
+      return sigproc.exit_code
+
     return 0
 
   def _load_suites(self, names, options):

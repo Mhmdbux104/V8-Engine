@@ -7,7 +7,10 @@ from Queue import Empty
 from contextlib import contextmanager
 from multiprocessing import Event, Process, Queue
 import signal
+import time
 import traceback
+
+from . import command
 
 
 def setup_testing():
@@ -49,7 +52,7 @@ class MaybeResult():
     return MaybeResult(False, value)
 
 
-def Worker(fn, work_queue, done_queue, pause_event, read_again_event,
+def Worker(fn, work_queue, done_queue, done,
            process_context_fn=None, process_context_args=None):
   """Worker to be run in a child process.
   The worker stops when the poison pill "STOP" is reached.
@@ -60,13 +63,15 @@ def Worker(fn, work_queue, done_queue, pause_event, read_again_event,
     if process_context_fn and process_context_args is not None:
       kwargs.update(process_context=process_context_fn(*process_context_args))
     for args in iter(work_queue.get, "STOP"):
-      if pause_event.is_set():
-        done_queue.put(NormalResult(None))
-        read_again_event.wait()
-        continue
+      if done.is_set():
+        break
 
       try:
         done_queue.put(NormalResult(fn(*args, **kwargs)))
+      except command.AbortException:
+        # SIGINT, SIGTERM or internal hard timeout. Don't touch queues anymore
+        # as they might be corrupted on termination.
+        return
       except Exception, e:
         traceback.print_exc()
         print(">>> EXCEPTION: %s" % e)
@@ -76,10 +81,12 @@ def Worker(fn, work_queue, done_queue, pause_event, read_again_event,
 
 
 @contextmanager
-def without_sigint():
-    handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
+def without_sig():
+    int_handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
+    term_handler = signal.signal(signal.SIGTERM, signal.SIG_IGN)
     yield
-    signal.signal(signal.SIGINT, handler)
+    signal.signal(signal.SIGINT, int_handler)
+    signal.signal(signal.SIGTERM, term_handler)
 
 
 class Pool():
@@ -92,10 +99,11 @@ class Pool():
   # Necessary to not overflow the queue's pipe if a keyboard interrupt happens.
   BUFFER_FACTOR = 4
 
-  def __init__(self, num_workers, heartbeat_timeout=30):
+  def __init__(self, num_workers, heartbeat_timeout=1):
     self.num_workers = num_workers
     self.processes = []
     self.terminated = False
+    self.abort_now = False
 
     # Invariant: processing_count >= #work_queue + #done_queue. It is greater
     # when a worker takes an item from the work_queue and before the result is
@@ -107,13 +115,12 @@ class Pool():
     self.processing_count = 0
     self.heartbeat_timeout = heartbeat_timeout
 
-    # Disable sigint to make multiprocessing data structure inherit it and
-    # ignore ctrl-c
-    with without_sigint():
+    # Disable sigint and sigterm to prevent subprocesses from capturing the
+    # signals.
+    with without_sig():
       self.work_queue = Queue()
       self.done_queue = Queue()
-      self.pause_event = Event()
-      self.read_again_event = Event()
+      self.done = Event()
 
   def imap_unordered(self, fn, gen,
                      process_context_fn=None, process_context_args=None):
@@ -139,14 +146,14 @@ class Pool():
       gen = iter(gen)
       self.advance = self._advance_more
 
-      # Disable sigint to make workers inherit it and ignore ctrl-c
-      with without_sigint():
+      # Disable sigint and sigterm to prevent subprocesses from capturing the
+      # signals.
+      with without_sig():
         for w in xrange(self.num_workers):
           p = Process(target=Worker, args=(fn,
                                           self.work_queue,
                                           self.done_queue,
-                                          self.pause_event,
-                                          self.read_again_event,
+                                          self.done,
                                           process_context_fn,
                                           process_context_args))
           p.start()
@@ -162,17 +169,22 @@ class Pool():
             # gracefully, e.g. missing test files.
             internal_error = True
             continue
+
+          if self.abort_now:
+            # SIGINT, SIGTERM or internal hard timeout.
+            return
+
           yield result
           break
 
         self.advance(gen)
     except KeyboardInterrupt:
-      raise
+      assert False, 'Unreachable'
     except Exception as e:
       traceback.print_exc()
       print(">>> EXCEPTION: %s" % e)
     finally:
-      self.terminate()
+      self._terminate()
 
     if internal_error:
       raise Exception("Internal error in a worker process.")
@@ -197,26 +209,28 @@ class Pool():
     self.work_queue.put(args)
     self.processing_count += 1
 
-  def terminate(self):
-    """Terminates execution and waits for ongoing jobs."""
-    # Iteration but ignore the results
-    list(self.terminate_with_results())
+  def abort(self):
+    """Schedules abort on next queue read.
 
-  def terminate_with_results(self):
-    """Terminates execution and waits for ongoing jobs. It's a generator
-    returning heartbeats and results for all jobs that started before calling
-    terminate.
+    This is safe to call when handling SIGINT, SIGTERM or when an internal
+    hard timeout is reached.
     """
+    self.abort_now = True
+
+  def _terminate(self):
+    """Terminates execution immediatelly."""
     if self.terminated:
       return
     self.terminated = True
 
-    self.pause_event.set()
+    # For exceptional tear down set the "done" event to stop the workers before
+    # they empty the queue buffer.
+    self.done.set()
 
     # Drain out work queue from tests
     try:
-      while self.processing_count > 0:
-        self.work_queue.get(True, 1)
+      while self.processing_count:
+        self.work_queue.get(True, 0.1)
         self.processing_count -= 1
     except Empty:
       pass
@@ -227,28 +241,39 @@ class Pool():
       # per worker to make them stop.
       self.work_queue.put("STOP")
 
-    # Workers stopped reading work queue if stop event is true to not overtake
-    # main process that drains the queue. They should read again to consume
-    # poison pill and possibly more tests that we couldn't get during draining.
-    self.read_again_event.set()
-
-    # Wait for results
-    while self.processing_count:
-      result = self._get_result_from_queue()
-      if result.heartbeat or result.value:
-        yield result
+    if self.abort_now:
+      for p in self.processes:
+        p.terminate()
 
     for p in self.processes:
       p.join()
 
-  def _get_result_from_queue(self):
+    # Drain the queues to prevent failures when queues are garbage collected.
     try:
-      result = self.done_queue.get(timeout=self.heartbeat_timeout)
-      self.processing_count -= 1
-    except Empty:
-      return MaybeResult.create_heartbeat()
+      while True: self.work_queue.get(False)
+    except:
+      pass
+    try:
+      while True: self.done_queue.get(False)
+    except:
+      pass
 
-    if result.exception:
-      raise result.exception
+  def _get_result_from_queue(self):
+    """Attempts to get the next result from the queue.
 
-    return MaybeResult.create_result(result.result)
+    Returns: A wrapped result if one was available within heartbeat timeout,
+        a heartbeat result otherwise.
+    Raises:
+        Exception: If an excption occured when processing the task on the
+            worker side, it is reraised here.
+    """
+    while True:
+      try:
+        result = self.done_queue.get(timeout=self.heartbeat_timeout)
+        self.processing_count -= 1
+        if result.exception:
+          raise result.exception
+        return MaybeResult.create_result(result.result)
+      except Empty:
+        return MaybeResult.create_heartbeat()
+
