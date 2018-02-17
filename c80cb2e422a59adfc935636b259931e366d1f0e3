@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59d60d85_a221dc8b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4499,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-02-17T00:03:54Z",
+      "side": 1,
+      "message": "It seems strange to me that bitwise logical instructions would have the U suffix. Same for exchanges below. I realize these were already here and you\u0027re just reordering them.",
+      "range": {
+        "startLine": 4499,
+        "startChar": 4,
+        "endLine": 4499,
+        "endChar": 18
+      },
+      "revId": "c80cb2e422a59adfc935636b259931e366d1f0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
