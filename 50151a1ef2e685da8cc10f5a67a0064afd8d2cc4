@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca4a1f02_e86d9e65",
+        "filename": "tools/testrunner/testproc/sigproc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-17T00:54:47Z",
+      "side": 0,
+      "message": "Sorry if this created bad vibes... it was merely meant as a hint that there\u0027s no feature implemented making the second Ctrl-C do more...\n\nI\u0027ll work on fixing the first Ctrl-C doing the right thing.",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 66
+      },
+      "revId": "50151a1ef2e685da8cc10f5a67a0064afd8d2cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
