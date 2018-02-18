@@ -865,6 +865,10 @@
                 {
                     "name": "stepOver",
                     "description": "Steps over the statement."
+                },
+                {
+                    "name": "terminateExecution",
+                    "description": "Terminate current execution. Will Cancel the termination when the outer-most script execution ends."
                 }
             ],
             "events": [
@@ -1126,6 +1130,10 @@
                             "$ref": "Runtime.StackTrace"
                         }
                     ]
+                },
+                {
+                    "name": "terminationCancelled",
+                    "description": "Fired when the virtual machine cancelled the execution termination."
                 }
             ]
         },

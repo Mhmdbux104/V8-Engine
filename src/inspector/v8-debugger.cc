@@ -4,6 +4,10 @@
 
 #include "src/inspector/v8-debugger.h"
 
+#include <functional>
+#include <unordered_map>
+#include <vector>
+
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/string-util.h"
@@ -154,6 +158,23 @@ class MatchPrototypePredicate : public v8::debug::QueryObjectPredicate {
   v8::Local<v8::Context> m_context;
   v8::Local<v8::Value> m_prototype;
 };
+
+typedef std::vector<std::function<void()>> TerminationCancelledCallbacks;
+typedef std::unordered_map<v8::Isolate*, TerminationCancelledCallbacks>
+    TerminationCancelledCallbackMap;
+TerminationCancelledCallbacks* GetTerminationCancelledCallbacks(
+    v8::Isolate* isolate) {
+  static TerminationCancelledCallbackMap map;
+  return &map[isolate];
+}
+
+void TerminateExecutionCompletedCallback(v8::Isolate* isolate) {
+  DCHECK(isolate->IsExecutionTerminating());
+  isolate->CancelTerminateExecution();
+  TerminationCancelledCallbacks callbacks;
+  callbacks.swap(*GetTerminationCancelledCallbacks(isolate));
+  for (auto& callback : callbacks) callback();
+}
 
 }  // namespace
 
@@ -1053,6 +1074,14 @@ void V8Debugger::dumpAsyncTaskStacksStateForTest() {
   fprintf(stdout, "Scheduled async tasks: %zu\n", m_asyncTaskStacks.size());
   fprintf(stdout, "Recurring async tasks: %zu\n", m_recurringTasks.size());
   fprintf(stdout, "\n");
+}
+
+void V8Debugger::terminateExecution(std::function<void()> callback) {
+  if (!m_isolate) return;
+  if (m_isolate->IsExecutionTerminating()) return;
+  GetTerminationCancelledCallbacks(m_isolate)->push_back(callback);
+  m_isolate->AddCallCompletedCallback(TerminateExecutionCompletedCallback);
+  m_isolate->TerminateExecution();
 }
 
 }  // namespace v8_inspector
