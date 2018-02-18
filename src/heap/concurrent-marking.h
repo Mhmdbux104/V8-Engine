@@ -41,8 +41,7 @@ class ConcurrentMarking {
   };
 
   enum class StopRequest {
-    // Cancel unstarted tasks.
-    // TODO(gab): Also preempt ungoing tasks.
+    // Preempt ongoing tasks ASAP (and cancel unstarted tasks).
     PREEMPT_TASKS,
     // Wait for all scheduled tasks to complete.
     COMPLETE_TASKS,
@@ -74,6 +73,10 @@ class ConcurrentMarking {
 
  private:
   struct TaskState {
+    // The main thread sets this flag to true when it wants the concurrent
+    // marker to give up the worker thread.
+    base::AtomicValue<bool> preemption_request;
+
     // When the concurrent marking task has this lock, then objects in the
     // heap are guaranteed to not move.
     base::Mutex lock;

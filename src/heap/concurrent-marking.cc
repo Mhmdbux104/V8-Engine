@@ -480,6 +480,8 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
                                                   marked_bytes);
         if (task_state->interrupt_request.Value()) {
           task_state->interrupt_condition.Wait(&task_state->lock);
+        } else if (task_state->preemption_request.Value()) {
+          break;
         }
       }
       // The lock is also required to synchronize with worklist update after
@@ -527,6 +529,7 @@ void ConcurrentMarking::ScheduleTasks() {
         heap_->isolate()->PrintWithTimestamp(
             "Scheduling concurrent marking task %d\n", i);
       }
+      task_state_[i].preemption_request.SetValue(false);
       task_state_[i].interrupt_request.SetValue(false);
       is_pending_[i] = true;
       ++pending_task_count_;
@@ -563,6 +566,8 @@ void ConcurrentMarking::Stop(StopRequest stop_request) {
             CancelableTaskManager::kTaskAborted) {
           is_pending_[i] = false;
           --pending_task_count_;
+        } else {
+          task_state_[i].preemption_request.SetValue(true);
         }
       }
     }
