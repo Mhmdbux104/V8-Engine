@@ -2350,11 +2350,7 @@ void MarkCompactCollector::MarkLiveObjects() {
     }
     ProcessMarkingWorklist();
 
-    // TODO(gab): This should be COMPLETE_TASKS but it accidently had
-    // COMPLETE_ONGOING_TASKS logic before it was explicitly labeled as such and
-    // flipping it causes test failures.
-    FinishConcurrentMarking(
-        ConcurrentMarking::StopRequest::COMPLETE_ONGOING_TASKS);
+    FinishConcurrentMarking(ConcurrentMarking::StopRequest::COMPLETE_TASKS);
     ProcessMarkingWorklist();
   }
 
