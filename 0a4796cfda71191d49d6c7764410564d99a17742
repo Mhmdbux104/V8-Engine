@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdd508dd_dd3cbc76",
+        "filename": "tools/testrunner/testproc/timeout.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-18T00:04:02Z",
+      "side": 1,
+      "message": "This will check if the internal hard timeout is reached on every heartbeat (now 1 sec). Before, we\u0027d only abort when a test responded, which could hang on a log running test.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "0a4796cfda71191d49d6c7764410564d99a17742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

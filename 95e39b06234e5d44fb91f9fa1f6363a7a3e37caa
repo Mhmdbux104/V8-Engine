@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf890c8d_28422852",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-18T00:04:02Z",
+      "side": 0,
+      "message": "Seeing this is not helfull at all...",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 74
+      },
+      "revId": "95e39b06234e5d44fb91f9fa1f6363a7a3e37caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b860313_57c84161",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-18T00:04:02Z",
+      "side": 0,
+      "message": "We don\u0027t need events any longer, since abort is implicitly communicated with the SIGTERM signal, handled in the Command class.",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "95e39b06234e5d44fb91f9fa1f6363a7a3e37caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "860b6280_da056ba9",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-18T00:04:02Z",
+      "side": 0,
+      "message": "This is already printed by a progress indicator.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 50
+      },
+      "revId": "95e39b06234e5d44fb91f9fa1f6363a7a3e37caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67e8497_8d5d27fd",
+        "filename": "tools/testrunner/testproc/execution.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-18T00:04:02Z",
+      "side": 0,
+      "message": "The imap_unordered generator already calls terminate() in a surrounding finally clause.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "95e39b06234e5d44fb91f9fa1f6363a7a3e37caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
