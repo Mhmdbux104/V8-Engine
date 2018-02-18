@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd1fb606_03ca6b3b",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "really? why? is this a python bug, or due to the way queue data being processed by process here?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0084503_b5ca2c05",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "a good context does this:\n\nint_handler \u003d signal.signal(signal.SIGINT, signal.SIG_IGN)\nterm_handler \u003d signal.signal(signal.SIGTERM, signal.SIG_IGN)\ntry:\n  yield\nfinally:\n  signal.signal(signal.SIGINT, int_handler)\n  signal.signal(signal.SIGTERM, term_handler)",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c88ef4_d6bf82bc",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "food for later thought: it\u0027s fine to \"overload\" the queue, so long as you do this from a daemon thread (which implies not main thread).\n\ndef main():\n  push_work_to_queue_async() # sets doneEvent when done.\n  try:\n    doneEvent.wait()\n    completed \u003d true\n  except KeyboardInterrupt:\n    completed \u003d false\n    subprocesses.stopAll()\n    # Ignore work_pusher thread, i\u0027ll die with this process as soon as main thread stops.\n  return json.dumps({\u0027aborted\u0027: not completed, \u0027results\u0027: []})",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 79
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a135c23e_a0b89e47",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "hearTbeat",
+      "range": {
+        "startLine": 158,
+        "startChar": 64,
+        "endLine": 158,
+        "endChar": 72
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bde9450_105ae0dd",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "waiting makes sense only if some other process can stick items into queue, but I thnk that\u0027s not the case, so just `get_noblock`",
+      "range": {
+        "startLine": 227,
+        "startChar": 25,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260b597b_158f0658",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "actual failures, or mere stderr garbage?",
+      "range": {
+        "startLine": 244,
+        "startChar": 34,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8669b3b8_4a11f149",
         "filename": "tools/testrunner/local/pool_unittest.py",
         "patchSetId": 11
@@ -22,6 +160,30 @@
       "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91fa481_0e52724b",
+        "filename": "tools/testrunner/local/pool_unittest.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-18T09:05:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8669b3b8_4a11f149",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
