@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9acb8e1d_c7aed90c",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-18T13:56:32Z",
+      "side": 1,
+      "message": "https://docs.python.org/2/library/multiprocessing.html#multiprocessing.Process.terminate\n\nBut since there won\u0027t be any signals while using the queues they shouldn\u0027t be corrupted.",
+      "parentUuid": "bd1fb606_03ca6b3b",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0084503_b5ca2c05",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -117,6 +141,53 @@
     },
     {
       "key": {
+        "uuid": "8cfb92d5_8f6ecdc1",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-18T13:56:32Z",
+      "side": 1,
+      "message": "I\u0027ve tested it before and even if we\u0027re not inserting anything nonblocking get can fail while other processes try to read from the queue.\nI\u0027m guessing that there is some lock inside the queue that we try to lock and we fail if something is currently holding it while trying to read the queue.",
+      "parentUuid": "0bde9450_105ae0dd",
+      "range": {
+        "startLine": 227,
+        "startChar": 25,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b99025_023333d7",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-18T13:56:32Z",
+      "side": 1,
+      "message": "I think it\u0027s a possible deadlock here (abort_now is False).\nWe\u0027re waiting for the process to end and then we consume its result. Process is waiting to have its result consumed before it terminates.\n\n\"... This means that if you try joining that process you may get a deadlock unless you are sure that all items which have been put on the queue have been consumed. Similarly, if the child process is non-daemonic then the parent process may hang on exit when it tries to join all its non-daemonic children.\" Source:\nhttps://docs.python.org/2/library/multiprocessing.html#pipes-and-queues\n\nPossible fix would be to clean done_queue before join. It would require putting ExceptionResult in case of aborted command.",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "260b597b_158f0658",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -184,6 +255,29 @@
       "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e941a51_f5a92960",
+        "filename": "tools/testrunner/testproc/sigproc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-18T13:56:32Z",
+      "side": 1,
+      "message": "Maybe some constants in one file with docu would be better since we have different exit codes for different things and we\u0027re using it in run_tests_test.py. Or just set here what happened and translate it to exit code inside test runner.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
