@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "110b6ed0_704ac54f",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-19T08:56:51Z",
+      "side": 1,
+      "message": "We should also remove this callback once it has been fired once?",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 40
+      },
+      "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc793f01_2aa7c56f",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-19T08:56:51Z",
+      "side": 1,
+      "message": "This could cancel terminations that have been scheduled through other means. Not sure if that would be an issue.",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 35
+      },
+      "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be84683_7e92bde6",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-19T08:56:51Z",
+      "side": 1,
+      "message": "What\u0027s the use case of having multiple callbacks?",
+      "range": {
+        "startLine": 1082,
+        "startChar": 47,
+        "endLine": 1082,
+        "endChar": 56
+      },
+      "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
