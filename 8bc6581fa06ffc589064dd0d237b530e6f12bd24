@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e25142e_cbcf1760",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-19T14:02:22Z",
+      "side": 1,
+      "message": "Fixme :)",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "8bc6581fa06ffc589064dd0d237b530e6f12bd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eebb7bd_6d3159b6",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-19T14:02:22Z",
+      "side": 1,
+      "message": "Why are we storing anything to the accumulator if we don\u0027t use the result?",
+      "range": {
+        "startLine": 624,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 25
+      },
+      "revId": "8bc6581fa06ffc589064dd0d237b530e6f12bd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
