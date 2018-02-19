@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1adf110e_ba2d90b9",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-19T13:13:51Z",
+      "side": 1,
+      "message": "It is already hard-wired to 0 one level down in wasm-translation, as that is where the decision to split per function is done.",
+      "parentUuid": "9f00b716_4db841ca",
+      "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99070018_d3d3f447",
         "filename": "src/inspector/v8-debugger-script.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "841c5886_c880f4b4",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-19T13:13:51Z",
+      "side": 1,
+      "message": "I have changed it to use the wire bytes of the function body, which is mostly equivalent to the source. We could add the signature, too, but I am not sure that would avoid more collisions.",
+      "parentUuid": "99070018_d3d3f447",
+      "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7327af70_425dd420",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2018-02-16T17:16:21Z",
       "side": 1,
       "message": "It looks like we call this function only when debugger agent is enabled and it means that we will trigger ScriptParsed event for this script and to trigger this event we will call source() couple of times, source() call should force GetSourceInformation call.\nCould you explain why we need all changes inside inspector and can not localize logic inside WasmTranslation?",
+      "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f36773ab_a0b3f955",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-19T13:13:51Z",
+      "side": 1,
+      "message": "I hope to remove all calls to source(). I am still lacking the one call to source().length() and to remove that dependency, I need to understand what that is needed for. Would it be OK to just pass nothing in the case where the source has not been loaded, yet?",
+      "parentUuid": "7327af70_425dd420",
       "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
