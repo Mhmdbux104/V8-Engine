@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d27de3d_06d189fd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-19T12:42:19Z",
+      "side": 1,
+      "message": "It feels dangerous to relax this to the native context here. Is there a particular reason for this? Could we instead use {NodeProperties::GetContextInput(node)} here?",
+      "range": {
+        "startLine": 4082,
+        "startChar": 18,
+        "endLine": 4082,
+        "endChar": 59
+      },
+      "revId": "ce24566624a239bc83e40beeada9690694cfc027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb4df4c_7ec213d3",
+        "filename": "test/mjsunit/compiler/promise-constructor.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-19T12:42:19Z",
+      "side": 1,
+      "message": "Great tests. Here are some ideas for some more things that might be interesting to cover ...\n\n1) In the current tests the executor function is always inlined into \"foo\" as well. We should add tests where we explicitly disable such inlining. This can be done with {%NeverOptimizeFunction} on the executor.\n\n2) We should add test cases that also check the stack trace to some degree. This can for example be done by checking that an \"at new Promise (\u003canonymous\u003e)\" line or similar appears in the \"Error.stack\" string.\n\n3) Currently we only test eager deopts (i.e. the function \"foo\" is telling itself that it is being deoptimized), we should extend this to lazy deopts (i.e. where some \"bar\" is telling \"foo\" that it needs to be deoptimized). This is closely related to (1) above.\n\nHere is a short snippet that kind of contains all of the three things above in one snippet. I think we can take that as a template an extract a hand-full of separate test cases out of it that cover (1), (2) and (3) above:\n\n(function() {\n  let resolve, reject, promise;\n  function bar(a, b) {\n    resolve \u003d a; reject \u003d b;\n    %DeoptimizeFunction(foo);\n    print((new Error()).stack);\n    throw new Error();\n  }\n  function foo() {\n    promise \u003d new Promise(bar);\n  }\n  foo();\n  foo();\n  %OptimizeFunctionOnNextCall(foo);\n  %NeverOptimizeFunction(bar);\n  foo();\n})();",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "ce24566624a239bc83e40beeada9690694cfc027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783e052e_e8756de5",
+        "filename": "test/mjsunit/compiler/promise-constructor.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-19T12:42:19Z",
+      "side": 1,
+      "message": "nit: Indentation is off.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "ce24566624a239bc83e40beeada9690694cfc027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
