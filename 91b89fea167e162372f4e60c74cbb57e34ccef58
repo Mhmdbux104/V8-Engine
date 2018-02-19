@@ -93,6 +93,30 @@
       "revId": "91b89fea167e162372f4e60c74cbb57e34ccef58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e667a9d_74fdfd84",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-19T14:13:50Z",
+      "side": 1,
+      "message": "I agree with Michael, to do it properly we would have to use queues.\nIf it doesn\u0027t have to be that accurate creating test processor just before execution that adds received tests to OrderedDict and removes them after result has come could be helpful.\nLooking at the first N tests in the dictionary would give an idea what is currently running. N would be the number of workers.\nIt would be also easy to print these tests at the end of execution.",
+      "parentUuid": "a7c24925_acf5c941",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 59
+      },
+      "revId": "91b89fea167e162372f4e60c74cbb57e34ccef58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
