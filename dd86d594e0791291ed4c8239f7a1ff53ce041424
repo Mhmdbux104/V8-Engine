@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b20f16_35887214",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-19T13:57:57Z",
+      "side": 1,
+      "message": "The name is preliminary. I\u0027d like to rename it to StoreInArrayLiteral(IC).",
+      "revId": "dd86d594e0791291ed4c8239f7a1ff53ce041424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde17c4e_1bbd550d",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-19T13:57:57Z",
+      "side": 1,
+      "message": "I\u0027d like to rename this to JSStoreInObjectLiteral.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "dd86d594e0791291ed4c8239f7a1ff53ce041424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
