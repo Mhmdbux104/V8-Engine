@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "127df466_306976dc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-19T12:54:10Z",
+      "side": 1,
+      "message": "I tried to dig a bit, but it doesn\u0027t look like it was added afterwards. Afaics the code was added here: https://chromiumcodereview.appspot.com/11593007 \n\nAnyhow... I\u0027d be fine with removing \"len\" altogether, but otoh keeping it for debug checking is not bad either.",
+      "parentUuid": "2d1356c8_3c850417",
+      "range": {
+        "startLine": 3594,
+        "startChar": 4,
+        "endLine": 3595,
+        "endChar": 13
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46878b2d_3fd90991",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -140,6 +164,30 @@
       "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b84c174_4978b8cf",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12114,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-19T12:54:10Z",
+      "side": 1,
+      "message": "Ok, this version is fine too.",
+      "parentUuid": "451c6d5b_b0d6353d",
+      "range": {
+        "startLine": 12113,
+        "startChar": 4,
+        "endLine": 12114,
+        "endChar": 9
+      },
+      "revId": "50e04dc569b27c05458aaa89c14d4153d4044c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
