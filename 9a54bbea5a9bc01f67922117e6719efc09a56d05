@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13b9f995_6e763589",
+        "filename": "src/compiler/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-19T12:43:29Z",
+      "side": 1,
+      "message": "These instruction names are super-confusing, why are there two representations in the name?",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8068df00_7026716b",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-19T12:43:29Z",
+      "side": 1,
+      "message": "I do not understand why it is necessary to highlight the 32-bitness here, the operation already has a representation in it, no?\n\nAs far as I understand, AtomicLoad(MachineType::Int8()) will lower to a byte load, so marking it Int32 seems confusing.\n\n(Also note, that if the sign does not matter, we would prefix the operation with Word32 rather than Int32.)",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 33
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
