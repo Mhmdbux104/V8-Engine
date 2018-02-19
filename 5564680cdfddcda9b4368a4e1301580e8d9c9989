@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2e4fa619_9e8d0507",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-19T08:18:42Z",
+      "side": 1,
+      "message": "i see, thanks for reference. I think on linux this won\u0027t be the case **so long as child process handles terminate signal and terminates gracefully. In any case, this is fine to keep, doesn\u0027t hurt.\n\n\u003e But since there won\u0027t be any signals while using the queues they shouldn\u0027t be corrupted.\n\nHow can we be sure that there are no signals while queues are used? If anything, we are sending signal to child when it might be using queues.",
+      "parentUuid": "9acb8e1d_c7aed90c",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0084503_b5ca2c05",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -118,6 +142,52 @@
     },
     {
       "key": {
+        "uuid": "5a08b00a_97294d41",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-19T08:18:42Z",
+      "side": 1,
+      "message": "is this actually necessary now that either\na) abort_now is False, so I presume all work items have been processed \u003d\u003e empty queue already.\nb) abort_now is True, then we\u0027ll be sending terminate signal anyways, hence there is no harm if child process gets another non-\"STOP\" work item.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90510a68_736184ad",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-19T08:18:42Z",
+      "side": 1,
+      "message": "is this actually necessary now that either\na) abort_now is False, so I presume all work items have been processed \u003d\u003e empty queue already.\nb) abort_now is True, then we\u0027ll be sending terminate signal anyways, hence there is no harm if child process gets another non-\"STOP\" work item.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bde9450_105ae0dd",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -165,6 +235,54 @@
     },
     {
       "key": {
+        "uuid": "81400663_3adf76f0",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-19T08:18:42Z",
+      "side": 1,
+      "message": "indeed, there is a lock, and that lock is held while queue item is being (un)pickled, so it\u0027s actually even worse.\nhaving 0.1 timeout still stinks :(",
+      "parentUuid": "8cfb92d5_8f6ecdc1",
+      "range": {
+        "startLine": 227,
+        "startChar": 25,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb69db5d_67dea7ac",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-19T08:18:42Z",
+      "side": 1,
+      "message": "indeed, there is a lock, and that lock is held while queue item is being (un)pickled, so it\u0027s actually even worse.\nhaving 0.1 timeout still stinks :(",
+      "parentUuid": "8cfb92d5_8f6ecdc1",
+      "range": {
+        "startLine": 227,
+        "startChar": 25,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34b99025_023333d7",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -176,6 +294,30 @@
       "writtenOn": "2018-02-18T13:56:32Z",
       "side": 1,
       "message": "I think it\u0027s a possible deadlock here (abort_now is False).\nWe\u0027re waiting for the process to end and then we consume its result. Process is waiting to have its result consumed before it terminates.\n\n\"... This means that if you try joining that process you may get a deadlock unless you are sure that all items which have been put on the queue have been consumed. Similarly, if the child process is non-daemonic then the parent process may hang on exit when it tries to join all its non-daemonic children.\" Source:\nhttps://docs.python.org/2/library/multiprocessing.html#pipes-and-queues\n\nPossible fix would be to clean done_queue before join. It would require putting ExceptionResult in case of aborted command.",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22790e25_cb585a9d",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-19T08:18:42Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "34b99025_023333d7",
       "range": {
         "startLine": 242,
         "startChar": 6,
