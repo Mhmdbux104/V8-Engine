@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7d5af067_dda98827",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-19T12:13:49Z",
+      "side": 1,
+      "message": "The JSArray produced by IterableToList is guaranteed to have non-observable lookups on elements. There are two paths:\n1. The fast path where we just returned the original array without iterating. This only happens if the array is packed, or holey with an untouched prototype chain (lookups are not observable).\n2. The slow path where we do full iteration. This always produces a packed array via GrowableFixedArray, so lookups are not observable.\n\nSo we are safe here, but I agree it could be kind of dangerous to use JSArrays for this sort of thing - if some assumption about observability changes somewhere, e.g. GrowableFixedArray or something, then it would be wrong. It is also hard to assert these invariants, e.g. how could we assert non-observable lookups?\n\nAt the moment ConstructByIterable calls ConstructByArrayLike so it needs to pass a JSArray. Maybe we could refactor that in a follow-up to allow it to take a fixed array so that the idea that this is an internal object and not a JS-land-array is clear.",
+      "parentUuid": "f96c1647_d1178bd1",
+      "revId": "1b96e3eb1943143311c224c9125158b62cc748aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d665fb9_9996de46",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 16
