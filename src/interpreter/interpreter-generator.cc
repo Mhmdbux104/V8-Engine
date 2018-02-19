@@ -606,6 +606,28 @@ IGNITION_HANDLER(StaKeyedProperty, InterpreterAssembler) {
   Dispatch();
 }
 
+// StaArrayElement <array> <index> <slot>
+//
+IGNITION_HANDLER(StaArrayElement, InterpreterAssembler) {
+  Callable ic =
+      Builtins::CallableFor(isolate(), Builtins::kStoreArrayElementIC);
+  Node* code_target = HeapConstant(ic.code());
+  Node* array = LoadRegisterAtOperandIndex(0);
+  Node* index = LoadRegisterAtOperandIndex(1);
+  Node* value = GetAccumulator();
+  Node* raw_slot = BytecodeOperandIdx(2);
+  Node* smi_slot = SmiTag(raw_slot);
+  Node* feedback_vector = LoadFeedbackVector();
+  Node* context = GetContext();
+  Node* result = CallStub(ic.descriptor(), code_target, context, array, index,
+                          value, smi_slot, feedback_vector);
+  // It doesn't really matter what we write to the accumulator here, since we
+  // restore to the correct value on the outside. Storing the result means we
+  // don't need to keep unnecessary state alive across the callstub.
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // StaDataPropertyInLiteral <object> <name> <flags>
 //
 // Define a property <name> with value from the accumulator in <object>.
