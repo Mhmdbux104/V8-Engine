@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "278304dc_c6b3a83f",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "Not sure if a conclusion was reached here. Re: \"If anything, we are sending signal to child when it might be using queues\" -\u003e might be: yes. But in 99.9% of the cases the child will block on process.communicate with the underlying test. But it\u0027s possible that the child just pulls from the work_queue or pushes on the done_queue, when the signal happens.\n\nThis rare case is next to impossible to deterministically test or simulate (I did hammer on Ctrl-C a few dozen times locally for testing this CL).\n\nEDIT: I now removed the comment. Instead of calling terminate(), I use os.kill and send SIGTERM. This should not lead to the negative side effects of calling terminate() (hopefully?).",
+      "parentUuid": "ec3397b7_5d24daa2",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0084503_b5ca2c05",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -117,6 +141,30 @@
       "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ae7ec2_c11c1af2",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0084503_b5ca2c05",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "4b5d0c2d_6d5e16c7",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17c88ef4_d6bf82bc",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 79
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a135c23e_a0b89e47",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -163,6 +235,30 @@
       "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf50492e_9ff9c8a0",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a135c23e_a0b89e47",
+      "range": {
+        "startLine": 158,
+        "startChar": 64,
+        "endLine": 158,
+        "endChar": 72
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +320,30 @@
       "side": 1,
       "message": "What about scenario like this:\n\nworker: executes test (which sets signal handler)\nworker: execution finished\nmain: terminates worker\nworker: gets a new test from queue (and previous command catches signal, but after execution finished so it doesn\u0027t throw)\nworker: keeps working",
       "parentUuid": "90510a68_736184ad",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2281280_9e9f3a33",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "yea, that\u0027s what I experienced on local testing. If I remove this draining, in 10% of the cases, the worker keeps going.",
+      "parentUuid": "2d128ae1_d84ae44f",
       "range": {
         "startLine": 224,
         "startChar": 4,
@@ -331,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "6b3a6f2d_76b6d718",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "Yea, it\u0027s unfortunate. Any (simple) idea around it? Otherwise, I don\u0027t think 0.1s is all too bad to add on top of the total testing.",
+      "parentUuid": "fb69db5d_67dea7ac",
+      "range": {
+        "startLine": 227,
+        "startChar": 25,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34b99025_023333d7",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -378,6 +522,30 @@
     },
     {
       "key": {
+        "uuid": "65a9e307_0858223d",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "I added a call to done_queue.cancel_join_thread() in the worker.\n\nI don\u0027t think we can deadlock when abort_now is False. In that case, the imap_unordered generator has finished and all the results were normally pulled.\n\nWe could have deadlocked if abort_now is true and a fast worker has pushed many more items to the done_queue before receiving the SIGTERM.",
+      "parentUuid": "22790e25_cb585a9d",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "260b597b_158f0658",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -389,6 +557,30 @@
       "writtenOn": "2018-02-18T09:05:05Z",
       "side": 1,
       "message": "actual failures, or mere stderr garbage?",
+      "range": {
+        "startLine": 244,
+        "startChar": 34,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303446bf_d6e80160",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "The latter. Updated comment.",
+      "parentUuid": "260b597b_158f0658",
       "range": {
         "startLine": 244,
         "startChar": 34,
@@ -468,6 +660,30 @@
       "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7df6e11_1b49fd58",
+        "filename": "tools/testrunner/testproc/sigproc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-19T19:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e941a51_f5a92960",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
