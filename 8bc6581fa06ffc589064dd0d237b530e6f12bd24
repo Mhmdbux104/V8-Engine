@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "14f442fc_9768a22c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-19T20:39:24Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a good point. Yes, I totally agree that we should impose a limit for the slots used here, so that anything above the limit shares the same slot. The slots used for the index computation here and in the hole case are also not ideal currently.",
+      "parentUuid": "5c0f4919_27610193",
+      "revId": "8bc6581fa06ffc589064dd0d237b530e6f12bd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eebb7bd_6d3159b6",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 5
