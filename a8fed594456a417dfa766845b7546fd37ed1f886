@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce1cf1d1_48a22b73",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-19T12:43:20Z",
+      "side": 1,
+      "message": "Can you inline this macro? It\u0027s more characters, but two levels of macros plus templates is hurting my brain.\n\nI\u0027d also be OK with a typedef for LiftoffRegister to \"LReg\" in this whole file.",
+      "revId": "a8fed594456a417dfa766845b7546fd37ed1f886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
