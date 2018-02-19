@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "7050fb6a_e520861f",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1264938
+      },
+      "writtenOn": "2018-02-19T21:29:57Z",
+      "side": 1,
+      "message": "According to python documentation terminate just sends SIGTERM (at least on unix).\n\nI\u0027ve tested it locally (macOS):\n1. blocking on Queue.get() and receiving signal while waiting.\n2. long running loop putting numbers in the queue and receiving signals at the same time.\nIn both cases I\u0027ve received all messages without any problems or corrupted/lost data.\n\nSince it\u0027s highly unlikely to get a signal while using queue, I couldn\u0027t cause data corruption locally and we don\u0027t have any mechanism in Python to block signals (introduction from https://docs.python.org/2/library/signal.html : \"There is no way to “block” signals temporarily from critical sections\") I would vote to leave it like it is.",
+      "parentUuid": "278304dc_c6b3a83f",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0084503_b5ca2c05",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
