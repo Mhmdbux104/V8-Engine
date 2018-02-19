@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "609ca41f_fcc44264",
+        "filename": "include/v8.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 8778,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-02-19T13:27:34Z",
+      "side": 1,
+      "message": "kHeapObjectWeakMask? I\u0027d write it that way around since it\u0027s the mask, not the bit index (that would be 1), and since it only applies to heap objects, not smis.",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae9ef40_1c1f1450",
+        "filename": "include/v8.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 8940,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-02-19T13:27:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this take in a HeapObjectReference? This shouldn\u0027t be called with smis.",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d652efac_ed18c974",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-02-19T13:27:34Z",
+      "side": 1,
+      "message": "Please add a macroassembler helper for this. It could even include the check above:\n__ LoadWeakValue(out_value, in_value, \u0026target_if_cleared);\n\nso in this case:\n\n__ LoadWeakValue(optimized_code_entry, optimized_code_entry, \u0026fallthrough);",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28aca1b0_3ff1c175",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-02-19T13:27:34Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00bde49_0b4011b2",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-02-19T13:27:34Z",
+      "side": 1,
+      "message": "would it make sense to write this as\n\nHeapObject* heap_object;\nreturn slot-\u003eToHeapObject(\u0026heap_object) ? Code::cast(heap_object) : nullptr;",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
