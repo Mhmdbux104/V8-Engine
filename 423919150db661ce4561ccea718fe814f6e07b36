@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "074724ac_707e6036",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-19T12:40:35Z",
+      "side": 1,
+      "message": "Can you make this a TODO(wasm)?\n\nThe general pattern is that TODO(wasm) is an (unassigned) performance optimization, and TODO(name) is an assigned semantic issue.",
+      "range": {
+        "startLine": 874,
+        "startChar": 10,
+        "endLine": 874,
+        "endChar": 18
+      },
+      "revId": "423919150db661ce4561ccea718fe814f6e07b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
