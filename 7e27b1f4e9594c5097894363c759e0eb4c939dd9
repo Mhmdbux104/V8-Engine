@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "24562558_c3c3882b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "My confusion comes from that fact that slot_in.second is aligned and slot_in.first is unaligned.\n\nTo be concrete, let\u0027s say the host object is at address 0x10 and we have recorded the slot at address 0x18.\n\nThen slot_in \u003d \u003c0x11, 0x18\u003e.\n\nWhat is the expected result of 0x18 - reinterpret_cast\u003cMaybeObject**\u003e(0x11)?\nIs 0x11 rounded up or down?\n\nI don\u0027t know if it is defined behavior in C++. If it is, could you please link a doc?\n\nIf you convert to Address then all computation will be done on byte granularity.",
+      "parentUuid": "ab81e7a4_6acfb4c9",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 73
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d9180c4_420c46f0",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 32

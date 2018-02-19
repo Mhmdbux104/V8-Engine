@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "02b1687e_42d3fae1",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Not part of your CL, but let\u0027s this fix type here and in other archs.",
+      "range": {
+        "startLine": 765,
+        "startChar": 47,
+        "endLine": 765,
+        "endChar": 49
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d652efac_ed18c974",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 50
@@ -81,6 +104,167 @@
       "writtenOn": "2018-02-19T13:27:34Z",
       "side": 1,
       "message": "would it make sense to write this as\n\nHeapObject* heap_object;\nreturn slot-\u003eToHeapObject(\u0026heap_object) ? Code::cast(heap_object) : nullptr;",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4163af_0e72187e",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Could you please add a comment that if the reference concurrently changes from strong to weak then the write barrier will treat the weak reference as strong so we won\u0027t miss the weak reference?",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb428ee_0c7310af",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Not sure it if is correct. I replied to the old comment regarding this part.",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 65
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8448866e_4b61bfff",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Can we redirect to VisitPointer() version?",
+      "range": {
+        "startLine": 1279,
+        "startChar": 4,
+        "endLine": 1283,
+        "endChar": 5
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553fa9e5_971c2acc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Can we redirect to VisitPointer() version?",
+      "range": {
+        "startLine": 1288,
+        "startChar": 4,
+        "endLine": 1288,
+        "endChar": 18
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5efbd4_89dc4e6f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2958,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Can we extract the common parts of UpdateStrongSlot and UpdateWeakSlot into helper function that takes (slot, heap_object, was_weak) ?",
+      "range": {
+        "startLine": 2958,
+        "startChar": 33,
+        "endLine": 2958,
+        "endChar": 49
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a008ede_0a800a70",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "Is this reachable code? If so the function should be called UpdateSlot",
+      "range": {
+        "startLine": 3006,
+        "startChar": 4,
+        "endLine": 3006,
+        "endChar": 47
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ef692c_5d10efa6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T15:01:11Z",
+      "side": 1,
+      "message": "was_weak is not used?",
+      "range": {
+        "startLine": 3808,
+        "startChar": 70,
+        "endLine": 3808,
+        "endChar": 78
+      },
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
