@@ -16,6 +16,24 @@
       "revId": "a8fed594456a417dfa766845b7546fd37ed1f886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444389c3_01b6edfd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-19T18:35:25Z",
+      "side": 1,
+      "message": "Done. I thought this macro increases readability because it avoids repeating the same boilerplate in each macro. But I am fine with removing it.\nReducing \"LiftoffRegister\" to \"LReg\" does not bring us much here, so let\u0027s maybe do this in another CL if it turns out to be useful.",
+      "parentUuid": "ce1cf1d1_48a22b73",
+      "revId": "a8fed594456a417dfa766845b7546fd37ed1f886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
