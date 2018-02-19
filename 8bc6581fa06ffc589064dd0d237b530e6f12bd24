@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "5c0f4919_27610193",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-19T19:23:24Z",
+      "side": 1,
+      "message": "So, in a case like `[...thing, a1, a2, a3, /* ... a(2^32-2) */]`, you potentially have have 103gb of feedback slots?\n\nDo you think it would make sense to try to reduce the number of feedback slots per array literal somehow, while still handling elements kind transitions during stores?\n\nNot in this patch, but I understand we\u0027re trying to reduce memory footprint, and you could potentially explode memory use using arrays with a not enormous number of non-CompileTimeConstant elements.",
+      "revId": "8bc6581fa06ffc589064dd0d237b530e6f12bd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eebb7bd_6d3159b6",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 5
