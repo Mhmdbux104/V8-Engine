@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71f866b1_6e5d593a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T10:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6548d5e_1266f341",
+      "revId": "c2218ce392d12954a4e97656041ee8559624128d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb7bdf51_5a91c164",
         "filename": "test/inspector/heap-profiler/console-retaining-path-expected.txt",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-16T17:25:50Z",
       "side": 1,
       "message": "Where does the extra space come from? Looks like the name is \" DevTools console\".",
+      "revId": "c2218ce392d12954a4e97656041ee8559624128d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9457b92_6f486694",
+        "filename": "test/inspector/heap-profiler/console-retaining-path-expected.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T10:38:14Z",
+      "side": 1,
+      "message": "The actual name is \"123 / DevTools console\", where 123 is the handle index.\nThe method in the test that extracts the \"DevTools console\" part was not taking the space into account.",
+      "parentUuid": "cb7bdf51_5a91c164",
       "revId": "c2218ce392d12954a4e97656041ee8559624128d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "c2218ce392d12954a4e97656041ee8559624128d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f189fb_d642e7eb",
+        "filename": "test/inspector/heap-profiler/console-retaining-path.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-19T10:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a752b83_ced08b13",
+      "revId": "c2218ce392d12954a4e97656041ee8559624128d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
