@@ -320,7 +320,11 @@ class LiftoffAssembler : public TurboAssembler {
   // Platform-specific part.        //
   ////////////////////////////////////
 
-  inline void ReserveStackSpace(uint32_t bytes);
+  // {PrepareStackFrame} reserves enough space in the assembly to later patch in
+  // the operation(s) needed to reserve stack space. The returned offset is
+  // later passed to {PatchStackSpace}.
+  inline uint32_t PrepareStackFrame();
+  inline void PatchStackSpace(uint32_t offset, uint32_t bytes);
 
   inline void LoadConstant(LiftoffRegister, WasmValue,
                            RelocInfo::Mode rmode = RelocInfo::NONE);
