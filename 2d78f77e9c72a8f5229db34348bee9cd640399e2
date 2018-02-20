@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5738fd50_1c2acef5",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-20T12:29:18Z",
+      "side": 1,
+      "message": "nit: s/bytes/stack_slots/ to not confuse readers.",
+      "range": {
+        "startLine": 328,
+        "startChar": 63,
+        "endLine": 328,
+        "endChar": 68
+      },
+      "revId": "2d78f77e9c72a8f5229db34348bee9cd640399e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
