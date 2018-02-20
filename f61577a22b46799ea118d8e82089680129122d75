@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cd71e42_4924b111",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-20T17:01:34Z",
+      "side": 1,
+      "message": "Ok so I have a local repro of the ClusterFuzz failure and it turns out the problem wasn\u0027t with stopping/resuming but rather with preempting (this doesn\u0027t crash but PREEMPT_TASKS here crashes)... the only difference with before in that regard (since we already paused midflight) is that we run:\n\n    bailout_-\u003eFlushToGlobal(task_id);\n    on_hold_-\u003eFlushToGlobal(task_id);\n\n    weak_objects_-\u003eweak_cells.FlushToGlobal(task_id);\n    weak_objects_-\u003etransition_arrays.FlushToGlobal(task_id);\n    base::AsAtomicWord::Relaxed_Store\u003csize_t\u003e(\u0026task_state-\u003emarked_bytes, 0);\n\nand it affects one RAII scoped object on the stack, the ConcurrentMarkingVisitor (haven\u0027t yet figured out whether that matters).\n\nThe errors take various forms/stacks but mostly look like state corruption.",
+      "range": {
+        "startLine": 616,
+        "startChar": 42,
+        "endLine": 616,
+        "endChar": 64
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa4d38f_64f4a2b6",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-20T17:01:34Z",
+      "side": 1,
+      "message": "Initially thought the issue was here (i.e. scheduling tasks in ~PauseScope() if marking wasn\u0027t in progress and it initially stopped none) but that isn\u0027t sufficient to fix the errors.",
+      "range": {
+        "startLine": 621,
+        "startChar": 2,
+        "endLine": 621,
+        "endChar": 69
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
