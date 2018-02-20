@@ -105,6 +105,23 @@
     },
     {
       "key": {
+        "uuid": "c89641ec_7c471c0f",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T23:51:45Z",
+      "side": 1,
+      "message": "I find all these templates and closures not quite readable. Can you please just refactor them into functions like ScanHexDigits, ScanBinaryDigits, etc and just inline the has_seen_separator checks?",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0016e991_7677bf0f",
         "filename": "test/mjsunit/harmony/numeric-separator.js",
         "patchSetId": 5
