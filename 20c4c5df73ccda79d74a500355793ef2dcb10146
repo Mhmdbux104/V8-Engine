@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d60cb41_5b1bba32",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T18:35:24Z",
+      "side": 1,
+      "message": "Private fields can only be accessed in strict mode. I don\u0027t think this check is useful at all. But I moved the strictness condition to the first check only anyway",
+      "parentUuid": "d74a93d6_4f485e85",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ae5170f_12212068",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-16T12:09:19Z",
       "side": 1,
       "message": "Please add a DCHECK(IsPropertyWith...(expression)) after this line.",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c646343_8f463e07",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T18:35:24Z",
+      "side": 1,
+      "message": "Checking IsPropertyWithPrivateFieldKey right after creating a PropertyWithPrivateFieldKey doesn\u0027t seem useful. Can you explain why you wanted this check?",
+      "parentUuid": "0ae5170f_12212068",
       "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3439b7b6_b3002bce",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T18:35:24Z",
+      "side": 1,
+      "message": "Similar to previous comment, I don\u0027t understand the usefulness of this DCHECK.. we encode the kThisPropertyWithPrivateFieldKeyExpression here and then immediately decode it in a DCHECK to see if it\u0027s different?",
+      "parentUuid": "f29d5f36_9ded5f07",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7aa94227_3e506bfb",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "be22f902_ebe72358",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T18:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa94227_3e506bfb",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8839351a_88c55070",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1fda5cb_5058fb83",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5167,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T18:35:24Z",
+      "side": 1,
+      "message": "You\u0027re right. Will add more tests and fix in a follow up CL",
+      "parentUuid": "8839351a_88c55070",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
