@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71ecfb99_f7823fb0",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e335d22_13c89e3c",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a30b0c_a3375e51",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 20
@@ -45,6 +69,30 @@
       "revId": "406cd898d3ac498e3818620047af033e2c66917f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e9d8cc_f7360789",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a30b0c_a3375e51",
+      "range": {
+        "startLine": 1280,
+        "startChar": 37,
+        "endLine": 1280,
+        "endChar": 40
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c7423d35_26621501",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "844edfef_af28e96a",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32c3a624_bd85fc25",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 20
@@ -91,6 +163,30 @@
       "revId": "406cd898d3ac498e3818620047af033e2c66917f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32cbf10c_98569d1a",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Check that after the lookup miss and throw, we still do the correct thing. The previous test only does Miss -\u003e Lookup, not Lookup -\u003e Miss -\u003e Lookup.",
+      "parentUuid": "32c3a624_bd85fc25",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "155b89e0_658bb2ef",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec8ba685_558a390b",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe94a016_7f579ca2",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 20
@@ -137,6 +257,30 @@
       "revId": "406cd898d3ac498e3818620047af033e2c66917f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b840f1c_7534dc05",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Yes but I\u0027ve found it easier to spot bugs (especially when there\u0027s some regression) to have smaller tests that check individual chunks. Think of this as a big integration test for the ones above.",
+      "parentUuid": "fe94a016_7f579ca2",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 1
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5facc82d_b3d3a312",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "We create a proxy with an instance of this class as a target so we need this class.",
+      "parentUuid": "5e08d8de_6c36070a",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cc87703_1cc518b2",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 20
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "adf81243_2ec8e255",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc87703_1cc518b2",
+      "range": {
+        "startLine": 301,
+        "startChar": 6,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aca0d6f_0e50f5d1",
         "filename": "test/mjsunit/harmony/private-fields-special-object.js",
         "patchSetId": 20
@@ -206,6 +398,30 @@
       "revId": "406cd898d3ac498e3818620047af033e2c66917f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5331ec14_ca892e7f",
+        "filename": "test/mjsunit/harmony/private-fields-special-object.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-20T19:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aca0d6f_0e50f5d1",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
