@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797fd1ad_0b0031fc",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T13:19:42Z",
+      "side": 1,
+      "message": "This was accidentally removed in previous CL.",
+      "range": {
+        "startLine": 1815,
+        "startChar": 6,
+        "endLine": 1815,
+        "endChar": 16
+      },
+      "revId": "9c05721d02924c8f6311d5bb25fb2bd26eae8e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
