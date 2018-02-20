@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2bc85a7_86961bfc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760d63f9_5f57af22",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5185c3_c1d5168e",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af9ef78_53231dfa",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5185c3_c1d5168e",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c02e3d05_a54eeca6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Thanks for thinking about this carefully! Putting loads into the effect chain only matters when stores are involved. As written, these loads only depend on the current effect and control, produce data values that are consumed to compute the target address, and are not used after the call. So I believe the effect chains as written are the minimum needed for correct scheduling.",
+      "parentUuid": "5dd7ad33_28af1856",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d45468f2_d935fbf1",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02d85c5_9a215f8a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2654,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Same as above. (Note that TrapIfFalse updates the control dependency).",
+      "parentUuid": "d45468f2_d935fbf1",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b6d17b4b_73b8dcc5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2659,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "a4e18c9b_4f176570",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98bfc700_21648cc2",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 11
@@ -98,6 +188,24 @@
       "writtenOn": "2018-02-16T13:44:53Z",
       "side": 1,
       "message": "You can use LiftoffAssembler::kWasmIntPtr here.",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563a468a_f662419d",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Nice. Done.",
+      "parentUuid": "98bfc700_21648cc2",
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "b7b3d4c1_4fbfc9cc",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aeb310e_44332254",
+      "range": {
+        "startLine": 421,
+        "startChar": 44,
+        "endLine": 421,
+        "endChar": 74
+      },
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccf11689_b30a8a39",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 11
@@ -141,6 +273,24 @@
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca8e824_1a1c469c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf11689_b30a8a39",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "275537b7_2e811a84",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "The context can be initialized in one of two paths (either imported, or from the table declaration). The two sizes can be different, so the DCHECK is not correct.",
+      "parentUuid": "7cf2b603_93b90ed6",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e9d66aa_bb40ef04",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "d902987a_c55ca479",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9d66aa_bb40ef04",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9d5e17b_6bfa1b97",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 11
@@ -192,6 +378,24 @@
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ae3b9d_46082ff1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d5e17b_6bfa1b97",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -218,6 +422,30 @@
     },
     {
       "key": {
+        "uuid": "493403c4_b280bb9c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4848fa36_88b68cd5",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18abc51c_8659cc04",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 11
@@ -232,6 +460,24 @@
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bd7269_d222b458",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18abc51c_8659cc04",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +504,30 @@
     },
     {
       "key": {
+        "uuid": "1e8f8a6f_f8d9bea4",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00039f3a_6a75bdcc",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 8
+      },
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "750a5ffe_d909f6f6",
         "filename": "test/mjsunit/wasm/indirect-tables.js",
         "patchSetId": 11
@@ -272,6 +542,24 @@
       "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161105f2_1d8d6f05",
+        "filename": "test/mjsunit/wasm/indirect-tables.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-20T11:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750a5ffe_d909f6f6",
+      "revId": "f0d81270f788ae9762f474f8a9f2b0d9a8e7bbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
