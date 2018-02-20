@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1119667_a5c3a444",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-20T14:34:20Z",
+      "side": 1,
+      "message": "Why “3rd”?\n\nPerhaps replace this comment with a link to https://tc39.github.io/proposal-numeric-separator/#prod-HexDigits.",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35f5d97_82c31653",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-20T14:34:20Z",
+      "side": 1,
+      "message": "Why “6th”?\n\nMaybe point to https://tc39.github.io/proposal-numeric-separator/#prod-OctalDigits instead.",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb79b50_64dfa849",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-20T14:34:20Z",
+      "side": 1,
+      "message": "Same here: this does not occur in the 6th edition of ECMA-262; let’s point to https://tc39.github.io/proposal-numeric-separator/#prod-BinaryDigits instead.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47835bf9_769e4ba7",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-20T14:34:20Z",
+      "side": 1,
+      "message": "This should go under HARMONY_INPROGRESS first per https://github.com/v8/v8/wiki/Feature-Launch-Process#experimental-implementation.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 29
+      },
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d304a31_b98ef98e",
+        "filename": "src/messages.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-20T14:34:20Z",
+      "side": 1,
+      "message": "Suggested rewording:\n\n\"Numeric separators are not allowed at the end of numeric literals.\"\n\nAnd maybe rename “ExtraNumericSeparator” to “TrailingNumericSeparator”? What do you think?",
+      "range": {
+        "startLine": 560,
+        "startChar": 40,
+        "endLine": 560,
+        "endChar": 41
+      },
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0016e991_7677bf0f",
+        "filename": "test/mjsunit/harmony/numeric-separator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-20T14:34:20Z",
+      "side": 1,
+      "message": "For changes like these we tend to add tests to test/cctest/test-parsing.cc as well. Would you mind adding some?",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
