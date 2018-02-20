@@ -67,6 +67,137 @@
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f243ed9_c60b690c",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "Probably kStoreElementInArrayLiteral would be a better name.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc7ffc2_26209e0b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "// TODO(neis): support only those handlers that are created for this IC (don\u0027t need to support named stores, stores via proxies, prototype chain checks, etc.)",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3735c5_68c419a7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "Does this happen in the wild? As far as I understand at this point |feedback| is either megamorphic or uninitialized.",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8ca053_158d578d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "I think it\u0027s better to not mix the normal \"slow\" keyed store with this \"slow\" element store to array literal. Please create a separate runtime function.",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d146090a_96f47f6e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "// TODO(neis): introduce Runtime::kStoreElementInArrayLiteralIC_Miss.",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fc9b47_efe67f45",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "I guess your IC does not care about prototype chain state, so just:\n  if (IsStoreArrayElementICKind(kind())) return stub;\n\nand this seems to be the only kind of handler that has to be supported in the dispatcher (see comment in StoreArrayElementIC_if_handler).",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b4b09e_32ca23a9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T10:38:40Z",
+      "side": 1,
+      "message": "StoreOwnElement",
+      "range": {
+        "startLine": 2076,
+        "startChar": 5,
+        "endLine": 2076,
+        "endChar": 17
+      },
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
