@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "d97b643d_fcfb4b4b",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-20T09:00:33Z",
+      "side": 1,
+      "message": "As discussed offline: I am fine with leaving for now. If we get scavenger regressions than these are cases that we should fix as these checks are triggered for each object and old-\u003enew reference.",
+      "parentUuid": "972bdbcb_3ddc9cf3",
+      "range": {
+        "startLine": 413,
+        "startChar": 37,
+        "endLine": 413,
+        "endChar": 48
+      },
+      "revId": "2a8446acbf0b87e6b8a5fbece164524e9ee02a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d928218_00ccbc5d",
         "filename": "src/heap/heap.cc",
         "patchSetId": 39
