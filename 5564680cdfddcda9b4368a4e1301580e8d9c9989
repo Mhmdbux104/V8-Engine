@@ -380,6 +380,54 @@
     },
     {
       "key": {
+        "uuid": "c4b175fc_3f4713af",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T06:58:56Z",
+      "side": 1,
+      "message": "weird gerrit has 2 same comments :(",
+      "parentUuid": "5a08b00a_97294d41",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "411a3de4_b178c85e",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T06:58:56Z",
+      "side": 1,
+      "message": "makes sense :(\n\nheh, as Robbie says, multiprocessing in python is multiplying problems :) Michael, you really should rewrite this in Go and you\u0027d have to spend 90% less time on nasty python multiprocessing stuff, but perhaps infinity more time on how to write Go :P",
+      "parentUuid": "a2281280_9e9f3a33",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bde9450_105ae0dd",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -499,6 +547,30 @@
     },
     {
       "key": {
+        "uuid": "3fda3643_09bbb97c",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T06:58:56Z",
+      "side": 1,
+      "message": "I don\u0027t have any :( keep 0.1 I guess.",
+      "parentUuid": "6b3a6f2d_76b6d718",
+      "range": {
+        "startLine": 227,
+        "startChar": 25,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34b99025_023333d7",
         "filename": "tools/testrunner/local/pool.py",
         "patchSetId": 11
@@ -614,6 +686,30 @@
       "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebcbc58_cf2f39bf",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T06:58:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "303446bf_d6e80160",
+      "range": {
+        "startLine": 244,
+        "startChar": 34,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "5564680cdfddcda9b4368a4e1301580e8d9c9989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
