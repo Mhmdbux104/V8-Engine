@@ -76,6 +76,30 @@ CONFIGS = dict(
   ],
 )
 
+# List of configuration experiments to choose from if no configurations are
+# specified on the command line.
+# List of <probability>, <1st config name>, <2nd config name>, <2nd d8>.
+EXPERIMENTS = [
+  [5, 'ignition', 'ignition_asm', 'd8'],
+  [5, 'ignition', 'trusted', 'd8'],
+  [5, 'ignition', 'trusted_opt', 'd8'],
+  [10, 'ignition', 'slow_path', 'd8'],
+  [5, 'ignition', 'slow_path_opt', 'd8'],
+  [25, 'ignition', 'ignition_turbo', 'd8'],
+  [20, 'ignition', 'ignition_turbo_opt', 'd8'],
+  [5, 'ignition_turbo_opt', 'ignition_turbo_opt', 'clang_x86/d8'],
+  [5, 'ignition_turbo', 'ignition_turbo', 'clang_x86/d8'],
+  [5, 'ignition', 'ignition', 'clang_x86/d8'],
+  [5, 'ignition', 'ignition', 'clang_x64_v8_arm64/d8'],
+  [5, 'ignition', 'ignition', 'clang_x86_v8_arm/d8'],
+]
+
+# Sanity checks.
+assert sum(x[0] for x in EXPERIMENTS) == 100
+assert all(map(lambda x: x[1] in CONFIGS, EXPERIMENTS))
+assert all(map(lambda x: x[2] in CONFIGS, EXPERIMENTS))
+assert all(map(lambda x: x[3].endswith('d8'), EXPERIMENTS))
+
 # Additional flag experiments. List of tuples like
 # (<likelihood to use flags in [0,1)>, <flag>).
 ADDITIONAL_FLAGS = [
@@ -150,6 +174,17 @@ ORIGINAL_SOURCE_HASH_LENGTH = 3
 ORIGINAL_SOURCE_DEFAULT = 'none'
 
 
+def choose_config(rng):
+  """Randomly chooses a configuration from EXPERIMENTS."""
+  acc = 0.0
+  threshold = rng.random() * 100
+  for prob, first_config, second_config, second_d8 in EXPERIMENTS:
+    acc += prob
+    if acc > threshold:
+      return first_config, second_config, second_d8
+  assert False
+  
+
 def infer_arch(d8):
   """Infer the V8 architecture from the build configuration next to the
   executable.
@@ -164,10 +199,8 @@ def parse_args():
   parser.add_argument(
     '--random-seed', type=int, required=True,
     help='random seed passed to both runs')
-  parser.add_argument(
-      '--first-config', help='first configuration', default='ignition')
-  parser.add_argument(
-      '--second-config', help='second configuration', default='ignition_turbo')
+  parser.add_argument('--first-config', help='first configuration')
+  parser.add_argument( '--second-config', help='second configuration')
   parser.add_argument(
       '--first-d8', default='d8',
       help='optional path to first d8 executable, '
@@ -182,6 +215,13 @@ def parse_args():
   assert (os.path.exists(options.testcase) and
           os.path.isfile(options.testcase)), (
       'Test case %s doesn\'t exist' % options.testcase)
+
+  rng = random.Random(options.random_seed)
+
+  # If no configuration is passed on the command line, we choose one randomly.
+  if not any([options.first_config, options.second_config, options.second_d8]):
+    options.first_config, options.second_config, options.second_d8 = (
+        choose_config(rng))
 
   # Use first d8 as default for second d8.
   options.second_d8 = options.second_d8 or options.first_d8
@@ -209,7 +249,7 @@ def parse_args():
   assert options.first_config in CONFIGS
   assert options.second_config in CONFIGS
 
-  return options
+  return options, rng
 
 
 def get_meta_data(content):
@@ -256,8 +296,7 @@ def fail_bailout(output, ignore_by_output_fun):
 
 
 def main():
-  options = parse_args()
-  rng = random.Random(options.random_seed)
+  options, rng = parse_args()
 
   # Suppressions are architecture and configuration specific.
   suppress = v8_suppressions.get_suppression(
