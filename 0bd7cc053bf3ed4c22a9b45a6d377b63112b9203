@@ -45,6 +45,30 @@
       "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dea7152_32fbf938",
+        "filename": "src/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2018-02-20T22:02:40Z",
+      "side": 1,
+      "message": "Mainly because size_t\u0027s range is architecture-dependent whereas the other types are all of fixed size.  I can change it to size_t if you think that\u0027s better.",
+      "parentUuid": "169d69b1_a81ed018",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
