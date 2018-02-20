@@ -37,6 +37,7 @@ struct Flag {
     TYPE_BOOL,
     TYPE_MAYBE_BOOL,
     TYPE_INT,
+    TYPE_INT64,
     TYPE_UINT,
     TYPE_FLOAT,
     TYPE_STRING,
@@ -69,6 +70,11 @@ struct Flag {
   int* int_variable() const {
     DCHECK(type_ == TYPE_INT);
     return reinterpret_cast<int*>(valptr_);
+  }
+
+  int64_t* int64_variable() const {
+    DCHECK(type_ == TYPE_INT64);
+    return reinterpret_cast<int64_t*>(valptr_);
   }
 
   unsigned int* uint_variable() const {
@@ -109,6 +115,11 @@ struct Flag {
     return *reinterpret_cast<const int*>(defptr_);
   }
 
+  int64_t int64_default() const {
+    DCHECK(type_ == TYPE_INT64);
+    return *reinterpret_cast<const int64_t*>(defptr_);
+  }
+
   unsigned int uint_default() const {
     DCHECK(type_ == TYPE_UINT);
     return *reinterpret_cast<const unsigned int*>(defptr_);
@@ -138,6 +149,8 @@ struct Flag {
         return maybe_bool_variable()->has_value == false;
       case TYPE_INT:
         return *int_variable() == int_default();
+      case TYPE_INT64:
+        return *int64_variable() == int64_default();
       case TYPE_UINT:
         return *uint_variable() == uint_default();
       case TYPE_FLOAT:
@@ -166,6 +179,9 @@ struct Flag {
         break;
       case TYPE_INT:
         *int_variable() = int_default();
+        break;
+      case TYPE_INT64:
+        *int64_variable() = int64_default();
         break;
       case TYPE_UINT:
         *uint_variable() = uint_default();
@@ -198,6 +214,8 @@ static const char* Type2String(Flag::FlagType type) {
     case Flag::TYPE_BOOL: return "bool";
     case Flag::TYPE_MAYBE_BOOL: return "maybe_bool";
     case Flag::TYPE_INT: return "int";
+    case Flag::TYPE_INT64:
+      return "int64";
     case Flag::TYPE_UINT:
       return "uint";
     case Flag::TYPE_FLOAT: return "float";
@@ -220,6 +238,9 @@ std::ostream& operator<<(std::ostream& os, const Flag& flag) {  // NOLINT
       break;
     case Flag::TYPE_INT:
       os << *flag.int_variable();
+      break;
+    case Flag::TYPE_INT64:
+      os << *flag.int64_variable();
       break;
     case Flag::TYPE_UINT:
       os << *flag.uint_variable();
@@ -421,6 +442,10 @@ int FlagList::SetFlagsFromCommandLine(int* argc,
           break;
         case Flag::TYPE_INT:
           *flag->int_variable() = static_cast<int>(strtol(value, &endp, 10));
+          break;
+        case Flag::TYPE_INT64:
+          *flag->int64_variable() =
+              static_cast<int64_t>(strtoll(value, &endp, 10));
           break;
         case Flag::TYPE_UINT: {
           // We do not use strtoul because it accepts negative numbers.
