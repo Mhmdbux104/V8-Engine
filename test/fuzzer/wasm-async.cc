@@ -39,13 +39,19 @@ namespace fuzzer {
   } while (false)
 
 namespace {
+
 // We need this helper function because we cannot use
 // Handle<WasmModuleObject>::cast here. To use this function we would have to
 // mark it with V8_EXPORT_PRIVATE, which is quite ugly in this case.
 Handle<WasmModuleObject> ToWasmModuleObjectUnchecked(Handle<Object> that) {
   return handle(reinterpret_cast<WasmModuleObject*>(*that));
 }
-}
+
+// Each fuzzer process only runs single-threaded, so it's ok to just store the
+// current wire bytes in this static field.
+ModuleWireBytes wire_bytes = {nullptr, nullptr};
+
+}  // namespace
 
 void InstantiateCallback(const FunctionCallbackInfo<Value>& args) {
   DCHECK_GE(args.Length(), 1);
@@ -61,7 +67,7 @@ void InstantiateCallback(const FunctionCallbackInfo<Value>& args) {
 
   Handle<WasmModuleObject> module_obj =
       ToWasmModuleObjectUnchecked(Utils::OpenHandle(v8::Object::Cast(*module)));
-  InterpretAndExecuteModule(i_isolate, module_obj);
+  InterpretAndExecuteModule(i_isolate, module_obj, wire_bytes);
 }
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
@@ -92,9 +98,10 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
          Promise::Resolver::New(support->GetContext()));
   Local<Promise> promise = resolver->GetPromise();
 
+  // Assign to static variable.
+  wire_bytes = ModuleWireBytes(data, data + size);
   i_isolate->wasm_engine()->AsyncCompile(i_isolate, Utils::OpenHandle(*promise),
-                                         ModuleWireBytes(data, data + size),
-                                         false);
+                                         wire_bytes, false);
 
   ASSIGN(Function, instantiate_impl,
          Function::New(support->GetContext(), &InstantiateCallback,

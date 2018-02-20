@@ -40,15 +40,6 @@ int32_t CallWasmFunctionForTesting(Isolate* isolate,
                                    ErrorThrower* thrower, const char* name,
                                    int argc, Handle<Object> argv[]);
 
-// Interprets an exported wasm function by name. Returns false if it was not
-// possible to execute the function (e.g. because it does not exist), or if the
-// interpretation does not finish after kMaxNumSteps. Otherwise returns true.
-// The arguments array is extended with default values if necessary.
-bool InterpretWasmModuleForTesting(Isolate* isolate,
-                                   Handle<WasmInstanceObject> instance,
-                                   const char* name, size_t argc,
-                                   WasmValue* args);
-
 // Decode, verify, and run the function labeled "main" in the
 // given encoded module. The module should have no imports.
 int32_t CompileAndRunWasmModule(Isolate* isolate, const byte* module_start,
@@ -59,8 +50,12 @@ MaybeHandle<WasmInstanceObject> CompileAndInstantiateForTesting(
     Isolate* isolate, ErrorThrower* thrower, const ModuleWireBytes& bytes);
 
 // Interprets the given module, starting at the function specified by
-// {function_index}. The return type of the function has to be int32. The module
-// should not have any imports or exports
+// {function_index}. The module should not have any imports or exports.
+// Interprets an exported wasm function by name. Returns 0xDEADBEEF if the
+// function trapped, stack overflowed, or did not finish within a bounded number
+// of steps. In the latter case, also an error will be set on the thrower.
+// Returns the return value of the function casted to int32_t, or 0 if nothing
+// is returned.
 int32_t InterpretWasmModule(Isolate* isolate,
                             Handle<WasmInstanceObject> instance,
                             ErrorThrower* thrower, int32_t function_index,

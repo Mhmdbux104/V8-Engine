@@ -54,68 +54,6 @@ std::unique_ptr<WasmModule> DecodeWasmModuleForTesting(
   return std::move(decoding_result.val);
 }
 
-bool InterpretWasmModuleForTesting(Isolate* isolate,
-                                   Handle<WasmInstanceObject> instance,
-                                   const char* name, size_t argc,
-                                   WasmValue* args) {
-  MaybeHandle<WasmExportedFunction> maybe_function =
-      GetExportedFunction(isolate, instance, "main");
-  Handle<WasmExportedFunction> function;
-  if (!maybe_function.ToHandle(&function)) {
-    return false;
-  }
-  int function_index = function->function_index();
-  FunctionSig* signature = instance->module()->functions[function_index].sig;
-  size_t param_count = signature->parameter_count();
-  std::unique_ptr<WasmValue[]> arguments(new WasmValue[param_count]);
-
-  memcpy(arguments.get(), args, std::min(param_count, argc));
-
-  // Fill the parameters up with default values.
-  for (size_t i = argc; i < param_count; ++i) {
-    switch (signature->GetParam(i)) {
-      case MachineRepresentation::kWord32:
-        arguments[i] = WasmValue(int32_t{0});
-        break;
-      case MachineRepresentation::kWord64:
-        arguments[i] = WasmValue(int64_t{0});
-        break;
-      case MachineRepresentation::kFloat32:
-        arguments[i] = WasmValue(0.0f);
-        break;
-      case MachineRepresentation::kFloat64:
-        arguments[i] = WasmValue(0.0);
-        break;
-      default:
-        UNREACHABLE();
-    }
-  }
-
-  // Don't execute more than 16k steps.
-  constexpr int kMaxNumSteps = 16 * 1024;
-
-  Zone zone(isolate->allocator(), ZONE_NAME);
-
-  WasmInterpreter* interpreter = WasmDebugInfo::SetupForTesting(instance);
-  WasmInterpreter::HeapObjectsScope heap_objects_scope(interpreter, instance);
-  WasmInterpreter::Thread* thread = interpreter->GetThread(0);
-  thread->Reset();
-
-  // Start an activation so that we can deal with stack overflows. We do not
-  // finish the activation. An activation is just part of the state of the
-  // interpreter, and we do not reuse the interpreter anyways. In addition,
-  // finishing the activation is not correct in all cases, e.g. when the
-  // execution of the interpreter did not finish after kMaxNumSteps.
-  thread->StartActivation();
-  thread->InitFrame(&instance->module()->functions[function_index],
-                    arguments.get());
-  WasmInterpreter::State interpreter_result = thread->Run(kMaxNumSteps);
-
-  isolate->clear_pending_exception();
-
-  return interpreter_result != WasmInterpreter::PAUSED;
-}
-
 int32_t RunWasmModuleForTesting(Isolate* isolate,
                                 Handle<WasmInstanceObject> instance, int argc,
                                 Handle<Object> argv[]) {
@@ -158,6 +96,7 @@ int32_t CompileAndRunAsmWasmModule(Isolate* isolate, const byte* module_start,
   return RunWasmModuleForTesting(isolate, instance.ToHandleChecked(), 0,
                                  nullptr);
 }
+
 int32_t InterpretWasmModule(Isolate* isolate,
                             Handle<WasmInstanceObject> instance,
                             ErrorThrower* thrower, int32_t function_index,
@@ -179,7 +118,8 @@ int32_t InterpretWasmModule(Isolate* isolate,
   // finishing the activation is not correct in all cases, e.g. when the
   // execution of the interpreter did not finish after kMaxNumSteps.
   thread->StartActivation();
-  thread->InitFrame(&(instance->module()->functions[function_index]), args);
+  WasmFunction* func = &instance->module()->functions[function_index];
+  thread->InitFrame(func, args);
   WasmInterpreter::State interpreter_result = thread->Run(kMaxNumSteps);
 
   bool stack_overflow = isolate->has_pending_exception();
@@ -190,12 +130,27 @@ int32_t InterpretWasmModule(Isolate* isolate,
 
   if (thread->state() == WasmInterpreter::TRAPPED) return 0xDEADBEEF;
 
-  if (interpreter_result == WasmInterpreter::FINISHED)
-    return thread->GetReturnValue().to<int32_t>();
+  if (interpreter_result != WasmInterpreter::FINISHED) {
+    thrower->RangeError(
+        "Interpreter did not finish execution within its step bound");
+    return 0xDEADBEEF;
+  }
 
-  thrower->RangeError(
-      "Interpreter did not finish execution within its step bound");
-  return -1;
+  if (func->sig->return_count() == 0) return 0;
+
+  WasmValue ret = thread->GetReturnValue();
+  switch (ret.type()) {
+    case kWasmI32:
+      return ret.to<int32_t>();
+    case kWasmI64:
+      return static_cast<int32_t>(ret.to<int64_t>());
+    case kWasmF32:
+      return ret.to<float>();
+    case kWasmF64:
+      return ret.to<double>();
+    default:
+      UNIMPLEMENTED();
+  }
 }
 
 MaybeHandle<WasmExportedFunction> GetExportedFunction(
@@ -245,9 +200,8 @@ int32_t CallWasmFunctionForTesting(Isolate* isolate,
   if (result->IsHeapNumber()) {
     return static_cast<int32_t>(HeapNumber::cast(*result)->value());
   }
-  thrower->RuntimeError(
-      "Calling exported wasm function failed: Return value should be number");
-  return -1;
+  // Return value is not a number; return 0.
+  return 0;
 }
 
 void SetupIsolateForWasmModule(Isolate* isolate) {
