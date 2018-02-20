@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b89581b3_aab5c47e",
+        "filename": "src/compiler/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-20T07:22:55Z",
+      "side": 1,
+      "message": "The first one is to distinguish between architecture bittage, and the second for the shared integer typed array that these atomic operations will operate on. The 32-bit atomic operations are common on all architectures, but the 64-bit ones are restricted to X64/Arm64/Mips64 because they can\u0027t be lowered to 32-bit in a way that doesn\u0027t break its atomicity. More context in next comment.\n\n+cc binji@. aseemgarg@, as they implemented the instructions above, in case I\u0027m missing something.",
+      "parentUuid": "13b9f995_6e763589",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8068df00_7026716b",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-19T12:43:29Z",
       "side": 1,
       "message": "I do not understand why it is necessary to highlight the 32-bitness here, the operation already has a representation in it, no?\n\nAs far as I understand, AtomicLoad(MachineType::Int8()) will lower to a byte load, so marking it Int32 seems confusing.\n\n(Also note, that if the sign does not matter, we would prefix the operation with Word32 rather than Int32.)",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 33
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcfe1af5_ede67bf9",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-20T07:22:55Z",
+      "side": 1,
+      "message": "I need to highlight the 32-bitness here, because as in the initial background comment, I\u0027m trying to add 64-bit versions of the same operations for WASM (https://chromium-review.googlesource.com/c/v8/v8/+/923718). For some of these the 32/64-bit versions will have the same codegen (All Word32 versions like kAtomicCompareExchangeWord32 etc.), because these operations implicitly zero extent to 64-bit, but for other binops, exchange operations require separate movq/movzx instructions for the 64-bit versions. I\u0027d like to do this in a way that is consistent so that I can reduce some of the code duplication. \n\nThe sign matters based on the parameter being passed in, so I\u0027m not sure whether the convention is to use Word32/Int32 here.",
+      "parentUuid": "8068df00_7026716b",
       "range": {
         "startLine": 619,
         "startChar": 0,
