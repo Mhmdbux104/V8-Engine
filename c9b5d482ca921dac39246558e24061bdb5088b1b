@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a965422_758c42eb",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-20T21:17:10Z",
+      "side": 1,
+      "message": "I haven\u0027t tried to build a repro, but I would guess that with carefully crafted code, not having this \"break;\" here could cause observably wrong code to be generated. Good catch!",
+      "range": {
+        "startLine": 1169,
+        "startChar": 8,
+        "endLine": 1169,
+        "endChar": 14
+      },
+      "revId": "c9b5d482ca921dac39246558e24061bdb5088b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
