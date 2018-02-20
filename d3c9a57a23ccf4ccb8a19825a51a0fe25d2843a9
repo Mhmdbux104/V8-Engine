@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c65b0d61_a8e7bf60",
+        "filename": "src/arm64/disasm-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-02-20T16:30:48Z",
+      "side": 1,
+      "message": "This block was added in https://codereview.chromium.org/2622643005/diff/80001/src/arm64/disasm-arm64.cc -- looks like the prefix \"IVI\" is only supposed to be followed by \"nsIndex1\" and \"nsIndex2\" and so it\u0027s fully covered by the if above and this should be a no-op in practice.",
+      "revId": "d3c9a57a23ccf4ccb8a19825a51a0fe25d2843a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
