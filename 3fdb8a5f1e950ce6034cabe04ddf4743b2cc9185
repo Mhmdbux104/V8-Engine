@@ -110,6 +110,24 @@
     },
     {
       "key": {
+        "uuid": "af8d28e5_883b492a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdc7ffc2_26209e0b",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a3735c5_68c419a7",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -121,6 +139,24 @@
       "writtenOn": "2018-02-20T10:38:40Z",
       "side": 1,
       "message": "Does this happen in the wild? As far as I understand at this point |feedback| is either megamorphic or uninitialized.",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84ec8be_735aeb5c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "It could be monomorphic for a different map.",
+      "parentUuid": "9a3735c5_68c419a7",
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +180,24 @@
     },
     {
       "key": {
+        "uuid": "63234210_590c1f39",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d8ca053_158d578d",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d146090a_96f47f6e",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -155,6 +209,24 @@
       "writtenOn": "2018-02-20T10:38:40Z",
       "side": 1,
       "message": "// TODO(neis): introduce Runtime::kStoreElementInArrayLiteralIC_Miss.",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16fda46f_0925e068",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "I can do that but the existing fast element handlers that I\u0027m using will still call KeyedStoreIC_Miss.",
+      "parentUuid": "d146090a_96f47f6e",
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -178,6 +250,24 @@
     },
     {
       "key": {
+        "uuid": "c4c75bef_c97adeee",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71fc9b47_efe67f45",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9b4b09e_32ca23a9",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
@@ -198,6 +288,30 @@
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c0882a_17561f89",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9b4b09e_32ca23a9",
+      "range": {
+        "startLine": 2076,
+        "startChar": 5,
+        "endLine": 2076,
+        "endChar": 17
+      },
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +349,24 @@
     },
     {
       "key": {
+        "uuid": "3a95c259_a8cd5bb4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "It applies to both branches. I can move it into each.",
+      "parentUuid": "44b3feb1_2360c645",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0754dfaf_895a3a18",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -246,6 +378,24 @@
       "writtenOn": "2018-02-20T11:13:53Z",
       "side": 1,
       "message": "Can we also have a test for this?",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceffabe0_67572d98",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-20T12:02:23Z",
+      "side": 1,
+      "message": "For the module 2^32? Unfortunately we would run out of memory before getting there.",
+      "parentUuid": "0754dfaf_895a3a18",
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
