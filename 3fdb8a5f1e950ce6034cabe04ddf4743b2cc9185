@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3c44489_9f805615",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-20T05:02:32Z",
+      "side": 1,
+      "message": "Nit: Can you group them right after the GetValueInput calls above?",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7db2d0a8_94b1174e",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-20T05:02:32Z",
+      "side": 1,
+      "message": "Nit: DCHECK_EQ(ELEMENT, nexus.GetKeyType())",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557e4c19_a4895748",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2439,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-20T05:02:32Z",
+      "side": 1,
+      "message": "Nit: DCHECK(access_mode \u003d\u003d AccessMode::kStore ||\n            access_mode \u003d\u003d AccessMode::kStoreInLiteral);",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce523d5_99d59438",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-20T05:02:32Z",
+      "side": 1,
+      "message": "Nit:\n\n```\nDCHECK(op-\u003eopcode() \u003d\u003d IrOpcode::kJSStoreInArrayLiteral ||\n       op-\u003eopcode() \u003d\u003d IrOpcode::kJSStoreProperty);\n```",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
