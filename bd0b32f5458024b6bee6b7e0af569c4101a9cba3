@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "576e76b0_108ab095",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-20T14:39:53Z",
+      "side": 0,
+      "message": "Is this check included implicitly somewhere else now? If not, could you include it to maintain the same behavior? Jakob Kummerow is landing bigint typed arrays now so we should try and maintain these pieces as we go.",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 67
+      },
+      "revId": "bd0b32f5458024b6bee6b7e0af569c4101a9cba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
