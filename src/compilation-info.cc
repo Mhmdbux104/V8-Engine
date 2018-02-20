@@ -39,6 +39,7 @@ CompilationInfo::CompilationInfo(Zone* zone, Isolate* isolate,
     : CompilationInfo({}, AbstractCode::OPTIMIZED_FUNCTION, zone) {
   shared_info_ = shared;
   closure_ = closure;
+  native_context_ = handle(closure->native_context(), isolate);
   optimization_id_ = isolate->NextOptimizationId();
   dependencies_.reset(new CompilationDependencies(isolate, zone));
 
@@ -122,6 +123,9 @@ void CompilationInfo::ReopenHandlesInNewHandleScope() {
   if (!closure_.is_null()) {
     closure_ = Handle<JSFunction>(*closure_);
   }
+  if (!native_context_.is_null()) {
+    native_context_ = Handle<Context>(*native_context_);
+  }
 }
 
 bool CompilationInfo::has_simple_parameters() {
@@ -180,14 +184,6 @@ bool CompilationInfo::has_context() const { return !closure().is_null(); }
 
 Context* CompilationInfo::context() const {
   return has_context() ? closure()->context() : nullptr;
-}
-
-bool CompilationInfo::has_native_context() const {
-  return !closure().is_null() && (closure()->native_context() != nullptr);
-}
-
-Context* CompilationInfo::native_context() const {
-  return has_native_context() ? closure()->native_context() : nullptr;
 }
 
 bool CompilationInfo::has_global_object() const { return has_native_context(); }

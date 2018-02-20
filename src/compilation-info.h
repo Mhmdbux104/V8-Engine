@@ -200,8 +200,11 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   bool has_context() const;
   Context* context() const;
 
-  bool has_native_context() const;
-  Context* native_context() const;
+  bool has_native_context() const { return !native_context_.is_null(); }
+  Handle<Context> native_context() const {
+    DCHECK(has_native_context());
+    return native_context_;
+  }
 
   bool has_global_object() const;
   JSGlobalObject* global_object() const;
@@ -320,6 +323,7 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   Handle<SharedFunctionInfo> shared_info_;
 
   Handle<JSFunction> closure_;
+  Handle<Context> native_context_;
 
   // The compiled code.
   Handle<Code> code_;

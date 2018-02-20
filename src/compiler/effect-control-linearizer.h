@@ -32,7 +32,8 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
  public:
   enum MaskArrayIndexEnable { kDoNotMaskArrayIndex, kMaskArrayIndex };
 
-  EffectControlLinearizer(JSGraph* graph, Schedule* schedule, Zone* temp_zone,
+  EffectControlLinearizer(JSGraph* graph, Schedule* schedule,
+                          Handle<Context> native_context, Zone* temp_zone,
                           SourcePositionTable* source_positions,
                           MaskArrayIndexEnable mask_array_index);
 
@@ -57,6 +58,7 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   Node* LowerChangeTaggedToTaggedSigned(Node* node);
   Node* LowerCheckBounds(Node* node, Node* frame_state);
   Node* LowerMaskIndexWithBound(Node* node);
+  Node* LowerCheckClosure(Node* node, Node* frame_state);
   Node* LowerCheckInternalizedString(Node* node, Node* frame_state);
   void LowerCheckMaps(Node* node, Node* frame_state);
   Node* LowerCompareMaps(Node* node);
@@ -194,6 +196,7 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   JSGraph* jsgraph() const { return js_graph_; }
   Graph* graph() const;
   Schedule* schedule() const { return schedule_; }
+  Handle<Context> native_context() const { return native_context_; }
   Zone* temp_zone() const { return temp_zone_; }
   CommonOperatorBuilder* common() const;
   SimplifiedOperatorBuilder* simplified() const;
@@ -203,6 +206,7 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
 
   JSGraph* js_graph_;
   Schedule* schedule_;
+  Handle<Context> const native_context_;
   Zone* temp_zone_;
   MaskArrayIndexEnable mask_array_index_;
   RegionObservability region_observability_ = RegionObservability::kObservable;

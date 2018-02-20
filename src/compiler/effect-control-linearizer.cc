@@ -20,11 +20,12 @@ namespace internal {
 namespace compiler {
 
 EffectControlLinearizer::EffectControlLinearizer(
-    JSGraph* js_graph, Schedule* schedule, Zone* temp_zone,
-    SourcePositionTable* source_positions,
+    JSGraph* js_graph, Schedule* schedule, Handle<Context> native_context,
+    Zone* temp_zone, SourcePositionTable* source_positions,
     MaskArrayIndexEnable mask_array_index)
     : js_graph_(js_graph),
       schedule_(schedule),
+      native_context_(native_context),
       temp_zone_(temp_zone),
       mask_array_index_(mask_array_index),
       source_positions_(source_positions),
@@ -663,6 +664,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kMaskIndexWithBound:
       result = LowerMaskIndexWithBound(node);
+      break;
+    case IrOpcode::kCheckClosure:
+      result = LowerCheckClosure(node, frame_state);
       break;
     case IrOpcode::kCheckMaps:
       LowerCheckMaps(node, frame_state);
@@ -1319,6 +1323,31 @@ Node* EffectControlLinearizer::LowerMaskIndexWithBound(Node* node) {
     index = __ Word32And(index, mask);
   }
   return index;
+}
+
+Node* EffectControlLinearizer::LowerCheckClosure(Node* node,
+                                                 Node* frame_state) {
+  CheckClosureParameters const& p = CheckClosureParametersOf(node->op());
+  Node* value = node->InputAt(0);
+
+  // Check that {value} is actually a JSFunction.
+  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* value_instance_type =
+      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+  Node* check_instance_type =
+      __ Word32Equal(value_instance_type, __ Int32Constant(JS_FUNCTION_TYPE));
+  __ DeoptimizeIfNot(DeoptimizeReason::kWrongCallTarget, VectorSlotPair(),
+                     check_instance_type, frame_state);
+
+  // Check that the {value}s feedback vector cell matches the one
+  // we recorded before.
+  Node* value_cell =
+      __ LoadField(AccessBuilder::ForJSFunctionFeedbackVector(), value);
+  Node* check_cell =
+      __ WordEqual(value_cell, __ HeapConstant(p.feedback_vector_cell()));
+  __ DeoptimizeIfNot(DeoptimizeReason::kWrongCallTarget, VectorSlotPair(),
+                     check_cell, frame_state);
+  return value;
 }
 
 void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {

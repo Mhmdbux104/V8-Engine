@@ -82,7 +82,7 @@ TEST_F(EffectControlLinearizerTest, SimpleLoad) {
 
   // Run the state effect introducer.
   EffectControlLinearizer introducer(
-      jsgraph(), &schedule, zone(), source_positions(),
+      jsgraph(), &schedule, native_context(), zone(), source_positions(),
       EffectControlLinearizer::kDoNotMaskArrayIndex);
   introducer.Run();
 
@@ -145,7 +145,7 @@ TEST_F(EffectControlLinearizerTest, DiamondLoad) {
 
   // Run the state effect introducer.
   EffectControlLinearizer introducer(
-      jsgraph(), &schedule, zone(), source_positions(),
+      jsgraph(), &schedule, native_context(), zone(), source_positions(),
       EffectControlLinearizer::kDoNotMaskArrayIndex);
   introducer.Run();
 
@@ -213,7 +213,7 @@ TEST_F(EffectControlLinearizerTest, LoopLoad) {
 
   // Run the state effect introducer.
   EffectControlLinearizer introducer(
-      jsgraph(), &schedule, zone(), source_positions(),
+      jsgraph(), &schedule, native_context(), zone(), source_positions(),
       EffectControlLinearizer::kDoNotMaskArrayIndex);
   introducer.Run();
 
@@ -277,7 +277,7 @@ TEST_F(EffectControlLinearizerTest, CloneBranch) {
   schedule.AddNode(mblock, graph()->end());
 
   EffectControlLinearizer introducer(
-      jsgraph(), &schedule, zone(), source_positions(),
+      jsgraph(), &schedule, native_context(), zone(), source_positions(),
       EffectControlLinearizer::kDoNotMaskArrayIndex);
   introducer.Run();
 

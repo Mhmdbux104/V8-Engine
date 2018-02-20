@@ -217,9 +217,7 @@ class PipelineData {
   CommonOperatorBuilder* common() const { return common_; }
   JSOperatorBuilder* javascript() const { return javascript_; }
   JSGraph* jsgraph() const { return jsgraph_; }
-  Handle<Context> native_context() const {
-    return handle(info()->native_context(), isolate());
-  }
+  Handle<Context> native_context() const { return info()->native_context(); }
   Handle<JSGlobalObject> global_object() const {
     return handle(info()->global_object(), isolate());
   }
@@ -1385,9 +1383,9 @@ struct EffectControlLinearizationPhase {
           data->info()->has_untrusted_code_mitigations()
               ? EffectControlLinearizer::kMaskArrayIndex
               : EffectControlLinearizer::kDoNotMaskArrayIndex;
-      EffectControlLinearizer linearizer(data->jsgraph(), schedule, temp_zone,
-                                         data->source_positions(),
-                                         mask_array_index);
+      EffectControlLinearizer linearizer(
+          data->jsgraph(), schedule, data->native_context(), temp_zone,
+          data->source_positions(), mask_array_index);
       linearizer.Run();
     }
     {
