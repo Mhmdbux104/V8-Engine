@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87c1e5ed_ed18d131",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-20T15:20:55Z",
+      "side": 1,
+      "message": "Perhaps ReadUnalignedUInt32 would be more expressive here?",
+      "revId": "848f89318be2ecb389c82de79bc0a577643ad6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
