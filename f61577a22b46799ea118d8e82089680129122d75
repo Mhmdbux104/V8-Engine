@@ -45,6 +45,30 @@
       "revId": "f61577a22b46799ea118d8e82089680129122d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca4deeaf_bc86bd16",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T20:30:48Z",
+      "side": 1,
+      "message": "Since the PauseScope ends at the end of Scavenge task would get rescheduled right away which would be valid. Furthermore, I observed that the task get scheduled after performing several scavenges (which already triggered multiple scopes). See the bug for details.",
+      "parentUuid": "3fa4d38f_64f4a2b6",
+      "range": {
+        "startLine": 621,
+        "startChar": 2,
+        "endLine": 621,
+        "endChar": 69
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
