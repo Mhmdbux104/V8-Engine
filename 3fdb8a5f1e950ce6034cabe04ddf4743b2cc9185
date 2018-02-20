@@ -163,6 +163,24 @@
     },
     {
       "key": {
+        "uuid": "a215e4cc_0c3b6054",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T12:13:54Z",
+      "side": 1,
+      "message": "Ah, indeed.",
+      "parentUuid": "f84ec8be_735aeb5c",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d8ca053_158d578d",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -192,6 +210,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "7d8ca053_158d578d",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "603f02f5_bbc680a0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T12:13:54Z",
+      "side": 1,
+      "message": "And if you do that and revert the changes in Runtime::kKeyedStoreIC_Slow please don\u0027t forget to override slow_stub() in StoreArrayElementIC with UNREACHABLE implementation to ensure that we will never call Runtime::kKeyedStoreIC_Slow from StoreArrayElementIC.",
+      "parentUuid": "63234210_590c1f39",
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -230,6 +266,24 @@
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fae37ec_5b106a6d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-20T12:13:54Z",
+      "side": 1,
+      "message": "That\u0027s ok, since we share the elements store stubs between KeyedStoreIC and the new IC, but here we already know what kind of IC we are dealing with...",
+      "parentUuid": "16fda46f_0925e068",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
