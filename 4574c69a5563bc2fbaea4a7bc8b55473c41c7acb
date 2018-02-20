@@ -399,6 +399,29 @@
     },
     {
       "key": {
+        "uuid": "d9c2dc15_d23ffc34",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3803,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "We can simplify the function by checking for heap object first:\n\nMaybeObject** slot \u003d reinterpret_cast\u003cMaybeObject**\u003e(slot_address);\n\nif (!(*slot)-\u003eIsStrongOrWeakHeapObject(\u0026heap_object, was_weak)) return REMOVE_SLOT;\n\nif (heap_-\u003eInFromSpace(heap_object)) {\n  ...   \n} else if (heap_-\u003eInToSpace(heap_object)) {\n  ...\n}\n\nIs this the only place that uses maybe-versions of In{From,To}Space?",
+      "range": {
+        "startLine": 3803,
+        "startChar": 28,
+        "endLine": 3803,
+        "endChar": 54
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8ef692c_5d10efa6",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -422,6 +445,75 @@
     },
     {
       "key": {
+        "uuid": "f10d93ca_9ce7594a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3870,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "Looks like UpdateWeakSlot can handle both cases, so this check is redundant.",
+      "range": {
+        "startLine": 3870,
+        "startChar": 21,
+        "endLine": 3870,
+        "endChar": 35
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1ce6af_e2499b2f",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "The non-atomic load here doesn\u0027t match with the atomic store below.\n\nEither both of them should be atomic or both should be non-atomic.\n\nI discussed this with Michael offline. We think it should be safe to do non-atomic store here.\n\nCould you please change the store to be non-atomic? That way you can use HeapObjectReference::Update.\n\nIt might be worthwhile to land the store change in a separate CL.",
+      "range": {
+        "startLine": 240,
+        "startChar": 9,
+        "endLine": 240,
+        "endChar": 11
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8255cbf_126fd381",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "This for loop could just be\nfor (Object** slot \u003d start; slot \u003c end; slot++) {\n}",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3225eba_5ec69ddb",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 50
@@ -438,6 +530,52 @@
         "startChar": 18,
         "endLine": 40,
         "endChar": 28
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb46e1ca_0facd1de",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "This for loop could just be\nfor (MaybeObject** slot \u003d start; slot \u003c end; slot++) {\n}",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcc3a37_d3791ced",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "Should this be\nCHECK(p-\u003eIsSmi() || p-\u003eIsClearedWeakHeapObject()) ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 3
       },
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -479,6 +617,98 @@
       "writtenOn": "2018-02-20T09:18:59Z",
       "side": 1,
       "message": "nit: ClearedValue() maybe? (Had to look up what it was doing.)",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a8514f_bb6938ae",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "Looks like at this point we lose information about weakness of the reference.\n\nThe deserializer will create a strong reference.",
+      "range": {
+        "startLine": 707,
+        "startChar": 61,
+        "endLine": 707,
+        "endChar": 77
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f75806_36374519",
+        "filename": "test/cctest/heap/test-weak-references.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "Could you please also test that the write barrier treats a weak reference as strong?\n\n{\n  handle scope;\n  set up feedback vector with weak_reference1;\n  start incremental marking;\n  update feedback vector with weak_reference2;\n}\ncollect all garbage\nassert that reference in feedback vector is not cleared.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adecb99d_4d0c926d",
+        "filename": "test/cctest/heap/test-weak-references.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "Nit: Scavenger",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 12
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c6297b_d6923976",
+        "filename": "test/cctest/heap/test-weak-references.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-20T10:11:47Z",
+      "side": 1,
+      "message": "Let\u0027s also assert\nCHECK(fv-\u003eoptimized_code_weak_or_smi()-\u003eIsWeakHeapObject(\u0026heap_object));",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 10
+      },
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
