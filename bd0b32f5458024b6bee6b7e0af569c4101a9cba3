@@ -22,6 +22,30 @@
       "revId": "bd0b32f5458024b6bee6b7e0af569c4101a9cba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8bfcde_3eaced78",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2018-02-20T15:16:31Z",
+      "side": 0,
+      "message": "Oh I miseed this throw. added this exception to builtins-typedarray-gen.cc",
+      "parentUuid": "576e76b0_108ab095",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 67
+      },
+      "revId": "bd0b32f5458024b6bee6b7e0af569c4101a9cba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
