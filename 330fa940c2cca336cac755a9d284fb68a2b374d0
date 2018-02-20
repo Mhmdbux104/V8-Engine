@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a5e73b_e3283d3d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 0,
+      "message": "Since you are already here, can you delete comment 3)?",
+      "range": {
+        "startLine": 561,
+        "startChar": 8,
+        "endLine": 561,
+        "endChar": 14
+      },
+      "revId": "330fa940c2cca336cac755a9d284fb68a2b374d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

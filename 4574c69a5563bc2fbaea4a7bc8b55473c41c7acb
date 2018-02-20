@@ -76,6 +76,24 @@
     },
     {
       "key": {
+        "uuid": "506c92e8_ba6f9c07",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d652efac_ed18c974",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28aca1b0_3ff1c175",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 50
@@ -110,6 +128,29 @@
     },
     {
       "key": {
+        "uuid": "d53001ad_e0175a0f",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 1,
+      "message": "[optimized_code_weak_or_smi]",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4163af_0e72187e",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 50
@@ -126,6 +167,29 @@
         "startChar": 8,
         "endLine": 130,
         "endChar": 31
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9b4344_060ef6de",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 1,
+      "message": "This method is getting pretty long, can we factor this snippet out into a separate function?",
+      "range": {
+        "startLine": 644,
+        "startChar": 2,
+        "endLine": 644,
+        "endChar": 15
       },
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -202,6 +266,52 @@
     },
     {
       "key": {
+        "uuid": "74ee0fa8_8294eb3e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 1,
+      "message": "Can you add a TODO here: we may want to do weak handling for minor-mcs.",
+      "range": {
+        "startLine": 1849,
+        "startChar": 34,
+        "endLine": 1849,
+        "endChar": 40
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a2ab5d_69791346",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 1,
+      "message": "Let\u0027s add a tracing scope here:\nTRACE_GC(heap-\u003etracer(), GCTracer::Scope::MC_CLEAR_WEAK_REFERENCES);",
+      "range": {
+        "startLine": 2911,
+        "startChar": 53,
+        "endLine": 2911,
+        "endChar": 0
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c5efbd4_89dc4e6f",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -264,6 +374,29 @@
         "startChar": 70,
         "endLine": 3808,
         "endChar": 78
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3225eba_5ec69ddb",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-02-20T07:49:09Z",
+      "side": 1,
+      "message": "Please add a TODO here. We should handle weakness in the young generation.",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 28
       },
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
