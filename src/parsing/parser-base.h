@@ -3211,10 +3211,16 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
     ExpressionT expression = ParseUnaryExpression(CHECK_OK);
     ValidateExpression(CHECK_OK);
 
-    if (op == Token::DELETE && is_strict(language_mode())) {
-      if (impl()->IsIdentifier(expression)) {
+    if (op == Token::DELETE) {
+      if (impl()->IsIdentifier(expression) && is_strict(language_mode())) {
         // "delete identifier" is a syntax error in strict mode.
         ReportMessage(MessageTemplate::kStrictDelete);
+        *ok = false;
+        return impl()->NullExpression();
+      }
+
+      if (impl()->IsPropertyWithPrivateFieldKey(expression)) {
+        ReportMessage(MessageTemplate::kDeletePrivateField);
         *ok = false;
         return impl()->NullExpression();
       }
@@ -3729,11 +3735,13 @@ ParserBase<Impl>::ParseMemberExpressionContinuation(ExpressionT expression,
               impl()->ExpressionFromIdentifier(name, pos, InferName::kNo);
           key_proxy->set_is_private_field();
           key = key_proxy;
+          expression =
+              factory()->NewPropertyWithPrivateFieldKey(expression, key, pos);
         } else {
           name = ParseIdentifierName(CHECK_OK);
           key = factory()->NewStringLiteral(name, pos);
+          expression = factory()->NewProperty(expression, key, pos);
         }
-        expression = factory()->NewProperty(expression, key, pos);
         impl()->PushLiteralName(name);
         break;
       }

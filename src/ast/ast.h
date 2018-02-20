@@ -2992,6 +2992,11 @@ class AstNodeFactory final BASE_EMBEDDED {
     return new (zone_) Property(obj, key, pos);
   }
 
+  Property* NewPropertyWithPrivateFieldKey(Expression* obj, Expression* key,
+                                           int pos) {
+    return new (zone_) Property(obj, key, pos);
+  }
+
   ResolvedProperty* NewResolvedProperty(VariableProxy* obj,
                                         VariableProxy* property,
                                         int pos = kNoSourcePosition) {
