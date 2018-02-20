@@ -229,6 +229,11 @@ TEST(GenerateTestFunctionData) {
 #define ASM_TEXT_SECTION ".text\n"
 #define ASM_MANGLE_LABEL "_"
 #define ASM_GLOBAL(NAME) ".globl " ASM_MANGLE_LABEL NAME "\n"
+#elif defined(V8_OS_AIX)
+#define ASM_RODATA_SECTION ".byte\n"
+#define ASM_TEXT_SECTION ".byte\n"
+#define ASM_MANGLE_LABEL ""
+#define ASM_GLOBAL(NAME) ".globl " ASM_MANGLE_LABEL NAME "\n"
 #elif defined(V8_OS_WIN)
 #define ASM_RODATA_SECTION ".section .rodata\n"
 #define ASM_TEXT_SECTION ".section .text\n"
@@ -245,6 +250,8 @@ TEST(GenerateTestFunctionData) {
 #define ASM_GLOBAL(NAME) ".global " ASM_MANGLE_LABEL NAME "\n"
 #endif
 
+
+#if !defined V8_OS_AIX
 // clang-format off
 #define EMBED_IN_RODATA_HEADER(LABEL)    \
   __asm__(ASM_RODATA_SECTION             \
@@ -257,6 +264,22 @@ TEST(GenerateTestFunctionData) {
             ASM_GLOBAL(#LABEL)             \
             ".balign 16\n"                 \
             ASM_MANGLE_LABEL #LABEL ":\n");
+#else
+
+// clang-format off
+#define EMBED_IN_RODATA_HEADER(LABEL)    \
+  __asm__(ASM_RODATA_SECTION             \
+          ASM_GLOBAL(#LABEL)             \
+          ".align 12\n"                  \
+          ASM_MANGLE_LABEL #LABEL ":\n");
+
+#define EMBED_IN_TEXT_HEADER(LABEL)        \
+    __asm__(ASM_TEXT_SECTION               \
+            ASM_GLOBAL(#LABEL)             \
+            ".align 12\n"                  \
+            ASM_MANGLE_LABEL #LABEL ":\n");
+#endif
+
 
 EMBED_IN_RODATA_HEADER(test_string0_bytes)
 __asm__(".byte 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37\n"
