@@ -198,6 +198,57 @@
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec06f0a_dd27a8a1",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-02-20T11:13:53Z",
+      "side": 1,
+      "message": "Store the value in array literal specified in register |array|",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b3feb1_2360c645",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-02-20T11:13:53Z",
+      "side": 1,
+      "message": "Is this still valid? or is it for ++index. If it is for ++index please move it to the else statement.",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0754dfaf_895a3a18",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-02-20T11:13:53Z",
+      "side": 1,
+      "message": "Can we also have a test for this?",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
