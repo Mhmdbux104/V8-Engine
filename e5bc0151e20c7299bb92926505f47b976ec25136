@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98f0de68_36dc2dbb",
+        "filename": "test/mjsunit/wasm/indirect-tables.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-20T20:17:42Z",
+      "side": 1,
+      "message": "nit: I like the \"print(arguments.callee.name);\" trick, because it makes copying much easier :)",
+      "revId": "e5bc0151e20c7299bb92926505f47b976ec25136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
