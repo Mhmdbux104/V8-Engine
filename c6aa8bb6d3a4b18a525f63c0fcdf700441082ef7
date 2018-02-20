@@ -22,6 +22,30 @@
       "revId": "c6aa8bb6d3a4b18a525f63c0fcdf700441082ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d07eb8_739a3359",
+        "filename": "tools/foozzie/v8_foozzie_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T23:45:21Z",
+      "side": 1,
+      "message": "well, if you execute this with vpython (by default, python on swarmbots today is already vpython in disguise) instead of user system environment, you can easily add mock library.",
+      "parentUuid": "810854e8_eea0abae",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "c6aa8bb6d3a4b18a525f63c0fcdf700441082ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
