@@ -8,11 +8,30 @@ import sys
 import unittest
 
 import v8_foozzie
+import v8_fuzz_config
 import v8_suppressions
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FOOZZIE = os.path.join(BASE_DIR, 'v8_foozzie.py')
 TEST_DATA = os.path.join(BASE_DIR, 'testdata')
+
+
+class ConfigTest(unittest.TestCase):
+  def testExperiments(self):
+    EXPERIMENTS = v8_fuzz_config.FOOZZIE_EXPERIMENTS
+    CONFIGS = v8_foozzie.CONFIGS
+    assert sum(x[0] for x in EXPERIMENTS) == 100
+    assert all(map(lambda x: x[1] in CONFIGS, EXPERIMENTS))
+    assert all(map(lambda x: x[2] in CONFIGS, EXPERIMENTS))
+    assert all(map(lambda x: x[3].endswith('d8'), EXPERIMENTS))
+
+
+  def testConfig(self):
+    class Rng(object):
+      def random(self):
+        return 0.5
+    self.assertEqual('', v8_fuzz_config.Config('foo', Rng()).choose_foozzie_config())
+
 
 class UnitTest(unittest.TestCase):
   def testDiff(self):
