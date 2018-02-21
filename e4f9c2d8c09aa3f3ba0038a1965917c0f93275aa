@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c432b39c_dea1e832",
+        "filename": "src/compiler/ppc/code-generator-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-02-21T13:28:14Z",
+      "side": 1,
+      "message": "This defeats the purpose. For this Spectre mitigation to be effectful, it has to zero-out a poisoning register in the case the preceding conditional branch was misspeculated. On Arm and x86, we use conditional moves/ conditional xor for this, relying on these operations being executed without speculation.\nAn alternative is to use arithmetic and bitwise operations to achieve the same effect.\nA conditional branch however always defeats the purpose as it is subject to speculation.",
+      "range": {
+        "startLine": 1992,
+        "startChar": 0,
+        "endLine": 1995,
+        "endChar": 17
+      },
+      "revId": "e4f9c2d8c09aa3f3ba0038a1965917c0f93275aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
