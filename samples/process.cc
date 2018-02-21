@@ -656,6 +656,7 @@ MaybeLocal<String> ReadFile(Isolate* isolate, const string& name) {
     i += fread(&chars[i], 1, size - i, file);
     if (ferror(file)) {
       fclose(file);
+      delete[] chars;
       return MaybeLocal<String>();
     }
   }
