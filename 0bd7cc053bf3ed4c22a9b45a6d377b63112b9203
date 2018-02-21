@@ -164,6 +164,30 @@
       "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c236c87_55c8574e",
+        "filename": "src/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2018-02-21T13:11:42Z",
+      "side": 1,
+      "message": "\u003e Well, int64_t sizes don\u0027t make much sense on ia32, so I would say that the types should just match for the use case here.\n\nOkay, done.  I extracted out the uint/size_t parsing and fixed a bug in the process (failing to check for overflow.)",
+      "parentUuid": "83c2990f_d273650a",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
