@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "665f2d18_7dd6962f",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-21T13:50:51Z",
+      "side": 1,
+      "message": "This should be a static_cast now.",
+      "range": {
+        "startLine": 2179,
+        "startChar": 22,
+        "endLine": 2179,
+        "endChar": 30
+      },
+      "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2c48d3_0a3fbfb3",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2190,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-21T13:50:51Z",
+      "side": 1,
+      "message": "Just declare lo and hi when you assign to them in the next two lines.",
+      "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4d4bf7_316a388e",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-21T13:50:51Z",
+      "side": 1,
+      "message": "Again: static_cast",
+      "range": {
+        "startLine": 2710,
+        "startChar": 22,
+        "endLine": 2710,
+        "endChar": 39
+      },
+      "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
