@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5755c26d_960df116",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-21T10:07:15Z",
+      "side": 1,
+      "message": "Ah ah! Thanks! That does fix it. But was it really guaranteed to be empty at this point? Couldn\u0027t the main thread add to it racily with this task noticing it was empty and exiting the loop?\n\nI had thought of this but had assumed \"shared_\" was always potentially non-empty per the racy behavior of all threads using it (or it is it not \"shared\" in that sense?)",
+      "parentUuid": "3206c505_0bb2a52a",
+      "range": {
+        "startLine": 481,
+        "startChar": 4,
+        "endLine": 481,
+        "endChar": 37
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd71e42_4924b111",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 3
