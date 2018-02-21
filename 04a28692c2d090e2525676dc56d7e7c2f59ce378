@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "362c137e_c91c76ba",
+        "filename": "src/objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T10:48:45Z",
+      "side": 1,
+      "message": "Can the premise here be generalized to it-\u003eGetName()-\u003eIsPrivateField() ?",
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb31bdda_c81d946f",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T10:48:45Z",
+      "side": 1,
+      "message": "A dot usually denotes a premonomorphic IC state, I don\u0027t think that\u0027s the case here (and below). 0 denotes uninitialized.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd19147_bb984992",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T10:48:45Z",
+      "side": 1,
+      "message": "This is also a bit misleading. The transitions are 0 -\u003e . for the first call, and . -\u003e 1 (Monomorphic) for the second. (The third call doesn\u0027t change the state.)",
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca684e74_a8e261fe",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T10:48:45Z",
+      "side": 1,
+      "message": "val?",
+      "range": {
+        "startLine": 339,
+        "startChar": 26,
+        "endLine": 339,
+        "endChar": 27
+      },
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
