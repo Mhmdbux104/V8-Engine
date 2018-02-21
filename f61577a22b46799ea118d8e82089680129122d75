@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6b32d0fa_4d6f5623",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-21T10:23:17Z",
+      "side": 1,
+      "message": "Right, but the local buffer would be flushed eventually when the worker is resumed (before entering the Mark-Compact finalization).\n\nWhen the worker is preempted and stopped, then the local buffer remains unflushed at Mark-Compact finalization.",
+      "parentUuid": "e23dff20_673b8d8a",
+      "range": {
+        "startLine": 481,
+        "startChar": 4,
+        "endLine": 481,
+        "endChar": 37
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd71e42_4924b111",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 3
