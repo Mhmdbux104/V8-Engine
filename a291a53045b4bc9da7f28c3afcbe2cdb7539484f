@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b426df15_cf1e2828",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-21T11:15:04Z",
+      "side": 1,
+      "message": "I think we can land without this. The bug was probably not flushing of the shared_ worklist in the other CL.",
+      "range": {
+        "startLine": 484,
+        "startChar": 1,
+        "endLine": 487,
+        "endChar": 28
+      },
+      "revId": "a291a53045b4bc9da7f28c3afcbe2cdb7539484f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08e3634a_5080f18d",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
