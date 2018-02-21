@@ -1,0 +1,11 @@
+test/mjsunit/mjsunit.js:{NUMBER}: Failure: expected <false> found <true>
+
+Stack: MjsUnitAssertionError
+    at assertFalse *mjsunit.js {NUMBER}:{NUMBER}
+    at             *%(basename)s 7:1
+    throw new MjsUnitAssertionError(message);
+    ^
+MjsUnitAssertionError
+    at assertFalse *mjsunit.js {NUMBER}:{NUMBER}
+    at             *%(basename)s 7:1
+
