@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f452ac45_4395d735",
+        "filename": "src/objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T18:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683f9530_700bf5e6",
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb31bdda_c81d946f",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 22
