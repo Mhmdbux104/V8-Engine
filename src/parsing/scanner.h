@@ -721,6 +721,12 @@ class Scanner {
   Token::Value ScanHtmlComment();
 
   void ScanDecimalDigits();
+  void ScanHexDigits(bool* ok);
+  void ScanBinaryDigits(bool* ok);
+  void ScanSignedInteger(bool* ok);
+  void ScanOctalDigits(bool* ok);
+  void ScanImplicitOctalDigits(int start_pos, bool* ok);
+
   Token::Value ScanNumber(bool seen_period);
   Token::Value ScanIdentifierOrKeyword();
   Token::Value ScanIdentifierOrKeywordInner(LiteralScope* literal);

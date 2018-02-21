@@ -20,6 +20,12 @@
 namespace v8 {
 namespace internal {
 
+#define CHECK_OK_ILLEGAL &ok);    \
+  if (!ok) return Token::ILLEGAL; \
+  ((void)0
+#define DUMMY )  // to make indentation work
+#undef DUMMY
+
 class Scanner::ErrorState {
  public:
   ErrorState(MessageTemplate::Template* message_stack,
@@ -1228,6 +1234,68 @@ void Scanner::ScanDecimalDigits() {
     AddLiteralCharAdvance();
 }
 
+void Scanner::ScanBinaryDigits(bool* ok) {
+  AddLiteralCharAdvance();
+  if (!IsBinaryDigit(c0_)) {
+    // we must have at least one binary digit after 'b'/'B'
+    *ok = false;
+    return;
+  }
+  while (IsBinaryDigit(c0_)) {
+    AddLiteralCharAdvance();
+  }
+}
+
+void Scanner::ScanOctalDigits(bool* ok) {
+  AddLiteralCharAdvance();
+  if (!IsOctalDigit(c0_)) {
+    // we must have at least one octal digit after 'o'/'O'
+    *ok = false;
+    return;
+  }
+  while (IsOctalDigit(c0_)) {
+    AddLiteralCharAdvance();
+  }
+}
+
+void Scanner::ScanImplicitOctalDigits(int start_pos, bool* ok) {
+  // (possible) octal number
+  while (true) {
+    if (c0_ == '8' || c0_ == '9') {
+      *ok = false;
+      return;
+    }
+    if (c0_ < '0' || '7' < c0_) {
+      // Octal literal finished.
+      octal_pos_ = Location(start_pos, source_pos());
+      octal_message_ = MessageTemplate::kStrictOctalLiteral;
+      break;
+    }
+    AddLiteralCharAdvance();
+  }
+}
+
+void Scanner::ScanHexDigits(bool* ok) {
+  AddLiteralCharAdvance();
+  if (!IsHexDigit(c0_)) {
+    // we must have at least one hex digit after 'x'/'X'
+    *ok = false;
+    return;
+  }
+  while (IsHexDigit(c0_)) {
+    AddLiteralCharAdvance();
+  }
+}
+
+void Scanner::ScanSignedInteger(bool* ok) {
+  if (c0_ == '+' || c0_ == '-') AddLiteralCharAdvance();
+  if (!IsDecimalDigit(c0_)) {
+    // we must have at least one decimal digit after 'e'/'E'
+    *ok = false;
+    return;
+  }
+  ScanDecimalDigits();
+}
 
 Token::Value Scanner::ScanNumber(bool seen_period) {
   DCHECK(IsDecimalDigit(c0_));  // the first digit of the number or the fraction
@@ -1244,6 +1312,7 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
   LiteralScope literal(this);
   bool at_start = !seen_period;
   int start_pos = source_pos();  // For reporting octal positions.
+  bool ok = true;
   if (seen_period) {
     // we have already seen a decimal point of the float
     AddLiteralChar('.');
@@ -1257,52 +1326,19 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
       // either 0, 0exxx, 0Exxx, 0.xxx, a hex number, a binary number or
       // an octal number.
       if (c0_ == 'x' || c0_ == 'X') {
-        // hex number
         kind = HEX;
-        AddLiteralCharAdvance();
-        if (!IsHexDigit(c0_)) {
-          // we must have at least one hex digit after 'x'/'X'
-          return Token::ILLEGAL;
-        }
-        while (IsHexDigit(c0_)) {
-          AddLiteralCharAdvance();
-        }
+        ScanHexDigits(CHECK_OK_ILLEGAL);
       } else if (c0_ == 'o' || c0_ == 'O') {
         kind = OCTAL;
-        AddLiteralCharAdvance();
-        if (!IsOctalDigit(c0_)) {
-          // we must have at least one octal digit after 'o'/'O'
-          return Token::ILLEGAL;
-        }
-        while (IsOctalDigit(c0_)) {
-          AddLiteralCharAdvance();
-        }
+        ScanOctalDigits(CHECK_OK_ILLEGAL);
       } else if (c0_ == 'b' || c0_ == 'B') {
         kind = BINARY;
-        AddLiteralCharAdvance();
-        if (!IsBinaryDigit(c0_)) {
-          // we must have at least one binary digit after 'b'/'B'
-          return Token::ILLEGAL;
-        }
-        while (IsBinaryDigit(c0_)) {
-          AddLiteralCharAdvance();
-        }
+        ScanBinaryDigits(CHECK_OK_ILLEGAL);
       } else if ('0' <= c0_ && c0_ <= '7') {
-        // (possible) octal number
-        kind = IMPLICIT_OCTAL;
-        while (true) {
-          if (c0_ == '8' || c0_ == '9') {
-            at_start = false;
-            kind = DECIMAL_WITH_LEADING_ZERO;
-            break;
-          }
-          if (c0_  < '0' || '7'  < c0_) {
-            // Octal literal finished.
-            octal_pos_ = Location(start_pos, source_pos());
-            octal_message_ = MessageTemplate::kStrictOctalLiteral;
-            break;
-          }
-          AddLiteralCharAdvance();
+        ScanImplicitOctalDigits(start_pos, &ok);
+        if (!ok) {
+          kind = DECIMAL_WITH_LEADING_ZERO;
+          at_start = false;
         }
       } else if (c0_ == '8' || c0_ == '9') {
         kind = DECIMAL_WITH_LEADING_ZERO;
@@ -1311,6 +1347,7 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
 
     // Parse decimal digits and allow trailing fractional part.
     if (kind == DECIMAL || kind == DECIMAL_WITH_LEADING_ZERO) {
+      // This is an optimization for parsing Decimal numbers as Smi's.
       if (at_start) {
         uint64_t value = 0;
         while (IsDecimalDigit(c0_)) {
@@ -1365,17 +1402,14 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
   } else if (c0_ == 'e' || c0_ == 'E') {
     // scan exponent, if any
     DCHECK(kind != HEX);  // 'e'/'E' must be scanned as part of the hex number
+
     if (!(kind == DECIMAL || kind == DECIMAL_WITH_LEADING_ZERO))
       return Token::ILLEGAL;
+
     // scan exponent
     AddLiteralCharAdvance();
-    if (c0_ == '+' || c0_ == '-')
-      AddLiteralCharAdvance();
-    if (!IsDecimalDigit(c0_)) {
-      // we must have at least one decimal digit after 'e'/'E'
-      return Token::ILLEGAL;
-    }
-    ScanDecimalDigits();
+
+    ScanSignedInteger(CHECK_OK_ILLEGAL);
   }
 
   // The source character immediately following a numeric literal must
@@ -1556,6 +1590,9 @@ static Token::Value KeywordOrIdentifierToken(const uint8_t* input,
       KEYWORDS(KEYWORD_GROUP_CASE, KEYWORD)
   }
   return Token::IDENTIFIER;
+#undef KEYWORDS
+#undef KEYWORD
+#undef KEYWORD_GROUP_CASE
 }
 
 Token::Value Scanner::ScanIdentifierOrKeyword() {
@@ -1869,6 +1906,8 @@ void Scanner::SeekNext(size_t position) {
   Next();
   DCHECK_EQ(next_.location.beg_pos, static_cast<int>(position));
 }
+
+#undef CHECK_OK_ILLEGAL
 
 }  // namespace internal
 }  // namespace v8
