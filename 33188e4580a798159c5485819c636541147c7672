@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "01827824_0dae8d38",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8772,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "(Resolving based on offline discussion)",
+      "parentUuid": "09d8d93e_c9636a28",
+      "range": {
+        "startLine": 8772,
+        "startChar": 10,
+        "endLine": 8772,
+        "endChar": 28
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b687cc4_2db7a8e5",
         "filename": "include/v8.h",
         "patchSetId": 27
@@ -117,6 +141,30 @@
       "revId": "33188e4580a798159c5485819c636541147c7672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae185ff_8bf35b76",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8777,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "(Resolving based on offline discussion)",
+      "parentUuid": "db95cb5c_e0558f03",
+      "range": {
+        "startLine": 8777,
+        "startChar": 15,
+        "endLine": 8777,
+        "endChar": 37
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "d3cea646_02d66aea",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "In later patch sets, I tried to use HeapObjectReference wherever possible, so resolving this.",
+      "parentUuid": "df08b677_9a887d76",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "329f57b4_29f8d229",
         "filename": "src/objects.h",
         "patchSetId": 27
@@ -187,6 +259,30 @@
       "revId": "33188e4580a798159c5485819c636541147c7672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b33ee5c_0461205c",
+        "filename": "src/objects.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "This function no longer exists. Instead, there\u0027s GetHeapObject, and in those places we typically only care that it\u0027s a HeapObject, not about the type. (E.g., in GC.)",
+      "parentUuid": "329f57b4_29f8d229",
+      "range": {
+        "startLine": 1130,
+        "startChar": 17,
+        "endLine": 1130,
+        "endChar": 25
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "85757512_06651eec",
+        "filename": "src/objects.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "This has been removed.",
+      "parentUuid": "f1148700_a3b2a40d",
+      "range": {
+        "startLine": 1158,
+        "startChar": 6,
+        "endLine": 1158,
+        "endChar": 20
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e17fb93_52dd2b58",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 27
@@ -257,6 +377,30 @@
       "revId": "33188e4580a798159c5485819c636541147c7672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3386dc92_3166e108",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e17fb93_52dd2b58",
+      "range": {
+        "startLine": 716,
+        "startChar": 21,
+        "endLine": 716,
+        "endChar": 36
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -327,6 +471,30 @@
       "revId": "33188e4580a798159c5485819c636541147c7672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1bf1e5c_07804fb1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a284ad0_05f7c18f",
+      "range": {
+        "startLine": 736,
+        "startChar": 6,
+        "endLine": 761,
+        "endChar": 7
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

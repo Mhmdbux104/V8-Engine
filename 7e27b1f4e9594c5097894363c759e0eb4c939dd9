@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "29706bc9_4e185e00",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Ahh, right, I was only focusing on the taggedness in my reply.\n\nDid this instead:\n\n          ptrdiff_t distance_to_slot \u003d\n              reinterpret_cast\u003cAddress\u003e(slot_in.second) -\n              reinterpret_cast\u003cAddress\u003e(slot_in.first);\n          Address new_slot \u003d\n              reinterpret_cast\u003cAddress\u003e(map_word.ToForwardingAddress()) +\n              distance_to_slot;\n          slot_out-\u003efirst \u003d map_word.ToForwardingAddress();\n          slot_out-\u003esecond \u003d\n              reinterpret_cast\u003cHeapObjectReference**\u003e(new_slot);",
+      "parentUuid": "24562558_c3c3882b",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 73
+      },
+      "revId": "7e27b1f4e9594c5097894363c759e0eb4c939dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d9180c4_420c46f0",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 32

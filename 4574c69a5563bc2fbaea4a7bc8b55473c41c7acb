@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "beb3ec5f_8bc3530b",
+        "filename": "include/v8.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 8778,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done + changed the function names accordingly (RemoveWeakHeapObjectMask etc.)",
+      "parentUuid": "609ca41f_fcc44264",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae9ef40_1c1f1450",
         "filename": "include/v8.h",
         "patchSetId": 50
@@ -33,6 +51,24 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f60ca9_c3d2a530",
+        "filename": "include/v8.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 8940,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae9ef40_1c1f1450",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d876deaa_e7faab5e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b1687e_42d3fae1",
+      "range": {
+        "startLine": 765,
+        "startChar": 47,
+        "endLine": 765,
+        "endChar": 49
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "83e884ff_fbe56a44",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506c92e8_ba6f9c07",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28aca1b0_3ff1c175",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 50
@@ -111,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "a3ce71e2_b6f6a1de",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28aca1b0_3ff1c175",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f00bde49_0b4011b2",
         "filename": "src/feedback-vector-inl.h",
         "patchSetId": 50
@@ -125,6 +221,24 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c736e25_dc5c9674",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f00bde49_0b4011b2",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "93fade32_a3527402",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53001ad_e0175a0f",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc4163af_0e72187e",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 50
@@ -171,6 +309,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5183731a_17d3382a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "// If the reference changes concurrently from strong to weak, the write\n        // barrier will treat the weak reference as strong, so we won\u0027t miss the\n        // weak reference.",
+      "parentUuid": "bc4163af_0e72187e",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "4efc8046_37c10c2e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9b4344_060ef6de",
+      "range": {
+        "startLine": 644,
+        "startChar": 2,
+        "endLine": 644,
+        "endChar": 15
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebb428ee_0c7310af",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 50
@@ -217,6 +403,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc4ee46_d318e690",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Yup, it wasn\u0027t, fixed now:\n\n          ptrdiff_t distance_to_slot \u003d\n              reinterpret_cast\u003cAddress\u003e(slot_in.second) -\n              reinterpret_cast\u003cAddress\u003e(slot_in.first);\n          Address new_slot \u003d\n              reinterpret_cast\u003cAddress\u003e(map_word.ToForwardingAddress()) +\n              distance_to_slot;\n          slot_out-\u003efirst \u003d map_word.ToForwardingAddress();\n          slot_out-\u003esecond \u003d\n              reinterpret_cast\u003cHeapObjectReference**\u003e(new_slot);",
+      "parentUuid": "ebb428ee_0c7310af",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 65
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +453,30 @@
     },
     {
       "key": {
+        "uuid": "077e085b_5e8e76a3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8448866e_4b61bfff",
+      "range": {
+        "startLine": 1279,
+        "startChar": 4,
+        "endLine": 1283,
+        "endChar": 5
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "553fa9e5_971c2acc",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -263,6 +497,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "562cb897_d66aeb4d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553fa9e5_971c2acc",
+      "range": {
+        "startLine": 1288,
+        "startChar": 4,
+        "endLine": 1288,
+        "endChar": 18
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +547,30 @@
     },
     {
       "key": {
+        "uuid": "9ea6ea30_d514c956",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ee0fa8_8294eb3e",
+      "range": {
+        "startLine": 1849,
+        "startChar": 34,
+        "endLine": 1849,
+        "endChar": 40
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a2ab5d_69791346",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -309,6 +591,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f34d7a_7a6d4dd4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a2ab5d_69791346",
+      "range": {
+        "startLine": 2911,
+        "startChar": 53,
+        "endLine": 2911,
+        "endChar": 0
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -335,6 +641,30 @@
     },
     {
       "key": {
+        "uuid": "9d1e25d3_7db28270",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2958,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5efbd4_89dc4e6f",
+      "range": {
+        "startLine": 2958,
+        "startChar": 33,
+        "endLine": 2958,
+        "endChar": 49
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6efe7873_fcb82214",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -349,6 +679,24 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895a1803_4bb505f4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "I ended up writing this a bit differently (after the refactoring suggested by ulan):\n\n   MaybeObject* target \u003d\n        was_weak ? HeapObjectReference::Weak(map_word.ToForwardingAddress())\n                 : HeapObjectReference::Strong(map_word.ToForwardingAddress());\n    if (access_mode \u003d\u003d AccessMode::NON_ATOMIC) {\n      *slot \u003d target;\n    } else {\n      base::AsAtomicPointer::Release_CompareAndSwap(slot, old, target);\n    }\n\nso that refactoring doesn\u0027t make sense any more.",
+      "parentUuid": "6efe7873_fcb82214",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -399,6 +747,30 @@
     },
     {
       "key": {
+        "uuid": "d642564c_d3f1cff7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Right, this name was wrong, since this just means the slot *might* be weak or might not. Changed to UpdateSlot.",
+      "parentUuid": "3a154eb0_7b474eb2",
+      "range": {
+        "startLine": 3006,
+        "startChar": 4,
+        "endLine": 3006,
+        "endChar": 47
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9c2dc15_d23ffc34",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -419,6 +791,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcefbdab_cb2fa58e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3803,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done. I need to do IsStrongOrWeakHeapObject again though after updating the slot.\n\nUnfortunately these were not the only users of the maybe-versions.",
+      "parentUuid": "d9c2dc15_d23ffc34",
+      "range": {
+        "startLine": 3803,
+        "startChar": 28,
+        "endLine": 3803,
+        "endChar": 54
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -445,6 +841,30 @@
     },
     {
       "key": {
+        "uuid": "d9ddbed3_bdc603a0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ef692c_5d10efa6",
+      "range": {
+        "startLine": 3808,
+        "startChar": 70,
+        "endLine": 3808,
+        "endChar": 78
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f10d93ca_9ce7594a",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 50
@@ -468,6 +888,30 @@
     },
     {
       "key": {
+        "uuid": "edeb41ee_5d790284",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3870,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done (nice catch!)",
+      "parentUuid": "f10d93ca_9ce7594a",
+      "range": {
+        "startLine": 3870,
+        "startChar": 21,
+        "endLine": 3870,
+        "endChar": 35
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa1ce6af_e2499b2f",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 50
@@ -479,6 +923,30 @@
       "writtenOn": "2018-02-20T10:11:47Z",
       "side": 1,
       "message": "The non-atomic load here doesn\u0027t match with the atomic store below.\n\nEither both of them should be atomic or both should be non-atomic.\n\nI discussed this with Michael offline. We think it should be safe to do non-atomic store here.\n\nCould you please change the store to be non-atomic? That way you can use HeapObjectReference::Update.\n\nIt might be worthwhile to land the store change in a separate CL.",
+      "range": {
+        "startLine": 240,
+        "startChar": 9,
+        "endLine": 240,
+        "endChar": 11
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da405e73_1205e3b9",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "I\u0027ll land that as a separate CL, and then rebase this CL on top of that...\n\n(The next uploaded patch set will contain a FIXME here.)",
+      "parentUuid": "aa1ce6af_e2499b2f",
       "range": {
         "startLine": 240,
         "startChar": 9,
@@ -514,6 +982,30 @@
     },
     {
       "key": {
+        "uuid": "a9248b5f_a5419c57",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8255cbf_126fd381",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3225eba_5ec69ddb",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 50
@@ -534,6 +1026,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62027762_f19385a1",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3225eba_5ec69ddb",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -560,6 +1076,30 @@
     },
     {
       "key": {
+        "uuid": "2ceb8200_7094c574",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb46e1ca_0facd1de",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fcc3a37_d3791ced",
         "filename": "src/objects-debug.cc",
         "patchSetId": 50
@@ -580,6 +1120,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa65401_1031a8a5",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcc3a37_d3791ced",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -606,6 +1170,30 @@
     },
     {
       "key": {
+        "uuid": "55570a28_e5455875",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Added RecordMaybeWeakWrite.",
+      "parentUuid": "5869bfd4_de818983",
+      "range": {
+        "startLine": 1004,
+        "startChar": 36,
+        "endLine": 1004,
+        "endChar": 43
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a439818_8dcdc8bd",
         "filename": "src/objects/maybe-object.h",
         "patchSetId": 50
@@ -620,6 +1208,24 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97aa3ff3_0ec8dc12",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a439818_8dcdc8bd",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -646,6 +1252,30 @@
     },
     {
       "key": {
+        "uuid": "a1561b91_1bb3c3b3",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Right, I was somehow mistakenly under the impression that this would be OK.\n\nDiscussed w/ yangguo@ and we came up with the following solution:\n\nFeedbackVectors are cleared before serializing, so in the current state of the CL, weak references cannot end up here. So, insert a CHECK that we don\u0027t have weak references in this CL. In a follow-up (whenever weak references are added to an object which *can* end up here), implement proper weakness serializing / deserializing (the solution yangguo@ had in mind is based on adding weakness prefixes before forward / backward references.\n\n-\u003e Did that.",
+      "parentUuid": "d5a8514f_bb6938ae",
+      "range": {
+        "startLine": 707,
+        "startChar": 61,
+        "endLine": 707,
+        "endChar": 77
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76f75806_36374519",
         "filename": "test/cctest/heap/test-weak-references.cc",
         "patchSetId": 50
@@ -666,6 +1296,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3efbeb57_7190e22d",
+        "filename": "test/cctest/heap/test-weak-references.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f75806_36374519",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -692,6 +1346,30 @@
     },
     {
       "key": {
+        "uuid": "4c32495a_f4ce01e4",
+        "filename": "test/cctest/heap/test-weak-references.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adecb99d_4d0c926d",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 12
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92c6297b_d6923976",
         "filename": "test/cctest/heap/test-weak-references.cc",
         "patchSetId": 50
@@ -712,6 +1390,30 @@
       "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d01fea1_b9fc9fec",
+        "filename": "test/cctest/heap/test-weak-references.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Asserting CHECK(fv-\u003eoptimized_code_weak_or_smi()-\u003eIsWeakHeapObject()); since I cannot compare the actual HeapObject* to anything meaningful here (afaics).",
+      "parentUuid": "92c6297b_d6923976",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

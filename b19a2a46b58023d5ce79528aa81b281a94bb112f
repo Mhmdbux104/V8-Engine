@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0d58642_43bd1b39",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "(Obsolete.)",
+      "parentUuid": "68b9ffa0_23b63e18",
+      "range": {
+        "startLine": 360,
+        "startChar": 22,
+        "endLine": 360,
+        "endChar": 48
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "825c2841_c93b2822",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 29
@@ -45,6 +69,30 @@
       "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c38e6f7_88c17598",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Partially obsolete; SlotValue didn\u0027t happen, but passing HeapObjectReferences around as much as possible did.",
+      "parentUuid": "825c2841_c93b2822",
+      "range": {
+        "startLine": 923,
+        "startChar": 48,
+        "endLine": 923,
+        "endChar": 59
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6aa868d2_3a13dad8",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "This should be tested now...",
+      "parentUuid": "cbb39235_2946fc28",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d62ebce6_0ad7e902",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 29
@@ -91,6 +163,30 @@
       "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f181733_20188455",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-02-21T10:07:33Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "d62ebce6_0ad7e902",
+      "range": {
+        "startLine": 75,
+        "startChar": 23,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "b19a2a46b58023d5ce79528aa81b281a94bb112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
