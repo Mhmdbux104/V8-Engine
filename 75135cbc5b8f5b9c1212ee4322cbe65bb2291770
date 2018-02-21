@@ -1,0 +1,248 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9163a913_49093330",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "I don\u0027t think we need any of these new methods (as described below in a comment.)",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b93cdb_84ce3a83",
+        "filename": "src/messages.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Nice! It\u0027s good to disambiguate the errors and provide good error messages",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aff4e4e_08c6b2e3",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Let\u0027s create a new function called ScanDigitsWithNumericSeparators(bool (*predicate)(u32 char), int start_pos) that inlines the ScanSeparator and ReportIfTrailingSeparatorFound and uses this predicate to bail out",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d469c2b4_57cf4813",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Once you have ScanDigitsWithNumericSeparators, you can call it from here like this\n  if (allow_harmony_numeric_separator()) { \n    return ScanDigitsWithNumericSeparators(IsDecimalDigit, start_pos);\n  }\n\nYou can do the same for the ScanOctalDigits, ScanHexDigits, ScanBinaryDigits.",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1344f3cf_9eee55bb",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "IsDecimalDigitWithSeparator is checking for \u0027_\u0027 and the immediately ScanSeparator checks for \u0027_\u0027. The compiler probably does inline this, but if you do manually inline it then we can get rid of all the new functions in char-predicates-inl.h",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd6295c9_5fa4a056",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Let\u0027s remove this macro and instead create ScanImplictOctalDigitsWithNumericSeparators that we can call from here. This function should inline the logic of checking for numeric separators. Let\u0027s not create closures.",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c9d729_c84315df",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Please follow the existing style of \n  if (!ScanDecimalDigits(start_pos)) return Token::ILLEGAL\n\nboth here and elsewhere",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5eea88_71a054b2",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Move the kind enum to the Scanner class and have ScanImplicitOctalDigits take in a pointer to a kind that it sets to the correct value. The return value of ScanImplicitOctalDigit should be changed to only indicate if there was a failure (leading to a Token::ILLEGAL).",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2ee7d6_aab6e4e7",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "This can be refactored out into two functions:\n  bool ScanDecimalAsSmi(uint64_t* value);\n  bool ScanDecimalAsSmiWithNumericSeparators(uint64_t* value);\n\nPlease add comments describing the function.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 0,
+        "endLine": 1448,
+        "endChar": 0
+      },
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951de8b4_1c7d1a5c",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Please run this and the following tests with and without the flags and make sure we get the correct result",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444ad227_3ca6de42",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Add numbers that have periods (both success and failure tests)",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a0362b_f985bcd7",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "\"0_x1\", \"0_x_1\" -- same for b, o",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef68b70b_de5a5784",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "Add strict mode tests as well",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dfdb5da_5ce33dbc",
+        "filename": "test/mjsunit/harmony/numeric-separator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T20:02:03Z",
+      "side": 1,
+      "message": "This needs a strict mode test as well",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
