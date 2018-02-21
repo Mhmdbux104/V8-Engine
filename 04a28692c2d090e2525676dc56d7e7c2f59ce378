@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56d05aa6_5ed98ec9",
+        "filename": "src/objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 1,
+      "message": "It is by association right?",
+      "parentUuid": "362c137e_c91c76ba",
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb31bdda_c81d946f",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 22
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "04ecaf62_1e5b544c",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb31bdda_c81d946f",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fd19147_bb984992",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 22
@@ -56,6 +98,24 @@
       "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb2874a_c7d40d5b",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 1,
+      "message": "I changed it to say 0 -\u003e Monomorphic. I think that\u0027s fine. These are just tests.",
+      "parentUuid": "8fd19147_bb984992",
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a064e60_cea6115b",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca684e74_a8e261fe",
+      "range": {
+        "startLine": 339,
+        "startChar": 26,
+        "endLine": 339,
+        "endChar": 27
+      },
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

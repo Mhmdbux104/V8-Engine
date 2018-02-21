@@ -16,6 +16,24 @@
       "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1fb41e_1aeb303e",
+        "filename": "test/mjsunit/harmony/private-fields.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 0,
+      "message": "Yeah, this should\u0027ve been error. There\u0027s a duplicate of this below",
+      "parentUuid": "597c50ba_4ca0cae8",
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

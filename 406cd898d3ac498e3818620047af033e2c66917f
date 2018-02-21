@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "bfcd398c_ff7ca9a3",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 1,
+      "message": "Sure I agree with most of this .. which is why I said think of it as an integration test",
+      "parentUuid": "635affd5_de4530e0",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 1
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e08d8de_6c36070a",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 20
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "You already have an identical class definition above. If you drop the highlighted lines, everything else will still work as before.",
       "parentUuid": "5facc82d_b3d3a312",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "406cd898d3ac498e3818620047af033e2c66917f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8725093d_f937b0e4",
+        "filename": "test/mjsunit/harmony/private-fields-ic.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T17:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db484543_57599217",
       "range": {
         "startLine": 266,
         "startChar": 0,
