@@ -106,7 +106,7 @@ bytecodes: [
                 B(Star), R(5),
   /*  152 E> */ B(CallJSRuntime), U8(%spread_iterable), R(2), U8(1),
                 B(Star), R(6),
-                B(CreateArrayLiteral), U8(1), U8(1), U8(37),
+                B(CreateArrayLiteral), U8(1), U8(6), U8(37),
                 B(Star), R(7),
                 B(CallJSRuntime), U8(%spread_arguments), R(5), U8(3),
                 B(Star), R(5),
