@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3babe9b4_cc5cf451",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-21T14:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665f2d18_7dd6962f",
+      "range": {
+        "startLine": 2179,
+        "startChar": 22,
+        "endLine": 2179,
+        "endChar": 30
+      },
+      "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e2c48d3_0a3fbfb3",
         "filename": "src/mips/macro-assembler-mips.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3475bd41_2afadf8b",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2190,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-21T14:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e2c48d3_0a3fbfb3",
+      "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21fb483_784455a0",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-21T14:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4d4bf7_316a388e",
+      "range": {
+        "startLine": 2710,
+        "startChar": 22,
+        "endLine": 2710,
+        "endChar": 39
+      },
+      "revId": "cca79d181663969e39a4afcdbab5e284a1688188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
