@@ -282,14 +282,25 @@ bool Builtins::IsIsolateIndependent(int index) {
     case kContinueToJavaScriptBuiltin:
     case kContinueToJavaScriptBuiltinWithResult:
 #ifndef DEBUG
-#if !V8_TARGET_ARCH_IA32
+    case kAsyncFunctionAwaitFulfill:
+    case kAsyncFunctionAwaitReject:
+    case kAsyncGeneratorAwaitFulfill:
+    case kAsyncGeneratorAwaitReject:
+    case kAsyncGeneratorReturnClosedFulfill:
+    case kAsyncGeneratorReturnClosedReject:
+    case kAsyncGeneratorReturnFulfill:
+    case kAsyncGeneratorYieldFulfill:
     case kConstructFunction:
+    case kKeyedLoadICTrampoline:
+    case kKeyedStoreICTrampoline:
+    case kLoadGlobalICInsideTypeofTrampoline:
+    case kLoadGlobalICTrampoline:
+    case kLoadICTrampoline:
+    case kStoreGlobalICTrampoline:
+    case kStoreICTrampoline:
+    case kStringRepeat:
     case kTypeof:
     case kWeakMapLookupHashIndex:
-#endif
-    case kLoadIC_StringLength:
-    case kLoadIC_StringWrapperLength:
-    case kOrderedHashTableHealIndex:
 #endif
       return true;
     default:
