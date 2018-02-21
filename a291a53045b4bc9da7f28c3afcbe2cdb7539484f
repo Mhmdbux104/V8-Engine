@@ -46,6 +46,30 @@
       "revId": "a291a53045b4bc9da7f28c3afcbe2cdb7539484f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af42b91_1a8156e0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-21T11:09:45Z",
+      "side": 1,
+      "message": "I checked that MarkCompactCollector::TearDown also clears the marking worklist.",
+      "parentUuid": "78844461_cfc5d325",
+      "range": {
+        "startLine": 883,
+        "startChar": 4,
+        "endLine": 883,
+        "endChar": 32
+      },
+      "revId": "a291a53045b4bc9da7f28c3afcbe2cdb7539484f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
