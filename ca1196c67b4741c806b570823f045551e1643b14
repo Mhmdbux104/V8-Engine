@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96abf5b1_d3d56b45",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-21T01:44:29Z",
+      "side": 1,
+      "message": "I think it\u0027d be simpler just to use bool return values for these.",
+      "revId": "ca1196c67b4741c806b570823f045551e1643b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
