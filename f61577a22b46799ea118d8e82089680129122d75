@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "f42ce035_f39966f1",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-21T10:32:33Z",
+      "side": 1,
+      "message": "Ooooh! Because of the IsGlobalEmpty() check in RescheduleTasksIfNeeded(), got it!",
+      "parentUuid": "6e829455_d993de45",
+      "range": {
+        "startLine": 481,
+        "startChar": 4,
+        "endLine": 481,
+        "endChar": 37
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd71e42_4924b111",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 3
