@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bef7b05_123f62bd",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-21T12:36:31Z",
+      "side": 1,
+      "message": "nit: Should be the default value anyways, right?",
+      "range": {
+        "startLine": 2329,
+        "startChar": 2,
+        "endLine": 2329,
+        "endChar": 33
+      },
+      "revId": "4c167dcb5cffe7fc5ebdefe590957cad4ff5a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de863a11_497e9f55",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-21T12:36:31Z",
+      "side": 1,
+      "message": "nit: Should be the default value anyways, right?",
+      "range": {
+        "startLine": 2334,
+        "startChar": 2,
+        "endLine": 2334,
+        "endChar": 35
+      },
+      "revId": "4c167dcb5cffe7fc5ebdefe590957cad4ff5a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d4b99b_58d7b13a",
+        "filename": "src/compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-21T12:36:31Z",
+      "side": 1,
+      "message": "nit: s/Script/Script source/ to avoid confusion.",
+      "range": {
+        "startLine": 138,
+        "startChar": 48,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "4c167dcb5cffe7fc5ebdefe590957cad4ff5a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
