@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d1673521_09dfbeb8",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-21T10:16:50Z",
+      "side": 1,
+      "message": "I meant the local part of the shared_ is guaranteed to be empty :)\nThere is one global pool and each worker has a local buffer.\nFlushing moves local buffer to the global pool. Without it the main thread would miss objects.",
+      "parentUuid": "5755c26d_960df116",
+      "range": {
+        "startLine": 481,
+        "startChar": 4,
+        "endLine": 481,
+        "endChar": 37
+      },
+      "revId": "f61577a22b46799ea118d8e82089680129122d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd71e42_4924b111",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 3
