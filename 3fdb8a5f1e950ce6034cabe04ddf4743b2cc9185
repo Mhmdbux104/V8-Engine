@@ -639,6 +639,24 @@
       "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf36c5e_62428f4e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-02-21T09:47:34Z",
+      "side": 1,
+      "message": "Didn\u0027t realize that we are actually allocating the elements :). You can ignore this.",
+      "parentUuid": "ceffabe0_67572d98",
+      "revId": "3fdb8a5f1e950ce6034cabe04ddf4743b2cc9185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
