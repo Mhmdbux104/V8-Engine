@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8934341_9686edef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T10:04:02Z",
+      "side": 1,
+      "message": "Let me think more about the check.\n\nThe limit comes from the specification but it\u0027s slightly bogus. See\nhttps://github.com/tc39/ecma262/issues/1095\n\nIt\u0027s also super weird because the wrap-around means that in theory you can have an array literal like [a, ...b] where the first element is not actually a because it got overwritten by an element from b.",
+      "parentUuid": "d8d59d93_9ed80872",
+      "range": {
+        "startLine": 2338,
+        "startChar": 6,
+        "endLine": 2338,
+        "endChar": 36
+      },
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bf3d27c_a24d2145",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
