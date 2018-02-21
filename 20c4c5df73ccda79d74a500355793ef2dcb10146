@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6700eb1b_6e1e2425",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T07:46:29Z",
+      "side": 1,
+      "message": "I would prefer that check to be in NewPropertyWithPrivateFieldKey itself, as a basic sanity check. But that didn\u0027t seem possible (don\u0027t remember why).",
+      "parentUuid": "9c646343_8f463e07",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f29d5f36_9ded5f07",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Similar to previous comment, I don\u0027t understand the usefulness of this DCHECK.. we encode the kThisPropertyWithPrivateFieldKeyExpression here and then immediately decode it in a DCHECK to see if it\u0027s different?",
       "parentUuid": "f29d5f36_9ded5f07",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2cf49ec_d11e8120",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T07:46:29Z",
+      "side": 1,
+      "message": "Such a DCHECK ties together the two definitions (ThisPropertyWithPrivateFieldKey and IsPropertyWithPrivateFieldKey). When one gets changed for whatever reason, but the other gets overlooked, the check will likely catch that inconsistency right away. It generally also makes it easier to read the code: seeing the DCHECK at the end might already tell you all you need to know about that function, so you don\u0027t need to stare at any bitfield manipulations etc. (admittedly, here it\u0027s fairly simple).\n\nWhen you think about specifications and program logics, this check also makes a lot of sense as it\u0027s part of the function\u0027s post-condition.",
+      "parentUuid": "3439b7b6_b3002bce",
       "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
