@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ef26318c_c389bfb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-21T07:58:01Z",
+      "side": 1,
+      "message": "Add \n  Bug: chromium:814138",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e988151_ba51e44c",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -49,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f9df8dd_856a3ff2",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-21T07:58:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "efc51543_3a8f0d8b",
+      "range": {
+        "startLine": 6137,
+        "startChar": 2,
+        "endLine": 6137,
+        "endChar": 8
+      },
+      "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "169d69b1_a81ed018",
         "filename": "src/flags.cc",
         "patchSetId": 2
@@ -84,6 +131,30 @@
       "side": 1,
       "message": "Mainly because size_t\u0027s range is architecture-dependent whereas the other types are all of fixed size.  I can change it to size_t if you think that\u0027s better.",
       "parentUuid": "169d69b1_a81ed018",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "0bd7cc053bf3ed4c22a9b45a6d377b63112b9203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c2990f_d273650a",
+        "filename": "src/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-21T07:58:01Z",
+      "side": 1,
+      "message": "Well, int64_t sizes don\u0027t make much sense on ia32, so I would say that the types should just match for the use case here.",
+      "parentUuid": "0dea7152_32fbf938",
       "range": {
         "startLine": 40,
         "startChar": 4,
