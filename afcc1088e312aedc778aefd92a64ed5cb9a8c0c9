@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6db3a682_38c2af90",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a1119667_a5c3a444",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35f5d97_82c31653",
         "filename": "src/char-predicates-inl.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "736e0efb_e9ba0db9",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e35f5d97_82c31653",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eb79b50_64dfa849",
         "filename": "src/char-predicates-inl.h",
         "patchSetId": 5
@@ -47,6 +83,30 @@
       "writtenOn": "2018-02-20T14:34:20Z",
       "side": 1,
       "message": "Same here: this does not occur in the 6th edition of ECMA-262; let’s point to https://tc39.github.io/proposal-numeric-separator/#prod-BinaryDigits instead.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66051ee1_36a07f0c",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9eb79b50_64dfa849",
       "range": {
         "startLine": 81,
         "startChar": 4,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "861e0b68_e7c15b21",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "47835bf9_769e4ba7",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 29
+      },
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d304a31_b98ef98e",
         "filename": "src/messages.h",
         "patchSetId": 5
@@ -93,6 +177,30 @@
       "writtenOn": "2018-02-20T14:34:20Z",
       "side": 1,
       "message": "Suggested rewording:\n\n\"Numeric separators are not allowed at the end of numeric literals.\"\n\nAnd maybe rename “ExtraNumericSeparator” to “TrailingNumericSeparator”? What do you think?",
+      "range": {
+        "startLine": 560,
+        "startChar": 40,
+        "endLine": 560,
+        "endChar": 41
+      },
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60748afd_e2c06a31",
+        "filename": "src/messages.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "I think it\u0027s better to renaming \u0027TrailingNumericSeparator\u0027.\nDone.",
+      "parentUuid": "6d304a31_b98ef98e",
       "range": {
         "startLine": 560,
         "startChar": 40,
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "118ee858_8c593e4b",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "Thanks to https://chromium-review.googlesource.com/c/v8/v8/+/927263,\nthese methods are rewritten and I just only add some separator check.\nDone.",
+      "parentUuid": "c89641ec_7c471c0f",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0016e991_7677bf0f",
         "filename": "test/mjsunit/harmony/numeric-separator.js",
         "patchSetId": 5
@@ -133,6 +259,24 @@
       "writtenOn": "2018-02-20T14:34:20Z",
       "side": 1,
       "message": "For changes like these we tend to add tests to test/cctest/test-parsing.cc as well. Would you mind adding some?",
+      "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d519dcef_5eb80509",
+        "filename": "test/mjsunit/harmony/numeric-separator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-21T15:31:12Z",
+      "side": 1,
+      "message": "Add some test cases to test-parsing.cc\nDone.",
+      "parentUuid": "0016e991_7677bf0f",
       "revId": "afcc1088e312aedc778aefd92a64ed5cb9a8c0c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
