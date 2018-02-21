@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8d59d93_9ed80872",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-21T09:51:18Z",
+      "side": 1,
+      "message": "Can we add a CHECK or set a stack overflow if going over 2^32 here? Also, where does the 2^32 limit come from? Doesn\u0027t seem like the SMI limit (2^31 on 32bit) or the JS integer limit (2^52).",
+      "range": {
+        "startLine": 2338,
+        "startChar": 6,
+        "endLine": 2338,
+        "endChar": 36
+      },
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf3d27c_a24d2145",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-21T09:51:18Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8e9b6a_b37039fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-21T09:51:18Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2400,
+        "startChar": 20,
+        "endLine": 2400,
+        "endChar": 21
+      },
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
