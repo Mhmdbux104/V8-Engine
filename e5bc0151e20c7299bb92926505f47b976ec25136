@@ -16,6 +16,24 @@
       "revId": "e5bc0151e20c7299bb92926505f47b976ec25136",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9426e6_3fcf6abc",
+        "filename": "test/mjsunit/wasm/indirect-tables.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-21T11:44:08Z",
+      "side": 1,
+      "message": "It\u0027s a neat trick but strict mode doesn\u0027t allow it. We should probably use strict mode more in JS tests, but not a high priority.\n\nDone anyway.",
+      "parentUuid": "98f0de68_36dc2dbb",
+      "revId": "e5bc0151e20c7299bb92926505f47b976ec25136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
