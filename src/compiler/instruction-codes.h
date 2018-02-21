@@ -69,6 +69,7 @@ enum class RecordWriteMode { kValueIsMap, kValueIsPointer, kValueIsAny };
   V(ArchTruncateDoubleToI)                \
   V(ArchStoreWithWriteBarrier)            \
   V(ArchStackSlot)                        \
+  V(ArchPoisonOnSpeculationTagged)        \
   V(AtomicLoadInt8)                       \
   V(AtomicLoadUint8)                      \
   V(AtomicLoadInt16)                      \

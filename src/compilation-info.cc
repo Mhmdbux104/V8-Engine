@@ -59,7 +59,7 @@ CompilationInfo::CompilationInfo(Vector<const char> debug_name, Zone* zone,
     : CompilationInfo(debug_name, static_cast<AbstractCode::Kind>(code_kind),
                       zone) {
   if (code_kind == Code::BYTECODE_HANDLER && has_untrusted_code_mitigations()) {
-    SetFlag(CompilationInfo::kGenerateSpeculationPoison);
+    SetFlag(CompilationInfo::kCalledWithCodeStartRegister);
   }
 }
 

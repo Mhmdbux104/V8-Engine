@@ -851,6 +851,7 @@ static void PrintFrames(Isolate* isolate,
                         StackFrame::PrintMode mode) {
   StackFrameIterator it(isolate);
   for (int i = 0; !it.done(); it.Advance()) {
+    accumulator->Add("sp: %p, fp: %p\n", it.frame()->sp(), it.frame()->fp());
     it.frame()->Print(accumulator, mode, i++);
   }
 }

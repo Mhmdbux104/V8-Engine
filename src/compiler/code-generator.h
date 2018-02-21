@@ -155,10 +155,12 @@ class CodeGenerator final : public GapResolver::Assembler {
   // predecessor blocks ends with a masking branch.
   void TryInsertBranchPoisoning(const InstructionBlock* block);
 
-  // Initializes the masking register.
-  // Eventually, this should be always threaded through from the caller
-  // (in the proplogue) or from a callee (after a call).
-  void InitializePoisonForLoadsIfNeeded();
+  // Initializes the masking register in the prologue of a function.
+  void InitializeSpeculationPoison();
+  // Reset the masking register during execution of a function.
+  void ResetSpeculationPoison();
+  // Generates a mask from the pc passed in {kJavaScriptCallCodeStartRegister}.
+  void GenerateSpeculationPoisonFromCodeStartRegister();
 
   // Assemble code for the specified instruction.
   CodeGenResult AssembleInstruction(Instruction* instr,
@@ -205,10 +207,6 @@ class CodeGenerator final : public GapResolver::Assembler {
   // because this code has already been deoptimized and needs to be unlinked
   // from the JS functions referring it.
   void BailoutIfDeoptimized();
-
-  // Generates a mask which can be used to poison values when we detect
-  // the code is executing speculatively.
-  void GenerateSpeculationPoison();
 
   // Generates an architecture-specific, descriptor-specific prologue
   // to set up a stack frame.

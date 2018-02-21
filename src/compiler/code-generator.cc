@@ -156,11 +156,7 @@ void CodeGenerator::AssembleCode() {
     AssembleCodeStartRegisterCheck();
   }
 
-  if (info->is_speculation_poison_enabled()) {
-    GenerateSpeculationPoison();
-  } else {
-    InitializePoisonForLoadsIfNeeded();
-  }
+  InitializeSpeculationPoison();
 
   // TODO(jupvfranco): This should be the first thing in the code after
   // generating speculation poison, or otherwise MaybeCallEntryHookDelayed may
@@ -684,7 +680,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
 
   // TODO(jarin) We should thread the flag through rather than set it.
   if (instr->IsCall()) {
-    InitializePoisonForLoadsIfNeeded();
+    ResetSpeculationPoison();
   }
 
   return kSuccess;
@@ -1195,7 +1191,17 @@ DeoptimizationExit* CodeGenerator::AddDeoptimizationExit(
   return exit;
 }
 
-void CodeGenerator::InitializePoisonForLoadsIfNeeded() {
+void CodeGenerator::InitializeSpeculationPoison() {
+  if (load_poisoning_ == LoadPoisoning::kDoPoison) {
+    if (info()->called_with_code_start_register()) {
+      GenerateSpeculationPoisonFromCodeStartRegister();
+    } else {
+      ResetSpeculationPoison();
+    }
+  }
+}
+
+void CodeGenerator::ResetSpeculationPoison() {
   if (load_poisoning_ == LoadPoisoning::kDoPoison) {
     tasm()->ResetSpeculationPoisonRegister();
   }

@@ -43,6 +43,10 @@ class InterpreterAssemblerTest : public TestWithIsolateAndZone {
         const Matcher<compiler::LoadRepresentation>& rep_matcher,
         const Matcher<compiler::Node*>& base_matcher,
         const Matcher<compiler::Node*>& index_matcher);
+    Matcher<compiler::Node*> IsPoisonedLoad(
+        const Matcher<compiler::LoadRepresentation>& rep_matcher,
+        const Matcher<compiler::Node*>& base_matcher,
+        const Matcher<compiler::Node*>& index_matcher);
     Matcher<compiler::Node*> IsStore(
         const Matcher<compiler::StoreRepresentation>& rep_matcher,
         const Matcher<compiler::Node*>& base_matcher,
@@ -50,13 +54,6 @@ class InterpreterAssemblerTest : public TestWithIsolateAndZone {
         const Matcher<compiler::Node*>& value_matcher);
 
     Matcher<Node*> IsWordNot(const Matcher<Node*>& value_matcher);
-
-    Matcher<compiler::Node*> IsPoisonTagged(
-        const Matcher<compiler::Node*> value_matcher);
-    Matcher<compiler::Node*> IsPoisonInt32(
-        const Matcher<compiler::Node*> value_matcher);
-    Matcher<compiler::Node*> IsPoisonWord(
-        const Matcher<compiler::Node*> value_matcher);
 
     Matcher<compiler::Node*> IsUnsignedByteOperand(int offset);
     Matcher<compiler::Node*> IsSignedByteOperand(int offset);

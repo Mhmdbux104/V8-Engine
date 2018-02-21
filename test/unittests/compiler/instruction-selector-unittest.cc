@@ -41,12 +41,12 @@ InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
   InstructionSequence sequence(test_->isolate(), test_->zone(),
                                instruction_blocks);
   SourcePositionTable source_position_table(graph());
-  InstructionSelector selector(test_->zone(), node_count, &linkage, &sequence,
-                               schedule, &source_position_table, nullptr,
-                               InstructionSelector::kEnableSwitchJumpTable,
-                               InstructionSelector::kEnableSpeculationPoison,
-                               source_position_mode, features,
-                               InstructionSelector::kDisableScheduling);
+  InstructionSelector selector(
+      test_->zone(), node_count, &linkage, &sequence, schedule,
+      &source_position_table, nullptr,
+      InstructionSelector::kEnableSwitchJumpTable, source_position_mode,
+      features, InstructionSelector::kDisableScheduling,
+      InstructionSelector::kDisableSerialization, LoadPoisoning::kDoPoison);
   selector.SelectInstructions();
   if (FLAG_trace_turbo) {
     OFStream out(stdout);

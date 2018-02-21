@@ -424,8 +424,10 @@ Node* CodeAssembler::LoadStackPointer() {
   return raw_assembler()->LoadStackPointer();
 }
 
-Node* CodeAssembler::SpeculationPoison() {
-  return raw_assembler()->SpeculationPoison();
+TNode<Object> CodeAssembler::PoisonOnSpeculationTagged(
+    SloppyTNode<Object> value) {
+  return UncheckedCast<Object>(
+      raw_assembler()->PoisonOnSpeculationTagged(value));
 }
 
 #define DEFINE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
@@ -865,6 +867,15 @@ Node* CodeAssembler::Load(MachineType rep, Node* base) {
 
 Node* CodeAssembler::Load(MachineType rep, Node* base, Node* offset) {
   return raw_assembler()->Load(rep, base, offset);
+}
+
+Node* CodeAssembler::LoadWithSpeculationPosion(MachineType rep, Node* base) {
+  return raw_assembler()->LoadWithSpeculationPosion(rep, base);
+}
+
+Node* CodeAssembler::LoadWithSpeculationPosion(MachineType rep, Node* base,
+                                               Node* offset) {
+  return raw_assembler()->LoadWithSpeculationPosion(rep, base, offset);
 }
 
 Node* CodeAssembler::AtomicLoad(MachineType rep, Node* base, Node* offset) {

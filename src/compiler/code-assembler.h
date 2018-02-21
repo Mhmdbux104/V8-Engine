@@ -714,8 +714,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // Access to the stack pointer
   Node* LoadStackPointer();
 
-  // Poison mask for speculation.
-  Node* SpeculationPoison();
+  // Poison |value| on speculative paths.
+  TNode<Object> PoisonOnSpeculationTagged(SloppyTNode<Object> value);
 
   // Load raw memory location.
   Node* Load(MachineType rep, Node* base);
@@ -726,6 +726,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return UncheckedCast<Type>(Load(rep, static_cast<Node*>(base)));
   }
   Node* Load(MachineType rep, Node* base, Node* offset);
+  Node* LoadWithSpeculationPosion(MachineType rep, Node* base);
+  Node* LoadWithSpeculationPosion(MachineType rep, Node* base, Node* offset);
   Node* AtomicLoad(MachineType rep, Node* base, Node* offset);
 
   // Load a value from the root array.

@@ -122,6 +122,12 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* Load(MachineType rep, Node* base, Node* index) {
     return AddNode(machine()->Load(rep), base, index);
   }
+  Node* LoadWithSpeculationPosion(MachineType rep, Node* base) {
+    return LoadWithSpeculationPosion(rep, base, IntPtrConstant(0));
+  }
+  Node* LoadWithSpeculationPosion(MachineType rep, Node* base, Node* index) {
+    return AddNode(machine()->PoisonedLoad(rep), base, index);
+  }
   Node* Store(MachineRepresentation rep, Node* base, Node* value,
               WriteBarrierKind write_barrier) {
     return Store(rep, base, IntPtrConstant(0), value, write_barrier);
@@ -744,8 +750,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* StringConstant(const char* string) {
     return HeapConstant(isolate()->factory()->InternalizeUtf8String(string));
   }
-  Node* SpeculationPoison() {
-    return AddNode(machine()->SpeculationPoison(), graph()->start());
+
+  Node* PoisonOnSpeculationTagged(Node* value) {
+    return AddNode(machine()->PoisonOnSpeculationTagged(), value);
   }
 
   // Call a given call descriptor and the given arguments.
