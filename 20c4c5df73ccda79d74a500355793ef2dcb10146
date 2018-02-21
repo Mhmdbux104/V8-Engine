@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "1d2cea8c_0749d946",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-21T18:37:15Z",
+      "side": 1,
+      "message": "In general I agree with you that it\u0027s good to DCHECK contracts when it\u0027s not codified, but in this case it\u0027s really straightforward. It just seems like defensive coding to just add DCHECKs everywhere.",
+      "parentUuid": "a2cf49ec_d11e8120",
+      "revId": "20c4c5df73ccda79d74a500355793ef2dcb10146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa94227_3e506bfb",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 1
