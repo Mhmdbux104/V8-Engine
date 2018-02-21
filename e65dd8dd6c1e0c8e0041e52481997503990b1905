@@ -16,6 +16,24 @@
       "revId": "e65dd8dd6c1e0c8e0041e52481997503990b1905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eeddaaa_0f43724a",
+        "filename": "src/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2018-02-21T13:54:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a6908a3_41aa36f4",
+      "revId": "e65dd8dd6c1e0c8e0041e52481997503990b1905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
