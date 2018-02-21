@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3777b8ab_956963d9",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-21T12:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9001733c_1a41ccbf",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 65
+      },
+      "revId": "1a1e6a13788af9e79340a3b74733b701228288af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5791d4f1_830232ee",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "revId": "1a1e6a13788af9e79340a3b74733b701228288af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13aa1a54_69b6b69b",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-21T12:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da08b93_2f54084c",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 14
+      },
+      "revId": "1a1e6a13788af9e79340a3b74733b701228288af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
