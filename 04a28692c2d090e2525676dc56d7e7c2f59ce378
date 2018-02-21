@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "683f9530_700bf5e6",
+        "filename": "src/objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-21T18:27:29Z",
+      "side": 1,
+      "message": "Not sure what you mean. Right now this check only tells you something about proxies. But isn\u0027t it true that we must be in DATA state even for non-proxies? As long as we\u0027re looking for a private field.",
+      "parentUuid": "56d05aa6_5ed98ec9",
+      "revId": "04a28692c2d090e2525676dc56d7e7c2f59ce378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb31bdda_c81d946f",
         "filename": "test/mjsunit/harmony/private-fields-ic.js",
         "patchSetId": 22
