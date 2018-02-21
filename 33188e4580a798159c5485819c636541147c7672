@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "96b8e8bb_0338fca8",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8772,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-21T10:36:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09d8d93e_c9636a28",
+      "range": {
+        "startLine": 8772,
+        "startChar": 10,
+        "endLine": 8772,
+        "endChar": 28
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b687cc4_2db7a8e5",
         "filename": "include/v8.h",
         "patchSetId": 27
@@ -155,6 +179,30 @@
       "writtenOn": "2018-02-21T10:07:33Z",
       "side": 1,
       "message": "(Resolving based on offline discussion)",
+      "parentUuid": "db95cb5c_e0558f03",
+      "range": {
+        "startLine": 8777,
+        "startChar": 15,
+        "endLine": 8777,
+        "endChar": 37
+      },
+      "revId": "33188e4580a798159c5485819c636541147c7672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b7e9376_cd41b752",
+        "filename": "include/v8.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 8777,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-21T10:36:22Z",
+      "side": 1,
+      "message": "Ack",
       "parentUuid": "db95cb5c_e0558f03",
       "range": {
         "startLine": 8777,
