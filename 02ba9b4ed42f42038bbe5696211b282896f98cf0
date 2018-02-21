@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c3406ce_8c939a1e",
+        "filename": "src/objects/maybe-object-inl.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T15:41:09Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "02ba9b4ed42f42038bbe5696211b282896f98cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2f8b47_7287a852",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T15:41:09Z",
+      "side": 1,
+      "message": "It looks like this include is not needed in this header.",
+      "revId": "02ba9b4ed42f42038bbe5696211b282896f98cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
