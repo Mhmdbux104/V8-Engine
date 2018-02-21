@@ -1194,6 +1194,91 @@
     },
     {
       "key": {
+        "uuid": "a9bbe2fa_c37f3601",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-21T10:31:31Z",
+      "side": 1,
+      "message": "Can you add some documentation on this class, what it does and maybe even a link to the design document?",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9206f2a_fc69c918",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-21T10:31:31Z",
+      "side": 1,
+      "message": "Naming these functions IsFoo, although they return values, reads a bit funny. How about\n\n```\nbool ToHeapObject(HeapObject** result)\n```\n\ninstead?",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5894973d_2a5c1bf5",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-21T10:31:31Z",
+      "side": 1,
+      "message": "How about having an enum to express whether it was weak? That\u0027d way you don\u0027t need to deal with bools.",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ddd280_8a1a1603",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-21T10:31:31Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd86d724_050a3579",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-21T10:31:31Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "4574c69a5563bc2fbaea4a7bc8b55473c41c7acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a439818_8dcdc8bd",
         "filename": "src/objects/maybe-object.h",
         "patchSetId": 50
