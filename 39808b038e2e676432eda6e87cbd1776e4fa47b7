@@ -16,6 +16,24 @@
       "revId": "39808b038e2e676432eda6e87cbd1776e4fa47b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62504df0_29ddf78c",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-02-21T14:02:25Z",
+      "side": 1,
+      "message": "I\u0027ve done something similar in a CL in-flight, where I use the CmovX instruction...",
+      "parentUuid": "603ec109_b77dbb5a",
+      "revId": "39808b038e2e676432eda6e87cbd1776e4fa47b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
