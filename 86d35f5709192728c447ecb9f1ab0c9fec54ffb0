@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c3e1e53_8fac8f87",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T12:45:23Z",
+      "side": 1,
+      "message": "stub \u003d ...",
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a018c9_f77ce91a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T12:45:23Z",
+      "side": 1,
+      "message": "if (IsStoreInArrayLiteralICKind(kind())) return stub;\n\nOtherwise, the StoreFastElementStub will be \"delivered\" with a prototype validity cell, which is not necessary for the new IC.",
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4edd95e8_54ede681",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2421,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T12:45:23Z",
+      "side": 1,
+      "message": "I\u0027d suggest to swap if-else blocks to make the condition check cheaper:\nif (IsStoreInArrayLiteralICKind(kind)) {\n  ...\n} else {\n  DCHECK(IsKeyedStoreICKind(kind) || IsStoreICKind(kind));\n  ...\n}",
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21440a7b_85bafe04",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T12:45:23Z",
+      "side": 1,
+      "message": "GetLanguageModeFromSlotKind(kind)",
+      "range": {
+        "startLine": 2422,
+        "startChar": 33,
+        "endLine": 2422,
+        "endChar": 69
+      },
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8d59d93_9ed80872",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -49,6 +123,23 @@
     },
     {
       "key": {
+        "uuid": "46ad5a45_bf810c56",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T12:45:23Z",
+      "side": 1,
+      "message": "Can we use exactly one feedback slot for all initializing stores to the array literal?",
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bf3d27c_a24d2145",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -82,6 +173,29 @@
         "startChar": 20,
         "endLine": 2400,
         "endChar": 21
+      },
+      "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f21dea8_539abc0e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-21T12:45:23Z",
+      "side": 1,
+      "message": "CallBuiltin(Builtins::kStoreInArrayLiteralIC,",
+      "range": {
+        "startLine": 628,
+        "startChar": 17,
+        "endLine": 628,
+        "endChar": 54
       },
       "revId": "86d35f5709192728c447ecb9f1ab0c9fec54ffb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
