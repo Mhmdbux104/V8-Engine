@@ -22,6 +22,23 @@
       "revId": "28ccfb88a2c2b6e915d515d2a2413276b5ee1992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55363870_a91c79f9",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 55
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-21T13:00:54Z",
+      "side": 1,
+      "message": "Nit: Remove the /edit?usp\u003dsharing\n\nWhat about having a short goo.gl link for the doc?",
+      "revId": "28ccfb88a2c2b6e915d515d2a2413276b5ee1992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
