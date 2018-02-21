@@ -478,7 +478,14 @@ MarkCompactCollector::MarkCompactCollector(Heap* heap)
   old_to_new_slots_ = -1;
 }
 
-MarkCompactCollector::~MarkCompactCollector() { delete sweeper_; }
+MarkCompactCollector::~MarkCompactCollector() {
+  delete sweeper_;
+
+  // The marking worklist may be non-empty if incremental marking was
+  // interrupted. Explicitly clear it on shutdown to bypass the sanity check in
+  // ~Worklist() that worklists have been emptied before destruction.
+  marking_worklist_.Clear();
+}
 
 void MarkCompactCollector::SetUp() {
   DCHECK_EQ(0, strcmp(Marking::kWhiteBitPattern, "00"));
@@ -866,9 +873,7 @@ void MarkCompactCollector::Prepare() {
   if (was_marked_incrementally_ && heap_->ShouldAbortIncrementalMarking()) {
     heap()->incremental_marking()->Stop();
     heap()->incremental_marking()->AbortBlackAllocation();
-    // TODO(gab): PREEMPT_TASKS here in a follow-up CL.
-    FinishConcurrentMarking(
-        ConcurrentMarking::StopRequest::COMPLETE_ONGOING_TASKS);
+    FinishConcurrentMarking(ConcurrentMarking::StopRequest::PREEMPT_TASKS);
     heap()->incremental_marking()->Deactivate();
     ClearMarkbits();
     AbortWeakCollections();
