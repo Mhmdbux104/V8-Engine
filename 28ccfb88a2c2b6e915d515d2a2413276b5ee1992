@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb498719_2645670f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-02-21T12:58:47Z",
+      "side": 1,
+      "message": "Nit: we try to use enums instead of bool parameters as they make the call-site difficult to read.",
+      "range": {
+        "startLine": 2995,
+        "startChar": 49,
+        "endLine": 2995,
+        "endChar": 53
+      },
+      "revId": "28ccfb88a2c2b6e915d515d2a2413276b5ee1992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
