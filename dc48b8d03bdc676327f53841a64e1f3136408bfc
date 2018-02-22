@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57c4f093_53718d85",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4331,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-22T10:01:02Z",
+      "side": 1,
+      "message": "I changed this part: it uses std::vector instead of a zone vector because we don\u0027t have a zone in JSCallReducer yet. \n\nMaybe we should just share this function between js-inlining and js-call-reducer somehow? Because this is just a copy paste.",
+      "range": {
+        "startLine": 4331,
+        "startChar": 2,
+        "endLine": 4331,
+        "endChar": 27
+      },
+      "revId": "dc48b8d03bdc676327f53841a64e1f3136408bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
