@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7c400a75_a3d19688",
+        "filename": "src/compiler/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-22T00:30:04Z",
+      "side": 1,
+      "message": "Moving discussion to other comment.",
+      "parentUuid": "cfaa0384_cde8b774",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8068df00_7026716b",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 4
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I am sorry, I still do not understand. How is this different from IrOpcode::kLoad, which does not need the extra Word32/Word64 distinction? What you are doing here seems to be inconsistent with how VisitLoad already works. Or is the idea to allow things like Int64AtomicLoad(MachineType::Uint8())? I would very much prefer to write such a load as \n\nx \u003d (Word32)AtomicLoad(MachineType::Uint8())\nresult \u003d ChangeUint32ToUint64(x)\n\nThis is how the rest of the compiler deals with this. If you are worried about inserting unnecessary zero-extensions, we already try to avoid this using the ZeroExtendsWord32ToWord64(Node* node) function in the instruction selector (https://cs.chromium.org/chromium/src/v8/src/compiler/x64/instruction-selector-x64.cc?q\u003dinstruction-selector-x64\u0026sq\u003dpackage:chromium\u0026l\u003d1110).\n\nI am also not sure what you mean by \"sign matters based on the parameter being passed in\". All of the operations above already have a sign/unsigned distinction in its machine type parameter, which determines interpretation of the output. Interpretation of the inputs does not matter for any of the operations above (just like it does not matter for IrOpcode::kStore or IrOpcode::kWord32And).",
       "parentUuid": "fcfe1af5_ede67bf9",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 33
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2edbfc6d_e905b076",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-22T00:30:04Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear enough, from your comment, the idea is to allow both Int64AtomicLoad(MachineType::Uint8()), and Int32AtomicLoad(MachineType::Uint8()). The full set of ops is enumerated here - https://github.com/WebAssembly/threads/blob/master/proposals/threads/Overview.md#loadstore\n\nRegarding this approach -  -\nx \u003d (Word32)AtomicLoad(MachineType::Uint8())\nresult \u003d ChangeUint32ToUint64(x)\n\nA couple of points to explain my rationale - \n1. For the WASM code path, I assumed it was more optimal to go straight to codegen, instead of additional logic for each op to check for zero extension given that we know exactly what the semantics of the op are.\n2. As we anyway need Word64 ops, I figured it\u0027s better to be consistent with the opcode names as well, and distinguish between bittage here. \n\nThanks for clarifying the last part - I\u0027ve updated CL to use Word32 instead of Int32.",
+      "parentUuid": "86d2c7c5_acd6030b",
       "range": {
         "startLine": 619,
         "startChar": 0,
