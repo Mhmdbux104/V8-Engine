@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22eda3aa_6f3327f6",
+        "filename": "src/inspector/v8-debugger-script.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-22T19:58:11Z",
+      "side": 1,
+      "message": "function_index ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "2916fc215154439d131bcd28b41056d7b980c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

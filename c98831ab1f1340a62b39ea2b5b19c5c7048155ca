@@ -104,6 +104,24 @@
       "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956b8841_9c61f602",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-22T19:58:11Z",
+      "side": 1,
+      "message": "Length is only used for coverage calculations on the client. Since we don\u0027t implement coverage for wasm (do we have plans?), you can just send zero and add a TODO to this line [1] which explains that we get the source (and length) lazily.\n\n[1] https://cs.chromium.org/chromium/src/v8/src/inspector/v8-debugger-agent-impl.cc?rcl\u003db00d05802cf53775ccdfb441e2494d99d3188ac9\u0026l\u003d1404",
+      "parentUuid": "f36773ab_a0b3f955",
+      "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
