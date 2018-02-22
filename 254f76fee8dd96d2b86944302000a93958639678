@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c39d82a4_d6f374ea",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-22T00:59:04Z",
+      "side": 1,
+      "message": "The entire body of this method is unchanged except for formatting, see lines 1756ff on the left.",
+      "range": {
+        "startLine": 1714,
+        "startChar": 2,
+        "endLine": 1714,
+        "endChar": 32
+      },
+      "revId": "254f76fee8dd96d2b86944302000a93958639678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d367a5c2_48e8df40",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-22T00:59:04Z",
+      "side": 1,
+      "message": "The entire body of this method is unchanged except for formatting; see lines 1861ff on the left.",
+      "range": {
+        "startLine": 1818,
+        "startChar": 2,
+        "endLine": 1818,
+        "endChar": 32
+      },
+      "revId": "254f76fee8dd96d2b86944302000a93958639678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe727d09_20514bf2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-22T00:59:04Z",
+      "side": 1,
+      "message": "This combines the switches in lines 1718 and 1903 on the left (and folds in the \"if bigint\" cases).",
+      "range": {
+        "startLine": 1862,
+        "startChar": 2,
+        "endLine": 1862,
+        "endChar": 24
+      },
+      "revId": "254f76fee8dd96d2b86944302000a93958639678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
