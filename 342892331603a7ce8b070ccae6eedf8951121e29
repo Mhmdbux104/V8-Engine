@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504d71ee_f0cbf462",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4373,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-22T15:06:49Z",
+      "side": 1,
+      "message": "nit: Magic \"1\" is being magic. Lets add a comment explaining that this is the formal parameter count of the Promise constructor and that we drop excess parameters on purpose. We could even {DCHECK_EQ(1, promise_shared-\u003einternal_formal_parameter_count())} here.",
+      "range": {
+        "startLine": 4373,
+        "startChar": 31,
+        "endLine": 4373,
+        "endChar": 32
+      },
+      "revId": "342892331603a7ce8b070ccae6eedf8951121e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
