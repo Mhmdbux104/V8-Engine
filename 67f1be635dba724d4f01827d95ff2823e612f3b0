@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a446ea_d6ed1c22",
+        "filename": "test/unittests/zone/zone-chunk-list-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-22T15:36:35Z",
+      "side": 1,
+      "message": "Can you move this directly below `zone_chunk_list.Rewind();` because they both relate to the comment there.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 3
+      },
+      "revId": "67f1be635dba724d4f01827d95ff2823e612f3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
