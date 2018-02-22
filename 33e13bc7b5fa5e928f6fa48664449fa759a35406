@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2e23c94_b480549a",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-02-22T03:11:03Z",
+      "side": 0,
+      "message": "This was dumb and obviously never found any bugs. I renamed it to prettyPrinted to clarify that it doesn\u0027t print anything, but merely returns a string.\n\nThe previous override on the clusterfuzz side also just replaced this with a non-printing method.",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "33e13bc7b5fa5e928f6fa48664449fa759a35406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
