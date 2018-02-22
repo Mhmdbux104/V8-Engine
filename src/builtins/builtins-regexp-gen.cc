@@ -153,7 +153,7 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
 
   // Calculate the substring of the first match before creating the result array
   // to avoid an unnecessary write barrier storing the first result.
-  Node* const first = SubString(string, start, end);
+  Node* const first = SubString(CAST(string), SmiUntag(start), SmiUntag(end));
 
   Node* const result =
       AllocateRegExpResult(context, num_results, start, string);
@@ -189,7 +189,8 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     Node* const from_cursor_plus1 = IntPtrAdd(from_cursor, IntPtrConstant(1));
     Node* const end = LoadFixedArrayElement(match_info, from_cursor_plus1);
 
-    Node* const capture = SubString(string, start, end);
+    Node* const capture =
+        SubString(CAST(string), SmiUntag(start), SmiUntag(end));
     StoreFixedArrayElement(result_elements, to_cursor, capture);
     Goto(&next_iter);
 
@@ -1834,7 +1835,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
         Node* const match_to = LoadFixedArrayElement(
             match_indices, RegExpMatchInfo::kFirstCaptureIndex + 1);
 
-        Node* match = SubString(string, match_from, match_to);
+        Node* match =
+            SubString(CAST(string), SmiUntag(match_from), SmiUntag(match_to));
         var_match.Bind(match);
 
         Goto(&if_didmatch);
@@ -2256,7 +2258,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
       Node* const from = last_matched_until;
       Node* const to = match_from;
 
-      TNode<String> const substr = CAST(SubString(string, from, to));
+      TNode<String> const substr =
+          SubString(CAST(string), SmiUntag(from), SmiUntag(to));
       array.Push(substr);
 
       GotoIf(WordEqual(array.length(), int_limit), &out);
@@ -2295,7 +2298,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
 
         BIND(&select_capture);
         {
-          Node* const substr = SubString(string, from, to);
+          Node* const substr =
+              SubString(CAST(string), SmiUntag(from), SmiUntag(to));
           var_value.Bind(substr);
           Goto(&store_value);
         }
@@ -2333,7 +2337,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
     Node* const from = var_last_matched_until.value();
     Node* const to = string_length;
 
-    TNode<String> const substr = CAST(SubString(string, from, to));
+    TNode<String> const substr =
+        SubString(CAST(string), SmiUntag(from), SmiUntag(to));
     array.Push(substr);
 
     Goto(&out);
@@ -2706,7 +2711,8 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
         // TODO(jgruber): We could skip many of the checks that using SubString
         // here entails.
         Node* const first_part =
-            SubString(string, var_last_match_end.value(), match_start);
+            SubString(CAST(string), SmiUntag(var_last_match_end.value()),
+                      SmiUntag(match_start));
 
         Node* const result = StringAdd(context, var_result.value(), first_part);
         var_result.Bind(result);
@@ -2716,7 +2722,8 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
       BIND(&if_replaceisnotempty);
       {
         Node* const first_part =
-            SubString(string, var_last_match_end.value(), match_start);
+            SubString(CAST(string), SmiUntag(var_last_match_end.value()),
+                      SmiUntag(match_start));
 
         Node* result = StringAdd(context, var_result.value(), first_part);
         result = StringAdd(context, result, replace_string);
@@ -2745,7 +2752,8 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
   {
     TNode<Smi> const string_length = LoadStringLengthAsSmi(string);
     Node* const last_part =
-        SubString(string, var_last_match_end.value(), string_length);
+        SubString(CAST(string), SmiUntag(var_last_match_end.value()),
+                  SmiUntag(string_length));
     Node* const result = StringAdd(context, var_result.value(), last_part);
     var_result.Bind(result);
     Goto(&out);
