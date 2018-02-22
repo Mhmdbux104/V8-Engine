@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c20bdb98_fc69ddb3",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-22T08:46:43Z",
+      "side": 1,
+      "message": "I blatantly copied it from above :)\n\nFixed here and above.",
+      "parentUuid": "52ddeb8e_f7e8347d",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa04fcbb_70a8c8cb",
         "filename": "src/inspector/string-16.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f895af14_b7f4e6dc",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-22T08:46:43Z",
+      "side": 1,
+      "message": "Copy and paste cleanup fail :)\n\nFixed.",
+      "parentUuid": "aa04fcbb_70a8c8cb",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3e798727_09389796",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-22T08:46:43Z",
+      "side": 1,
+      "message": "Fixed here and also in the appendNumber implementations this came from.",
+      "parentUuid": "63108766_42339584",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94ecd7cd_b42401c2",
         "filename": "src/inspector/v8-debugger-script.cc",
         "patchSetId": 13
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "dff03724_5ea930c7",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-22T08:46:43Z",
+      "side": 1,
+      "message": "That is what I thought, too. Turns out that appendUnsignedAsHex appends in capital letters in reverse order, whereas String16Builder.appendUnsignedAsHex uses lower case and the right order. This breaks a lot of tests that expect a certain output, which need fixing. I\u0027ll do that later.",
+      "parentUuid": "94ecd7cd_b42401c2",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "874283f5_b67874f4",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 13
@@ -84,6 +156,24 @@
       "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1471be_0184e5f7",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-22T08:46:43Z",
+      "side": 1,
+      "message": "Because the RawTranslation does not hold any data to make this possible. I could store the script here. In the end, any value is OK as long as it is the same no matter where the script is loaded from. And in this mode, the information provided for source, etc., is not very helpful anyway.",
+      "parentUuid": "874283f5_b67874f4",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
