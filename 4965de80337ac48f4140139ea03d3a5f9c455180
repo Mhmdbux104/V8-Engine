@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4d4a2b8_5f8b834f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-22T11:32:23Z",
+      "side": 1,
+      "message": "TODO: Revert before landing.",
+      "revId": "4965de80337ac48f4140139ea03d3a5f9c455180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
