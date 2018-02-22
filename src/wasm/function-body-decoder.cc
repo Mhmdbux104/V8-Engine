@@ -25,6 +25,262 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+// TODO(kschimpf): This should be in a new file "decoder.cc". Put file in
+// BUILD.gn but failed during linking on 3 bots. #if defines scope of code that
+// should be moved.
+#if 1
+namespace {
+
+static constexpr int kTraceAddressSize = 8;
+static constexpr const char* kTraceAddressPrefix = "  ";
+
+static constexpr int kTraceMessageSize = 72;
+static constexpr const char* kTraceMessagePrefix = " ";
+
+static constexpr int kTraceInstSize = 25;
+static constexpr const char* kTraceInstFirstPrefix = " #";
+static constexpr const char* kTraceInstSuccPrefix = "  ";
+
+static constexpr int kTraceControlSize = 18;
+static constexpr const char* kTraceControlPrefix = " | ";
+
+static constexpr int kTraceStackSize = 60;
+static constexpr const char* kTraceStackPrefix = " | ";
+
+void FlushFill(size_t cur_column, size_t fill_column, const char* separator) {
+  while (cur_column++ < fill_column) PrintF(" ");
+  PrintF("%s", separator);
+}
+
+}  // namespace
+
+// Note: These template methods can only be access through private field
+// Decoder::trace_msg, and hence safe to put here.
+template <size_t kMaxLen>
+void Decoder::TraceLine::Buffer<kMaxLen>::Write(const char* format, ...) {
+  va_list va_args;
+  va_start(va_args, format);
+  Write(format, va_args);
+  va_end(va_args);
+}
+
+template <size_t kMaxLen>
+void Decoder::TraceLine::Buffer<kMaxLen>::Write(const char* format,
+                                                va_list& va_args) {
+  size_t remaining_len = kMaxLen - len_;
+  Vector<char> remaining_msg_space(buffer_ + len_, remaining_len);
+  int added_len = VSNPrintF(remaining_msg_space, format, va_args);
+  len_ += added_len < 0 ? remaining_len : added_len;
+  buffer_[len_ < kMaxLen ? len_ : kMaxLen - 1] = 0;
+}
+
+template <size_t kMaxLen>
+size_t Decoder::TraceLine::Buffer<kMaxLen>::Flush(size_t max_len) {
+  size_t chunk = len_ < max_len ? len_ : max_len;
+  PrintF("%.*s", static_cast<int>(chunk), buffer_);
+  len_ -= chunk;
+  if (len_ > 0) {
+    memmove(buffer_, buffer_ + chunk, len_);
+  }
+  return chunk;
+}
+
+void Decoder::TraceLine::MaybeWriteInstAddress() {
+  if (inst_state_ != State::AtNewline) return;
+  instaddr_buf_.Write("%u", pc_offset());
+  inst_state_ = State::InInstAddress;
+}
+
+void Decoder::TraceLine::MaybeWriteMessageAddress() {
+  if (message_state_ != State::AtNewline) return;
+  messaddr_buf_.Write("%u", pc_offset());
+  message_state_ = State::InMessageAddress;
+}
+
+void Decoder::TraceLine::FlushMessage() {
+  switch (message_state_) {
+    case State::InMessageAddress:
+    case State::InMessage: {
+      bool more;
+      bool first_line = true;
+      do {
+        more = false;
+        PrintF("%s", kTraceAddressPrefix);
+        if (first_line)
+          PrintF("%s", pc_prefix_);
+        else
+          FlushFill(0, strlen(pc_prefix_), "");
+        FlushFill(messaddr_buf_.Flush(kTraceAddressSize), kTraceAddressSize,
+                  kTraceMessagePrefix);
+        if (messaddr_buf_.len()) more = true;
+        message_buf_.Flush(kTraceMessageSize);
+        if (message_buf_.len()) more = true;
+        PrintF("\n");
+        first_line = false;
+      } while (more);
+      message_state_ = State::AtNewline;
+      return;
+    }
+    default:
+      return;
+  }
+}
+
+void Decoder::TraceLine::FlushInstruction() {
+  switch (inst_state_) {
+    case State::InInstAddress:
+    case State::InInst:
+    case State::InControl:
+    case State::InStack: {
+      bool more;
+      bool first_line = true;
+      do {
+        more = false;
+        PrintF("%s", kTraceAddressPrefix);
+        if (first_line)
+          PrintF("%s", pc_prefix_);
+        else
+          FlushFill(0, strlen(pc_prefix_), "");
+        FlushFill(instaddr_buf_.Flush(kTraceAddressSize), kTraceAddressSize,
+                  first_line ? kTraceInstFirstPrefix : kTraceInstSuccPrefix);
+        if (instaddr_buf_.len()) more = true;
+        FlushFill(inst_buf_.Flush(kTraceInstSize), kTraceInstSize,
+                  kTraceControlPrefix);
+        if (inst_buf_.len()) more = true;
+        FlushFill(control_buf_.Flush(kTraceControlSize), kTraceControlSize,
+                  kTraceStackPrefix);
+        if (control_buf_.len()) more = true;
+        stack_buf_.Flush(kTraceStackSize);
+        if (stack_buf_.len()) more = true;
+        PrintF("\n");
+        first_line = false;
+      } while (more);
+      inst_state_ = State::AtNewline;
+      return;
+    }
+    default:
+      return;
+  }
+}
+
+void Decoder::Traceln() { PrintF("\n"); }
+
+void Decoder::TraceMessage(const char* format, ...) {
+  trace_msg.MaybeWriteMessageAddress();
+  va_list va_args;
+  va_start(va_args, format);
+  trace_msg.message_buf_.Write(format, va_args);
+  va_end(va_args);
+}
+
+void Decoder::TracelnMessage(const char* format, ...) {
+  trace_msg.MaybeWriteMessageAddress();
+  if (format) {
+    va_list va_args;
+    va_start(va_args, format);
+    trace_msg.message_buf_.Write(format, va_args);
+    va_end(va_args);
+  }
+  trace_msg.FlushMessage();
+}
+
+void Decoder::TraceInst(const char* format, ...) {
+  trace_msg.MaybeWriteInstAddress();
+  va_list va_args;
+  va_start(va_args, format);
+  trace_msg.inst_buf_.Write(format, va_args);
+  va_end(va_args);
+}
+
+void Decoder::TracelnInst(const char* format, ...) {
+  trace_msg.MaybeWriteInstAddress();
+  if (format) {
+    va_list va_args;
+    va_start(va_args, format);
+    trace_msg.inst_buf_.Write(format, va_args);
+    va_end(va_args);
+  }
+  trace_msg.FlushInstruction();
+}
+
+void Decoder::TraceControl(const char* format, ...) {
+  trace_msg.MaybeWriteInstAddress();
+  va_list va_args;
+  va_start(va_args, format);
+  trace_msg.control_buf_.Write(format, va_args);
+  va_end(va_args);
+}
+
+void Decoder::TracelnControl(const char* format, ...) {
+  trace_msg.MaybeWriteInstAddress();
+  if (format) {
+    va_list va_args;
+    va_start(va_args, format);
+    trace_msg.control_buf_.Write(format, va_args);
+    va_end(va_args);
+  }
+  trace_msg.FlushInstruction();
+}
+
+void Decoder::TraceStack(const char* format, ...) {
+  trace_msg.MaybeWriteInstAddress();
+  va_list va_args;
+  va_start(va_args, format);
+  trace_msg.stack_buf_.Write(format, va_args);
+  va_end(va_args);
+}
+
+void Decoder::TracelnStack(const char* format, ...) {
+  trace_msg.MaybeWriteInstAddress();
+  if (format) {
+    va_list va_args;
+    va_start(va_args, format);
+    trace_msg.stack_buf_.Write(format, va_args);
+    va_end(va_args);
+  }
+  trace_msg.FlushInstruction();
+}
+
+void Decoder::TraceMessagePrint(PrintFunction print) {
+  trace_msg.message_buf_.len_ += print(Vector<char>(
+      trace_msg.message_buf_.buffer_ + trace_msg.message_buf_.len_,
+      trace_msg.message_buf_.max_len() - trace_msg.message_buf_.len_));
+}
+
+void Decoder::TraceInstPrint(PrintFunction print) {
+  trace_msg.inst_buf_.len_ += print(
+      Vector<char>(trace_msg.inst_buf_.buffer_ + trace_msg.inst_buf_.len_,
+                   trace_msg.inst_buf_.max_len() - trace_msg.inst_buf_.len_));
+}
+
+void Decoder::TraceControlPrint(PrintFunction print) {
+  trace_msg.control_buf_.len_ += print(
+      Vector<char>(trace_msg.control_buf_.buffer_ + trace_msg.control_buf_.len_,
+                   trace_msg.control_buf_.len_ - trace_msg.control_buf_.len_));
+}
+
+void Decoder::TraceStackPrint(PrintFunction print) {
+  trace_msg.stack_buf_.len_ += print(
+      Vector<char>(trace_msg.stack_buf_.buffer_ + trace_msg.stack_buf_.len_,
+                   trace_msg.stack_buf_.max_len() - trace_msg.stack_buf_.len_));
+}
+#endif
+
+#define TRACE_IF(cond, ...)                  \
+  do {                                       \
+    if (FLAG_trace_wasm_decoder && (cond)) { \
+      __VA_ARGS__;                           \
+    }                                        \
+  } while (false)
+#define TRACE(...) TRACE_IF(true, __VA_ARGS__)
+#ifdef DEBUG
+#define DTRACE_IF(cond, ...) TRACE_IF(cond, __VA_ARGS__)
+#define DTRACE(...) TRACE(__VA_ARGS__)
+#else
+#define DTRACE_IF(cond, ...)
+#define DTRACE(...)
+#endif
+
 namespace {
 
 // An SsaEnv environment carries the current local variable renaming
@@ -126,7 +382,7 @@ class WasmGraphBuildingInterface {
     builder_->set_effect_ptr(&ssa_env->effect);
     builder_->set_control_ptr(&ssa_env->control);
     LoadContextIntoSsa(ssa_env);
-    SetEnv(ssa_env);
+    SetEnv(decoder, ssa_env);
   }
 
   // Reload the wasm context variables from the WasmContext structure attached
@@ -138,7 +394,7 @@ class WasmGraphBuildingInterface {
 
   void StartFunctionBody(Decoder* decoder, Control* block) {
     SsaEnv* break_env = ssa_env_;
-    SetEnv(Steal(decoder->zone(), break_env));
+    SetEnv(decoder, Steal(decoder->zone(), break_env));
     block->end_env = break_env;
   }
 
@@ -151,14 +407,14 @@ class WasmGraphBuildingInterface {
   void Block(Decoder* decoder, Control* block) {
     // The break environment is the outer environment.
     block->end_env = ssa_env_;
-    SetEnv(Steal(decoder->zone(), ssa_env_));
+    SetEnv(decoder, Steal(decoder->zone(), ssa_env_));
   }
 
   void Loop(Decoder* decoder, Control* block) {
     SsaEnv* finish_try_env = Steal(decoder->zone(), ssa_env_);
     block->end_env = finish_try_env;
     // The continue environment is the inner environment.
-    SetEnv(PrepareForLoop(decoder, finish_try_env));
+    SetEnv(decoder, PrepareForLoop(decoder, finish_try_env));
     ssa_env_->SetNotMerged();
     if (!decoder->ok()) return;
     // Wrap input merge into phis.
@@ -175,7 +431,7 @@ class WasmGraphBuildingInterface {
     // through catch unwinding (i.e. landing pads).
     catch_env->state = SsaEnv::kUnreachable;
     SsaEnv* try_env = Steal(decoder->zone(), outer_env);
-    SetEnv(try_env);
+    SetEnv(decoder, try_env);
     TryInfo* try_info = new (decoder->zone()) TryInfo(catch_env);
     block->end_env = outer_env;
     block->try_info = try_info;
@@ -194,7 +450,7 @@ class WasmGraphBuildingInterface {
     true_env->control = if_true;
     if_block->end_env = end_env;
     if_block->false_env = false_env;
-    SetEnv(true_env);
+    SetEnv(decoder, true_env);
   }
 
   void FallThruTo(Decoder* decoder, Control* c) {
@@ -203,7 +459,7 @@ class WasmGraphBuildingInterface {
   }
 
   void PopControl(Decoder* decoder, Control* block) {
-    if (!block->is_loop()) SetEnv(block->end_env);
+    if (!block->is_loop()) SetEnv(decoder, block->end_env);
   }
 
   void EndControl(Decoder* decoder, Control* block) { ssa_env_->Kill(); }
@@ -240,7 +496,7 @@ class WasmGraphBuildingInterface {
   void DoReturn(Decoder* decoder, Vector<Value> values, bool implicit) {
     if (implicit) {
       DCHECK_EQ(1, decoder->control_depth());
-      SetEnv(decoder->control_at(0)->end_env);
+      SetEnv(decoder, decoder->control_at(0)->end_env);
     }
     size_t num_values = values.size();
     TFNode** buffer = GetNodes(values);
@@ -337,7 +593,7 @@ class WasmGraphBuildingInterface {
   }
 
   void Else(Decoder* decoder, Control* if_block) {
-    SetEnv(if_block->false_env);
+    SetEnv(decoder, if_block->false_env);
   }
 
   void LoadMem(Decoder* decoder, LoadType type,
@@ -432,7 +688,7 @@ class WasmGraphBuildingInterface {
     DCHECK(block->is_try_catch());
     current_catch_ = block->previous_catch;
     SsaEnv* catch_env = block->try_info->catch_env;
-    SetEnv(catch_env);
+    SetEnv(decoder, catch_env);
 
     TFNode* compare_i32 = nullptr;
     if (block->try_info->exception == nullptr) {
@@ -463,12 +719,12 @@ class WasmGraphBuildingInterface {
 
     // TODO(kschimpf): Generalize to allow more catches. Will force
     // moving no_catch code to END opcode.
-    SetEnv(if_no_catch_env);
+    SetEnv(decoder, if_no_catch_env);
     BUILD(Rethrow);
     Unreachable(decoder);
     EndControl(decoder, block);
 
-    SetEnv(if_catch_env);
+    SetEnv(decoder, if_catch_env);
 
     if (block->try_info->exception == nullptr) {
       // No caught value, make up filler nodes so that catch block still
@@ -516,9 +772,8 @@ class WasmGraphBuildingInterface {
     return GetNodes(values.start(), values.size());
   }
 
-  void SetEnv(SsaEnv* env) {
-#if DEBUG
-    if (FLAG_trace_wasm_decoder) {
+  void SetEnv(Decoder* decoder, SsaEnv* env) {
+    DTRACE({
       char state = 'X';
       if (env) {
         switch (env->state) {
@@ -536,14 +791,16 @@ class WasmGraphBuildingInterface {
             break;
         }
       }
-      PrintF("{set_env = %p, state = %c", static_cast<void*>(env), state);
+      decoder->TraceMessage("{set_env = %p, state = %c",
+                            static_cast<void*>(env), state);
       if (env && env->control) {
-        PrintF(", control = ");
-        compiler::WasmGraphBuilder::PrintDebugName(env->control);
+        decoder->TraceMessagePrint([&](Vector<char> buffer) -> int {
+          return compiler::WasmGraphBuilder::PrintDebugName(buffer,
+                                                            env->control);
+        });
       }
-      PrintF("}\n");
-    }
-#endif
+      decoder->TracelnMessage("}");
+    });
     ssa_env_ = env;
     // TODO(wasm): combine the control and effect pointers with context cache.
     builder_->set_control_ptr(&env->control);
@@ -582,7 +839,7 @@ class WasmGraphBuildingInterface {
                                          try_info->exception, if_exception);
     }
 
-    SetEnv(success_env);
+    SetEnv(decoder, success_env);
     return node;
   }
 
@@ -876,6 +1133,33 @@ std::pair<uint32_t, uint32_t> StackEffect(const WasmModule* module,
   return decoder.StackEffect(pc);
 }
 
+int PrintFunctionSig(Vector<char> buffer, FunctionSig* sig) {
+  if (sig == nullptr) return SNPrintF(buffer, "?");
+  int len = SNPrintF(buffer, "(");
+  const char* separator = "";
+  for (auto p : sig->parameters()) {
+    len += SNPrintF(buffer + len, "%s%s", separator, WasmOpcodes::TypeName(p));
+    separator = ", ";
+  }
+  len += SNPrintF(buffer + len, ")->");
+  switch (sig->return_count()) {
+    case 0:
+      return len + SNPrintF(buffer + len, "void");
+    case 1:
+      return len + SNPrintF(buffer + len, "%s",
+                            WasmOpcodes::TypeName(sig->GetReturn(0)));
+    default:
+      len += SNPrintF(buffer + len, "(");
+      separator = "";
+      for (auto r : sig->returns()) {
+        len +=
+            SNPrintF(buffer + len, "%s%s", separator, WasmOpcodes::TypeName(r));
+        separator = ", ";
+      }
+      return len + SNPrintF(buffer + len, ")");
+  }
+}
+
 void PrintRawWasmCode(const byte* start, const byte* end) {
   AccountingAllocator allocator;
   PrintRawWasmCode(&allocator, FunctionBody{nullptr, 0, start, end}, nullptr,
@@ -1032,6 +1316,10 @@ BitVector* AnalyzeLoopAssignmentForTesting(Zone* zone, size_t num_locals,
       &decoder, start, static_cast<uint32_t>(num_locals), zone);
 }
 
+#undef DTRACE
+#undef DTRACE_IF
+#undef TRACE
+#undef TRACE_IF
 #undef BUILD
 
 }  // namespace wasm
