@@ -16,6 +16,24 @@
       "revId": "be8ee9d3453f70dc62b20a1a4c34cef3be3bc1f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb126d8_89832a7b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T12:16:37Z",
+      "side": 1,
+      "message": "There is no place when they are allocated. They are indexed by the position of the value in the value stack, so we could alternatively track the maximum height of the value stack, but that would allocate unnecessarily big stack frames in many cases.\n\nI also don\u0027t like that this call is in platform dependent code now, but otherwise each caller would have to explicitly call this record function, which is quite error prone.",
+      "parentUuid": "78a1cc43_25e36b52",
+      "revId": "be8ee9d3453f70dc62b20a1a4c34cef3be3bc1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
