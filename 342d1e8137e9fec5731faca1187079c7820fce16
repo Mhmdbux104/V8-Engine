@@ -16,6 +16,24 @@
       "revId": "342d1e8137e9fec5731faca1187079c7820fce16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebe94cb_c47090b1",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-22T10:35:28Z",
+      "side": 1,
+      "message": "I did verify this. That\u0027s why I have a CompileRun in line 649. Rephrased a bit so that it\u0027s clear that we are reusing a previously compiled regexp.",
+      "parentUuid": "54ca7278_14e75c70",
+      "revId": "342d1e8137e9fec5731faca1187079c7820fce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
