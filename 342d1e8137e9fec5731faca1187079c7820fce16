@@ -34,6 +34,24 @@
       "revId": "342d1e8137e9fec5731faca1187079c7820fce16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df1179b_74c54ab7",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-22T10:37:47Z",
+      "side": 1,
+      "message": "I see, thanks.",
+      "parentUuid": "cebe94cb_c47090b1",
+      "revId": "342d1e8137e9fec5731faca1187079c7820fce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
