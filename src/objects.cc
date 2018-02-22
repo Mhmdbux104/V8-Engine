@@ -16026,6 +16026,13 @@ Handle<Object> JSPromise::Fulfill(Handle<JSPromise> promise,
 Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
                                  Handle<Object> reason, bool debug_event) {
   Isolate* const isolate = promise->GetIsolate();
+
+  // Note: It's only possible to hit this condition from the API
+  // because userspace can never resolve the same promise twice.
+  if (promise->status() != Promise::kPending) {
+    return isolate->factory()->undefined_value();
+  }
+
   if (debug_event) isolate->debug()->OnPromiseReject(promise, reason);
   isolate->RunPromiseHook(PromiseHookType::kResolve, promise,
                           isolate->factory()->undefined_value());
@@ -16059,6 +16066,13 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
 MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
                                        Handle<Object> resolution) {
   Isolate* const isolate = promise->GetIsolate();
+
+  // Note: It's only possible to hit this condition from the API
+  // because userspace can never resolve the same promise twice.
+  if (promise->status() != Promise::kPending) {
+    return isolate->factory()->undefined_value();
+  }
+
   isolate->RunPromiseHook(PromiseHookType::kResolve, promise,
                           isolate->factory()->undefined_value());
 
