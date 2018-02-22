@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0510cdaf_3692f3bd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-22T15:16:49Z",
+      "side": 1,
+      "message": "Hmm now that I look at this again, we could just do CallBuiltin(kToInteger) to skip the redundant Smi check. Doesn\u0027t have to be part of this CL though.",
+      "revId": "bf454b02f8dac81048a37e5d2a03c19e3363b17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
