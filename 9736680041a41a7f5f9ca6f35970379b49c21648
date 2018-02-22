@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f380ab13_05390929",
+        "filename": "src/objects.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6027,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-02-22T18:14:35Z",
+      "side": 1,
+      "message": "This is unfortunately awkward, insofar as it transitions back to a map with no properties in order to do allocation. In cases where there are no boxed doubles, being able to skip this complexity is nice.\n\nThe \"nice\" alternative would be to use the initial map to construct and then unconditionally do a synchronized_set_map to the final map after all of the allocations are done, but doing that costs an extra 1-1.5%. The performance win comes from being able to skip setting some of these fields that require checking for incremental marking.\n\nThis lets us hit roughly the path that handwritten code for a custom V8 object would, for cases where boxed doubles don\u0027t occur: allocate, set the right map immediately, and populate the properties.",
+      "revId": "9736680041a41a7f5f9ca6f35970379b49c21648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e4137c_286e193d",
+        "filename": "src/objects.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6032,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-02-22T18:14:35Z",
+      "side": 1,
+      "message": "Moving this to a separate line from the RawFastPropertyAtPut fixes a bug that took me far longer than I\u0027d care to admit to debug: as I\u0027d written it before, the dereference of |object| is sequenced before the call to |NewHeapNumberFromBits| (and so the result can become invalid if |object| is relocated).",
+      "revId": "9736680041a41a7f5f9ca6f35970379b49c21648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

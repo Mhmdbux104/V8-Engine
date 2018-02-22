@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ed8cf93_21d645ac",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-02-22T18:14:35Z",
+      "side": 1,
+      "message": "As you point out elsewhere, the computation of GetExternalProperties relies on the kind of JSObject we\u0027re making. I\u0027ve moved this into Factory as a Factory::NewJSObjectFromProperties. Let me know if you\u0027d rather I factor it differently (I\u0027m not confident I understand what how much \"this\" is).",
+      "parentUuid": "5b9ba1e5_1f6fe265",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7154d256_33c4acc5",
         "filename": "src/json-parser.cc",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-24T15:08:38Z",
       "side": 1,
       "message": "This only makes sense if the code below doesn\u0027t allocate. To indicate this, remove handles from InitializeProperties.",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042c42bf_daade44e",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-02-22T18:14:35Z",
+      "side": 1,
+      "message": "Hmm. Technically it\u0027s correct up until the point where it allocates. InitializeProperties doesn\u0027t, until it gets to making boxed doubles at the end, if necessary. Naturally we can no longer use this WriteBarrierMode once that happens; I\u0027ve put a note in JSObject::InitializeProperties to that effect, but let me know if you\u0027d like it pointed out here as well (or have some other solution in mind).",
+      "parentUuid": "7154d256_33c4acc5",
       "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8c4b3daf_f27fdfc9",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6010,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-02-22T18:14:35Z",
+      "side": 1,
+      "message": "Well spotted, thanks. Removed write_barrier_mode from here for now, though naturally we could use HeapObject::GetWriteBarrierMode on the array outside the loop if it turns out that we have objects with many properties in the property array.",
+      "parentUuid": "1de11ee1_759d8af1",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf262dad_8f3a62c3",
         "filename": "src/objects/map-inl.h",
         "patchSetId": 16
@@ -64,6 +118,24 @@
       "writtenOn": "2018-01-24T15:08:38Z",
       "side": 1,
       "message": "This isn\u0027t correct for all maps; just for maps that only have data properties. Basically it\u0027s only guaranteed correct for JSON... This API shouldn\u0027t be here in this form...",
+      "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e49f47a_a29f260d",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-02-22T18:14:35Z",
+      "side": 1,
+      "message": "Reverted.",
+      "parentUuid": "cf262dad_8f3a62c3",
       "revId": "b4cc7cc24bd3b965705b0cf1fbd41edbd394d150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
