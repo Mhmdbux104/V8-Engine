@@ -22,7 +22,8 @@ namespace v8 {
 namespace internal {
 
 MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
-                                          Handle<String> source) {
+                                          Handle<String> source,
+                                          bool throw_on_side_effect) {
   Handle<Context> context = isolate->native_context();
   ScriptOriginOptions origin_options(false, true);
   MaybeHandle<SharedFunctionInfo> maybe_function_info =
@@ -37,8 +38,16 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
   Handle<JSFunction> fun =
       isolate->factory()->NewFunctionFromSharedFunctionInfo(shared_info,
                                                             context);
-  return Execution::Call(isolate, fun,
-                         Handle<JSObject>(context->global_proxy()), 0, nullptr);
+  Handle<Object> result;
+  {
+    NoSideEffectScope no_side_effect(isolate, throw_on_side_effect);
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        Execution::Call(isolate, fun, Handle<JSObject>(context->global_proxy()),
+                        0, nullptr),
+        Object);
+  }
+  return result;
 }
 
 MaybeHandle<Object> DebugEvaluate::Local(Isolate* isolate,
