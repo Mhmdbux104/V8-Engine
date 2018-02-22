@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d53372ec_27f9de28",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-22T12:05:07Z",
+      "side": 1,
+      "message": "This comment might read better as:\n\n{GetUnusedRegister()} may insert move instructions to spill registers to the stack. This is OK because on ia32, {mov} does not change the status flags.",
+      "revId": "de32fabc1f94f7b882f1a5fae0cc1cec1a11794d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0154cab_d81b1e12",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-22T12:05:07Z",
+      "side": 1,
+      "message": "Can you give this a better name? From what I can tell, it pops two values, does a binop, but then allocates a new register for the result, whereas the previous one seems to overwrite the second popped register.",
+      "revId": "de32fabc1f94f7b882f1a5fae0cc1cec1a11794d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
