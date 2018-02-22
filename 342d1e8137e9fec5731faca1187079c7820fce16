@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54ca7278_14e75c70",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-22T10:27:49Z",
+      "side": 1,
+      "message": "Actually, I just realized - this probably never goes into CSA::RegExpPrototypeExec. The first execution of an instance will go through runtime, only the following through CSA. Something like this should work:\n\n  var re \u003d /..../; re.exec(); re.exec(/* long-running execution in csa here */);",
+      "revId": "342d1e8137e9fec5731faca1187079c7820fce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
