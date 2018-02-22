@@ -713,17 +713,28 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallAddress: {
-      CHECK(!HasImmediateInput(instr, 0));
-      Register reg = i.InputRegister(0);
-      if (HasCallDescriptorFlag(instr, CallDescriptor::kFixedTargetRegister)) {
-        static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
-        DCHECK_EQ(rcx, reg);
-      }
-      if (HasCallDescriptorFlag(instr, CallDescriptor::kRetpoline)) {
-        __ RetpolineJump(reg);
+      if (HasImmediateInput(instr, 0)) {
+        size_t inputs = instr->InputCount();
+        Register base = i.InputRegister(inputs - 4);
+        Register index = i.InputRegister(inputs - 3);
+        __ jmp(Operand(base, index, times_pointer_size, 0));
       } else {
-        __ jmp(reg);
+        CHECK(!HasImmediateInput(instr, 0));
+        Register reg = i.InputRegister(0);
+        if (HasCallDescriptorFlag(instr,
+                                  CallDescriptor::kFixedTargetRegister)) {
+          static_assert(kJavaScriptCallCodeStartRegister == rcx,
+                        "ABI mismatch");
+          DCHECK_EQ(rcx, reg);
+        }
+
+        if (HasCallDescriptorFlag(instr, CallDescriptor::kRetpoline)) {
+          __ RetpolineJump(reg);
+        } else {
+          __ jmp(reg);
+        }
       }
+
       unwinding_info_writer_.MarkBlockWillExit();
       frame_access_state()->ClearSPDelta();
       frame_access_state()->SetFrameAccessToDefault();

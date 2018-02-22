@@ -764,6 +764,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
   bool call_code_immediate = (flags & kCallCodeImmediate) != 0;
   bool call_address_immediate = (flags & kCallAddressImmediate) != 0;
   bool call_use_fixed_target_reg = (flags & kCallFixedTargetRegister) != 0;
+  bool load_and_jump = false;
   switch (buffer->descriptor->kind()) {
     case CallDescriptor::kCallCodeObject:
       // TODO(jgruber, v8:7449): The below is a hack to support tail-calls from
@@ -784,6 +785,13 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
 #endif
       break;
     case CallDescriptor::kCallAddress:
+      if (call_address_immediate && is_tail_call &&
+          callee->opcode() == IrOpcode::kLoad) {
+        buffer->instruction_args.push_back(g.UseImmediate(0));
+        load_and_jump = true;
+        break;
+      }
+
       buffer->instruction_args.push_back(
           (call_address_immediate &&
            callee->opcode() == IrOpcode::kExternalConstant)
@@ -897,6 +905,18 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
                                  saved_return_location, stack_param_delta),
                              saved_return_location);
     buffer->instruction_args.push_back(return_address);
+  }
+
+  if (load_and_jump) {
+    BaseWithIndexAndDisplacement64Matcher m(callee, AddressOption::kAllowAll);
+    CHECK(m.matches() && m.displacement() == nullptr /* && m.scale() == 8*/);
+    // callee->Kill();
+
+    // buffer->instruction_args.push_back(g.UseFixed(m.base(), r15));
+    buffer->instruction_args.push_back(g.UseRegister(m.base()));
+    buffer->instruction_args.push_back(g.UseRegister(m.index()));
+
+    // opcode |= AddressingModeField::encode(kMode_MR8);
   }
 }
 
