@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2ec6d39_905850ec",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-02-22T13:45:54Z",
+      "side": 1,
+      "message": "I think I prefer two explicit functions, rather than a templatized one. They just need to have the right names to make it clear how they are different.",
+      "revId": "87b581b4e765d2e93898ff038bb2acdb3eb1a3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
