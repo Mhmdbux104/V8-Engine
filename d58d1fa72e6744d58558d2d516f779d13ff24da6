@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04edab1_e3479f57",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-22T16:35:12Z",
+      "side": 0,
+      "message": "Nice!",
+      "revId": "d58d1fa72e6744d58558d2d516f779d13ff24da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
