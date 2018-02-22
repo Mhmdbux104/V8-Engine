@@ -121,16 +121,16 @@ Object.defineProperty(
   ];
   Worker = function(code){
     try {
-      __PrettyPrint(eval(code));
+      print(eval(code));
     } catch(e) {
-      __PrettyPrint(e);
+      print(e);
     }
     this.getMessage = function(){
       index = (index + 1) % 10;
       return workerMessages[index];
     }
     this.postMessage = function(msg){
-      __PrettyPrint(msg);
+      print(msg);
     }
   };
 })();
