@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c31234aa_6e44e4cb",
+        "filename": "src/char-predicates-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "OK.\nI\u0027ll remove these functions.",
+      "parentUuid": "9163a913_49093330",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5b93cdb_84ce3a83",
         "filename": "src/messages.h",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "Nice! It\u0027s good to disambiguate the errors and provide good error messages",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e8103fd_e1767394",
+        "filename": "src/messages.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll glad to hear that.",
+      "parentUuid": "c5b93cdb_84ce3a83",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2ef5e457_159e50f2",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8aff4e4e_08c6b2e3",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d469c2b4_57cf4813",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "Once you have ScanDigitsWithNumericSeparators, you can call it from here like this\n  if (allow_harmony_numeric_separator()) { \n    return ScanDigitsWithNumericSeparators(IsDecimalDigit, start_pos);\n  }\n\nYou can do the same for the ScanOctalDigits, ScanHexDigits, ScanBinaryDigits.",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8b4d69_ec67bff6",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d469c2b4_57cf4813",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ff56bae2_de86166a",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1344f3cf_9eee55bb",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd6295c9_5fa4a056",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "Let\u0027s remove this macro and instead create ScanImplictOctalDigitsWithNumericSeparators that we can call from here. This function should inline the logic of checking for numeric separators. Let\u0027s not create closures.",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1638ef34_83311324",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bd6295c9_5fa4a056",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "ad3f3e9a_c247661d",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "15c9d729_c84315df",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa5eea88_71a054b2",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 6
@@ -132,6 +258,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "Move the kind enum to the Scanner class and have ScanImplicitOctalDigits take in a pointer to a kind that it sets to the correct value. The return value of ScanImplicitOctalDigit should be changed to only indicate if there was a failure (leading to a Token::ILLEGAL).",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81cf2aa1_27354b85",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "aa5eea88_71a054b2",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -161,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "9dcbf115_cb1d2fd4",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "eb2ee7d6_aab6e4e7",
+      "range": {
+        "startLine": 1444,
+        "startChar": 0,
+        "endLine": 1448,
+        "endChar": 0
+      },
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "951de8b4_1c7d1a5c",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 6
@@ -172,6 +340,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "Please run this and the following tests with and without the flags and make sure we get the correct result",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652335ab_60b4632c",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "951de8b4_1c7d1a5c",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "50cc2717_14b1cb98",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "444ad227_3ca6de42",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18a0362b_f985bcd7",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 6
@@ -206,6 +410,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "\"0_x1\", \"0_x_1\" -- same for b, o",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e7cd85_a2a27f4a",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "18a0362b_f985bcd7",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -229,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "3f9528fa_4be4610a",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ef68b70b_de5a5784",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9dfdb5da_5ce33dbc",
         "filename": "test/mjsunit/harmony/numeric-separator.js",
         "patchSetId": 6
@@ -240,6 +480,24 @@
       "writtenOn": "2018-02-21T20:02:03Z",
       "side": 1,
       "message": "This needs a strict mode test as well",
+      "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc741315_5ff58bbb",
+        "filename": "test/mjsunit/harmony/numeric-separator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-22T16:49:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9dfdb5da_5ce33dbc",
       "revId": "75135cbc5b8f5b9c1212ee4322cbe65bb2291770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
