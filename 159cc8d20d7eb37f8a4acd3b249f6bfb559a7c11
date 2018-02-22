@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a663fe_10ab365f",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-22T07:57:28Z",
+      "side": 1,
+      "message": "Nit: Use DCHECK_IMPLIES",
+      "revId": "159cc8d20d7eb37f8a4acd3b249f6bfb559a7c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998f3874_254efc6d",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-22T07:57:28Z",
+      "side": 1,
+      "message": "Nit: Use DCHECK_IMPLIES",
+      "revId": "159cc8d20d7eb37f8a4acd3b249f6bfb559a7c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
