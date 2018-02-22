@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "379fe098_3a63e404",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T09:14:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dff03724_5ea930c7",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "874283f5_b67874f4",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 13
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "Because the RawTranslation does not hold any data to make this possible. I could store the script here. In the end, any value is OK as long as it is the same no matter where the script is loaded from. And in this mode, the information provided for source, etc., is not very helpful anyway.",
       "parentUuid": "874283f5_b67874f4",
+      "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91ad3452_b9ae754b",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T09:14:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf1471be_0184e5f7",
       "revId": "72cd5f65e78d0a57cb28195d1f2a256fd087d32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
