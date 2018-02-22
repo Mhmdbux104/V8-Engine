@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "305bae83_461aeb04",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T09:24:12Z",
+      "side": 1,
+      "message": "I guess this should be \"%016\" (with kBufferSize \u003d 17).",
+      "range": {
+        "startLine": 518,
+        "startChar": 59,
+        "endLine": 518,
+        "endChar": 62
+      },
+      "revId": "6b32932f1e08fdba861efb4cc3a48d9a2d4ecc47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176a7415_0e770062",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T09:24:12Z",
+      "side": 1,
+      "message": "And \"%08\".",
+      "range": {
+        "startLine": 526,
+        "startChar": 59,
+        "endLine": 526,
+        "endChar": 62
+      },
+      "revId": "6b32932f1e08fdba861efb4cc3a48d9a2d4ecc47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
