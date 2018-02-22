@@ -447,6 +447,8 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBuffer() {
   // The embedder-allocated backing store only exists for the off-heap case.
   if (backing_store != nullptr) {
     int32_t ref = SerializeBackingStore(backing_store, byte_length);
+    buffer->GetIsolate()->heap()->UnregisterArrayBuffer(buffer);
+    buffer->FreeBackingStore();
     buffer->set_backing_store(Smi::FromInt(ref));
   }
   SerializeObject();

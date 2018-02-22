@@ -1005,25 +1005,25 @@ struct ManuallyExternalizedBuffer {
   Handle<JSArrayBuffer> buffer_;
   void* allocation_base_;
   size_t allocation_length_;
+  bool const should_free_;
 
   ManuallyExternalizedBuffer(JSArrayBuffer* buffer, Isolate* isolate)
       : isolate_(isolate),
         buffer_(buffer, isolate),
         allocation_base_(buffer->allocation_base()),
-        allocation_length_(buffer->allocation_length()) {
-    if (!buffer->has_guard_region()) {
+        allocation_length_(buffer->allocation_length()),
+        should_free_(
+            !isolate_->wasm_engine()->allocation_tracker()->IsWasmBuffer(
+                buffer->backing_store())) {
+    if (!isolate_->wasm_engine()->allocation_tracker()->IsWasmBuffer(
+            buffer->backing_store())) {
       v8::Utils::ToLocal(buffer_)->Externalize();
     }
   }
   ~ManuallyExternalizedBuffer() {
-    if (!buffer_->has_guard_region()) {
-      if (buffer_->allocation_mode() ==
-          ArrayBuffer::Allocator::AllocationMode::kReservation) {
-        CHECK(v8::internal::FreePages(allocation_base_, allocation_length_));
-      } else {
-        isolate_->array_buffer_allocator()->Free(allocation_base_,
-                                                 allocation_length_);
-      }
+    if (should_free_) {
+      isolate_->array_buffer_allocator()->Free(
+          allocation_base_, allocation_length_, buffer_->allocation_mode());
     }
   }
 };
@@ -1069,10 +1069,6 @@ TEST(Run_WasmModule_Buffer_Externalized_GrowMem) {
 
     // Grow using an internal WASM bytecode.
     result = testing::RunWasmModuleForTesting(isolate, instance, 0, nullptr);
-    CHECK_EQ(26, result);
-    CHECK(buffer2.buffer_->was_neutered());  // growing always neuters
-    CHECK_EQ(0, buffer2.buffer_->byte_length()->Number());
-    CHECK_NE(*buffer2.buffer_, memory_object->array_buffer());
   }
   Cleanup();
 }
