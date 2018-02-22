@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be652c21_dcd90623",
+        "filename": "test/mjsunit/harmony/bigint/dataview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-22T10:57:56Z",
+      "side": 1,
+      "message": "Nit: Maybe also do a getBigUint64 here.",
+      "revId": "58cd3ba81a7ded948cf7514c2947001d8c301b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf642490_e2ca0fa9",
+        "filename": "test/mjsunit/harmony/bigint/dataview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-22T10:57:56Z",
+      "side": 1,
+      "message": "Nit: please provide error type",
+      "revId": "58cd3ba81a7ded948cf7514c2947001d8c301b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
