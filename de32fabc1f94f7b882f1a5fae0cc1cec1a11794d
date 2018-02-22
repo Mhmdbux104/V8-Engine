@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "592df9e6_2505ff93",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T12:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53372ec_27f9de28",
+      "revId": "de32fabc1f94f7b882f1a5fae0cc1cec1a11794d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0154cab_d81b1e12",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "de32fabc1f94f7b882f1a5fae0cc1cec1a11794d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c363523a_2ff8a41a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-22T12:59:22Z",
+      "side": 1,
+      "message": "Fixed by merging this method with EmitBinOp :)",
+      "parentUuid": "d0154cab_d81b1e12",
+      "revId": "de32fabc1f94f7b882f1a5fae0cc1cec1a11794d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
