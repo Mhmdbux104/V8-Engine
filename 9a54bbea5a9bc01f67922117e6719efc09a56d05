@@ -189,6 +189,30 @@
       "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a5cb66_249d1a58",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-23T13:24:06Z",
+      "side": 1,
+      "message": "Ah, I see. It is a bit sad that we are not consistent between JavaScript and Wasm, but I think I can live with it.",
+      "parentUuid": "2edbfc6d_e905b076",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 33
+      },
+      "revId": "9a54bbea5a9bc01f67922117e6719efc09a56d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
