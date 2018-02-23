@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "472022e7_544530b1",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "46345488_d343f45b",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fae8be12_08f1d4d0",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-23T00:37:36Z",
       "side": 1,
       "message": "This should be set only for the DECIMAL_WITH_LEADING_ZERO case.",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e33ad0_ea50f9ee",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fae8be12_08f1d4d0",
       "revId": "8332683355626eeec06b15bee705abbe8ada3120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "31b580e3_68e90105",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "64305c3b_ad068a3e",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "941e7796_8e228b3e",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2018-02-23T00:37:36Z",
       "side": 1,
       "message": "nit: ScanDecimalAsSmi and ScanDecimalAsSmiWithNumericSeparators",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62cb5825_8840799e",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "941e7796_8e228b3e",
       "revId": "8332683355626eeec06b15bee705abbe8ada3120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "477f059d_dde28bad",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "05ee0449_d291167c",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99d98e25_b1c0d2b1",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2018-02-23T00:37:36Z",
       "side": 1,
       "message": "Can you run these tests without the flag as well?",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e433d44e_f5b7d969",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "99d98e25_b1c0d2b1",
       "revId": "8332683355626eeec06b15bee705abbe8ada3120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "74ed9fe5_f5e8eafb",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5cab26e0_f8b0ab1d",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23751070_ac707f62",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 8
@@ -132,6 +258,24 @@
       "writtenOn": "2018-02-23T00:00:21Z",
       "side": 1,
       "message": "Can we add a test that verifies e.g. `\u0027\\u{10_FFFF}\u0027` throws? https://github.com/tc39/proposal-numeric-separator/issues/25",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffea708_9d68bf3f",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T03:10:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "23751070_ac707f62",
       "revId": "8332683355626eeec06b15bee705abbe8ada3120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
