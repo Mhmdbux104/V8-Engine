@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4bb6a3fe_130f6145",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-23T14:42:45Z",
+      "side": 1,
+      "message": "It is used in MemOperand below. On MIPS we have only one addressing mode: base + index. So we need to place offset_reg along with src_addr in this case to represent base and then add offset_imm. That\u0027s the usage of src register here. Maybe it should be better to change name to from `src` to `base` so it could be much easier to understand it? Am I missing something else that you are trying to tell me?",
+      "parentUuid": "e591d356_91fa9002",
+      "revId": "61c18e7f244758daff0d2f9098a298dac9c21331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e90147f_a1ae7f36",
         "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-23T13:36:27Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "61c18e7f244758daff0d2f9098a298dac9c21331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48382178_eba9af7e",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-23T14:42:45Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "3e90147f_a1ae7f36",
       "revId": "61c18e7f244758daff0d2f9098a298dac9c21331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
