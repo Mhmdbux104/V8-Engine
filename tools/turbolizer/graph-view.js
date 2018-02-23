@@ -481,7 +481,7 @@ class GraphView extends View {
 
   hideUnselectedAction(graph) {
     var unselected = graph.visibleNodes.filter(function(n) {
-      return !this.classList.contains("selected");
+      return !this.classList.includes("selected");
     });
     unselected.each(function(n) {
       n.visible = false;
@@ -491,7 +491,7 @@ class GraphView extends View {
 
   hideSelectedAction(graph) {
     var selected = graph.visibleNodes.filter(function(n) {
-      return this.classList.contains("selected");
+      return this.classList.includes("selected");
     });
     selected.each(function(n) {
       n.visible = false;
@@ -1023,7 +1023,7 @@ class GraphView extends View {
     var minX, maxX, minY, maxY;
     var hasSelection = false;
     graph.visibleNodes.each(function(n) {
-      if (this.classList.contains("selected")) {
+      if (this.classList.includes("selected")) {
         hasSelection = true;
         minX = minX ? Math.min(minX, n.x) : n.x;
         maxX = maxX ? Math.max(maxX, n.x + n.getTotalNodeWidth()) :
