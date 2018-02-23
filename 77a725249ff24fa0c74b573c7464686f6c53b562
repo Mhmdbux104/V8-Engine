@@ -22,6 +22,30 @@
       "revId": "77a725249ff24fa0c74b573c7464686f6c53b562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24a9d58_e3cd0826",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-02-23T20:39:29Z",
+      "side": 1,
+      "message": "I agree, I would like to make this simpler. It\u0027s currently in an inconsistent state since I\u0027ve been trying to make incremental steps towards a better world. https://crrev.com/c/850550 should be able to be a step towards this.\n\nUnfortunately, this still introduces two classes of guard regions - the mini guards that are used with masking, and the large guards that are used for trap handlers. We\u0027ll need to treat these as different concepts, but I think overall the code will get simpler since most of the code will be able to treat all Wasm memories the same. Only the trap handler code will have to make sure the guard regions are big enough.",
+      "parentUuid": "34636f34_0ad4b675",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "77a725249ff24fa0c74b573c7464686f6c53b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
