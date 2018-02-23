@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "46345488_d343f45b",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "This can be moved into the ScanDigitsWithNumericSeparators, right? Same for other methods below",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae8be12_08f1d4d0",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "This should be set only for the DECIMAL_WITH_LEADING_ZERO case.",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64305c3b_ad068a3e",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "if (!ScanDecimalDigits(..)) return Token::ILLEGAL\n\nSame below as well",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941e7796_8e228b3e",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "nit: ScanDecimalAsSmi and ScanDecimalAsSmiWithNumericSeparators",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ee0449_d291167c",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "Can you run these tests without the flag as well?",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d98e25_b1c0d2b1",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "Can you run these tests without the flag as well?",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cab26e0_f8b0ab1d",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-02-23T00:37:36Z",
+      "side": 1,
+      "message": "Can you run these tests without the flag as well?",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23751070_ac707f62",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 8
