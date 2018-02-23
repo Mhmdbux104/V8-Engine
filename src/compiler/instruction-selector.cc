@@ -238,6 +238,21 @@ Instruction* InstructionSelector::Emit(Instruction* instr) {
   return instr;
 }
 
+Instruction* InstructionSelector::EmitWithContinuation(
+    InstructionCode opcode, InstructionOperand a, InstructionOperand b,
+    OperandGenerator* g, FlagsContinuation* cont) {
+  DCHECK(cont->IsBranch());
+  return Emit(opcode, g->NoOutput(), a, b, g->Label(cont->true_block()),
+              g->Label(cont->false_block()));
+}
+
+Instruction* InstructionSelector::EmitWithContinuation(
+    InstructionCode opcode, InstructionOperand a, OperandGenerator* g,
+    FlagsContinuation* cont) {
+  DCHECK(cont->IsBranch());
+  return Emit(opcode, g->NoOutput(), a, g->Label(cont->true_block()),
+              g->Label(cont->false_block()));
+}
 
 bool InstructionSelector::CanCover(Node* user, Node* node) const {
   // 1. Both {user} and {node} must be in the same basic block.
@@ -1059,7 +1074,13 @@ void InstructionSelector::VisitControl(BasicBlock* block) {
     case BasicBlock::kDeoptimize: {
       DeoptimizeParameters p = DeoptimizeParametersOf(input->op());
       Node* value = input->InputAt(0);
-      return VisitDeoptimize(p.kind(), p.reason(), p.feedback(), value);
+      LoadPoisoning poisoning =
+          p.is_safety_check() == IsSafetyCheck::kSafetyCheck
+              ? load_poisoning_
+              : LoadPoisoning::kDontPoison;
+      FlagsContinuation cont = FlagsContinuation::ForDeoptimize(
+          kNotEqual, p.kind(), p.reason(), p.feedback(), value, poisoning);
+      return VisitDeoptimize(&cont);
     }
     case BasicBlock::kThrow:
       DCHECK_EQ(IrOpcode::kThrow, input->opcode());
@@ -2602,33 +2623,33 @@ void InstructionSelector::VisitTrapUnless(Node* node,
   VisitWordCompareZero(node, node->InputAt(0), &cont);
 }
 
-Instruction* InstructionSelector::EmitDeoptimize(
-    InstructionCode opcode, InstructionOperand output, InstructionOperand a,
-    DeoptimizeKind kind, DeoptimizeReason reason,
-    VectorSlotPair const& feedback, Node* frame_state) {
+Instruction* InstructionSelector::EmitDeoptimize(InstructionCode opcode,
+                                                 InstructionOperand output,
+                                                 InstructionOperand a,
+                                                 FlagsContinuation* cont) {
   size_t output_count = output.IsInvalid() ? 0 : 1;
   InstructionOperand inputs[] = {a};
   size_t input_count = arraysize(inputs);
   return EmitDeoptimize(opcode, output_count, &output, input_count, inputs,
-                        kind, reason, feedback, frame_state);
+                        cont);
 }
 
-Instruction* InstructionSelector::EmitDeoptimize(
-    InstructionCode opcode, InstructionOperand output, InstructionOperand a,
-    InstructionOperand b, DeoptimizeKind kind, DeoptimizeReason reason,
-    VectorSlotPair const& feedback, Node* frame_state) {
+Instruction* InstructionSelector::EmitDeoptimize(InstructionCode opcode,
+                                                 InstructionOperand output,
+                                                 InstructionOperand a,
+                                                 InstructionOperand b,
+                                                 FlagsContinuation* cont) {
   size_t output_count = output.IsInvalid() ? 0 : 1;
   InstructionOperand inputs[] = {a, b};
   size_t input_count = arraysize(inputs);
   return EmitDeoptimize(opcode, output_count, &output, input_count, inputs,
-                        kind, reason, feedback, frame_state);
+                        cont);
 }
 
 Instruction* InstructionSelector::EmitDeoptimize(
     InstructionCode opcode, size_t output_count, InstructionOperand* outputs,
-    size_t input_count, InstructionOperand* inputs, DeoptimizeKind kind,
-    DeoptimizeReason reason, VectorSlotPair const& feedback,
-    Node* frame_state) {
+    size_t input_count, InstructionOperand* inputs, FlagsContinuation* cont) {
+  Node* frame_state = cont->frame_state();
   OperandGenerator g(this);
   FrameStateDescriptor* const descriptor = GetFrameStateDescriptor(frame_state);
   InstructionOperandVector args(instruction_zone());
@@ -2637,9 +2658,9 @@ Instruction* InstructionSelector::EmitDeoptimize(
     args.push_back(inputs[i]);
   }
   opcode |= MiscField::encode(static_cast<int>(input_count));
-  DCHECK_NE(DeoptimizeKind::kLazy, kind);
-  int const state_id =
-      sequence()->AddDeoptimizationEntry(descriptor, kind, reason, feedback);
+  DCHECK_NE(DeoptimizeKind::kLazy, cont->kind());
+  int const state_id = sequence()->AddDeoptimizationEntry(
+      descriptor, cont->kind(), cont->reason(), cont->feedback());
   args.push_back(g.TempImmediate(state_id));
   StateObjectDeduplicator deduplicator(instruction_zone());
   AddInputsToFrameStateDescriptor(descriptor, frame_state, &g, &deduplicator,
@@ -2655,12 +2676,8 @@ void InstructionSelector::EmitIdentity(Node* node) {
   SetRename(node, node->InputAt(0));
 }
 
-void InstructionSelector::VisitDeoptimize(DeoptimizeKind kind,
-                                          DeoptimizeReason reason,
-                                          VectorSlotPair const& feedback,
-                                          Node* value) {
-  EmitDeoptimize(kArchDeoptimize, 0, nullptr, 0, nullptr, kind, reason,
-                 feedback, value);
+void InstructionSelector::VisitDeoptimize(FlagsContinuation* cont) {
+  EmitDeoptimize(kArchDeoptimize, 0, nullptr, 0, nullptr, cont);
 }
 
 void InstructionSelector::VisitThrow(Node* node) {
