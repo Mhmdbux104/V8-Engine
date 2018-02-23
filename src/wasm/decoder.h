@@ -19,14 +19,14 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-#define TRACE(...)                                    \
-  do {                                                \
-    if (FLAG_trace_wasm_decoder) PrintF(__VA_ARGS__); \
+#define TRACE_IF(cond, ...)                  \
+  do {                                       \
+    if (FLAG_trace_wasm_decoder && (cond)) { \
+      __VA_ARGS__;                           \
+    }                                        \
   } while (false)
-#define TRACE_IF(cond, ...)                                     \
-  do {                                                          \
-    if (FLAG_trace_wasm_decoder && (cond)) PrintF(__VA_ARGS__); \
-  } while (false)
+
+#define TRACE(...) TRACE_IF(true, __VA_ARGS__)
 
 // A {DecodeResult} only stores the failure / success status, but no data. Thus
 // we use {nullptr_t} as data value, such that the only valid data stored in
@@ -34,10 +34,142 @@ namespace wasm {
 // Storing {void} would require template specialization.
 using DecodeResult = Result<std::nullptr_t>;
 
+template <size_t kMaxLen>
+struct DecoderTraceBuffer {
+  size_t max_len() const { return kMaxLen; }
+
+  DecoderTraceBuffer() {}
+
+  void Write(const char* format, va_list& va_args) {
+    size_t remaining_len = kMaxLen - len;
+    Vector<char> remaining_msg_space(buffer + len, remaining_len);
+    int added_len = VSNPrintF(remaining_msg_space, format, va_args);
+    len += added_len < 0 ? remaining_len : added_len;
+    buffer[len < kMaxLen ? len : kMaxLen - 1] = 0;
+  }
+
+  PRINTF_FORMAT(2, 3)
+  void Write(const char* format, ...) {
+    va_list va_args;
+    va_start(va_args, format);
+    Write(format, va_args);
+    va_end(va_args);
+  }
+
+  size_t Flush(size_t max_chars = kMaxLen) {
+    size_t chunk = len < max_chars ? len : kMaxLen;
+    PrintF("%.*s", static_cast<int>(chunk), buffer);
+    len -= chunk;
+    if (len > 0) {
+      memmove(buffer, buffer + chunk, len);
+    }
+    return chunk;
+  }
+
+  Vector<char> vector() { return Vector<char>(buffer + len, kMaxLen - len); }
+  char buffer[kMaxLen];
+  size_t len = 0;
+
+  DISALLOW_COPY_AND_ASSIGN(DecoderTraceBuffer);
+};
+
 // A helper utility to decode bytes, integers, fields, varints, etc, from
 // a buffer of bytes.
 class Decoder {
  public:
+  // Classes DecoderTraceBuffer and TraceLine handles tracing messages/assembly
+  // instructions output, and have the following formats:
+  //
+  //    message     : address  Message
+  //    instruction : address  Inst Control Stack
+  //
+  // To write to fields Inst, Control, Stack, and Message use the 'Write' method
+  // with the appropriate suffix in class Decoder.
+  //
+  // The address of a message/instruction is automatically inserted.
+  //
+  // To finish writing a line use the 'Writeln' method with an appropriate
+  // suffix, which will then cause the line to printed.
+  //
+  // Note: message/instruction lines are maintained separately, and hence
+  // updates between the two can be intermingled.
+  //
+  // Note: The formatting of messages/instructions is automatically handled,
+  // including:
+  //
+  //    1) the insertion of continuation lines if necessary for long fields.
+  //    2) Truncating very long fields.
+  struct TraceLine {
+    enum class State {
+      AtNewline,
+      InInstAddress,
+      InInst,
+      InControl,
+      InStack,
+      InMessageAddress,
+      InMessage
+    };
+
+    // Override the buffer offset/address prefix used by TraceLine for the
+    // lifetime of the instance.
+    struct Scope {
+      // Temporarily override pc address handling to use values relative to pc
+      // base.
+      Scope(Decoder* decoder, uint32_t buffer_offset, const char* pc_prefix)
+          : trace_(decoder->trace_msg),
+            old_buffer_offset_(buffer_offset),
+            old_pc_prefix_(trace_.pc_prefix_) {
+        trace_.buffer_offset_ = buffer_offset;
+        trace_.pc_prefix_ = pc_prefix;
+      }
+
+      ~Scope() {
+        trace_.buffer_offset_ = old_buffer_offset_;
+        trace_.pc_prefix_ = old_pc_prefix_;
+      }
+
+     private:
+      TraceLine& trace_;
+      const uint32_t old_buffer_offset_;
+      const char* old_pc_prefix_;
+    };
+
+    explicit TraceLine(Decoder* decoder)
+        : decoder_(decoder), buffer_offset_(decoder->buffer_offset_) {}
+
+    ~TraceLine() {
+      FlushMessage();
+      FlushInstruction();
+    }
+
+    void Reset() { buffer_offset_ = decoder_->buffer_offset_; }
+
+    uint32_t pc_offset() const {
+      return static_cast<uint32_t>(decoder_->pc_ - decoder_->start_) +
+             buffer_offset_;
+    }
+
+    State message_state_ = State::AtNewline;
+    DecoderTraceBuffer<32> messaddr_buf_;
+    DecoderTraceBuffer<256> message_buf_;
+
+    State inst_state_ = State::AtNewline;
+    DecoderTraceBuffer<32> instaddr_buf_;
+    DecoderTraceBuffer<128> inst_buf_;
+    DecoderTraceBuffer<64> control_buf_;
+    DecoderTraceBuffer<256> stack_buf_;
+
+    Decoder* decoder_;
+
+    uint32_t buffer_offset_ = 0;
+    const char* pc_prefix_ = "+";
+
+    void FlushInstruction();
+    void FlushMessage();
+    void MaybeWriteMessageAddress();
+    void MaybeWriteInstAddress();
+  };
+
   enum ValidateFlag : bool { kValidate = true, kNoValidate = false };
 
   enum AdvancePCFlag : bool { kAdvancePc = true, kNoAdvancePc = false };
@@ -48,13 +180,41 @@ class Decoder {
       : Decoder(start, start, end, buffer_offset) {}
   Decoder(const byte* start, const byte* pc, const byte* end,
           uint32_t buffer_offset = 0)
-      : start_(start), pc_(pc), end_(end), buffer_offset_(buffer_offset) {
+      : start_(start),
+        pc_(pc),
+        end_(end),
+        buffer_offset_(buffer_offset),
+        trace_msg(this) {
     DCHECK_LE(start, pc);
     DCHECK_LE(pc, end);
     DCHECK_EQ(static_cast<uint32_t>(end - start), end - start);
   }
 
   virtual ~Decoder() {}
+
+  void Traceln();
+  PRINTF_FORMAT(2, 3)
+  void TraceMessage(const char* format, ...);
+  PRINTF_FORMAT(2, 3)
+  void TracelnMessage(const char* format = nullptr, ...);
+  PRINTF_FORMAT(2, 3)
+  void TraceInst(const char* format, ...);
+  PRINTF_FORMAT(2, 3)
+  void TracelnInst(const char* format = nullptr, ...);
+  PRINTF_FORMAT(2, 3)
+  void TraceControl(const char* format, ...);
+  PRINTF_FORMAT(2, 3)
+  void TracelnControl(const char* format = nullptr, ...);
+  PRINTF_FORMAT(2, 3)
+  void TraceStack(const char* format, ...);
+  PRINTF_FORMAT(2, 3)
+  void TracelnStack(const char* format = nullptr, ...);
+
+  typedef std::function<int(Vector<char> buffer)> PrintFunction;
+  void TraceMessagePrint(PrintFunction print);
+  void TraceInstPrint(PrintFunction print);
+  void TraceControlPrint(PrintFunction print);
+  void TraceStackPrint(PrintFunction print);
 
   inline bool validate_size(const byte* pc, uint32_t length, const char* msg) {
     DCHECK_LE(start_, pc);
@@ -156,7 +316,7 @@ class Decoder {
   // Consume {size} bytes and send them to the bit bucket, advancing {pc_}.
   void consume_bytes(uint32_t size, const char* name = "skip") {
     // Only trace if the name is not null.
-    TRACE_IF(name, "  +%u  %-20s: %u bytes\n", pc_offset(), name, size);
+    TRACE_IF(name, TracelnMessage("%-20s: %u bytes", name, size));
     if (checkAvailable(size)) {
       pc_ += size;
     } else {
@@ -206,13 +366,15 @@ class Decoder {
   // Debugging helper to print a bytes range as hex bytes.
   void traceByteRange(const byte* start, const byte* end) {
     DCHECK_LE(start, end);
-    for (const byte* p = start; p < end; ++p) TRACE("%02x ", *p);
+    for (const byte* p = start; p < end; ++p) {
+      TRACE(TraceMessage("%02x ", *p));
+    }
   }
 
   // Debugging helper to print bytes up to the end.
   void traceOffEnd() {
     traceByteRange(pc_, end_);
-    TRACE("<end>\n");
+    TRACE(TracelnMessage("<end>"));
   }
 
   // Converts the given value to a {Result}, copying the error if necessary.
@@ -220,7 +382,7 @@ class Decoder {
   Result<U> toResult(T&& val) {
     Result<U> result(std::forward<T>(val));
     if (failed()) {
-      TRACE("Result error: %s\n", error_msg_.c_str());
+      TRACE(TracelnMessage("Result error: %s", error_msg_.c_str()));
       result.error(error_offset_, std::move(error_msg_));
     }
     return result;
@@ -236,6 +398,7 @@ class Decoder {
     buffer_offset_ = buffer_offset;
     error_offset_ = 0;
     error_msg_.clear();
+    trace_msg.Reset();
   }
 
   void Reset(Vector<const uint8_t> bytes, uint32_t buffer_offset = 0) {
@@ -268,6 +431,7 @@ class Decoder {
   uint32_t buffer_offset_;
   uint32_t error_offset_ = 0;
   std::string error_msg_;
+  TraceLine trace_msg;
 
  private:
   template <typename IntType, bool validate>
@@ -282,7 +446,7 @@ class Decoder {
 
   template <typename IntType>
   inline IntType consume_little_endian(const char* name) {
-    TRACE("  +%u  %-20s: ", pc_offset(), name);
+    TRACE(TraceMessage("%-20s: ", name));
     if (!checkAvailable(sizeof(IntType))) {
       traceOffEnd();
       pc_ = end_;
@@ -290,7 +454,7 @@ class Decoder {
     }
     IntType val = read_little_endian<IntType, false>(pc_, name);
     traceByteRange(pc_, pc_ + sizeof(IntType));
-    TRACE("= %d\n", val);
+    TRACE(TracelnMessage("= %d", val));
     pc_ += sizeof(IntType);
     return val;
   }
@@ -300,7 +464,7 @@ class Decoder {
   inline IntType read_leb(const byte* pc, uint32_t* length,
                           const char* name = "varint") {
     DCHECK_IMPLIES(advance_pc, pc == pc_);
-    TRACE_IF(trace, "  +%u  %-20s: ", pc_offset(), name);
+    TRACE_IF(trace, this->TraceMessage("%-20s: ", name));
     return read_leb_tail<IntType, validate, advance_pc, trace, 0>(pc, length,
                                                                   name, 0);
   }
@@ -320,7 +484,7 @@ class Decoder {
     if (!at_end) {
       DCHECK_LT(pc, end_);
       b = *pc;
-      TRACE_IF(trace, "%02x ", b);
+      TRACE_IF(trace, this->TraceMessage("%02x ", b));
       result = result | ((static_cast<IntType>(b) & 0x7f) << shift);
     }
     if (!is_last_byte && (b & 0x80)) {
@@ -334,7 +498,8 @@ class Decoder {
     if (advance_pc) pc_ = pc + (at_end ? 0 : 1);
     *length = byte_index + (at_end ? 0 : 1);
     if (validate && (at_end || (b & 0x80))) {
-      TRACE_IF(trace, at_end ? "<end> " : "<length overflow> ");
+      TRACE_IF(trace,
+               this->TraceMessage(at_end ? "<end> " : "<length overflow> "));
       errorf(pc, "expected %s", name);
       result = 0;
     }
@@ -363,11 +528,12 @@ class Decoder {
         is_signed ? Max(0, int{8 * sizeof(IntType)} - shift - 7) : 0;
     // Perform sign extension.
     result = (result << sign_ext_shift) >> sign_ext_shift;
-    if (trace && is_signed) {
-      TRACE("= %" PRIi64 "\n", static_cast<int64_t>(result));
-    } else if (trace) {
-      TRACE("= %" PRIu64 "\n", static_cast<uint64_t>(result));
-    }
+    TRACE_IF(trace,
+             if (is_signed) {
+               TracelnMessage("= %" PRIi64, static_cast<int64_t>(result));
+             } else {
+               TracelnMessage("= %" PRIu64, static_cast<uint64_t>(result));
+             });
     return result;
   }
 };
@@ -394,6 +560,8 @@ class WireBytesRef {
 };
 
 #undef TRACE
+#undef TRACE_IF
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
