@@ -22,6 +22,30 @@
       "revId": "af4e28a69d9166e47c1b3cb456025284855d6bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0171940d_608bd071",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-02-23T13:07:33Z",
+      "side": 1,
+      "message": "I think in all the cases like this one, there\u0027s a tail-call at the bottom of the function that uses the raw Int32T argc directly.",
+      "parentUuid": "a8158cab_2d3d2ecd",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 894,
+        "endChar": 75
+      },
+      "revId": "af4e28a69d9166e47c1b3cb456025284855d6bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
