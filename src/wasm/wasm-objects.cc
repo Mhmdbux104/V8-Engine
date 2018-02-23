@@ -1049,9 +1049,9 @@ int FindBreakpointInfoInsertPos(Isolate* isolate,
 
 }  // namespace
 
-void WasmSharedModuleData::AddBreakpoint(Handle<WasmSharedModuleData> shared,
-                                         int position,
-                                         Handle<Object> break_point_object) {
+void WasmSharedModuleData::AddBreakpoint(
+    Handle<WasmSharedModuleData> shared, int position,
+    Handle<BreakPoint> break_point_object) {
   Isolate* isolate = shared->GetIsolate();
   Handle<FixedArray> breakpoint_infos;
   if (shared->has_breakpoint_infos()) {
@@ -1811,10 +1811,9 @@ bool WasmSharedModuleData::GetPositionInfo(uint32_t position,
   return true;
 }
 
-
 bool WasmCompiledModule::SetBreakPoint(
     Handle<WasmCompiledModule> compiled_module, int* position,
-    Handle<Object> break_point_object) {
+    Handle<BreakPoint> break_point_object) {
   Isolate* isolate = compiled_module->GetIsolate();
   Handle<WasmSharedModuleData> shared(compiled_module->shared(), isolate);
 

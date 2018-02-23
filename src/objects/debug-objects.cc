@@ -76,7 +76,7 @@ Object* DebugInfo::GetBreakPointInfo(int source_position) {
 }
 
 bool DebugInfo::ClearBreakPoint(Handle<DebugInfo> debug_info,
-                                Handle<Object> break_point_object) {
+                                Handle<BreakPoint> break_point_object) {
   DCHECK(debug_info->HasBreakInfo());
   Isolate* isolate = debug_info->GetIsolate();
 
@@ -94,7 +94,7 @@ bool DebugInfo::ClearBreakPoint(Handle<DebugInfo> debug_info,
 }
 
 void DebugInfo::SetBreakPoint(Handle<DebugInfo> debug_info, int source_position,
-                              Handle<Object> break_point_object) {
+                              Handle<BreakPoint> break_point_object) {
   DCHECK(debug_info->HasBreakInfo());
   Isolate* isolate = debug_info->GetIsolate();
   Handle<Object> break_point_info(
@@ -166,7 +166,7 @@ int DebugInfo::GetBreakPointCount() {
 }
 
 Handle<Object> DebugInfo::FindBreakPointInfo(
-    Handle<DebugInfo> debug_info, Handle<Object> break_point_object) {
+    Handle<DebugInfo> debug_info, Handle<BreakPoint> break_point_object) {
   DCHECK(debug_info->HasBreakInfo());
   Isolate* isolate = debug_info->GetIsolate();
   for (int i = 0; i < debug_info->break_points()->length(); i++) {
@@ -199,12 +199,7 @@ bool DebugInfo::ClearCoverageInfo() {
 }
 
 namespace {
-bool IsEqual(Object* break_point1, Object* break_point2) {
-  // TODO(kozyatinskiy): remove non-BreakPoint logic once the JS debug API has
-  // been removed.
-  if (break_point1->IsBreakPoint() != break_point2->IsBreakPoint())
-    return false;
-  if (!break_point1->IsBreakPoint()) return break_point1 == break_point2;
+bool IsEqual(BreakPoint* break_point1, BreakPoint* break_point2) {
   return BreakPoint::cast(break_point1)->id() ==
          BreakPoint::cast(break_point2)->id();
 }
@@ -212,13 +207,14 @@ bool IsEqual(Object* break_point1, Object* break_point2) {
 
 // Remove the specified break point object.
 void BreakPointInfo::ClearBreakPoint(Handle<BreakPointInfo> break_point_info,
-                                     Handle<Object> break_point_object) {
+                                     Handle<BreakPoint> break_point_object) {
   Isolate* isolate = break_point_info->GetIsolate();
   // If there are no break points just ignore.
   if (break_point_info->break_point_objects()->IsUndefined(isolate)) return;
   // If there is a single break point clear it if it is the same.
   if (!break_point_info->break_point_objects()->IsFixedArray()) {
-    if (IsEqual(break_point_info->break_point_objects(), *break_point_object)) {
+    if (IsEqual(BreakPoint::cast(break_point_info->break_point_objects()),
+                *break_point_object)) {
       break_point_info->set_break_point_objects(
           isolate->heap()->undefined_value());
     }
@@ -232,7 +228,7 @@ void BreakPointInfo::ClearBreakPoint(Handle<BreakPointInfo> break_point_info,
       isolate->factory()->NewFixedArray(old_array->length() - 1);
   int found_count = 0;
   for (int i = 0; i < old_array->length(); i++) {
-    if (IsEqual(old_array->get(i), *break_point_object)) {
+    if (IsEqual(BreakPoint::cast(old_array->get(i)), *break_point_object)) {
       DCHECK_EQ(found_count, 0);
       found_count++;
     } else {
@@ -245,7 +241,7 @@ void BreakPointInfo::ClearBreakPoint(Handle<BreakPointInfo> break_point_info,
 
 // Add the specified break point object.
 void BreakPointInfo::SetBreakPoint(Handle<BreakPointInfo> break_point_info,
-                                   Handle<Object> break_point_object) {
+                                   Handle<BreakPoint> break_point_object) {
   Isolate* isolate = break_point_info->GetIsolate();
 
   // If there was no break point objects before just set it.
@@ -270,7 +266,8 @@ void BreakPointInfo::SetBreakPoint(Handle<BreakPointInfo> break_point_info,
       isolate->factory()->NewFixedArray(old_array->length() + 1);
   for (int i = 0; i < old_array->length(); i++) {
     // If the break point was there before just ignore.
-    if (IsEqual(old_array->get(i), *break_point_object)) return;
+    if (IsEqual(BreakPoint::cast(old_array->get(i)), *break_point_object))
+      return;
     new_array->set(i, old_array->get(i));
   }
   // Add the new break point.
@@ -280,7 +277,7 @@ void BreakPointInfo::SetBreakPoint(Handle<BreakPointInfo> break_point_info,
 
 bool BreakPointInfo::HasBreakPointObject(
     Handle<BreakPointInfo> break_point_info,
-    Handle<Object> break_point_object) {
+    Handle<BreakPoint> break_point_object) {
   // No break point.
   Isolate* isolate = break_point_info->GetIsolate();
   if (break_point_info->break_point_objects()->IsUndefined(isolate)) {
@@ -288,13 +285,13 @@ bool BreakPointInfo::HasBreakPointObject(
   }
   // Single break point.
   if (!break_point_info->break_point_objects()->IsFixedArray()) {
-    return IsEqual(break_point_info->break_point_objects(),
+    return IsEqual(BreakPoint::cast(break_point_info->break_point_objects()),
                    *break_point_object);
   }
   // Multiple break points.
   FixedArray* array = FixedArray::cast(break_point_info->break_point_objects());
   for (int i = 0; i < array->length(); i++) {
-    if (IsEqual(array->get(i), *break_point_object)) {
+    if (IsEqual(BreakPoint::cast(array->get(i)), *break_point_object)) {
       return true;
     }
   }
