@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08a9750_7a863ebf",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-02-23T11:17:50Z",
+      "side": 1,
+      "message": "If we\u0027re coming for the `kArm64LdrW` path then `value` will be a 32-bit W register which should trigger an assertion in the assembler as `kSpeculationPoisonRegister` is a 64-bit X register. You can use `value.Is64Bits()` to find this out and use `kSpeculationPoisonRegister.W()` to convert it.",
+      "revId": "e39e98f6c449f158a38161df84daedf6017f9e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f07a4c8_41605837",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2018-02-23T11:17:50Z",
+      "side": 1,
+      "message": "Interesting, did you consider using kArm64Tst32 as is done for the deopt path?\n\n    if (cont-\u003eIsPoisoned()) {\n      Emit(cont-\u003eEncode(kArm64Tst32), g.NoOutput(), g.UseRegister(value),\n           g.UseRegister(value), g.Label(cont-\u003etrue_block()),\n           g.Label(cont-\u003efalse_block()));\n    } else {\n      Emit(cont-\u003eEncode(kArm64CompareAndBranch32), g.NoOutput(),\n           g.UseRegister(value), g.Label(cont-\u003etrue_block()),\n           g.Label(cont-\u003efalse_block()));\n    }\n\nAlternatively, we could also generate \"cmp wN, #0\" instead of \"tst wN, wN\", although I haven\u0027t tested it:\n\n    Emit(cont-\u003eEncode(kArm64Cmp32), g.NoOutput(), g.UseRegister(value),\n           g.TempImmediate(0), g.Label(cont-\u003etrue_block()),\n           g.Label(cont-\u003efalse_block()));\n\nWhat do you think? Am I missing something?",
+      "revId": "e39e98f6c449f158a38161df84daedf6017f9e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
