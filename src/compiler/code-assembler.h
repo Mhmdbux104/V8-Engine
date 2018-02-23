@@ -31,6 +31,10 @@ class JSCollection;
 class JSWeakCollection;
 class JSWeakMap;
 class JSWeakSet;
+class PromiseCapability;
+class PromiseFulfillReactionJobTask;
+class PromiseReaction;
+class PromiseRejectReactionJobTask;
 class Factory;
 class Zone;
 
@@ -210,6 +214,7 @@ class MapCache;
 class MutableHeapNumber;
 class NativeContext;
 class NumberWrapper;
+class PromiseReactionJobTask;
 class ScriptWrapper;
 class SloppyArgumentsElements;
 class StringWrapper;
