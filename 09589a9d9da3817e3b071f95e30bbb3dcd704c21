@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cebd2d7_2fae52bd",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-02-23T01:14:39Z",
+      "side": 1,
+      "message": "Add a comment here and below explaining that in this case we are using replacement type of input instead of the one of the node that\u0027s effected by it.",
+      "range": {
+        "startLine": 793,
+        "startChar": 19,
+        "endLine": 793,
+        "endChar": 25
+      },
+      "revId": "09589a9d9da3817e3b071f95e30bbb3dcd704c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
