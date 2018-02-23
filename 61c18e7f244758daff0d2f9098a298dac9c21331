@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e591d356_91fa9002",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-23T13:36:27Z",
+      "side": 1,
+      "message": "On 64 bit, you don\u0027t need this weird construct, as the src register is not used in the switch below. Compare liftoff-assembler-x64.h.",
+      "revId": "61c18e7f244758daff0d2f9098a298dac9c21331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e90147f_a1ae7f36",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-23T13:36:27Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "61c18e7f244758daff0d2f9098a298dac9c21331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
