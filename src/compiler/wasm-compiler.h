@@ -389,7 +389,7 @@ class WasmGraphBuilder {
   Node* StoreMem(MachineRepresentation mem_rep, Node* index, uint32_t offset,
                  uint32_t alignment, Node* val, wasm::WasmCodePosition position,
                  wasm::ValueType type);
-  static void PrintDebugName(Node* node);
+  static int PrintDebugName(Vector<char> buffer, Node* node);
 
   void set_wasm_context(Node* wasm_context) {
     this->wasm_context_ = wasm_context;
