@@ -16,6 +16,24 @@
       "revId": "9cd88c5a0a689da056899dabe80e18b92ab610fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a539c6f_6c57f51a",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-02-23T23:32:54Z",
+      "side": 1,
+      "message": "Ack.  That would be consistent.  I\u0027ll abandon this CL.",
+      "parentUuid": "83d6f053_a101739e",
+      "revId": "9cd88c5a0a689da056899dabe80e18b92ab610fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
