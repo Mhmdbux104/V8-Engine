@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83d6f053_a101739e",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-23T22:00:33Z",
+      "side": 1,
+      "message": "We should instead release the object on the client. In fact, we do it for other inspect scenarios except for queryObjects.",
+      "revId": "9cd88c5a0a689da056899dabe80e18b92ab610fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
