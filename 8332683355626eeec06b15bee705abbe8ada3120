@@ -212,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "909b41b1_6534d82c",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T09:18:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "eac62aab_9d0b9a69",
+      "range": {
+        "startLine": 743,
+        "startChar": 34,
+        "endLine": 743,
+        "endChar": 39
+      },
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f558ff0_530b91f3",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 8
