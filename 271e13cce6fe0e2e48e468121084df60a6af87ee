@@ -22,6 +22,30 @@
       "revId": "271e13cce6fe0e2e48e468121084df60a6af87ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72faf64_4f666592",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-23T13:45:02Z",
+      "side": 1,
+      "message": "Ack. Maybe we can even make Operand immutable, such that all fields are only set once in the constructor. Are you OK with adding a TODO and fixing this in a separate CL?",
+      "parentUuid": "f9795fb5_d50c70df",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 24
+      },
+      "revId": "271e13cce6fe0e2e48e468121084df60a6af87ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
