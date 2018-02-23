@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23751070_ac707f62",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-23T00:00:21Z",
+      "side": 1,
+      "message": "Can we add a test that verifies e.g. `\u0027\\u{10_FFFF}\u0027` throws? https://github.com/tc39/proposal-numeric-separator/issues/25",
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
