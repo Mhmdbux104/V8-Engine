@@ -34,6 +34,24 @@
       "revId": "bf454b02f8dac81048a37e5d2a03c19e3363b17f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4677b33_16f44705",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6137,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-02-23T17:56:18Z",
+      "side": 1,
+      "message": "Thanks for pointing that out, Jakob. CL: https://chromium-review.googlesource.com/c/v8/v8/+/934901",
+      "parentUuid": "63b752a4_509789aa",
+      "revId": "bf454b02f8dac81048a37e5d2a03c19e3363b17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
