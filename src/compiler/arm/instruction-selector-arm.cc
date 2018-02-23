@@ -300,8 +300,7 @@ void VisitBinop(InstructionSelector* selector, Node* node,
   opcode = cont->Encode(opcode);
   if (cont->IsDeoptimize()) {
     selector->EmitDeoptimize(opcode, output_count, outputs, input_count, inputs,
-                             cont->kind(), cont->reason(), cont->feedback(),
-                             cont->frame_state());
+                             cont);
   } else if (cont->IsTrap()) {
     inputs[input_count++] = g.UseImmediate(cont->trap_id());
     selector->Emit(opcode, output_count, outputs, input_count, inputs);
@@ -915,8 +914,7 @@ void VisitShift(InstructionSelector* selector, Node* node,
   opcode = cont->Encode(opcode);
   if (cont->IsDeoptimize()) {
     selector->EmitDeoptimize(opcode, output_count, outputs, input_count, inputs,
-                             cont->kind(), cont->reason(), cont->feedback(),
-                             cont->frame_state());
+                             cont);
   } else if (cont->IsTrap()) {
     inputs[input_count++] = g.UseImmediate(cont->trap_id());
     selector->Emit(opcode, output_count, outputs, input_count, inputs);
@@ -1282,13 +1280,11 @@ void EmitInt32MulWithOverflow(InstructionSelector* selector, Node* node,
   InstructionCode opcode = cont->Encode(kArmCmp) |
                            AddressingModeField::encode(kMode_Operand2_R_ASR_I);
   if (cont->IsBranch()) {
-    selector->Emit(opcode, g.NoOutput(), temp_operand, result_operand, shift_31,
-                   g.Label(cont->true_block()), g.Label(cont->false_block()));
+    selector->EmitWithContinuation(opcode, temp_operand, result_operand,
+                                   shift_31, cont);
   } else if (cont->IsDeoptimize()) {
     InstructionOperand in[] = {temp_operand, result_operand, shift_31};
-    selector->EmitDeoptimize(opcode, 0, nullptr, 3, in, cont->kind(),
-                             cont->reason(), cont->feedback(),
-                             cont->frame_state());
+    selector->EmitDeoptimize(opcode, 0, nullptr, 3, in, cont);
   } else if (cont->IsSet()) {
     selector->Emit(opcode, g.DefineAsRegister(cont->result()), temp_operand,
                    result_operand, shift_31);
@@ -1581,12 +1577,9 @@ void VisitCompare(InstructionSelector* selector, InstructionCode opcode,
   ArmOperandGenerator g(selector);
   opcode = cont->Encode(opcode);
   if (cont->IsBranch()) {
-    selector->Emit(opcode, g.NoOutput(), left, right,
-                   g.Label(cont->true_block()), g.Label(cont->false_block()));
+    selector->EmitWithContinuation(opcode, left, right, cont);
   } else if (cont->IsDeoptimize()) {
-    selector->EmitDeoptimize(opcode, g.NoOutput(), left, right, cont->kind(),
-                             cont->reason(), cont->feedback(),
-                             cont->frame_state());
+    selector->EmitDeoptimize(opcode, g.NoOutput(), left, right, cont);
   } else if (cont->IsSet()) {
     selector->Emit(opcode, g.DefineAsRegister(cont->result()), left, right);
   } else {
@@ -1781,8 +1774,7 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
   opcode = cont->Encode(opcode);
   if (cont->IsDeoptimize()) {
     selector->EmitDeoptimize(opcode, output_count, outputs, input_count, inputs,
-                             cont->kind(), cont->reason(), cont->feedback(),
-                             cont->frame_state());
+                             cont);
   } else if (cont->IsTrap()) {
     inputs[input_count++] = g.UseImmediate(cont->trap_id());
     selector->Emit(opcode, output_count, outputs, input_count, inputs);
@@ -1937,12 +1929,9 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       cont->Encode(kArmTst) | AddressingModeField::encode(kMode_Operand2_R);
   InstructionOperand const value_operand = g.UseRegister(value);
   if (cont->IsBranch()) {
-    Emit(opcode, g.NoOutput(), value_operand, value_operand,
-         g.Label(cont->true_block()), g.Label(cont->false_block()));
+    EmitWithContinuation(opcode, value_operand, value_operand, cont);
   } else if (cont->IsDeoptimize()) {
-    EmitDeoptimize(opcode, g.NoOutput(), value_operand, value_operand,
-                   cont->kind(), cont->reason(), cont->feedback(),
-                   cont->frame_state());
+    EmitDeoptimize(opcode, g.NoOutput(), value_operand, value_operand, cont);
   } else if (cont->IsSet()) {
     Emit(opcode, g.DefineAsRegister(cont->result()), value_operand,
          value_operand);
