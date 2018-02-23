@@ -1649,8 +1649,9 @@ class Call final : public Expression {
     return IsTaggedTemplateField::decode(bit_field_);
   }
 
-  bool only_last_arg_is_spread() {
-    return !arguments_->is_empty() && arguments_->last()->IsSpread();
+  bool has_spread_arguments() const {
+    DCHECK(!is_tagged_template());
+    return HasSpreadArgumentsField::decode(bit_field_);
   }
 
   enum CallType {
@@ -1675,6 +1676,13 @@ class Call final : public Expression {
 
   enum class TaggedTemplateTag { kTrue };
 
+  static bool HasSpreadArgument(ZoneList<Expression*>* arguments) {
+    for (auto arg : *arguments) {
+      if (arg->IsSpread()) return true;
+    }
+    return false;
+  }
+
  private:
   friend class AstNodeFactory;
 
@@ -1685,20 +1693,24 @@ class Call final : public Expression {
         arguments_(arguments) {
     bit_field_ |=
         IsPossiblyEvalField::encode(possibly_eval == IS_POSSIBLY_EVAL) |
-        IsTaggedTemplateField::encode(false);
+        IsTaggedTemplateField::encode(false) |
+        HasSpreadArgumentsField::encode(HasSpreadArgument(arguments_));
   }
 
   Call(Expression* expression, ZoneList<Expression*>* arguments, int pos,
        TaggedTemplateTag tag)
       : Expression(pos, kCall), expression_(expression), arguments_(arguments) {
     bit_field_ |= IsPossiblyEvalField::encode(false) |
-                  IsTaggedTemplateField::encode(true);
+                  IsTaggedTemplateField::encode(true) |
+                  HasSpreadArgumentsField::encode(false);
   }
 
   class IsPossiblyEvalField
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
   class IsTaggedTemplateField
       : public BitField<bool, IsPossiblyEvalField::kNext, 1> {};
+  class HasSpreadArgumentsField
+      : public BitField<bool, IsTaggedTemplateField::kNext, 1> {};
 
   Expression* expression_;
   ZoneList<Expression*>* arguments_;
@@ -1710,8 +1722,8 @@ class CallNew final : public Expression {
   Expression* expression() const { return expression_; }
   ZoneList<Expression*>* arguments() const { return arguments_; }
 
-  bool only_last_arg_is_spread() {
-    return !arguments_->is_empty() && arguments_->last()->IsSpread();
+  bool has_spread_arguments() const {
+    return HasSpreadArgumentsField::decode(bit_field_);
   }
 
  private:
@@ -1721,7 +1733,12 @@ class CallNew final : public Expression {
       : Expression(pos, kCallNew),
         expression_(expression),
         arguments_(arguments) {
+    bit_field_ |=
+        HasSpreadArgumentsField::encode(Call::HasSpreadArgument(arguments_));
   }
+
+  class HasSpreadArgumentsField
+      : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
 
   Expression* expression_;
   ZoneList<Expression*>* arguments_;

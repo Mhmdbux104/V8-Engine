@@ -874,6 +874,14 @@ TNode<IntPtrT> CodeAssembler::ChangeInt32ToIntPtr(SloppyTNode<Word32T> value) {
   return ReinterpretCast<IntPtrT>(value);
 }
 
+TNode<Int32T> CodeAssembler::ChangeIntPtrToInt32(SloppyTNode<IntPtrT> value) {
+  if (raw_assembler()->machine()->Is64()) {
+    return ReinterpretCast<Int32T>(
+        raw_assembler()->TruncateInt64ToInt32(value));
+  }
+  return ReinterpretCast<Int32T>(value);
+}
+
 TNode<UintPtrT> CodeAssembler::ChangeFloat64ToUintPtr(
     SloppyTNode<Float64T> value) {
   if (raw_assembler()->machine()->Is64()) {
