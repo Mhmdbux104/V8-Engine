@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35210e31_35912853",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-23T22:16:39Z",
+      "side": 0,
+      "message": "Why no const anymore? Note that we pass mutable object by pointer rather than refernce most of the time.",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "6da59ee38c8f34fe2c4a26450beedc67ad0caaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

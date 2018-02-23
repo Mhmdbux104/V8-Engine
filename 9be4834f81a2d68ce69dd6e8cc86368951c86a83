@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34f326ce_1b0c3dee",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-23T22:16:39Z",
+      "side": 1,
+      "message": "// TODO(herhut, dgozman): Report correct length for WASM if needed for coverage.\n// Or do not send the length at all and change coverage instead.",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11271182_68961362",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-02-23T22:16:39Z",
+      "side": 1,
+      "message": "Can we ask script for these anyway? AFAIU, they do not force the lazy source for wasm.",
+      "range": {
+        "startLine": 1408,
+        "startChar": 31,
+        "endLine": 1408,
+        "endChar": 41
+      },
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
