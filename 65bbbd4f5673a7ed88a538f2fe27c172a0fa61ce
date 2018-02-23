@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e1a06a2_3360152b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "revId": "65bbbd4f5673a7ed88a538f2fe27c172a0fa61ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79986a7e_c510eb24",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 1,
+      "message": "s/break_point_object/break_point/ here and elsewhere",
+      "revId": "65bbbd4f5673a7ed88a538f2fe27c172a0fa61ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "567e3d1a_e650e6fb",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 1,
+      "message": "Nit: casts not needed.",
+      "revId": "65bbbd4f5673a7ed88a538f2fe27c172a0fa61ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9aaf89_e0ff7833",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 1,
+      "message": "s/break_point_object/break_point/",
+      "revId": "65bbbd4f5673a7ed88a538f2fe27c172a0fa61ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd9818b_10063ccd",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 1,
+      "message": "HasBreakPoint",
+      "revId": "65bbbd4f5673a7ed88a538f2fe27c172a0fa61ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad22113_f94ab943",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 1,
+      "message": "break_point",
+      "revId": "65bbbd4f5673a7ed88a538f2fe27c172a0fa61ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97491832_c8058111",
+        "filename": "src/debug/debug.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 0,
+      "message": "We can also remove the same list from test-api.js",
+      "revId": "6e58903424ba59298aa843fc0fc55b9921c020e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5258aa29_c625ccda",
+        "filename": "src/debug/debug.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 0,
+      "message": "I don\u0027t think this still used anywhere else.",
+      "revId": "6e58903424ba59298aa843fc0fc55b9921c020e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf55c2b_73c7ce10",
+        "filename": "src/debug/debug.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-23T13:06:44Z",
+      "side": 0,
+      "message": "Ditto (I\u0027ll keep checking but I suppose we should do a pass through unused runtime functions and bulk-remove them anyways).",
+      "revId": "6e58903424ba59298aa843fc0fc55b9921c020e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
