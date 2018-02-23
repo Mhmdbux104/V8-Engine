@@ -4110,8 +4110,8 @@ Node* WasmGraphBuilder::BuildAsmjsStoreMem(MachineType type, Node* index,
   return val;
 }
 
-void WasmGraphBuilder::PrintDebugName(Node* node) {
-  PrintF("#%d:%s", node->id(), node->op()->mnemonic());
+int WasmGraphBuilder::PrintDebugName(Vector<char> buffer, Node* node) {
+  return SNPrintF(buffer, "#%d:%s", node->id(), node->op()->mnemonic());
 }
 
 Node* WasmGraphBuilder::String(const char* string) {
