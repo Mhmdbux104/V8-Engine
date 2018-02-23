@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8158cab_2d3d2ecd",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-02-23T12:58:32Z",
+      "side": 1,
+      "message": "Some other builtins just fold this and the CodeStubArguments construction together:\n\n    CodeStubArguments args(\n      this, ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount)));\n\nNot sure how you feel about that, I\u0027m fine with it either way.",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 894,
+        "endChar": 75
+      },
+      "revId": "af4e28a69d9166e47c1b3cb456025284855d6bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
