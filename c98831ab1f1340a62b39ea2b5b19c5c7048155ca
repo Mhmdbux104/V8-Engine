@@ -122,6 +122,24 @@
       "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f152a4d7_4a2928d6",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-02-23T11:42:07Z",
+      "side": 1,
+      "message": "Done. I now use 0 values for start/end/length for lazy loaded scripts.",
+      "parentUuid": "956b8841_9c61f602",
+      "revId": "c98831ab1f1340a62b39ea2b5b19c5c7048155ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
