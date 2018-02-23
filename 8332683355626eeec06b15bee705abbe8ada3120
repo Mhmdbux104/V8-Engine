@@ -130,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "02db4c57_6de0a5a9",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T09:17:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "41b6dc0a_05f0023c",
+      "range": {
+        "startLine": 372,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 38
+      },
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "941e7796_8e228b3e",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 8
@@ -199,6 +223,30 @@
       "writtenOn": "2018-02-23T07:39:39Z",
       "side": 1,
       "message": "nit: missing \"i\" in \"Implicit\"",
+      "range": {
+        "startLine": 750,
+        "startChar": 11,
+        "endLine": 750,
+        "endChar": 18
+      },
+      "revId": "8332683355626eeec06b15bee705abbe8ada3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cdf128_8e664e17",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2018-02-23T09:17:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9f558ff0_530b91f3",
       "range": {
         "startLine": 750,
         "startChar": 11,
