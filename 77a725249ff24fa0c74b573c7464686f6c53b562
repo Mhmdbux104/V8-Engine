@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34636f34_0ad4b675",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-02-23T19:05:27Z",
+      "side": 1,
+      "message": "Nit: We now use has_guard_region, enable_guard_region, and require_guard_region, in different methods/flags and I\u0027m unclear whether we need to make this distinction. As all buffers now have guard regions, any chance we would make this consistent? (Not necessary as a part of this CL)",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "77a725249ff24fa0c74b573c7464686f6c53b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
