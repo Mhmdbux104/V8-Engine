@@ -65,9 +65,15 @@ var prettyPrinted = function prettyPrinted(msg) { return msg; };
     construct: function (target, args, newTarget) {
       return constructDate(args)
     },
+    getPrototypeOf: function(target) {
+      return 'meh';
+    },
     get: function(target, property, receiver) {
       if (property == "now") {
         return mockDateNow;
+      }
+      if (property == "prototype") {
+        return origDate.prototype
       }
     },
   }
