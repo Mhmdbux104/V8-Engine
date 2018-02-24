@@ -7,6 +7,7 @@
 #include "src/arguments.h"
 #include "src/bootstrapper.h"
 #include "src/debug/debug.h"
+#include "src/elements.h"
 #include "src/isolate-inl.h"
 #include "src/messages.h"
 #include "src/objects/property-descriptor-object.h"
@@ -605,6 +606,18 @@ RUNTIME_FUNCTION(Runtime_AppendElement) {
   return *array;
 }
 
+RUNTIME_FUNCTION(Runtime_AppendElements) {
+  HandleScope scope(isolate);
+  DCHECK_LE(2, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, array, 0);
+  int itemCount = args.length() - 1;
+
+  ElementsAccessor* accessor = array->GetElementsAccessor();
+  int new_length = accessor->Push(array, &args, itemCount);
+  array->set_length(Smi::FromInt(new_length));
+  return isolate->heap()->undefined_value();
+}
 
 RUNTIME_FUNCTION(Runtime_SetProperty) {
   HandleScope scope(isolate);

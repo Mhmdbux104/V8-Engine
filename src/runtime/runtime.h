@@ -380,6 +380,7 @@ namespace internal {
   F(SetProperty, 4, 1)                                          \
   F(AddElement, 3, 1)                                           \
   F(AppendElement, 2, 1)                                        \
+  F(AppendElements, -1, 1)                                      \
   F(DeleteProperty, 3, 1)                                       \
   F(ShrinkPropertyDictionary, 1, 1)                             \
   F(HasProperty, 2, 1)                                          \

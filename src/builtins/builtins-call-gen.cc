@@ -266,92 +266,57 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructDoubleVarargs(
 }
 
 void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
-    Node* target, Node* new_target, Node* spread, Node* args_count,
+    Node* target, Node* newTarget, Node* spreadArgs, Node* argsCount,
     Node* context) {
-  Label if_done(this), if_holey(this), if_runtime(this, Label::kDeferred);
+  CSA_ASSERT(this, IsJSArray(spreadArgs));
+  CSA_ASSERT(this,
+             IsFastElementsKind(LoadMapElementsKind(LoadMap(spreadArgs))));
 
-  VARIABLE(spread_result, MachineRepresentation::kTagged, spread);
+  Label if_tagged(this), if_double(this);
+  TNode<FixedArray> elements = TNode<FixedArray>::UncheckedCast(
+      LoadObjectField(spreadArgs, JSArray::kElementsOffset));
+  Branch(IsFixedDoubleArray(elements), &if_double, &if_tagged);
 
-  GotoIf(TaggedIsSmi(spread), &if_runtime);
-  Node* spread_map = LoadMap(spread);
-  GotoIfNot(IsJSArrayMap(spread_map), &if_runtime);
-
-  // Check that we have the original ArrayPrototype.
-  GotoIfNot(IsPrototypeInitialArrayPrototype(context, spread_map), &if_runtime);
-
-  // Check that the ArrayPrototype hasn't been modified in a way that would
-  // affect iteration.
-  Node* protector_cell = LoadRoot(Heap::kArrayIteratorProtectorRootIndex);
-  DCHECK(isolate()->heap()->array_iterator_protector()->IsPropertyCell());
-  GotoIfNot(
-      WordEqual(LoadObjectField(protector_cell, PropertyCell::kValueOffset),
-                SmiConstant(Isolate::kProtectorValid)),
-      &if_runtime);
-
-  // Check that the map of the initial array iterator hasn't changed.
-  TNode<Context> native_context = LoadNativeContext(context);
-  GotoIfNot(HasInitialArrayIteratorPrototypeMap(native_context), &if_runtime);
-
-  Node* kind = LoadMapElementsKind(spread_map);
-
-  STATIC_ASSERT(PACKED_SMI_ELEMENTS == 0);
-  STATIC_ASSERT(HOLEY_SMI_ELEMENTS == 1);
-  STATIC_ASSERT(PACKED_ELEMENTS == 2);
-  STATIC_ASSERT(HOLEY_ELEMENTS == 3);
-  STATIC_ASSERT(PACKED_DOUBLE_ELEMENTS == 4);
-  STATIC_ASSERT(HOLEY_DOUBLE_ELEMENTS == 5);
-  STATIC_ASSERT(LAST_FAST_ELEMENTS_KIND == HOLEY_DOUBLE_ELEMENTS);
-
-  GotoIf(Int32GreaterThan(kind, Int32Constant(LAST_FAST_ELEMENTS_KIND)),
-         &if_runtime);
-  Branch(Word32And(kind, Int32Constant(1)), &if_holey, &if_done);
-
-  // Check the NoElementsProtector cell for holey arrays.
-  BIND(&if_holey);
-  { Branch(IsNoElementsProtectorCellInvalid(), &if_runtime, &if_done); }
-
-  BIND(&if_runtime);
+  BIND(&if_tagged);
   {
-    Node* spread_iterable = LoadContextElement(LoadNativeContext(context),
-                                               Context::SPREAD_ITERABLE_INDEX);
-    spread_result.Bind(CallJS(CodeFactory::Call(isolate()), context,
-                              spread_iterable, UndefinedConstant(), spread));
-    CSA_ASSERT(this, IsJSArray(spread_result.value()));
-    Goto(&if_done);
+    TNode<Int32T> length =
+        LoadAndUntagToWord32ObjectField(spreadArgs, JSArray::kLengthOffset);
+    if (newTarget == nullptr) {
+      Callable callable = CodeFactory::CallVarargs(isolate());
+      TailCallStub(callable, context, target, argsCount, elements, length);
+    } else {
+      Callable callable = CodeFactory::ConstructVarargs(isolate());
+      TailCallStub(callable, context, target, newTarget, argsCount, elements,
+                   length);
+    }
   }
 
-  BIND(&if_done);
+  BIND(&if_double);
   {
-    // The result from if_runtime can be an array of doubles.
-    Label if_not_double(this), if_double(this);
-    Node* elements =
-        LoadObjectField(spread_result.value(), JSArray::kElementsOffset);
-    Node* length = LoadAndUntagToWord32ObjectField(spread_result.value(),
-                                                   JSArray::kLengthOffset);
+    // TODO(caitp): prevent creation of double elements for the spread arguments
+    // array, as it always leads to this extra allocation.
+    TNode<IntPtrT> length =
+        LoadAndUntagObjectField(spreadArgs, JSArray::kLengthOffset);
 
-    Node* kind = LoadMapElementsKind(LoadMap(elements));
-    CSA_ASSERT(this, Int32LessThanOrEqual(
-                         kind, Int32Constant(LAST_FAST_ELEMENTS_KIND)));
+    // Treat the fixed array as PACKED elements, because though there may be
+    // trailing holey elements at the end of the arguments array, the actual
+    // elements are always packed
+    TNode<FixedArray> newElements = TNode<FixedArray>::UncheckedCast(
+        AllocateFixedArray(PACKED_ELEMENTS, length, INTPTR_PARAMETERS,
+                           CodeStubAssembler::kAllowLargeObjectAllocation));
+    CopyFixedArrayElements(PACKED_DOUBLE_ELEMENTS, elements, PACKED_ELEMENTS,
+                           newElements, IntPtrConstant(0), length, length,
+                           UPDATE_WRITE_BARRIER, INTPTR_PARAMETERS);
 
-    Branch(Int32GreaterThan(kind, Int32Constant(HOLEY_ELEMENTS)), &if_double,
-           &if_not_double);
-
-    BIND(&if_not_double);
-    {
-      if (new_target == nullptr) {
-        Callable callable = CodeFactory::CallVarargs(isolate());
-        TailCallStub(callable, context, target, args_count, elements, length);
-      } else {
-        Callable callable = CodeFactory::ConstructVarargs(isolate());
-        TailCallStub(callable, context, target, new_target, args_count,
-                     elements, length);
-      }
-    }
-
-    BIND(&if_double);
-    {
-      CallOrConstructDoubleVarargs(target, new_target, elements, length,
-                                   args_count, context, kind);
+    TNode<Int32T> count =
+        TNode<Int32T>::UncheckedCast(TruncateIntPtrToInt32(length));
+    if (newTarget == nullptr) {
+      Callable callable = CodeFactory::CallVarargs(isolate());
+      TailCallStub(callable, context, target, argsCount, newElements, count);
+    } else {
+      Callable callable = CodeFactory::ConstructVarargs(isolate());
+      TailCallStub(callable, context, target, newTarget, argsCount, newElements,
+                   count);
     }
   }
 }
