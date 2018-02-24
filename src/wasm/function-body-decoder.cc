@@ -25,6 +25,21 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+#define TRACE_IF(cond, ...)                  \
+  do {                                       \
+    if (FLAG_trace_wasm_decoder && (cond)) { \
+      __VA_ARGS__;                           \
+    }                                        \
+  } while (false)
+#define TRACE(...) TRACE_IF(true, __VA_ARGS__)
+#ifdef DEBUG
+#define DTRACE_IF(cond, ...) TRACE_IF(cond, __VA_ARGS__)
+#define DTRACE(...) TRACE(__VA_ARGS__)
+#else
+#define DTRACE_IF(cond, ...)
+#define DTRACE(...)
+#endif
+
 namespace {
 
 // An SsaEnv environment carries the current local variable renaming
@@ -126,7 +141,7 @@ class WasmGraphBuildingInterface {
     builder_->set_effect_ptr(&ssa_env->effect);
     builder_->set_control_ptr(&ssa_env->control);
     LoadContextIntoSsa(ssa_env);
-    SetEnv(ssa_env);
+    SetEnv(decoder, ssa_env);
   }
 
   // Reload the wasm context variables from the WasmContext structure attached
@@ -138,7 +153,7 @@ class WasmGraphBuildingInterface {
 
   void StartFunctionBody(Decoder* decoder, Control* block) {
     SsaEnv* break_env = ssa_env_;
-    SetEnv(Steal(decoder->zone(), break_env));
+    SetEnv(decoder, Steal(decoder->zone(), break_env));
     block->end_env = break_env;
   }
 
@@ -151,14 +166,14 @@ class WasmGraphBuildingInterface {
   void Block(Decoder* decoder, Control* block) {
     // The break environment is the outer environment.
     block->end_env = ssa_env_;
-    SetEnv(Steal(decoder->zone(), ssa_env_));
+    SetEnv(decoder, Steal(decoder->zone(), ssa_env_));
   }
 
   void Loop(Decoder* decoder, Control* block) {
     SsaEnv* finish_try_env = Steal(decoder->zone(), ssa_env_);
     block->end_env = finish_try_env;
     // The continue environment is the inner environment.
-    SetEnv(PrepareForLoop(decoder, finish_try_env));
+    SetEnv(decoder, PrepareForLoop(decoder, finish_try_env));
     ssa_env_->SetNotMerged();
     if (!decoder->ok()) return;
     // Wrap input merge into phis.
@@ -175,7 +190,7 @@ class WasmGraphBuildingInterface {
     // through catch unwinding (i.e. landing pads).
     catch_env->state = SsaEnv::kUnreachable;
     SsaEnv* try_env = Steal(decoder->zone(), outer_env);
-    SetEnv(try_env);
+    SetEnv(decoder, try_env);
     TryInfo* try_info = new (decoder->zone()) TryInfo(catch_env);
     block->end_env = outer_env;
     block->try_info = try_info;
@@ -194,7 +209,7 @@ class WasmGraphBuildingInterface {
     true_env->control = if_true;
     if_block->end_env = end_env;
     if_block->false_env = false_env;
-    SetEnv(true_env);
+    SetEnv(decoder, true_env);
   }
 
   void FallThruTo(Decoder* decoder, Control* c) {
@@ -203,7 +218,7 @@ class WasmGraphBuildingInterface {
   }
 
   void PopControl(Decoder* decoder, Control* block) {
-    if (!block->is_loop()) SetEnv(block->end_env);
+    if (!block->is_loop()) SetEnv(decoder, block->end_env);
   }
 
   void EndControl(Decoder* decoder, Control* block) { ssa_env_->Kill(); }
@@ -240,7 +255,7 @@ class WasmGraphBuildingInterface {
   void DoReturn(Decoder* decoder, Vector<Value> values, bool implicit) {
     if (implicit) {
       DCHECK_EQ(1, decoder->control_depth());
-      SetEnv(decoder->control_at(0)->end_env);
+      SetEnv(decoder, decoder->control_at(0)->end_env);
     }
     size_t num_values = values.size();
     TFNode** buffer = GetNodes(values);
@@ -337,7 +352,7 @@ class WasmGraphBuildingInterface {
   }
 
   void Else(Decoder* decoder, Control* if_block) {
-    SetEnv(if_block->false_env);
+    SetEnv(decoder, if_block->false_env);
   }
 
   void LoadMem(Decoder* decoder, LoadType type,
@@ -432,7 +447,7 @@ class WasmGraphBuildingInterface {
     DCHECK(block->is_try_catch());
     current_catch_ = block->previous_catch;
     SsaEnv* catch_env = block->try_info->catch_env;
-    SetEnv(catch_env);
+    SetEnv(decoder, catch_env);
 
     TFNode* compare_i32 = nullptr;
     if (block->try_info->exception == nullptr) {
@@ -463,12 +478,12 @@ class WasmGraphBuildingInterface {
 
     // TODO(kschimpf): Generalize to allow more catches. Will force
     // moving no_catch code to END opcode.
-    SetEnv(if_no_catch_env);
+    SetEnv(decoder, if_no_catch_env);
     BUILD(Rethrow);
     Unreachable(decoder);
     EndControl(decoder, block);
 
-    SetEnv(if_catch_env);
+    SetEnv(decoder, if_catch_env);
 
     if (block->try_info->exception == nullptr) {
       // No caught value, make up filler nodes so that catch block still
@@ -516,9 +531,8 @@ class WasmGraphBuildingInterface {
     return GetNodes(values.start(), values.size());
   }
 
-  void SetEnv(SsaEnv* env) {
-#if DEBUG
-    if (FLAG_trace_wasm_decoder) {
+  void SetEnv(Decoder* decoder, SsaEnv* env) {
+    DTRACE({
       char state = 'X';
       if (env) {
         switch (env->state) {
@@ -536,14 +550,16 @@ class WasmGraphBuildingInterface {
             break;
         }
       }
-      PrintF("{set_env = %p, state = %c", static_cast<void*>(env), state);
+      decoder->TraceMessage("{set_env = %p, state = %c",
+                            static_cast<void*>(env), state);
       if (env && env->control) {
-        PrintF(", control = ");
-        compiler::WasmGraphBuilder::PrintDebugName(env->control);
+        decoder->TraceFillMessage([&](Vector<char> buffer) -> int {
+          return compiler::WasmGraphBuilder::PrintDebugName(buffer,
+                                                            env->control);
+        });
       }
-      PrintF("}\n");
-    }
-#endif
+      decoder->TracelnMessage("}");
+    });
     ssa_env_ = env;
     // TODO(wasm): combine the control and effect pointers with context cache.
     builder_->set_control_ptr(&env->control);
@@ -582,7 +598,7 @@ class WasmGraphBuildingInterface {
                                          try_info->exception, if_exception);
     }
 
-    SetEnv(success_env);
+    SetEnv(decoder, success_env);
     return node;
   }
 
@@ -876,6 +892,39 @@ std::pair<uint32_t, uint32_t> StackEffect(const WasmModule* module,
   return decoder.StackEffect(pc);
 }
 
+int FunctionSigFill(Vector<char> buffer, FunctionSig* sig) {
+  int len = 0;
+  if (sig == nullptr) return Decoder::Fill(buffer + len, "?");
+  len += Decoder::Fill(buffer + len, "(");
+  const char* separator = "";
+  for (auto p : sig->parameters()) {
+    len += Decoder::Fill(buffer + len, "%s%s", separator,
+                         WasmOpcodes::TypeName(p));
+    separator = ", ";
+  }
+  len += Decoder::Fill(buffer + len, ")->");
+  switch (sig->return_count()) {
+    case 0:
+      len += Decoder::Fill(buffer + len, "void");
+      break;
+    case 1:
+      len += Decoder::Fill(buffer + len, "%s",
+                           WasmOpcodes::TypeName(sig->GetReturn(0)));
+      break;
+    default:
+      len += Decoder::Fill(buffer + len, "(");
+      separator = "";
+      for (auto r : sig->returns()) {
+        len += Decoder::Fill(buffer + len, "%s%s", separator,
+                             WasmOpcodes::TypeName(r));
+        separator = ", ";
+      }
+      len += Decoder::Fill(buffer + len, ")");
+      break;
+  }
+  return len;
+}
+
 void PrintRawWasmCode(const byte* start, const byte* end) {
   AccountingAllocator allocator;
   PrintRawWasmCode(&allocator, FunctionBody{nullptr, 0, start, end}, nullptr,
@@ -1032,6 +1081,10 @@ BitVector* AnalyzeLoopAssignmentForTesting(Zone* zone, size_t num_locals,
       &decoder, start, static_cast<uint32_t>(num_locals), zone);
 }
 
+#undef DTRACE
+#undef DTRACE_IF
+#undef TRACE
+#undef TRACE_IF
 #undef BUILD
 
 }  // namespace wasm

@@ -58,6 +58,9 @@ V8_EXPORT_PRIVATE
 bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
                       const wasm::WasmModule* module, PrintLocals print_locals);
 
+// Returns number of characters filled, truncating if necessary.
+int FunctionSigFill(Vector<char> buffer, FunctionSig* sig);
+
 // A simplified form of AST printing, e.g. from a debugger.
 void PrintRawWasmCode(const byte* start, const byte* end);
 
