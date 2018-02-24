@@ -4,18 +4,28 @@
 
 import("../../gni/v8.gni")
 
+copy("v8_clusterfuzz_resources") {
+  sources = [
+    "v8_fuzz_config.py",
+  ]
+  outputs = [
+    "$root_out_dir/{{source_file_part}}",
+  ]
+}
+
 if (v8_correctness_fuzzer) {
   copy("v8_correctness_fuzzer_resources") {
     sources = [
       "v8_commands.py",
       "v8_foozzie.py",
       "v8_foozzie_harness_adjust.js",
-      "v8_fuzz_config.py",
       "v8_mock.js",
       "v8_mock_archs.js",
       "v8_suppressions.js",
       "v8_suppressions.py",
     ]
-    outputs = [ "$root_out_dir/{{source_file_part}}" ]
+    outputs = [
+      "$root_out_dir/{{source_file_part}}",
+    ]
   }
 }
