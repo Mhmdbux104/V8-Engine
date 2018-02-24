@@ -113,8 +113,8 @@ class ModeConfig(object):
     self.execution_mode = execution_mode
 
 
-DEBUG_FLAGS = ["--nohard-abort", "--enable-slow-asserts", "--verify-heap"]
-RELEASE_FLAGS = ["--nohard-abort"]
+DEBUG_FLAGS = ["--nohard-abort", "--enable-slow-asserts", "--verify-heap", "--trace_wasm_decoder"]
+RELEASE_FLAGS = ["--nohard-abort", "--trace_wasm_decoder"]
 MODES = {
   "debug": ModeConfig(
     flags=DEBUG_FLAGS,
