@@ -72,7 +72,7 @@ function listener(event, exec_state, event_data, data) {
     success("s2", `string + two`);
     success("s2", `string + two`);
     fail(`[...array]`);
-    success(3, `max(...array)`);
+    fail(`max(...array)`);
     fail(`({[string]:1})`);
     fail(`[a, b] = [1, 2]`);
     success(2, `def(2)`);

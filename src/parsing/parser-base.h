@@ -3422,11 +3422,7 @@ ParserBase<Impl>::ParseLeftHandSideExpression(bool* ok) {
             CheckPossibleEvalCall(result, scope());
 
         bool is_super_call = result->IsSuperCallReference();
-        if (spread_pos.IsValid()) {
-          result = impl()->SpreadCall(result, args, pos, is_possibly_eval);
-        } else {
-          result = factory()->NewCall(result, args, pos, is_possibly_eval);
-        }
+        result = factory()->NewCall(result, args, pos, is_possibly_eval);
 
         // Explicit calls to the super constructor using super() perform an
         // implicit binding assignment to the 'this' variable.
@@ -3520,12 +3516,8 @@ ParserBase<Impl>::ParseMemberWithNewPrefixesExpression(bool* is_async,
       // NewExpression with arguments.
       Scanner::Location spread_pos;
       ExpressionListT args = ParseArguments(&spread_pos, CHECK_OK);
+      result = factory()->NewCallNew(result, args, new_pos);
 
-      if (spread_pos.IsValid()) {
-        result = impl()->SpreadCallNew(result, args, new_pos);
-      } else {
-        result = factory()->NewCallNew(result, args, new_pos);
-      }
       // The expression can still continue with . or [ after the arguments.
       result = ParseMemberExpressionContinuation(result, is_async, CHECK_OK);
       return result;
