@@ -898,6 +898,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<UintPtrT> ChangeUint32ToWord(SloppyTNode<Word32T> value);
   // No-op on 32-bit, otherwise sign extend.
   TNode<IntPtrT> ChangeInt32ToIntPtr(SloppyTNode<Word32T> value);
+  // No-op on 32-bit, otherwise truncate.
+  TNode<Int32T> ChangeIntPtrToInt32(SloppyTNode<IntPtrT> value);
 
   // No-op that guarantees that the value is kept alive till this point even
   // if GC happens.

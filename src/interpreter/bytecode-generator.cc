@@ -3363,6 +3363,47 @@ void BytecodeGenerator::VisitArguments(ZoneList<Expression*>* args,
   }
 }
 
+void BytecodeGenerator::VisitArgumentsWithSpread(ZoneList<Expression*>* args,
+                                                 RegisterList* arg_regs) {
+  int firstSpread = 0;
+  // Push initial unspread arguments
+  for (int i = 0; i < args->length(); ++i) {
+    if (!args->at(i)->IsSpread()) {
+      VisitAndPushIntoRegisterList(args->at(i), arg_regs);
+    } else {
+      firstSpread = i;
+      break;
+    }
+  }
+
+  Register spreadArgs = register_allocator()->GrowRegisterList(arg_regs);
+
+  // Create spread arguments array, which will be used in CallVarArgs
+  int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+  builder()->CreateEmptyArrayLiteral(literal_index);
+  builder()->StoreAccumulatorInRegister(spreadArgs);
+
+  // Handle spread elements and elements following.
+  for (int i = firstSpread; i < args->length(); ++i) {
+    Expression* arg = args->at(i);
+    if (arg->IsSpread()) {
+      BuildArrayLiteralSpread(arg->AsSpread(), spreadArgs);
+    } else {
+      // There are no "hole" parameters.
+      DCHECK(!arg->IsTheHoleLiteral());
+
+      // Perform %AppendElement(array, <subexpr>)
+      // TODO(caitp): Push any contiguous non-spread arguments in a single call
+      RegisterAllocationScope registerScope(this);
+      RegisterList pushArgs = register_allocator()->NewRegisterList(2);
+      builder()->MoveRegister(spreadArgs, pushArgs[0]);
+      VisitForRegisterValue(arg, pushArgs[1]);
+
+      builder()->CallRuntime(Runtime::kAppendElement, pushArgs);
+    }
+  }
+}
+
 void BytecodeGenerator::VisitCall(Call* expr) {
   Expression* callee_expr = expr->expression();
   Call::CallType call_type = expr->GetCallType();
@@ -3379,9 +3420,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
   RegisterList args = register_allocator()->NewGrowableRegisterList();
 
   bool implicit_undefined_receiver = false;
-  // When a call contains a spread, a Call AST node is only created if there is
-  // exactly one spread, and it is the last argument.
-  bool is_spread_call = expr->only_last_arg_is_spread();
+  bool has_spread_arguments = expr->has_spread_arguments();
 
   // TODO(petermarshall): We have a lot of call bytecodes that are very similar,
   // see if we can reduce the number by adding a separate argument which
@@ -3406,7 +3445,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     }
     case Call::GLOBAL_CALL: {
       // Receiver is undefined for global calls.
-      if (!is_spread_call) {
+      if (!has_spread_arguments) {
         implicit_undefined_receiver = true;
       } else {
         // TODO(leszeks): There's no special bytecode for tail calls or spread
@@ -3442,7 +3481,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     }
     case Call::OTHER_CALL: {
       // Receiver is undefined for other calls.
-      if (!is_spread_call) {
+      if (!has_spread_arguments) {
         implicit_undefined_receiver = true;
       } else {
         // TODO(leszeks): There's no special bytecode for tail calls or spread
@@ -3473,10 +3512,12 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 
   // Evaluate all arguments to the function call and store in sequential args
   // registers.
-  VisitArguments(expr->arguments(), &args);
+  if (!has_spread_arguments) {
+    VisitArguments(expr->arguments(), &args);
+  } else {
+    VisitArgumentsWithSpread(expr->arguments(), &args);
+  }
   int reciever_arg_count = implicit_undefined_receiver ? 0 : 1;
-  CHECK_EQ(reciever_arg_count + expr->arguments()->length(),
-           args.register_count());
 
   // Resolve callee for a potential direct eval call. This block will mutate the
   // callee value.
@@ -3508,7 +3549,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 
   int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
 
-  if (is_spread_call) {
+  if (has_spread_arguments) {
     DCHECK(!implicit_undefined_receiver);
     builder()->CallWithSpread(callee, args, feedback_slot_index);
   } else if (call_type == Call::NAMED_PROPERTY_CALL ||
@@ -3524,6 +3565,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 }
 
 void BytecodeGenerator::VisitCallSuper(Call* expr) {
+  bool has_spread_arguments = expr->has_spread_arguments();
+
   RegisterAllocationScope register_scope(this);
   SuperCallReference* super = expr->expression()->AsSuperCallReference();
 
@@ -3536,7 +3579,12 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
 
   ZoneList<Expression*>* args = expr->arguments();
   RegisterList args_regs = register_allocator()->NewGrowableRegisterList();
-  VisitArguments(args, &args_regs);
+  if (!has_spread_arguments) {
+    VisitArguments(args, &args_regs);
+  } else {
+    VisitArgumentsWithSpread(args, &args_regs);
+  }
+
   // The new target is loaded into the accumulator from the
   // {new.target} variable.
   VisitForAccumulatorValue(super->new_target_var());
@@ -3546,7 +3594,7 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
 
   // When a super call contains a spread, a CallSuper AST node is only created
   // if there is exactly one spread, and it is the last argument.
-  if (expr->only_last_arg_is_spread()) {
+  if (has_spread_arguments) {
     builder()->ConstructWithSpread(constructor, args_regs, feedback_slot_index);
   } else {
     // Call construct.
@@ -3579,9 +3627,15 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
 }
 
 void BytecodeGenerator::VisitCallNew(CallNew* expr) {
+  bool has_spread_arguments = expr->has_spread_arguments();
+
   Register constructor = VisitForRegisterValue(expr->expression());
   RegisterList args = register_allocator()->NewGrowableRegisterList();
-  VisitArguments(expr->arguments(), &args);
+  if (!has_spread_arguments) {
+    VisitArguments(expr->arguments(), &args);
+  } else {
+    VisitArgumentsWithSpread(expr->arguments(), &args);
+  }
 
   // The accumulator holds new target which is the same as the
   // constructor for CallNew.
@@ -3589,7 +3643,7 @@ void BytecodeGenerator::VisitCallNew(CallNew* expr) {
   builder()->LoadAccumulatorWithRegister(constructor);
 
   int feedback_slot_index = feedback_index(feedback_spec()->AddCallICSlot());
-  if (expr->only_last_arg_is_spread()) {
+  if (has_spread_arguments) {
     builder()->ConstructWithSpread(constructor, args, feedback_slot_index);
   } else {
     builder()->Construct(constructor, args, feedback_slot_index);
