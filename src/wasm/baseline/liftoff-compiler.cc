@@ -1140,6 +1140,12 @@ class LiftoffCompiler {
     __ FinishCall(operand.sig, call_descriptor);
   }
 
+  void ReturnCallDirect(Decoder* decoder,
+                        const CallFunctionOperand<validate>& operand,
+                        const Value args[], Value returns[]) {
+    unsupported(decoder, "ReturnCallDirect not implemented");
+  }
+
   void CallIndirect(Decoder* decoder, const Value& index_val,
                     const CallIndirectOperand<validate>& operand,
                     const Value args[], Value returns[]) {
@@ -1295,6 +1301,12 @@ class LiftoffCompiler {
                                              Safepoint::kNoLazyDeopt);
 
     __ FinishCall(operand.sig, call_descriptor);
+  }
+
+  void ReturnCallIndirect(Decoder* decoder, const Value& index_val,
+                          const CallIndirectOperand<validate>& operand,
+                          const Value args[], Value returns[]) {
+    unsupported(decoder, "ReturnCallIndirect not implemented");
   }
 
   void SimdOp(Decoder* decoder, WasmOpcode opcode, Vector<Value> args,

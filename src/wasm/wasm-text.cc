@@ -142,6 +142,17 @@ void PrintWasmText(const WasmModule* module, const ModuleWireBytes& wire_bytes,
         os << "call " << operand.index;
         break;
       }
+      case kExprReturnCallFunction: {
+        CallFunctionOperand<Decoder::kNoValidate> operand(&i, i.pc());
+        os << "return_call " << operand.index;
+        break;
+      }
+      case kExprReturnCallIndirect: {
+        CallIndirectOperand<Decoder::kNoValidate> operand(&i, i.pc());
+        DCHECK_EQ(0, operand.table_index);
+        os << "return_call_indirect " << operand.sig_index;
+        break;
+      }
       case kExprGetLocal:
       case kExprSetLocal:
       case kExprTeeLocal: {

@@ -369,13 +369,25 @@ class WasmGraphBuildingInterface {
   void CallDirect(Decoder* decoder,
                   const CallFunctionOperand<validate>& operand,
                   const Value args[], Value returns[]) {
-    DoCall(decoder, nullptr, operand.sig, operand.index, args, returns);
+    constexpr bool tail_call = true;
+    DoCall(decoder, nullptr, operand.sig, operand.index, args, returns,
+           !tail_call);
+  }
+
+  void ReturnCallDirect(Decoder* decoder,
+                        const CallFunctionOperand<validate>& operand,
+                        const Value args[], Value returns[]) {
+    constexpr bool tail_call = true;
+    DoCall(decoder, nullptr, operand.sig, operand.index, args, returns,
+           tail_call);
   }
 
   void CallIndirect(Decoder* decoder, const Value& index,
                     const CallIndirectOperand<validate>& operand,
                     const Value args[], Value returns[]) {
-    DoCall(decoder, index.node, operand.sig, operand.sig_index, args, returns);
+    constexpr bool tail_call = true;
+    DoCall(decoder, index.node, operand.sig, operand.sig_index, args, returns,
+           !tail_call);
   }
 
   void SimdOp(Decoder* decoder, WasmOpcode opcode, Vector<Value> args,
@@ -784,7 +796,7 @@ class WasmGraphBuildingInterface {
 
   void DoCall(WasmFullDecoder<validate, WasmGraphBuildingInterface>* decoder,
               TFNode* index_node, FunctionSig* sig, uint32_t index,
-              const Value args[], Value returns[]) {
+              const Value args[], Value returns[], bool tail_call) {
     int param_count = static_cast<int>(sig->parameter_count());
     TFNode** arg_nodes = builder_->Buffer(param_count + 1);
     TFNode** return_nodes = nullptr;
@@ -792,6 +804,7 @@ class WasmGraphBuildingInterface {
     for (int i = 0; i < param_count; ++i) {
       arg_nodes[i + 1] = args[i].node;
     }
+    // TODO(kschimpf) force tail_call?
     if (index_node) {
       builder_->CallIndirect(index, arg_nodes, &return_nodes,
                              decoder->position());
@@ -999,6 +1012,7 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
         os << " // entries=" << operand.table_count;
         break;
       }
+      case kExprReturnCallIndirect:
       case kExprCallIndirect: {
         CallIndirectOperand<Decoder::kNoValidate> operand(&i, i.pc());
         os << "   // sig #" << operand.sig_index;
@@ -1007,6 +1021,7 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
         }
         break;
       }
+      case kExprReturnCallFunction:
       case kExprCallFunction: {
         CallFunctionOperand<Decoder::kNoValidate> operand(&i, i.pc());
         os << " // function #" << operand.index;
