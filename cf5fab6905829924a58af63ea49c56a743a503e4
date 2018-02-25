@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e3e2d57_c7d18d5e",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-25T09:14:30Z",
+      "side": 1,
+      "message": "I was hoping this whole if cascade would be written as \n\n    selector-\u003eEmitWithContinuation(opcode, temp_operand, result_operand,\n                                   shift_31, cont);",
+      "range": {
+        "startLine": 1282,
+        "startChar": 2,
+        "endLine": 1296,
+        "endChar": 3
+      },
+      "revId": "cf5fab6905829924a58af63ea49c56a743a503e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7662ee0_d2ef9bbe",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-25T09:14:30Z",
+      "side": 1,
+      "message": "Same here, it would be great if the cascade was just \n\nEmitWithContinuation(opcode, value_operand, value_operand, cont);",
+      "range": {
+        "startLine": 1931,
+        "startChar": 0,
+        "endLine": 1942,
+        "endChar": 3
+      },
+      "revId": "cf5fab6905829924a58af63ea49c56a743a503e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5e1156_4c4f0897",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-02-25T09:14:30Z",
+      "side": 1,
+      "message": "I hoped this could be generalized to handle all the continuations, not just branch. Do you think there is a reason this would not work?",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 1
+      },
+      "revId": "cf5fab6905829924a58af63ea49c56a743a503e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
