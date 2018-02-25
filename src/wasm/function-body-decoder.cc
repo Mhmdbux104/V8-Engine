@@ -372,6 +372,12 @@ class WasmGraphBuildingInterface {
     DoCall(decoder, nullptr, operand.sig, operand.index, args, returns);
   }
 
+  void ReturnCallDirect(Decoder* decoder,
+                        const CallFunctionOperand<validate>& operand,
+                        const Value args[], Value returns[]) {
+    DoCall(decoder, nullptr, operand.sig, operand.index, args, returns, true);
+  }
+
   void CallIndirect(Decoder* decoder, const Value& index,
                     const CallIndirectOperand<validate>& operand,
                     const Value args[], Value returns[]) {
@@ -784,7 +790,7 @@ class WasmGraphBuildingInterface {
 
   void DoCall(WasmFullDecoder<validate, WasmGraphBuildingInterface>* decoder,
               TFNode* index_node, FunctionSig* sig, uint32_t index,
-              const Value args[], Value returns[]) {
+              const Value args[], Value returns[], bool tail_call = false) {
     int param_count = static_cast<int>(sig->parameter_count());
     TFNode** arg_nodes = builder_->Buffer(param_count + 1);
     TFNode** return_nodes = nullptr;
@@ -796,8 +802,8 @@ class WasmGraphBuildingInterface {
       builder_->CallIndirect(index, arg_nodes, &return_nodes,
                              decoder->position());
     } else {
-      builder_->CallDirect(index, arg_nodes, &return_nodes,
-                           decoder->position());
+      builder_->CallDirect(index, arg_nodes, &return_nodes, decoder->position(),
+                           tail_call);
     }
     int return_count = static_cast<int>(sig->return_count());
     for (int i = 0; i < return_count; ++i) {
@@ -999,16 +1005,20 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
         os << " // entries=" << operand.table_count;
         break;
       }
-      case kExprCallIndirect: {
-        CallIndirectOperand<Decoder::kNoValidate> operand(&i, i.pc());
+      case kExprCallIndirect:
+      case kExprReturnCallIndirect: {
+        CallIndirectOperand<Decoder::kNoValidate> operand(
+            &i, i.pc(), opcode == kExprReturnCallIndirect);
         os << "   // sig #" << operand.sig_index;
         if (decoder.Complete(i.pc(), operand)) {
           os << ": " << *operand.sig;
         }
         break;
       }
-      case kExprCallFunction: {
-        CallFunctionOperand<Decoder::kNoValidate> operand(&i, i.pc());
+      case kExprCallFunction:
+      case kExprReturnCallFunction: {
+        CallFunctionOperand<Decoder::kNoValidate> operand(
+            &i, i.pc(), opcode == kExprReturnCallFunction);
         os << " // function #" << operand.index;
         if (decoder.Complete(i.pc(), operand)) {
           os << ": " << *operand.sig;

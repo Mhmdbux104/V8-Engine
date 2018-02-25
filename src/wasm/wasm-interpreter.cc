@@ -32,10 +32,25 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+// Turns on/off addition frame tracing at call/return boundaries.
+#define TRACE_FRAME_UPDATES 1
+
 #define TRACE(...)                                        \
   do {                                                    \
     if (FLAG_trace_wasm_interpreter) PrintF(__VA_ARGS__); \
   } while (false)
+
+#ifdef DEBUG
+#define TRACE_VALUE_STACK() TraceValueStack()
+#if TRACE_FRAME_UPDATES
+#define TRACE_FRAMES(context) TraceFrames(context)
+#else
+#define TRACE_FRAMES(context)
+#endif
+#else
+#define TRACE_VALUE_STACK()
+#define TRACE_FRAMES(context)
+#endif
 
 #define FOREACH_INTERNAL_OPCODE(V) V(Breakpoint, 0xFF)
 
@@ -1406,6 +1421,7 @@ class ThreadImpl {
     frames_.back().pc = InitLocals(code);
     TRACE("  => PushFrame #%zu (#%u @%zu)\n", frames_.size() - 1,
           code->function->func_index, frames_.back().pc);
+    TRACE_FRAMES(" <= PushFrame");
   }
 
   pc_t InitLocals(InterpreterCode* code) {
@@ -1453,15 +1469,15 @@ class ThreadImpl {
   }
 
   pc_t ReturnPc(Decoder* decoder, InterpreterCode* code, pc_t pc) {
-    switch (code->orig_start[pc]) {
+    switch (const byte opcode = code->orig_start[pc]) {
       case kExprCallFunction: {
-        CallFunctionOperand<Decoder::kNoValidate> operand(decoder,
-                                                          code->at(pc));
+        CallFunctionOperand<Decoder::kNoValidate> operand(decoder, code->at(pc),
+                                                          false);
         return pc + 1 + operand.length;
       }
       case kExprCallIndirect: {
-        CallIndirectOperand<Decoder::kNoValidate> operand(decoder,
-                                                          code->at(pc));
+        CallIndirectOperand<Decoder::kNoValidate> operand(decoder, code->at(pc),
+                                                          false);
         return pc + 1 + operand.length;
       }
       default:
@@ -1489,6 +1505,7 @@ class ThreadImpl {
       *limit = top->code->end - top->code->start;
       TRACE("  => Return to #%zu (#%u @%zu)\n", frames_.size() - 1,
             (*code)->function->func_index, *pc);
+      TRACE_FRAMES("  <= Return to");
       DoStackTransfer(sp_dest, arity);
       return true;
     }
@@ -1791,7 +1808,7 @@ class ThreadImpl {
           skip = "[skip]  ";
         } else {
           TRACE("@%-3zu: [break] %-24s:", pc, WasmOpcodes::OpcodeName(opcode));
-          TraceValueStack();
+          TRACE_VALUE_STACK();
           TRACE("\n");
           hit_break = true;
           break;
@@ -1804,7 +1821,7 @@ class ThreadImpl {
 
       USE(skip);
       TRACE("@%-3zu: %s%-24s:", pc, skip, WasmOpcodes::OpcodeName(opcode));
-      TraceValueStack();
+      TRACE_VALUE_STACK();
       TRACE("\n");
 
 #ifdef DEBUG
@@ -1960,8 +1977,42 @@ class ThreadImpl {
           break;
         }
         case kExprCallFunction: {
-          CallFunctionOperand<Decoder::kNoValidate> operand(&decoder,
-                                                            code->at(pc));
+          CallFunctionOperand<Decoder::kNoValidate> operand(
+              &decoder, code->at(pc), false);
+          InterpreterCode* target = codemap()->GetCode(operand.index);
+          if (target->function->imported) {
+            CommitPc(pc);
+            ExternalCallResult result =
+                CallImportedFunction(target->function->func_index);
+            switch (result.type) {
+              case ExternalCallResult::INTERNAL:
+                // The import is a function of this instance. Call it directly.
+                target = result.interpreter_code;
+                DCHECK(!target->function->imported);
+                break;
+              case ExternalCallResult::INVALID_FUNC:
+              case ExternalCallResult::SIGNATURE_MISMATCH:
+                // Direct calls are checked statically.
+                UNREACHABLE();
+              case ExternalCallResult::EXTERNAL_RETURNED:
+                PAUSE_IF_BREAK_FLAG(AfterCall);
+                len = 1 + operand.length;
+                break;
+              case ExternalCallResult::EXTERNAL_UNWOUND:
+                return;
+            }
+            if (result.type != ExternalCallResult::INTERNAL) break;
+          }
+          // Execute an internal call.
+          if (!DoCall(&decoder, target, &pc, &limit)) return;
+          code = target;
+          PAUSE_IF_BREAK_FLAG(AfterCall);
+          continue;  // don't bump pc
+        } break;
+        case kExprReturnCallFunction: {
+          // TODO(kschimpf) Don't do ordinary call!
+          CallFunctionOperand<Decoder::kNoValidate> operand(
+              &decoder, code->at(pc), false);
           InterpreterCode* target = codemap()->GetCode(operand.index);
           if (target->function->imported) {
             CommitPc(pc);
@@ -1993,8 +2044,8 @@ class ThreadImpl {
           continue;  // don't bump pc
         } break;
         case kExprCallIndirect: {
-          CallIndirectOperand<Decoder::kNoValidate> operand(&decoder,
-                                                            code->at(pc));
+          CallIndirectOperand<Decoder::kNoValidate> operand(
+              &decoder, code->at(pc), false);
           uint32_t entry_index = Pop().to<uint32_t>();
           // Assume only one table for now.
           DCHECK_LE(module()->function_tables.size(), 1u);
@@ -2320,14 +2371,37 @@ class ThreadImpl {
 
   sp_t StackHeight() { return sp_ - stack_start_; }
 
-  void TraceValueStack() {
 #ifdef DEBUG
+#if TRACE_FRAME_UPDATES
+  void TraceFrames(const char* context) {
+    if (!FLAG_trace_wasm_interpreter) return;
+    sp_t stack_height = StackHeight();
+    for (size_t i = frames_.size(); i > 0; --i) {
+      size_t index = i - 1;
+      TRACE("  Frame #%zu :", index);
+      Frame* frame = &frames_[index];
+      TraceValueStack(frame, stack_height);
+      TRACE("\n");
+      stack_height = frame->sp;
+    }
+    if (context) TRACE("%s\n", context);
+  }
+#endif
+#endif
+
+#ifdef DEBUG
+  void TraceValueStack() {
     if (!FLAG_trace_wasm_interpreter) return;
     Frame* top = frames_.size() > 0 ? &frames_.back() : nullptr;
+    TraceValueStack(top, StackHeight());
+  }
+
+  void TraceValueStack(Frame* top, sp_t stack_height) {
+    if (!FLAG_trace_wasm_interpreter) return;
     sp_t sp = top ? top->sp : 0;
     sp_t plimit = top ? top->plimit() : 0;
     sp_t llimit = top ? top->llimit() : 0;
-    for (size_t i = sp; i < StackHeight(); ++i) {
+    for (size_t i = sp; i < stack_height; ++i) {
       if (i < plimit)
         PrintF(" p%zu:", i);
       else if (i < llimit)
@@ -2356,8 +2430,8 @@ class ThreadImpl {
           break;
       }
     }
-#endif  // DEBUG
   }
+#endif  // DEBUG
 
   ExternalCallResult TryHandleException(Isolate* isolate) {
     if (HandleException(isolate) == WasmInterpreter::Thread::UNWOUND) {
@@ -3031,7 +3105,10 @@ WasmInterpreter::HeapObjectsScope::~HeapObjectsScope() {
   reinterpret_cast<HeapObjectsScopeImpl*>(data)->~HeapObjectsScopeImpl();
 }
 
+#undef TRACE_FRAME_UPDATES
 #undef TRACE
+#undef TRACE_FRAMES
+#undef TRACE_VALUE_STACK
 #undef FOREACH_INTERNAL_OPCODE
 #undef WASM_CTYPES
 #undef FOREACH_SIMPLE_BINOP

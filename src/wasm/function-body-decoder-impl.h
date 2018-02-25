@@ -22,12 +22,30 @@ namespace wasm {
 struct WasmGlobal;
 struct WasmException;
 
-#define TRACE(...)                                    \
-  do {                                                \
-    if (FLAG_trace_wasm_decoder) PrintF(__VA_ARGS__); \
+#if DEBUG
+#define TRACE_DECODER(...)         \
+  do {                             \
+    if (FLAG_trace_wasm_decoder) { \
+      __VA_ARGS__                  \
+    }                              \
   } while (false)
 
-#define TRACE_INST_FORMAT "  @%-8d #%-20s|"
+#define TRACE(...) TRACE_DECODER(PrintF(__VA_ARGS__);)
+#endif
+
+#if DEBUG
+// Fill in more detail using "TraceLine trace_msg".
+// Assumes structure: ADDRESS INSTRUCTION | CONTROL | INFO
+#define TRACE_INST(...) TRACE_DECODER(trace_msg.WriteInst(__VA_ARGS__);)
+#define TRACE_INST_OPCODE(opcode) \
+  TRACE_INST("%s", WasmOpcodes::OpcodeName(opcode))
+#define TRACE_CONTROL(...) TRACE_DECODER(trace_msg.WriteControl(__VA_ARGS__);)
+#define TRACE_STACK(...) TRACE_DECODER(trace_msg.WriteStack(__VA_ARGS__);)
+#define TRACE_MESSAGE(...) TRACE_DECODER(trace_msg.WriteMessage(__VA_ARGS__);)
+#define TRACE_WRITELN() TRACE_DECODER(trace_msg.Writeln();)
+#else
+// TODO(kschimpf): Fill in dummy macros
+#endif
 
 // Return the evaluation of `condition` if validate==true, DCHECK that it's
 // true and always return true otherwise.
@@ -255,7 +273,9 @@ struct CallIndirectOperand {
   uint32_t sig_index;
   FunctionSig* sig = nullptr;
   unsigned length = 0;
-  inline CallIndirectOperand(Decoder* decoder, const byte* pc) {
+  bool tail_call;
+  inline CallIndirectOperand(Decoder* decoder, const byte* pc, bool tail_call)
+      : tail_call(tail_call) {
     unsigned len = 0;
     sig_index = decoder->read_u32v<validate>(pc + 1, &len, "signature index");
     if (!VALIDATE(decoder->ok())) return;
@@ -273,7 +293,9 @@ struct CallFunctionOperand {
   uint32_t index;
   FunctionSig* sig = nullptr;
   unsigned length;
-  inline CallFunctionOperand(Decoder* decoder, const byte* pc) {
+  bool tail_call;
+  inline CallFunctionOperand(Decoder* decoder, const byte* pc, bool tail_call)
+      : tail_call(tail_call) {
     index = decoder->read_u32v<validate>(pc + 1, &length, "function index");
   }
 };
@@ -601,6 +623,8 @@ struct ControlWithNamedConstructors : public ControlBase<Value> {
   F(CallIndirect, const Value& index,                                          \
     const CallIndirectOperand<validate>& operand, const Value args[],          \
     Value returns[])                                                           \
+  F(ReturnCallDirect, const CallFunctionOperand<validate>& operand,            \
+    const Value args[], Value returns[])                                       \
   F(SimdOp, WasmOpcode opcode, Vector<Value> args, Value* result)              \
   F(SimdLaneOp, WasmOpcode opcode, const SimdLaneOperand<validate>& operand,   \
     const Vector<Value> inputs, Value* result)                                 \
@@ -929,12 +953,16 @@ class WasmDecoder : public Decoder {
         return 1 + operand.length;
       }
 
-      case kExprCallFunction: {
-        CallFunctionOperand<validate> operand(decoder, pc);
+      case kExprCallFunction:
+      case kExprReturnCallFunction: {
+        CallFunctionOperand<validate> operand(
+            decoder, pc, opcode == kExprReturnCallFunction);
         return 1 + operand.length;
       }
-      case kExprCallIndirect: {
-        CallIndirectOperand<validate> operand(decoder, pc);
+      case kExprCallIndirect:
+      case kExprReturnCallIndirect: {
+        CallIndirectOperand<validate> operand(
+            decoder, pc, opcode == kExprReturnCallIndirect);
         return 1 + operand.length;
       }
 
@@ -1065,17 +1093,26 @@ class WasmDecoder : public Decoder {
       case kExprF64Const:
       case kExprMemorySize:
         return {0, 1};
+      case kExprReturnCallFunction:
       case kExprCallFunction: {
-        CallFunctionOperand<validate> operand(this, pc);
+        // TODO(kschimpf): Is this correct for return calls?
+        CallFunctionOperand<validate> operand(this, pc, false);
         CHECK(Complete(pc, operand));
         return {operand.sig->parameter_count(), operand.sig->return_count()};
       }
       case kExprCallIndirect: {
-        CallIndirectOperand<validate> operand(this, pc);
+        CallIndirectOperand<validate> operand(this, pc, false);
         CHECK(Complete(pc, operand));
         // Indirect calls pop an additional argument for the table index.
         return {operand.sig->parameter_count() + 1,
                 operand.sig->return_count()};
+      }
+      case kExprReturnCallIndirect: {
+        CallIndirectOperand<validate> operand(this, pc, true);
+        CHECK(Complete(pc, operand));
+        // TODO(kschimpf): Is this correct: Acts like return instruction after
+        // call.
+        return {0, 0};
       }
       case kExprBr:
       case kExprBlock:
@@ -1149,6 +1186,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       : WasmDecoder<validate>(module, body.sig, body.start, body.end,
                               body.offset),
         zone_(zone),
+#if DEBUG
+        trace_msg(this),
+#endif
         interface_(std::forward<InterfaceArgs>(interface_args)...),
         local_type_vec_(zone),
         stack_(zone),
@@ -1266,8 +1306,187 @@ class WasmFullDecoder : public WasmDecoder<validate> {
  private:
   static constexpr size_t kErrorMsgSize = 128;
 
-  Zone* zone_;
+#if DEBUG
+  // Handles tracing assembly output, including formatting. Assumes structure;
+  //
+  //    1) ADDRESS  MESSAGE
+  //    2) ADDRESS  #INST | CONTROL | STACK
+  //
+  // To write to fields INST, CONTROL, STACK, and MESSAGE use the write method
+  // with the appropriate suffix.
+  class TraceLine {
+   public:
+    typedef int get_address_fn();
+    enum State{kAtNewline, kInAddress, kInInst,
+               kInControl, kInStack,   kInMessage};
+    explicit TraceLine(WasmFullDecoder* decoder) : decoder_(decoder) {}
+    ~TraceLine() { Writeln(); }
 
+    void Writeln() {
+      switch (state_) {
+        case kAtNewline:
+          return;
+        case kInAddress:
+          FillToMessage();
+          break;
+        case kInMessage:
+          break;
+        default:
+          FillToStack();
+          break;
+      }
+      PrintF("<%.*s>\n", len_, buffer_);
+      len_ = 0;
+      state_ = kAtNewline;
+    }
+
+    PRINTF_FORMAT(2, 3)
+    void WriteMessage(const char* format, ...) {
+      FillToMessage();
+      va_list va_args;
+      va_start(va_args, format);
+      WriteVaArgs(format, va_args);
+      va_end(va_args);
+    }
+
+    PRINTF_FORMAT(2, 3)
+    void WritelnMessage(const char* format, ...) {
+      va_list va_args;
+      va_start(va_args, format);
+      WriteVaArgs(format, va_args);
+      va_end(va_args);
+      Writeln();
+    }
+
+    PRINTF_FORMAT(2, 3)
+    void WriteInst(const char* format, ...) {
+      FillToInst();
+      va_list va_args;
+      va_start(va_args, format);
+      WriteVaArgs(format, va_args);
+      va_end(va_args);
+    }
+
+    PRINTF_FORMAT(2, 3)
+    void WriteControl(const char* format, ...) {
+      FillToControl();
+      va_list va_args;
+      va_start(va_args, format);
+      WriteVaArgs(format, va_args);
+      va_end(va_args);
+    }
+
+    PRINTF_FORMAT(2, 3)
+    void WriteStack(const char* format, ...) {
+      FillToStack();
+      va_list va_args;
+      va_start(va_args, format);
+      WriteVaArgs(format, va_args);
+      va_end(va_args);
+    }
+
+   private:
+    static constexpr int address_size_ = 12;
+    static constexpr int inst_size_ = 33;
+    static constexpr int control_size_ = 40;
+    static constexpr int kMaxLen = 512;
+    char buffer_[kMaxLen];
+    int len_ = 0;
+    State state_ = kAtNewline;
+    WasmFullDecoder* decoder_;
+
+    void WriteVaArgs(const char* format, va_list& va_args) {
+      size_t remaining_len = kMaxLen - len_;
+      Vector<char> remaining_msg_space(buffer_ + len_, remaining_len);
+      int len = VSNPrintF(remaining_msg_space, format, va_args);
+      len_ += len < 0 ? remaining_len : len;
+      buffer_[len_ < kMaxLen ? len_ : kMaxLen - 1] = 0;
+    }
+
+    PRINTF_FORMAT(2, 3)
+    void Write(const char* format, ...) {
+      va_list va_args;
+      va_start(va_args, format);
+      WriteVaArgs(format, va_args);
+      va_end(va_args);
+    }
+
+    void WriteAddress() {
+      if (state_ != kAtNewline) Writeln();
+      if (decoder_) Write("  @%d", decoder_->startrel(decoder_->pc_));
+      state_ = kInAddress;
+    }
+
+    // Fill to column, optionally putting terminator at column.
+    void FillTo(int column, const char* terminator = nullptr) {
+      if (!FLAG_trace_wasm_decoder || len_ >= column) return;
+      if (column > kMaxLen) column = kMaxLen;
+      while (len_ < column) buffer_[len_++] = ' ';
+      if (terminator) Write("%s", terminator);
+    }
+
+    void FillToInst() {
+      switch (state_) {
+        default:
+          WriteAddress();
+        // Intentionally fall to next case.
+        case kInAddress:
+          FillTo(address_size_, "#");
+          state_ = kInInst;
+        // Intentionally fall to next case.
+        case kInInst:
+          break;
+      }
+    }
+
+    void FillToMessage() {
+      switch (state_) {
+        default:
+          WriteAddress();
+        // Intentionally fall to next case.
+        case kInAddress:
+          FillTo(address_size_, "");
+          state_ = kInMessage;
+        // Intentionally fall to next case.
+        case kInMessage:
+          break;
+      }
+    }
+
+    void FillToControl() {
+      switch (state_) {
+        default:
+          FillToInst();
+        // Intentionally fall to next case.
+        case kInInst:
+          FillTo(inst_size_, "|");
+          state_ = kInControl;
+        // Intentionally fall to next case.
+        case kInControl:
+          break;
+      }
+    }
+
+    void FillToStack() {
+      switch (state_) {
+        default:
+          FillToControl();
+        // Intentionally fall to next case.
+        case kInControl:
+          FillTo(control_size_, "|");
+          state_ = kInStack;
+        // Intentionally fall to next case.
+        case kInStack:
+          return;
+      }
+    }
+  };
+#endif
+
+  Zone* zone_;
+#if DEBUG
+  TraceLine trace_msg;
+#endif
   Interface interface_;
 
   ZoneVector<ValueType> local_type_vec_;  // types of local variables.
@@ -1291,32 +1510,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
     return true;
   }
-
-  class TraceLine {
-   public:
-    static constexpr int kMaxLen = 512;
-    ~TraceLine() {
-      if (!FLAG_trace_wasm_decoder) return;
-      PrintF("%.*s\n", len_, buffer_);
-    }
-
-    // Appends a formatted string.
-    PRINTF_FORMAT(2, 3)
-    void Append(const char* format, ...) {
-      if (!FLAG_trace_wasm_decoder) return;
-      va_list va_args;
-      va_start(va_args, format);
-      size_t remaining_len = kMaxLen - len_;
-      Vector<char> remaining_msg_space(buffer_ + len_, remaining_len);
-      int len = VSNPrintF(remaining_msg_space, format, va_args);
-      va_end(va_args);
-      len_ += len < 0 ? remaining_len : len;
-    }
-
-   private:
-    char buffer_[kMaxLen];
-    int len_ = 0;
-  };
 
   // Decodes the body of a function.
   void DecodeFunctionBody() {
@@ -1343,14 +1536,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       CALL_INTERFACE_IF_REACHABLE(NextInstruction, opcode);
 
 #if DEBUG
-      TraceLine trace_msg;
-#define TRACE_PART(...) trace_msg.Append(__VA_ARGS__)
+#if 0
+      TraceLine trace_msg(this);
+#endif
       if (!WasmOpcodes::IsPrefixOpcode(opcode)) {
-        TRACE_PART(TRACE_INST_FORMAT, startrel(this->pc_),
-                   WasmOpcodes::OpcodeName(opcode));
+        TRACE_INST_OPCODE(opcode);
       }
-#else
-#define TRACE_PART(...)
 #endif
 
       FunctionSig* sig = WasmOpcodes::Signature(opcode);
@@ -1520,8 +1711,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               }
               last_end_found_ = true;
               // The result of the block is the return value.
-              TRACE_PART("\n" TRACE_INST_FORMAT, startrel(this->pc_),
-                         "(implicit) return");
+              TRACE_WRITELN();
+              TRACE_INST("(implicit) return");
               DoReturn(c, true);
             }
 
@@ -1792,18 +1983,34 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             break;
           }
           case kExprCallFunction: {
-            CallFunctionOperand<validate> operand(this, this->pc_);
+            CallFunctionOperand<validate> operand(this, this->pc_, false);
             len = 1 + operand.length;
             if (!this->Validate(this->pc_, operand)) break;
             // TODO(clemensh): Better memory management.
             PopArgs(operand.sig);
             auto* returns = PushReturns(operand.sig);
+            TRACE_INST(" f%u", operand.index);
             CALL_INTERFACE_IF_REACHABLE(CallDirect, operand, args_.data(),
                                         returns);
             break;
           }
+          case kExprReturnCallFunction: {
+            // TODO(kschimpf) Is this correct?
+            CallFunctionOperand<validate> operand(this, this->pc_, true);
+            len = 1 + operand.length;
+            if (!this->Validate(this->pc_, operand)) break;
+            // TODO(clemensh): Better memory management.
+            PopArgs(operand.sig);
+            auto* returns = PushReturns(operand.sig);
+            TRACE_INST(" f%u", operand.index);
+            CALL_INTERFACE_IF_REACHABLE(ReturnCallDirect, operand, args_.data(),
+                                        returns);
+            // TODO(kschimpf): Can we remove this?
+            DoReturn(&control_.back(), false);
+            break;
+          }
           case kExprCallIndirect: {
-            CallIndirectOperand<validate> operand(this, this->pc_);
+            CallIndirectOperand<validate> operand(this, this->pc_, false);
             len = 1 + operand.length;
             if (!this->Validate(this->pc_, operand)) break;
             auto index = Pop(0, kWasmI32);
@@ -1813,14 +2020,17 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                                         args_.data(), returns);
             break;
           }
+          case kExprReturnCallIndirect:
+            CHECK_PROTOTYPE_OPCODE(tail_calls);
+            OPCODE_ERROR(opcode, "tail calls not implemented yet");
+            break;
           case kNumericPrefix: {
             CHECK_PROTOTYPE_OPCODE(sat_f2i_conversions);
             ++len;
             byte numeric_index = this->template read_u8<validate>(
                 this->pc_ + 1, "numeric index");
             opcode = static_cast<WasmOpcode>(opcode << 8 | numeric_index);
-            TRACE_PART(TRACE_INST_FORMAT, startrel(this->pc_),
-                       WasmOpcodes::OpcodeName(opcode));
+            TRACE_INST_OPCODE(opcode);
             sig = WasmOpcodes::Signature(opcode);
             if (sig == nullptr) {
               this->errorf(this->pc_, "Unrecognized numeric opcode: %x\n",
@@ -1836,8 +2046,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             byte simd_index =
                 this->template read_u8<validate>(this->pc_ + 1, "simd index");
             opcode = static_cast<WasmOpcode>(opcode << 8 | simd_index);
-            TRACE_PART(TRACE_INST_FORMAT, startrel(this->pc_),
-                       WasmOpcodes::OpcodeName(opcode));
+            TRACE_INST_OPCODE(opcode);
             len += DecodeSimdOpcode(opcode);
             break;
           }
@@ -1848,8 +2057,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             byte atomic_index =
                 this->template read_u8<validate>(this->pc_ + 1, "atomic index");
             opcode = static_cast<WasmOpcode>(opcode << 8 | atomic_index);
-            TRACE_PART(TRACE_INST_FORMAT, startrel(this->pc_),
-                       WasmOpcodes::OpcodeName(opcode));
+            TRACE_INST_OPCODE(opcode);
             len += DecodeAtomicOpcode(opcode);
             break;
           }
@@ -1870,58 +2078,57 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
 #if DEBUG
       if (FLAG_trace_wasm_decoder) {
-        TRACE_PART(" ");
+        TRACE_CONTROL(" ");
         for (Control& c : control_) {
           switch (c.kind) {
             case kControlIf:
-              TRACE_PART("I");
+              TRACE_CONTROL("I");
               break;
             case kControlBlock:
-              TRACE_PART("B");
+              TRACE_CONTROL("B");
               break;
             case kControlLoop:
-              TRACE_PART("L");
+              TRACE_CONTROL("L");
               break;
             case kControlTry:
-              TRACE_PART("T");
+              TRACE_CONTROL("T");
               break;
             default:
               break;
           }
-          if (c.start_merge.arity) TRACE_PART("%u-", c.start_merge.arity);
-          TRACE_PART("%u", c.end_merge.arity);
-          if (!c.reachable()) TRACE_PART("%c", c.unreachable() ? '*' : '#');
+          if (c.start_merge.arity) TRACE_CONTROL("%u-", c.start_merge.arity);
+          TRACE_CONTROL("%u", c.end_merge.arity);
+          if (!c.reachable()) TRACE_CONTROL("%c", c.unreachable() ? '*' : '#');
         }
-        TRACE_PART(" | ");
         for (size_t i = 0; i < stack_.size(); ++i) {
           auto& val = stack_[i];
           WasmOpcode opcode = static_cast<WasmOpcode>(*val.pc);
           if (WasmOpcodes::IsPrefixOpcode(opcode)) {
             opcode = static_cast<WasmOpcode>(opcode << 8 | *(val.pc + 1));
           }
-          TRACE_PART(" %c@%d:%s", WasmOpcodes::ShortNameOf(val.type),
-                     static_cast<int>(val.pc - this->start_),
-                     WasmOpcodes::OpcodeName(opcode));
+          TRACE_STACK(" %c@%d:%s", WasmOpcodes::ShortNameOf(val.type),
+                      static_cast<int>(val.pc - this->start_),
+                      WasmOpcodes::OpcodeName(opcode));
           // If the decoder failed, don't try to decode the operands, as this
           // can trigger a DCHECK failure.
           if (this->failed()) continue;
           switch (opcode) {
             case kExprI32Const: {
               ImmI32Operand<Decoder::kNoValidate> operand(this, val.pc);
-              TRACE_PART("[%d]", operand.value);
+              TRACE_STACK("[%d]", operand.value);
               break;
             }
             case kExprGetLocal:
             case kExprSetLocal:
             case kExprTeeLocal: {
               LocalIndexOperand<Decoder::kNoValidate> operand(this, val.pc);
-              TRACE_PART("[%u]", operand.index);
+              TRACE_STACK("[%u]", operand.index);
               break;
             }
             case kExprGetGlobal:
             case kExprSetGlobal: {
               GlobalIndexOperand<Decoder::kNoValidate> operand(this, val.pc);
-              TRACE_PART("[%u]", operand.index);
+              TRACE_STACK("[%u]", operand.index);
               break;
             }
             default:
@@ -1929,6 +2136,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           }
         }
       }
+      TRACE_WRITELN();
 #endif
       this->pc_ += len;
     }  // end decode loop
@@ -2410,7 +2618,9 @@ class EmptyInterface {
 };
 
 #undef TRACE
-#undef TRACE_INST_FORMAT
+#undef TRACE_DECODER
+#undef TRACE_FILE_CONTROL
+#undef TRACE_INST
 #undef VALIDATE
 #undef CHECK_PROTOTYPE_OPCODE
 #undef OPCODE_ERROR

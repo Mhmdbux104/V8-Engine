@@ -2530,7 +2530,7 @@ Node* WasmGraphBuilder::BuildCCall(MachineSignature* sig, Node* function,
 Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
                                       Node*** rets,
                                       wasm::WasmCodePosition position,
-                                      Node* wasm_context) {
+                                      Node* wasm_context, bool tail_call) {
   if (wasm_context == nullptr) {
     DCHECK_NOT_NULL(wasm_context_);
     wasm_context = wasm_context_.get();
@@ -2575,7 +2575,8 @@ Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
 }
 
 Node* WasmGraphBuilder::CallDirect(uint32_t index, Node** args, Node*** rets,
-                                   wasm::WasmCodePosition position) {
+                                   wasm::WasmCodePosition position,
+                                   bool tail_call) {
   DCHECK_NULL(args[0]);
   wasm::FunctionSig* sig = env_->module->functions[index].sig;
   if (FLAG_wasm_jit_to_native) {
