@@ -2794,14 +2794,6 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
          node->opcode() == IrOpcode::kJSConstructWithArrayLike ||
          node->opcode() == IrOpcode::kJSConstructWithSpread);
 
-  // In case of a call/construct with spread, we need to
-  // ensure that it's safe to avoid the actual iteration.
-  if ((node->opcode() == IrOpcode::kJSCallWithSpread ||
-       node->opcode() == IrOpcode::kJSConstructWithSpread) &&
-      !isolate()->initial_array_iterator_prototype_map()->is_stable()) {
-    return NoChange();
-  }
-
   // Check if {arguments_list} is an arguments object, and {node} is the only
   // value user of {arguments_list} (except for value uses in frame states).
   Node* arguments_list = NodeProperties::GetValueInput(node, arity);
@@ -2898,15 +2890,6 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
       if (!isolate()->IsArrayIteratorLookupChainIntact()) return NoChange();
       dependencies()->AssumePropertyCell(factory()->array_iterator_protector());
     }
-  }
-
-  // For call/construct with spread, we need to also install a code
-  // dependency on the initial %ArrayIteratorPrototype% map here to
-  // ensure that no one messes with the next method.
-  if (node->opcode() == IrOpcode::kJSCallWithSpread ||
-      node->opcode() == IrOpcode::kJSConstructWithSpread) {
-    dependencies()->AssumeMapStable(
-        isolate()->initial_array_iterator_prototype_map());
   }
 
   // Remove the {arguments_list} input from the {node}.

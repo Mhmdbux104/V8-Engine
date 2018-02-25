@@ -7,6 +7,7 @@
 #include "src/arguments.h"
 #include "src/bootstrapper.h"
 #include "src/debug/debug.h"
+#include "src/elements.h"
 #include "src/isolate-inl.h"
 #include "src/messages.h"
 #include "src/objects/property-descriptor-object.h"
@@ -605,6 +606,31 @@ RUNTIME_FUNCTION(Runtime_AppendElement) {
   return *array;
 }
 
+RUNTIME_FUNCTION(Runtime_AppendElements) {
+  HandleScope scope(isolate);
+  DCHECK_LE(2, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, array, 0);
+  int itemCount = args.length() - 1;
+
+  ElementsKind kind = array->GetElementsKind();
+  DCHECK(IsFastElementsKind(kind));
+
+  // Update elements kind if needed
+  for (int i = 1; i < args.length(); ++i) {
+    Object* arg = args[i];
+    ElementsKind to = arg->OptimalElementsKind();
+    kind = GetMoreGeneralElementsKind(kind, to);
+  }
+  if (array->elements()->length() <= Smi::ToInt(array->length()) + itemCount) {
+    kind = GetHoleyElementsKind(kind);
+  }
+  JSObject::TransitionElementsKind(Handle<JSObject>::cast(array), kind);
+
+  ElementsAccessor* accessor = array->GetElementsAccessor();
+  accessor->Push(array, &args, itemCount);
+  return isolate->heap()->undefined_value();
+}
 
 RUNTIME_FUNCTION(Runtime_SetProperty) {
   HandleScope scope(isolate);

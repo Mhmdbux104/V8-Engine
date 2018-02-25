@@ -101,6 +101,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // growing |args_regs| for each argument visited.
   void VisitArguments(ZoneList<Expression*>* args, RegisterList* arg_regs);
 
+  // Visit the arguments expressions in |args| and store them in |args_regs|,
+  // until the first spread argument is reached. Once a spread argument is
+  // reached, create an ArrayLiteral with spread elements and remaining unspread
+  // arguments, for use with the CallWithSpread bytecode.
+  void VisitArgumentsWithSpread(ZoneList<Expression*>* args,
+                                RegisterList* arg_regs);
+
   // Visit a keyed super property load. The optional
   // |opt_receiver_out| register will have the receiver stored to it
   // if it's a valid register. The loaded value is placed in the
