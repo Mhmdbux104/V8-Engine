@@ -3379,7 +3379,6 @@ void CodeGenerator::AssembleSwap(InstructionOperand* source,
         Operand dst = g.ToOperand(destination);
         __ movq(src, dst);
         frame_access_state()->IncreaseSPDelta(-1);
-        dst = g.ToOperand(destination);
         __ popq(dst);
         unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
                                                          -kPointerSize);
