@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a6e95d_76cf116c",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-02-26T10:52:02Z",
+      "side": 1,
+      "message": "Do we want to add a TODO here to make ZoneChunkList double ended so that we can use it for queues as well? Or to add a new queue-optimized zone container...",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "3e2c9235a7cd8fb9662676ff4f0dba3b9e24a900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
