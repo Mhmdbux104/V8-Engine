@@ -22,6 +22,30 @@
       "revId": "389ed02accc1bdf81a530ac73ef74d6745ac5ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911f62ae_fec9a4ff",
+        "filename": "src/interpreter/handler-table-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T15:02:34Z",
+      "side": 1,
+      "message": "Ack. If we split apart the two encodings into e.g. {RangeBasedHandlerTable} and {ReturnBasedHandlerTable} (names are up for discussion), then such a sub-classing would make sense. Agreed. I was actually thinking about such a split in a follow-up and wanted to chat with you about that at some point anyways. But the CL is big enough and I\u0027d like to do that separately. Happy to leave a TODO of course if you want. WDYT?",
+      "parentUuid": "fd94a2f7_db6de06f",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "389ed02accc1bdf81a530ac73ef74d6745ac5ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
