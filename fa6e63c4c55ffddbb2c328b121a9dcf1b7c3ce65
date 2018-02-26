@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "532d8401_088f963d",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-26T13:09:25Z",
+      "side": 1,
+      "message": "I\u0027d put this in the bottleneck for lazy builtin deserialization:\n\n BuiltinDeserializer::DeserializeBuiltin\n\nThere, Builtins::IsLazy(builtin_id) is guaranteed.",
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25b6ade8_105ef1c0",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 1
@@ -19,6 +36,64 @@
         "endLine": 142,
         "endChar": 29
       },
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648c5615_6697c265",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-26T13:09:25Z",
+      "side": 1,
+      "message": "Not sure there\u0027s much to reuse.. Just the call to code-\u003eDisassemble AFAICT. Maybe I misunderstood?",
+      "parentUuid": "25b6ade8_105ef1c0",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfd39c0_da4738d1",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-26T13:09:25Z",
+      "side": 1,
+      "message": "Likewise, BuiltinDeserializer::DeserializeHandler.",
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818ec11f_4fe9e2f9",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-26T13:09:25Z",
+      "side": 1,
+      "message": "Nit: This is irrelevant for bytecodes.",
       "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
