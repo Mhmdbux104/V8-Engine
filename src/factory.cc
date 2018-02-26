@@ -22,6 +22,8 @@
 #include "src/unicode-cache.h"
 #include "src/unicode-decoder.h"
 
+#include "src/base/debug/stack_trace.h"
+
 namespace v8 {
 namespace internal {
 
@@ -1008,6 +1010,7 @@ Handle<Context> Factory::NewNativeContext() {
   context->set_native_context(*context);
   context->set_errors_thrown(Smi::kZero);
   context->set_math_random_index(Smi::kZero);
+  fprintf(stderr, "Factory::NewNativeContext\n");
   Handle<WeakCell> weak_cell = NewWeakCell(context);
   context->set_self_weak_cell(*weak_cell);
   context->set_serialized_objects(*empty_fixed_array());
@@ -1320,6 +1323,9 @@ Handle<PropertyCell> Factory::NewPropertyCell(Handle<Name> name) {
 
 
 Handle<WeakCell> Factory::NewWeakCell(Handle<HeapObject> value) {
+  fprintf(stderr, "Factory::NewWeakCell\n");
+  // base::debug::StackTrace st;
+  // st.Print();
   // It is safe to dereference the value because we are embedding it
   // in cell and not inspecting its fields.
   AllowDeferredHandleDereference convert_to_cell;
@@ -2819,6 +2825,7 @@ Handle<Map> Factory::ObjectLiteralMapFromCache(Handle<Context> native_context,
   Handle<FixedArray> cache = Handle<FixedArray>::cast(maybe_cache);
   Handle<Map> map = Map::Create(isolate(), number_of_properties);
   DCHECK(!map->is_dictionary_map());
+  fprintf(stderr, "Factory::ObjectLiteralMapFromCache\n");
   Handle<WeakCell> cell = NewWeakCell(map);
   cache->set(cache_index, *cell);
   return map;

@@ -258,6 +258,7 @@ Handle<Object> StoreHandler::StoreThroughPrototype(
 // static
 Handle<Object> StoreHandler::StoreGlobal(Isolate* isolate,
                                          Handle<PropertyCell> cell) {
+  fprintf(stderr, "StoreHandler::StoreGlobal\n");
   return isolate->factory()->NewWeakCell(cell);
 }
 
@@ -268,6 +269,7 @@ Handle<Object> StoreHandler::StoreProxy(Isolate* isolate,
                                         Handle<JSReceiver> receiver) {
   Handle<Smi> smi_handler = StoreProxy(isolate);
   if (receiver.is_identical_to(proxy)) return smi_handler;
+  fprintf(stderr, "StoreHandler::StoreProxy\n");
   Handle<WeakCell> holder_cell = isolate->factory()->NewWeakCell(proxy);
   return StoreThroughPrototype(isolate, receiver_map, proxy, smi_handler,
                                holder_cell);

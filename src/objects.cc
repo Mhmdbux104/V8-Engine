@@ -5379,6 +5379,7 @@ Handle<WeakCell> Map::WeakCellForMap(Handle<Map> map) {
   if (map->weak_cell_cache()->IsWeakCell()) {
     return Handle<WeakCell>(WeakCell::cast(map->weak_cell_cache()));
   }
+  fprintf(stderr, "Map::WeakCellForMap\n");
   Handle<WeakCell> weak_cell = isolate->factory()->NewWeakCell(map);
   map->set_weak_cell_cache(*weak_cell);
   return weak_cell;
@@ -10059,6 +10060,7 @@ bool FixedArray::IsEqualTo(FixedArray* other) {
 void WeakFixedArray::Set(Handle<WeakFixedArray> array, int index,
                          Handle<HeapObject> value) {
   DCHECK(array->IsEmptySlot(index));  // Don't overwrite anything.
+  fprintf(stderr, "WeakFixedArray::Set\n");
   Handle<WeakCell> cell =
       value->IsMap() ? Map::WeakCellForMap(Handle<Map>::cast(value))
                      : array->GetIsolate()->factory()->NewWeakCell(value);
@@ -12619,6 +12621,7 @@ Handle<WeakCell> Map::GetOrCreatePrototypeWeakCell(Handle<JSReceiver> prototype,
                                                    Isolate* isolate) {
   DCHECK(!prototype.is_null());
   if (prototype->IsJSProxy()) {
+    fprintf(stderr, "Map::GetOrCreatePrototypeWeakCell_1\n");
     Handle<WeakCell> cell = isolate->factory()->NewWeakCell(prototype);
     return cell;
   }
@@ -12633,6 +12636,7 @@ Handle<WeakCell> Map::GetOrCreatePrototypeWeakCell(Handle<JSReceiver> prototype,
     return cell;
   }
   // Otherwise create a new cell.
+  fprintf(stderr, "Map::GetOrCreatePrototypeWeakCell_2\n");
   Handle<WeakCell> cell = isolate->factory()->NewWeakCell(prototype);
   proto_info->set_weak_cell(*cell);
   return cell;
@@ -13436,6 +13440,7 @@ Handle<JSObject> Script::GetWrapper(Handle<Script> script) {
   Handle<JSValue> result =
       Handle<JSValue>::cast(isolate->factory()->NewJSObject(constructor));
   result->set_value(*script);
+  fprintf(stderr, "Script::GetWrapper\n");
   Handle<WeakCell> cell = isolate->factory()->NewWeakCell(result);
   script->set_wrapper(*cell);
   return result;
@@ -13531,6 +13536,7 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
           *shared);
     }
 #endif
+    fprintf(stderr, "SharedFunctionInfo::SetScript\n");
     Handle<WeakCell> cell = isolate->factory()->NewWeakCell(shared);
     list->set(shared->function_literal_id(), *cell);
   } else {
@@ -14168,6 +14174,7 @@ Handle<WeakCell> Code::WeakCellFor(Handle<Code> code) {
   DCHECK(code->kind() == OPTIMIZED_FUNCTION);
   WeakCell* raw_cell = code->CachedWeakCell();
   if (raw_cell != nullptr) return Handle<WeakCell>(raw_cell);
+  fprintf(stderr, "Code::WeakCellFor\n");
   Handle<WeakCell> cell = code->GetIsolate()->factory()->NewWeakCell(code);
   DeoptimizationData::cast(code->deoptimization_data())
       ->SetWeakCellCache(*cell);
@@ -17355,6 +17362,7 @@ void AddToFeedbackCellsMap(Handle<CompilationCacheTable> cache, int cache_entry,
     entry = SearchLiteralsMapEntry(*cache, cache_entry, *native_context);
     if (entry >= 0) {
       // Just set the code of the entry.
+      fprintf(stderr, "AddFeedbackCellsMap_1\n");
       Handle<WeakCell> literals_cell =
           isolate->factory()->NewWeakCell(feedback_cell);
       old_literals_map->set(entry + kLiteralLiteralsOffset, *literals_cell);
@@ -17381,6 +17389,7 @@ void AddToFeedbackCellsMap(Handle<CompilationCacheTable> cache, int cache_entry,
     }
   }
 
+  fprintf(stderr, "AddFeedbackCellsMap_2\n");
   Handle<WeakCell> literals_cell =
       isolate->factory()->NewWeakCell(feedback_cell);
   WeakCell* context_cell = native_context->self_weak_cell();
@@ -18131,6 +18140,7 @@ Handle<WeakHashTable> WeakHashTable::Put(Handle<WeakHashTable> table,
     return table;
   }
 
+  fprintf(stderr, "WeakHashTable::Put\n");
   Handle<WeakCell> key_cell = isolate->factory()->NewWeakCell(key);
 
   // Check whether the hash table should be extended.

@@ -853,6 +853,7 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
 
           Handle<Context> context(
               call_optimization.GetAccessorContext(holder->map()));
+          fprintf(stderr, "LoadIC::ComputeHandler_simple_api\n");
           Handle<WeakCell> context_cell =
               isolate()->factory()->NewWeakCell(context);
           Handle<WeakCell> data_cell = isolate()->factory()->NewWeakCell(
@@ -873,6 +874,7 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
         } else if (holder->IsJSGlobalObject()) {
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadGlobalFromPrototypeDH);
           smi_handler = LoadHandler::LoadGlobal(isolate());
+          fprintf(stderr, "LoadIC::ComputeHandler_holder_is_global\n");
           Handle<WeakCell> cell =
               isolate()->factory()->NewWeakCell(lookup->GetPropertyCell());
           return LoadHandler::LoadFromPrototype(isolate(), map, holder,
@@ -918,6 +920,7 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
           // workaround for code that leaks the global object.
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadGlobalDH);
           smi_handler = LoadHandler::LoadGlobal(isolate());
+          fprintf(stderr, "LoadIC::ComputeHandler_dictionary_holder\n");
           Handle<WeakCell> cell =
               isolate()->factory()->NewWeakCell(lookup->GetPropertyCell());
           return LoadHandler::LoadFromPrototype(isolate(), map, holder,
@@ -1487,6 +1490,7 @@ Handle<Object> StoreIC::ComputeHandler(LookupIterator* lookup) {
         }
 
         Handle<Smi> smi_handler = StoreHandler::StoreGlobalProxy(isolate());
+        fprintf(stderr, "StoreIC::ComputeHandler_transition\n");
         Handle<WeakCell> cell =
             isolate()->factory()->NewWeakCell(lookup->transition_cell());
         Handle<Object> handler = StoreHandler::StoreThroughPrototype(
@@ -1592,6 +1596,7 @@ Handle<Object> StoreIC::ComputeHandler(LookupIterator* lookup) {
 
             Handle<Context> context(
                 call_optimization.GetAccessorContext(holder->map()));
+            fprintf(stderr, "StoreIC::ComputeHandler_simple_api\n");
             Handle<WeakCell> context_cell =
                 isolate()->factory()->NewWeakCell(context);
             Handle<WeakCell> data_cell = isolate()->factory()->NewWeakCell(

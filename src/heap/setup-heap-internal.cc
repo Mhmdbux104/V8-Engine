@@ -557,6 +557,7 @@ void Heap::CreateInitialObjects() {
   }
 
   {
+    fprintf(stderr, "Heap::CreateInitialObjects\n");
     Handle<WeakCell> cell = factory->NewWeakCell(factory->undefined_value());
     set_empty_weak_cell(*cell);
     cell->clear();

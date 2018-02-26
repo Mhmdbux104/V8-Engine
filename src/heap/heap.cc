@@ -6011,6 +6011,7 @@ void Heap::AddWeakNewSpaceObjectToCodeDependency(Handle<HeapObject> obj,
   DCHECK(InNewSpace(*obj));
   DCHECK(!InNewSpace(*code));
   Handle<ArrayList> list(weak_new_space_object_to_code_list(), isolate());
+  fprintf(stderr, "Heap::AddWeakNewSpaceObjectToCodeDependency\n");
   list = ArrayList::Add(list, isolate()->factory()->NewWeakCell(obj), code);
   if (*list != weak_new_space_object_to_code_list()) {
     set_weak_new_space_object_to_code_list(*list);
