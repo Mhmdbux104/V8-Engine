@@ -197,7 +197,7 @@ V8_INLINE Dest bit_cast(Source const& source) {
 #define STATIC_ASSERT(test) static_assert(test, #test)
 
 // TODO(rongjie) Remove this workaround once we require gcc >= 5.0
-#if __GNUG__ && __GNUC__ < 5
+#if !defined(__clang__) && __GNUG__ && __GNUC__ < 5
 #define IS_TRIVIALLY_COPYABLE(T) \
   (__has_trivial_copy(T) && __has_trivial_destructor(T))
 #else
