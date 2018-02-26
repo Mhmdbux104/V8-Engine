@@ -11,6 +11,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "src/assembler.h"
 #include "src/base/macros.h"
 #include "src/handles.h"
 #include "src/trap-handler/trap-handler.h"
@@ -279,13 +280,13 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // module is owned by that module. Various callers get to decide on how the
   // code is obtained (CodeDesc vs, as a point in time, Code*), the kind,
   // whether it has an index or is anonymous, etc.
-  WasmCode* AddOwnedCode(Vector<const byte> orig_instructions,
-                         std::unique_ptr<const byte[]> reloc_info,
-                         size_t reloc_size, Maybe<uint32_t> index,
-                         WasmCode::Kind kind, size_t constant_pool_offset,
-                         uint32_t stack_slots, size_t safepoint_table_offset,
-                         std::shared_ptr<ProtectedInstructions>,
-                         bool is_liftoff);
+  WasmCode* AddOwnedCode(
+      Vector<const byte> orig_instructions,
+      std::unique_ptr<const byte[]> reloc_info, size_t reloc_size,
+      Maybe<uint32_t> index, WasmCode::Kind kind, size_t constant_pool_offset,
+      uint32_t stack_slots, size_t safepoint_table_offset,
+      std::shared_ptr<ProtectedInstructions>, bool is_liftoff,
+      ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
   WasmCode* CloneCode(const WasmCode*);
   bool CloneTrampolinesAndStubs(const NativeModule* other);
   WasmCode* Lookup(Address);
