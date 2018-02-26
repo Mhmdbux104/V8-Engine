@@ -1031,7 +1031,7 @@ DEFINE_BOOL(trace_rail, false, "trace RAIL mode")
 DEFINE_BOOL(print_all_exceptions, false,
             "print exception object and stack trace on each thrown exception")
 #ifdef V8_EMBEDDED_BUILTINS
-DEFINE_BOOL(stress_off_heap_code, false,
+DEFINE_BOOL(stress_off_heap_code, true,
             "Move code objects off-heap for testing.")
 #else
 FLAG_READONLY(BOOL, bool, stress_off_heap_code, false,
