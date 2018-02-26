@@ -91,7 +91,7 @@ class SafepointTable BASE_EMBEDDED {
  public:
   explicit SafepointTable(Code* code);
   explicit SafepointTable(Address instruction_start,
-                          size_t safepoint_table_offset, uint32_t stack_slots,
+                          Address safepoint_table_start, uint32_t stack_slots,
                           bool has_deopt = false);
 
   int size() const {
