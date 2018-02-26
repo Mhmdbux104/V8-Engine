@@ -1466,7 +1466,7 @@ class ScheduleLateNodeVisitor {
     if (block->SuccessorCount() < 2) return block;
 
     // Clear marking bits.
-    DCHECK(marking_queue_.empty());
+    DCHECK_EQ(marking_queue_.size(), 0);
     std::fill(marked_.begin(), marked_.end(), false);
     marked_.resize(schedule_->BasicBlockCount() + 1, false);
 
@@ -1478,7 +1478,7 @@ class ScheduleLateNodeVisitor {
       if (use_block == block) {
         TRACE("  not splitting #%d:%s, it is used in id:%d\n", node->id(),
               node->op()->mnemonic(), block->id().ToInt());
-        marking_queue_.clear();
+        marking_queue_.Rewind();
         return block;
       }
       MarkBlock(use_block);
@@ -1486,10 +1486,13 @@ class ScheduleLateNodeVisitor {
 
     // Compute transitive marking closure; a block is marked if all its
     // successors are marked.
+    auto it = marking_queue_.begin();
     do {
-      BasicBlock* top_block = marking_queue_.front();
-      marking_queue_.pop_front();
-      if (marked_[top_block->id().ToSize()]) continue;
+      BasicBlock* top_block = *it;
+      if (marked_[top_block->id().ToSize()]) {
+        ++it;
+        continue;
+      }
       bool marked = true;
       for (BasicBlock* successor : top_block->successors()) {
         if (!marked_[successor->id().ToSize()]) {
@@ -1498,7 +1501,9 @@ class ScheduleLateNodeVisitor {
         }
       }
       if (marked) MarkBlock(top_block);
-    } while (!marking_queue_.empty());
+      ++it;
+    } while (it != marking_queue_.end());
+    marking_queue_.Rewind();
 
     // If the (common dominator) {block} is marked, we know that all paths from
     // {block} to the end contain at least one use of {node}, and hence there's
@@ -1681,7 +1686,7 @@ class ScheduleLateNodeVisitor {
   Scheduler* scheduler_;
   Schedule* schedule_;
   BoolVector marked_;
-  ZoneDeque<BasicBlock*> marking_queue_;
+  ZoneChunkList<BasicBlock*> marking_queue_;
 };
 
 

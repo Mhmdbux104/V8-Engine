@@ -18,6 +18,7 @@
 
 #include "src/base/functional.h"
 #include "src/zone/zone-allocator.h"
+#include "src/zone/zone-chunk-list.h"
 
 namespace v8 {
 namespace internal {
@@ -111,11 +112,11 @@ class ZoneQueue : public std::queue<T, ZoneDeque<T>> {
 // A wrapper subclass for std::stack to make it easy to construct one that uses
 // a zone allocator.
 template <typename T>
-class ZoneStack : public std::stack<T, ZoneDeque<T>> {
+class ZoneStack : public std::stack<T, ZoneChunkList<T>> {
  public:
   // Constructs an empty stack.
   explicit ZoneStack(Zone* zone)
-      : std::stack<T, ZoneDeque<T>>(ZoneDeque<T>(zone)) {}
+      : std::stack<T, ZoneChunkList<T>>(ZoneChunkList<T>(zone)) {}
 };
 
 // A wrapper subclass for std::set to make it easy to construct one that uses

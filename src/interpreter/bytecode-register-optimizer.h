@@ -8,6 +8,7 @@
 #include "src/base/compiler-specific.h"
 #include "src/globals.h"
 #include "src/interpreter/bytecode-register-allocator.h"
+#include "src/zone/zone-chunk-list.h"
 
 namespace v8 {
 namespace internal {
@@ -194,7 +195,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   ZoneVector<RegisterInfo*> register_info_table_;
   int register_info_table_offset_;
 
-  ZoneDeque<RegisterInfo*> registers_needing_flushed_;
+  ZoneChunkList<RegisterInfo*> registers_needing_flushed_;
 
   // Counter for equivalence sets identifiers.
   int equivalence_id_;

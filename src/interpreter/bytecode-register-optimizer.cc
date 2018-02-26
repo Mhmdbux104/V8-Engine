@@ -303,7 +303,7 @@ void BytecodeRegisterOptimizer::Flush() {
     }
   }
 
-  registers_needing_flushed_.clear();
+  registers_needing_flushed_.Rewind();
   DCHECK(EnsureAllRegistersAreFlushed());
 
   flush_required_ = false;

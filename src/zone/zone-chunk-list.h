@@ -34,6 +34,10 @@ class ZoneChunkListIterator;
 template <typename T>
 class ZoneChunkList : public ZoneObject {
  public:
+  typedef T value_type;
+  typedef T& reference;
+  typedef const T& const_reference;
+  typedef size_t size_type;
   using iterator = ZoneChunkListIterator<T, false, true>;
   using const_iterator = ZoneChunkListIterator<T, false, false>;
   using reverse_iterator = ZoneChunkListIterator<T, true, true>;
@@ -60,6 +64,7 @@ class ZoneChunkList : public ZoneObject {
   }
 
   size_t size() const { return size_; }
+  bool empty() const { return size_ == 0; }
 
   T& front() const;
   T& back() const;
@@ -137,8 +142,6 @@ class ZoneChunkList : public ZoneObject {
   size_t size_ = 0;
   Chunk* front_ = nullptr;
   Chunk* back_ = nullptr;
-
-  DISALLOW_COPY_AND_ASSIGN(ZoneChunkList);
 };
 
 template <typename T, bool backwards, bool modifiable>
