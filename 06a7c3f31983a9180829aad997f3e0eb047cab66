@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6424e65b_298b4dbb",
+        "filename": "src/objects/js-promise.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T12:35:22Z",
+      "side": 1,
+      "message": "nit: Lets add all the new files to BUILD.gn as well.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "06a7c3f31983a9180829aad997f3e0eb047cab66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
