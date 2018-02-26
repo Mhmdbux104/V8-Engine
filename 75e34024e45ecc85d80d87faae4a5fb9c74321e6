@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a9c4949_87f54c99",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-26T13:46:51Z",
+      "side": 1,
+      "message": "There is no need for this macro. What this does is, return MaybeHandle\u003cObject\u003e if there was an exception, or else, store the non-empty result in |result|. And then return the result.\n\nSo we would just return what Execution::Call returns, regardless. Let\u0027s just do that.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "75e34024e45ecc85d80d87faae4a5fb9c74321e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
