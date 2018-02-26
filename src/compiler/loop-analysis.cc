@@ -182,10 +182,10 @@ class LoopFinderImpl {
     SetBackwardMark(end_, 0);
     Queue(end_);
 
-    while (!queue_.empty()) {
-      Node* node = queue_.front();
+    auto it = queue_.begin();
+    while (it != queue_.end()) {
+      Node* node = *it;
       info(node);
-      queue_.pop_front();
       queued_.Set(node, false);
 
       int loop_num = -1;
@@ -222,7 +222,11 @@ class LoopFinderImpl {
           if (PropagateBackwardMarks(node, input, loop_num)) Queue(input);
         }
       }
+      // Increment the iterator at the end to catch the new items potentially
+      // Queue()d inside the loop.
+      ++it;
     }
+    queue_.Rewind();
   }
 
   // Make a new loop if necessary for the given node.
@@ -300,9 +304,9 @@ class LoopFinderImpl {
       Queue(li.header);
     }
     // Propagate forward on paths that were backward reachable from backedges.
-    while (!queue_.empty()) {
-      Node* node = queue_.front();
-      queue_.pop_front();
+    auto it = queue_.begin();
+    while (it != queue_.end()) {
+      Node* node = *it;
       queued_.Set(node, false);
       for (Edge edge : node->use_edges()) {
         Node* use = edge.from();
@@ -310,7 +314,11 @@ class LoopFinderImpl {
           if (PropagateForwardMarks(node, use)) Queue(use);
         }
       }
+      // Increment the iterator at the end to catch the new items potentially
+      // Queue()d inside the loop.
+      ++it;
     }
+    queue_.Rewind();
   }
 
   bool IsLoopHeaderNode(Node* node) {

@@ -21,6 +21,7 @@
 #include "src/register-configuration.h"
 #include "src/source-position.h"
 #include "src/zone/zone-allocator.h"
+#include "src/zone/zone-chunk-list.h"
 
 namespace v8 {
 namespace internal {
@@ -1456,13 +1457,13 @@ struct PrintableInstructionBlock {
 std::ostream& operator<<(std::ostream& os,
                          const PrintableInstructionBlock& printable_block);
 
-typedef ZoneDeque<Constant> ConstantDeque;
+typedef ZoneChunkList<Constant> ConstantDeque;
 typedef std::map<int, Constant, std::less<int>,
                  ZoneAllocator<std::pair<const int, Constant> > >
     ConstantMap;
 
 typedef ZoneDeque<Instruction*> InstructionDeque;
-typedef ZoneDeque<ReferenceMap*> ReferenceMapDeque;
+typedef ZoneChunkList<ReferenceMap*> ReferenceMapDeque;
 typedef ZoneVector<InstructionBlock*> InstructionBlocks;
 
 

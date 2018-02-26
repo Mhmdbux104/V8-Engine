@@ -9,6 +9,7 @@
 #include "src/compiler/operator.h"
 #include "src/compiler/types.h"
 #include "src/globals.h"
+#include "src/zone/zone-chunk-list.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -307,7 +308,7 @@ std::ostream& operator<<(std::ostream& os, const Node& n);
 
 
 // Typedefs to shorten commonly used Node containers.
-typedef ZoneDeque<Node*> NodeDeque;
+typedef ZoneChunkList<Node*> NodeDeque;
 typedef ZoneSet<Node*> NodeSet;
 typedef ZoneVector<Node*> NodeVector;
 typedef ZoneVector<NodeVector> NodeVectorVector;

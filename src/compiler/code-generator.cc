@@ -789,9 +789,12 @@ Handle<DeoptimizationData> CodeGenerator::GenerateDeoptimizationData() {
 
   Handle<FixedArray> literals = isolate()->factory()->NewFixedArray(
       static_cast<int>(deoptimization_literals_.size()), TENURED);
-  for (unsigned i = 0; i < deoptimization_literals_.size(); i++) {
-    Handle<Object> object = deoptimization_literals_[i].Reify(isolate());
-    literals->set(i, *object);
+  {
+    unsigned i = 0;
+    for (auto deoptimization_literal : deoptimization_literals_) {
+      Handle<Object> object = deoptimization_literal.Reify(isolate());
+      literals->set(i++, *object);
+    }
   }
   data->SetLiteralArray(*literals);
 
@@ -864,8 +867,10 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
 
 int CodeGenerator::DefineDeoptimizationLiteral(DeoptimizationLiteral literal) {
   int result = static_cast<int>(deoptimization_literals_.size());
-  for (unsigned i = 0; i < deoptimization_literals_.size(); ++i) {
-    if (deoptimization_literals_[i] == literal) return i;
+  unsigned i = 0;
+  for (auto deoptimization_literal : deoptimization_literals_) {
+    if (deoptimization_literal == literal) return i;
+    ++i;
   }
   deoptimization_literals_.push_back(literal);
   return result;
