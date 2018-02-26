@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd94a2f7_db6de06f",
+        "filename": "src/interpreter/handler-table-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-26T14:56:34Z",
+      "side": 1,
+      "message": "Would it be worth having HandlerTable (or RangeHandlerTable) be a subclass of ByteArray and allocate one of those to avoid wrapping here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "389ed02accc1bdf81a530ac73ef74d6745ac5ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
