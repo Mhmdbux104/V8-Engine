@@ -1691,12 +1691,10 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
   // We split up this builtin differently to the way it is written in the spec.
   // We already have great code in the elements accessor for copying from a
   // JSArray into a TypedArray, so we use that when possible. We only avoid
-  // calling into the elements accessor when we have a mapping function, because
-  // we can't handle that. Here, presence of a mapping function is the slow
-  // path. We also combine the two different loops in the specification
-  // (starting at 7.e and 13) because they are essentially identical. We also
-  // save on code-size this way.
-
+  // calling into the elements accessor when we have a mapping function, or when
+  // the source is not a JSReceiver, because we can't handle that. We also
+  // combine the two different loops in the specification (starting at 7.e and
+  // 13) because they are essentially identical. We save on code-size this way.
   BIND(&check_iterator);
   {
     // 6. Let usingIterator be ? GetMethod(source, @@iterator).
@@ -1752,7 +1750,9 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
     target_obj = CreateByLength(context, receiver, final_length.value(),
                                 "%TypedArray%.from");
 
-    Branch(mapping.value(), &slow_path, &fast_path);
+    GotoIf(mapping.value(), &slow_path);
+    GotoIf(TaggedIsSmi(final_source.value()), &slow_path);
+    Branch(IsJSReceiver(final_source.value()), &fast_path, &slow_path);
   }
 
   BIND(&fast_path);
@@ -1778,10 +1778,14 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
       [&](Node* index) {
         TNode<Object> const k_value =
             GetProperty(context, final_source.value(), index);
+        Label done_map(this);
+        TVARIABLE(Object, mapped_value, k_value);
+        GotoIfNot(mapping.value(), &done_map);
 
-        TNode<Object> const mapped_value =
-            CAST(CallJS(CodeFactory::Call(isolate()), context, map_fn, this_arg,
-                        k_value, index));
+        mapped_value = CAST(CallJS(CodeFactory::Call(isolate()), context,
+                                   map_fn, this_arg, k_value, index));
+        Goto(&done_map);
+        BIND(&done_map);
 
         TNode<IntPtrT> intptr_index = SmiUntag(index);
         DispatchTypedArrayByElementsKind(
@@ -1789,12 +1793,12 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
             [&](ElementsKind kind, int size, int typed_array_fun_index) {
               if (kind == BIGINT64_ELEMENTS || kind == BIGUINT64_ELEMENTS) {
                 EmitBigTypedArrayElementStore(
-                    target_obj.value(), elements, intptr_index, mapped_value,
-                    context,
+                    target_obj.value(), elements, intptr_index,
+                    mapped_value.value(), context,
                     nullptr /* no need to check for neutered buffer */);
               } else {
                 Node* const final_value = PrepareValueForWriteToTypedArray(
-                    mapped_value, kind, context);
+                    mapped_value.value(), kind, context);
 
                 // GC may move backing store in map_fn, thus load backing
                 // store in each iteration of this loop.
