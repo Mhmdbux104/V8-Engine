@@ -22,6 +22,30 @@
       "revId": "6bfcb716b6eb483b9af94ed2c794f85bfb635d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52555cc_11248702",
+        "filename": "src/objects/function-id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T12:21:00Z",
+      "side": 1,
+      "message": "Also, lets add this file to BUILD.gn as well, even though it is not a unit of compilation itself.",
+      "parentUuid": "bd73f70f_1463eaf5",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "6bfcb716b6eb483b9af94ed2c794f85bfb635d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
