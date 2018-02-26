@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb6996d_ed4bebde",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-02-26T23:42:30Z",
+      "side": 0,
+      "message": "This change seems odd to me. Do you know where else it is being neutered?",
+      "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
