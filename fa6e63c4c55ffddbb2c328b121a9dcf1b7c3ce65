@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b6ade8_105ef1c0",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-26T12:57:21Z",
+      "side": 1,
+      "message": "I\u0027d prefer to refactor StartupDeserializer::PrintDisassembledCodeObjects() so that the code can be shared to use here.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
