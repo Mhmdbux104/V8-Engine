@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ed4ff92_0ea7e12d",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-02-26T18:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532d8401_088f963d",
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25b6ade8_105ef1c0",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 1
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b7c19d3b_2a311981",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-02-26T18:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cfd39c0_da4738d1",
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "818ec11f_4fe9e2f9",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 1
@@ -97,6 +133,24 @@
       "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0a78a9_399c7811",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-02-26T18:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818ec11f_4fe9e2f9",
+      "revId": "fa6e63c4c55ffddbb2c328b121a9dcf1b7c3ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
