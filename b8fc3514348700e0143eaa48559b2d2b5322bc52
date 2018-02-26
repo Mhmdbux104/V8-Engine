@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8ddba75_e5b66dba",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T13:20:25Z",
+      "side": 1,
+      "message": "question: Is the include still needed?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "b8fc3514348700e0143eaa48559b2d2b5322bc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7a41a6_4ae5b42a",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T13:20:25Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1695,
+        "startChar": 49,
+        "endLine": 1695,
+        "endChar": 74
+      },
+      "revId": "b8fc3514348700e0143eaa48559b2d2b5322bc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef22e98_e0fc44bb",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T13:20:25Z",
+      "side": 1,
+      "message": "nit: Lets just use {continuation-\u003eInstructionStart()} inline here (without a local variable) to keep it in sync with the other functions.",
+      "range": {
+        "startLine": 1700,
+        "startChar": 59,
+        "endLine": 1700,
+        "endChar": 77
+      },
+      "revId": "b8fc3514348700e0143eaa48559b2d2b5322bc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c09d43_3c8a9fda",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T13:20:25Z",
+      "side": 1,
+      "message": "question: Is the include still needed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "b8fc3514348700e0143eaa48559b2d2b5322bc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2e4d0e_db760b1f",
+        "filename": "src/objects/code.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T13:20:25Z",
+      "side": 1,
+      "message": "nit: Let\u0027s explain how it differs (i.e. that it follows the trampoline indirection through to the underlying off-heap target and works on that object instead). Similar to the comments below.",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "b8fc3514348700e0143eaa48559b2d2b5322bc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "166e437b_c292c97a",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T13:20:25Z",
+      "side": 1,
+      "message": "nit: Pretty sure this include is no longer needed now.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "b8fc3514348700e0143eaa48559b2d2b5322bc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
