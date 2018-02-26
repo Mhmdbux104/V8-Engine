@@ -1266,7 +1266,7 @@ Object* Isolate::UnwindAndFindHandler() {
         // Gather information from the handler.
         Code* code = frame->LookupCode();
         return FoundHandler(
-            nullptr, code->instruction_start(),
+            nullptr, code->InstructionStart(),
             Smi::ToInt(code->handler_table()->get(0)), code->constant_pool(),
             handler->address() + StackHandlerConstants::kSize, 0);
       }
@@ -1335,17 +1335,7 @@ Object* Isolate::UnwindAndFindHandler() {
           set_deoptimizer_lazy_throw(true);
         }
 
-        Address instruction_start = code->instruction_start();
-#ifdef V8_EMBEDDED_BUILTINS
-        if (FLAG_stress_off_heap_code && Builtins::IsBuiltin(code) &&
-            Builtins::IsOffHeapSafe(code->builtin_index())) {
-          InstructionStream* stream =
-              InstructionStream::TryLookupInstructionStream(this, code);
-          instruction_start = stream->bytes();
-        }
-#endif
-
-        return FoundHandler(nullptr, instruction_start, offset,
+        return FoundHandler(nullptr, code->InstructionStart(), offset,
                             code->constant_pool(), return_sp, frame->fp());
       }
 
@@ -1369,17 +1359,7 @@ Object* Isolate::UnwindAndFindHandler() {
                             StandardFrameConstants::kFixedFrameSizeAboveFp -
                             stack_slots * kPointerSize;
 
-        Address instruction_start = code->instruction_start();
-#ifdef V8_EMBEDDED_BUILTINS
-        if (FLAG_stress_off_heap_code && Builtins::IsBuiltin(code) &&
-            Builtins::IsOffHeapSafe(code->builtin_index())) {
-          InstructionStream* stream =
-              InstructionStream::TryLookupInstructionStream(this, code);
-          instruction_start = stream->bytes();
-        }
-#endif
-
-        return FoundHandler(nullptr, instruction_start, offset,
+        return FoundHandler(nullptr, code->InstructionStart(), offset,
                             code->constant_pool(), return_sp, frame->fp());
       }
 
@@ -1412,7 +1392,7 @@ Object* Isolate::UnwindAndFindHandler() {
 
         Code* code =
             builtins()->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
-        return FoundHandler(context, code->instruction_start(), 0,
+        return FoundHandler(context, code->InstructionStart(), 0,
                             code->constant_pool(), return_sp, frame->fp());
       }
 
