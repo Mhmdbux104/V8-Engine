@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57706b6c_594701f4",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-26T12:01:42Z",
+      "side": 1,
+      "message": "non-actionable: I like your idea that we discussed offline of moving this into a helper method on the {Code} object. I am totally fine with landing this as is for now and add the helper in a follow-up CL.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 80
+      },
+      "revId": "ae7aa37490b6e4c2b1660d2d5663c035b5504397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
