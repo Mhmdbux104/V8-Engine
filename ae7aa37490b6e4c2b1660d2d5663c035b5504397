@@ -22,6 +22,30 @@
       "revId": "ae7aa37490b6e4c2b1660d2d5663c035b5504397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad265379_507883f8",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-26T12:07:12Z",
+      "side": 1,
+      "message": "Agreed. This gets much nicer with that helper.",
+      "parentUuid": "57706b6c_594701f4",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 80
+      },
+      "revId": "ae7aa37490b6e4c2b1660d2d5663c035b5504397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
