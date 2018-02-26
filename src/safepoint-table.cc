@@ -36,15 +36,14 @@ bool SafepointEntry::HasRegisterAt(int reg_index) const {
 }
 
 SafepointTable::SafepointTable(Address instruction_start,
-                               size_t safepoint_table_offset,
+                               Address safepoint_table_start,
                                uint32_t stack_slots, bool has_deopt)
     : instruction_start_(instruction_start),
       stack_slots_(stack_slots),
       has_deopt_(has_deopt) {
-  Address header = instruction_start_ + safepoint_table_offset;
-  length_ = Memory::uint32_at(header + kLengthOffset);
-  entry_size_ = Memory::uint32_at(header + kEntrySizeOffset);
-  pc_and_deoptimization_indexes_ = header + kHeaderSize;
+  length_ = Memory::uint32_at(safepoint_table_start + kLengthOffset);
+  entry_size_ = Memory::uint32_at(safepoint_table_start + kEntrySizeOffset);
+  pc_and_deoptimization_indexes_ = safepoint_table_start + kHeaderSize;
   entries_ = pc_and_deoptimization_indexes_ + (length_ * kFixedEntrySize);
   DCHECK_GT(entry_size_, 0);
   STATIC_ASSERT(SafepointEntry::DeoptimizationIndexField::kMax ==
@@ -52,18 +51,9 @@ SafepointTable::SafepointTable(Address instruction_start,
 }
 
 SafepointTable::SafepointTable(Code* code)
-    : SafepointTable(code->instruction_start(), code->safepoint_table_offset(),
-                     code->stack_slots(), true) {
-#ifdef V8_EMBEDDED_BUILTINS
-  if (FLAG_stress_off_heap_code && Builtins::IsBuiltin(code) &&
-      Builtins::IsOffHeapSafe(code->builtin_index())) {
-    InstructionStream* stream =
-        InstructionStream::TryLookupInstructionStream(code->GetIsolate(), code);
-    DCHECK_NOT_NULL(stream);
-    instruction_start_ = static_cast<Address>(stream->bytes());
-  }
-#endif
-}
+    : SafepointTable(code->InstructionStart(),
+                     code->InstructionStart() + code->safepoint_table_offset(),
+                     code->stack_slots(), true) {}
 
 unsigned SafepointTable::find_return_pc(unsigned pc_offset) {
   for (unsigned i = 0; i < length(); i++) {
