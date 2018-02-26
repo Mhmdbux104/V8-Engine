@@ -598,7 +598,12 @@ struct ControlWithNamedConstructors : public ControlBase<Value> {
   F(GrowMemory, const Value& value, Value* result)                             \
   F(CallDirect, const CallFunctionOperand<validate>& operand,                  \
     const Value args[], Value returns[])                                       \
+  F(ReturnCallDirect, const CallFunctionOperand<validate>& operand,            \
+    const Value args[], Value returns[])                                       \
   F(CallIndirect, const Value& index,                                          \
+    const CallIndirectOperand<validate>& operand, const Value args[],          \
+    Value returns[])                                                           \
+  F(ReturnCallIndirect, const Value& index,                                    \
     const CallIndirectOperand<validate>& operand, const Value args[],          \
     Value returns[])                                                           \
   F(SimdOp, WasmOpcode opcode, Vector<Value> args, Value* result)              \
@@ -724,6 +729,8 @@ class WasmDecoder : public Decoder {
           break;
         }
         case kExprGrowMemory:
+        case kExprReturnCallFunction:
+        case kExprReturnCallIndirect:
         case kExprCallFunction:
         case kExprCallIndirect:
           // Add context cache nodes to the assigned set.
@@ -929,10 +936,12 @@ class WasmDecoder : public Decoder {
         return 1 + operand.length;
       }
 
+      case kExprReturnCallFunction:
       case kExprCallFunction: {
         CallFunctionOperand<validate> operand(decoder, pc);
         return 1 + operand.length;
       }
+      case kExprReturnCallIndirect:
       case kExprCallIndirect: {
         CallIndirectOperand<validate> operand(decoder, pc);
         return 1 + operand.length;
@@ -1065,11 +1074,21 @@ class WasmDecoder : public Decoder {
       case kExprF64Const:
       case kExprMemorySize:
         return {0, 1};
+      case kExprReturnCallFunction:
       case kExprCallFunction: {
         CallFunctionOperand<validate> operand(this, pc);
         CHECK(Complete(pc, operand));
         return {operand.sig->parameter_count(), operand.sig->return_count()};
       }
+#if 0
+      case kExprReturnCallFunction: {
+        CallFunctionOperand<validate> operand(this, pc);
+        CHECK(Complete(pc, operand));
+        // TODO(kschimpf): Ignore returns. Is this correct?
+        return {operand.sig->parameter_count(), 0};
+      }
+#endif
+      case kExprReturnCallIndirect:
       case kExprCallIndirect: {
         CallIndirectOperand<validate> operand(this, pc);
         CHECK(Complete(pc, operand));
@@ -1077,6 +1096,15 @@ class WasmDecoder : public Decoder {
         return {operand.sig->parameter_count() + 1,
                 operand.sig->return_count()};
       }
+#if 0
+      case kExprReturnCallIndirect: {
+        CallIndirectOperand<validate> operand(this, pc);
+        CHECK(Complete(pc, operand));
+        // Indirect calls pop an additional argument for the table index.
+        // TODO(kschimpf): Ignore returns. Is this correct?
+        return {operand.sig->parameter_count() + 1, 0};
+      }
+#endif
       case kExprBr:
       case kExprBlock:
       case kExprLoop:
@@ -1802,6 +1830,23 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                                         returns);
             break;
           }
+          case kExprReturnCallFunction: {
+            // TODO(kschimpf) validate tail callable
+            // TODO(kschimpf) Is this correct?
+            CHECK_PROTOTYPE_OPCODE(tail_calls);
+            CallFunctionOperand<validate> operand(this, this->pc_);
+            len = 1 + operand.length;
+            if (!this->Validate(this->pc_, operand)) break;
+            // TODO(clemensh): Better memory management.
+            PopArgs(operand.sig);
+            // Build return values in case implemented as simple call
+            auto* returns = PushReturns(operand.sig);
+            CALL_INTERFACE_IF_REACHABLE(ReturnCallDirect, operand, args_.data(),
+                                        returns);
+            // Simulate return in case simple call generated.
+            DoReturn(&control_.back(), false);
+            break;
+          }
           case kExprCallIndirect: {
             CallIndirectOperand<validate> operand(this, this->pc_);
             len = 1 + operand.length;
@@ -1811,6 +1856,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             auto* returns = PushReturns(operand.sig);
             CALL_INTERFACE_IF_REACHABLE(CallIndirect, index, operand,
                                         args_.data(), returns);
+            break;
+          }
+          case kExprReturnCallIndirect: {
+            CHECK_PROTOTYPE_OPCODE(tail_calls);
+            OPCODE_ERROR(opcode, "not implemented yet");
             break;
           }
           case kNumericPrefix: {

@@ -1454,11 +1454,13 @@ class ThreadImpl {
 
   pc_t ReturnPc(Decoder* decoder, InterpreterCode* code, pc_t pc) {
     switch (code->orig_start[pc]) {
+      case kExprReturnCallFunction:
       case kExprCallFunction: {
         CallFunctionOperand<Decoder::kNoValidate> operand(decoder,
                                                           code->at(pc));
         return pc + 1 + operand.length;
       }
+      case kExprReturnCallIndirect:
       case kExprCallIndirect: {
         CallIndirectOperand<Decoder::kNoValidate> operand(decoder,
                                                           code->at(pc));
