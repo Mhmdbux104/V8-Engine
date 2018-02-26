@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4550866a_4efb6065",
+        "filename": "src/debug/debug.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-02-26T09:56:14Z",
+      "side": 0,
+      "message": "I see. Follow-up CL.",
+      "parentUuid": "42a608b8_c4f037f6",
+      "revId": "6e58903424ba59298aa843fc0fc55b9921c020e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5258aa29_c625ccda",
         "filename": "src/debug/debug.js",
         "patchSetId": 2
