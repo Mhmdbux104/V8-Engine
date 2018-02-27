@@ -2829,13 +2829,11 @@ Node* CodeStubAssembler::AllocateUninitializedJSArray(Node* array_map,
   CSA_SLOW_ASSERT(this, IsMap(array_map));
 
   // Allocate space for the JSArray and the elements FixedArray in one go.
-  Node* array = AllocateInNewSpace(size_in_bytes);
+  Node* array = Allocate(size_in_bytes);
 
-  Comment("write JSArray headers");
+  Comment("Write JSArray headers");
   StoreMapNoWriteBarrier(array, array_map);
-
   StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
-
   StoreObjectFieldRoot(array, JSArray::kPropertiesOrHashOffset,
                        Heap::kEmptyFixedArrayRootIndex);
 
@@ -2850,6 +2848,7 @@ Node* CodeStubAssembler::AllocateJSArray(ElementsKind kind, Node* array_map,
                                          Node* capacity, Node* length,
                                          Node* allocation_site,
                                          ParameterMode capacity_mode) {
+  Comment("AllocateJSArray");
   CSA_SLOW_ASSERT(this, IsMap(array_map));
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity, capacity_mode));
@@ -3193,6 +3192,8 @@ void CodeStubAssembler::FillFixedArrayWithValue(
   CSA_SLOW_ASSERT(this, MatchesParameterMode(from_node, mode));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(to_node, mode));
   CSA_SLOW_ASSERT(this, IsFixedArrayWithKind(array, kind));
+  // Limit the filler values as {array} might be in old space or large object
+  // space.
   DCHECK(value_root_index == Heap::kTheHoleValueRootIndex ||
          value_root_index == Heap::kUndefinedValueRootIndex);
 
@@ -3202,7 +3203,8 @@ void CodeStubAssembler::FillFixedArrayWithValue(
   if (IsDoubleElementsKind(kind)) {
     value = LoadHeapNumberValue(value);
   }
-
+  // Store the entries without write barriers since we only allow non-movable
+  // immortal values or doubles which don't need write barriers.
   BuildFastFixedArrayForEach(
       array, kind, from_node, to_node,
       [this, value, kind](Node* array, Node* offset) {
