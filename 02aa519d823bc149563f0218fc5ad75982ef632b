@@ -16,6 +16,24 @@
       "revId": "02aa519d823bc149563f0218fc5ad75982ef632b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7c8b09_3c96eb01",
+        "filename": "src/handler-table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-02-27T09:26:46Z",
+      "side": 1,
+      "message": "Done. Good idea, missed that during the rebase. Thanks!",
+      "parentUuid": "28c23d40_98b27308",
+      "revId": "02aa519d823bc149563f0218fc5ad75982ef632b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
