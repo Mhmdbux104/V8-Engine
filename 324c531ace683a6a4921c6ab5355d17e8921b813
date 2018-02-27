@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "954ba5ea_742cfc2f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-02-27T10:04:38Z",
+      "side": 1,
+      "message": "nit: All the call sites call it like a regular function but it is a static.",
+      "range": {
+        "startLine": 1515,
+        "startChar": 8,
+        "endLine": 1515,
+        "endChar": 18
+      },
+      "revId": "324c531ace683a6a4921c6ab5355d17e8921b813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
