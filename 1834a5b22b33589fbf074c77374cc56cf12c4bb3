@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0510610d_9c7be018",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-02-27T14:12:00Z",
+      "side": 1,
+      "message": "setter callback",
+      "range": {
+        "startLine": 1609,
+        "startChar": 26,
+        "endLine": 1609,
+        "endChar": 34
+      },
+      "revId": "1834a5b22b33589fbf074c77374cc56cf12c4bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
