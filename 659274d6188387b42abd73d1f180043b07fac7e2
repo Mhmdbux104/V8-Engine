@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bcc2ee2_81d19646",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-27T14:35:34Z",
+      "side": 1,
+      "message": "Interesting. This kGpReg should be reg_class_for(type), even though this is also wrong in the ia32 and x64 implementations. I will put that on my TODO list, but meanwhile, please implement it correctly for mips right from the start :)",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77231e23_478375bc",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-27T14:35:34Z",
+      "side": 1,
+      "message": "kWasmF32 and kWasmF64 should be unreachable, because we do not track f32 and f64 constants. I will also remove the dead code from the ia32 and x64 implementations.",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a7f069_19af3b59",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-02-27T14:35:34Z",
+      "side": 1,
+      "message": "It should be possible to de-duplicate most of this code by duplicating the \"if (dst !\u003d lhs)\" condition (once for the \"ori\", once for everything after the \"mov(dst, zero_reg)\".",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
