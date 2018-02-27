@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6374e33c_054cec8c",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-02-27T14:56:38Z",
+      "side": 1,
+      "message": "this code is inconsistent\nit should be liftoff::GetHalfStackSlot(2 * index)",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77231e23_478375bc",
         "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
         "patchSetId": 1
