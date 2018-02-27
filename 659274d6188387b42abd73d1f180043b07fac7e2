@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78fd9399_7d063a33",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-27T15:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bcc2ee2_81d19646",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6374e33c_054cec8c",
         "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-27T14:56:38Z",
       "side": 1,
       "message": "this code is inconsistent\nit should be liftoff::GetHalfStackSlot(2 * index)",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "154cec43_15f727c1",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-27T15:11:18Z",
+      "side": 1,
+      "message": "@Ivica: Let it stay the way it is for now, so we have consistency with ia32 and x64 code.",
+      "parentUuid": "6374e33c_054cec8c",
       "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d2c7836e_74a4d79b",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-27T15:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77231e23_478375bc",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79a7f069_19af3b59",
         "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a423411_415990f9",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-02-27T15:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a7f069_19af3b59",
+      "revId": "659274d6188387b42abd73d1f180043b07fac7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
