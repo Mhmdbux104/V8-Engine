@@ -22,6 +22,30 @@
       "revId": "b47bf130a452eb527f118199a0d1d55b2d4f5750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e441068_cfd0911d",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-02-27T14:32:32Z",
+      "side": 0,
+      "message": "I think so. The default constructor/operator\u003d will alias the backing store, which is different from how STL containers behave.",
+      "parentUuid": "31a7834c_d03dfa11",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "b47bf130a452eb527f118199a0d1d55b2d4f5750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

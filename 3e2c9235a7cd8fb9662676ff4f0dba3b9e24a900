@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ed1acae_3dc97171",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-02-27T14:32:32Z",
+      "side": 1,
+      "message": "I think a normal \nfor (Node* node : queue) {\nis precisely equivalent. But this is more implicit about why modifying the queue while iterating it is safe. Don\u0027t know...",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 23
+      },
+      "revId": "3e2c9235a7cd8fb9662676ff4f0dba3b9e24a900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41a6e95d_76cf116c",
         "filename": "src/zone/zone-containers.h",
         "patchSetId": 3
@@ -13,6 +36,30 @@
       "writtenOn": "2018-02-26T10:52:02Z",
       "side": 1,
       "message": "Do we want to add a TODO here to make ZoneChunkList double ended so that we can use it for queues as well? Or to add a new queue-optimized zone container...",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "3e2c9235a7cd8fb9662676ff4f0dba3b9e24a900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed6d1229_0289a8ee",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-02-27T14:32:32Z",
+      "side": 1,
+      "message": "I think the existing ZoneChunkList can be re-worked to support efficient queue usage by having a starting offset into the first chunk and by stealing chunks from the other end when growing.",
+      "parentUuid": "41a6e95d_76cf116c",
       "range": {
         "startLine": 105,
         "startChar": 39,
