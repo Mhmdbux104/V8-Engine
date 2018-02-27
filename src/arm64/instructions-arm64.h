@@ -354,6 +354,12 @@ class Instruction {
     return (high16 << 16) | low16;
   }
 
+  bool IsUnconditionalBranch() const {
+    return Mask(UnconditionalBranchMask) == B;
+  }
+
+  bool IsBranchAndLink() const { return Mask(UnconditionalBranchMask) == BL; }
+
   bool IsBranchAndLinkToRegister() const {
     return Mask(UnconditionalBranchToRegisterMask) == BLR;
   }
@@ -438,6 +444,8 @@ class Instruction {
   void SetPCRelImmTarget(AssemblerBase::IsolateData isolate_data,
                          Instruction* target);
   void SetBranchImmTarget(Instruction* target);
+
+  void SetMoveWideImm(int imm);
 };
 
 // Functions for handling NEON vector format information.

@@ -2969,6 +2969,7 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
+  masm->set_wasm(true);
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
 

@@ -219,6 +219,14 @@ class TurboAssembler : public Assembler {
   bool allow_macro_instructions() const { return allow_macro_instructions_; }
 #endif
 
+  void set_wasm(bool value) override { is_wasm_ = value; }
+  bool is_wasm() const { return is_wasm_; }
+  // We should avoid using near calls or jumps when generating WebAssembly code
+  // or calls to WebAssembly from JavaScript.
+  bool CanUseNearCallOrJump(RelocInfo::Mode rmode) {
+    return !is_wasm() && rmode != RelocInfo::JS_TO_WASM_CALL;
+  }
+
   // Activation support.
   void EnterFrame(StackFrame::Type type);
   void EnterFrame(StackFrame::Type type, bool load_constant_pool_pointer_reg) {
@@ -870,13 +878,24 @@ class TurboAssembler : public Assembler {
   void Jump(Register target);
   void Jump(Address target, RelocInfo::Mode rmode, Condition cond = al);
   void Jump(Handle<Code> code, RelocInfo::Mode rmode, Condition cond = al);
-  void Jump(intptr_t target, RelocInfo::Mode rmode, Condition cond = al);
+  void Jump(intptr_t offset, RelocInfo::Mode rmode, Condition cond = al);
+
+  // Used when we want to force a B immediate instruction where we otherwise
+  // would not (currently used only for RelocInfo::WASM_CALL).
+  void NearJump(Address target, RelocInfo::Mode rmode);
 
   void Call(Register target);
   void Call(Label* target);
-  void Call(Address target, RelocInfo::Mode rmode);
+  void Call(Address offset, RelocInfo::Mode rmode);
   void Call(Handle<Code> code, RelocInfo::Mode rmode = RelocInfo::CODE_TARGET);
   void Call(ExternalReference target);
+
+  // Used when we want to force a BL immediate instruction where we otherwise
+  // would not (currently used only for RelocInfo::WASM_CALL).
+  void NearCall(Address target, RelocInfo::Mode rmode);
+
+  // Generate an indirect call (for when a direct call's range is not adequate).
+  void IndirectCall(int64_t target, RelocInfo::Mode rmode);
 
   void CallForDeoptimization(Address target, RelocInfo::Mode rmode);
 
@@ -884,9 +903,9 @@ class TurboAssembler : public Assembler {
   // the size (in bytes) of the call sequence.
   static int CallSize(Register target);
   static int CallSize(Label* target);
-  static int CallSize(Address target, RelocInfo::Mode rmode);
-  static int CallSize(Handle<Code> code,
-                      RelocInfo::Mode rmode = RelocInfo::CODE_TARGET);
+  int CallSize(Address target, RelocInfo::Mode rmode);
+  int CallSize(Handle<Code> code,
+               RelocInfo::Mode rmode = RelocInfo::CODE_TARGET);
 
   // Calls a C function.
   // The called function is not allowed to trigger a
@@ -1246,6 +1265,11 @@ class TurboAssembler : public Assembler {
   // of instructions is called.
   bool allow_macro_instructions_;
 #endif
+
+  // True when we are compiling a WebAssembly function. It is used in order to
+  // generate the right type of call.
+  bool is_wasm_;
+
   // This handle will be patched with the code object on installation.
   Handle<HeapObject> code_object_;
 
@@ -1275,6 +1299,8 @@ class TurboAssembler : public Assembler {
 
   void LoadStorePairMacro(const CPURegister& rt, const CPURegister& rt2,
                           const MemOperand& addr, LoadStorePairOp op);
+
+  bool IsNearCallOffset(int64_t offset) const;
 };
 
 class MacroAssembler : public TurboAssembler {

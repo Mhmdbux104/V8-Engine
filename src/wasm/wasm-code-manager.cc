@@ -14,6 +14,7 @@
 #include "src/codegen.h"
 #include "src/disassembler.h"
 #include "src/globals.h"
+#include "src/macro-assembler-inl.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/wasm/wasm-module.h"
@@ -49,6 +50,17 @@ void GenerateJumpTrampoline(MacroAssembler* masm, Address target) {
   __ b(ip);
 }
 #undef __
+#elif V8_TARGET_ARCH_ARM64
+#define __ masm->
+constexpr bool kModuleCanAllocateMoreMemory = false;
+
+void GenerateJumpTrampoline(MacroAssembler* masm, Address target) {
+  UseScratchRegisterScope temps(masm);
+  Register scratch = temps.AcquireX();
+  __ Mov(scratch, reinterpret_cast<uint64_t>(target));
+  __ Br(scratch);
+}
+#undef __
 #else
 const bool kModuleCanAllocateMoreMemory = true;
 #endif
@@ -63,7 +75,7 @@ void PatchTrampolineAndStubCalls(
                         new_code->constant_pool(), RelocInfo::kCodeTargetMask);
        !it.done(); it.next(), orig_it.next()) {
     Address old_target = orig_it.rinfo()->target_address();
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X || V8_TARGET_ARCH_ARM64
     auto found = reverse_lookup.find(old_target);
     DCHECK(found != reverse_lookup.end());
     Address new_target = found->second;
@@ -484,7 +496,7 @@ WasmCode* NativeModule::AddCode(
   return ret;
 }
 
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X || V8_TARGET_ARCH_ARM64
 Address NativeModule::CreateTrampolineTo(Handle<Code> code) {
   MacroAssembler masm(code->GetIsolate(), nullptr, 0, CodeObjectRequired::kNo);
   Address dest = code->instruction_start();
@@ -1041,6 +1053,16 @@ NativeModuleModificationScope::~NativeModuleModificationScope() {
 void SetWasmCalleeTag(RelocInfo* rinfo, uint32_t tag) {
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
   *(reinterpret_cast<uint32_t*>(rinfo->target_address_address())) = tag;
+#elif V8_TARGET_ARCH_ARM64
+  Instruction* instr = reinterpret_cast<Instruction*>(rinfo->pc());
+  if (instr->IsBranchAndLink() || instr->IsUnconditionalBranch()) {
+    instr->SetBranchImmTarget(
+        reinterpret_cast<Instruction*>(rinfo->pc() + tag * kInstructionSize));
+  } else {
+    // This is only used during serialization, so we can skip the i-cache flush.
+    rinfo->set_target_address(reinterpret_cast<Address>(tag),
+                              SKIP_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+  }
 #else
   rinfo->set_target_address(reinterpret_cast<Address>(tag), SKIP_WRITE_BARRIER,
                             SKIP_ICACHE_FLUSH);
@@ -1050,6 +1072,14 @@ void SetWasmCalleeTag(RelocInfo* rinfo, uint32_t tag) {
 uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
   return *(reinterpret_cast<uint32_t*>(rinfo->target_address_address()));
+#elif V8_TARGET_ARCH_ARM64
+  Instruction* instr = reinterpret_cast<Instruction*>(rinfo->pc());
+  if (instr->IsBranchAndLink() || instr->IsUnconditionalBranch()) {
+    return static_cast<uint32_t>(instr->ImmPCOffset() / kInstructionSize);
+  } else {
+    return static_cast<uint32_t>(
+        reinterpret_cast<size_t>(rinfo->target_address()));
+  }
 #else
   return static_cast<uint32_t>(
       reinterpret_cast<size_t>(rinfo->target_address()));

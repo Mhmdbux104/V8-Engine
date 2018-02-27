@@ -292,6 +292,11 @@ void Instruction::SetBranchImmTarget(Instruction* target) {
   SetInstructionBits(Mask(~imm_mask) | branch_imm);
 }
 
+void Instruction::SetMoveWideImm(int imm) {
+  DCHECK(IsMovz() || IsMovk() || IsMovn());
+  SetInstructionBits(Mask(~ImmMoveWide_mask) | Assembler::ImmMoveWide(imm));
+}
+
 void Instruction::SetUnresolvedInternalReferenceImmTarget(
     Assembler::IsolateData isolate_data, Instruction* target) {
   DCHECK(IsUnresolvedInternalReference());
