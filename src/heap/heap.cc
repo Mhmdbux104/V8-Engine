@@ -3733,6 +3733,19 @@ AllocationResult Heap::AllocateEmptyFixedArray() {
   return result;
 }
 
+AllocationResult Heap::AllocateEmptyWeakInPlaceFixedArray() {
+  int size = WeakInPlaceFixedArray::SizeFor(0);
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    if (!allocation.To(&result)) return allocation;
+  }
+  fprintf(stderr, "weak fix %p\n", weak_in_place_fixed_array_map());
+  result->set_map_after_allocation(weak_in_place_fixed_array_map(), SKIP_WRITE_BARRIER);
+  WeakInPlaceFixedArray::cast(result)->SetLength(0);
+  return result;
+}
+
 AllocationResult Heap::AllocateEmptyScopeInfo() {
   int size = FixedArray::SizeFor(0);
   HeapObject* result = nullptr;
