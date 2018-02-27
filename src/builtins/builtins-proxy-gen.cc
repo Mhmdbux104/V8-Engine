@@ -73,10 +73,12 @@ Node* ProxiesCodeStubAssembler::AllocateProxy(Node* target, Node* handler,
 
 Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
     Node* context, CodeStubArguments& args, Node* argc, ParameterMode mode) {
+  Comment("AllocateJSArrayForCodeStubArguments");
   Node* native_context = LoadNativeContext(context);
   Node* array_map = LoadJSArrayElementsMap(PACKED_ELEMENTS, native_context);
   Node* argc_smi = ParameterToTagged(argc, mode);
 
+  // Note that {array} and {elements} might be in large object space.
   Node* array = AllocateJSArray(PACKED_ELEMENTS, array_map, argc, argc_smi,
                                 nullptr, mode);
   Node* elements = LoadElements(array);
@@ -85,8 +87,7 @@ Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
            IntPtrConstant(FixedArrayBase::kHeaderSize - kHeapObjectTag));
   VariableList list({&index}, zone());
   args.ForEach(list, [=, &index](Node* arg) {
-    StoreNoWriteBarrier(MachineRepresentation::kTagged, elements, index.value(),
-                        arg);
+    Store(MachineRepresentation::kTagged, elements, index.value(), arg);
     Increment(&index, kPointerSize);
   });
   return array;
