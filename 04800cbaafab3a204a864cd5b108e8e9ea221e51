@@ -16,6 +16,24 @@
       "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "025bf908_2c67d8d9",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-02-27T00:16:44Z",
+      "side": 0,
+      "message": "AfterEncode gets called twice, since the test encodes the buffer twice.",
+      "parentUuid": "1bb6996d_ed4bebde",
+      "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
