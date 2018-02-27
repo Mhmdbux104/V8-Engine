@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00c7d393_864baeee",
+        "filename": "test/inspector/debugger/step-into-external-async-task.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-27T11:44:40Z",
+      "side": 1,
+      "message": "Yang: I\u0027ve swapped the loads of the utilScript around due to the change in compiler.cc which always calls OnAfterCompile on scripts even when loading from the cache.\n\nThere seems to be an issue here since we are reusing the Script object from the CompilationCache - previously OnAfterCompile was never called for contextGroup2 (so the script object was still associated with contextGroup1) however now it gets associated with contextGroup2 instead. I\u0027m not sure on the right fix for this - it seems like the debugger is assuming a script is only associated with a single context but that is no longer the case with the CompilationCache (and it was only by accident that this was working before).\n\nI\u0027ll land this as-is, let me know if you have any thoughts for a fix.",
+      "revId": "703ad6e86323def96f5526a206e8a9f58925b682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
