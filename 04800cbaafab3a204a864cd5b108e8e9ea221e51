@@ -70,6 +70,24 @@
       "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca273e2_b8fbdd1a",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-02-28T19:50:23Z",
+      "side": 0,
+      "message": "It seems to also check the values in result.a: \n\"new Uint8Array(result.a).toString() \u003d\u003d\u003d \u00270,1,128,255\u0027\"\n\nor am I misunderstanding?",
+      "parentUuid": "3cd2c1a6_c6eee1bc",
+      "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
