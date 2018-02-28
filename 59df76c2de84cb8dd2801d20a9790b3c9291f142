@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "697505fd_3f4b774f",
+        "filename": "src/builtins/constants-table-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-28T13:03:48Z",
+      "side": 1,
+      "message": "table ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 39,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "59df76c2de84cb8dd2801d20a9790b3c9291f142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bc6ac3_0019d30e",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-02-28T13:03:48Z",
+      "side": 1,
+      "message": "This comment (and TODO) should probably live in LookupExternalReference since it refers to the implementation there.",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 54
+      },
+      "revId": "59df76c2de84cb8dd2801d20a9790b3c9291f142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
