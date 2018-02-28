@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f689ae4_9940d4a0",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-28T16:18:29Z",
+      "side": 1,
+      "message": "For V8_DEPRECATE_SOON",
+      "parentUuid": "9c6f68ca_4d08f758",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cdeb1b0_21721de0",
         "filename": "include/v8-platform.h",
         "patchSetId": 2
@@ -68,6 +92,54 @@
       "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd5cb29_a105a308",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-28T16:18:29Z",
+      "side": 1,
+      "message": "I thought about that but stuck with CallOnBackgroundThread for consistency with surrounding APIs...\n\nIn practice what I\u0027d like is :\n\nPostTaskToWorkerThread();\n\nand I\u0027m about to introduce another API for tasks that want TaskPriority::USER_BLOCKING on the chrome-side. Was going to call it CallBlockingTaskOnBackgroundThread() but now is a good time to discuss names.\n\nCallOnWorkerThread() and CallBlockingTaskOnWorkerThread()\u003e",
+      "parentUuid": "289cc62e_4dbb7baf",
+      "range": {
+        "startLine": 339,
+        "startChar": 15,
+        "endLine": 339,
+        "endChar": 37
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d724a4b1_93f58f1c",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-02-28T16:18:29Z",
+      "side": 1,
+      "message": "I agree that this would be nicer but it would clash with every other API in this file and would also make updating callers non-trivial. I think this should happen but for every API at once and in a separate change.",
+      "parentUuid": "7cdeb1b0_21721de0",
+      "range": {
+        "startLine": 339,
+        "startChar": 38,
+        "endLine": 339,
+        "endChar": 43
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
