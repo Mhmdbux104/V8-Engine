@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5702538f_2e75a943",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-28T09:26:58Z",
+      "side": 0,
+      "message": "Was this a spec violation for the case where target equals new_target and value is either null or undefined? In that case, we should\u0027ve returned ObjectCreate(%ObjectPrototype%) but this seems to implement OrdinaryCreateFromConstructor(NewTarget, \"%ObjectPrototype%\").\n\nYour new version seems to do the right thing by calling EmitCreateEmptyObjectLiteral.",
+      "revId": "03caf2c214b19a867efba1c24523752b6620607a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

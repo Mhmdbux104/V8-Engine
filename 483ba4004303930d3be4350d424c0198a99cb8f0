@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58b37bfb_27409fdc",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-02-28T09:26:58Z",
+      "side": 1,
+      "message": "q: Why not keep CSA::ToObject, which just wraps CallBuiltin(...)?",
+      "revId": "483ba4004303930d3be4350d424c0198a99cb8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
