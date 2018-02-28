@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56e5d6d4_b005f3d3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3505,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T20:44:45Z",
+      "side": 1,
+      "message": "Ack (and for the others)",
+      "parentUuid": "67180deb_9ae5a490",
+      "range": {
+        "startLine": 3505,
+        "startChar": 24,
+        "endLine": 3505,
+        "endChar": 35
+      },
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2c4958d_e3a32b99",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45586bd8_7c79c541",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T20:44:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2c4958d_e3a32b99",
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c5a0114b_d3b847de",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T20:44:45Z",
+      "side": 1,
+      "message": "I thought about it, but our clang-format settings and 80c line width rules tends to make lambdas look horrible :( With weird line wrapping and stuff, I think it\u0027s just easier to read this way.\n\nI\u0027m fine either way though.",
+      "parentUuid": "9eb9dbbc_5e4b0b4c",
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acebab4f_d4a7f533",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 1
@@ -93,6 +153,24 @@
       "writtenOn": "2018-02-28T20:39:40Z",
       "side": 1,
       "message": "I feel like I\u0027m missing something, why is treating the first and second important but not the third?",
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97e22bb_5aba05d0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T20:44:45Z",
+      "side": 1,
+      "message": "The loop logic is always \"append the expression and then append the trailing string if it\u0027s non-empty\".\n\nIf the first element in cooked strings is the empty string, then the first element in the NaryOperation must be the first expression. We don\u0027t want to add that expression twice during the loop logic, so `i` is set to 1, and the tailing string is added here outside the loop.",
+      "parentUuid": "acebab4f_d4a7f533",
       "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
