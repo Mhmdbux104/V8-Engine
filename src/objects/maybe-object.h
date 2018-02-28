@@ -28,6 +28,8 @@ class MaybeObject {
 
   inline bool IsStrongOrWeakHeapObject();
   inline bool ToStrongOrWeakHeapObject(HeapObject** result);
+  inline bool ToStrongOrWeakHeapObject(HeapObject** result,
+                                       HeapObjectReferenceType* reference_type);
   inline bool IsStrongHeapObject();
   inline bool ToStrongHeapObject(HeapObject** result);
   inline bool IsWeakHeapObject();
@@ -56,11 +58,6 @@ class MaybeObject {
 // reference to a HeapObject, or a cleared weak reference.
 class HeapObjectReference : public MaybeObject {
  public:
-  enum ReferenceType {
-    WEAK,
-    STRONG,
-  };
-
   static HeapObjectReference* Strong(HeapObject* object) {
     return reinterpret_cast<HeapObjectReference*>(object);
   }

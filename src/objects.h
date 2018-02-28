@@ -391,6 +391,7 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE)                     \
                                                                 \
   V(FIXED_ARRAY_TYPE)                                           \
+  V(WEAK_IN_PLACE_FIXED_ARRAY_TYPE)                             \
   V(DESCRIPTOR_ARRAY_TYPE)                                      \
   V(HASH_TABLE_TYPE)                                            \
   V(SCOPE_INFO_TYPE)                                            \
@@ -782,6 +783,7 @@ enum InstanceType : uint16_t {
 
   // FixedArrays.
   FIXED_ARRAY_TYPE,  // FIRST_FIXED_ARRAY_TYPE
+  WEAK_IN_PLACE_FIXED_ARRAY_TYPE,
   DESCRIPTOR_ARRAY_TYPE,
   HASH_TABLE_TYPE,
   SCOPE_INFO_TYPE,
@@ -1145,7 +1147,8 @@ template <class C> inline bool Is(Object* obj);
   V(WasmTableObject)                      \
   V(WeakCell)                             \
   V(WeakFixedArray)                       \
-  V(WeakHashTable)
+  V(WeakHashTable)                        \
+  V(WeakInPlaceFixedArray)
 
 #define HEAP_OBJECT_TEMPLATE_TYPE_LIST(V) \
   V(Dictionary)                           \

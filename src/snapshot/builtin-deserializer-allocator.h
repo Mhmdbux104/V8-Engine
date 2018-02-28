@@ -57,6 +57,11 @@ class BuiltinDeserializerAllocator final {
   void MoveToNextChunk(AllocationSpace space) { UNREACHABLE(); }
   void SetAlignment(AllocationAlignment alignment) { UNREACHABLE(); }
 
+  void set_next_reference_is_weak(bool next_reference_is_weak) {
+    UNREACHABLE();
+  }
+  bool next_reference_is_weak() const { UNREACHABLE(); }
+
   HeapObject* GetMap(uint32_t index) { UNREACHABLE(); }
   HeapObject* GetLargeObject(uint32_t index) { UNREACHABLE(); }
   HeapObject* GetObject(AllocationSpace space, uint32_t chunk_index,
