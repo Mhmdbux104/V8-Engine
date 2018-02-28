@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11da4010_d7955ee8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-28T10:57:48Z",
+      "side": 0,
+      "message": "Ah, this was dead code?! Please also remove Runtime_SpreadIterablePrepare.",
+      "revId": "8b0e6cc3263cbd34c85c2091cc910bb79d51391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ca92ad_5d9aa700",
+        "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-02-28T10:57:48Z",
+      "side": 0,
+      "message": "Please replace this with spread_iterable or a different js-defined runtime function.",
+      "revId": "8b0e6cc3263cbd34c85c2091cc910bb79d51391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
