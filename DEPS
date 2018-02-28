@@ -63,7 +63,7 @@ deps = {
   'v8/tools/luci-go':
     Var('chromium_url') + '/chromium/src/tools/luci-go.git' + '@' + 'ff0709d4283b1f233dcf0c9fec1672c6ecaed2f1',
   'v8/test/wasm-js':
-    Var('chromium_url') + '/external/github.com/WebAssembly/spec.git' + '@' + '4653fc002a510b4f207af07f2c7c61b13dba78d9',
+    Var('chromium_url') + '/external/github.com/WebAssembly/spec.git' + '@' + '992059eb099f6ab3e0e4af29c879ea09ab964912',
 }
 
 recursedeps = [
