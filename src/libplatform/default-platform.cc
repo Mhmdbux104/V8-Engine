@@ -207,6 +207,10 @@ void DefaultPlatform::CallOnBackgroundThread(Task* task,
   GetBackgroundTaskRunner(nullptr)->PostTask(std::unique_ptr<Task>(task));
 }
 
+void DefaultPlatform::CallOnBackgroundThread(Task* task) {
+  GetBackgroundTaskRunner(nullptr)->PostTask(std::unique_ptr<Task>(task));
+}
+
 void DefaultPlatform::CallOnForegroundThread(v8::Isolate* isolate, Task* task) {
   GetForegroundTaskRunner(isolate)->PostTask(std::unique_ptr<Task>(task));
 }
