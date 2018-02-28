@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c6f68ca_4d08f758",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-28T16:05:28Z",
+      "side": 1,
+      "message": "Why do you add this include?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cdeb1b0_21721de0",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-28T16:05:28Z",
+      "side": 1,
+      "message": "Can you make this a unique_ptr to make it obvious that the ownership of the task goes to the platform?",
+      "range": {
+        "startLine": 339,
+        "startChar": 38,
+        "endLine": 339,
+        "endChar": 43
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289cc62e_4dbb7baf",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-02-28T16:05:28Z",
+      "side": 1,
+      "message": "Do you want to call it {CallOnWorkerThread}, as you said earlier? This would be your chance ;)",
+      "range": {
+        "startLine": 339,
+        "startChar": 15,
+        "endLine": 339,
+        "endChar": 37
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
