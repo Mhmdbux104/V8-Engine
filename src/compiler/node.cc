@@ -300,6 +300,7 @@ bool Node::OwnedByAddressingOperand() const {
   for (Use* use = first_use_; use; use = use->next) {
     Node* from = use->from();
     if (from->opcode() != IrOpcode::kLoad &&
+        from->opcode() != IrOpcode::kPoisonedLoad &&
         // If {from} is store, make sure it does not use {this} as value
         (from->opcode() != IrOpcode::kStore || from->InputAt(2) == this) &&
         from->opcode() != IrOpcode::kInt32Add &&
