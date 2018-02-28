@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "864cf69c_800abfba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T17:24:12Z",
+      "side": 1,
+      "message": "I\u0027ve tried to clarify it, hows it look now?",
+      "parentUuid": "95508006_65645a3c",
+      "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9d5eaf8_58fdc022",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-28T10:57:48Z",
       "side": 1,
       "message": "Maybe we can now name this simply ArrayLiteralFromList or something like that, and make it return an ArrayLiteral*.",
+      "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab882eff_53c1a53b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T17:24:12Z",
+      "side": 1,
+      "message": "SGTM --- I think if that\u0027s done, then the DCHECKs about spreads should be removed, though, since the function name isn\u0027t clearly related to spreads.",
+      "parentUuid": "d9d5eaf8_58fdc022",
       "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7352ccdf_bff58200",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T17:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c207edc4_f04e5933",
+      "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "063a12f7_ebd6f7ee",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df266ef_7ada786e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3561,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-02-28T17:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063a12f7_ebd6f7ee",
+      "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
