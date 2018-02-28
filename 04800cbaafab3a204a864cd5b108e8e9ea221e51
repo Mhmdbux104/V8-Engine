@@ -34,6 +34,24 @@
       "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44625743_7fea5148",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-02-28T19:43:03Z",
+      "side": 0,
+      "message": "Ah, I see. But how did this test work before? If the buffer was neutered, then how can it have the correct values when added to object.a and object.b?",
+      "parentUuid": "025bf908_2c67d8d9",
+      "revId": "04800cbaafab3a204a864cd5b108e8e9ea221e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
