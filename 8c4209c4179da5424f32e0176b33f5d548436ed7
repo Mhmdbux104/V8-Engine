@@ -22,6 +22,30 @@
       "revId": "8c4209c4179da5424f32e0176b33f5d548436ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ad0fa2_af01c85d",
+        "filename": "test/mjsunit/regress/regress-crbug-816961.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-02-28T19:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd33e55_c91f6f0f",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 8
+      },
+      "revId": "8c4209c4179da5424f32e0176b33f5d548436ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
