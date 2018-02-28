@@ -873,9 +873,11 @@ void LiveEdit::FunctionSourceUpdated(Handle<JSArray> shared_info_array,
 
 void LiveEdit::FixupScript(Handle<Script> script, int max_function_literal_id) {
   Isolate* isolate = script->GetIsolate();
-  Handle<FixedArray> old_infos(script->shared_function_infos(), isolate);
-  Handle<FixedArray> new_infos(
-      isolate->factory()->NewFixedArray(max_function_literal_id + 1));
+  Handle<WeakInPlaceFixedArray> old_infos(script->shared_function_infos(),
+                                          isolate);
+  Handle<WeakInPlaceFixedArray> new_infos(
+      isolate->factory()->NewWeakInPlaceFixedArray(max_function_literal_id +
+                                                   1));
   script->set_shared_function_infos(*new_infos);
   SharedFunctionInfo::ScriptIterator iterator(isolate, old_infos);
   while (SharedFunctionInfo* shared = iterator.Next()) {
@@ -1014,8 +1016,9 @@ static Handle<Script> CreateScriptCopy(Handle<Script> original) {
       original->eval_from_shared_or_wrapped_arguments());
   copy->set_eval_from_position(original->eval_from_position());
 
-  Handle<FixedArray> infos(isolate->factory()->NewFixedArray(
-      original->shared_function_infos()->length()));
+  Handle<WeakInPlaceFixedArray> infos(
+      isolate->factory()->NewWeakInPlaceFixedArray(
+          original->shared_function_infos()->Length()));
   copy->set_shared_function_infos(*infos);
 
   // Copy all the flags, but clear compilation state.

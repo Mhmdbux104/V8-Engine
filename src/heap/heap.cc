@@ -3733,6 +3733,20 @@ AllocationResult Heap::AllocateEmptyFixedArray() {
   return result;
 }
 
+AllocationResult Heap::AllocateEmptyWeakInPlaceFixedArray() {
+  int size = WeakInPlaceFixedArray::SizeFor(0);
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    if (!allocation.To(&result)) return allocation;
+  }
+  fprintf(stderr, "weak fix %p\n", weak_in_place_fixed_array_map());
+  result->set_map_after_allocation(weak_in_place_fixed_array_map(),
+                                   SKIP_WRITE_BARRIER);
+  WeakInPlaceFixedArray::cast(result)->SetLength(0);
+  return result;
+}
+
 AllocationResult Heap::AllocateEmptyScopeInfo() {
   int size = FixedArray::SizeFor(0);
   HeapObject* result = nullptr;
@@ -3966,6 +3980,29 @@ AllocationResult Heap::AllocateFixedArrayWithFiller(
   result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
   FixedArray* array = FixedArray::cast(result);
   array->set_length(length);
+  MemsetPointer(array->data_start(), filler, length);
+  return array;
+}
+
+AllocationResult Heap::AllocateWeakInPlaceFixedArrayWithFiller(
+    RootListIndex map_root_index, int length, PretenureFlag pretenure,
+    MaybeObject* filler) {
+  // Zero-length case must be handled outside, where the knowledge about
+  // the map is.
+  DCHECK_LT(0, length);
+  DCHECK(!InNewSpace(filler));
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRawFixedArray(
+        length + WeakInPlaceFixedArray::kFirstIndex, pretenure);
+    if (!allocation.To(&result)) return allocation;
+  }
+  DCHECK(RootIsImmortalImmovable(map_root_index));
+  Map* map = Map::cast(root(map_root_index));
+  result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
+  WeakInPlaceFixedArray* array = WeakInPlaceFixedArray::cast(result);
+  array->SetLength(length);
+  // FIXME: set first index
   MemsetPointer(array->data_start(), filler, length);
   return array;
 }
