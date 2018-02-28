@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce6a8961_6f39244c",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-28T10:35:32Z",
+      "side": 1,
+      "message": "Not exactly a fan of that. Now that the implementation matches the spec text it\u0027s probably not helping.",
+      "parentUuid": "92432621_b8c8232d",
+      "range": {
+        "startLine": 199,
+        "startChar": 37,
+        "endLine": 199,
+        "endChar": 44
+      },
+      "revId": "809a1fa4dd7a7c621c781423b4561dc0678299c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5277f468_ac0d6433",
         "filename": "src/builtins/builtins-date.cc",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-02-28T10:09:30Z",
       "side": 1,
       "message": "And `//  [Construct]` here",
+      "revId": "809a1fa4dd7a7c621c781423b4561dc0678299c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4b9d3f_b9213c7b",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-28T10:35:32Z",
+      "side": 1,
+      "message": "Not exactly a fan of that. Now that the implementation matches the spec text it\u0027s probably not helping.",
+      "parentUuid": "5277f468_ac0d6433",
       "revId": "809a1fa4dd7a7c621c781423b4561dc0678299c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
