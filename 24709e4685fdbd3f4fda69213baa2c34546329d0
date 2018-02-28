@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ec4661_2fb42dc0",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-02-28T11:28:32Z",
+      "side": 1,
+      "message": "Nit: Hoist the DCHECK out, it\u0027s the same in both cases.",
+      "revId": "24709e4685fdbd3f4fda69213baa2c34546329d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
