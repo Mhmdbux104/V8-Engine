@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67180deb_9ae5a490",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3505,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-28T20:39:40Z",
+      "side": 1,
+      "message": "Style: first_string.",
+      "range": {
+        "startLine": 3505,
+        "startChar": 24,
+        "endLine": 3505,
+        "endChar": 35
+      },
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c4958d_e3a32b99",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-28T20:39:40Z",
+      "side": 1,
+      "message": "I\u0027d call this \"empty_count\" or \"num_empty\". As is it looks like it might be a boolean.",
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6fa1ef_17729e45",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3511,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-28T20:39:40Z",
+      "side": 1,
+      "message": "Ditto on the name. Also, might as well reuse first_string for the RHS of this, the re-access made me double-take.",
+      "range": {
+        "startLine": 3511,
+        "startChar": 9,
+        "endLine": 3511,
+        "endChar": 21
+      },
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb9dbbc_5e4b0b4c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-28T20:39:40Z",
+      "side": 1,
+      "message": "Minor: could use std::count_if() here.",
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acebab4f_d4a7f533",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-02-28T20:39:40Z",
+      "side": 1,
+      "message": "I feel like I\u0027m missing something, why is treating the first and second important but not the third?",
+      "revId": "a647aa149e0a356a03cedd2bf07463141977d0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
