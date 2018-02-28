@@ -685,7 +685,7 @@ class TestPlatform : public v8::Platform {
 
   void CallOnBackgroundThread(v8::Task* task,
                               ExpectedRuntime expected_runtime) override {
-    old_platform_->CallOnBackgroundThread(task, expected_runtime);
+    old_platform_->CallOnBackgroundThread(task);
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, v8::Task* task) override {

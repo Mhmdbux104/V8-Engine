@@ -183,8 +183,7 @@ class MockPlatform : public v8::Platform {
       base::LockGuard<base::Mutex> lock(&mutex_);
       tasks.swap(background_tasks_);
     }
-    platform->CallOnBackgroundThread(new TaskWrapper(this, tasks, true),
-                                     kShortRunningTask);
+    platform->CallOnBackgroundThread(new TaskWrapper(this, tasks, true));
     sem_.Wait();
   }
 
@@ -194,8 +193,7 @@ class MockPlatform : public v8::Platform {
       base::LockGuard<base::Mutex> lock(&mutex_);
       tasks.swap(background_tasks_);
     }
-    platform->CallOnBackgroundThread(new TaskWrapper(this, tasks, false),
-                                     kShortRunningTask);
+    platform->CallOnBackgroundThread(new TaskWrapper(this, tasks, false));
   }
 
   void RunForegroundTasks() {
@@ -869,8 +867,7 @@ TEST_F(CompilerDispatcherTest, MemoryPressureFromBackground) {
   ASSERT_TRUE(dispatcher.Enqueue(shared));
   base::Semaphore sem(0);
   V8::GetCurrentPlatform()->CallOnBackgroundThread(
-      new PressureNotificationTask(i_isolate(), &dispatcher, &sem),
-      v8::Platform::kShortRunningTask);
+      new PressureNotificationTask(i_isolate(), &dispatcher, &sem));
 
   sem.Wait();
 
