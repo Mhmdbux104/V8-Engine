@@ -527,8 +527,7 @@ void CompilerDispatcher::ScheduleMoreBackgroundTasksIfNeeded() {
     ++num_background_tasks_;
   }
   platform_->CallOnBackgroundThread(
-      new BackgroundTask(isolate_, task_manager_.get(), this),
-      v8::Platform::kShortRunningTask);
+      new BackgroundTask(isolate_, task_manager_.get(), this));
 }
 
 void CompilerDispatcher::DoBackgroundWork() {
