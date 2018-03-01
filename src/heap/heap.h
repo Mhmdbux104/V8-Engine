@@ -299,7 +299,6 @@ using v8::MemoryPressureLevel;
   V(ArgumentsMarkerMap)                 \
   V(ArrayBufferNeuteringProtector)      \
   V(ArrayIteratorProtector)             \
-  V(NoElementsProtector)                \
   V(BigIntMap)                          \
   V(BlockContextMap)                    \
   V(BooleanMap)                         \
@@ -308,95 +307,98 @@ using v8::MemoryPressureLevel;
   V(CatchContextMap)                    \
   V(CellMap)                            \
   V(CodeMap)                            \
-  V(DescriptorArrayMap)                 \
-  V(EmptyByteArray)                     \
-  V(EmptyDescriptorArray)               \
-  V(EmptyFixedArray)                    \
-  V(EmptyFixedFloat32Array)             \
-  V(EmptyFixedFloat64Array)             \
-  V(EmptyFixedInt16Array)               \
-  V(EmptyFixedInt32Array)               \
-  V(EmptyFixedInt8Array)                \
-  V(EmptyFixedUint16Array)              \
-  V(EmptyFixedUint32Array)              \
-  V(EmptyFixedUint8Array)               \
-  V(EmptyFixedUint8ClampedArray)        \
-  V(EmptyOrderedHashMap)                \
-  V(EmptyOrderedHashSet)                \
-  V(EmptyPropertyCell)                  \
-  V(EmptyScopeInfo)                     \
-  V(EmptyScript)                        \
-  V(EmptySloppyArgumentsElements)       \
-  V(EmptySlowElementDictionary)         \
-  V(empty_string)                       \
-  V(EmptyWeakCell)                      \
-  V(EvalContextMap)                     \
-  V(Exception)                          \
-  V(FalseValue)                         \
-  V(FastArrayIterationProtector)        \
-  V(FixedArrayMap)                      \
-  V(FixedCOWArrayMap)                   \
-  V(FixedDoubleArrayMap)                \
-  V(ForeignMap)                         \
-  V(FreeSpaceMap)                       \
-  V(FunctionContextMap)                 \
-  V(GlobalDictionaryMap)                \
-  V(GlobalPropertyCellMap)              \
-  V(HashTableMap)                       \
-  V(HeapNumberMap)                      \
-  V(HoleNanValue)                       \
-  V(InfinityValue)                      \
-  V(IsConcatSpreadableProtector)        \
-  V(JsConstructEntryCode)               \
-  V(JsEntryCode)                        \
-  V(JSMessageObjectMap)                 \
-  V(ManyClosuresCell)                   \
-  V(ManyClosuresCellMap)                \
-  V(MetaMap)                            \
-  V(MinusInfinityValue)                 \
-  V(MinusZeroValue)                     \
-  V(ModuleContextMap)                   \
-  V(ModuleInfoMap)                      \
-  V(MutableHeapNumberMap)               \
-  V(NameDictionaryMap)                  \
-  V(NanValue)                           \
-  V(NativeContextMap)                   \
-  V(NoClosuresCellMap)                  \
-  V(NullMap)                            \
-  V(NullValue)                          \
-  V(NumberDictionaryMap)                \
-  V(OneClosureCellMap)                  \
-  V(OnePointerFillerMap)                \
-  V(OptimizedOut)                       \
-  V(OrderedHashMapMap)                  \
-  V(OrderedHashSetMap)                  \
-  V(PropertyArrayMap)                   \
-  V(ScopeInfoMap)                       \
-  V(ScriptContextMap)                   \
-  V(SharedFunctionInfoMap)              \
-  V(SimpleNumberDictionaryMap)          \
-  V(SloppyArgumentsElementsMap)         \
-  V(SmallOrderedHashMapMap)             \
-  V(SmallOrderedHashSetMap)             \
-  V(SpeciesProtector)                   \
-  V(StaleRegister)                      \
-  V(StringLengthProtector)              \
-  V(StringTableMap)                     \
-  V(SymbolMap)                          \
-  V(TerminationException)               \
-  V(TheHoleMap)                         \
-  V(TheHoleValue)                       \
-  V(TransitionArrayMap)                 \
-  V(TrueValue)                          \
-  V(TwoPointerFillerMap)                \
-  V(UndefinedMap)                       \
-  V(UndefinedValue)                     \
-  V(UninitializedMap)                   \
-  V(UninitializedValue)                 \
-  V(WeakCellMap)                        \
-  V(WeakHashTableMap)                   \
-  V(WithContextMap)                     \
-  PRIVATE_SYMBOL_LIST(V)
+  V(DebugEvaluateContextMap)            \
+  V(DescriptorArrayMap)
+V(EmptyByteArray)
+V(EmptyDescriptorArray)
+V(EmptyFixedArray)
+V(EmptyFixedFloat32Array)
+V(EmptyFixedFloat64Array)
+V(EmptyFixedInt16Array)
+V(EmptyFixedInt32Array)
+V(EmptyFixedInt8Array)
+V(EmptyFixedUint16Array)
+V(EmptyFixedUint32Array)
+V(EmptyFixedUint8Array)
+V(EmptyFixedUint8ClampedArray)
+V(EmptyOrderedHashMap)
+V(EmptyOrderedHashSet)
+V(EmptyPropertyCell)
+V(EmptyScopeInfo)
+V(EmptyScript)
+V(EmptySloppyArgumentsElements)
+V(EmptySlowElementDictionary)
+V(EmptyWeakCell)
+V(EvalContextMap)
+V(Exception)
+V(FalseValue)
+V(FastArrayIterationProtector)
+V(FixedArrayMap)
+V(FixedCOWArrayMap)
+V(FixedDoubleArrayMap)
+V(ForeignMap)
+V(FreeSpaceMap)
+V(FunctionContextMap)
+V(GlobalDictionaryMap)
+V(GlobalPropertyCellMap)
+V(HashTableMap)
+V(HeapNumberMap)
+V(HoleNanValue)
+V(InfinityValue)
+V(IsConcatSpreadableProtector)
+V(JSMessageObjectMap)
+V(JsConstructEntryCode)
+V(JsEntryCode)
+V(ManyClosuresCell)
+V(ManyClosuresCellMap)
+V(MetaMap)
+V(MinusInfinityValue)
+V(MinusZeroValue)
+V(ModuleContextMap)
+V(ModuleInfoMap)
+V(MutableHeapNumberMap)
+V(NameDictionaryMap)
+V(NanValue)
+V(NativeContextMap)
+V(NoClosuresCellMap)
+V(NoElementsProtector)
+V(NullMap)
+V(NullValue)
+V(NumberDictionaryMap)
+V(OneClosureCellMap)
+V(OnePointerFillerMap)
+V(OptimizedOut)
+V(OrderedHashMapMap)
+V(OrderedHashSetMap)
+V(PropertyArrayMap)
+V(ScopeInfoMap)
+V(ScriptContextMap)
+V(ScriptContextTableMap)
+V(SharedFunctionInfoMap)
+V(SimpleNumberDictionaryMap)
+V(SloppyArgumentsElementsMap)
+V(SmallOrderedHashMapMap)
+V(SmallOrderedHashSetMap)
+V(SpeciesProtector)
+V(StaleRegister)
+V(StringLengthProtector)
+V(StringTableMap)
+V(SymbolMap)
+V(TerminationException)
+V(TheHoleMap)
+V(TheHoleValue)
+V(TransitionArrayMap)
+V(TrueValue)
+V(TwoPointerFillerMap)
+V(UndefinedMap)
+V(UndefinedValue)
+V(UninitializedMap)
+V(UninitializedValue)
+V(WeakCellMap)
+V(WeakHashTableMap)
+V(WithContextMap)
+V(empty_string)
+PRIVATE_SYMBOL_LIST(V)
 
 #define FIXED_ARRAY_ELEMENTS_WRITE_BARRIER(heap, array, start, length) \
   do {                                                                 \
