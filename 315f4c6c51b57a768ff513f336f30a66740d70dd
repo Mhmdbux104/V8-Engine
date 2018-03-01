@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "079b8f92_03b08398",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001663
+      },
+      "writtenOn": "2018-03-01T01:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110b6ed0_704ac54f",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 40
+      },
+      "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc793f01_2aa7c56f",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-19T08:56:51Z",
       "side": 1,
       "message": "This could cancel terminations that have been scheduled through other means. Not sure if that would be an issue.",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 35
+      },
+      "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642f5df4_5dfc168e",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001663
+      },
+      "writtenOn": "2018-03-01T01:30:49Z",
+      "side": 1,
+      "message": "One possible way to solve this issue is to let V8 execution termination API remain a counter, then calling cancellation won\u0027t mess up if additional termination is scheduled. I can have a separate cl to address it if needed.",
+      "parentUuid": "bc793f01_2aa7c56f",
       "range": {
         "startLine": 173,
         "startChar": 11,
@@ -68,6 +116,30 @@
       "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5543c75c_cd657f19",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1001663
+      },
+      "writtenOn": "2018-03-01T01:30:49Z",
+      "side": 1,
+      "message": "It doesn\u0027t need. Changed.",
+      "parentUuid": "2be84683_7e92bde6",
+      "range": {
+        "startLine": 1082,
+        "startChar": 47,
+        "endLine": 1082,
+        "endChar": 56
+      },
+      "revId": "315f4c6c51b57a768ff513f336f30a66740d70dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
