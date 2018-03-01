@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c4a48ce_a9ce6f67",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-01T11:13:19Z",
+      "side": 1,
+      "message": "Why can\u0027t it be a kHotObject? \"hot objects\" are not much different than back references. They are the working set of last 8 seen/used objects.",
+      "range": {
+        "startLine": 718,
+        "startChar": 4,
+        "endLine": 718,
+        "endChar": 18
+      },
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6121f7b8_b825f4ae",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-01T11:13:19Z",
+      "side": 1,
+      "message": "I think skips mostly occur in code. I.e. instruction stream with embedded object references in between machine code. We skip the machine code and put back refs in place.\n\nAnd I imagine that we could have weak references to root list items? It does not really make any difference whether you reference a root list item weakly or strongly, but if you have a fixed array with only weak references, do you make elements that point to root list items weak too? The way the serializer is now implemented, you could definitely run into weak references to root list items.",
+      "range": {
+        "startLine": 728,
+        "startChar": 24,
+        "endLine": 728,
+        "endChar": 40
+      },
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
