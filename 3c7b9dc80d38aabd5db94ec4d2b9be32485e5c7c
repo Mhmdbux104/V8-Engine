@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e34303c_5e5fce1b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-01T09:54:09Z",
+      "side": 1,
+      "message": "Everywhere else you have the pattern\n\ndigit_index--;\ncurrent_digit \u003d static_cast\u003cuint64_t\u003e(x-\u003edigit(digit_index));\n\nI think it would make sense to have the same pattern here. For that you could just replace the for loop with a while loop here.",
+      "revId": "3c7b9dc80d38aabd5db94ec4d2b9be32485e5c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
