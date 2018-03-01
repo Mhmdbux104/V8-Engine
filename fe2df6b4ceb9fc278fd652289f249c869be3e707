@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c94f1fae_a1d4ccce",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-03-01T12:18:17Z",
+      "side": 1,
+      "message": "This (here and below) all can be replaced with\n\nselector-\u003eEmitWithContinuation(opcode, left, right, cont);\n\nNo?",
+      "range": {
+        "startLine": 1345,
+        "startChar": 0,
+        "endLine": 1356,
+        "endChar": 3
+      },
+      "revId": "fe2df6b4ceb9fc278fd652289f249c869be3e707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
