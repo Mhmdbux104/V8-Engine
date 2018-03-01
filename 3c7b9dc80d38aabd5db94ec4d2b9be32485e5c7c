@@ -16,6 +16,24 @@
       "revId": "3c7b9dc80d38aabd5db94ec4d2b9be32485e5c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe76046_dc2af9b7",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-01T19:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e34303c_5e5fce1b",
+      "revId": "3c7b9dc80d38aabd5db94ec4d2b9be32485e5c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
