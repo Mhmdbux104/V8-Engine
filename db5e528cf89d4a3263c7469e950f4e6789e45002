@@ -212,6 +212,54 @@
       "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6adf538c_4a640ebe",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-03-01T07:54:34Z",
+      "side": 1,
+      "message": "Done, used CallOnWorkerThread() in this CL, will make a follow-up CL to rename GetBackgroundTaskRunner() and NumberOfAvailableBackgroundThreads() too.",
+      "parentUuid": "82c30250_9bcfc5e8",
+      "range": {
+        "startLine": 339,
+        "startChar": 15,
+        "endLine": 339,
+        "endChar": 37
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b3f95b4_40efd548",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-03-01T07:54:34Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "272e8622_bc55732e",
+      "range": {
+        "startLine": 339,
+        "startChar": 38,
+        "endLine": 339,
+        "endChar": 43
+      },
+      "revId": "db5e528cf89d4a3263c7469e950f4e6789e45002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
