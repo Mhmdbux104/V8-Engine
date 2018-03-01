@@ -261,8 +261,10 @@ Handle<BoilerplateDescription> Factory::NewBoilerplateDescription(
     size++;
   }
 
+  Handle<FixedArray> array = NewFixedArray(size, TENURED);
+  array->set_map_no_write_barrier(*boilerplate_description_map());
   Handle<BoilerplateDescription> description =
-      Handle<BoilerplateDescription>::cast(NewFixedArray(size, TENURED));
+      Handle<BoilerplateDescription>::cast(array);
 
   if (has_different_size_backing_store) {
     DCHECK((boilerplate != (all_properties - index_keys)) || has_seen_proto);
