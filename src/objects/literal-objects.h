@@ -23,6 +23,8 @@ class ClassLiteral;
 // in the list.
 class BoilerplateDescription : public FixedArray {
  public:
+  static Handle<BoilerplateDescription> Normalize(Handle<FixedArray> value);
+
   Object* name(int index) const;
   Object* value(int index) const;
 
@@ -35,6 +37,7 @@ class BoilerplateDescription : public FixedArray {
   void set_backing_store_size(Isolate* isolate, int backing_store_size);
 
   DECL_CAST(BoilerplateDescription)
+  DECL_PRINTER(BoilerplateDescription)
 
  private:
   bool has_number_of_properties() const;
