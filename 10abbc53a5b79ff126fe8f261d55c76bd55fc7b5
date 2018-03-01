@@ -22,6 +22,30 @@
       "revId": "10abbc53a5b79ff126fe8f261d55c76bd55fc7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0797ca02_6239fec7",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-03-01T10:57:48Z",
+      "side": 1,
+      "message": "Thanks, done @ https://chromium-review.googlesource.com/#/c/v8/v8/+/942823",
+      "parentUuid": "50749843_6a38e2aa",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "10abbc53a5b79ff126fe8f261d55c76bd55fc7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
