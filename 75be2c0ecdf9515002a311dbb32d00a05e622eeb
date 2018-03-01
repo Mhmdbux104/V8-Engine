@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "fd9e5767_532db6d8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-03-01T08:25:10Z",
+      "side": 1,
+      "message": "Okay, then let\u0027s call it ArrayLiteralFromListWithSpread. It\u0027s a higher-level version of the second factory-\u003eNewArrayLiteral function (the one taking the spread index).",
+      "parentUuid": "ab882eff_53c1a53b",
+      "revId": "75be2c0ecdf9515002a311dbb32d00a05e622eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c207edc4_f04e5933",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
