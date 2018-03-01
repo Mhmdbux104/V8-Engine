@@ -16,6 +16,7 @@ namespace internal {
 TYPE_CHECKER(ByteArray, BYTE_ARRAY_TYPE)
 TYPE_CHECKER(FixedArrayExact, FIXED_ARRAY_TYPE)
 TYPE_CHECKER(FixedDoubleArray, FIXED_DOUBLE_ARRAY_TYPE)
+TYPE_CHECKER(WeakInPlaceFixedArray, WEAK_IN_PLACE_FIXED_ARRAY_TYPE)
 TYPE_CHECKER(WeakFixedArray, FIXED_ARRAY_TYPE)
 
 CAST_ACCESSOR(ArrayList)
@@ -25,6 +26,7 @@ CAST_ACCESSOR(FixedArrayBase)
 CAST_ACCESSOR(FixedDoubleArray)
 CAST_ACCESSOR(FixedTypedArrayBase)
 CAST_ACCESSOR(TemplateList)
+CAST_ACCESSOR(WeakInPlaceFixedArray)
 CAST_ACCESSOR(WeakFixedArray)
 
 SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
@@ -213,6 +215,32 @@ void FixedDoubleArray::FillWithHoles(int from, int to) {
   for (int i = from; i < to; i++) {
     set_the_hole(i);
   }
+}
+
+MaybeObject* WeakInPlaceFixedArray::Get(int index) const {
+  SLOW_DCHECK(index >= 0 && index < this->Length());
+  return RELAXED_READ_WEAK_FIELD(
+      this, kHeaderSize + (kFirstIndex + index) * kPointerSize);
+}
+
+void WeakInPlaceFixedArray::Set(int index, MaybeObject* value) {
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, FixedArrayBase::cast(this)->length());
+  int offset = kHeaderSize + (kFirstIndex + index) * kPointerSize;
+  RELAXED_WRITE_FIELD(this, offset, value);
+  WEAK_WRITE_BARRIER(GetHeap(), this, offset, value);
+}
+
+int WeakInPlaceFixedArray::Length() const {
+  return FixedArrayBase::cast(this)->length() - kFirstIndex;
+}
+
+void WeakInPlaceFixedArray::SetLength(int length) {
+  return FixedArrayBase::cast(this)->set_length(length + kFirstIndex);
+}
+
+MaybeObject** WeakInPlaceFixedArray::data_start() {
+  return HeapObject::RawMaybeWeakField(this, kHeaderSize + kFirstIndex);
 }
 
 Object* WeakFixedArray::Get(int index) const {
