@@ -1,0 +1,8 @@
+Checks Debugger.terminateExecution
+
+Running test: testTerminateExecutionWithoutPause
+Can only perform operation while paused.
+
+Running test: testTerminateExecutionAfterPause
+paused at:
+#while (true);

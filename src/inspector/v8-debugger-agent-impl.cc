@@ -5,6 +5,7 @@
 #include "src/inspector/v8-debugger-agent-impl.h"
 
 #include <algorithm>
+#include <functional>
 
 #include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
@@ -1311,6 +1312,23 @@ Response V8DebuggerAgentImpl::currentCallFrames(
     (*result)->addItem(std::move(frame));
   }
   return Response::OK();
+}
+
+void V8DebuggerAgentImpl::terminationCancelled() {
+  m_frontend.terminationCancelled();
+}
+
+Response V8DebuggerAgentImpl::terminateExecution() {
+  // Call pause() and return if the execution isn't paused because we want to
+  // terminate execution from user JS code instead of in the middle of calling
+  // engine code.
+  if (!enabled()) return Response::Error(kDebuggerNotEnabled);
+  if (!isPaused()) return Response::Error(kDebuggerNotPaused);
+
+  m_debugger->terminateExecution(
+      std::bind(&V8DebuggerAgentImpl::terminationCancelled, this));
+  // Resume script execution in order to trigger termination.
+  return resume();
 }
 
 std::unique_ptr<protocol::Runtime::StackTrace>

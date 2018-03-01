@@ -6,6 +6,8 @@
 #define V8_INSPECTOR_V8_DEBUGGER_AGENT_IMPL_H_
 
 #include <deque>
+#include <memory>
+#include <utility>
 #include <vector>
 
 #include "src/base/macros.h"
@@ -117,6 +119,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
       const String16& scriptId,
       std::unique_ptr<protocol::Array<protocol::Debugger::ScriptPosition>>
           positions) override;
+  Response terminateExecution() override;
 
   bool enabled() const { return m_enabled; }
 
@@ -152,6 +155,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
 
  private:
   void enableImpl();
+  void terminationCancelled();
 
   Response currentCallFrames(
       std::unique_ptr<protocol::Array<protocol::Debugger::CallFrame>>*);

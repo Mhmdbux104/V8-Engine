@@ -5,8 +5,11 @@
 #ifndef V8_INSPECTOR_V8_DEBUGGER_H_
 #define V8_INSPECTOR_V8_DEBUGGER_H_
 
+#include <functional>
 #include <list>
+#include <memory>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include "src/base/macros.h"
@@ -126,6 +129,8 @@ class V8Debugger : public v8::debug::DebugDelegate {
       const String16& serializedDebuggerId);
   std::shared_ptr<AsyncStackTrace> stackTraceFor(int contextGroupId,
                                                  const V8StackTraceId& id);
+
+  void terminateExecution(std::function<void()>);
 
  private:
   void clearContinueToLocation();
