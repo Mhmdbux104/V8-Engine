@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd44639a_f7cb890e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-01T11:37:04Z",
+      "side": 1,
+      "message": "This may be a source of weak reference too.",
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0223ef0e_4f0af64e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-01T11:37:04Z",
+      "side": 1,
+      "message": "Let\u0027s assert here that we there is no weakness prefix preceding.",
+      "range": {
+        "startLine": 659,
+        "startChar": 8,
+        "endLine": 659,
+        "endChar": 21
+      },
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c4a48ce_a9ce6f67",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 5
