@@ -22,6 +22,30 @@
       "revId": "42b9d63a3cf9f59ea3d461a86a040a4931120a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb130f46_c0e4fe14",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-03-01T11:51:22Z",
+      "side": 1,
+      "message": "It would but those are in base/logging.h which isn\u0027t accessible from include/DEPS",
+      "parentUuid": "0b3bc809_45fa162f",
+      "range": {
+        "startLine": 344,
+        "startChar": 4,
+        "endLine": 344,
+        "endChar": 12
+      },
+      "revId": "42b9d63a3cf9f59ea3d461a86a040a4931120a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
