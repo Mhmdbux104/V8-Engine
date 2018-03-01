@@ -14,6 +14,16 @@
 namespace v8 {
 namespace internal {
 
+// static
+Handle<BoilerplateDescription> BoilerplateDescription::Normalize(
+    Handle<FixedArray> value) {
+  if (value->IsBoilerplateDescription()) {
+    return Handle<BoilerplateDescription>::cast(value);
+  }
+  DCHECK_EQ(0, value->length());
+  return value->GetIsolate()->factory()->empty_boilerplate_description();
+}
+
 Object* BoilerplateDescription::name(int index) const {
   // get() already checks for out of bounds access, but we do not want to allow
   // access to the last element, if it is the number of properties.

@@ -1559,8 +1559,8 @@ void BytecodeGraphBuilder::VisitCreateEmptyArrayLiteral() {
 
 void BytecodeGraphBuilder::VisitCreateObjectLiteral() {
   Handle<BoilerplateDescription> constant_properties =
-      Handle<BoilerplateDescription>::cast(
-          bytecode_iterator().GetConstantForIndexOperand(0));
+      BoilerplateDescription::Normalize(Handle<FixedArray>::cast(
+          bytecode_iterator().GetConstantForIndexOperand(0)));
   int const slot_id = bytecode_iterator().GetIndexOperand(1);
   VectorSlotPair pair = CreateVectorSlotPair(slot_id);
   int bytecode_flags = bytecode_iterator().GetFlagOperand(2);
