@@ -22,6 +22,30 @@
       "revId": "e411de90e4c4cb826930656ee0ff16013ac59305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f36db6d1_78ee6b28",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-01T15:15:58Z",
+      "side": 1,
+      "message": "I got it: The quotes \"\" don\u0027t work when this is transformed to json in the presubmit script. You could either use \\\u0027 or maybe better, add r6 (and other versions) here: https://cs.chromium.org/chromium/src/v8/tools/testrunner/local/statusfile.py?q\u003dstatusfile.py\u0026sq\u003dpackage:chromium\u0026l\u003d58 and then use r6 without quotes, like we do in other places",
+      "parentUuid": "75edb9e3_320db4fd",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 19
+      },
+      "revId": "e411de90e4c4cb826930656ee0ff16013ac59305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
