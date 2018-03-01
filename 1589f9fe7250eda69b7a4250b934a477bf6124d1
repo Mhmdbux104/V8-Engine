@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4848683a_5213ac29",
+        "filename": "test/mjsunit/harmony/bigint/tonumber.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-01T01:32:05Z",
+      "side": 1,
+      "message": "All tests below have been useless so far. Oops :-)",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "1589f9fe7250eda69b7a4250b934a477bf6124d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
