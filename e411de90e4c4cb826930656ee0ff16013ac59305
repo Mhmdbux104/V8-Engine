@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75edb9e3_320db4fd",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-01T14:38:00Z",
+      "side": 1,
+      "message": "I don\u0027t really know why the statusfile.py doesn\u0027t like this. I\u0027d have thought adding the mips_arch_variant like you did in the last CL is enough.",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 19
+      },
+      "revId": "e411de90e4c4cb826930656ee0ff16013ac59305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
