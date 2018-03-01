@@ -521,8 +521,15 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(FeedbackVector, vector, 0);
   CONVERT_SMI_ARG_CHECKED(literals_index, 1);
-  CONVERT_ARG_HANDLE_CHECKED(BoilerplateDescription, description, 2);
+  CONVERT_ARG_HANDLE_CHECKED(FixedArray, raw_description, 2);
   CONVERT_SMI_ARG_CHECKED(flags, 3);
+  Handle<BoilerplateDescription> description;
+  if (raw_description->IsBoilerplateDescription()) {
+    description = Handle<BoilerplateDescription>::cast(raw_description);
+  } else {
+    DCHECK_EQ(0, raw_description->length());
+    description = isolate->factory()->empty_boilerplate_description();
+  }
   RETURN_RESULT_OR_FAILURE(
       isolate, CreateLiteral<ObjectBoilerplate>(isolate, vector, literals_index,
                                                 description, flags));
