@@ -1424,6 +1424,17 @@ void Tuple3::Tuple3Verify() {
   VerifyObjectField(kValue3Offset);
 }
 
+void WasmSharedModuleData::WasmSharedModuleDataVerify() {
+  CHECK(IsWasmSharedModuleData());
+  VerifyObjectField(kModuleWrapperOffset);
+  CHECK(module_wrapper()->IsForeign());
+  VerifyObjectField(kModuleBytesOffset);
+  VerifyObjectField(kScriptOffset);
+  VerifyObjectField(kAsmJsOffsetTableOffset);
+  VerifyObjectField(kBreakPointInfosOffset);
+  VerifyObjectField(kLazyCompilationOrchestratorOffset);
+}
+
 void WasmDebugInfo::WasmDebugInfoVerify() {
   CHECK(IsWasmDebugInfo());
   VerifyObjectField(kInstanceOffset);
