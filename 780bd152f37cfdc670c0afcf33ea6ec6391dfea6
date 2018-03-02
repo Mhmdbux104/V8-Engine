@@ -16,6 +16,24 @@
       "revId": "780bd152f37cfdc670c0afcf33ea6ec6391dfea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c834c96a_28406399",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2018-03-02T15:10:05Z",
+      "side": 1,
+      "message": "Looks like Macbook Air does [1] so probably all higher end Macbooks too. Maybe it doesn\u0027t have to do with hyper-threading either... speculative comment... I figured it\u0027s better to leave some trail of our thoughts for future reference...\n\n[1] https://forums.macrumors.com/threads/hyperthreading-on-macbook-air.1984627/",
+      "parentUuid": "e47f9d9a_252f205c",
+      "revId": "780bd152f37cfdc670c0afcf33ea6ec6391dfea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
