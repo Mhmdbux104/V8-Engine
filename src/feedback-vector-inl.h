@@ -24,15 +24,28 @@ FeedbackMetadata* FeedbackMetadata::cast(Object* obj) {
   return reinterpret_cast<FeedbackMetadata*>(obj);
 }
 
+int32_t FeedbackMetadata::get(int index) const {
+  SLOW_DCHECK(index >= 0 && index < this->length());
+  int offset = kHeaderSize + index * kInt32Size;
+  return READ_INT32_FIELD(this, offset);
+}
+
+void FeedbackMetadata::set(int index, int32_t value) {
+  DCHECK_NE(map(), GetHeap()->fixed_cow_array_map());
+  DCHECK_LT(index, this->length());
+  int offset = kHeaderSize + index * kInt32Size;
+  WRITE_INT32_FIELD(this, offset, value);
+}
+
 bool FeedbackMetadata::is_empty() const {
-  if (length() == 0) return true;
+  if (length() == 1) return true;
   return false;
 }
 
 int FeedbackMetadata::slot_count() const {
-  if (length() == 0) return 0;
+  if (length() == 1) return 0;
   DCHECK_GT(length(), kReservedIndexCount);
-  return Smi::ToInt(get(kSlotsCountIndex));
+  return get(kSlotsCountIndex);
 }
 
 // static

@@ -522,6 +522,9 @@ bool Map::IsJSTypedArrayMap() const {
 bool Map::IsJSDataViewMap() const {
   return instance_type() == JS_DATA_VIEW_TYPE;
 }
+bool Map::IsFeedbackMetadataMap() const {
+  return instance_type() == FEEDBACK_METADATA_TYPE;
+}
 
 Object* Map::prototype() const { return READ_FIELD(this, kPrototypeOffset); }
 

@@ -409,8 +409,9 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
 // 2: parameters table
 // 3..N: slot kinds packed into a bit vector
 //
-class FeedbackMetadata : public FixedArray {
+class FeedbackMetadata : public FixedArrayBase {
  public:
+  DECL_PRINTER(ScopeInfo)
   // Casting.
   static inline FeedbackMetadata* cast(Object* obj);
 
@@ -426,6 +427,9 @@ class FeedbackMetadata : public FixedArray {
 
   // Returns number of slots in the vector.
   inline int slot_count() const;
+
+  inline int32_t get(int index) const;
+  inline void set(int index, int32_t value);
 
   // Returns slot kind for given slot.
   FeedbackSlotKind GetKind(FeedbackSlot slot) const;
@@ -443,6 +447,21 @@ class FeedbackMetadata : public FixedArray {
 
   static const char* Kind2String(FeedbackSlotKind kind);
   bool HasTypeProfileSlot() const;
+
+  // Garbage collection support.
+  static int SizeFor(int length) {
+    if (length == 0) {
+      return kHeaderSize;
+    }
+    int size = kHeaderSize + length * kInt32Size;
+    if (size % kPointerSize != 0) size += kInt32Size;
+    DCHECK_EQ(0, size % kPointerSize);
+    return size;
+  }
+
+  class BodyDescriptor;
+  // No weak fields.
+  typedef BodyDescriptor BodyDescriptorWeak;
 
  private:
   friend class AccessorAssembler;
