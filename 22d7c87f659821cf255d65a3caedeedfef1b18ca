@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ac1b540_d4ca594b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-02T19:16:17Z",
+      "side": 1,
+      "message": "Would it be possible to pass a boolean here instead of the ICacheFlushMode, to avoid introducing a dependency from the code manager (header) on the assembler?",
+      "revId": "22d7c87f659821cf255d65a3caedeedfef1b18ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
