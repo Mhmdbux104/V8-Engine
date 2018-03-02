@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e47f9d9a_252f205c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-02T15:07:30Z",
+      "side": 1,
+      "message": "What I not really like is that there is no notion of hyper-threading. Do we expect that all Mac devices have hyper-threading?",
+      "revId": "780bd152f37cfdc670c0afcf33ea6ec6391dfea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
