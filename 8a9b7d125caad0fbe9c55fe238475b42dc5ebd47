@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d934304_28684b08",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-03-02T21:40:38Z",
+      "side": 1,
+      "message": "You should never enable debugger domain for your scenarios, you are introducing significant side-effects and slow-downs. Move this into Runtime instead.\n\nYou would need to add it into 2 lists for it to be dispatched on IO, follow the code here.\nhttps://cs.chromium.org/chromium/src/third_party/WebKit/Source/core/exported/WebDevToolsAgentImpl.cpp?rcl\u003d7e9180fb33dd92f070ea54fe630084ea2e3001b4\u0026l\u003d110",
+      "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adfa3385_62d1e8e1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-03-02T21:40:38Z",
+      "side": 1,
+      "message": "Instead of a separate notification, mark terminateExecution as \"async\" in v8/src/inspector/inspector_protocol_config.json. That would give you a callback in the binding that you would call.",
+      "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
