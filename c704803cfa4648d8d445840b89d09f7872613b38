@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d5de56_9e6c3adb",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3256,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-02T16:41:18Z",
+      "side": 1,
+      "message": "Looking at the uses of \u0027[]\u0027 it seems to be mostly for displaying the length. I wonder if we should have a separate line for elements kind. \n\nThis CL is already a improvement over the current situation so lgtm :)",
+      "revId": "c704803cfa4648d8d445840b89d09f7872613b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
