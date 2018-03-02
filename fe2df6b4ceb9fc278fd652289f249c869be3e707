@@ -22,6 +22,30 @@
       "revId": "fe2df6b4ceb9fc278fd652289f249c869be3e707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8651516_b2ff9e39",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-03-02T14:16:40Z",
+      "side": 1,
+      "message": "Indeed, it\u0027s just because I didn\u0027t do the mips port yet. Now it is done :).",
+      "parentUuid": "c94f1fae_a1d4ccce",
+      "range": {
+        "startLine": 1345,
+        "startChar": 0,
+        "endLine": 1356,
+        "endChar": 3
+      },
+      "revId": "fe2df6b4ceb9fc278fd652289f249c869be3e707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
