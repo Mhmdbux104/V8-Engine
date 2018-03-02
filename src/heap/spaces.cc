@@ -2726,13 +2726,11 @@ FreeSpace* FreeListCategory::PickNodeFromList(size_t* node_size) {
 FreeSpace* FreeListCategory::TryPickNodeFromList(size_t minimum_size,
                                                  size_t* node_size) {
   DCHECK(page()->CanAllocate());
-  FreeSpace* node = PickNodeFromList(node_size);
-  if ((node != nullptr) && (*node_size < minimum_size)) {
-    Free(node->address(), *node_size, kLinkCategory);
-    *node_size = 0;
+  FreeSpace* node = top();
+  if ((node != nullptr) && (static_cast<size_t>(node->Size()) < minimum_size)) {
     return nullptr;
   }
-  return node;
+  return PickNodeFromList(node_size);
 }
 
 FreeSpace* FreeListCategory::SearchForNodeInList(size_t minimum_size,
