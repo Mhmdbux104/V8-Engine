@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0492e3c3_ea9742d4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-02T16:17:32Z",
+      "side": 1,
+      "message": "FeedbackSlotKind kind \u003d vector-\u003eGetKind(vector_slot);",
+      "revId": "532ab3b6a172c427cd59987c0c07836ff7b8d6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f81c83_5764d11a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-02T16:17:32Z",
+      "side": 1,
+      "message": "s/vector-\u003eGetKind(vector_slot)/kind/",
+      "revId": "532ab3b6a172c427cd59987c0c07836ff7b8d6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab51c5b4_cec1cbf7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-02T16:17:32Z",
+      "side": 1,
+      "message": "GetLanguageModeFromSlotKind(kind)",
+      "range": {
+        "startLine": 2417,
+        "startChar": 31,
+        "endLine": 2417,
+        "endChar": 67
+      },
+      "revId": "532ab3b6a172c427cd59987c0c07836ff7b8d6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
