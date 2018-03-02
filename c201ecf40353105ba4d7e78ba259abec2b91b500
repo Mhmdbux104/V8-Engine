@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d59c2785_3adbe275",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-02T14:05:10Z",
+      "side": 1,
+      "message": "nit: Lets be even more specific in the comment and mention that the C++ implementation is guaranteed to return the {Heap::exception} sentinel.",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 75
+      },
+      "revId": "c201ecf40353105ba4d7e78ba259abec2b91b500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
