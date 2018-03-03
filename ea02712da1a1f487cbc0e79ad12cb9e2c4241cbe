@@ -34,6 +34,24 @@
       "revId": "ea02712da1a1f487cbc0e79ad12cb9e2c4241cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5310ee06_1726ac72",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-03-03T01:11:20Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "de2a720b_fe14e583",
+      "revId": "ea02712da1a1f487cbc0e79ad12cb9e2c4241cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
