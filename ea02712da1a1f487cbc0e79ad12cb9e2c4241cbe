@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "882fb365_5cf8d79c",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-03-03T00:02:46Z",
+      "side": 1,
+      "message": "This will always succeed, right? I guess the 32-bit version did the same, but I think it might be useful to test for initial !\u003d *i too. Maybe in an another CL?",
+      "revId": "ea02712da1a1f487cbc0e79ad12cb9e2c4241cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
