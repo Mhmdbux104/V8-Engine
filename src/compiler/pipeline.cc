@@ -2320,6 +2320,13 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   data->InitializeRegisterAllocationData(config, call_descriptor);
   if (info()->is_osr()) data->osr_helper()->SetupFrame(data->frame());
 
+  if (FLAG_trace_turbo_graph) {
+    AllowHandleDereference allow_deref;
+    CodeTracer::Scope tracing_scope(isolate()->GetCodeTracer());
+    OFStream os(tracing_scope.file());
+    os << "----- Instruction sequence before register constraints -----\n"
+       << PrintableInstructionSequence({config, data->sequence()});
+  }
   Run<MeetRegisterConstraintsPhase>();
   Run<ResolvePhisPhase>();
   Run<BuildLiveRangesPhase>();
