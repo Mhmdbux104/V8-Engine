@@ -16,6 +16,24 @@
       "revId": "ea02712da1a1f487cbc0e79ad12cb9e2c4241cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de2a720b_fe14e583",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-03-03T00:17:56Z",
+      "side": 1,
+      "message": "This check is expected to succeed, because the return value is always the loaded value, my rationale was that the check below for ReadMemory is more interesting when initial \u003d\u003d *i, because the value is replaced. But agree that it makes sense to add initial !\u003d *i case as well, I\u0027ll follow up with another CL adding test cases for 32/64-bit cases.",
+      "parentUuid": "882fb365_5cf8d79c",
+      "revId": "ea02712da1a1f487cbc0e79ad12cb9e2c4241cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
