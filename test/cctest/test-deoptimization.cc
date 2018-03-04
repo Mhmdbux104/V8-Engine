@@ -38,6 +38,10 @@
 #include "src/objects-inl.h"
 #include "test/cctest/cctest.h"
 
+namespace v8 {
+namespace internal {
+namespace test_deoptimization {
+
 using ::v8::base::OS;
 using ::v8::internal::Deoptimizer;
 using ::v8::internal::EmbeddedVector;
@@ -941,3 +945,7 @@ UNINITIALIZED_TEST(DeoptimizeLoadICStoreICNested) {
   isolate->Exit();
   isolate->Dispose();
 }
+
+}  // namespace test_deoptimization
+}  // namespace internal
+}  // namespace v8

@@ -35,6 +35,9 @@
 #include "src/string-search.h"
 #include "test/cctest/cctest.h"
 
+namespace v8 {
+namespace internal {
+namespace test_func_name_inference {
 
 using ::v8::internal::CStrVector;
 using ::v8::internal::Factory;
@@ -583,3 +586,7 @@ TEST(ParameterAndArrow) {
   script->Run(CcTest::isolate()->GetCurrentContext()).ToLocalChecked();
   CheckFunctionName(script, "return 2017", "");
 }
+
+}  // namespace test_func_name_inference
+}  // namespace internal
+}  // namespace v8

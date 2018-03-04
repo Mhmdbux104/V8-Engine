@@ -41,6 +41,65 @@
 #include "src/utils.h"
 #include "test/cctest/cctest.h"
 
+namespace v8 {
+namespace internal {
+
+// This function is in namespace v8::internal to be friend with class
+// v8::internal::Debug.
+
+// Collect the currently debugged functions.
+Handle<FixedArray> GetDebuggedFunctions() {
+  Debug* debug = CcTest::i_isolate()->debug();
+
+  v8::internal::DebugInfoListNode* node = debug->debug_info_list_;
+
+  // Find the number of debugged functions.
+  int count = 0;
+  while (node) {
+    count++;
+    node = node->next();
+  }
+
+  // Allocate array for the debugged functions
+  Handle<FixedArray> debugged_functions =
+      CcTest::i_isolate()->factory()->NewFixedArray(count);
+
+  // Run through the debug info objects and collect all functions.
+  count = 0;
+  while (node) {
+    debugged_functions->set(count++, *node->debug_info());
+    node = node->next();
+  }
+
+  return debugged_functions;
+}
+
+// Check that the debugger has been fully unloaded.
+void CheckDebuggerUnloaded() {
+  // Check that the debugger context is cleared and that there is no debug
+  // information stored for the debugger.
+  CHECK(CcTest::i_isolate()->debug()->debug_context().is_null());
+  CHECK(!CcTest::i_isolate()->debug()->debug_info_list_);
+
+  // Collect garbage to ensure weak handles are cleared.
+  CcTest::CollectAllGarbage();
+  CcTest::CollectAllGarbage(Heap::kMakeHeapIterableMask);
+
+  // Iterate the heap and check that there are no debugger related objects left.
+  HeapIterator iterator(CcTest::heap());
+  for (HeapObject* obj = iterator.next(); obj != nullptr;
+       obj = iterator.next()) {
+    CHECK(!obj->IsDebugInfo());
+  }
+}
+
+// Import from test-heap.cc
+namespace heap {
+int CountNativeContexts();
+}  // namespace heap
+
+namespace test_debug {
+
 using ::v8::internal::EmbeddedVector;
 using ::v8::internal::Object;
 using ::v8::internal::Handle;
@@ -232,64 +291,6 @@ static void PrepareStep(StepAction step_action) {
 
 
 static void ClearStepping() { CcTest::i_isolate()->debug()->ClearStepping(); }
-
-
-// This function is in namespace v8::internal to be friend with class
-// v8::internal::Debug.
-namespace v8 {
-namespace internal {
-
-// Collect the currently debugged functions.
-Handle<FixedArray> GetDebuggedFunctions() {
-  Debug* debug = CcTest::i_isolate()->debug();
-
-  v8::internal::DebugInfoListNode* node = debug->debug_info_list_;
-
-  // Find the number of debugged functions.
-  int count = 0;
-  while (node) {
-    count++;
-    node = node->next();
-  }
-
-  // Allocate array for the debugged functions
-  Handle<FixedArray> debugged_functions =
-      CcTest::i_isolate()->factory()->NewFixedArray(count);
-
-  // Run through the debug info objects and collect all functions.
-  count = 0;
-  while (node) {
-    debugged_functions->set(count++, *node->debug_info());
-    node = node->next();
-  }
-
-  return debugged_functions;
-}
-
-
-// Check that the debugger has been fully unloaded.
-void CheckDebuggerUnloaded() {
-  // Check that the debugger context is cleared and that there is no debug
-  // information stored for the debugger.
-  CHECK(CcTest::i_isolate()->debug()->debug_context().is_null());
-  CHECK(!CcTest::i_isolate()->debug()->debug_info_list_);
-
-  // Collect garbage to ensure weak handles are cleared.
-  CcTest::CollectAllGarbage();
-  CcTest::CollectAllGarbage(Heap::kMakeHeapIterableMask);
-
-  // Iterate the heap and check that there are no debugger related objects left.
-  HeapIterator iterator(CcTest::heap());
-  for (HeapObject* obj = iterator.next(); obj != nullptr;
-       obj = iterator.next()) {
-    CHECK(!obj->IsDebugInfo());
-  }
-}
-
-
-}  // namespace internal
-}  // namespace v8
-
 
 // Check that the debugger has been fully unloaded.
 static void CheckDebuggerUnloaded() { v8::internal::CheckDebuggerUnloaded(); }
@@ -5470,15 +5471,6 @@ TEST(Regress131642) {
 }
 
 
-// Import from test-heap.cc
-namespace v8 {
-namespace internal {
-namespace heap {
-int CountNativeContexts();
-}  // namespace heap
-}  // namespace internal
-}  // namespace v8
-
 static void NopListener(const v8::Debug::EventDetails& event_details) {
 }
 
@@ -5908,14 +5900,12 @@ TEST(DebugCoverage) {
   CHECK_EQ(2, function_data.Count());
 }
 
-namespace {
 v8::debug::Coverage::ScriptData GetScriptDataAndDeleteCoverage(
     v8::Isolate* isolate) {
   v8::debug::Coverage coverage = v8::debug::Coverage::CollectPrecise(isolate);
   CHECK_EQ(1u, coverage.ScriptCount());
   return coverage.GetScriptData(0);
 }
-}  // namespace
 
 TEST(DebugCoverageWithCoverageOutOfScope) {
   i::FLAG_always_opt = false;
@@ -5968,7 +5958,6 @@ TEST(DebugCoverageWithCoverageOutOfScope) {
   CHECK_EQ(2, function_data.Count());
 }
 
-namespace {
 v8::debug::Coverage::FunctionData GetFunctionDataAndDeleteCoverage(
     v8::Isolate* isolate) {
   v8::debug::Coverage coverage = v8::debug::Coverage::CollectPrecise(isolate);
@@ -5984,7 +5973,6 @@ v8::debug::Coverage::FunctionData GetFunctionDataAndDeleteCoverage(
   CHECK_EQ(26, function_data.EndOffset());
   return function_data;
 }
-}  // namespace
 
 TEST(DebugCoverageWithScriptDataOutOfScope) {
   i::FLAG_always_opt = false;
@@ -6081,3 +6069,7 @@ TEST(DebugEvaluateNoSideEffect) {
   }
   DisableDebugger(env->GetIsolate());
 }
+
+}  // namespace test_debug
+}  // namespace internal
+}  // namespace v8

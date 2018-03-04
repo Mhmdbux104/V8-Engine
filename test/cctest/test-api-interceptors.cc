@@ -18,6 +18,10 @@
 #include "src/unicode-inl.h"
 #include "src/utils.h"
 
+namespace v8 {
+namespace internal {
+namespace test_api_interceptors {
+
 using ::v8::Boolean;
 using ::v8::BooleanObject;
 using ::v8::Context;
@@ -41,8 +45,6 @@ using ::v8::Undefined;
 using ::v8::V8;
 using ::v8::Value;
 
-
-namespace {
 
 void Returns42(const v8::FunctionCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(42);
@@ -378,8 +380,6 @@ void QueryCallback(Local<Name> property,
   query_counter_int++;
 }
 
-}  // namespace
-
 // Examples that show when the query callback is triggered.
 THREADED_TEST(QueryInterceptor) {
   v8::HandleScope scope(CcTest::isolate());
@@ -467,8 +467,6 @@ THREADED_TEST(QueryInterceptor) {
   CHECK_EQ(8, query_counter_int);
 }
 
-namespace {
-
 bool get_was_called = false;
 bool set_was_called = false;
 
@@ -490,8 +488,6 @@ void InterceptingSetterCallback(
     const v8::PropertyCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(value);
 }
-
-}  // namespace
 
 // Check that get callback is called in defineProperty with accessor descriptor.
 THREADED_TEST(DefinerCallbackAccessorInterceptor) {
@@ -564,7 +560,6 @@ THREADED_TEST(SetterCallbackFunctionDeclarationInterceptor) {
   CHECK_EQ(3, set_was_called_counter);
 }
 
-namespace {
 int descriptor_was_called;
 
 void PropertyDescriptorCallback(
@@ -579,7 +574,6 @@ void PropertyDescriptorCallback(
                                 .ToLocalChecked();
   info.GetReturnValue().Set(descriptor);
 }
-}  // namespace
 
 // Check that the descriptor callback is called on the global object.
 THREADED_TEST(DescriptorCallbackOnGlobalObject) {
@@ -609,13 +603,10 @@ THREADED_TEST(DescriptorCallbackOnGlobalObject) {
   CHECK_EQ(1, descriptor_was_called);
 }
 
-namespace {
 void QueryCallbackSetDontDelete(
     Local<Name> property, const v8::PropertyCallbackInfo<v8::Integer>& info) {
   info.GetReturnValue().Set(v8::PropertyAttribute::DontDelete);
 }
-
-}  // namespace
 
 // Regression for a Node.js test that fails in debug mode.
 THREADED_TEST(InterceptorFunctionRedeclareWithQueryCallback) {
@@ -697,9 +688,6 @@ THREADED_TEST(SetterCallbackFunctionDeclarationInterceptorThrow) {
   CHECK(!set_was_called);
 }
 
-
-namespace {
-
 bool get_was_called_in_order = false;
 bool define_was_called_in_order = false;
 
@@ -717,8 +705,6 @@ void DefinerCallbackOrder(Local<Name> property,
   CHECK(get_was_called_in_order);
   define_was_called_in_order = true;
 }
-
-}  // namespace
 
 // Check that getter callback is called before definer callback.
 THREADED_TEST(DefinerCallbackGetAndDefine) {
@@ -745,8 +731,6 @@ THREADED_TEST(DefinerCallbackGetAndDefine) {
   CHECK(define_was_called_in_order);
 }
 
-namespace {  //  namespace for InObjectLiteralDefinitionWithInterceptor
-
 // Workaround for no-snapshot builds: only intercept once Context::New() is
 // done, otherwise we'll intercept
 // bootstrapping like defining array on the global object.
@@ -760,8 +744,6 @@ void ReturnUndefinedGetterCallback(
     info.GetReturnValue().SetUndefined();
   }
 }
-
-}  // namespace
 
 // Check that an interceptor is not invoked during ES6 style definitions inside
 // an object literal.
@@ -1598,7 +1580,6 @@ THREADED_TEST(NamedPropertyHandlerGetter) {
             .FromJust());
 }
 
-namespace {
 void NotInterceptingPropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1627,7 +1608,6 @@ void CheckDescriptorInDefineCallback(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(name);
 }
-}  // namespace
 
 THREADED_TEST(PropertyDefinerCallback) {
   v8::HandleScope scope(CcTest::isolate());
@@ -1706,7 +1686,6 @@ THREADED_TEST(PropertyDefinerCallback) {
   }
 }
 
-namespace {
 void NotInterceptingPropertyDefineCallbackIndexed(
     uint32_t index, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1735,7 +1714,6 @@ void CheckDescriptorInDefineCallbackIndexed(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(index);
 }
-}  // namespace
 
 THREADED_TEST(PropertyDefinerCallbackIndexed) {
   v8::HandleScope scope(CcTest::isolate());
@@ -1843,7 +1821,6 @@ THREADED_TEST(PropertyDefinerCallbackForFreeze) {
 }
 
 // Check that the descriptor passed to the callback is enumerable.
-namespace {
 void CheckEnumerablePropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1858,7 +1835,7 @@ void CheckEnumerablePropertyDefineCallback(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(name);
 }
-}  // namespace
+
 THREADED_TEST(PropertyDefinerCallbackEnumerable) {
   v8::HandleScope scope(CcTest::isolate());
   LocalContext env;
@@ -1884,7 +1861,6 @@ THREADED_TEST(PropertyDefinerCallbackEnumerable) {
 }
 
 // Check that the descriptor passed to the callback is configurable.
-namespace {
 void CheckConfigurablePropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1898,7 +1874,7 @@ void CheckConfigurablePropertyDefineCallback(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(name);
 }
-}  // namespace
+
 THREADED_TEST(PropertyDefinerCallbackConfigurable) {
   v8::HandleScope scope(CcTest::isolate());
   LocalContext env;
@@ -1924,7 +1900,6 @@ THREADED_TEST(PropertyDefinerCallbackConfigurable) {
 }
 
 // Check that the descriptor passed to the callback is writable.
-namespace {
 void CheckWritablePropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1934,7 +1909,7 @@ void CheckWritablePropertyDefineCallback(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(name);
 }
-}  // namespace
+
 THREADED_TEST(PropertyDefinerCallbackWritable) {
   v8::HandleScope scope(CcTest::isolate());
   LocalContext env;
@@ -1960,7 +1935,6 @@ THREADED_TEST(PropertyDefinerCallbackWritable) {
 }
 
 // Check that the descriptor passed to the callback has a getter.
-namespace {
 void CheckGetterPropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1969,7 +1943,7 @@ void CheckGetterPropertyDefineCallback(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(name);
 }
-}  // namespace
+
 THREADED_TEST(PropertyDefinerCallbackWithGetter) {
   v8::HandleScope scope(CcTest::isolate());
   LocalContext env;
@@ -1995,7 +1969,6 @@ THREADED_TEST(PropertyDefinerCallbackWithGetter) {
 }
 
 // Check that the descriptor passed to the callback has a setter.
-namespace {
 void CheckSetterPropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -2004,7 +1977,7 @@ void CheckSetterPropertyDefineCallback(
   // intercept the callback by setting a non-empty handle
   info.GetReturnValue().Set(name);
 }
-}  // namespace
+
 THREADED_TEST(PropertyDefinerCallbackWithSetter) {
   v8::HandleScope scope(CcTest::isolate());
   LocalContext env;
@@ -2028,7 +2001,6 @@ THREADED_TEST(PropertyDefinerCallbackWithSetter) {
                    .FromJust());
 }
 
-namespace {
 void EmptyPropertyDescriptorCallback(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   // Do not intercept by not calling info.GetReturnValue().Set().
@@ -2045,7 +2017,6 @@ void InterceptingPropertyDescriptorCallback(
                                 .ToLocalChecked();
   info.GetReturnValue().Set(descriptor);
 }
-}  // namespace
 
 THREADED_TEST(PropertyDescriptorCallback) {
   v8::HandleScope scope(CcTest::isolate());
@@ -2096,9 +2067,7 @@ THREADED_TEST(PropertyDescriptorCallback) {
   }
 }
 
-namespace {
 int echo_indexed_call_count = 0;
-}  // namespace
 
 static void EchoIndexedProperty(
     uint32_t index, const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -4587,8 +4556,6 @@ THREADED_TEST(GetOwnPropertyNamesWithNamedInterceptorExceptions_regress4026) {
   CHECK(v8_num(43)->Equals(context.local(), result).FromJust());
 }
 
-namespace {
-
 template <typename T>
 Local<Object> BuildWrappedObject(v8::Isolate* isolate, T* data) {
   auto templ = v8::ObjectTemplate::New(isolate);
@@ -4646,8 +4613,6 @@ void ShouldIndexedInterceptor(uint32_t,
   if (!data->should_intercept) return;
   info.GetReturnValue().Set(v8_num(data->value));
 }
-
-}  // namespace
 
 
 TEST(NamedAllCanReadInterceptor) {
@@ -4963,8 +4928,6 @@ THREADED_TEST(NonMaskingInterceptorPrototypePropertyIC) {
   ExpectInt32("f(outer)", 4);
 }
 
-namespace {
-
 void ConcatNamedPropertyGetter(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(
@@ -5046,7 +5009,6 @@ void RestrictiveIndexedQuery(
   }
   info.GetReturnValue().Set(v8::PropertyAttribute::DontEnum);
 }
-}  // namespace
 
 // Regression test for V8 bug 6627.
 // Object.keys() must return enumerable keys only.
@@ -5085,7 +5047,6 @@ THREADED_TEST(EnumeratorsAndUnenumerableNamedProperties) {
   ExpectString("Object.values(obj)[0]", "foofoo");
 }
 
-namespace {
 void QueryInterceptorForFoo(Local<Name> property,
                             const v8::PropertyCallbackInfo<v8::Integer>& info) {
   // Don't intercept anything except "foo."
@@ -5097,7 +5058,6 @@ void QueryInterceptorForFoo(Local<Name> property,
   // "foo" is enumerable.
   info.GetReturnValue().Set(v8::PropertyAttribute::None);
 }
-}  // namespace
 
 // Test that calls to the query interceptor are independent of each
 // other.
@@ -5221,8 +5181,6 @@ THREADED_TEST(EnumeratorsAndForIn) {
   ExpectString("concat", "key:foo:value:foofoo");
 }
 
-namespace {
-
 void DatabaseGetter(Local<Name> name,
                     const v8::PropertyCallbackInfo<Value>& info) {
   ApiTestFuzzer::Fuzz();
@@ -5248,8 +5206,6 @@ void DatabaseSetter(Local<Name> name, Local<Value> value,
   db->Set(context, name, value).FromJust();
   info.GetReturnValue().Set(value);
 }
-
-}  // namespace
 
 
 THREADED_TEST(NonMaskingInterceptorGlobalEvalRegression) {
@@ -5312,3 +5268,7 @@ TEST(Regress609134Interceptor) {
       "var a = 42;"
       "for (var i = 0; i<3; i++) { a.foo; }");
 }
+
+}  // namespace test_api_interceptors
+}  // namespace internal
+}  // namespace v8
