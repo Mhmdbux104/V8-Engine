@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20a5bdbc_9cbc835b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-05T21:01:03Z",
+      "side": 1,
+      "message": "See the regression test that breaks without this one.\n\nThe problematic part in DevTools that breaks when finished is reported twice is here:\nhttps://cs.chromium.org/chromium/src/third_party/WebKit/Source/devtools/front_end/profiler/HeapSnapshotView.js?rcl\u003dc5d16cfa911c64fe6b964a8fe261330b5836b657\u0026l\u003d1069",
+      "range": {
+        "startLine": 2496,
+        "startChar": 6,
+        "endLine": 2496,
+        "endChar": 7
+      },
+      "revId": "46e3727fd343e0abdeb8934274e545f800ea321a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
