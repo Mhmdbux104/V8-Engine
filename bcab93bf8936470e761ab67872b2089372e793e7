@@ -46,6 +46,30 @@
       "revId": "bcab93bf8936470e761ab67872b2089372e793e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a82f91b_b60dd10f",
+        "filename": "src/base/debug/stack_trace_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-05T20:40:29Z",
+      "side": 1,
+      "message": "The \"#if HAVE_EXECINFO_H\" should be extended to cover also OutputPointer I guess. I\u0027d like to avoid the compiler supressions if possible.",
+      "parentUuid": "0f5d0bde_bcdeb6fc",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "bcab93bf8936470e761ab67872b2089372e793e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
