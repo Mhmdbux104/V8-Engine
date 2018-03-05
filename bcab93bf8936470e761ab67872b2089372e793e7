@@ -22,6 +22,30 @@
       "revId": "bcab93bf8936470e761ab67872b2089372e793e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5d0bde_bcdeb6fc",
+        "filename": "src/base/debug/stack_trace_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2018-03-05T19:28:54Z",
+      "side": 1,
+      "message": "The project builds successfully with #if around the whole DemangleSymbols function. OutputPointer still requires the unused attribute. (tested on aix).\nLeaving the unused attribute for both functions could be a safer choice to avoid potential missing symbol error during the build.",
+      "parentUuid": "1587ed1e_4f9f1d7e",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "bcab93bf8936470e761ab67872b2089372e793e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
