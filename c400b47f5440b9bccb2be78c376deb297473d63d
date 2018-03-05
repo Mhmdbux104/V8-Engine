@@ -16,6 +16,24 @@
       "revId": "c400b47f5440b9bccb2be78c376deb297473d63d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b6593a_2a1aa204",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-05T17:24:24Z",
+      "side": 1,
+      "message": "The trap is a lie.",
+      "parentUuid": "f1215f00_5d377970",
+      "revId": "c400b47f5440b9bccb2be78c376deb297473d63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
