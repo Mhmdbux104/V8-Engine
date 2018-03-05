@@ -37,6 +37,12 @@
 #include <AvailabilityMacros.h>
 #endif
 
+#ifdef __GNUC__
+#define SUPPRESS_UNUSED_WARNING __attribute__((unused))
+#else
+#define SUPPRESS_UNUSED_WARNING
+#endif
+
 #include "src/base/build_config.h"
 #include "src/base/free_deleter.h"
 #include "src/base/logging.h"
@@ -77,6 +83,7 @@ const char kSymbolCharacters[] =
 // "out/Debug/base_unittests(_ZN10StackTraceC1Ev+0x20) [0x817778c]"
 // =>
 // "out/Debug/base_unittests(StackTrace::StackTrace()+0x20) [0x817778c]"
+void DemangleSymbols(std::string* text) SUPPRESS_UNUSED_WARNING;
 void DemangleSymbols(std::string* text) {
   // Note: code in this function is NOT async-signal safe (std::string uses
   // malloc internally).
@@ -129,6 +136,8 @@ class BacktraceOutputHandler {
   virtual ~BacktraceOutputHandler() {}
 };
 
+void OutputPointer(void* pointer,
+                   BacktraceOutputHandler* handler) SUPPRESS_UNUSED_WARNING;
 void OutputPointer(void* pointer, BacktraceOutputHandler* handler) {
   // This should be more than enough to store a 64-bit number in hex:
   // 16 hex digits + 1 for null-terminator.
