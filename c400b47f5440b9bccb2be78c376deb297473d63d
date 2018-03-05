@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1215f00_5d377970",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-05T14:07:42Z",
+      "side": 1,
+      "message": "Where do you trigger traps, e.g. to pass https://cs.chromium.org/chromium/src/v8/test/cctest/wasm/test-run-wasm.cc?q\u003dtest-run-wasm\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d329?",
+      "revId": "c400b47f5440b9bccb2be78c376deb297473d63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
