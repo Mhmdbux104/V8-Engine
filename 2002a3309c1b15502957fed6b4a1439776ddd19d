@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58afbc44_8477e194",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-05T15:13:39Z",
+      "side": 1,
+      "message": "Weird that the notion \"instance\" is used both for WasmCompiledModules here as well as for WasmInstanceObject below. Nothing to fix in this CL though.",
+      "range": {
+        "startLine": 139,
+        "startChar": 31,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "2002a3309c1b15502957fed6b4a1439776ddd19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
