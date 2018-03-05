@@ -673,6 +673,18 @@ CodeSpaceMemoryModificationScope::~CodeSpaceMemoryModificationScope() {
   }
 }
 
+CodePageCollectionMemoryModificationScope::
+    CodePageCollectionMemoryModificationScope(Heap* heap)
+    : heap_(heap) {
+  heap_->EnableUnprotectedMemoryChunksRegistry();
+}
+
+CodePageCollectionMemoryModificationScope::
+    ~CodePageCollectionMemoryModificationScope() {
+  heap_->ProtectUnprotectedMemoryChunks();
+  heap_->DisableUnprotectedMemoryChunksRegistry();
+}
+
 CodePageMemoryModificationScope::CodePageMemoryModificationScope(
     MemoryChunk* chunk)
     : chunk_(chunk),

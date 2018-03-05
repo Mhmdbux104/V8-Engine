@@ -1755,7 +1755,7 @@ void PagedSpace::UnmarkLinearAllocationArea() {
   }
 }
 
-void PagedSpace::FreeLinearAllocationArea() {
+void PagedSpace::FreeLinearAllocationArea(bool unprotect) {
   // Mark the old linear allocation area with a free space map so it can be
   // skipped when scanning the heap.
   Address current_top = top();
@@ -1783,6 +1783,11 @@ void PagedSpace::FreeLinearAllocationArea() {
   InlineAllocationStep(current_top, nullptr, nullptr, 0);
   SetTopAndLimit(nullptr, nullptr);
   DCHECK_GE(current_limit, current_top);
+  if (unprotect) {
+    // printf("nr1\n");
+    heap_->UnprotectAndRegisterMemoryChunk(
+        MemoryChunk::FromAddress(current_top));
+  }
   Free(current_top, current_limit - current_top,
        SpaceAccountingMode::kSpaceAccounted);
 }
@@ -1845,7 +1850,7 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(size_t size_in_bytes) {
   // Mark the old linear allocation area with a free space map so it can be
   // skipped when scanning the heap.  This also puts it back in the free list
   // if it is big enough.
-  FreeLinearAllocationArea();
+  FreeLinearAllocationArea(identity() == CODE_SPACE);
 
   if (!is_local()) {
     heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
@@ -1855,6 +1860,12 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(size_t size_in_bytes) {
   size_t new_node_size = 0;
   FreeSpace* new_node = free_list_.Allocate(size_in_bytes, &new_node_size);
   if (new_node == nullptr) return false;
+
+  Page* page = Page::FromAddress(new_node->address());
+  if (identity() == CODE_SPACE) {
+    // printf("nr2\n");
+    heap_->UnprotectAndRegisterMemoryChunk(page);
+  }
 
   DCHECK_GE(new_node_size, size_in_bytes);
 
@@ -1872,7 +1883,7 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(size_t size_in_bytes) {
 
   // Memory in the linear allocation area is counted as allocated.  We may free
   // a little of this again immediately - see below.
-  IncreaseAllocatedBytes(new_node_size, Page::FromAddress(new_node->address()));
+  IncreaseAllocatedBytes(new_node_size, page);
 
   Address start = new_node->address();
   Address end = new_node->address() + new_node_size;
@@ -3279,6 +3290,9 @@ AllocationResult LargeObjectSpace::AllocateRaw(int object_size,
   DCHECK_IMPLIES(
       heap()->incremental_marking()->black_allocation(),
       heap()->incremental_marking()->marking_state()->IsBlack(object));
+  if (executable == EXECUTABLE) {
+    heap_->UnprotectAndRegisterMemoryChunk(page);
+  }
   return object;
 }
 

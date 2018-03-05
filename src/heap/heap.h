@@ -8,6 +8,7 @@
 #include <cmath>
 #include <map>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 // Clients of this interface shouldn't depend on lots of heap internals.
@@ -816,6 +817,18 @@ class Heap {
 
   void decrement_code_space_memory_modification_scope_depth() {
     code_space_memory_modification_scope_depth_--;
+  }
+
+  void UnprotectAndRegisterMemoryChunk(MemoryChunk* chunk);
+
+  void ProtectUnprotectedMemoryChunks();
+
+  void EnableUnprotectedMemoryChunksRegistry() {
+    unprotected_memory_chunks_registry_enabled_ = true;
+  }
+
+  void DisableUnprotectedMemoryChunksRegistry() {
+    unprotected_memory_chunks_registry_enabled_ = false;
   }
 
   inline HeapState gc_state() { return gc_state_; }
@@ -2601,6 +2614,9 @@ class Heap {
 
   HeapObject* pending_layout_change_object_;
 
+  std::unordered_set<MemoryChunk*> unprotected_memory_chunks_;
+  bool unprotected_memory_chunks_registry_enabled_;
+
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   // If the --gc-interval flag is set to a positive value, this
   // variable holds the value indicating the number of allocations
@@ -2702,6 +2718,17 @@ class CodeSpaceMemoryModificationScope {
  public:
   explicit inline CodeSpaceMemoryModificationScope(Heap* heap);
   inline ~CodeSpaceMemoryModificationScope();
+
+ private:
+  Heap* heap_;
+};
+
+// The CodePageCollectionMemoryModificationScope can only be used by the main
+// thread.
+class CodePageCollectionMemoryModificationScope {
+ public:
+  explicit inline CodePageCollectionMemoryModificationScope(Heap* heap);
+  inline ~CodePageCollectionMemoryModificationScope();
 
  private:
   Heap* heap_;

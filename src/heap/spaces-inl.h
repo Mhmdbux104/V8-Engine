@@ -323,6 +323,7 @@ AllocationResult PagedSpace::AllocateRawUnaligned(
     SkipList::Update(object->address(), size_in_bytes);
   }
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(object->address(), size_in_bytes);
+
   return object;
 }
 

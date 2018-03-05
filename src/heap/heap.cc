@@ -233,7 +233,8 @@ Heap::Heap()
       use_tasks_(true),
       force_oom_(false),
       delay_sweeper_tasks_for_testing_(false),
-      pending_layout_change_object_(nullptr)
+      pending_layout_change_object_(nullptr),
+      unprotected_memory_chunks_registry_enabled_(false)
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
       ,
       allocation_timeout_(0)
@@ -2162,6 +2163,25 @@ void Heap::ComputeFastPromotionMode(double survival_rate) {
   }
 }
 
+void Heap::UnprotectAndRegisterMemoryChunk(MemoryChunk* chunk) {
+  // printf("UnprotectAndRegisterMemoryChunk %p\n", chunk);
+  if (unprotected_memory_chunks_registry_enabled_ &&
+      unprotected_memory_chunks_.insert(chunk).second) {
+    // printf("UnprotectAndRegisterMemoryChunk %p !!!\n", chunk);
+    chunk->SetReadAndWritable();
+  }
+}
+
+void Heap::ProtectUnprotectedMemoryChunks() {
+  DCHECK(unprotected_memory_chunks_registry_enabled_);
+  for (auto it = unprotected_memory_chunks_.begin();
+       it != unprotected_memory_chunks_.end(); it++) {
+    // printf("ProtectUnprotectedMemoryChunks %p\n", *it);
+    (*it)->SetReadAndExecutable();
+  }
+  unprotected_memory_chunks_.clear();
+}
+
 String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
                                                                 Object** p) {
   MapWord first_word = HeapObject::cast(*p)->map_word();
@@ -3187,6 +3207,10 @@ AllocationResult Heap::AllocateCode(int object_size, Movability movability) {
 
   HeapObject* result = nullptr;
   if (!allocation.To(&result)) return allocation;
+
+  MemoryChunk* chunk = MemoryChunk::FromAddress(result->address());
+  UnprotectAndRegisterMemoryChunk(chunk);
+
   if (movability == kImmovable) {
     Address address = result->address();
     MemoryChunk* chunk = MemoryChunk::FromAddress(address);
@@ -3209,12 +3233,16 @@ AllocationResult Heap::AllocateCode(int object_size, Movability movability) {
     }
   }
 
+  chunk = MemoryChunk::FromAddress(result->address());
+  UnprotectAndRegisterMemoryChunk(chunk);
+
   result->set_map_after_allocation(code_map(), SKIP_WRITE_BARRIER);
   Code* code = Code::cast(result);
   DCHECK(IsAligned(bit_cast<intptr_t>(code->address()), kCodeAlignment));
   DCHECK(!memory_allocator()->code_range()->valid() ||
          memory_allocator()->code_range()->contains(code->address()) ||
          object_size <= code_space()->AreaSize());
+  // printf("AllocateCode1: %p\n", code);
   return code;
 }
 
@@ -3239,9 +3267,11 @@ AllocationResult Heap::AllocateCode(
   int object_size = Code::SizeFor(RoundUp(body_size, kObjectAlignment));
 
   Code* code = nullptr;
-  CodeSpaceMemoryModificationScope code_allocation(this);
+  CodePageCollectionMemoryModificationScope code_allocation(this);
+  // printf("before alloc\n");
   AllocationResult allocation = AllocateCode(object_size, movability);
   if (!allocation.To(&code)) return allocation;
+  // printf("after alloc\n");
 
   // The code object has not been fully initialized yet.  We rely on the
   // fact that no allocation will happen from this point on.
@@ -3294,6 +3324,7 @@ AllocationResult Heap::AllocateCode(
   DCHECK(!memory_allocator()->code_range()->valid() ||
          memory_allocator()->code_range()->contains(code->address()) ||
          object_size <= code_space()->AreaSize());
+  // printf("AllocateCode2: %p\n", code);
   return code;
 }
 
