@@ -124,46 +124,6 @@ Node* StringBuiltinsAssembler::PointerToStringDataAtIndex(
   return IntPtrAdd(string_data, offset_in_bytes);
 }
 
-void StringBuiltinsAssembler::GenerateStringEqual(Node* context, Node* left,
-                                                  Node* right) {
-  VARIABLE(var_left, MachineRepresentation::kTagged, left);
-  VARIABLE(var_right, MachineRepresentation::kTagged, right);
-  Label if_equal(this), if_notequal(this), if_indirect(this, Label::kDeferred),
-      restart(this, {&var_left, &var_right});
-
-  TNode<IntPtrT> lhs_length = LoadStringLengthAsWord(left);
-  TNode<IntPtrT> rhs_length = LoadStringLengthAsWord(right);
-
-  // Strings with different lengths cannot be equal.
-  GotoIf(WordNotEqual(lhs_length, rhs_length), &if_notequal);
-
-  Goto(&restart);
-  BIND(&restart);
-  Node* lhs = var_left.value();
-  Node* rhs = var_right.value();
-
-  Node* lhs_instance_type = LoadInstanceType(lhs);
-  Node* rhs_instance_type = LoadInstanceType(rhs);
-
-  StringEqual_Core(context, lhs, lhs_instance_type, rhs, rhs_instance_type,
-                   lhs_length, &if_equal, &if_notequal, &if_indirect);
-
-  BIND(&if_indirect);
-  {
-    // Try to unwrap indirect strings, restart the above attempt on success.
-    MaybeDerefIndirectStrings(&var_left, lhs_instance_type, &var_right,
-                              rhs_instance_type, &restart);
-
-    TailCallRuntime(Runtime::kStringEqual, context, lhs, rhs);
-  }
-
-  BIND(&if_equal);
-  Return(TrueConstant());
-
-  BIND(&if_notequal);
-  Return(FalseConstant());
-}
-
 void StringBuiltinsAssembler::StringEqual_Core(
     Node* context, Node* lhs, Node* lhs_instance_type, Node* rhs,
     Node* rhs_instance_type, TNode<IntPtrT> length, Label* if_equal,
@@ -476,13 +436,6 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(Node* context,
     default:
       UNREACHABLE();
   }
-}
-
-TF_BUILTIN(StringEqual, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
-  Node* right = Parameter(Descriptor::kRight);
-  GenerateStringEqual(context, left, right);
 }
 
 TF_BUILTIN(StringLessThan, StringBuiltinsAssembler) {

@@ -14,6 +14,7 @@ namespace v8 {
 namespace internal {
 
 void StartupDeserializer::DeserializeInto(Isolate* isolate) {
+  printf("StartupDeserializer::DeserializeInto\n");
   Initialize(isolate);
 
   BuiltinDeserializer builtin_deserializer(isolate, builtin_data_);
