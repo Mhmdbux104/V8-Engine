@@ -22,6 +22,30 @@
       "revId": "cd65ebbce8cca4b5f1738e3212ac590d1a8276b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce491cf_b000f507",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-03-05T10:22:23Z",
+      "side": 1,
+      "message": "length is only needed when there are holes, yes. I\u0027ll add a TODO for that. The other two are always used.",
+      "parentUuid": "11efbf42_10d6d0df",
+      "range": {
+        "startLine": 2334,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 63
+      },
+      "revId": "cd65ebbce8cca4b5f1738e3212ac590d1a8276b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
