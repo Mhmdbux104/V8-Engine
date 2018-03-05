@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54cf234e_63250918",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T15:14:07Z",
+      "side": 1,
+      "message": "As soon as command added to these lists, it is not necessary to call it on pause only. We emulate pause by using Isolate::RequestInterrupt API and run command as soon as interrupt happens. Debugger.pause use the same API.\n\nWhat behavior do we expect when this command is called between JavaScript tasks, should it terminate next task? I think it should.",
+      "parentUuid": "4d934304_28684b08",
+      "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adfa3385_62d1e8e1",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 4
@@ -30,6 +48,40 @@
       "writtenOn": "2018-03-02T21:40:38Z",
       "side": 1,
       "message": "Instead of a separate notification, mark terminateExecution as \"async\" in v8/src/inspector/inspector_protocol_config.json. That would give you a callback in the binding that you would call.",
+      "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a65e8c1_86f20b48",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T15:14:07Z",
+      "side": 1,
+      "message": "Some part of blink can call JavaScript functions in the loop, e.g. event listeners. So terminateExecution will kill only current running event listener and next one should be killed by another terminateExecution call, so if we would like to stop handling current event - terminateExecution should be called N times and there is no easy way to find this N from protocol client side. Does it sound good for your use case?",
+      "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f11660_93d4ab2a",
+        "filename": "test/inspector/debugger/terminate.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T15:14:07Z",
+      "side": 1,
+      "message": "Could you dump result of this call by adding .then(InspectorTest.logMessage) to check what result Runtime.evaluate returns in case of termination? And add some side effects like console.log(42) to check that execution is actually terminated? Something like:\nProtocol.Runtime.enable();\nProtocol.Runtime.onConsoleAPICalled(InspectorTest.logMessage);\nProtocol.Debugger.pause();\nProtocol.Runtime.evaluate({expression: \u0027console.log(42)\u0027}).then(InspectorTest.logMessage);\nawait waitPauseAndDumpLocation(session1);\nProtocol.Debugger.terminateExecution();\nawait Protocol.Debugger.onceTerminationCancelled();\n\nAnd maybe add a test when we first run infinite loop and then request termination/pause to check that we can terminate running JavaScript.",
       "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
