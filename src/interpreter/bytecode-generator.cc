@@ -2333,9 +2333,6 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
     // Handle the first spread element and everything that follows.
     FeedbackSlot element_slot = feedback_spec()->AddStoreInArrayLiteralICSlot();
     FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
-    // TODO(neis): Only create length_slot when there are holes.
-    FeedbackSlot length_slot =
-        feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
     for (; iter != expr->EndValue(); ++iter) {
       Expression* subexpr = *iter;
       if (subexpr->IsSpread()) {
@@ -2350,16 +2347,20 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
             .UnaryOperation(Token::INC, feedback_index(index_slot))
             .StoreAccumulatorInRegister(index);
       } else {
-        // literal.length = ++index
-        auto length = ast_string_constants()->length_string();
+        // index++;
         builder()
             ->LoadAccumulatorWithRegister(index)
             .UnaryOperation(Token::INC, feedback_index(index_slot))
-            .StoreAccumulatorInRegister(index)
-            .StoreNamedProperty(literal, length, feedback_index(length_slot),
-                                LanguageMode::kStrict);
+            .StoreAccumulatorInRegister(index);
       }
     }
+
+    // literal.length = index
+    auto length = ast_string_constants()->length_string();
+    FeedbackSlot length_slot =
+        feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
+    builder()->LoadAccumulatorWithRegister(index).StoreNamedProperty(
+        literal, length, feedback_index(length_slot), LanguageMode::kStrict);
   }
 
   // Restore literal array into accumulator.
