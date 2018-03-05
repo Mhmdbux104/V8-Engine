@@ -243,6 +243,53 @@ class FixedDoubleArray : public FixedArrayBase {
   DISALLOW_IMPLICIT_CONSTRUCTORS(FixedDoubleArray);
 };
 
+// WeakInPlaceFixedArray describes fixed-sized arrays with element type
+// MaybeObject*.
+class WeakInPlaceFixedArray : public HeapObject {
+ public:
+  DECL_CAST(WeakInPlaceFixedArray)
+
+  inline MaybeObject* Get(int index) const;
+
+  // Setter that uses write barrier.
+  inline void Set(int index, MaybeObject* value);
+
+  inline int Length() const;
+
+  inline void SetLength(int length);
+
+  inline int SynchronizedLength() const;
+
+  static constexpr int SizeFor(int length) {
+    return kHeaderSize + (length + kFirstIndex) * kPointerSize;
+  }
+
+  // Gives access to raw memory which stores the array's data.
+  inline MaybeObject** data_start();
+
+  class BodyDescriptor;
+  typedef BodyDescriptor BodyDescriptorWeak;
+
+  static const int kLengthOffset = HeapObject::kHeaderSize;
+  static const int kHeaderSize = kLengthOffset + kPointerSize;
+
+ private:
+  // [length]: length of the array.
+  inline int length() const;
+  inline void set_length(int value);
+
+  // Get and set the length using acquire loads and release stores.
+  inline int synchronized_length() const;
+  inline void synchronized_set_length(int value);
+
+  friend class Heap;
+  static const int kLastUsedIndexIndex = 0;
+  static const int kFirstIndex = 1;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(WeakInPlaceFixedArray);
+};
+
+// Deprecated. Use WeakInPlaceFixedArray instead.
 class WeakFixedArray : public FixedArray {
  public:
   // If |maybe_array| is not a WeakFixedArray, a fresh one will be allocated.

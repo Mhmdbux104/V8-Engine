@@ -122,6 +122,9 @@ void HeapObject::HeapObjectVerify() {
     case SCOPE_INFO_TYPE:
       FixedArray::cast(this)->FixedArrayVerify();
       break;
+    case WEAK_IN_PLACE_FIXED_ARRAY_TYPE:
+      // FIXME
+      break;
     case FIXED_DOUBLE_ARRAY_TYPE:
       FixedDoubleArray::cast(this)->FixedDoubleArrayVerify();
       break;

@@ -245,6 +245,13 @@ AllocationResult Heap::AllocateFixedArray(int length, PretenureFlag pretenure) {
                                       pretenure, undefined_value());
 }
 
+AllocationResult Heap::AllocateWeakInPlaceFixedArray(int length,
+                                                     PretenureFlag pretenure) {
+  return AllocateWeakInPlaceFixedArrayWithFiller(
+      Heap::kWeakInPlaceFixedArrayMapRootIndex, length, pretenure,
+      HeapObjectReference::Strong(undefined_value()));
+}
+
 AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationSpace space,
                                    AllocationAlignment alignment) {
   DCHECK(AllowHandleAllocation::IsAllowed());

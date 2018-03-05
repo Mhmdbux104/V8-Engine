@@ -130,6 +130,7 @@ using v8::MemoryPressureLevel;
   V(Map, many_closures_cell_map, ManyClosuresCellMap)                          \
   V(Map, property_array_map, PropertyArrayMap)                                 \
   V(Map, bigint_map, BigIntMap)                                                \
+  V(Map, weak_in_place_fixed_array_map, WeakInPlaceFixedArrayMap)              \
   /* String maps */                                                            \
   V(Map, native_source_string_map, NativeSourceStringMap)                      \
   V(Map, string_map, StringMap)                                                \
@@ -209,6 +210,8 @@ using v8::MemoryPressureLevel;
   V(PropertyCell, empty_property_cell, EmptyPropertyCell)                      \
   V(WeakCell, empty_weak_cell, EmptyWeakCell)                                  \
   V(InterceptorInfo, noop_interceptor_info, NoOpInterceptorInfo)               \
+  V(WeakInPlaceFixedArray, empty_weak_in_place_fixed_array,                    \
+    EmptyWeakInPlaceFixedArray)                                                \
   /* Protectors */                                                             \
   V(Cell, array_constructor_protector, ArrayConstructorProtector)              \
   V(PropertyCell, no_elements_protector, NoElementsProtector)                  \
@@ -335,6 +338,7 @@ using v8::MemoryPressureLevel;
   V(FalseValue)                         \
   V(FastArrayIterationProtector)        \
   V(FixedArrayMap)                      \
+  V(WeakInPlaceFixedArrayMap)           \
   V(FixedCOWArrayMap)                   \
   V(FixedDoubleArrayMap)                \
   V(ForeignMap)                         \
@@ -2129,6 +2133,11 @@ class Heap {
   MUST_USE_RESULT inline AllocationResult AllocateFixedArray(
       int length, PretenureFlag pretenure = NOT_TENURED);
 
+  // Allocates a fixed array containing in-place weak references initialized
+  // with undefined values
+  MUST_USE_RESULT inline AllocationResult AllocateWeakInPlaceFixedArray(
+      int length, PretenureFlag pretenure = NOT_TENURED);
+
   // Allocates a property array initialized with undefined values
   MUST_USE_RESULT AllocationResult
   AllocatePropertyArray(int length, PretenureFlag pretenure = NOT_TENURED);
@@ -2181,6 +2190,10 @@ class Heap {
   MUST_USE_RESULT AllocationResult
   AllocateFixedArrayWithFiller(RootListIndex map_root_index, int length,
                                PretenureFlag pretenure, Object* filler);
+
+  MUST_USE_RESULT AllocationResult AllocateWeakInPlaceFixedArrayWithFiller(
+      RootListIndex map_root_index, int length, PretenureFlag pretenure,
+      MaybeObject* filler);
 
   // Allocate and partially initializes a String.  There are two String
   // encodings: one-byte and two-byte.  These functions allocate a string of
@@ -2280,6 +2293,8 @@ class Heap {
 
   // Allocate empty fixed array.
   MUST_USE_RESULT AllocationResult AllocateEmptyFixedArray();
+
+  MUST_USE_RESULT AllocationResult AllocateEmptyWeakInPlaceFixedArray();
 
   // Allocate empty scope info.
   MUST_USE_RESULT AllocationResult AllocateEmptyScopeInfo();
