@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ff2dc1_5ef09553",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-05T09:47:13Z",
+      "side": 1,
+      "message": "Seems that not all of these are necessarily used, can we create them lazily?",
+      "range": {
+        "startLine": 2335,
+        "startChar": 0,
+        "endLine": 2338,
+        "endChar": 61
+      },
+      "revId": "2e2860f74f9c610d5ffb3ee1778d937055d25dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fa51ef_97d861be",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 20
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-05T09:47:13Z",
+      "side": 1,
+      "message": "A bit late to the party here, but what\u0027s with the feedback vector inflation here? What happened to slots 1-5?",
+      "range": {
+        "startLine": 285,
+        "startChar": 54,
+        "endLine": 285,
+        "endChar": 55
+      },
+      "revId": "2e2860f74f9c610d5ffb3ee1778d937055d25dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
