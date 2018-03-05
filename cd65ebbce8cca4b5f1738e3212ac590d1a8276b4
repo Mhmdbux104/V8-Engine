@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11efbf42_10d6d0df",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-05T10:16:04Z",
+      "side": 1,
+      "message": "I can understand if you don\u0027t want to do this now, but can we add a TODO for allocating these only when needed? The length one in particular is, I think, a reasonably rare case.",
+      "range": {
+        "startLine": 2334,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 63
+      },
+      "revId": "cd65ebbce8cca4b5f1738e3212ac590d1a8276b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
