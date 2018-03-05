@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d05a87f_be1233ed",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-05T09:43:03Z",
+      "side": 1,
+      "message": "This is the main change. Instead of copying code off-heap into a new mmap\u0027ed page, we use the .text-embedded data.",
+      "revId": "480ce4da45663064c31e619a6ba8fa46a9f8189a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
