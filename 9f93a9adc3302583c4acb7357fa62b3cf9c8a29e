@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12075743_cf1590d5",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-05T13:00:20Z",
+      "side": 1,
+      "message": "Ack. Yes, it\u0027s on my plate as well as a follow-up. Left a TODO.",
+      "parentUuid": "c2d1810d_e72c1ee2",
+      "revId": "9f93a9adc3302583c4acb7357fa62b3cf9c8a29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac3fae9_f6e0372a",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "35434865_d69f7b58",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-05T13:00:20Z",
+      "side": 1,
+      "message": "Ack. Yes we definitely can, but I would like to do this in a separate CL. Left a TODO.",
+      "parentUuid": "3ac3fae9_f6e0372a",
+      "range": {
+        "startLine": 445,
+        "startChar": 29,
+        "endLine": 445,
+        "endChar": 41
+      },
+      "revId": "9f93a9adc3302583c4acb7357fa62b3cf9c8a29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1afd2ee_93b22504",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 7
@@ -53,6 +95,30 @@
       "writtenOn": "2018-03-05T12:47:41Z",
       "side": 1,
       "message": "Same here.\nAlso, you could add a comment that this can be removed when FLAG_jit_to_native is gone.",
+      "range": {
+        "startLine": 446,
+        "startChar": 35,
+        "endLine": 446,
+        "endChar": 47
+      },
+      "revId": "9f93a9adc3302583c4acb7357fa62b3cf9c8a29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da3966c_fef221c8",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-05T13:00:20Z",
+      "side": 1,
+      "message": "This can actually be removed right away, see here: https://chromium-review.googlesource.com/c/v8/v8/+/948487",
+      "parentUuid": "a1afd2ee_93b22504",
       "range": {
         "startLine": 446,
         "startChar": 35,
