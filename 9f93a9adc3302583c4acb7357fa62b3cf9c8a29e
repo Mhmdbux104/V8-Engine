@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d1810d_e72c1ee2",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-05T12:47:41Z",
+      "side": 1,
+      "message": "Would it hurt to include wasm-objects.h and make this type more specific?\n\nAlso, this file is lacking the objects.h include ;)",
+      "revId": "9f93a9adc3302583c4acb7357fa62b3cf9c8a29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac3fae9_f6e0372a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-05T12:47:41Z",
+      "side": 1,
+      "message": "Can we make this smaller, or do we want to keep pointer-alignment?",
+      "range": {
+        "startLine": 445,
+        "startChar": 29,
+        "endLine": 445,
+        "endChar": 41
+      },
+      "revId": "9f93a9adc3302583c4acb7357fa62b3cf9c8a29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1afd2ee_93b22504",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-05T12:47:41Z",
+      "side": 1,
+      "message": "Same here.\nAlso, you could add a comment that this can be removed when FLAG_jit_to_native is gone.",
+      "range": {
+        "startLine": 446,
+        "startChar": 35,
+        "endLine": 446,
+        "endChar": 47
+      },
+      "revId": "9f93a9adc3302583c4acb7357fa62b3cf9c8a29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
