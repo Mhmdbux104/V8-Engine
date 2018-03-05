@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1587ed1e_4f9f1d7e",
+        "filename": "src/base/debug/stack_trace_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-05T17:25:21Z",
+      "side": 1,
+      "message": "Can\u0027t we just move this #if around the whole DemangleSymbols function, similar to ProcessBacktrace?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "bcab93bf8936470e761ab67872b2089372e793e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
