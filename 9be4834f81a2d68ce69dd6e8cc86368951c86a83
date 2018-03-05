@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "17b5c2fb_e46c2fc4",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T16:08:50Z",
+      "side": 1,
+      "message": "since wasm sources don\u0027t support sourceURL comment I believe we should check:\nif (!success \u0026\u0026 1script-\u003eIsWasm())\nOr in case if wasm just does not generate scriptFailedToParse event please at least add DCHECK.",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34f326ce_1b0c3dee",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 17
@@ -36,6 +53,74 @@
         "endLine": 1408,
         "endChar": 41
       },
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a8e70c_405ef2f6",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T16:08:50Z",
+      "side": 1,
+      "message": "Could you address this todo in this CL?",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfcb70c0_18c9b1e5",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T16:08:50Z",
+      "side": 1,
+      "message": "Just wondering, can we use std::lower_bound or std::binary_search to replace code below?",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a49388_a286f5c8",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T16:08:50Z",
+      "side": 1,
+      "message": "nit: if (it !\u003d source_informations_.end()) return it-\u003esecond;",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343a548e_7013e775",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-05T16:08:50Z",
+      "side": 1,
+      "message": "nit: String16Builder builder;",
       "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
