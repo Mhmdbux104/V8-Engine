@@ -13,13 +13,6 @@
 namespace v8 {
 namespace internal {
 
-InstructionStream::InstructionStream(uint8_t* bytes, size_t byte_length,
-                                     int builtin_index)
-    : byte_length_(byte_length), bytes_(bytes), builtin_index_(builtin_index) {
-  DCHECK(Builtins::IsBuiltinId(builtin_index_));
-  DCHECK_NOT_NULL(bytes_);
-}
-
 // static
 bool InstructionStream::PcIsOffHeap(Isolate* isolate, Address pc) {
 #ifdef V8_EMBEDDED_BUILTINS
