@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61d5d6f9_8fadd63a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-06T10:25:59Z",
+      "side": 1,
+      "message": "Would it work to call\nAssembler::FlushICache(code-\u003einstructions().start(),\n                           code-\u003einstructions().size());\nafter the for-loop instead?",
+      "revId": "ab3b88ed61cab583c05df3faf1870ed9f4238830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
