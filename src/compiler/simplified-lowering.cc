@@ -2608,6 +2608,15 @@ class RepresentationSelector {
                   MachineRepresentation::kBit);
         return;
       }
+      case IrOpcode::kNumberIsFinite: {
+        VisitUnop(node, UseInfo::TruncatingFloat64(),
+                  MachineRepresentation::kBit);
+        return;
+      }
+      case IrOpcode::kObjectIsFiniteNumber: {
+        VisitUnop(node, UseInfo::AnyTagged(), MachineRepresentation::kBit);
+        return;
+      }
       case IrOpcode::kTransitionAndStoreElement: {
         Type* value_type = TypeOf(node->InputAt(2));
 
