@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eafcb807_764564c0",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-06T14:37:58Z",
+      "side": 1,
+      "message": "Please return const in followup!",
+      "range": {
+        "startLine": 159,
+        "startChar": 30,
+        "endLine": 159,
+        "endChar": 47
+      },
+      "revId": "cee2946f445219c34df65b73b754bc5db194e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
