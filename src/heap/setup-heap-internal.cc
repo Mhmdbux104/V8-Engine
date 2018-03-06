@@ -571,6 +571,12 @@ void Heap::CreateInitialObjects() {
     cell->clear();
   }
 
+  {
+    Handle<Object> value(Smi::FromInt(Map::kPrototypeChainInvalid), isolate());
+    Handle<Cell> cell = factory->NewCell(value);
+    set_invalid_prototype_validity_cell(*cell);
+  }
+
   set_detached_contexts(empty_fixed_array());
   set_retained_maps(ArrayList::cast(empty_fixed_array()));
   set_retaining_path_targets(undefined_value());
