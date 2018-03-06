@@ -119,6 +119,9 @@ class ObjectVisitor BASE_EMBEDDED {
 
   // Visits an (encoded) internal reference.
   virtual void VisitInternalReference(Code* host, RelocInfo* rinfo) {}
+
+  // Visits an instruction stream target in the instruction stream.
+  virtual void VisitInstructionStreamTarget(Code* host, RelocInfo* rinfo) {}
 };
 
 }  // namespace internal
