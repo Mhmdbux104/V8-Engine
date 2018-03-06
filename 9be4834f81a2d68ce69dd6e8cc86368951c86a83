@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1609fed0_e279917a",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "Added a DCHECK.",
+      "parentUuid": "17b5c2fb_e46c2fc4",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34f326ce_1b0c3dee",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff146ce1_ce1b87e2",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f326ce_1b0c3dee",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1e97cc80_2dfd5856",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "The first two don\u0027t, the latter two do, as endline and endcolumn is computed based on disassembly. I though it would look more uniform and be clearer this way.",
+      "parentUuid": "11271182_68961362",
+      "range": {
+        "startLine": 1408,
+        "startChar": 31,
+        "endLine": 1408,
+        "endChar": 41
+      },
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a8e70c_405ef2f6",
         "filename": "src/inspector/v8-debugger-script.cc",
         "patchSetId": 17
@@ -73,6 +133,24 @@
       "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1328e398_0022eba8",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "It will change how this is printed. The local version uses upper case and reverse order, whereas the new stringbuilder version is lower case and correct order (as is uses SNPrintf).\n\nI don\u0027t think this should matter but it breaks tests. That is why I deferred it to a separate cleanup CL to reduce noise.\n\nIt will be fixed shortly.",
+      "parentUuid": "07a8e70c_405ef2f6",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "df58dd1b_fc0bc957",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "Good suggestions, thanks!",
+      "parentUuid": "dfcb70c0_18c9b1e5",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a49388_a286f5c8",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 17
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "5e0cb749_66da39bb",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a49388_a286f5c8",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "343a548e_7013e775",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 17
@@ -124,6 +238,24 @@
       "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00718875_b7f9f41a",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-06T10:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343a548e_7013e775",
+      "revId": "9be4834f81a2d68ce69dd6e8cc86368951c86a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
