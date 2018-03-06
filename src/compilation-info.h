@@ -53,7 +53,7 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     kLoopPeelingEnabled = 1 << 11,
     kUntrustedCodeMitigations = 1 << 12,
     kSwitchJumpTableEnabled = 1 << 13,
-    kGenerateSpeculationPoison = 1 << 14,
+    kCalledWithCodeStartRegister = 1 << 14,
   };
 
   // TODO(mtrofin): investigate if this might be generalized outside wasm, with
@@ -177,9 +177,8 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     return GetFlag(kSwitchJumpTableEnabled);
   }
 
-  bool is_speculation_poison_enabled() const {
-    bool enabled = GetFlag(kGenerateSpeculationPoison);
-    DCHECK_IMPLIES(enabled, has_untrusted_code_mitigations());
+  bool called_with_code_start_register() const {
+    bool enabled = GetFlag(kCalledWithCodeStartRegister);
     return enabled;
   }
 

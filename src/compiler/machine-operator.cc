@@ -38,7 +38,8 @@ LoadRepresentation LoadRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kLoad == op->opcode() ||
          IrOpcode::kProtectedLoad == op->opcode() ||
          IrOpcode::kAtomicLoad == op->opcode() ||
-         IrOpcode::kPoisonedLoad == op->opcode());
+         IrOpcode::kPoisonedLoad == op->opcode() ||
+         IrOpcode::kUnalignedLoad == op->opcode());
   return OpParameter<LoadRepresentation>(op);
 }
 
@@ -47,11 +48,6 @@ StoreRepresentation const& StoreRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kStore == op->opcode() ||
          IrOpcode::kProtectedStore == op->opcode());
   return OpParameter<StoreRepresentation>(op);
-}
-
-UnalignedLoadRepresentation UnalignedLoadRepresentationOf(Operator const* op) {
-  DCHECK_EQ(IrOpcode::kUnalignedLoad, op->opcode());
-  return OpParameter<UnalignedLoadRepresentation>(op);
 }
 
 UnalignedStoreRepresentation const& UnalignedStoreRepresentationOf(
@@ -225,7 +221,6 @@ MachineType AtomicOpRepresentationOf(Operator const* op) {
   V(Float64ExtractHighWord32, Operator::kNoProperties, 1, 0, 1)           \
   V(Float64InsertLowWord32, Operator::kNoProperties, 2, 0, 1)             \
   V(Float64InsertHighWord32, Operator::kNoProperties, 2, 0, 1)            \
-  V(SpeculationPoison, Operator::kNoProperties, 0, 0, 1)                  \
   V(LoadStackPointer, Operator::kNoProperties, 0, 0, 1)                   \
   V(LoadFramePointer, Operator::kNoProperties, 0, 0, 1)                   \
   V(LoadParentFramePointer, Operator::kNoProperties, 0, 0, 1)             \
@@ -470,9 +465,9 @@ struct MachineOperatorGlobalCache {
               "PoisonedLoad", 2, 1, 1, 1, 1, 0, MachineType::Type()) {}       \
   };                                                                          \
   struct UnalignedLoad##Type##Operator final                                  \
-      : public Operator1<UnalignedLoadRepresentation> {                       \
+      : public Operator1<LoadRepresentation> {                                \
     UnalignedLoad##Type##Operator()                                           \
-        : Operator1<UnalignedLoadRepresentation>(                             \
+        : Operator1<LoadRepresentation>(                                      \
               IrOpcode::kUnalignedLoad,                                       \
               Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,   \
               "UnalignedLoad", 2, 1, 1, 1, 1, 0, MachineType::Type()) {}      \
@@ -641,6 +636,22 @@ struct MachineOperatorGlobalCache {
   };
   BitcastTaggedToWordOperator kBitcastTaggedToWord;
 
+  struct PoisonOnSpeculationTagged : public Operator {
+    PoisonOnSpeculationTagged()
+        : Operator(IrOpcode::kPoisonOnSpeculationTagged,
+                   Operator::kEliminatable | Operator::kNoWrite,
+                   "PoisonOnSpeculationTagged", 1, 1, 1, 1, 1, 0) {}
+  };
+  PoisonOnSpeculationTagged kPoisonOnSpeculationTagged;
+
+  struct PoisonOnSpeculationWord : public Operator {
+    PoisonOnSpeculationWord()
+        : Operator(IrOpcode::kPoisonOnSpeculationWord,
+                   Operator::kEliminatable | Operator::kNoWrite,
+                   "PoisonOnSpeculationWord", 1, 1, 1, 1, 1, 0) {}
+  };
+  PoisonOnSpeculationWord kPoisonOnSpeculationWord;
+
   struct SpeculationFenceOperator : public Operator {
     SpeculationFenceOperator()
         : Operator(IrOpcode::kSpeculationFence, Operator::kNoThrow,
@@ -691,8 +702,7 @@ MachineOperatorBuilder::MachineOperatorBuilder(
          word == MachineRepresentation::kWord64);
 }
 
-const Operator* MachineOperatorBuilder::UnalignedLoad(
-    UnalignedLoadRepresentation rep) {
+const Operator* MachineOperatorBuilder::UnalignedLoad(LoadRepresentation rep) {
 #define LOAD(Type)                       \
   if (rep == MachineType::Type()) {      \
     return &cache_.kUnalignedLoad##Type; \
@@ -937,6 +947,14 @@ const Operator* MachineOperatorBuilder::AtomicXor(MachineType rep) {
   ATOMIC_TYPE_LIST(XOR)
 #undef XOR
   UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::PoisonOnSpeculationTagged() {
+  return &cache_.kPoisonOnSpeculationTagged;
+}
+
+const Operator* MachineOperatorBuilder::PoisonOnSpeculationWord() {
+  return &cache_.kPoisonOnSpeculationWord;
 }
 
 const OptionalOperator MachineOperatorBuilder::SpeculationFence() {
