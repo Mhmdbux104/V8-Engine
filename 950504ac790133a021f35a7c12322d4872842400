@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6821071_5af44989",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-06T08:40:15Z",
+      "side": 1,
+      "message": "Added the prefix handling here.",
+      "parentUuid": "cd44639a_f7cb890e",
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0223ef0e_4f0af64e",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "950504ac790133a021f35a7c12322d4872842400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dbe6300_1d2ef72d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-06T08:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0223ef0e_4f0af64e",
+      "range": {
+        "startLine": 659,
+        "startChar": 8,
+        "endLine": 659,
+        "endChar": 21
+      },
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a7e9bcdc_a58d5512",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-06T08:40:15Z",
+      "side": 1,
+      "message": "Removed this DCHECK, as the weak ref handling is implemented for all the cases below (except Code, but there\u0027s a DCHECK there.) This was a development-time thing which seemed to not fire in our tests. Dunno why.",
+      "parentUuid": "4c4a48ce_a9ce6f67",
+      "range": {
+        "startLine": 718,
+        "startChar": 4,
+        "endLine": 718,
+        "endChar": 18
+      },
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6121f7b8_b825f4ae",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 5
@@ -85,6 +151,30 @@
       "revId": "950504ac790133a021f35a7c12322d4872842400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30eb06e_d5c69e33",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-06T08:40:15Z",
+      "side": 1,
+      "message": "Ditto, here it doesn\u0027t matter if it can be weak or not, since the weakness handling is implemented in a general enough way below.",
+      "parentUuid": "6121f7b8_b825f4ae",
+      "range": {
+        "startLine": 728,
+        "startChar": 24,
+        "endLine": 728,
+        "endChar": 40
+      },
+      "revId": "950504ac790133a021f35a7c12322d4872842400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
