@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e6c854_1c3ee7c7",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-06T16:49:34Z",
+      "side": 1,
+      "message": "nit: Comment is outdated now I think.",
+      "range": {
+        "startLine": 844,
+        "startChar": 41,
+        "endLine": 845,
+        "endChar": 20
+      },
+      "revId": "c621065863c99e7954928892e45b3e3fe6ef7d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
