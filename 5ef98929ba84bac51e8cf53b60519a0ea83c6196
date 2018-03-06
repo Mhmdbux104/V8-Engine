@@ -22,6 +22,30 @@
       "revId": "5ef98929ba84bac51e8cf53b60519a0ea83c6196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c88b67_1c3c14fd",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-03-06T15:13:37Z",
+      "side": 1,
+      "message": "That is correct. I confused myself with some other mnemonics to think this was coprocessor related :p. Thanks for the catch!",
+      "parentUuid": "74cff0df_54dd69c6",
+      "range": {
+        "startLine": 1764,
+        "startChar": 0,
+        "endLine": 1769,
+        "endChar": 12
+      },
+      "revId": "5ef98929ba84bac51e8cf53b60519a0ea83c6196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
