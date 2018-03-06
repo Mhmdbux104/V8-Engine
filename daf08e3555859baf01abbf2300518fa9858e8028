@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "dca18d7a_088ea278",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-06T15:15:56Z",
+      "side": 1,
+      "message": "suggestion: How would you feel about calling this \"EMBEDDED_BLOB_TARGET\" or something similar to that?",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 29
+      },
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e77dd7_a4aefb44",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-06T15:15:56Z",
+      "side": 1,
+      "message": "Not a fan of the {Factory} now containing a macro assembler and taking care of code generation. Ideally the {Factory} doesn\u0027t contain much logic and is only a handlification wrapper for {Heap}. Please move this back into the \"isolate.cc\" file for now until we find a better place for it.",
+      "range": {
+        "startLine": 1854,
+        "startChar": 2,
+        "endLine": 1854,
+        "endChar": 16
+      },
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1db57d3e_ddc67089",
         "filename": "src/objects.cc",
         "patchSetId": 3
@@ -13,6 +59,24 @@
       "writtenOn": "2018-03-06T14:51:58Z",
       "side": 1,
       "message": "I\u0027m not too happy about this. Unfortunately, we currently don\u0027t have an invariant that builtins are always off-heap iff V8_EMBEDDED_BUILTINS is defined. The exception is mksnapshot. \n\nPerhaps a better solution would be to introduce a define that is only set for mksnapshot. wdyt?",
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8a53464_21034a95",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13988,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-06T15:15:56Z",
+      "side": 1,
+      "message": "Nah, not a huge fan of having a different define depending on whether we are linking mksnapshot or not, that would require us to compile everything twice. I was actually hoping that the V8_EMBEDDED_BUILTINS would disappear once the feature is fully implemented and shipped, is my assumption incorrect?",
+      "parentUuid": "1db57d3e_ddc67089",
       "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
