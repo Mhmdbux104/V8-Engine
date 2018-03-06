@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa69d8c_501609db",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2703,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-06T17:54:39Z",
+      "side": 1,
+      "message": "Let\u0027s only do this if FLAG_untrusted_code_mitigations is true.",
+      "range": {
+        "startLine": 2703,
+        "startChar": 17,
+        "endLine": 2703,
+        "endChar": 30
+      },
+      "revId": "eb712515ef17336bf04fa200f3602c10337ca024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
