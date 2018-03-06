@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74cff0df_54dd69c6",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-06T14:30:13Z",
+      "side": 1,
+      "message": "question: Is there a particular reason {Ld} and {Uld} are not masked? IIUC then these are the 64-bit general-purpose register loads on MIPS64, correct?",
+      "range": {
+        "startLine": 1764,
+        "startChar": 0,
+        "endLine": 1769,
+        "endChar": 12
+      },
+      "revId": "5ef98929ba84bac51e8cf53b60519a0ea83c6196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
