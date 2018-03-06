@@ -25,7 +25,6 @@ InstructionSelector::InstructionSelector(
     InstructionSequence* sequence, Schedule* schedule,
     SourcePositionTable* source_positions, Frame* frame,
     EnableSwitchJumpTable enable_switch_jump_table,
-    EnableSpeculationPoison enable_speculation_poison,
     SourcePositionMode source_position_mode, Features features,
     EnableScheduling enable_scheduling,
     EnableSerialization enable_serialization, LoadPoisoning load_poisoning)
@@ -48,7 +47,6 @@ InstructionSelector::InstructionSelector(
       enable_scheduling_(enable_scheduling),
       enable_serialization_(enable_serialization),
       enable_switch_jump_table_(enable_switch_jump_table),
-      enable_speculation_poison_(enable_speculation_poison),
       load_poisoning_(load_poisoning),
       frame_(frame),
       instruction_selection_failed_(false) {
@@ -1488,8 +1486,11 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsFloat64(node), VisitFloat64InsertLowWord32(node);
     case IrOpcode::kFloat64InsertHighWord32:
       return MarkAsFloat64(node), VisitFloat64InsertHighWord32(node);
-    case IrOpcode::kSpeculationPoison:
-      return VisitSpeculationPoison(node);
+    case IrOpcode::kPoisonOnSpeculationTagged:
+      return MarkAsReference(node), VisitPoisonOnSpeculationTagged(node);
+    case IrOpcode::kPoisonOnSpeculationWord:
+      return MarkAsRepresentation(MachineType::PointerRepresentation(), node),
+             VisitPoisonOnSpeculationWord(node);
     case IrOpcode::kStackSlot:
       return VisitStackSlot(node);
     case IrOpcode::kLoadStackPointer:
@@ -1499,8 +1500,7 @@ void InstructionSelector::VisitNode(Node* node) {
     case IrOpcode::kLoadParentFramePointer:
       return VisitLoadParentFramePointer(node);
     case IrOpcode::kUnalignedLoad: {
-      UnalignedLoadRepresentation type =
-          UnalignedLoadRepresentationOf(node->op());
+      LoadRepresentation type = LoadRepresentationOf(node->op());
       MarkAsRepresentation(type.representation(), node);
       return VisitUnalignedLoad(node);
     }
@@ -1815,12 +1815,20 @@ void InstructionSelector::VisitNode(Node* node) {
   }
 }
 
-void InstructionSelector::VisitSpeculationPoison(Node* node) {
-  CHECK(enable_speculation_poison_ == kEnableSpeculationPoison);
-  OperandGenerator g(this);
-  Emit(kArchNop, g.DefineAsLocation(node, LinkageLocation::ForRegister(
-                                              kSpeculationPoisonRegister.code(),
-                                              MachineType::UintPtr())));
+void InstructionSelector::VisitPoisonOnSpeculationWord(Node* node) {
+  if (load_poisoning_ == LoadPoisoning::kDoPoison) {
+    OperandGenerator g(this);
+    Node* input_node = NodeProperties::GetValueInput(node, 0);
+    InstructionOperand input = g.UseRegister(input_node);
+    InstructionOperand output = g.DefineSameAsFirst(node);
+    Emit(kArchPoisonOnSpeculationWord, output, input);
+  } else {
+    EmitIdentity(node);
+  }
+}
+
+void InstructionSelector::VisitPoisonOnSpeculationTagged(Node* node) {
+  VisitPoisonOnSpeculationWord(node);
 }
 
 void InstructionSelector::VisitLoadStackPointer(Node* node) {

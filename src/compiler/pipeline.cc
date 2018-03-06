@@ -802,7 +802,8 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   if (FLAG_inline_accessors) {
     compilation_info()->MarkAsAccessorInliningEnabled();
   }
-  if (FLAG_branch_load_poisoning) {
+  if (FLAG_branch_load_poisoning &&
+      InstructionSelector::SupportsSpeculationPoisoning()) {
     compilation_info()->MarkAsPoisonLoads();
   }
   if (compilation_info()->closure()->feedback_cell()->map() ==
@@ -1554,9 +1555,6 @@ struct InstructionSelectionPhase {
         data->info()->switch_jump_table_enabled()
             ? InstructionSelector::kEnableSwitchJumpTable
             : InstructionSelector::kDisableSwitchJumpTable,
-        data->info()->is_generating_speculation_poison_on_entry()
-            ? InstructionSelector::kEnableSpeculationPoison
-            : InstructionSelector::kDisableSpeculationPoison,
         data->info()->is_source_positions_enabled()
             ? InstructionSelector::kAllSourcePositions
             : InstructionSelector::kCallSourcePositions,
@@ -1990,6 +1988,12 @@ Handle<Code> Pipeline::GenerateCodeForCodeStub(
   info.set_builtin_index(builtin_index);
   info.set_stub_key(stub_key);
 
+  if (FLAG_untrusted_code_mitigations &&
+      InstructionSelector::SupportsSpeculationPoisoning() &&
+      info.code_kind() == Code::BYTECODE_HANDLER) {
+    info.MarkAsPoisonLoads();
+  }
+
   // Construct a pipeline for scheduling and code generation.
   ZoneStats zone_stats(isolate->allocator());
   SourcePositionTable source_positions(graph);
@@ -2214,7 +2218,7 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
 
   // Allocate registers.
   if (call_descriptor->HasRestrictedAllocatableRegisters()) {
-    auto registers = call_descriptor->AllocatableRegisters();
+    RegList registers = call_descriptor->AllocatableRegisters();
     DCHECK_LT(0, NumRegs(registers));
     std::unique_ptr<const RegisterConfiguration> config;
     config.reset(RegisterConfiguration::RestrictGeneralRegisters(registers));

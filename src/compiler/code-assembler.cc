@@ -501,8 +501,14 @@ Node* CodeAssembler::LoadStackPointer() {
   return raw_assembler()->LoadStackPointer();
 }
 
-Node* CodeAssembler::SpeculationPoison() {
-  return raw_assembler()->SpeculationPoison();
+TNode<Object> CodeAssembler::PoisonOnSpeculationTagged(
+    SloppyTNode<Object> value) {
+  return UncheckedCast<Object>(
+      raw_assembler()->PoisonOnSpeculationTagged(value));
+}
+
+TNode<WordT> CodeAssembler::PoisonOnSpeculationWord(SloppyTNode<WordT> value) {
+  return UncheckedCast<WordT>(raw_assembler()->PoisonOnSpeculationWord(value));
 }
 
 #define DEFINE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
@@ -936,12 +942,24 @@ Node* CodeAssembler::RoundIntPtrToFloat64(Node* value) {
 CODE_ASSEMBLER_UNARY_OP_LIST(DEFINE_CODE_ASSEMBLER_UNARY_OP)
 #undef DEFINE_CODE_ASSEMBLER_UNARY_OP
 
-Node* CodeAssembler::Load(MachineType rep, Node* base) {
-  return raw_assembler()->Load(rep, base);
+Node* CodeAssembler::Load(MachineType rep, Node* base,
+                          LoadPoisoning do_poison) {
+  switch (do_poison) {
+    case LoadPoisoning::kDoPoison:
+      return raw_assembler()->LoadWithSpeculationPoison(rep, base);
+    case LoadPoisoning::kDontPoison:
+      return raw_assembler()->Load(rep, base);
+  }
 }
 
-Node* CodeAssembler::Load(MachineType rep, Node* base, Node* offset) {
-  return raw_assembler()->Load(rep, base, offset);
+Node* CodeAssembler::Load(MachineType rep, Node* base, Node* offset,
+                          LoadPoisoning do_poison) {
+  switch (do_poison) {
+    case LoadPoisoning::kDoPoison:
+      return raw_assembler()->LoadWithSpeculationPoison(rep, base, offset);
+    case LoadPoisoning::kDontPoison:
+      return raw_assembler()->Load(rep, base, offset);
+  }
 }
 
 Node* CodeAssembler::AtomicLoad(MachineType rep, Node* base, Node* offset) {
