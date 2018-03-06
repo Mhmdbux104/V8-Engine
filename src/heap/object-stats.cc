@@ -639,16 +639,17 @@ void ObjectStatsCollectorImpl::RecordVirtualMapDetails(Map* map) {
 }
 
 void ObjectStatsCollectorImpl::RecordVirtualScriptDetails(Script* script) {
-  FixedArray* infos = script->shared_function_infos();
+  WeakInPlaceFixedArray* infos = script->shared_function_infos();
   RecordSimpleVirtualObjectStats(
       script, script->shared_function_infos(),
       ObjectStats::SCRIPT_SHARED_FUNCTION_INFOS_TYPE);
   // Split off weak cells from the regular weak cell type.
-  for (int i = 0; i < infos->length(); i++) {
-    if (infos->get(i)->IsWeakCell()) {
+  for (int i = 0; i < infos->Length(); i++) {
+    MaybeObject* object = infos->Get(i);
+    HeapObject* heap_object;
+    if (object->ToStrongOrWeakHeapObject(&heap_object)) {
       RecordSimpleVirtualObjectStats(
-          infos, WeakCell::cast(infos->get(i)),
-          ObjectStats::SCRIPT_SHARED_FUNCTION_INFOS_TYPE);
+          infos, heap_object, ObjectStats::SCRIPT_SHARED_FUNCTION_INFOS_TYPE);
     }
   }
 

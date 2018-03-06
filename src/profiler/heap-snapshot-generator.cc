@@ -878,6 +878,9 @@ bool V8HeapExplorer::ExtractReferencesPass1(int entry, HeapObject* obj) {
     ExtractAllocationSiteReferences(entry, AllocationSite::cast(obj));
   } else if (obj->IsFeedbackVector()) {
     ExtractFeedbackVectorReferences(entry, FeedbackVector::cast(obj));
+  } else if (obj->IsWeakInPlaceFixedArray()) {
+    ExtractWeakInPlaceFixedArrayReferences(entry,
+                                           WeakInPlaceFixedArray::cast(obj));
   }
   return true;
 }
@@ -1384,6 +1387,18 @@ void V8HeapExplorer::ExtractFeedbackVectorReferences(
   if (code->ToWeakHeapObject(&code_heap_object)) {
     SetWeakReference(feedback_vector, entry, "optimized code", code_heap_object,
                      FeedbackVector::kOptimizedCodeOffset);
+  }
+}
+
+void V8HeapExplorer::ExtractWeakInPlaceFixedArrayReferences(
+    int entry, WeakInPlaceFixedArray* array) {
+  for (int i = 0; i < array->Length(); ++i) {
+    MaybeObject* object = array->Get(i);
+    HeapObject* heap_object;
+    if (object->ToWeakHeapObject(&heap_object)) {
+      SetWeakReference(array, entry, "element", heap_object,
+                       WeakInPlaceFixedArray::kHeaderSize + i * kPointerSize);
+    }
   }
 }
 
