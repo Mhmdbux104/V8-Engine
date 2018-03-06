@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d30842b_d6f476b3",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-06T09:18:05Z",
+      "side": 1,
+      "message": "FYI this is being refactored and moved to src/snapshot/macros.h in [0]. Please make the changes there once that CL has landed (sometime later today).\n\n[0] https://chromium-review.googlesource.com/c/v8/v8/+/946011/6/src/snapshot/macros.h",
+      "revId": "d94eb58225d5268db8c02d3dd31d5833b86804ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d2cd949_a28c0421",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-06T09:18:05Z",
+      "side": 1,
+      "message": "Can we hide some of these platform-specific details in macros? Ideally, we\u0027d keep only one copy of each EMBED_IN_*_HEADER macro.",
+      "revId": "d94eb58225d5268db8c02d3dd31d5833b86804ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a7899f_077d596e",
+        "filename": "test/cctest/test-isolate-independent-builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-06T09:18:05Z",
+      "side": 1,
+      "message": "Do we need to define both globals? Or would it be enough to set ASM_MANGLE_LABEL to \".\" above for AIX?",
+      "revId": "d94eb58225d5268db8c02d3dd31d5833b86804ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
