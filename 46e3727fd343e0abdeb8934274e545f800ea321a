@@ -39,6 +39,24 @@
       "revId": "46e3727fd343e0abdeb8934274e545f800ea321a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8977e7_cce47e42",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-06T12:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d09e6e8_3095392e",
+      "revId": "46e3727fd343e0abdeb8934274e545f800ea321a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
