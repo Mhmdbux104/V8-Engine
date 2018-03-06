@@ -307,6 +307,46 @@ TEST(WeakReferenceWriteBarrier) {
   CHECK(fv->optimized_code_weak_or_smi()->IsWeakHeapObject());
 }
 
+TEST(WeakInPlaceArraysBasic) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  Factory* factory = isolate->factory();
+  Heap* heap = isolate->heap();
+  HandleScope outer_scope(isolate);
+
+  const int length = 4;
+  Handle<WeakInPlaceFixedArray> array =
+      factory->NewWeakInPlaceFixedArray(length);
+  CHECK(heap->InNewSpace(*array));
+
+  for (int i = 0; i < length; ++i) {
+    HeapObject* heap_object;
+    CHECK(array->Get(i)->ToStrongHeapObject(&heap_object));
+    CHECK_EQ(heap_object, heap->undefined_value());
+  }
+
+  Handle<HeapObject> saved;
+  {
+    HandleScope inner_scope(isolate);
+    Handle<HeapObject> index0 = factory->NewFixedArray(1);
+    Handle<HeapObject> index1 = factory->NewFixedArray(1);
+    Handle<HeapObject> index2 = factory->NewFixedArray(1);
+    Handle<HeapObject> index3 = factory->NewFixedArray(1);
+
+    array->Set(0, HeapObjectReference::Weak(*index0));
+    array->Set(1, HeapObjectReference::Weak(*index1));
+    array->Set(2, HeapObjectReference::Strong(*index2));
+    array->Set(3, HeapObjectReference::Weak(*index3));
+    saved = inner_scope.CloseAndEscape(index1);
+  }  // inner_scope goes out of scope.
+
+  CcTest::CollectAllGarbage();
+  CHECK(array->Get(0)->IsClearedWeakHeapObject());
+  CHECK(array->Get(1)->IsWeakHeapObject());
+  CHECK(array->Get(2)->IsStrongHeapObject());
+  CHECK(array->Get(3)->IsClearedWeakHeapObject());
+}
+
 }  // namespace heap
 }  // namespace internal
 }  // namespace v8
