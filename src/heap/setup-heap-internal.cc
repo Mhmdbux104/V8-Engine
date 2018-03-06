@@ -423,6 +423,9 @@ void Heap::CreateInitialObjects() {
   set_hole_nan_value(
       *factory->NewHeapNumberFromBits(kHoleNanInt64, IMMUTABLE, TENURED));
   set_infinity_value(*factory->NewHeapNumber(V8_INFINITY, IMMUTABLE, TENURED));
+  set_max_safe_integer_value(
+      *factory->NewHeapNumber(kMaxSafeInteger, IMMUTABLE, TENURED));
+  set_max_uint32_value(*factory->NewHeapNumber(kMaxUInt32, IMMUTABLE, TENURED));
   set_minus_infinity_value(
       *factory->NewHeapNumber(-V8_INFINITY, IMMUTABLE, TENURED));
 

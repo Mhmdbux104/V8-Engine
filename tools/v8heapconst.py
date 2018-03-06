@@ -317,8 +317,8 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x02a29): "ArrayIteratorProtector",
   ("OLD_SPACE", 0x02a51): "ArrayBufferNeuteringProtector",
   ("OLD_SPACE", 0x02ac9): "InfinityValue",
-  ("OLD_SPACE", 0x02ad9): "MinusZeroValue",
-  ("OLD_SPACE", 0x02ae9): "MinusInfinityValue",
+  ("OLD_SPACE", 0x02af9): "MinusZeroValue",
+  ("OLD_SPACE", 0x02b09): "MinusInfinityValue",
 }
 
 # List of known V8 Frame Markers.

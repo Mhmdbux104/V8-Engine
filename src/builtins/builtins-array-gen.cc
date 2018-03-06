@@ -3582,7 +3582,6 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   var_value.Bind(UndefinedConstant());
 
   Label throw_bad_receiver(this, Label::kDeferred);
-  Label set_done(this);
   Label allocate_entry_if_needed(this);
   Label allocate_iterator_result(this);
 
@@ -3620,7 +3619,8 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     CSA_ASSERT(this, TaggedIsSmi(length));
     CSA_ASSERT(this, TaggedIsSmi(index));
 
-    GotoIfNot(SmiBelow(index, length), &set_done);
+    Label if_done(this, Label::kDeferred);
+    GotoIfNot(SmiBelow(index, length), &if_done);
 
     var_value.Bind(index);
     Node* one = SmiConstant(1);
@@ -3692,20 +3692,32 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
       Goto(&allocate_entry_if_needed);
     }
 
+    BIND(&if_done);
+    {
+      // The JSArray::length field is limited to [0,kMaxUint32], so when
+      // we store kMaxUint32 to the [[NextIndex]] field of the {iterator}
+      // we definitely end the iteration.
+      StoreObjectFieldRoot(iterator, JSArrayIterator::kNextIndexOffset,
+                           Heap::kMaxUint32ValueRootIndex);
+      Goto(&allocate_iterator_result);
+    }
+
     BIND(&if_unknown_kind);
     Unreachable();
   }
 
   BIND(&if_other);
   {
-    // If a is undefined, return CreateIterResultObject(undefined, true)
-    GotoIf(IsUndefined(array), &allocate_iterator_result);
+    // We use a large value in [[NextIndex]] to indicate that the
+    // iterator was exhausted, so we never see an undefined {array} here.
+    CSA_ASSERT(this, IsJSReceiver(array));
 
     Node* length =
         CallBuiltin(Builtins::kToLength, context,
                     GetProperty(context, array, factory()->length_string()));
 
-    GotoIfNumberGreaterThanOrEqual(index, length, &set_done);
+    Label if_done(this, Label::kDeferred);
+    GotoIfNumberGreaterThanOrEqual(index, length, &if_done);
 
     var_value.Bind(index);
     StoreObjectField(iterator, JSArrayIterator::kNextIndexOffset,
@@ -3717,6 +3729,13 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
            &allocate_iterator_result);
     Goto(&if_generic);
+
+    BIND(&if_done);
+    {
+      StoreObjectFieldRoot(iterator, JSArrayIterator::kIteratedObjectOffset,
+                           Heap::kMaxSafeIntegerValueRootIndex);
+      Goto(&allocate_iterator_result);
+    }
   }
 
   BIND(&if_generic);
@@ -3735,7 +3754,8 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     CSA_ASSERT(this, TaggedIsSmi(length));
     CSA_ASSERT(this, TaggedIsSmi(index));
 
-    GotoIfNot(SmiBelow(index, length), &set_done);
+    Label if_done(this, Label::kDeferred);
+    GotoIfNot(SmiBelow(index, length), &if_done);
 
     var_value.Bind(index);
     Node* one = SmiConstant(1);
@@ -3792,15 +3812,19 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 
+    BIND(&if_done);
+    {
+      // The JSTypedArray::length field is limited to [0,kMaxSmi], so
+      // storing kMaxSmi in the [[NextIndex]] field of the {iterator}
+      // definitely ends the iteration.
+      StoreObjectFieldNoWriteBarrier(iterator,
+                                     JSArrayIterator::kNextIndexOffset,
+                                     SmiConstant(Smi::kMaxValue));
+      Goto(&allocate_iterator_result);
+    }
+
     BIND(&if_detached);
     ThrowTypeError(context, MessageTemplate::kDetachedOperation, method_name);
-  }
-
-  BIND(&set_done);
-  {
-    StoreObjectFieldNoWriteBarrier(
-        iterator, JSArrayIterator::kIteratedObjectOffset, UndefinedConstant());
-    Goto(&allocate_iterator_result);
   }
 
   BIND(&allocate_entry_if_needed);

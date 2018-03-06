@@ -229,6 +229,8 @@ using v8::MemoryPressureLevel;
   V(HeapNumber, nan_value, NanValue)                                           \
   V(HeapNumber, hole_nan_value, HoleNanValue)                                  \
   V(HeapNumber, infinity_value, InfinityValue)                                 \
+  V(HeapNumber, max_safe_integer_value, MaxSafeIntegerValue)                   \
+  V(HeapNumber, max_uint32_value, MaxUint32Value)                              \
   V(HeapNumber, minus_zero_value, MinusZeroValue)                              \
   V(HeapNumber, minus_infinity_value, MinusInfinityValue)                      \
   /* Caches */                                                                 \

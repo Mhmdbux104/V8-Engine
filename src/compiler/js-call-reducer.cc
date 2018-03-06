@@ -4630,21 +4630,12 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
     dependencies()->AssumePropertyCell(factory()->no_elements_protector());
   }
 
-  // Load the (current) {iterated_object} from the {iterator}; this might be
-  // either undefined or the JSReceiver that was passed to the JSArrayIterator
-  // creation.
+  // Load the (current) {iterated_object} from the {iterator}; it's
+  // the JSReceiver that was passed to the JSArrayIterator creation.
   Node* iterated_object = effect =
       graph()->NewNode(simplified()->LoadField(
                            AccessBuilder::ForJSArrayIteratorIteratedObject()),
                        iterator, effect, control);
-
-  // Ensure that the {iterated_object} map didn't change. This also rules
-  // out the undefined that we put as a termination marker into the
-  // iterator.[[IteratedObject]] field once we reach the end.
-  effect = graph()->NewNode(
-      simplified()->CheckMaps(CheckMapsFlag::kNone, iterated_object_maps,
-                              p.feedback()),
-      iterated_object, effect, control);
 
   if (IsFixedTypedArrayElementsKind(elements_kind)) {
     // See if we can skip the neutering check.
@@ -4668,6 +4659,13 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
           simplified()->CheckIf(DeoptimizeReason::kArrayBufferWasNeutered),
           check, effect, control);
     }
+  } else {
+    // Ensure that the {iterated_object} map didn't change. Only necessary
+    // if the [[IteratedObject]] is a JSArray.
+    effect = graph()->NewNode(
+        simplified()->CheckMaps(CheckMapsFlag::kNone, iterated_object_maps,
+                                p.feedback()),
+        iterated_object, effect, control);
   }
 
   // Load the [[NextIndex]] from the {iterator} and leverage the fact
@@ -4798,10 +4796,15 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
     // iterator.[[NextIndex]] >= array.length, stop iterating.
     done_false = jsgraph()->TrueConstant();
     value_false = jsgraph()->UndefinedConstant();
-    efalse =
-        graph()->NewNode(simplified()->StoreField(
-                             AccessBuilder::ForJSArrayIteratorIteratedObject()),
-                         iterator, value_false, efalse, if_false);
+    if (IsFixedTypedArrayElementsKind(elements_kind)) {
+      efalse = graph()->NewNode(simplified()->StoreField(index_access),
+                                iterator, jsgraph()->Constant(Smi::kMaxValue),
+                                efalse, if_false);
+    } else {
+      efalse =
+          graph()->NewNode(simplified()->StoreField(index_access), iterator,
+                           jsgraph()->Constant(kMaxUInt32), efalse, if_false);
+    }
   }
 
   control = graph()->NewNode(common()->Merge(2), if_true, if_false);
