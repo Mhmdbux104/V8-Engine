@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1db57d3e_ddc67089",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13988,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-06T14:51:58Z",
+      "side": 1,
+      "message": "I\u0027m not too happy about this. Unfortunately, we currently don\u0027t have an invariant that builtins are always off-heap iff V8_EMBEDDED_BUILTINS is defined. The exception is mksnapshot. \n\nPerhaps a better solution would be to introduce a define that is only set for mksnapshot. wdyt?",
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1a24314_b417e249",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-06T14:51:58Z",
+      "side": 1,
+      "message": "Yang: I\u0027ll deprecate the API function in a follow-up.",
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

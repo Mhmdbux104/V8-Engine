@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6d23ee_a9f1867b",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-06T14:51:58Z",
+      "side": 0,
+      "message": "This doesn\u0027t hold anymore. Removing the entire test since embedded builtins are intended to replace lazy deserialization.",
+      "revId": "4cdf1c32b9c3106b5a14d7c2b5e1c8079c1b2a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
