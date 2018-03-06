@@ -1449,6 +1449,8 @@ enum IsolateAddressId {
       kIsolateAddressCount
 };
 
+enum class LoadPoisoning { kDoPoison, kDontPoison };
+
 }  // namespace internal
 }  // namespace v8
 
