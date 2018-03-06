@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07e30a7e_5d15751d",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-06T18:34:21Z",
+      "side": 1,
+      "message": "I think I\u0027m ok with this, but I\u0027d like to understand where this ends up being needed?",
+      "range": {
+        "startLine": 2554,
+        "startChar": 52,
+        "endLine": 2556,
+        "endChar": 46
+      },
+      "revId": "f0a7d8d3f6edef7f4260887bc0090d286996c36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
