@@ -843,7 +843,7 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
     MarkLazyDeoptSite();
     // If the frame state is present, it starts at argument 1 (just after the
     // code address).
-    size_t frame_state_offset = 1;
+    size_t frame_state_offset = 2;
     FrameStateDescriptor* descriptor =
         GetDeoptimizationEntry(instr, frame_state_offset).descriptor();
     int pc_offset = tasm()->pc_offset();
