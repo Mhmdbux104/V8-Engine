@@ -202,8 +202,7 @@ bool Builtins::IsBuiltin(Code* code) {
 // static
 bool Builtins::IsOffHeapBuiltin(Code* code) {
 #ifdef V8_EMBEDDED_BUILTINS
-  return FLAG_stress_off_heap_code &&
-         Builtins::IsBuiltinId(code->builtin_index()) &&
+  return Builtins::IsBuiltinId(code->builtin_index()) &&
          Builtins::IsOffHeapSafe(code->builtin_index());
 #else
   return false;
@@ -213,6 +212,12 @@ bool Builtins::IsOffHeapBuiltin(Code* code) {
 // static
 bool Builtins::IsLazy(int index) {
   DCHECK(IsBuiltinId(index));
+
+#ifdef V8_EMBEDDED_BUILTINS
+  // We don't want to lazy-deserialize off-heap builtins.
+  if (Builtins::IsOffHeapSafe(index)) return false;
+#endif
+
   // There are a couple of reasons that builtins can require eager-loading,
   // i.e. deserialization at isolate creation instead of on-demand. For
   // instance:

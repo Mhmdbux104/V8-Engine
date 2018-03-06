@@ -10,6 +10,7 @@
 #include "src/objects/map.h"
 #include "src/snapshot/builtin-serializer-allocator.h"
 #include "src/snapshot/natives.h"
+#include "src/snapshot/snapshot.h"
 
 namespace v8 {
 namespace internal {
@@ -805,6 +806,23 @@ void Serializer<AllocatorT>::ObjectSerializer::VisitRuntimeEntry(
   sink_->PutInt(skip, "SkipB4ExternalRef");
   sink_->PutInt(encoded_reference.index(), "reference index");
   bytes_processed_so_far_ += rinfo->target_address_size();
+}
+
+template <class AllocatorT>
+void Serializer<AllocatorT>::ObjectSerializer::VisitInstructionStreamTarget(
+    Code* host, RelocInfo* rinfo) {
+#ifdef V8_EMBEDDED_BUILTINS
+  DCHECK(Builtins::IsOffHeapBuiltin(host));
+  STATIC_ASSERT(EmbeddedData::kTableSize == Builtins::builtin_count);
+
+  int skip = SkipTo(rinfo->pc());
+  sink_->Put(kInstructionStreamTarget, "InstructionStreamTarget");
+  sink_->PutInt(skip, "SkipB4InstructionStreamTarget");
+  sink_->PutInt(host->builtin_index(), "builtin index");
+  bytes_processed_so_far_ += kPointerSize;
+#else
+  UNREACHABLE();
+#endif
 }
 
 template <class AllocatorT>

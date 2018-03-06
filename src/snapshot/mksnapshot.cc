@@ -338,15 +338,16 @@ int main(int argc, char** argv) {
       char* embed_script =
           GetExtraCode(argc >= 2 ? argv[1] : nullptr, "embedding");
       v8::SnapshotCreator snapshot_creator;
-      blob = CreateSnapshotDataBlob(&snapshot_creator, embed_script);
 
 #ifdef V8_EMBEDDED_BUILTINS
       i::Isolate* isolate =
           reinterpret_cast<i::Isolate*>(snapshot_creator.GetIsolate());
-      i::EmbeddedData embedded_blob = i::Snapshot::CreateEmbeddedBlob(isolate);
+      i::EmbeddedData embedded_blob = i::EmbeddedData::FromBlob(
+          isolate->embedded_blob(), isolate->embedded_blob_size());
       writer.WriteEmbedded(&embedded_blob);
-      delete[] embedded_blob.data();
 #endif
+
+      blob = CreateSnapshotDataBlob(&snapshot_creator, embed_script);
 
       delete[] embed_script;
     }
