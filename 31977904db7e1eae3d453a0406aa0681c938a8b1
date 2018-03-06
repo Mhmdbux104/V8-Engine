@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38e26bd6_cc0762e7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-06T15:04:42Z",
+      "side": 1,
+      "message": "Please use type_cache_.kInteger here instead to make this clear.",
+      "revId": "31977904db7e1eae3d453a0406aa0681c938a8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bbb475f_aba85744",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-06T15:04:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be UNREACHABLE() since we only introduce NumberIsFinite during the last pass of SimplifiedLowering?",
+      "revId": "31977904db7e1eae3d453a0406aa0681c938a8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16af872d_c206f8b4",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2190,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-06T15:04:42Z",
+      "side": 1,
+      "message": "Same here: This is UNREACHABLE() now that NumberIsFinite is only ever introduced in the last phase of SimplifiedLowering.",
+      "revId": "31977904db7e1eae3d453a0406aa0681c938a8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
