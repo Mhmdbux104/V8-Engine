@@ -390,12 +390,6 @@ uint32_t EmbeddedData::InstructionSizeOfBuiltin(int i) const {
   const uint32_t* lengths = Lengths();
   return lengths[i];
 }
-
-// static
-EmbeddedData Snapshot::CreateEmbeddedBlob(Isolate* isolate) {
-  DisallowHeapAllocation no_gc;
-  return EmbeddedData::FromIsolate(isolate);
-}
 #endif
 
 uint32_t Snapshot::ExtractNumContexts(const v8::StartupData* data) {
