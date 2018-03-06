@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e1fa23_84ea554f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-03-06T17:26:41Z",
+      "side": 1,
+      "message": "👏 Sweet, I\u0027m a big fan of proper sentinel objects :)👏",
+      "revId": "11688ff28c5ab341ea2910260dcf8b5b475367fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
