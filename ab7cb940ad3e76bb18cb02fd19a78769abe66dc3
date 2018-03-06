@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "165c4059_fab08240",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-03-06T14:54:52Z",
+      "side": 1,
+      "message": "Can we do better here?",
+      "range": {
+        "startLine": 2780,
+        "startChar": 38,
+        "endLine": 2780,
+        "endChar": 42
+      },
+      "revId": "ab7cb940ad3e76bb18cb02fd19a78769abe66dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
