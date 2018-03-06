@@ -135,6 +135,9 @@ class BreakOnNodeDecorator final : public GraphDecorator {
   NodeId node_id_;
 };
 
+void CodeAssembler::SetCurrentPosition(const SourcePosition& position) {
+}
+
 void CodeAssembler::BreakOnNode(int node_id) {
   Graph* graph = raw_assembler()->graph();
   Zone* zone = graph->zone();
@@ -186,8 +189,9 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state) {
       rasm->isolate()->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
 
   Handle<Code> code = Pipeline::GenerateCodeForCodeStub(
-      rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-      state->kind_, state->name_, state->stub_key_, state->builtin_index_,
+      rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
+      schedule, state->kind_, state->name_,
+      state->stub_key_, state->builtin_index_,
       should_optimize_jumps ? &jump_opt : nullptr);
 
   if (jump_opt.is_optimizable()) {
@@ -195,9 +199,9 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state) {
 
     // Regenerate machine code
     code = Pipeline::GenerateCodeForCodeStub(
-        rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-        state->kind_, state->name_, state->stub_key_, state->builtin_index_,
-        &jump_opt);
+        rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
+        schedule, state->kind_, state->name_,
+        state->stub_key_, state->builtin_index_, &jump_opt);
   }
 
   state->code_generated_ = true;

@@ -400,6 +400,7 @@ bool BuiltinToIntrinsicHasNoSideEffect(Builtins::Name builtin_id,
   V(Builtins::kArrayFilter, W(CreateDataProperty))                        \
   V(Builtins::kArrayMap, W(CreateDataProperty))                           \
   V(Builtins::kArrayPrototypeSlice, W(CreateDataProperty) W(SetProperty)) \
+  V(Builtins::kArraySpliceIDL, W(CreateDataProperty) W(SetProperty))      \
   /* TypedArrays */                                                       \
   V(Builtins::kTypedArrayPrototypeFilter, W(TypedArrayCopyElements))      \
   V(Builtins::kTypedArrayPrototypeMap, W(SetProperty))
@@ -563,6 +564,7 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kArrayPrototypeFindIndex:
     case Builtins::kArrayPrototypeKeys:
     case Builtins::kArrayPrototypeSlice:
+    case Builtins::kArraySpliceIDL:
     case Builtins::kArrayForEach:
     case Builtins::kArrayEvery:
     case Builtins::kArraySome:

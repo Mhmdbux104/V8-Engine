@@ -1030,6 +1030,7 @@ bool Builtins::IsOffHeapSafe(int index) {
     case kArrayPrototypeFindIndex:
     case kArrayPrototypeKeys:
     case kArrayPrototypeSlice:
+    case kArraySpliceIDL:
     case kArrayPrototypeValues:
     case kArrayReduce:
     case kArrayReduceLoopContinuation:

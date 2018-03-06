@@ -530,6 +530,7 @@ JitLogger::JitLogger(JitCodeEventHandler code_event_handler)
 void JitLogger::LogRecordedBuffer(AbstractCode* code,
                                   SharedFunctionInfo* shared, const char* name,
                                   int length) {
+  if (!code->IsCode()) return;
   JitCodeEvent event;
   memset(&event, 0, sizeof(event));
   event.type = JitCodeEvent::CODE_ADDED;
