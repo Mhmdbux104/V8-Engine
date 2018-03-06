@@ -99,6 +99,8 @@ Reduction TypedOptimization::Reduce(Node* node) {
       return ReduceNumberRoundop(node);
     case IrOpcode::kNumberFloor:
       return ReduceNumberFloor(node);
+    case IrOpcode::kObjectIsFiniteNumber:
+      return ReduceObjectIsFiniteNumber(node);
     case IrOpcode::kNumberToUint8Clamped:
       return ReduceNumberToUint8Clamped(node);
     case IrOpcode::kPhi:
@@ -318,6 +320,15 @@ Reduction TypedOptimization::ReduceNumberToUint8Clamped(Node* node) {
   Type* const input_type = NodeProperties::GetType(input);
   if (input_type->Is(type_cache_.kUint8)) {
     return Replace(input);
+  }
+  return NoChange();
+}
+
+Reduction TypedOptimization::ReduceObjectIsFiniteNumber(Node* node) {
+  Node* const input = NodeProperties::GetValueInput(node, 0);
+  Type* const input_type = NodeProperties::GetType(input);
+  if (input_type->Is(Type::Number())) {
+    return Replace(graph()->NewNode(simplified()->NumberIsFinite(), input));
   }
   return NoChange();
 }

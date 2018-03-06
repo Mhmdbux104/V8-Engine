@@ -48,6 +48,8 @@ class V8_EXPORT_PRIVATE TypedOptimization final
   Reduction ReduceNumberFloor(Node* node);
   Reduction ReduceNumberRoundop(Node* node);
   Reduction ReduceNumberToUint8Clamped(Node* node);
+  Reduction ReduceObjectIsFiniteNumber(Node* node);
+
   Reduction ReducePhi(Node* node);
   Reduction ReduceReferenceEqual(Node* node);
   Reduction ReduceSameValue(Node* node);
