@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48c5982c_b59a6562",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-06T16:29:31Z",
+      "side": 1,
+      "message": "because the function might still be CompileLazy",
+      "parentUuid": "c7b1b2d4_fecf4b9f",
+      "range": {
+        "startLine": 706,
+        "startChar": 6,
+        "endLine": 706,
+        "endChar": 12
+      },
+      "revId": "204c655c6fbc9af9ef53c84383adcf2da15bf8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f71fa130_d09f83b8",
         "filename": "src/objects-inl.h",
         "patchSetId": 1
