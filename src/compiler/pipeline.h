@@ -55,8 +55,9 @@ class Pipeline : public AllStatic {
   // be valid, hence the given {graph} does not need to be schedulable.
   static Handle<Code> GenerateCodeForCodeStub(
       Isolate* isolate, CallDescriptor* call_descriptor, Graph* graph,
-      Schedule* schedule, Code::Kind kind, const char* debug_name,
-      uint32_t stub_key, int32_t builtin_index, JumpOptimizationInfo* jump_opt);
+      SourcePositionTable* source_position_table, Schedule* schedule,
+      Code::Kind kind, const char* debug_name, uint32_t stub_key,
+      int32_t builtin_index, JumpOptimizationInfo* jump_opt);
 
   // Run the entire pipeline and generate a handle to a code object suitable for
   // testing.
