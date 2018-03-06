@@ -738,6 +738,7 @@ class Map : public HeapObject {
   inline bool IsJSGlobalObjectMap() const;
   inline bool IsJSTypedArrayMap() const;
   inline bool IsJSDataViewMap() const;
+  inline bool IsFeedbackMetadataMap() const;
 
   inline bool IsSpecialReceiverMap() const;
 
