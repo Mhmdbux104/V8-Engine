@@ -83,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "583dffc6_de78c889",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13988,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-06T15:21:52Z",
+      "side": 1,
+      "message": "+1 to V8_EMBEDDED_BUILTINS disappearing once this is fully implemented.",
+      "parentUuid": "c8a53464_21034a95",
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1a24314_b417e249",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 3
