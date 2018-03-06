@@ -560,7 +560,7 @@ void NativeModule::Link(uint32_t index) {
     Address target_addr = target->instructions().start();
     DCHECK_NOT_NULL(target);
     it.rinfo()->set_wasm_call_address(target_addr,
-                                      ICacheFlushMode::SKIP_ICACHE_FLUSH);
+                                      ICacheFlushMode::FLUSH_ICACHE_IF_NEEDED);
   }
 }
 
