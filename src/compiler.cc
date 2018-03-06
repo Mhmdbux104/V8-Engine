@@ -703,11 +703,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
 
       // Set the optimization marker and return a code object which checks it.
       function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
-      if (function->IsInterpreted()) {
-        return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
-      } else {
-        return BUILTIN_CODE(isolate, CheckOptimizationMarker);
-      }
+      DCHECK(function->shared()->IsInterpreted());
+      return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     }
   } else {
     if (GetOptimizedCodeNow(job.get(), isolate))

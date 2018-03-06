@@ -3309,6 +3309,11 @@ class JSFunction: public JSObject {
   inline void set_code(Code* code);
   inline void set_code_no_write_barrier(Code* code);
 
+  // Ensures that the code field is valid, removing any optimized code that is
+  // marked for deoptimisation and resolving lazy compilation that has already
+  // completed.
+  inline void EnsureCodeIsValid();
+
   // Get the abstract code associated with the function, which will either be
   // a Code object or a BytecodeArray.
   inline AbstractCode* abstract_code();

@@ -2524,6 +2524,18 @@ FeedbackVector* JSFunction::feedback_vector() const {
   return FeedbackVector::cast(feedback_cell()->value());
 }
 
+void JSFunction::EnsureCodeIsValid() {
+  Builtins* builtins = GetIsolate()->builtins();
+  if ((code()->kind() == Code::OPTIMIZED_FUNCTION &&
+       code()->marked_for_deoptimization()) ||
+      (code() == builtins->builtin(Builtins::kCompileLazy) &&
+       shared()->is_compiled())) {
+    DCHECK(shared()->IsInterpreted());
+    DCHECK(shared()->HasBytecodeArray());
+    set_code(builtins->builtin(Builtins::kInterpreterEntryTrampoline));
+  }
+}
+
 // Code objects that are marked for deoptimization are not considered to be
 // optimized. This is because the JSFunction might have been already
 // deoptimized but its code() still needs to be unlinked, which will happen on
@@ -2551,7 +2563,9 @@ void JSFunction::ClearOptimizationMarker() {
 }
 
 bool JSFunction::IsInterpreted() {
-  return code()->is_interpreter_trampoline_builtin();
+  return code()->is_interpreter_trampoline_builtin() ||
+         (code()->kind() == Code::OPTIMIZED_FUNCTION &&
+          code()->marked_for_deoptimization());
 }
 
 bool JSFunction::ChecksOptimizationMarker() {
