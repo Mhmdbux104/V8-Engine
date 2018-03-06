@@ -4046,6 +4046,20 @@ AllocationResult Heap::AllocateRawFixedDoubleArray(int length,
   return object;
 }
 
+AllocationResult Heap::AllocateUninitializedFeedbackMetadata(int length) {
+  HeapObject* elements = nullptr;
+  int size = FeedbackMetadata::SizeFor(length);
+  AllocationSpace space = SelectSpace(TENURED);
+
+  AllocationResult allocation = AllocateRaw(size, space);
+  if (!allocation.To(&elements)) return allocation;
+
+  elements->set_map_after_allocation(feedback_metadata_map(),
+                                     SKIP_WRITE_BARRIER);
+  FeedbackMetadata::cast(elements)->set_length(length);
+  return elements;
+}
+
 AllocationResult Heap::AllocateRawFeedbackVector(int length,
                                                  PretenureFlag pretenure) {
   DCHECK_LE(0, length);

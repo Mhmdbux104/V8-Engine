@@ -306,6 +306,13 @@ Handle<FixedArrayBase> Factory::NewFixedDoubleArrayWithHoles(
   return array;
 }
 
+Handle<FeedbackMetadata> Factory::NewFeedbackMetadata(int size) {
+  DCHECK_LE(0, size);
+  CALL_HEAP_FUNCTION(
+      isolate(), isolate()->heap()->AllocateUninitializedFeedbackMetadata(size),
+      FeedbackMetadata);
+}
+
 Handle<FrameArray> Factory::NewFrameArray(int number_of_frames,
                                           PretenureFlag pretenure) {
   DCHECK_LE(0, number_of_frames);
@@ -2540,6 +2547,11 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
     shared_name = String::Flatten(shared_name, TENURED);
   }
 
+  // Previously this did not allocate as it returned empty_fixed_array. Now that
+  // it does, we need to do the allocation before creating the new SFI, or else
+  // the allocation could cause a GC to verify a half-initialized SFI.
+  Handle<FeedbackMetadata> feedback_metadata = FeedbackMetadata::New(isolate());
+
   Handle<Map> map = shared_function_info_map();
   Handle<SharedFunctionInfo> share = New<SharedFunctionInfo>(map, OLD_SPACE);
 
@@ -2567,8 +2579,7 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
   share->set_script(*undefined_value(), SKIP_WRITE_BARRIER);
   share->set_debug_info(Smi::kZero, SKIP_WRITE_BARRIER);
   share->set_function_identifier(*undefined_value(), SKIP_WRITE_BARRIER);
-  Handle<FeedbackMetadata> feedback_metadata = FeedbackMetadata::New(isolate());
-  share->set_feedback_metadata(*feedback_metadata, SKIP_WRITE_BARRIER);
+  share->set_feedback_metadata(*feedback_metadata);
   share->set_function_literal_id(FunctionLiteral::kIdTypeInvalid);
 #if V8_SFI_HAS_UNIQUE_ID
   share->set_unique_id(isolate()->GetNextUniqueSharedFunctionInfoId());
