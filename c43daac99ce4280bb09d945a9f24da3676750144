@@ -16,6 +16,24 @@
       "revId": "c43daac99ce4280bb09d945a9f24da3676750144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6949a0d3_e3abf71e",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-07T20:05:40Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I\u0027ve made the serialization format register width independent.",
+      "parentUuid": "aa848cdc_41cc3d17",
+      "revId": "c43daac99ce4280bb09d945a9f24da3676750144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
