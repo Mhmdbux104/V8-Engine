@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "2572d0fe_b5791b72",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-07T19:32:59Z",
+      "side": 1,
+      "message": "This is both to save memory and to not cause any surprising behavior wrt the return value of the new API.",
+      "parentUuid": "534b488e_651f380e",
+      "revId": "3595c606eedbc4604917cf107c24e73ded17b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea6ade23_aae3bf22",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 2
