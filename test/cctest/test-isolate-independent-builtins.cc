@@ -315,7 +315,11 @@ TEST(GenerateTestFunctionData) {
 #elif V8_TARGET_ARCH_ARM
 #define FUNCTION_BYTES ".byte 0x01, 0x00, 0x80, 0xe0, 0x0e, 0xf0, 0xa0, 0xe1\n"
 #elif V8_TARGET_ARCH_PPC
+#if defined V8_OS_AIX
+#define FUNCTION_BYTES ".byte 0x7c, 0x64, 0x1a, 0x14, 0x4e, 0x80, 0x00, 0x20\n"
+#else
 #define FUNCTION_BYTES ".byte 0x14, 0x22, 0x63, 0x7c, 0x20, 0x00, 0x80, 0x4e\n"
+#endif
 #elif V8_TARGET_ARCH_MIPS
 #define FUNCTION_BYTES                               \
   ".byte 0x21, 0x10, 0x85, 0x00, 0x08, 0x00, 0xe0, " \
@@ -338,6 +342,11 @@ TEST(GenerateTestFunctionData) {
 #define ASM_TEXT_SECTION ".text\n"
 #define ASM_MANGLE_LABEL "_"
 #define ASM_GLOBAL(NAME) ".globl " ASM_MANGLE_LABEL NAME "\n"
+#elif defined V8_OS_AIX
+#define ASM_RODATA_SECTION ".csect[RO]\n"
+#define ASM_TEXT_SECTION ".csect .text[PR]\n"
+#define ASM_MANGLE_LABEL ""
+#define ASM_GLOBAL(NAME) ".globl " ASM_MANGLE_LABEL NAME "\n"
 #elif defined(V8_OS_WIN)
 #define ASM_RODATA_SECTION ".section .rodata\n"
 #define ASM_TEXT_SECTION ".section .text\n"
@@ -355,6 +364,29 @@ TEST(GenerateTestFunctionData) {
 #endif
 
 // clang-format off
+#if defined V8_OS_AIX
+
+// aix uses function descriptors, which need to be
+// embedded in the text header along with the function bytes
+#define AIX_FUNC_DESCRIPTOR(LABEL)           \
+          ".csect " LABEL "[DS]\n"           \
+          LABEL ":\n"                        \
+          ".llong ." LABEL ", TOC[tc0], 0\n"
+
+#define EMBED_IN_RODATA_HEADER(LABEL)    \
+  __asm__(ASM_RODATA_SECTION             \
+          ASM_GLOBAL(#LABEL)             \
+          ".align 4\n"                  \
+          ASM_MANGLE_LABEL #LABEL ":\n");
+
+#define EMBED_IN_TEXT_HEADER(LABEL)      \
+   __asm__(ASM_GLOBAL(#LABEL)            \
+           AIX_FUNC_DESCRIPTOR(#LABEL)   \
+           ASM_TEXT_SECTION              \
+           "." #LABEL ":\n" );
+
+#else
+
 #define EMBED_IN_RODATA_HEADER(LABEL)    \
   __asm__(ASM_RODATA_SECTION             \
           ASM_GLOBAL(#LABEL)             \
@@ -366,6 +398,7 @@ TEST(GenerateTestFunctionData) {
             ASM_GLOBAL(#LABEL)             \
             ".balign 16\n"                 \
             ASM_MANGLE_LABEL #LABEL ":\n");
+#endif
 
 EMBED_IN_RODATA_HEADER(test_string0_bytes)
 __asm__(".byte 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37\n"
@@ -397,6 +430,7 @@ TEST(ByteInText) {
 #undef V8_COMPILER_IS_MSVC
 
 #undef __
+#undef AIX_FUNC_DESCRIPTOR
 #undef ASM_GLOBAL
 #undef ASM_MANGLE_LABEL
 #undef ASM_RODATA_SECTION
