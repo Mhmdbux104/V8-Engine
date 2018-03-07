@@ -22,6 +22,30 @@
       "revId": "f0a7d8d3f6edef7f4260887bc0090d286996c36b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cad98bd_b2ff999f",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-07T10:14:47Z",
+      "side": 1,
+      "message": "It\u0027s a small awkwardness of optimized code marked for optimization not returning true for IsOptimized, so we\u0027d end up with JSFunctions (with bytecode) that are neither interpreted nor optimized. It was failing some DCHECKs that I\u0027d created from ifs that were supposed to just be testing for the I+TF path.\n\nI\u0027ve added a comment, maybe in the future we should change it to shared()-\u003eIsInterpreted \u0026\u0026 !IsOptimized() or similar.",
+      "parentUuid": "07e30a7e_5d15751d",
+      "range": {
+        "startLine": 2554,
+        "startChar": 52,
+        "endLine": 2556,
+        "endChar": 46
+      },
+      "revId": "f0a7d8d3f6edef7f4260887bc0090d286996c36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
