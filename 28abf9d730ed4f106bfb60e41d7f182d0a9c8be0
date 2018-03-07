@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a5f5b12_09ffea53",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T20:52:03Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s leave this out for now and just use the existing getters.",
+      "revId": "28abf9d730ed4f106bfb60e41d7f182d0a9c8be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bbb1c00_56102fa6",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T20:52:03Z",
+      "side": 1,
+      "message": "This would feel a little more \"encapsulated\" if this were in the .cc file.",
+      "revId": "28abf9d730ed4f106bfb60e41d7f182d0a9c8be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697728f1_63ea3024",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T20:52:03Z",
+      "side": 1,
+      "message": "This comment is now out of date with the new name above.",
+      "revId": "28abf9d730ed4f106bfb60e41d7f182d0a9c8be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcdd2ff_66efe9df",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T20:52:03Z",
+      "side": 1,
+      "message": "Should this have a MUST_USE_RESULT annotation?",
+      "revId": "28abf9d730ed4f106bfb60e41d7f182d0a9c8be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98870c59_8bfb3756",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T20:52:03Z",
+      "side": 1,
+      "message": "Please also add a test with a large negative BigInt.",
+      "revId": "28abf9d730ed4f106bfb60e41d7f182d0a9c8be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27155efd_0fd7801e",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T20:52:03Z",
+      "side": 1,
+      "message": "And a decode test with a large negative BigInt.",
+      "revId": "28abf9d730ed4f106bfb60e41d7f182d0a9c8be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
