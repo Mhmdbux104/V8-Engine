@@ -16,6 +16,24 @@
       "revId": "99f1dd334d0fb0174c35861e5ff664543061a1f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c63389d_775571c8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-03-07T01:39:01Z",
+      "side": 1,
+      "message": "We shouldn\u0027t free the old buffer here, because the instance still has access to it, and  because on failure to grow we don\u0027t detach. Buffer stays intact, and will eventually get collected after the instance object is no longer active.",
+      "parentUuid": "15dc4f6c_097410f9",
+      "revId": "99f1dd334d0fb0174c35861e5ff664543061a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
