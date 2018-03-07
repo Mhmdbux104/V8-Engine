@@ -203,6 +203,17 @@ Handle<FixedArray> Factory::NewFixedArray(int length, PretenureFlag pretenure) {
                      FixedArray);
 }
 
+Handle<WeakInPlaceFixedArray> Factory::NewWeakInPlaceFixedArray(
+    int length, PretenureFlag pretenure) {
+  DCHECK_LE(0, length);
+  if (length == 0) return empty_weak_in_place_fixed_array();
+
+  CALL_HEAP_FUNCTION(
+      isolate(),
+      isolate()->heap()->AllocateWeakInPlaceFixedArray(length, pretenure),
+      WeakInPlaceFixedArray);
+}
+
 MaybeHandle<FixedArray> Factory::TryNewFixedArray(int length,
                                                   PretenureFlag pretenure) {
   DCHECK_LE(0, length);
@@ -1198,7 +1209,8 @@ Handle<Script> Factory::NewScript(Handle<String> source) {
   script->set_line_ends(heap->undefined_value());
   script->set_eval_from_shared_or_wrapped_arguments(heap->undefined_value());
   script->set_eval_from_position(0);
-  script->set_shared_function_infos(*empty_fixed_array(), SKIP_WRITE_BARRIER);
+  script->set_shared_function_infos(*empty_weak_in_place_fixed_array(),
+                                    SKIP_WRITE_BARRIER);
   script->set_flags(0);
   script->set_host_defined_options(*empty_fixed_array());
   heap->set_script_list(*WeakFixedArray::Add(script_list(), script));
