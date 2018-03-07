@@ -110,6 +110,16 @@ Address RelocInfo::target_address_address() {
   }
 }
 
+uint32_t RelocInfo::target_tag() {
+  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
+  return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target_address()));
+}
+
+void RelocInfo::set_target_tag(uint32_t tag) {
+  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
+  Assembler::set_target_address_at(
+      pc_, constant_pool_, reinterpret_cast<Address>(tag), SKIP_ICACHE_FLUSH);
+}
 
 Address RelocInfo::constant_pool_entry_address() {
   UNREACHABLE();

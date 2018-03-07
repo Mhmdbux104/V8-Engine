@@ -305,7 +305,13 @@ void NativeModule::ResizeCodeTableForTest(size_t last_index) {
 }
 
 WasmCode* NativeModule::GetCode(uint32_t index) const {
+  DCHECK_LT(index, FunctionCount());
   return code_table_[index];
+}
+
+void NativeModule::SetCode(uint32_t index, WasmCode* code) {
+  DCHECK_LT(index, FunctionCount());
+  code_table_[index] = code;
 }
 
 uint32_t NativeModule::FunctionCount() const {
@@ -350,7 +356,7 @@ WasmCode* NativeModule::AddOwnedCode(
 WasmCode* NativeModule::AddCodeCopy(Handle<Code> code, WasmCode::Kind kind,
                                     uint32_t index) {
   WasmCode* ret = AddAnonymousCode(code, kind);
-  code_table_[index] = ret;
+  SetCode(index, ret);
   ret->index_ = Just(index);
   compiled_module()->source_positions()->set(static_cast<int>(index),
                                              code->source_position_table());
@@ -367,7 +373,7 @@ WasmCode* NativeModule::AddInterpreterWrapper(Handle<Code> code,
 void NativeModule::SetLazyBuiltin(Handle<Code> code) {
   WasmCode* lazy_builtin = AddAnonymousCode(code, WasmCode::kLazyStub);
   for (uint32_t i = num_imported_functions(), e = FunctionCount(); i < e; ++i) {
-    code_table_[i] = lazy_builtin;
+    SetCode(i, lazy_builtin);
   }
 }
 
@@ -443,7 +449,7 @@ WasmCode* NativeModule::AddCode(
       std::move(protected_instructions), tier);
   if (ret == nullptr) return nullptr;
 
-  code_table_[index] = ret;
+  SetCode(index, ret);
   // TODO(mtrofin): this is a copy and paste from Code::CopyFrom.
   int mode_mask = RelocInfo::kCodeTargetMask |
                   RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
@@ -541,20 +547,21 @@ WasmCode* NativeModule::AddExportedWrapper(Handle<Code> code, uint32_t index) {
 }
 
 void NativeModule::LinkAll() {
-  for (uint32_t index = 0; index < code_table_.size(); ++index) {
+  size_t size = FunctionCount();
+  for (uint32_t index = 0; index < size; ++index) {
     Link(index);
   }
 }
 
 void NativeModule::Link(uint32_t index) {
-  WasmCode* code = code_table_[index];
+  WasmCode* code = GetCode(index);
   // skip imports
   if (!code) return;
   int mode_mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL);
   for (RelocIterator it(code->instructions(), code->reloc_info(),
                         code->constant_pool(), mode_mask);
        !it.done(); it.next()) {
-    uint32_t index = GetWasmCalleeTag(it.rinfo());
+    uint32_t index = it.rinfo()->target_tag();
     const WasmCode* target = GetCode(index);
     if (target == nullptr) continue;
     Address target_addr = target->instructions().start();
@@ -660,7 +667,7 @@ WasmCode* NativeModule::CloneLazyBuiltinInto(const WasmCode* code,
                                              uint32_t index) {
   DCHECK_EQ(wasm::WasmCode::kLazyStub, code->kind());
   WasmCode* ret = CloneCode(code);
-  code_table_[index] = ret;
+  SetCode(index, ret);
   ret->index_ = Just(index);
   return ret;
 }
@@ -934,7 +941,7 @@ std::unique_ptr<NativeModule> NativeModule::Clone() {
           PatchTrampolineAndStubCalls(original_code, new_code, reverse_lookup);
           anonymous_lazy_builtin = new_code;
         }
-        ret->code_table_[i] = anonymous_lazy_builtin;
+        ret->SetCode(i, anonymous_lazy_builtin);
       } break;
       case WasmCode::kFunction: {
         WasmCode* new_code = ret->CloneCode(original_code);
@@ -1026,29 +1033,6 @@ NativeModuleModificationScope::~NativeModuleModificationScope() {
     bool success = native_module_->SetExecutable(true);
     CHECK(success);
   }
-}
-
-// On Intel, call sites are encoded as a displacement. For linking
-// and for serialization/deserialization, we want to store/retrieve
-// a tag (the function index). On Intel, that means accessing the
-// raw displacement. Everywhere else, that simply means accessing
-// the target address.
-void SetWasmCalleeTag(RelocInfo* rinfo, uint32_t tag) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
-  *(reinterpret_cast<uint32_t*>(rinfo->target_address_address())) = tag;
-#else
-  rinfo->set_target_address(reinterpret_cast<Address>(tag), SKIP_WRITE_BARRIER,
-                            SKIP_ICACHE_FLUSH);
-#endif
-}
-
-uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
-  return *(reinterpret_cast<uint32_t*>(rinfo->target_address_address()));
-#else
-  return static_cast<uint32_t>(
-      reinterpret_cast<size_t>(rinfo->target_address()));
-#endif
 }
 
 }  // namespace wasm
