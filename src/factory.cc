@@ -18,6 +18,7 @@
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/frame-array-inl.h"
 #include "src/objects/microtask-inl.h"
+#include "src/objects/microtask-queue.h"
 #include "src/objects/module.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/scope-info.h"
@@ -1236,6 +1237,13 @@ Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
   microtask->set_thenable(*thenable);
   microtask->set_context(*context);
   return microtask;
+}
+
+Handle<MicrotaskQueue> Factory::NewMicrotaskQueue() {
+  Handle<MicrotaskQueue> microtask_queue =
+      Handle<MicrotaskQueue>::cast(NewStruct(MICROTASK_QUEUE_TYPE, TENURED));
+  // TODO(tzik): Initialize members.
+  return microtask_queue;
 }
 
 Handle<Foreign> Factory::NewForeign(Address addr, PretenureFlag pretenure) {
