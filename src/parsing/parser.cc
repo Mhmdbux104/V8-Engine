@@ -19,7 +19,6 @@
 #include "src/messages.h"
 #include "src/objects-inl.h"
 #include "src/parsing/duplicate-finder.h"
-#include "src/parsing/expression-scope-reparenter.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
 #include "src/runtime/runtime.h"
@@ -1362,7 +1361,7 @@ Declaration* Parser::DeclareVariable(const AstRawString* name,
   } else {
     declaration = factory()->NewVariableDeclaration(proxy, pos);
   }
-  Declare(declaration, DeclarationDescriptor::NORMAL, mode, init, ok, nullptr,
+  Declare(declaration, DeclarationDescriptor::NORMAL, mode, init, ok,
           scanner()->location().end_pos);
   if (!*ok) return nullptr;
   return declaration;
@@ -1371,12 +1370,9 @@ Declaration* Parser::DeclareVariable(const AstRawString* name,
 Variable* Parser::Declare(Declaration* declaration,
                           DeclarationDescriptor::Kind declaration_kind,
                           VariableMode mode, InitializationFlag init, bool* ok,
-                          Scope* scope, int var_end_pos) {
-  if (scope == nullptr) {
-    scope = this->scope();
-  }
+                          int var_end_pos) {
   bool sloppy_mode_block_scope_function_redefinition = false;
-  Variable* variable = scope->DeclareVariable(
+  Variable* variable = scope()->DeclareVariable(
       declaration, mode, init, &sloppy_mode_block_scope_function_redefinition,
       ok);
   if (!*ok) {
@@ -2887,36 +2883,11 @@ Block* Parser::BuildParameterInitializationBlock(
       descriptor.initialization_pos = parameter->initializer->position();
     }
 
-    Scope* param_scope = scope();
-    Block* param_block = init_block;
-    if (!parameter->is_simple() &&
-        scope()->AsDeclarationScope()->calls_sloppy_eval()) {
-      param_scope = NewVarblockScope();
-      param_scope->set_start_position(descriptor.initialization_pos);
-      param_scope->set_end_position(parameter->initializer_end_position);
-      param_scope->RecordEvalCall();
-      param_block = factory()->NewBlock(8, true);
-      param_block->set_scope(param_scope);
-      // Pass the appropriate scope in so that PatternRewriter can appropriately
-      // rewrite inner initializers of the pattern to param_scope
-      descriptor.scope = param_scope;
-      // Rewrite the outer initializer to point to param_scope
-      ReparentExpressionScope(stack_limit(), initial_value, param_scope);
-    }
-
-    BlockState block_state(&scope_, param_scope);
     DeclarationParsingResult::Declaration decl(
         parameter->pattern, parameter->initializer_end_position, initial_value);
-    DeclareAndInitializeVariables(param_block, &descriptor, &decl, nullptr,
+    DeclareAndInitializeVariables(init_block, &descriptor, &decl, nullptr,
                                   CHECK_OK);
 
-    if (param_block != init_block) {
-      param_scope = param_scope->FinalizeBlockScope();
-      if (param_scope != nullptr) {
-        CheckConflictingVarDeclarations(param_scope, CHECK_OK);
-      }
-      init_block->statements()->Add(param_block, zone());
-    }
     ++index;
   }
   return init_block;

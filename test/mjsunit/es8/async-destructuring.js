@@ -325,6 +325,7 @@ function assertEqualsAsync(expected, run, msg) {
   assertEqualsAsync(f13, f13);
 })();
 
+// TODO(adamk): Decide what to do with this test.
 (function TestSloppyEvalScoping() {
   var x = 1;
 
@@ -379,7 +380,7 @@ function assertEqualsAsync(expected, run, msg) {
   var g22 = async (f = () => eval("x")) => { eval("var x = 2"); return f() };
   assertEqualsAsync(1, () => g22());
   assertEqualsAsync(3, () => g22(() => 3));
-})();
+});
 
 
 (function TestStrictEvalScoping() {

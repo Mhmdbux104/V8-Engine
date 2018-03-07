@@ -5,7 +5,6 @@
 #include "src/ast/ast.h"
 #include "src/messages.h"
 #include "src/objects-inl.h"
-#include "src/parsing/expression-scope-reparenter.h"
 #include "src/parsing/parser.h"
 
 namespace v8 {
@@ -88,9 +87,6 @@ class PatternRewriter final : public AstVisitor<PatternRewriter> {
     return context_ == ASSIGNMENT || context_ == ASSIGNMENT_ELEMENT;
   }
   bool IsSubPattern() const { return recursion_level_ > 1; }
-
-  bool DeclaresParameterContainingSloppyEval() const;
-  void RewriteParameterScopes(Expression* expr);
 
   Variable* CreateTempVar(Expression* value = nullptr);
 
@@ -205,30 +201,18 @@ void PatternRewriter::VisitVariableProxy(VariableProxy* pattern) {
         factory()->NewVariableDeclaration(proxy, descriptor_->declaration_pos);
   }
 
-  // When an extra declaration scope needs to be inserted to account for
-  // a sloppy eval in a default parameter or function body, the parameter
-  // needs to be declared in the function's scope, not in the varblock
-  // scope which will be used for the initializer expression.
-  Scope* outer_function_scope = nullptr;
-  if (DeclaresParameterContainingSloppyEval()) {
-    outer_function_scope = descriptor_->scope->outer_scope();
-  }
   Variable* var = parser_->Declare(
       declaration, descriptor_->declaration_kind, descriptor_->mode,
-      Variable::DefaultInitializationFlag(descriptor_->mode), ok_,
-      outer_function_scope);
+      Variable::DefaultInitializationFlag(descriptor_->mode), ok_);
   if (!*ok_) return;
   DCHECK_NOT_NULL(var);
   DCHECK(proxy->is_resolved());
   DCHECK_NE(initializer_position_, kNoSourcePosition);
   var->set_initializer_position(initializer_position_);
 
-  Scope* declaration_scope =
-      outer_function_scope != nullptr
-          ? outer_function_scope
-          : (IsLexicalVariableMode(descriptor_->mode)
-                 ? descriptor_->scope
-                 : descriptor_->scope->GetDeclarationScope());
+  Scope* declaration_scope = IsLexicalVariableMode(descriptor_->mode)
+                                 ? descriptor_->scope
+                                 : descriptor_->scope->GetDeclarationScope();
   if (declaration_scope->num_var() > kMaxNumFunctionLocals) {
     parser_->ReportMessage(MessageTemplate::kTooManyVariables);
     *ok_ = false;
@@ -336,33 +320,6 @@ void PatternRewriter::VisitRewritableExpression(RewritableExpression* node) {
   }
 }
 
-bool PatternRewriter::DeclaresParameterContainingSloppyEval() const {
-  // Need to check for a binding context to make sure we have a descriptor.
-  if (IsBindingContext() &&
-      // Only relevant for parameters.
-      descriptor_->declaration_kind == DeclarationDescriptor::PARAMETER &&
-      // And only when scope is a block scope;
-      // without eval, it is a function scope.
-      scope()->is_block_scope()) {
-    DCHECK(scope()->is_declaration_scope());
-    DCHECK(scope()->AsDeclarationScope()->calls_sloppy_eval());
-    DCHECK(scope()->outer_scope()->is_function_scope());
-    return true;
-  }
-
-  return false;
-}
-
-// When an extra declaration scope needs to be inserted to account for
-// a sloppy eval in a default parameter or function body, the expressions
-// needs to be in that new inner scope which was added after initial
-// parsing.
-void PatternRewriter::RewriteParameterScopes(Expression* expr) {
-  if (DeclaresParameterContainingSloppyEval()) {
-    ReparentExpressionScope(parser_->stack_limit(), expr, scope());
-  }
-}
-
 void PatternRewriter::VisitObjectLiteral(ObjectLiteral* pattern,
                                          Variable** temp_var) {
   auto temp = *temp_var = CreateTempVar(current_value_);
@@ -397,12 +354,6 @@ void PatternRewriter::VisitObjectLiteral(ObjectLiteral* pattern,
           rest_runtime_callargs, kNoSourcePosition);
     } else {
       Expression* key = property->key();
-
-      if (!key->IsLiteral()) {
-        // Computed property names contain expressions which might require
-        // scope rewriting.
-        RewriteParameterScopes(key);
-      }
 
       if (pattern->has_rest_property()) {
         Expression* excluded_property = key;
@@ -707,9 +658,6 @@ void PatternRewriter::VisitAssignment(Assignment* node) {
   value = factory()->NewConditional(is_undefined, initializer,
                                     factory()->NewVariableProxy(temp),
                                     kNoSourcePosition);
-
-  // Initializer may have been parsed in the wrong scope.
-  RewriteParameterScopes(initializer);
 
   RecurseIntoSubpattern(node->target(), value);
 }

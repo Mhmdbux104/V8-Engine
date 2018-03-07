@@ -149,11 +149,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Find the first scope that hasn't been removed.
   Scope* GetUnremovedScope();
 
-  // Inserts outer_scope into this scope's scope chain (and removes this
-  // from the current outer_scope_'s inner scope list).
-  // Assumes outer_scope_ is non-null.
-  void ReplaceOuterScope(Scope* outer_scope);
-
   Zone* zone() const { return zone_; }
 
   void SetMustUsePreParsedScopeData() {
@@ -506,6 +501,11 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Walk the scope chain to find DeclarationScopes; call
   // SavePreParsedScopeDataForDeclarationScope for each.
   void SavePreParsedScopeData();
+
+  // Inserts outer_scope into this scope's scope chain (and removes this
+  // from the current outer_scope_'s inner scope list).
+  // Assumes outer_scope_ is non-null.
+  void ReplaceOuterScope(Scope* outer_scope);
 
   Zone* zone_;
 

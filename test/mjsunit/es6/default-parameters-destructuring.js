@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 
+// TODO(adamk): Decide what to do with these tests.
 (function TestSloppyEvalScoping() {
   var x = 1;
 
@@ -69,7 +70,7 @@
   var g74 = ({a: w = eval("var x = 2"), b = eval("x")}) => { return b; };
   assertEquals(2, g74({}));
   assertEquals(1, g74({a: 0}));
-})();
+});
 
 
 (function TestStrictEvalScoping() {
