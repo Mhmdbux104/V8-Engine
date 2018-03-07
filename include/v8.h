@@ -84,6 +84,7 @@ class Integer;
 class Isolate;
 template <class T>
 class Maybe;
+class MicrotaskQueue;
 class Name;
 class Number;
 class NumberObject;
@@ -6344,6 +6345,7 @@ typedef void (*PromiseRejectCallback)(PromiseRejectMessage message);
 
 // --- Microtasks Callbacks ---
 typedef void (*MicrotasksCompletedCallback)(Isolate*);
+typedef void (*MicrotasksCompletedCallbackWithData)(void* data);
 typedef void (*MicrotaskCallback)(void* data);
 
 
@@ -6356,6 +6358,25 @@ typedef void (*MicrotaskCallback)(void* data);
  */
 enum class MicrotasksPolicy { kExplicit, kScoped, kAuto };
 
+class V8_EXPORT MicrotaskQueue {
+ public:
+  static Local<MicrotaskQueue> New(Isolate*);
+
+  void EnqueueMicrotask(Local<Function> function);
+  void EnqueueMicrotask(MicrotaskCallback, void* data);
+  void PerformCheckpoint();
+  bool IsRunning();
+  int GetCurrentDepth();
+
+  void AddMicrotasksCompletedCallback(
+      MicrotasksCompletedCallbackWithData callback, void* data);
+  void RemoveMicrotasksCompletedCallback(
+      MicrotasksCompletedCallbackWithData callback);
+
+ private:
+  MicrotaskQueue() = delete;
+  ~MicrotaskQueue() = delete;
+};
 
 /**
  * This scope is used to control microtasks when kScopeMicrotasksInvocation
@@ -8515,7 +8536,9 @@ class V8_EXPORT Context {
       MaybeLocal<ObjectTemplate> global_template = MaybeLocal<ObjectTemplate>(),
       MaybeLocal<Value> global_object = MaybeLocal<Value>(),
       DeserializeInternalFieldsCallback internal_fields_deserializer =
-          DeserializeInternalFieldsCallback());
+          DeserializeInternalFieldsCallback(),
+      MaybeLocal<MicrotaskQueue> microtask_queue =
+          MaybeLocal<MicrotaskQueue>());
 
   /**
    * Create a new context from a (non-default) context snapshot. There
@@ -8541,7 +8564,9 @@ class V8_EXPORT Context {
       DeserializeInternalFieldsCallback embedder_fields_deserializer =
           DeserializeInternalFieldsCallback(),
       ExtensionConfiguration* extensions = nullptr,
-      MaybeLocal<Value> global_object = MaybeLocal<Value>());
+      MaybeLocal<Value> global_object = MaybeLocal<Value>(),
+      MaybeLocal<MicrotaskQueue> microtask_queue =
+          MaybeLocal<MicrotaskQueue>());
 
   /**
    * Returns an global object that isn't backed by an actual context.

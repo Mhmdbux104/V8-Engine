@@ -22,6 +22,7 @@
 #include "src/objects.h"
 #include "src/objects/code.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/microtask-queue.h"
 #include "src/objects/string-table.h"
 #include "src/visitors.h"
 
@@ -244,6 +245,7 @@ using v8::MemoryPressureLevel;
   V(SimpleNumberDictionary, code_stubs, CodeStubs)                             \
   V(FixedArray, materialized_objects, MaterializedObjects)                     \
   V(FixedArray, microtask_queue, MicrotaskQueue)                               \
+  V(MicrotaskQueue, default_microtask_queue, DefaultMicrotaskQueue)            \
   V(FixedArray, detached_contexts, DetachedContexts)                           \
   V(HeapObject, retaining_path_targets, RetainingPathTargets)                  \
   V(ArrayList, retained_maps, RetainedMaps)                                    \
