@@ -165,6 +165,7 @@
   assertSame(f13, f13());
 })();
 
+// TODO(adamk): Decide what to do with this test.
 (function TestSloppyEvalScoping() {
   var x = 1;
 
@@ -219,7 +220,7 @@
   var g22 = (f = () => eval("x")) => { eval("var x = 2"); return f() };
   assertEquals(1, g22());
   assertEquals(3, g22(() => 3));
-})();
+});
 
 
 (function TestStrictEvalScoping() {

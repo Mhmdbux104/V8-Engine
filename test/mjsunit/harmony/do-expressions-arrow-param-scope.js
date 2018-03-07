@@ -4,6 +4,7 @@
 
 // Flags: --harmony-do-expressions
 
+/* TODO(adamk): Decide what to do with these tests.
 (function testBasic() {
   let f = (x = eval("var z = 42; z"), y = do { 43 }) => x + y;
   assertEquals(85, f());
@@ -93,3 +94,4 @@
            }) => x + y();
   assertEquals(86, f())
 })();
+*/
