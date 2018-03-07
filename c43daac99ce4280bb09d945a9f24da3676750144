@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa848cdc_41cc3d17",
+        "filename": "test/unittests/value-serializer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-03-07T15:13:11Z",
+      "side": 1,
+      "message": "Hmm, I think we might need to support support decoding data encoded in 32-bit on a 64-bit machine (and possibly vice-versa). We haven\u0027t dealt with endianness differences in the past, but it seems much more reasonable to me that a user might use 32-bit Chrome on Windows, upgrade to a later version of 64-bit Chrome, and expect a BigInt in IndexedDB to decode properly. (The reverse is probably also not unreasonable.)\n\nStorage team probably is the most up to date on what sort of upgrade paths Chrome wants to support, but I think 32 -\u003e 64 is likely.",
+      "revId": "c43daac99ce4280bb09d945a9f24da3676750144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
