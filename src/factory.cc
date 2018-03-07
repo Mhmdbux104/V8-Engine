@@ -2548,15 +2548,26 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
                           ? *shared_name
                           : SharedFunctionInfo::kNoSharedNameSentinel);
   Handle<Code> code;
-  if (!maybe_code.ToHandle(&code)) {
-    code = BUILTIN_CODE(isolate(), Illegal);
+  Object* function_data;
+  if (maybe_code.ToHandle(&code)) {
+    if (Builtins::IsBuiltinId(maybe_builtin_index)) {
+      // TODO(leszeks): Check that the builtin id matches the code's id.
+      function_data = Smi::FromInt(maybe_builtin_index);
+    } else if (code->is_builtin()) {
+      // If we're trying to set a builtin into the code, set the function data
+      // to that builtin's index instead.
+      // TODO(leszeks): We should just pass the builtin instead.
+      DCHECK_NE(code->builtin_index(), Builtins::kDeserializeLazy);
+      function_data = Smi::FromInt(code->builtin_index());
+    } else {
+      function_data = *code;
+    }
+  } else {
+    function_data = Builtins::IsBuiltinId(maybe_builtin_index)
+                        ? Smi::FromInt(maybe_builtin_index)
+                        : Smi::FromInt(Builtins::kIllegal);
   }
-  Object* function_data = (Builtins::IsBuiltinId(maybe_builtin_index) &&
-                           Builtins::IsLazy(maybe_builtin_index))
-                              ? Smi::FromInt(maybe_builtin_index)
-                              : Object::cast(*undefined_value());
   share->set_function_data(function_data, SKIP_WRITE_BARRIER);
-  share->set_code(*code);
   share->set_scope_info(ScopeInfo::Empty(isolate()));
   share->set_outer_scope_info(*the_hole_value());
   DCHECK(!Builtins::IsLazy(Builtins::kConstructedNonConstructable));
@@ -3166,6 +3177,7 @@ NewFunctionArgs NewFunctionArgs::ForFunctionWithoutCode(
   NewFunctionArgs args;
   args.name_ = name;
   args.maybe_map_ = map;
+  args.maybe_builtin_id_ = Builtins::kIllegal;
   args.language_mode_ = language_mode;
   args.prototype_mutability_ = MUTABLE;
 

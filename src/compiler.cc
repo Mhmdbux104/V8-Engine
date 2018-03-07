@@ -308,7 +308,6 @@ void InstallUnoptimizedCode(CompilationInfo* compilation_info,
   }
 
   DCHECK(!compilation_info->code().is_null());
-  shared->set_code(*compilation_info->code());
   if (compilation_info->has_bytecode_array()) {
     DCHECK(!shared->HasBytecodeArray());  // Only compiled once.
     DCHECK(!compilation_info->has_asm_wasm_data());
@@ -316,6 +315,10 @@ void InstallUnoptimizedCode(CompilationInfo* compilation_info,
   } else if (compilation_info->has_asm_wasm_data()) {
     shared->set_asm_wasm_data(*compilation_info->asm_wasm_data());
   }
+  // Check that the calculated code field matches the compilation info code.
+  // TODO(leszeks): We can maybe remove the (unoptimized) compilation info code
+  // field?
+  DCHECK_EQ(*compilation_info->code(), shared->code());
 
   // Install coverage info on the shared function info.
   if (compilation_info->has_coverage_info()) {
@@ -704,7 +707,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       // Set the optimization marker and return a code object which checks it.
       function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
       DCHECK(function->IsInterpreted() ||
-             (!function->is_compiled() && function->shared()->IsInterpreted()));
+             !function->is_compiled() && function->shared()->IsInterpreted());
       DCHECK(function->shared()->HasBytecodeArray());
       return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     }

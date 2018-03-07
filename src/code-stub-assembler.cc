@@ -10774,8 +10774,9 @@ Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
                                                            Node* context) {
   CSA_SLOW_ASSERT(this, IsMap(map));
 
+  // TODO(leszeks): Fix!
   Node* const code =
-      LoadObjectField(shared_info, SharedFunctionInfo::kCodeOffset);
+      LoadObjectField(shared_info, SharedFunctionInfo::kFunctionDataOffset);
 
   // TODO(ishell): All the callers of this function pass map loaded from
   // Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX. So we can remove
