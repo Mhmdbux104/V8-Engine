@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9694d4bd_2887e1aa",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8592,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T18:17:48Z",
+      "side": 1,
+      "message": "This name, while consistent with Isolate, seems inconsistent with the surrounding Context methods (specifically, \"Slot\" instead of \"Field\", and \"Data\" instead of \"EmbedderData\"). Some alternate suggestions:\n\n- GetNumberOfEmbedderDataFields()\n- GetEmbedderDataFieldCount()\n- GetEmbedderDataLength()\n\nWDYT?",
+      "range": {
+        "startLine": 8592,
+        "startChar": 22,
+        "endLine": 8592,
+        "endChar": 31
+      },
+      "revId": "3595c606eedbc4604917cf107c24e73ded17b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534b488e_651f380e",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T18:17:48Z",
+      "side": 1,
+      "message": "Please mention this change in the CL description too. I take it the aim is to grow more slowly to save memory?",
+      "revId": "3595c606eedbc4604917cf107c24e73ded17b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6ade23_aae3bf22",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-07T18:17:48Z",
+      "side": 1,
+      "message": "Please mention this change in the CL description too.",
+      "revId": "3595c606eedbc4604917cf107c24e73ded17b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
