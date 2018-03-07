@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e71b30b9_7445132d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-07T17:48:20Z",
+      "side": 1,
+      "message": "Nit: That comment needs to be updated.",
+      "revId": "7e9d295e2a0844c31f7a5b22f7677099899b5c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf21a1b_14039bb3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10779,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-07T17:48:20Z",
+      "side": 1,
+      "message": "Hm, that could use the same trick as CompileLazy?",
+      "revId": "7e9d295e2a0844c31f7a5b22f7677099899b5c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
