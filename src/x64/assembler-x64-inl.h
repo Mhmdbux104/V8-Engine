@@ -383,6 +383,11 @@ void RelocInfo::set_target_runtime_entry(Address target,
   }
 }
 
+Address RelocInfo::target_instruction_stream() {
+  DCHECK(IsOffHeapTarget(rmode_));
+  return Memory::Address_at(pc_);
+}
+
 void RelocInfo::WipeOut() {
   if (IsEmbeddedObject(rmode_) || IsExternalReference(rmode_) ||
       IsInternalReference(rmode_)) {
@@ -410,6 +415,8 @@ void RelocInfo::Visit(ObjectVisitor* visitor) {
     visitor->VisitInternalReference(host(), this);
   } else if (RelocInfo::IsRuntimeEntry(mode)) {
     visitor->VisitRuntimeEntry(host(), this);
+  } else if (mode == RelocInfo::OFF_HEAP_TARGET) {
+    visitor->VisitInstructionStreamTarget(host(), this);
   }
 }
 
