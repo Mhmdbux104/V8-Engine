@@ -114,8 +114,10 @@ RUNTIME_FUNCTION(Runtime_SetCode) {
 
   // Set the code, scope info, formal parameter count, and the length
   // of the target shared function info.
-  target_shared->set_code(source_shared->code());
   if (source_shared->HasBytecodeArray()) {
+    if (target_shared->function_data() == Smi::FromEnum(Builtins::kIllegal)) {
+      target_shared->set_function_data(Smi::FromEnum(Builtins::kCompileLazy));
+    }
     target_shared->set_bytecode_array(source_shared->bytecode_array());
   }
   target_shared->set_scope_info(source_shared->scope_info());
@@ -141,7 +143,6 @@ RUNTIME_FUNCTION(Runtime_SetCode) {
 
   // Set the code of the target function.
   target->set_code(source_shared->code());
-
   Handle<Context> context(source->context());
   target->set_context(*context);
 

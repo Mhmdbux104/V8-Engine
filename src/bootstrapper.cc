@@ -623,6 +623,8 @@ Handle<JSFunction> Genesis::CreateEmptyFunction(Isolate* isolate) {
   empty_function->shared()->set_start_position(0);
   empty_function->shared()->set_end_position(source->length());
   empty_function->shared()->set_function_literal_id(1);
+  empty_function->shared()->set_function_data(
+      Smi::FromEnum(Builtins::kEmptyFunction));
   empty_function->shared()->DontAdaptArguments();
   SharedFunctionInfo::SetScript(handle(empty_function->shared()), script);
 
