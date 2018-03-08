@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd64aa4f_a2a9c24f",
+        "filename": "tools/clusterfuzz/v8_foozzie_harness_adjust.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-08T08:14:54Z",
+      "side": 0,
+      "message": "Those were wrongly copied and don\u0027t work because of the surrounding function scope.",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "f48ab38a344d57158c1ab7fb03e7f9cf481ef552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b84678d_7fce77b8",
+        "filename": "tools/clusterfuzz/v8_foozzie_harness_adjust.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-08T08:14:54Z",
+      "side": 0,
+      "message": "fail was never in the global object and hence can\u0027t be mocked out",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "f48ab38a344d57158c1ab7fb03e7f9cf481ef552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
