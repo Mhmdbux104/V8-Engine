@@ -2679,7 +2679,8 @@ AllocationResult Heap::AllocateTransitionArray(int capacity) {
   DCHECK_LT(0, capacity);
   HeapObject* raw_array = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(capacity, TENURED);
+    AllocationResult allocation = AllocateRawArray(
+        capacity, TENURED, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&raw_array)) return allocation;
   }
   raw_array->set_map_after_allocation(transition_array_map(),
@@ -3761,6 +3762,19 @@ AllocationResult Heap::AllocateEmptyFixedArray() {
   return result;
 }
 
+AllocationResult Heap::AllocateEmptyWeakFixedArray() {
+  int size = WeakFixedArray::SizeFor(0);
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    if (!allocation.To(&result)) return allocation;
+  }
+  result->set_map_after_allocation(weak_in_place_fixed_array_map(),
+                                   SKIP_WRITE_BARRIER);
+  WeakFixedArray::cast(result)->SetLength(0);
+  return result;
+}
+
 AllocationResult Heap::AllocateEmptyScopeInfo() {
   int size = FixedArray::SizeFor(0);
   HeapObject* result = nullptr;
@@ -3796,7 +3810,8 @@ AllocationResult Heap::CopyAndTenureFixedCOWArray(FixedArray* src) {
   int len = src->length();
   HeapObject* obj = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(len, TENURED);
+    AllocationResult allocation = AllocateRawArray(
+        len, TENURED, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&obj)) return allocation;
   }
   obj->set_map_after_allocation(fixed_array_map(), SKIP_WRITE_BARRIER);
@@ -3843,7 +3858,8 @@ AllocationResult Heap::CopyArrayAndGrow(T* src, int grow_by,
   DCHECK(new_len >= old_len);
   HeapObject* obj = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(new_len, pretenure);
+    AllocationResult allocation = AllocateRawArray(
+        new_len, pretenure, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&obj)) return allocation;
   }
 
@@ -3873,7 +3889,8 @@ AllocationResult Heap::CopyFixedArrayUpTo(FixedArray* src, int new_len,
 
   HeapObject* obj = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(new_len, pretenure);
+    AllocationResult allocation = AllocateRawArray(
+        new_len, pretenure, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&obj)) return allocation;
   }
   obj->set_map_after_allocation(fixed_array_map(), SKIP_WRITE_BARRIER);
@@ -3893,7 +3910,8 @@ AllocationResult Heap::CopyArrayWithMap(T* src, Map* map) {
   int len = src->length();
   HeapObject* obj = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(len, NOT_TENURED);
+    AllocationResult allocation = AllocateRawArray(
+        len, NOT_TENURED, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&obj)) return allocation;
   }
   obj->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
@@ -3973,12 +3991,13 @@ AllocationResult Heap::CopyFeedbackVector(FeedbackVector* src) {
   return result;
 }
 
-AllocationResult Heap::AllocateRawFixedArray(int length,
-                                             PretenureFlag pretenure) {
-  if (length < 0 || length > FixedArray::kMaxLength) {
+AllocationResult Heap::AllocateRawArray(int length, PretenureFlag pretenure,
+                                        int max_length,
+                                        SizeFunction size_function) {
+  if (length < 0 || length > max_length) {
     v8::internal::Heap::FatalProcessOutOfMemory("invalid array length", true);
   }
-  int size = FixedArray::SizeFor(length);
+  int size = size_function(length);
   AllocationSpace space = SelectSpace(pretenure);
 
   AllocationResult result = AllocateRaw(size, space);
@@ -4000,7 +4019,8 @@ AllocationResult Heap::AllocateFixedArrayWithFiller(
   DCHECK(!InNewSpace(filler));
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(length, pretenure);
+    AllocationResult allocation = AllocateRawArray(
+        length, pretenure, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&result)) return allocation;
   }
   DCHECK(RootIsImmortalImmovable(map_root_index));
@@ -4008,6 +4028,28 @@ AllocationResult Heap::AllocateFixedArrayWithFiller(
   result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
   FixedArray* array = FixedArray::cast(result);
   array->set_length(length);
+  MemsetPointer(array->data_start(), filler, length);
+  return array;
+}
+
+AllocationResult Heap::AllocateWeakFixedArrayWithFiller(
+    RootListIndex map_root_index, int length, PretenureFlag pretenure,
+    MaybeObject* filler) {
+  // Zero-length case must be handled outside, where the knowledge about
+  // the map is.
+  DCHECK_LT(0, length);
+  DCHECK(!InNewSpace(filler));
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRawArray(
+        length, pretenure, WeakFixedArray::kMaxLength, WeakFixedArray::SizeFor);
+    if (!allocation.To(&result)) return allocation;
+  }
+  DCHECK(RootIsImmortalImmovable(map_root_index));
+  Map* map = Map::cast(root(map_root_index));
+  result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
+  WeakFixedArray* array = WeakFixedArray::cast(result);
+  array->SetLength(length);
   MemsetPointer(array->data_start(), filler, length);
   return array;
 }
@@ -4021,7 +4063,8 @@ AllocationResult Heap::AllocatePropertyArray(int length,
   DCHECK(!InNewSpace(undefined_value()));
   HeapObject* result = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(length, pretenure);
+    AllocationResult allocation = AllocateRawArray(
+        length, pretenure, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&result)) return allocation;
   }
 
@@ -4038,7 +4081,8 @@ AllocationResult Heap::AllocateUninitializedFixedArray(
 
   HeapObject* obj = nullptr;
   {
-    AllocationResult allocation = AllocateRawFixedArray(length, pretenure);
+    AllocationResult allocation = AllocateRawArray(
+        length, pretenure, FixedArray::kMaxLength, FixedArray::SizeFor);
     if (!allocation.To(&obj)) return allocation;
   }
 
