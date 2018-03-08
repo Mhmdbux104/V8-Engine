@@ -483,13 +483,15 @@ Node* PromiseBuiltinsAssembler::TriggerPromiseReactions(
   return UndefinedConstant();
 }
 
-template <typename... TArgs>
 Node* PromiseBuiltinsAssembler::InvokeThen(Node* native_context, Node* receiver,
-                                           TArgs... args) {
+                                           Node* on_fulfilled,
+                                           Node* on_rejected,
+                                           Label* if_exception,
+                                           Variable* var_exception) {
   CSA_ASSERT(this, IsNativeContext(native_context));
 
-  VARIABLE(var_result, MachineRepresentation::kTagged);
-  Label if_fast(this), if_slow(this, Label::kDeferred), done(this, &var_result);
+  VARIABLE(var_then, MachineRepresentation::kTagged);
+  Label if_fast(this), if_slow(this, Label::kDeferred), done(this, &var_then);
   GotoIf(TaggedIsSmi(receiver), &if_slow);
   Node* const receiver_map = LoadMap(receiver);
   // We can skip the "then" lookup on {receiver} if it's [[Prototype]]
@@ -503,11 +505,7 @@ Node* PromiseBuiltinsAssembler::InvokeThen(Node* native_context, Node* receiver,
   {
     Node* const then =
         LoadContextElement(native_context, Context::PROMISE_THEN_INDEX);
-    Node* const result =
-        CallJS(CodeFactory::CallFunction(
-                   isolate(), ConvertReceiverMode::kNotNullOrUndefined),
-               native_context, then, receiver, args...);
-    var_result.Bind(result);
+    var_then.Bind(then);
     Goto(&done);
   }
 
@@ -515,15 +513,24 @@ Node* PromiseBuiltinsAssembler::InvokeThen(Node* native_context, Node* receiver,
   {
     Node* const then = GetProperty(native_context, receiver,
                                    isolate()->factory()->then_string());
-    Node* const result = CallJS(
-        CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
-        native_context, then, receiver, args...);
-    var_result.Bind(result);
+    var_then.Bind(then);
     Goto(&done);
   }
 
   BIND(&done);
-  return var_result.value();
+  Node* const then = var_then.value();
+  Node* const result =
+      on_rejected == nullptr
+          ? CallJS(CodeFactory::Call(isolate(),
+                                     ConvertReceiverMode::kNotNullOrUndefined),
+                   native_context, then, receiver, on_fulfilled)
+          : CallJS(CodeFactory::Call(isolate(),
+                                     ConvertReceiverMode::kNotNullOrUndefined),
+                   native_context, then, receiver, on_fulfilled, on_rejected);
+  if (if_exception != nullptr) {
+    GotoIfException(result, if_exception, var_exception);
+  }
+  return result;
 }
 
 Node* PromiseBuiltinsAssembler::InvokeResolve(Node* native_context,
@@ -1816,15 +1823,10 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
 
     // Perform ? Invoke(nextPromise, "then", « resolveElement,
     //                  resultCapability.[[Reject]] »).
-    Node* const then =
-        GetProperty(context, next_promise, factory()->then_string());
-    GotoIfException(then, &close_iterator, var_exception);
-
-    Node* const then_call = CallJS(
-        CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
-        context, then, next_promise, resolve,
-        LoadObjectField(capability, PromiseCapability::kRejectOffset));
-    GotoIfException(then_call, &close_iterator, var_exception);
+    Node* const then_call = InvokeThen(
+        native_context, next_promise, resolve,
+        LoadObjectField(capability, PromiseCapability::kRejectOffset),
+        &close_iterator, var_exception);
 
     // For catch prediction, mark that rejections here are semantically
     // handled by the combined Promise.
@@ -2099,15 +2101,9 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
 
       // Perform ? Invoke(nextPromise, "then", « resolveElement,
       //                  resultCapability.[[Reject]] »).
-      Node* const then =
-          GetProperty(context, next_promise, factory()->then_string());
-      GotoIfException(then, &close_iterator, &var_exception);
-
       Node* const then_call =
-          CallJS(CodeFactory::Call(isolate(),
-                                   ConvertReceiverMode::kNotNullOrUndefined),
-                 context, then, next_promise, resolve, reject);
-      GotoIfException(then_call, &close_iterator, &var_exception);
+          InvokeThen(native_context, next_promise, resolve, reject,
+                     &close_iterator, &var_exception);
 
       // For catch prediction, mark that rejections here are semantically
       // handled by the combined Promise.
