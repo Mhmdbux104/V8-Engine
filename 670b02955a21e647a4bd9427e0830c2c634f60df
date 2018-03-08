@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2420ee09_1342d308",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-08T12:16:45Z",
+      "side": 1,
+      "message": "Do you expect the feedback vector to be long living object?",
+      "range": {
+        "startLine": 4087,
+        "startChar": 38,
+        "endLine": 4087,
+        "endChar": 45
+      },
+      "revId": "670b02955a21e647a4bd9427e0830c2c634f60df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ff03b3_68bb48eb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-08T12:16:45Z",
+      "side": 1,
+      "message": "Since result is HeapObject* I am not sure how this expression is interpreted (it should operate on sizeof(HeapObject) granularity).\n\nThe safe way is \ndata_start \u003d result-\u003eaddress() + FeedbackMetadata::kHeaderSize.\nThe address() is untagged Address, which is byte pointer.",
+      "range": {
+        "startLine": 4097,
+        "startChar": 21,
+        "endLine": 4097,
+        "endChar": 76
+      },
+      "revId": "670b02955a21e647a4bd9427e0830c2c634f60df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
