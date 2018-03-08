@@ -1449,6 +1449,10 @@ enum IsolateAddressId {
       kIsolateAddressCount
 };
 
+// This should go into some common compiler header, but we do not have such a
+// thing at the moment.
+enum class LoadPoisoning { kDoPoison, kDontPoison };
+
 }  // namespace internal
 }  // namespace v8
 
