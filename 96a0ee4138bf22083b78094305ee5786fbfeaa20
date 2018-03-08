@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81358a74_daa837ca",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5393,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-08T13:59:42Z",
+      "side": 1,
+      "message": "There is a faster way to do this (li uses two instructions)\nnor(kSpeculationPoisonRegister, zero_reg, zero_reg)",
+      "revId": "96a0ee4138bf22083b78094305ee5786fbfeaa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
