@@ -29,16 +29,16 @@
   assertEquals(84, f());
 })();
 
-(function testCaptureOuter() {
+(function testCaptureInner() {
   let z = 44;
   let f = (x = eval("var z = 42; z"), y = do { () => z }) => x + y();
-  assertEquals(86, f())
+  assertEquals(84, f())
 })();
 
-(function testCaptureOuterScoped() {
+(function testCaptureInnerScoped() {
   let z = 44;
   let f = (x = eval("var z = 42; z"), y = do { let q; () => z }) => x + y();
-  assertEquals(86, f())
+  assertEquals(84, f())
 })();
 
 (function testWith() {
@@ -78,7 +78,7 @@
              finally { q = () => z }
              q;
            }) => x + y();
-  assertEquals(86, f())
+  assertEquals(84, f())
 })();
 
 (function testFinallyThrow() {
@@ -91,5 +91,5 @@
              finally { q = () => z }
              q;
            }) => x + y();
-  assertEquals(86, f())
+  assertEquals(84, f())
 })();
