@@ -16,6 +16,24 @@
       "revId": "96a0ee4138bf22083b78094305ee5786fbfeaa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79be143b_1dbdf192",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5393,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-08T14:31:53Z",
+      "side": 1,
+      "message": "my mistake, li macro handles this quite well.",
+      "parentUuid": "81358a74_daa837ca",
+      "revId": "96a0ee4138bf22083b78094305ee5786fbfeaa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
