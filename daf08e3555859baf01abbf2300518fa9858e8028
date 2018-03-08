@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a37b411a_33018ca4",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-08T12:01:58Z",
+      "side": 1,
+      "message": "And more background: I moved this to Factory since I\u0027m a bit worried about copying over code flags (e.g. has_tagged_params, handler_table_offset) will become stale if flags are added/changed on Code. Debugging an incorrectly set Code flag can be pretty painful.\n\nMy hope was that initialization logic here in Factory is more discoverable and thus less prone to that.",
+      "parentUuid": "185a219d_7a3489bd",
+      "range": {
+        "startLine": 1854,
+        "startChar": 2,
+        "endLine": 1854,
+        "endChar": 16
+      },
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1db57d3e_ddc67089",
         "filename": "src/objects.cc",
         "patchSetId": 3
