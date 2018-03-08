@@ -502,6 +502,7 @@ DEFINE_BOOL(turbo_disable_switch_jump_table, false,
             "do not emit jump-tables in Turbofan")
 DEFINE_IMPLICATION(untrusted_code_mitigations, turbo_disable_switch_jump_table)
 DEFINE_BOOL(branch_load_poisoning, false, "Mask loads with branch conditions.")
+DEFINE_IMPLICATION(untrusted_code_mitigations, branch_load_poisoning)
 
 // Flags to help platform porters
 DEFINE_BOOL(minimal, false,
