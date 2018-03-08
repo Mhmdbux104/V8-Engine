@@ -938,6 +938,37 @@ TEST(CustomSnapshotDataBlobOnOrOffHeapTypedArray) {
   delete[] blob.data;  // We can dispose of the snapshot blob now.
 }
 
+TEST(CustomSnapshotDataBlobBigInt) {
+  DisableAlwaysOpt();
+  i::FLAG_harmony_bigint = true;
+  const char* source =
+      "var a = 42n;"
+      "var b = Object(BigInt(23));"
+      "var c = new BigInt64Array(2);"
+      "c[0] = -43n;"
+      "var d = new BigUint64Array(c.buffer);"
+      "d[1] = 44n;";
+  v8::StartupData blob = v8::V8::CreateSnapshotDataBlob(source);
+  v8::Isolate::CreateParams params;
+  params.snapshot_blob = &blob;
+  params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = TestIsolate::New(params);
+  {
+    v8::Isolate::Scope i_scope(isolate);
+    v8::HandleScope h_scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(isolate);
+    v8::Context::Scope c_scope(context);
+    const char* expect =
+        "a === 42n &&"
+        "typeof b === 'object' && o.constructor === BigInt && b == 23n &&"
+        "c[0] === -32n && c[1] === 44n &&"
+        "c.buffer === d.buffer";
+    CHECK(CompileRun(expect)->BooleanValue(context).ToChecked());
+  }
+  isolate->Dispose();
+  delete[] blob.data;
+}
+
 TEST(CustomSnapshotDataBlob2) {
   DisableAlwaysOpt();
   const char* source2 =
