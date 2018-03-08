@@ -249,6 +249,7 @@
   V(not_mapped_symbol)                 \
   V(premonomorphic_symbol)             \
   V(promise_async_stack_id_symbol)     \
+  V(safe_object_symbol)                \
   V(promise_debug_marker_symbol)       \
   V(promise_forwarding_handler_symbol) \
   V(promise_handled_by_symbol)         \

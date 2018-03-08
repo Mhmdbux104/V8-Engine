@@ -2774,18 +2774,28 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   {
     VARIABLE(var_handler, MachineRepresentation::kTagged);
 
-    Label if_handler(this, &var_handler),
+    Label if_handler(this, &var_handler), after_debug_check(this),
         try_polymorphic(this, Label::kDeferred),
         try_megamorphic(this, Label::kDeferred),
         try_polymorphic_name(this, Label::kDeferred);
 
-    Node* receiver_map = LoadReceiverMap(p->receiver);
-    GotoIf(IsDeprecatedMap(receiver_map), &miss);
+    Node* receiver_map;
+    Node* feedback;
 
-    // Check monomorphic case.
-    Node* feedback =
-        TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
-                           &var_handler, &try_polymorphic);
+    GotoIfNot(IsSideEffectCheckActive(), &after_debug_check);
+    CallRuntime(Runtime::kDebugOnStore, p->context, p->receiver);
+    Goto(&after_debug_check);
+
+    BIND(&after_debug_check);
+    {
+      receiver_map = LoadReceiverMap(p->receiver);
+      GotoIf(IsDeprecatedMap(receiver_map), &miss);
+
+      // Check monomorphic case.
+      feedback =
+          TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
+                             &var_handler, &try_polymorphic);
+    }
     BIND(&if_handler);
     {
       Comment("KeyedStoreIC_if_handler");

@@ -338,6 +338,8 @@ class Debug {
 
   bool PerformSideEffectCheck(Handle<JSFunction> function);
   bool PerformSideEffectCheckForCallback(Object* callback_info);
+  bool PerformSideEffectCheckForStore(Handle<JSReceiver> receiver);
+  void AddObject(Handle<JSReceiver> object);
 
   // Flags and states.
   DebugScope* debugger_entry() {
@@ -378,6 +380,10 @@ class Debug {
   }
 
   Address hook_on_function_call_address() {
+    return reinterpret_cast<Address>(&hook_on_function_call_);
+  }
+
+  Address debug_is_side_effect_check_active_address() {
     return reinterpret_cast<Address>(&hook_on_function_call_);
   }
 

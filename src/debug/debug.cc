@@ -2204,6 +2204,29 @@ bool Debug::PerformSideEffectCheckForCallback(Object* callback_info) {
   return false;
 }
 
+bool Debug::PerformSideEffectCheckForStore(Handle<JSReceiver> receiver) {
+  DCHECK(isolate_->needs_side_effect_check());
+
+  Handle<Symbol> safe_object_symbol = isolate_->factory()->safe_object_symbol();
+  Handle<Object> id = JSObject::GetDataProperty(receiver, safe_object_symbol);
+  if (id->IsSmi()) return true;
+
+  receiver->Print();
+
+  side_effect_check_failed_ = true;
+  // Throw an uncatchable termination exception.
+  isolate_->TerminateExecution();
+  return false;
+}
+
+void Debug::AddObject(Handle<JSReceiver> receiver) {
+  Handle<Symbol> safe_object_symbol = isolate_->factory()->safe_object_symbol();
+  JSObject::SetProperty(receiver, safe_object_symbol,
+                        handle(Smi::FromInt(1), isolate_),
+                        LanguageMode::kStrict)
+      .Assert();
+}
+
 void LegacyDebugDelegate::PromiseEventOccurred(
     v8::debug::PromiseDebugActionType type, int id, bool is_blackboxed) {
   DebugScope debug_scope(isolate_->debug());

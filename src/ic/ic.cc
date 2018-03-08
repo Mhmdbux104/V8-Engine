@@ -1362,6 +1362,9 @@ MaybeHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
 MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
                                    Handle<Object> value,
                                    JSReceiver::StoreFromKeyed store_mode) {
+  if (isolate()->needs_side_effect_check()) {
+    fprintf(stderr, "needs check!");
+  }
   // TODO(verwaest): Let SetProperty do the migration, since storing a property
   // might deprecate the current map again, if value does not fit.
   if (MigrateDeprecated(object)) {

@@ -995,6 +995,8 @@ class ExternalReference BASE_EMBEDDED {
   static ExternalReference cpu_features();
 
   static ExternalReference debug_is_active_address(Isolate* isolate);
+  static ExternalReference debug_is_side_effect_check_active_address(
+      Isolate* isolate);
   static ExternalReference debug_hook_on_function_call_address(
       Isolate* isolate);
 

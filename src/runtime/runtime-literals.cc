@@ -8,6 +8,7 @@
 #include "src/arguments.h"
 #include "src/ast/ast.h"
 #include "src/ast/compile-time-value.h"
+#include "src/debug/debug.h"
 #include "src/isolate-inl.h"
 #include "src/runtime/runtime.h"
 
@@ -512,6 +513,11 @@ MaybeHandle<JSObject> CreateLiteral(Isolate* isolate,
   MaybeHandle<JSObject> copy =
       DeepCopy(boilerplate, &usage_context, copy_hints);
   usage_context.ExitScope(site, boilerplate);
+
+  Handle<JSObject> obj;
+  if (copy.ToHandle(&obj)) {
+    if (isolate->needs_side_effect_check()) isolate->debug()->AddObject(obj);
+  }
   return copy;
 }
 }  // namespace

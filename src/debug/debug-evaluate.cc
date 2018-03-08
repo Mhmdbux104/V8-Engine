@@ -520,6 +520,9 @@ bool BytecodeHasNoSideEffect(interpreter::Bytecode bytecode) {
     case Bytecode::kStackCheck:
     case Bytecode::kReturn:
     case Bytecode::kSetPendingMessage:
+    case Bytecode::kStaKeyedProperty:
+    case Bytecode::kStaNamedProperty:
+    case Bytecode::kToNumeric:
       return true;
     default:
       if (FLAG_trace_side_effect_free_debug_evaluate) {

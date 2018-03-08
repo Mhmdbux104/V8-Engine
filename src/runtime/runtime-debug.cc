@@ -1649,6 +1649,18 @@ RUNTIME_FUNCTION(Runtime_DebugOnFunctionCall) {
   return isolate->heap()->undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_DebugOnStore) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+  if (isolate->needs_side_effect_check()) {
+    if (!isolate->debug()->PerformSideEffectCheckForStore(receiver)) {
+      return isolate->heap()->exception();
+    }
+  }
+  return isolate->heap()->undefined_value();
+}
+
 // Set one shot breakpoints for the suspended generator object.
 RUNTIME_FUNCTION(Runtime_DebugPrepareStepInSuspendedGenerator) {
   HandleScope scope(isolate);

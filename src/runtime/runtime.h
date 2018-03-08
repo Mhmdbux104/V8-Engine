@@ -168,6 +168,7 @@ namespace internal {
   F(ScriptPositionInfo, 3, 1)                   \
   F(ScriptPositionInfo2, 3, 1)                  \
   F(DebugOnFunctionCall, 1, 1)                  \
+  F(DebugOnStore, 1, 1)                         \
   F(DebugPrepareStepInSuspendedGenerator, 0, 1) \
   F(DebugPushPromise, 1, 1)                     \
   F(DebugPopPromise, 0, 1)                      \

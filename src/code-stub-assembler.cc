@@ -10760,6 +10760,15 @@ Node* CodeStubAssembler::IsDebugActive() {
   return Word32NotEqual(is_debug_active, Int32Constant(0));
 }
 
+Node* CodeStubAssembler::IsSideEffectCheckActive() {
+  Node* is_side_effect_check_active =
+      Load(MachineType::Uint8(),
+           ExternalConstant(
+               ExternalReference::debug_is_side_effect_check_active_address(
+                   isolate())));
+  return Word32NotEqual(is_side_effect_check_active, Int32Constant(0));
+}
+
 Node* CodeStubAssembler::IsPromiseHookEnabledOrDebugIsActive() {
   Node* const promise_hook_or_debug_is_active =
       Load(MachineType::Uint8(),

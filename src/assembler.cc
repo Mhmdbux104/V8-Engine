@@ -1531,6 +1531,12 @@ ExternalReference ExternalReference::debug_hook_on_function_call_address(
   return ExternalReference(isolate->debug()->hook_on_function_call_address());
 }
 
+ExternalReference ExternalReference::debug_is_side_effect_check_active_address(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->debug()->debug_is_side_effect_check_active_address());
+}
+
 ExternalReference ExternalReference::runtime_function_table_address(
     Isolate* isolate) {
   return ExternalReference(

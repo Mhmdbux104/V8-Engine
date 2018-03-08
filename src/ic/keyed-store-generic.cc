@@ -978,20 +978,30 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
   VARIABLE(var_index, MachineType::PointerRepresentation());
   VARIABLE(var_unique, MachineRepresentation::kTagged);
   var_unique.Bind(name);  // Dummy initialization.
-  Label if_index(this), if_unique_name(this), not_internalized(this),
-      slow(this);
+  Label after_debug_check(this), if_index(this), if_unique_name(this),
+      not_internalized(this), slow(this);
 
-  GotoIf(TaggedIsSmi(receiver), &slow);
-  Node* receiver_map = LoadMap(receiver);
-  Node* instance_type = LoadMapInstanceType(receiver_map);
-  // Receivers requiring non-standard element accesses (interceptors, access
-  // checks, strings and string wrappers, proxies) are handled in the runtime.
-  GotoIf(Int32LessThanOrEqual(instance_type,
-                              Int32Constant(LAST_CUSTOM_ELEMENTS_RECEIVER)),
-         &slow);
+  GotoIfNot(IsSideEffectCheckActive(), &after_debug_check);
+  CallRuntime(Runtime::kDebugOnStore, context, receiver);
+  Goto(&after_debug_check);
 
-  TryToName(name, &if_index, &var_index, &if_unique_name, &var_unique, &slow,
-            &not_internalized);
+  Node* receiver_map;
+  Node* instance_type;
+
+  BIND(&after_debug_check);
+  {
+    GotoIf(TaggedIsSmi(receiver), &slow);
+    receiver_map = LoadMap(receiver);
+    instance_type = LoadMapInstanceType(receiver_map);
+    // Receivers requiring non-standard element accesses (interceptors, access
+    // checks, strings and string wrappers, proxies) are handled in the runtime.
+    GotoIf(Int32LessThanOrEqual(instance_type,
+                                Int32Constant(LAST_CUSTOM_ELEMENTS_RECEIVER)),
+           &slow);
+
+    TryToName(name, &if_index, &var_index, &if_unique_name, &var_unique, &slow,
+              &not_internalized);
+  }
 
   BIND(&if_index);
   {
