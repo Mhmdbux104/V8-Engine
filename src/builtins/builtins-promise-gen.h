@@ -152,8 +152,9 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
 
   Node* InvokeResolve(Node* native_context, Node* constructor, Node* value,
                       Label* if_exception, Variable* var_exception);
-  template <typename... TArgs>
-  Node* InvokeThen(Node* native_context, Node* receiver, TArgs... args);
+  Node* InvokeThen(Node* native_context, Node* receiver, Node* on_fulfilled,
+                   Node* on_rejected = nullptr, Label* if_exception = nullptr,
+                   Variable* var_exception = nullptr);
 
   void BranchIfAccessCheckFailed(Node* context, Node* native_context,
                                  Node* promise_constructor, Node* executor,
