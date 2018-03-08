@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31106c44_8a4fdf53",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-08T15:26:04Z",
+      "side": 1,
+      "message": "Given that the body visitors do not look into this field it can be stored as a raw value.",
+      "revId": "d730ae185cc65da426e932f25e5fb5b6a1de5fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070e1bc4_ffdf8a0f",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-08T15:26:04Z",
+      "side": 1,
+      "message": "I\u0027d suggest to use TYPE_CHECKER macro instead. The non-macro implementations are for \"non-trivial\" cases.",
+      "revId": "d730ae185cc65da426e932f25e5fb5b6a1de5fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

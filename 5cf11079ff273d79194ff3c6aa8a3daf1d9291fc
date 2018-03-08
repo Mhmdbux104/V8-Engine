@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85bf3db3_41c6a1ad",
+        "filename": "src/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-08T15:26:04Z",
+      "side": 1,
+      "message": "To make it explicit that we don\u0027t allocate here, this can be just\n  isolate()-\u003eheap()-\u003eempty_feedback_metadata()",
+      "range": {
+        "startLine": 2581,
+        "startChar": 33,
+        "endLine": 2581,
+        "endChar": 51
+      },
+      "revId": "5cf11079ff273d79194ff3c6aa8a3daf1d9291fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5374ccf5_c6c4bda8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-08T15:26:04Z",
+      "side": 1,
+      "message": "Please check that the load instruction below is generated using proper addressing mode on x64/ia32 or just use this helper here:\n  offset \u003d ElementOffsetFromIndex(ChangeInt32ToIntPtr(word_index), UINT32_ELEMENTS, \n                                  INTPTR_PARAMETERS, first_item);",
+      "revId": "5cf11079ff273d79194ff3c6aa8a3daf1d9291fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
