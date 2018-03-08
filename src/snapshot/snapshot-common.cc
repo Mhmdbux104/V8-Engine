@@ -125,6 +125,10 @@ Code* Snapshot::DeserializeBuiltin(Isolate* isolate, int builtin_id) {
 void Snapshot::EnsureAllBuiltinsAreDeserialized(Isolate* isolate) {
   if (!FLAG_lazy_deserialization) return;
 
+  if (FLAG_trace_lazy_deserialization) {
+    PrintF("Lazy-deserializing all builtins\n");
+  }
+
   Builtins* builtins = isolate->builtins();
   for (int i = 0; i < Builtins::builtin_count; i++) {
     if (!Builtins::IsLazy(i)) continue;

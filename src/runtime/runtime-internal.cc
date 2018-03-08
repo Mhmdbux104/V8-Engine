@@ -458,7 +458,7 @@ RUNTIME_FUNCTION(Runtime_DeserializeLazy) {
   DCHECK(FLAG_lazy_deserialization);
 
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
-  int builtin_id = shared->lazy_deserialization_builtin_id();
+  int builtin_id = shared->builtin_id();
 
   // At this point, the builtins table should definitely have DeserializeLazy
   // set at the position of the target builtin. Also, we should never lazily
@@ -476,7 +476,6 @@ RUNTIME_FUNCTION(Runtime_DeserializeLazy) {
   Code* code = Snapshot::DeserializeBuiltin(isolate, builtin_id);
   DCHECK_EQ(builtin_id, code->builtin_index());
   DCHECK_EQ(code, isolate->builtins()->builtin(builtin_id));
-  shared->set_code(code);
   function->set_code(code);
 
   return code;
