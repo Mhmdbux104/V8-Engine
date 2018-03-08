@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebe43c00_fa98db14",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-08T14:24:23Z",
+      "side": 1,
+      "message": "Now that these two methods became more similar again, we might want to merge them (in a separate CL, if you agree).",
+      "revId": "3a6e02fc0224adc0d8f936a289864c760b4d70bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
