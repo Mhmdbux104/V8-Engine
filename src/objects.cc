@@ -13683,11 +13683,17 @@ void JSFunction::CalculateInstanceSizeHelper(InstanceType instance_type,
                                              int requested_in_object_properties,
                                              int* instance_size,
                                              int* in_object_properties) {
+  DCHECK_LE(static_cast<unsigned>(requested_embedder_fields),
+            JSObject::kMaxEmbedderFields);
+  // TODO(cbruni): make this condition hold, despite the defensive code below.
+  // DCHECK_LE(static_cast<unsigned>(requested_in_object_properties),
+  //          JSObject::kMaxInObjectProperties);
   int header_size = JSObject::GetHeaderSize(instance_type, has_prototype_slot);
   int max_nof_fields =
       (JSObject::kMaxInstanceSize - header_size) >> kPointerSizeLog2;
   CHECK_LE(max_nof_fields, JSObject::kMaxInObjectProperties);
-  *in_object_properties = Min(requested_in_object_properties, max_nof_fields);
+  *in_object_properties = Min(requested_in_object_properties,
+                              max_nof_fields - requested_embedder_fields);
   CHECK_LE(requested_embedder_fields, max_nof_fields - *in_object_properties);
   *instance_size =
       header_size +
@@ -13704,6 +13710,8 @@ bool JSFunction::CalculateInstanceSizeForDerivedClass(
     int* in_object_properties) {
   Isolate* isolate = function->GetIsolate();
   int expected_nof_properties = 0;
+  int max_nof_fields =
+      JSObject::kMaxInObjectProperties - requested_embedder_fields;
   for (PrototypeIterator iter(isolate, function, kStartAtReceiver);
        !iter.IsAtEnd(); iter.Advance()) {
     Handle<JSReceiver> current =
@@ -13718,10 +13726,10 @@ bool JSFunction::CalculateInstanceSizeForDerivedClass(
       DCHECK(shared->is_compiled());
       int count = shared->expected_nof_properties();
       // Check that the estimate is sane.
-      if (expected_nof_properties <= JSObject::kMaxInObjectProperties - count) {
+      if (expected_nof_properties <= max_nof_fields - count) {
         expected_nof_properties += count;
       } else {
-        expected_nof_properties = JSObject::kMaxInObjectProperties;
+        expected_nof_properties = max_nof_fields;
       }
     } else if (!shared->is_compiled()) {
       // In case there was a compilation error for the constructor we will
