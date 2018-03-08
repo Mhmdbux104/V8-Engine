@@ -1242,6 +1242,11 @@ class Isolate {
   }
 
 #ifdef V8_EMBEDDED_BUILTINS
+  // Called only prior to serialization.
+  // This function copies off-heap-safe builtins off the heap, creates off-heap
+  // trampolines, and sets up this isolate's embedded blob.
+  void PrepareEmbeddedBlobForSerialization();
+
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder() const {
     return builtins_constants_table_builder_;
   }
@@ -1618,9 +1623,17 @@ class Isolate {
   std::vector<Object*> partial_snapshot_cache_;
 
 #ifdef V8_EMBEDDED_BUILTINS
+  // Called immediately prior to serialization. Creates off-heap trampolines
+  // to all off-heap-safe builtins, and replaces their entries within the
+  // builtins table.
+  static void CreateOffHeapTrampolines(Isolate* isolate);
+
   // Used during builtins compilation to build the builtins constants table,
   // which is stored on the root list prior to serialization.
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
+
+  const uint8_t* embedded_blob_ = nullptr;
+  uint32_t embedded_blob_size_ = 0;
 #endif
 
   v8::ArrayBuffer::Allocator* array_buffer_allocator_;

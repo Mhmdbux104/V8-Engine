@@ -56,6 +56,7 @@
 #include "src/execution.h"
 #include "src/ic/ic.h"
 #include "src/ic/stub-cache.h"
+#include "src/instruction-stream.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter.h"
 #include "src/isolate.h"
@@ -625,6 +626,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "internal reference";
     case INTERNAL_REFERENCE_ENCODED:
       return "encoded internal reference";
+    case OFF_HEAP_TARGET:
+      return "off heap target";
     case DEOPT_SCRIPT_OFFSET:
       return "deopt script offset";
     case DEOPT_INLINING_ID:
@@ -726,6 +729,12 @@ void RelocInfo::Verify(Isolate* isolate) {
       Code* code = Code::cast(isolate->FindCodeObject(pc));
       CHECK(target >= code->instruction_start());
       CHECK(target <= code->instruction_end());
+      break;
+    }
+    case OFF_HEAP_TARGET: {
+      Address addr = target_instruction_stream();
+      CHECK_NOT_NULL(addr);
+      CHECK_NOT_NULL(InstructionStream::TryLookupCode(isolate, addr));
       break;
     }
     case RUNTIME_ENTRY:
