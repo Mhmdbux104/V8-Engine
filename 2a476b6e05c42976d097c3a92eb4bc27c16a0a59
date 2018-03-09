@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51b0cdf3_dc423e55",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-09T09:00:30Z",
+      "side": 1,
+      "message": "I wonder whether it makes sense to consider lazily deserialized builtins as not compiled as well. Not as part of this CL of course.",
+      "range": {
+        "startLine": 262,
+        "startChar": 56,
+        "endLine": 262,
+        "endChar": 68
+      },
+      "revId": "2a476b6e05c42976d097c3a92eb4bc27c16a0a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
