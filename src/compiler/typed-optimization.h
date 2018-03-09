@@ -57,6 +57,10 @@ class V8_EXPORT_PRIVATE TypedOptimization final
   Reduction ReduceTypeOf(Node* node);
   Reduction ReduceToBoolean(Node* node);
 
+  Reduction ReduceStringEqual(Node* node);
+  Reduction TryReduceStringEqualOfCharAtAndConstant(Node* equal, Node* char_at,
+                                                    Node* constant);
+
   CompilationDependencies* dependencies() const { return dependencies_; }
   Factory* factory() const;
   Graph* graph() const;

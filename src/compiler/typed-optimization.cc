@@ -6,6 +6,7 @@
 
 #include "src/compilation-dependencies.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
@@ -115,6 +116,8 @@ Reduction TypedOptimization::Reduce(Node* node) {
       return ReduceToBoolean(node);
     case IrOpcode::kSpeculativeToNumber:
       return ReduceSpeculativeToNumber(node);
+    case IrOpcode::kStringEqual:
+      return ReduceStringEqual(node);
     default:
       break;
   }
@@ -525,6 +528,48 @@ Reduction TypedOptimization::ReduceToBoolean(Node* node) {
     node->TrimInputCount(1);
     NodeProperties::ChangeOp(node, simplified()->BooleanNot());
     return Changed(node);
+  }
+  return NoChange();
+}
+
+Reduction TypedOptimization::TryReduceStringEqualOfCharAtAndConstant(
+    Node* equal, Node* char_at, Node* constant) {
+  HeapObjectMatcher m(constant);
+  if (!m.HasValue() || !m.Value()->IsString()) return NoChange();
+  Handle<String> string = Handle<String>::cast(m.Value());
+  if (string->length() != 1) {
+    // StringEqual can never be true, and we are the only user of
+    // StringCharAt, so remove it from the graph. Out-of-bounds
+    // accesses will be handled by the deopt through CheckBounds.
+    ReplaceWithValue(char_at, jsgraph()->EmptyStringConstant());
+    return Replace(jsgraph()->BooleanConstant(false));
+  }
+  NodeProperties::ChangeOp(char_at, simplified()->StringCharCodeAt());
+  NodeProperties::SetType(char_at, type_cache_.kUint16);
+  NodeProperties::ChangeOp(equal, simplified()->NumberEqual());
+  ReplaceWithValue(constant, jsgraph()->Constant(string->Get(0)));
+  return Changed(equal);
+}
+
+Reduction TypedOptimization::ReduceStringEqual(Node* node) {
+  DCHECK_EQ(IrOpcode::kStringEqual, node->opcode());
+  Node* left = node->InputAt(0);
+  Node* right = node->InputAt(1);
+
+  if (left->opcode() == IrOpcode::kStringCharAt && left->UseCount() == 2) {
+    if (right->opcode() == IrOpcode::kStringCharAt && left->UseCount() == 2) {
+      NodeProperties::ChangeOp(left, simplified()->StringCharCodeAt());
+      NodeProperties::SetType(left, type_cache_.kUint16);
+      NodeProperties::ChangeOp(right, simplified()->StringCharCodeAt());
+      NodeProperties::SetType(right, type_cache_.kUint16);
+      NodeProperties::ChangeOp(node, simplified()->NumberEqual());
+      return Changed(node);
+    } else {
+      return TryReduceStringEqualOfCharAtAndConstant(node, left, right);
+    }
+  } else if (right->opcode() == IrOpcode::kStringCharAt &&
+             right->UseCount() == 2) {
+    return TryReduceStringEqualOfCharAtAndConstant(node, right, left);
   }
   return NoChange();
 }
