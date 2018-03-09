@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43cad4c5_cdc7ab1b",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-09T14:51:55Z",
+      "side": 1,
+      "message": "Add the same thing to Ldc1",
+      "revId": "1cfa8663cdf2baa164513761edec836c22c6b28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
