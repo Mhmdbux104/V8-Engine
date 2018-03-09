@@ -16,6 +16,24 @@
       "revId": "b044260de5ab7c957064cfd5da383f7173e459a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98e8eb2_cbab2c0b",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-09T22:17:48Z",
+      "side": 1,
+      "message": "Yes, I didn\u0027t include it, because I am not sure which dimensions to use. Updated description.",
+      "parentUuid": "48e42732_d8573f77",
+      "revId": "b044260de5ab7c957064cfd5da383f7173e459a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
