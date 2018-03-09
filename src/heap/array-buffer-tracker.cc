@@ -10,6 +10,8 @@
 #include "src/heap/array-buffer-tracker-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/spaces.h"
+#include "src/wasm/wasm-constants.h"
+#include "src/wasm/wasm-engine.h"
 
 namespace v8 {
 namespace internal {
@@ -55,9 +57,25 @@ void LocalArrayBufferTracker::Process(Callback callback) {
       void* allocation_base = old_buffer->allocation_base();
       DCHECK_NOT_NULL(allocation_base);
 
-      backing_stores_to_free->emplace_back(allocation_base,
-                                           old_buffer->allocation_length(),
-                                           old_buffer->allocation_mode());
+      // We need to capture the allocation mode and length before we release the
+      // allocation from Wasm Allocation Tracker because otherwise they will
+      // return incorrect values because the buffer will not longer be
+      // recognized as a Wasm buffer.
+      auto const allocation_length = old_buffer->allocation_length();
+      auto const allocation_mode = old_buffer->allocation_mode();
+
+      if (old_buffer->IsWasmBuffer()) {
+        DCHECK_GE(allocation_length, wasm::kWasmPageSize);
+        DCHECK_EQ(allocation_mode,
+                  ArrayBuffer::Allocator::AllocationMode::kReservation);
+        heap_->isolate()
+            ->wasm_engine()
+            ->allocation_tracker()
+            ->ReleaseAllocation(old_buffer->backing_store());
+      }
+
+      backing_stores_to_free->emplace_back(allocation_base, allocation_length,
+                                           allocation_mode);
       it = array_buffers_.erase(it);
     } else {
       UNREACHABLE();
