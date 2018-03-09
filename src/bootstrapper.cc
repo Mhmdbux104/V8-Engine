@@ -4251,6 +4251,27 @@ void Genesis::InitializeGlobal_harmony_array_prototype_values() {
                         NONE);
 }
 
+void Genesis::InitializeGlobal_harmony_array_smoosh() {
+  if (!FLAG_harmony_array_smoosh) return;
+  Handle<JSFunction> array_constructor(native_context()->array_function());
+  Handle<JSObject> array_prototype(
+      JSObject::cast(array_constructor->instance_prototype()));
+  Handle<JSFunction> smoosh_fun = SimpleInstallFunction(
+      array_prototype, "smoosh", Builtins::kArrayPrototypeFlatten, 0, false,
+      DONT_ENUM);
+  JSObject::AddProperty(
+      array_prototype,
+      factory()->InternalizeOneByteString(STATIC_CHAR_VECTOR("flatten")),
+      smoosh_fun, DONT_ENUM);
+  Handle<JSFunction> smoosh_map_fun = SimpleInstallFunction(
+      array_prototype, "smooshMap", Builtins::kArrayPrototypeFlatMap, 1, false,
+      DONT_ENUM);
+  JSObject::AddProperty(
+      array_prototype,
+      factory()->InternalizeOneByteString(STATIC_CHAR_VECTOR("flatMap")),
+      smoosh_map_fun, DONT_ENUM);
+}
+
 void Genesis::InitializeGlobal_harmony_promise_finally() {
   if (!FLAG_harmony_promise_finally) return;
 
