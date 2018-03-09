@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aebda7f4_a6ad2698",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-09T12:11:58Z",
+      "side": 1,
+      "message": "No need for const, since FunctionSig (and all Signature\u003cT\u003e instances) are immutable.",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9513a72_b286c0f2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-09T12:11:58Z",
+      "side": 1,
+      "message": "nit: mind naming the local sig_i_i? We use that convention in tests, so it makes a little clearer here what the signature describes.",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bf8a14_fe33c081",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-09T12:11:58Z",
+      "side": 1,
+      "message": "Here too, sig_i_ii.",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
