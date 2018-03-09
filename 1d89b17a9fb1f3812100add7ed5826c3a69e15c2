@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6f1623a_45dcd8a3",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-09T08:30:29Z",
+      "side": 1,
+      "message": "clang-format is off here :-)",
+      "revId": "1d89b17a9fb1f3812100add7ed5826c3a69e15c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
