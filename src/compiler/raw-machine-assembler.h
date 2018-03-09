@@ -44,7 +44,8 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
           MachineOperatorBuilder::Flag::kNoFlags,
       MachineOperatorBuilder::AlignmentRequirements alignment_requirements =
           MachineOperatorBuilder::AlignmentRequirements::
-              FullUnalignedAccessSupport());
+              FullUnalignedAccessSupport(),
+      LoadPoisoning enable_poison = LoadPoisoning::kDoPoison);
   ~RawMachineAssembler() {}
 
   Isolate* isolate() const { return isolate_; }
@@ -53,6 +54,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   MachineOperatorBuilder* machine() { return &machine_; }
   CommonOperatorBuilder* common() { return &common_; }
   CallDescriptor* call_descriptor() const { return call_descriptor_; }
+  LoadPoisoning poisoning_enabled() const { return poisoning_enabled_; }
 
   // Finalizes the schedule and exports it to be used for code generation. Note
   // that this RawMachineAssembler becomes invalid after export.
@@ -116,11 +118,18 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   }
 
   // Memory Operations.
-  Node* Load(MachineType rep, Node* base) {
-    return Load(rep, base, IntPtrConstant(0));
+  Node* Load(MachineType rep, Node* base,
+             LoadPoisoning do_poison = LoadPoisoning::kDontPoison) {
+    return Load(rep, base, IntPtrConstant(0), do_poison);
   }
-  Node* Load(MachineType rep, Node* base, Node* index) {
-    return AddNode(machine()->Load(rep), base, index);
+  Node* Load(MachineType rep, Node* base, Node* index,
+             LoadPoisoning do_poison = LoadPoisoning::kDontPoison) {
+    const Operator* op = machine()->Load(rep);
+    if (do_poison == LoadPoisoning::kDoPoison &&
+        poisoning_enabled_ == LoadPoisoning::kDoPoison) {
+      op = machine()->PoisonedLoad(rep);
+    }
+    return AddNode(op, base, index);
   }
   Node* Store(MachineRepresentation rep, Node* base, Node* value,
               WriteBarrierKind write_barrier) {
@@ -744,8 +753,15 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* StringConstant(const char* string) {
     return HeapConstant(isolate()->factory()->InternalizeUtf8String(string));
   }
-  Node* SpeculationPoison() {
-    return AddNode(machine()->SpeculationPoison(), graph()->start());
+
+  Node* PoisonOnSpeculationTagged(Node* value) {
+    if (poisoning_enabled_ == LoadPoisoning::kDontPoison) return value;
+    return AddNode(machine()->PoisonOnSpeculationTagged(), value);
+  }
+
+  Node* PoisonOnSpeculationWord(Node* value) {
+    if (poisoning_enabled_ == LoadPoisoning::kDontPoison) return value;
+    return AddNode(machine()->PoisonOnSpeculationWord(), value);
   }
 
   // Call a given call descriptor and the given arguments.
@@ -908,8 +924,8 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   CommonOperatorBuilder common_;
   CallDescriptor* call_descriptor_;
   NodeVector parameters_;
-  Node* speculation_poison_;
   BasicBlock* current_block_;
+  LoadPoisoning poisoning_enabled_;
 
   DISALLOW_COPY_AND_ASSIGN(RawMachineAssembler);
 };
