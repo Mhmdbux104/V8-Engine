@@ -307,6 +307,15 @@ Address RelocInfo::target_address_address() {
   return reinterpret_cast<Address>(pc_);
 }
 
+uint32_t RelocInfo::target_tag() {
+  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
+  return *(reinterpret_cast<uint32_t*>(target_address_address()));
+}
+
+void RelocInfo::set_target_tag(uint32_t tag) {
+  DCHECK(IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) || IsWasmCall(rmode_));
+  *(reinterpret_cast<uint32_t*>(target_address_address())) = tag;
+}
 
 Address RelocInfo::constant_pool_entry_address() {
   UNREACHABLE();

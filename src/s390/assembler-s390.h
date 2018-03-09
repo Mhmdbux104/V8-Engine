@@ -552,6 +552,12 @@ class Assembler : public AssemblerBase {
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED));
 
+  // Read/Modify the code target tag in the branch/call instruction at pc.
+  // The isolate argument is unused (and may be nullptr) when skipping flushing.
+  INLINE(static uint32_t target_tag_at(Address pc, Address constant_pool));
+  INLINE(static void set_target_tag_at(Address pc, Address constant_pool,
+                                       uint32_t tag));
+
   // Return the code target address at a call site from the return address
   // of that call in the instruction stream.
   inline static Address target_address_from_return_address(Address pc);

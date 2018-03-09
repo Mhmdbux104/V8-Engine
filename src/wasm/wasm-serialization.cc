@@ -377,17 +377,17 @@ void NativeModuleSerializer::BufferCodeInAllocatedScratch(
       case RelocInfo::CODE_TARGET: {
         Address orig_target = orig_iter.rinfo()->target_address();
         uint32_t tag = EncodeBuiltinOrStub(orig_target);
-        SetWasmCalleeTag(iter.rinfo(), tag);
+        iter.rinfo()->set_target_tag(tag);
       } break;
       case RelocInfo::WASM_CALL: {
         Address orig_target = orig_iter.rinfo()->wasm_call_address();
         uint32_t tag = wasm_targets_lookup_[orig_target];
-        SetWasmCalleeTag(iter.rinfo(), tag);
+        iter.rinfo()->set_target_tag(tag);
       } break;
       case RelocInfo::RUNTIME_ENTRY: {
         Address orig_target = orig_iter.rinfo()->target_address();
         uint32_t tag = reference_table_lookup_[orig_target];
-        SetWasmCalleeTag(iter.rinfo(), tag);
+        iter.rinfo()->set_target_tag(tag);
       } break;
       default:
         UNREACHABLE();
@@ -581,14 +581,14 @@ bool NativeModuleDeserializer::ReadCode() {
         break;
       }
       case RelocInfo::CODE_TARGET: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+        uint32_t tag = iter.rinfo()->target_tag();
         Address target = GetTrampolineOrStubFromTag(tag);
         iter.rinfo()->set_target_address(target, SKIP_WRITE_BARRIER,
                                          SKIP_ICACHE_FLUSH);
         break;
       }
       case RelocInfo::RUNTIME_ENTRY: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+        uint32_t tag = iter.rinfo()->target_tag();
         Address address =
             ExternalReferenceTable::instance(isolate_)->address(tag);
         iter.rinfo()->set_target_runtime_entry(address, SKIP_WRITE_BARRIER,

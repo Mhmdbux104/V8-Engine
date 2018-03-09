@@ -541,20 +541,21 @@ WasmCode* NativeModule::AddExportedWrapper(Handle<Code> code, uint32_t index) {
 }
 
 void NativeModule::LinkAll() {
-  for (uint32_t index = 0; index < code_table_.size(); ++index) {
+  size_t size = FunctionCount();
+  for (uint32_t index = 0; index < size; ++index) {
     Link(index);
   }
 }
 
 void NativeModule::Link(uint32_t index) {
-  WasmCode* code = code_table_[index];
+  WasmCode* code = GetCode(index);
   // skip imports
   if (!code) return;
   int mode_mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL);
   for (RelocIterator it(code->instructions(), code->reloc_info(),
                         code->constant_pool(), mode_mask);
        !it.done(); it.next()) {
-    uint32_t index = GetWasmCalleeTag(it.rinfo());
+    uint32_t index = it.rinfo()->target_tag();
     const WasmCode* target = GetCode(index);
     if (target == nullptr) continue;
     Address target_addr = target->instructions().start();
@@ -1026,29 +1027,6 @@ NativeModuleModificationScope::~NativeModuleModificationScope() {
     bool success = native_module_->SetExecutable(true);
     CHECK(success);
   }
-}
-
-// On Intel, call sites are encoded as a displacement. For linking
-// and for serialization/deserialization, we want to store/retrieve
-// a tag (the function index). On Intel, that means accessing the
-// raw displacement. Everywhere else, that simply means accessing
-// the target address.
-void SetWasmCalleeTag(RelocInfo* rinfo, uint32_t tag) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
-  *(reinterpret_cast<uint32_t*>(rinfo->target_address_address())) = tag;
-#else
-  rinfo->set_target_address(reinterpret_cast<Address>(tag), SKIP_WRITE_BARRIER,
-                            SKIP_ICACHE_FLUSH);
-#endif
-}
-
-uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
-  return *(reinterpret_cast<uint32_t*>(rinfo->target_address_address()));
-#else
-  return static_cast<uint32_t>(
-      reinterpret_cast<size_t>(rinfo->target_address()));
-#endif
 }
 
 }  // namespace wasm
