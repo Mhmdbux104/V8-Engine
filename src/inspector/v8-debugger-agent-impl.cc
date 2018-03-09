@@ -1126,7 +1126,8 @@ Response V8DebuggerAgentImpl::setReturnValue(
     return Response::Error(
         "Could not update return value at non-return position");
   }
-  InjectedScript::ContextScope scope(m_session, iterator->GetContextId());
+  InjectedScript::ContextScope scope(m_session, iterator->GetContextId(),
+                                     false);
   Response response = scope.initialize();
   if (!response.isSuccess()) return response;
   v8::Local<v8::Value> newValue;

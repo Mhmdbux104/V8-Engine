@@ -157,7 +157,7 @@ class InjectedScript::ProtocolPromiseHandler {
     V8InspectorSessionImpl* session =
         m_inspector->sessionById(m_contextGroupId, m_sessionId);
     if (!session) return;
-    InjectedScript::ContextScope scope(session, m_executionContextId);
+    InjectedScript::ContextScope scope(session, m_executionContextId, false);
     Response response = scope.initialize();
     if (!response.isSuccess()) return;
     if (m_objectGroup == "console") {
@@ -182,7 +182,7 @@ class InjectedScript::ProtocolPromiseHandler {
     V8InspectorSessionImpl* session =
         m_inspector->sessionById(m_contextGroupId, m_sessionId);
     if (!session) return;
-    InjectedScript::ContextScope scope(session, m_executionContextId);
+    InjectedScript::ContextScope scope(session, m_executionContextId, false);
     Response response = scope.initialize();
     if (!response.isSuccess()) return;
     std::unique_ptr<EvaluateCallback> callback =
@@ -234,7 +234,7 @@ class InjectedScript::ProtocolPromiseHandler {
     V8InspectorSessionImpl* session =
         m_inspector->sessionById(m_contextGroupId, m_sessionId);
     if (!session) return;
-    InjectedScript::ContextScope scope(session, m_executionContextId);
+    InjectedScript::ContextScope scope(session, m_executionContextId, false);
     Response response = scope.initialize();
     if (!response.isSuccess()) return;
     std::unique_ptr<EvaluateCallback> callback =
@@ -608,6 +608,9 @@ Response InjectedScript::wrapEvaluateResult(
       m_lastEvaluationResult.AnnotateStrongRetainer(kGlobalHandleLabel);
     }
   } else {
+    if (tryCatch.HasTerminated()) {
+      return Response::Error("Execution was terminated");
+    }
     v8::Local<v8::Value> exception = tryCatch.Exception();
     Response response =
         wrapObject(exception, objectGroup, false,
@@ -707,11 +710,16 @@ InjectedScript::Scope::~Scope() {
 }
 
 InjectedScript::ContextScope::ContextScope(V8InspectorSessionImpl* session,
-                                           int executionContextId)
+                                           int executionContextId,
+                                           bool doCallCompletedCallback)
     : InjectedScript::Scope(session),
-      m_executionContextId(executionContextId) {}
+      m_executionContextId(executionContextId),
+      m_doCallCompletedCallback(doCallCompletedCallback) {}
 
-InjectedScript::ContextScope::~ContextScope() {}
+InjectedScript::ContextScope::~ContextScope() {
+  if (m_doCallCompletedCallback)
+    m_inspector->debugger()->callCompletedForTermination();
+}
 
 Response InjectedScript::ContextScope::findInjectedScript(
     V8InspectorSessionImpl* session) {

@@ -155,6 +155,11 @@ class MatchPrototypePredicate : public v8::debug::QueryObjectPredicate {
   v8::Local<v8::Value> m_prototype;
 };
 
+std::unordered_map<v8::Isolate*, V8Debugger*>& IsolateToDebuggerMap() {
+  static std::unordered_map<v8::Isolate*, V8Debugger*> map;
+  return map;
+}
+
 }  // namespace
 
 V8Debugger::V8Debugger(v8::Isolate* isolate, V8InspectorImpl* inspector)
@@ -166,9 +171,11 @@ V8Debugger::V8Debugger(v8::Isolate* isolate, V8InspectorImpl* inspector)
       m_maxAsyncCallStacks(kMaxAsyncTaskStacks),
       m_maxAsyncCallStackDepth(0),
       m_pauseOnExceptionsState(v8::debug::NoBreakOnException),
-      m_wasmTranslation(isolate) {}
+      m_wasmTranslation(isolate) {
+  IsolateToDebuggerMap()[isolate] = this;
+}
 
-V8Debugger::~V8Debugger() {}
+V8Debugger::~V8Debugger() { IsolateToDebuggerMap().erase(m_isolate); }
 
 void V8Debugger::enable() {
   if (m_enableCount++) return;
@@ -332,6 +339,33 @@ void V8Debugger::pauseOnAsyncCall(int targetContextGroupId, uintptr_t task,
 
   m_taskWithScheduledBreak = reinterpret_cast<void*>(task);
   m_taskWithScheduledBreakDebuggerId = debuggerId;
+}
+
+void V8Debugger::terminateExecution(
+    std::unique_ptr<TerminateExecutionCallback> callback) {
+  if (m_terminateExecutionCallback) {
+    callback->sendFailure(
+        Response::Error("There is current termination request in progress"));
+  }
+  m_terminateExecutionCallback = std::move(callback);
+  m_isolate->AddCallCompletedCallback(
+      &V8Debugger::terminateExecutionCompletedCallback);
+  m_isolate->TerminateExecution();
+}
+
+void V8Debugger::callCompletedForTermination() {
+  if (!m_terminateExecutionCallback) return;
+  m_isolate->CancelTerminateExecution();
+  m_terminateExecutionCallback->sendSuccess();
+  m_terminateExecutionCallback.reset();
+}
+
+void V8Debugger::terminateExecutionCompletedCallback(v8::Isolate* isolate) {
+  isolate->RemoveCallCompletedCallback(
+      &V8Debugger::terminateExecutionCompletedCallback);
+  V8Debugger* debugger = IsolateToDebuggerMap()[isolate];
+  DCHECK(debugger);
+  debugger->callCompletedForTermination();
 }
 
 Response V8Debugger::continueToLocation(
