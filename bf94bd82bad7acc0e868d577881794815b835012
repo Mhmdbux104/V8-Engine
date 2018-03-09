@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac1a9247_8a55ca75",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-09T17:00:41Z",
+      "side": 1,
+      "message": "Is this to make more space for a potentially larger instruction patched in later? Can you add a comment about this, also explaining why the patched in instruction might be longer?",
+      "revId": "bf94bd82bad7acc0e868d577881794815b835012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94c8e29_009ba2b0",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-09T17:00:41Z",
+      "side": 1,
+      "message": "Why this change to \"Addu\"? Looking at the implementation of TurboAssembler::Addu, this should always call \"addiu\" anyway. What do I miss?",
+      "revId": "bf94bd82bad7acc0e868d577881794815b835012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
