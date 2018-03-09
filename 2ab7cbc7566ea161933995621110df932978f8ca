@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "028363ae_4dc7768d",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13512,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-09T15:07:59Z",
+      "side": 1,
+      "message": "Nit: I would write this as (raw-\u003eToWeakHeapObject(\u0026heap_object) \u0026\u0026 heap_object \u003d\u003d *shared).\nOtherwise we are overwriting undefined with undefined.",
+      "range": {
+        "startLine": 13512,
+        "startChar": 10,
+        "endLine": 13512,
+        "endChar": 72
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0b56e6_5dde69b0",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-09T15:07:59Z",
+      "side": 1,
+      "message": "This function is not making the reference weak. Missing AddWeakHeapObjectMask?",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

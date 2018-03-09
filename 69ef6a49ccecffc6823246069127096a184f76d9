@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "861039de_d2fc01d9",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-09T15:07:59Z",
+      "side": 1,
+      "message": "Is this an existing bug that the values of infos are not copied from the original?",
+      "range": {
+        "startLine": 1019,
+        "startChar": 35,
+        "endLine": 1019,
+        "endChar": 40
+      },
+      "revId": "69ef6a49ccecffc6823246069127096a184f76d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
