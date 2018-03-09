@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aab0950_d5521e33",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-09T12:27:10Z",
+      "side": 1,
+      "message": "I want to pass a static constexpr FunctionSig, so the value I want to pass is const. I could const_cast it, but just accepting const FunctionSig* seems to be the cleaner way.",
+      "parentUuid": "aebda7f4_a6ad2698",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9513a72_b286c0f2",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f73d2ce8_c55d588f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-09T12:27:10Z",
+      "side": 1,
+      "message": "Done (since it\u0027s a constant, I renamed it to \"kSig_i_i\").",
+      "parentUuid": "b9513a72_b286c0f2",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36bf8a14_fe33c081",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152cf39f_74dc4117",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-09T12:27:10Z",
+      "side": 1,
+      "message": "Done (kSig_i_ii).",
+      "parentUuid": "36bf8a14_fe33c081",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
