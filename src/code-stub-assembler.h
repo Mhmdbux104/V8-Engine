@@ -598,13 +598,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                   Label* if_cleared = nullptr);
 
   // Load an array element from a FixedArray.
+  Node* LoadFixedArrayElement(
+      Node* object, Node* index, int additional_offset = 0,
+      ParameterMode parameter_mode = INTPTR_PARAMETERS,
+      LoadPoisoning do_poison = LoadPoisoning::kDontPoison);
   Node* LoadFixedArrayElement(Node* object, Node* index,
-                              int additional_offset = 0,
-                              ParameterMode parameter_mode = INTPTR_PARAMETERS);
-  Node* LoadFixedArrayElement(Node* object, int index,
-                              int additional_offset = 0) {
+                              LoadPoisoning do_poison) {
+    return LoadFixedArrayElement(object, index, 0, INTPTR_PARAMETERS,
+                                 do_poison);
+  }
+  Node* LoadFixedArrayElement(
+      Node* object, int index, int additional_offset = 0,
+      LoadPoisoning do_poison = LoadPoisoning::kDontPoison) {
     return LoadFixedArrayElement(object, IntPtrConstant(index),
-                                 additional_offset);
+                                 additional_offset, INTPTR_PARAMETERS,
+                                 do_poison);
   }
   // Load an array element from a FixedArray, untag it and return it as Word32.
   Node* LoadAndUntagToWord32FixedArrayElement(
