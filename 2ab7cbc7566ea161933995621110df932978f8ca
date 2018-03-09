@@ -45,6 +45,52 @@
       "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36986344_57eb08a0",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-09T15:30:59Z",
+      "side": 1,
+      "message": "Is there way to automatically clear this flag after processing a reference?\n\nThe current way is very fragile. It is cleared in some cases but not cleared in other cases.\nIn future someone will forget to clear this flag in a new branch.",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 53
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bdf9ce_68b4f208",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-09T15:30:59Z",
+      "side": 1,
+      "message": "Can we use the Maybe version for both cases?",
+      "range": {
+        "startLine": 808,
+        "startChar": 4,
+        "endLine": 813,
+        "endChar": 12
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
