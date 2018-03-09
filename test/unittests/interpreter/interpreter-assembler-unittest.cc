@@ -55,6 +55,14 @@ Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::IsLoad(
   return ::i::compiler::IsLoad(rep_matcher, base_matcher, index_matcher, _, _);
 }
 
+Matcher<Node*>
+InterpreterAssemblerTest::InterpreterAssemblerForTest::IsPoisonedLoad(
+    const Matcher<c::LoadRepresentation>& rep_matcher,
+    const Matcher<Node*>& base_matcher, const Matcher<Node*>& index_matcher) {
+  return ::i::compiler::IsPoisonedLoad(rep_matcher, base_matcher, index_matcher,
+                                       _, _);
+}
+
 Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::IsStore(
     const Matcher<c::StoreRepresentation>& rep_matcher,
     const Matcher<Node*>& base_matcher, const Matcher<Node*>& index_matcher,
@@ -72,7 +80,7 @@ Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::IsWordNot(
 Matcher<Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedByteOperand(
     int offset) {
-  return IsLoad(
+  return IsPoisonedLoad(
       MachineType::Uint8(),
       c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
       c::IsIntPtrAdd(
@@ -83,7 +91,7 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedByteOperand(
 Matcher<Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedByteOperand(
     int offset) {
-  return IsLoad(
+  return IsPoisonedLoad(
       MachineType::Int8(),
       c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
       c::IsIntPtrAdd(
@@ -95,7 +103,7 @@ Matcher<Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedShortOperand(
     int offset) {
   if (TargetSupportsUnalignedAccess()) {
-    return IsLoad(
+    return IsPoisonedLoad(
         MachineType::Uint16(),
         c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
         c::IsIntPtrAdd(
@@ -129,7 +137,7 @@ Matcher<Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedShortOperand(
     int offset) {
   if (TargetSupportsUnalignedAccess()) {
-    return IsLoad(
+    return IsPoisonedLoad(
         MachineType::Int16(),
         c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
         c::IsIntPtrAdd(
@@ -147,7 +155,7 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedShortOperand(
 #endif
     Matcher<Node*> bytes[2];
     for (int i = 0; i < static_cast<int>(arraysize(bytes)); i++) {
-      bytes[i] = IsLoad(
+      bytes[i] = IsPoisonedLoad(
           (i == 0) ? MachineType::Int8() : MachineType::Uint8(),
           c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
           c::IsIntPtrAdd(
@@ -163,7 +171,7 @@ Matcher<Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedQuadOperand(
     int offset) {
   if (TargetSupportsUnalignedAccess()) {
-    return IsLoad(
+    return IsPoisonedLoad(
         MachineType::Uint32(),
         c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
         c::IsIntPtrAdd(
@@ -181,7 +189,7 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedQuadOperand(
 #endif
     Matcher<Node*> bytes[4];
     for (int i = 0; i < static_cast<int>(arraysize(bytes)); i++) {
-      bytes[i] = IsLoad(
+      bytes[i] = IsPoisonedLoad(
           MachineType::Uint8(),
           c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
           c::IsIntPtrAdd(
@@ -202,7 +210,7 @@ Matcher<Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedQuadOperand(
     int offset) {
   if (TargetSupportsUnalignedAccess()) {
-    return IsLoad(
+    return IsPoisonedLoad(
         MachineType::Int32(),
         c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
         c::IsIntPtrAdd(
@@ -220,7 +228,7 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedQuadOperand(
 #endif
     Matcher<Node*> bytes[4];
     for (int i = 0; i < static_cast<int>(arraysize(bytes)); i++) {
-      bytes[i] = IsLoad(
+      bytes[i] = IsPoisonedLoad(
           (i == 0) ? MachineType::Int8() : MachineType::Uint8(),
           c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
           c::IsIntPtrAdd(
@@ -237,8 +245,9 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedQuadOperand(
   }
 }
 
-Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::
-    IsUnpoisonedSignedOperand(int offset, OperandSize operand_size) {
+Matcher<Node*>
+InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedOperand(
+    int offset, OperandSize operand_size) {
   switch (operand_size) {
     case OperandSize::kByte:
       return IsSignedByteOperand(offset);
@@ -252,8 +261,9 @@ Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::
   return nullptr;
 }
 
-Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::
-    IsUnpoisonedUnsignedOperand(int offset, OperandSize operand_size) {
+Matcher<Node*>
+InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedOperand(
+    int offset, OperandSize operand_size) {
   switch (operand_size) {
     case OperandSize::kByte:
       return IsUnsignedByteOperand(offset);
@@ -268,47 +278,13 @@ Matcher<Node*> InterpreterAssemblerTest::InterpreterAssemblerForTest::
 }
 
 Matcher<compiler::Node*>
-InterpreterAssemblerTest::InterpreterAssemblerForTest::IsPoisonTagged(
-    const Matcher<compiler::Node*> value_matcher) {
-  return IsBitcastWordToTagged(IsWordAnd(c::IsSpeculationPoison(),
-                                         IsBitcastTaggedToWord(value_matcher)));
-}
-
-Matcher<compiler::Node*>
-InterpreterAssemblerTest::InterpreterAssemblerForTest::IsPoisonWord(
-    const Matcher<compiler::Node*> value_matcher) {
-  return IsWordAnd(c::IsSpeculationPoison(), value_matcher);
-}
-
-Matcher<compiler::Node*>
-InterpreterAssemblerTest::InterpreterAssemblerForTest::IsPoisonInt32(
-    const Matcher<compiler::Node*> value_matcher) {
-  Matcher<compiler::Node*> truncated_speculation_poison =
-      Is64() ? c::IsTruncateInt64ToInt32(c::IsSpeculationPoison())
-             : c::IsSpeculationPoison();
-  return IsWord32And(truncated_speculation_poison, value_matcher);
-}
-
-Matcher<Node*>
-InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedOperand(
-    int offset, OperandSize operand_size) {
-  return IsPoisonInt32(IsUnpoisonedSignedOperand(offset, operand_size));
-}
-
-Matcher<Node*>
-InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedOperand(
-    int offset, OperandSize operand_size) {
-  return IsPoisonInt32(IsUnpoisonedUnsignedOperand(offset, operand_size));
-}
-
-Matcher<compiler::Node*>
 InterpreterAssemblerTest::InterpreterAssemblerForTest::IsLoadRegisterOperand(
     int offset, OperandSize operand_size) {
   Matcher<compiler::Node*> reg_operand =
-      IsChangeInt32ToIntPtr(IsUnpoisonedSignedOperand(offset, operand_size));
-  return IsPoisonTagged(
-      IsLoad(MachineType::AnyTagged(), c::IsLoadParentFramePointer(),
-             c::IsWordShl(reg_operand, c::IsIntPtrConstant(kPointerSizeLog2))));
+      IsChangeInt32ToIntPtr(IsSignedOperand(offset, operand_size));
+  return IsPoisonedLoad(
+      MachineType::AnyTagged(), c::IsLoadParentFramePointer(),
+      c::IsWordShl(reg_operand, c::IsIntPtrConstant(kPointerSizeLog2)));
 }
 
 TARGET_TEST_F(InterpreterAssemblerTest, Jump) {
@@ -445,10 +421,10 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
           c::IsIntPtrConstant(BytecodeArray::kConstantPoolOffset -
                               kHeapObjectTag));
       EXPECT_THAT(load_constant,
-                  m.IsPoisonTagged(m.IsLoad(
+                  m.IsPoisonedLoad(
                       MachineType::AnyTagged(), constant_pool_matcher,
                       c::IsIntPtrConstant(FixedArray::OffsetOfElementAt(2) -
-                                          kHeapObjectTag))));
+                                          kHeapObjectTag)));
     }
     {
       Node* index = m.Parameter(2);
@@ -460,12 +436,11 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
                               kHeapObjectTag));
       EXPECT_THAT(
           load_constant,
-          m.IsPoisonTagged(m.IsLoad(
+          m.IsPoisonedLoad(
               MachineType::AnyTagged(), constant_pool_matcher,
               c::IsIntPtrAdd(
                   c::IsIntPtrConstant(FixedArray::kHeaderSize - kHeapObjectTag),
-                  c::IsWordShl(index,
-                               c::IsIntPtrConstant(kPointerSizeLog2))))));
+                  c::IsWordShl(index, c::IsIntPtrConstant(kPointerSizeLog2)))));
     }
   }
 }
