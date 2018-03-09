@@ -107,8 +107,7 @@ class TransitionsAccessor {
 
 #if DEBUG || OBJECT_PRINT
   void PrintTransitions(std::ostream& os);
-  static void PrintOneTransition(std::ostream& os, Name* key, Map* target,
-                                 Object* raw_target);
+  static void PrintOneTransition(std::ostream& os, Name* key, Map* target);
   void PrintTransitionTree();
   void PrintTransitionTree(std::ostream& os, int level,
                            DisallowHeapAllocation* no_gc);
@@ -126,9 +125,6 @@ class TransitionsAccessor {
     kPrototypeInfo,
     kUninitialized,
     kWeakCell,
-    // TODO(ishell): drop support for kHandler encoding since we use maps
-    // as transition handlers.
-    kHandler,
     kFullTransitionArray,
   };
 

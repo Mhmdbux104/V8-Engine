@@ -21,8 +21,6 @@ WeakCell* TransitionsAccessor::GetTargetCell() {
   if (target_cell_ != nullptr) return target_cell_;
   if (enc == kWeakCell) {
     target_cell_ = WeakCell::cast(raw_transitions_);
-  } else if (enc == kHandler) {
-    target_cell_ = StoreHandler::GetTransitionCell(raw_transitions_);
   } else {
     UNREACHABLE();
   }
@@ -80,9 +78,6 @@ Name* TransitionsAccessor::GetKey(int transition_number) {
     case kWeakCell:
       cell = GetTargetCell<kWeakCell>();
       break;
-    case kHandler:
-      cell = GetTargetCell<kHandler>();
-      break;
     case kFullTransitionArray:
       return transitions()->GetKey(transition_number);
   }
@@ -112,8 +107,7 @@ PropertyDetails TransitionsAccessor::GetTargetDetails(Name* name, Map* target) {
 
 // static
 Map* TransitionsAccessor::GetTargetFromRaw(Object* raw) {
-  if (raw->IsWeakCell()) return Map::cast(WeakCell::cast(raw)->value());
-  return Map::cast(StoreHandler::GetTransitionCell(raw)->value());
+  return Map::cast(WeakCell::cast(raw)->value());
 }
 
 Object* TransitionArray::GetRawTarget(int transition_number) {
@@ -135,9 +129,6 @@ Map* TransitionsAccessor::GetTarget(int transition_number) {
       return nullptr;
     case kWeakCell:
       cell = GetTargetCell<kWeakCell>();
-      break;
-    case kHandler:
-      cell = GetTargetCell<kHandler>();
       break;
     case kFullTransitionArray:
       return transitions()->GetTarget(transition_number);
