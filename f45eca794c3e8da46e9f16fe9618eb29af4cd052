@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2b8808e_57f91dbf",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-09T19:26:58Z",
+      "side": 1,
+      "message": "But little endian stayed green on sim builds, e.g.:\nhttps://build.chromium.org/p/client.v8.ports/builders/V8%20Linux%20-%20mipsel%20-%20sim",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "f45eca794c3e8da46e9f16fe9618eb29af4cd052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
