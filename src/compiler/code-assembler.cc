@@ -135,6 +135,8 @@ class BreakOnNodeDecorator final : public GraphDecorator {
   NodeId node_id_;
 };
 
+void CodeAssembler::SetCurrentPosition(const SourcePosition& position) {}
+
 void CodeAssembler::BreakOnNode(int node_id) {
   Graph* graph = raw_assembler()->graph();
   Zone* zone = graph->zone();

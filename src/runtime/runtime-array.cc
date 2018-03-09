@@ -590,8 +590,23 @@ RUNTIME_FUNCTION(Runtime_ArraySpeciesConstructor) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, original_array, 0);
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Object::ArraySpeciesConstructor(isolate, original_array));
+  MaybeHandle<Object> maybe_result =
+      Object::ArraySpeciesConstructor(isolate, original_array);
+  Handle<Object> result;
+  if (maybe_result.ToHandle(&result)) {
+    if (original_array->IsJSObject() && result->IsJSObject()) {
+      Handle<JSObject> cast_original(Handle<JSObject>::cast(original_array));
+      Handle<JSObject> cast_result(Handle<JSObject>::cast(result));
+      ElementsKind original_kind = cast_original->GetElementsKind();
+      ElementsKind result_kind = cast_result->GetElementsKind();
+      printf("CHECKING %d %d\n", result_kind, original_kind);
+      if (IsMoreGeneralElementsKindTransition(result_kind, original_kind)) {
+        printf("TRANS\n");
+        JSObject::TransitionElementsKind(cast_result, original_kind);
+      }
+    }
+  }
+  RETURN_RESULT_OR_FAILURE(isolate, maybe_result);
 }
 
 // ES7 22.1.3.11 Array.prototype.includes
