@@ -39,6 +39,23 @@
       "revId": "8f489e73b23f764801a35abaaf10772406fd4209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5d25c65_c31b4a1c",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-09T14:34:42Z",
+      "side": 1,
+      "message": "I am porting this to MIPS and I cannot find any information on why this approach works. Could you please point me to some resource that could help me.",
+      "revId": "8f489e73b23f764801a35abaaf10772406fd4209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
