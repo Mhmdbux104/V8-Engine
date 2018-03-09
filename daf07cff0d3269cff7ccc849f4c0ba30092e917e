@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e04b2ab_d4f77b4b",
+        "filename": "src/compiler/simplified-operator-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-03-09T12:38:49Z",
+      "side": 0,
+      "message": "This is a drive by fix.",
+      "revId": "daf07cff0d3269cff7ccc849f4c0ba30092e917e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
