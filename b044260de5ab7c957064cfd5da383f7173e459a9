@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48e42732_d8573f77",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2018-03-09T20:00:51Z",
+      "side": 1,
+      "message": "This list doesn\u0027t include:\nhttps://build.chromium.org/p/client.v8.fyi/builders/Android%20V8%20FYI%20Release%20%28Nexus%205X%29\n\nCould you please update the CL description to say \"non-Android V8 GPU bots\" or similar?",
+      "revId": "b044260de5ab7c957064cfd5da383f7173e459a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
