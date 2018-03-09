@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "ff9d2431_c121eec3",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001663
+      },
+      "writtenOn": "2018-03-09T19:28:27Z",
+      "side": 1,
+      "message": "It should not be a problem.\nThe CallCompletedCallback should be executed when the outer-mots script execution ends. I will have another change which disables JavaScript in blink Setting after terminating script. So if another event listener is called after, it should check blink setting to see JavaScript is disallowed.",
+      "parentUuid": "5a65e8c1_86f20b48",
+      "revId": "8a9b7d125caad0fbe9c55fe238475b42dc5ebd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97f11660_93d4ab2a",
         "filename": "test/inspector/debugger/terminate.js",
         "patchSetId": 4
