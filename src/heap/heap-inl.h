@@ -247,6 +247,29 @@ AllocationResult Heap::AllocateFixedArray(int length, PretenureFlag pretenure) {
                                       pretenure, undefined_value());
 }
 
+AllocationResult Heap::AllocateWeakFixedArray(int length,
+                                              PretenureFlag pretenure) {
+  return AllocateWeakFixedArrayWithFiller(
+      Heap::kWeakFixedArrayMapRootIndex, length, pretenure,
+      HeapObjectReference::Strong(undefined_value()));
+}
+
+AllocationResult Heap::AllocateRawFixedArray(int length,
+                                             PretenureFlag pretenure) {
+  if (length < 0 || length > FixedArray::kMaxLength) {
+    v8::internal::Heap::FatalProcessOutOfMemory("invalid array length", true);
+  }
+  return AllocateRawArray(FixedArray::SizeFor(length), pretenure);
+}
+
+AllocationResult Heap::AllocateRawWeakFixedArray(int length,
+                                                 PretenureFlag pretenure) {
+  if (length < 0 || length > WeakFixedArray::kMaxLength) {
+    v8::internal::Heap::FatalProcessOutOfMemory("invalid array length", true);
+  }
+  return AllocateRawArray(WeakFixedArray::SizeFor(length), pretenure);
+}
+
 AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationSpace space,
                                    AllocationAlignment alignment) {
   DCHECK(AllowHandleAllocation::IsAllowed());

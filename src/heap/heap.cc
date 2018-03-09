@@ -3762,6 +3762,18 @@ AllocationResult Heap::AllocateEmptyFixedArray() {
   return result;
 }
 
+AllocationResult Heap::AllocateEmptyWeakFixedArray() {
+  int size = WeakFixedArray::SizeFor(0);
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRaw(size, OLD_SPACE);
+    if (!allocation.To(&result)) return allocation;
+  }
+  result->set_map_after_allocation(weak_fixed_array_map(), SKIP_WRITE_BARRIER);
+  WeakFixedArray::cast(result)->set_length(0);
+  return result;
+}
+
 AllocationResult Heap::AllocateEmptyScopeInfo() {
   int size = FixedArray::SizeFor(0);
   HeapObject* result = nullptr;
@@ -3974,12 +3986,7 @@ AllocationResult Heap::CopyFeedbackVector(FeedbackVector* src) {
   return result;
 }
 
-AllocationResult Heap::AllocateRawFixedArray(int length,
-                                             PretenureFlag pretenure) {
-  if (length < 0 || length > FixedArray::kMaxLength) {
-    v8::internal::Heap::FatalProcessOutOfMemory("invalid array length", true);
-  }
-  int size = FixedArray::SizeFor(length);
+AllocationResult Heap::AllocateRawArray(int size, PretenureFlag pretenure) {
   AllocationSpace space = SelectSpace(pretenure);
 
   AllocationResult result = AllocateRaw(size, space);
@@ -4008,6 +4015,27 @@ AllocationResult Heap::AllocateFixedArrayWithFiller(
   Map* map = Map::cast(root(map_root_index));
   result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
   FixedArray* array = FixedArray::cast(result);
+  array->set_length(length);
+  MemsetPointer(array->data_start(), filler, length);
+  return array;
+}
+
+AllocationResult Heap::AllocateWeakFixedArrayWithFiller(
+    RootListIndex map_root_index, int length, PretenureFlag pretenure,
+    MaybeObject* filler) {
+  // Zero-length case must be handled outside, where the knowledge about
+  // the map is.
+  DCHECK_LT(0, length);
+  DCHECK(!InNewSpace(filler));
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRawWeakFixedArray(length, pretenure);
+    if (!allocation.To(&result)) return allocation;
+  }
+  DCHECK(RootIsImmortalImmovable(map_root_index));
+  Map* map = Map::cast(root(map_root_index));
+  result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
+  WeakFixedArray* array = WeakFixedArray::cast(result);
   array->set_length(length);
   MemsetPointer(array->data_start(), filler, length);
   return array;
