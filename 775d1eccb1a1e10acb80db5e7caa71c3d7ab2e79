@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b1a806_4bfac5bc",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-09T10:44:34Z",
+      "side": 1,
+      "message": "I added this to trigger full coverage on the bots. To be removed before landing.",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 69
+      },
+      "revId": "775d1eccb1a1e10acb80db5e7caa71c3d7ab2e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
