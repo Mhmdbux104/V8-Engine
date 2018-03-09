@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env vpython
 # Copyright 2017 the V8 project authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -20,6 +20,7 @@ with different test suite extensions and build configurations.
 import collections
 import contextlib
 import json
+import mock
 import os
 import shutil
 import subprocess
@@ -159,6 +160,22 @@ class SystemTest(unittest.TestCase):
       print ''
       print cls._cov.report(show_missing=True)
 
+  @mock.patch('testrunner.utils.random_utils.datetime')
+  def testTimestamp(self, mock_datetime):
+    """Test that log lines come with a timestamp."""
+    mock_datetime.datetime.utcnow.return_value = '2018-02-16 17:34:07'
+    with temp_base() as basedir:
+      result = run_tests(
+          basedir,
+          '--mode=Release',
+          '--progress=verbose',
+          '--variants=default,stress',
+          '--time',
+          'sweet/bananas',
+          'sweet/raspberries',
+      )
+      self.assertIn('2018-02-16 17:34:07 UTC  ', result.stdout, result)
+
   def testPass(self):
     """Test running only passing tests in two variants.
 
@@ -175,6 +192,7 @@ class SystemTest(unittest.TestCase):
           'sweet/raspberries',
       )
       self.assertIn('Running 2 base tests', result.stdout, result)
+      self.assertIn('Starting test sweet/bananas', result.stdout, result)
       self.assertIn('Done running sweet/bananas: pass', result.stdout, result)
       # TODO(majeski): Implement for test processors
       # self.assertIn('Total time:', result.stderr, result)
