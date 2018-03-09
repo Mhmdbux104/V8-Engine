@@ -9,6 +9,7 @@ import time
 
 from . import base
 from ..local import junit_output
+from ..utils.random_utils import log_with_ts
 
 
 def print_failure_header(test):
@@ -108,9 +109,13 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
     self._last_printed_time = time.time()
 
   def _print(self, text):
-    print text
+    log_with_ts(text)
     sys.stdout.flush()
     self._last_printed_time = time.time()
+
+  def _on_next_test(self, test):
+    super(VerboseProgressIndicator, self)._on_next_test(test)
+    self._print('Starting test %s' % test)
 
   def _on_result_for(self, test, result):
     super(VerboseProgressIndicator, self)._on_result_for(test, result)
