@@ -9,6 +9,7 @@ import time
 
 from . import base
 from ..local import junit_output
+from ..utils.random_utils import log_with_ts
 
 
 def print_failure_header(test):
@@ -103,6 +104,10 @@ class SimpleProgressIndicator(ProgressIndicator):
 
 
 class VerboseProgressIndicator(SimpleProgressIndicator):
+  def _on_next_test(self, test):
+    super(VerboseProgressIndicator, self)._on_next_test(test)
+    log_with_ts('Starting test %s' % test)
+
   def _on_result_for(self, test, result):
     super(VerboseProgressIndicator, self)._on_result_for(test, result)
     # TODO(majeski): Support for dummy/grouped results
@@ -113,11 +118,11 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
         outcome = 'FAIL'
     else:
       outcome = 'pass'
-    print 'Done running %s: %s' % (test, outcome)
+    log_with_ts('Done running %s: %s' % (test, outcome))
     sys.stdout.flush()
 
   def _on_heartbeat(self):
-    print 'Still working...'
+    log_with_ts('Still working...')
     sys.stdout.flush()
 
 
