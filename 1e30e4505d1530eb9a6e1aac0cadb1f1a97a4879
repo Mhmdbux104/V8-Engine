@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2df74d5_a01ed576",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-09T22:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c686ae86_b524482e",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "1e30e4505d1530eb9a6e1aac0cadb1f1a97a4879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7a73077_b0ff51e5",
         "filename": "tools/unittests/run_tests_test.py.vpython",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "1e30e4505d1530eb9a6e1aac0cadb1f1a97a4879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a876b87_c880fd27",
+        "filename": "tools/unittests/run_tests_test.py.vpython",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-09T22:09:46Z",
+      "side": 1,
+      "message": "This is working now.",
+      "parentUuid": "a7a73077_b0ff51e5",
+      "revId": "1e30e4505d1530eb9a6e1aac0cadb1f1a97a4879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
