@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5598dace_6b1f63e1",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-09T13:23:54Z",
+      "side": 1,
+      "message": "Argh, switched to non-const signatures now, because constexpr FunctionSig causes an internal compiler error on MSVC :/",
+      "parentUuid": "07d940be_edb2fbce",
+      "revId": "0073e857796e9cf5ed2100e42116df328ea41cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9513a72_b286c0f2",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
