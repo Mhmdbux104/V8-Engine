@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa66d1f_c4a7f1cf",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-09T14:11:51Z",
+      "side": 1,
+      "message": "Nit: IMHO is_break_at_entry would be a bit clearer. Up to you though.",
+      "revId": "78669b4d4f114094d4d5ecd65515f964c72f6793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3083896_b129923f",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-09T14:11:51Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "78669b4d4f114094d4d5ecd65515f964c72f6793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae27f290_37c097d1",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-09T14:11:51Z",
+      "side": 1,
+      "message": "Nit: Short explanation of break_at_entry would be helpful",
+      "revId": "78669b4d4f114094d4d5ecd65515f964c72f6793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297e1687_80236555",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-09T14:11:51Z",
+      "side": 1,
+      "message": "Suggestion: we could assert that it\u0027s actually a builtin: Builtins::IsBuiltinId(code-\u003ebuiltin_index()). Again up to you.",
+      "revId": "78669b4d4f114094d4d5ecd65515f964c72f6793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c956a4_5f2f85b0",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-09T14:11:51Z",
+      "side": 1,
+      "message": "Would it make sense to test builtins with/without arguments adaption?",
+      "revId": "78669b4d4f114094d4d5ecd65515f964c72f6793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
