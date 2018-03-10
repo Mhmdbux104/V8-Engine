@@ -16,6 +16,24 @@
       "revId": "a6b451342f1359072dd43dbbf2b986cd9e7df7df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38593249_0815ab48",
+        "filename": "test/mjsunit/harmony/bigint/regressions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-10T02:44:58Z",
+      "side": 1,
+      "message": "Yes; this line triggered the failure. It smells like there\u0027s some potential to make \"instanceof\" faster ;-)",
+      "parentUuid": "44b94fd9_ce82569a",
+      "revId": "a6b451342f1359072dd43dbbf2b986cd9e7df7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
