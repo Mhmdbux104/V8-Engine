@@ -1148,7 +1148,7 @@ void SharedFunctionInfo::PrintSourceCode(std::ostream& os) {
   if (HasSourceCode()) {
     os << "\n - source code: ";
     String* source = String::cast(Script::cast(script())->source());
-    int start = start_position();
+    int start = StartPosition();
     int length = end_position() - start;
     std::unique_ptr<char[]> source_string = source->ToCString(
         DISALLOW_NULLS, FAST_STRING_TRAVERSAL, start, length, nullptr);
@@ -1191,7 +1191,7 @@ void SharedFunctionInfo::SharedFunctionInfoPrint(std::ostream& os) {  // NOLINT
     os << "\n - declaration";
   }
   os << "\n - function token position: " << function_token_position();
-  os << "\n - start position: " << start_position();
+  os << "\n - start position: " << StartPosition();
   os << "\n - end position: " << end_position();
   if (HasDebugInfo()) {
     os << "\n - debug info: " << Brief(debug_info());

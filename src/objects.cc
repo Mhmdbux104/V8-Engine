@@ -13608,7 +13608,7 @@ Handle<Object> SharedFunctionInfo::GetSourceCode(
   Isolate* isolate = shared->GetIsolate();
   if (!shared->HasSourceCode()) return isolate->factory()->undefined_value();
   Handle<String> source(String::cast(Script::cast(shared->script())->source()));
-  return isolate->factory()->NewSubString(source, shared->start_position(),
+  return isolate->factory()->NewSubString(source, shared->StartPosition(),
                                           shared->end_position());
 }
 
@@ -13620,7 +13620,7 @@ Handle<Object> SharedFunctionInfo::GetSourceCodeHarmony(
   Handle<String> script_source(
       String::cast(Script::cast(shared->script())->source()));
   int start_pos = shared->function_token_position();
-  if (start_pos == kNoSourcePosition) start_pos = shared->start_position();
+  if (start_pos == kNoSourcePosition) start_pos = shared->StartPosition();
   Handle<String> source = isolate->factory()->NewSubString(
       script_source, start_pos, shared->end_position());
   if (!shared->is_wrapped()) return source;
@@ -13654,7 +13654,7 @@ bool SharedFunctionInfo::IsInlineable() {
 }
 
 int SharedFunctionInfo::SourceSize() {
-  return end_position() - start_position();
+  return end_position() - StartPosition();
 }
 
 void JSFunction::CalculateInstanceSizeHelper(InstanceType instance_type,
@@ -13739,7 +13739,7 @@ std::ostream& operator<<(std::ostream& os, const SourceCodeOf& v) {
     }
   }
 
-  int len = s->end_position() - s->start_position();
+  int len = s->end_position() - s->StartPosition();
   if (len <= v.max_length || v.max_length < 0) {
     script_source->PrintUC16(os, s->start_position(), s->end_position());
     return os;
