@@ -46,6 +46,30 @@
       "revId": "69ef6a49ccecffc6823246069127096a184f76d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6209cf0e_702061c0",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-12T13:37:51Z",
+      "side": 1,
+      "message": "I don\u0027t think this is actually required. The requirements here are a bit confusing, but I think we only need to script copy to trigger a debug event. The JS implementation of LiveEdit later calls %LiveEditFunctionSetScript and links the script to every SFI.",
+      "parentUuid": "ebb3d425_3c87e725",
+      "range": {
+        "startLine": 1019,
+        "startChar": 35,
+        "endLine": 1019,
+        "endChar": 40
+      },
+      "revId": "69ef6a49ccecffc6823246069127096a184f76d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
