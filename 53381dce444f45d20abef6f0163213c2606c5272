@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4590aa87_4732005b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3894,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-12T09:21:00Z",
+      "side": 1,
+      "message": "Can you add a CSA_ASSERT here to make sure source_index is a positive number?",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2727c8_33e82aae",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-12T09:21:00Z",
+      "side": 1,
+      "message": "AFAICT, JSArray::kLengthOffset can be undefined. Should we do a check for that here? Or is it not possible to have undefined here? Can we add an assert that it\u0027s a number?",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4159814c_216dd37b",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-12T09:21:00Z",
+      "side": 1,
+      "message": "Can you add more tests? \n(a) when element is a JSProxy, primitive, array\n(b) when mapper_function is undefined\n(c) length property is patched to something side effecting\n(d) optional thisArg\n(e) receiver is not an array\n\n(and probably more?)\n\nThis probably duplicates a lot of the test262 tests but we tend to not trust test262 too much since they can change underneath us.\n\nSimilarly tests for .flatten",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
