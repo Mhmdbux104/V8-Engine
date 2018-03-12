@@ -306,10 +306,10 @@ void InterpreterPushArgsThenCallDescriptor::InitializePlatformSpecific(
 void InterpreterPushArgsThenConstructDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
   Register registers[] = {
-      eax,  // argument count (not including receiver)
+      ebx,  // argument count (not including receiver)
       edx,  // new target
       edi,  // constructor
-      ebx,  // allocation site feedback
+      eax,  // allocation site feedback
       ecx,  // address of first argument
   };
   data->InitializePlatformSpecific(arraysize(registers), registers);
