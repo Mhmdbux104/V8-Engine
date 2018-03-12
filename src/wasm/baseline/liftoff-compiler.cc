@@ -519,6 +519,9 @@ class LiftoffCompiler {
     // Now execute the call.
     __ CallC(ext_ref, num_lowered_args);
 
+    // Reset the stack pointer.
+    __ FinishCCall();
+
     // Load return value.
     const LiftoffRegister* next_result_reg = result_regs;
     if (sig->return_count() > 0) {
@@ -539,9 +542,6 @@ class LiftoffCompiler {
       __ LoadCCallOutArgument(*next_result_reg, out_argument_type,
                               num_lowered_args);
     }
-
-    // Reset the stack pointer.
-    __ FinishCCall();
   }
 
   template <ValueType type, class EmitFn>
