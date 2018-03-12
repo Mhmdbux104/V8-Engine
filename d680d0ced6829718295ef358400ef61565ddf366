@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "211aae19_ae40595a",
+        "filename": "tools/testrunner/utils/random_utils.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-12T14:26:25Z",
+      "side": 1,
+      "message": "nit: Maybe this should rather live in local/verbose.py or local/utils.py?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "d680d0ced6829718295ef358400ef61565ddf366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0552fd99_92807506",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-12T14:26:25Z",
+      "side": 1,
+      "message": "Will that work for all our developers that don\u0027t have mock installed? I.e. will they use vpython as well, or is that only for bots?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "d680d0ced6829718295ef358400ef61565ddf366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
