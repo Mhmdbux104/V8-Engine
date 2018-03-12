@@ -64,6 +64,14 @@ void EmptyInterceptorGetter(Local<Name> name,
 void EmptyInterceptorSetter(Local<Name> name, Local<Value> value,
                             const v8::PropertyCallbackInfo<v8::Value>& info) {}
 
+void EmptyInterceptorQuery(Local<Name> name,
+                           const v8::PropertyCallbackInfo<v8::Integer>& info) {}
+
+void EmptyInterceptorDeleter(
+    Local<Name> name, const v8::PropertyCallbackInfo<v8::Boolean>& info) {}
+
+void EmptyInterceptorEnumerator(
+    const v8::PropertyCallbackInfo<v8::Array>& info) {}
 
 void SimpleAccessorGetter(Local<String> name,
                           const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -1596,6 +1604,40 @@ THREADED_TEST(NamedPropertyHandlerGetter) {
             .ToLocalChecked()
             ->BooleanValue(env.local())
             .FromJust());
+}
+
+THREADED_TEST(NoSideEffectPropertyHandler) {
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::FunctionTemplate> templ =
+      v8::FunctionTemplate::New(CcTest::isolate());
+  v8::NamedPropertyHandlerConfiguration conf(
+      EmptyInterceptorGetter, EmptyInterceptorSetter, EmptyInterceptorQuery,
+      EmptyInterceptorDeleter, EmptyInterceptorEnumerator, v8_str("data"),
+      v8::PropertyHandlerFlags::kHasNoSideEffect);
+  templ->InstanceTemplate()->SetHandler(conf);
+  LocalContext env;
+  env->Global()
+      ->Set(env.local(), v8_str("obj"),
+            templ->GetFunction(env.local())
+                .ToLocalChecked()
+                ->NewInstance(env.local())
+                .ToLocalChecked())
+      .FromJust();
+
+  v8::debug::EvaluateGlobal(CcTest::isolate(), v8_str("obj.x"), true)
+      .ToLocalChecked();
+  CHECK(v8::debug::EvaluateGlobal(CcTest::isolate(), v8_str("obj.x = 1"), true)
+            .IsEmpty());
+  v8::debug::EvaluateGlobal(CcTest::isolate(), v8_str("'x' in obj"), true)
+      .ToLocalChecked();
+  CHECK(
+      v8::debug::EvaluateGlobal(CcTest::isolate(), v8_str("delete obj.x"), true)
+          .IsEmpty());
+  // Wrap the variable declaration since declaring globals is a side effect.
+  v8::debug::EvaluateGlobal(CcTest::isolate(),
+                            v8_str("(function() { for (var p in obj) ; })()"),
+                            true)
+      .ToLocalChecked();
 }
 
 namespace {

@@ -13,9 +13,9 @@
 namespace v8 {
 namespace internal {
 
-#define FOR_EACH_CALLBACK(F)           \
-  F(Query, query, Object, v8::Integer) \
-  F(Deleter, deleter, Object, v8::Boolean)
+#define FOR_EACH_CALLBACK(F)                        \
+  F(Query, query, Object, v8::Integer, interceptor) \
+  F(Deleter, deleter, Object, v8::Boolean, Handle<Object>())
 
 #define DCHECK_NAME_COMPATIBLE(interceptor, name) \
   DCHECK(interceptor->is_named());                \
@@ -32,7 +32,8 @@ namespace internal {
   ExternalCallbackScope call_scope(ISOLATE, FUNCTION_ADDR(F));           \
   PropertyCallbackInfo<API_RETURN_TYPE> callback_info(begin());
 
-#define CREATE_NAMED_CALLBACK(Function, type, ReturnType, ApiReturnType)      \
+#define CREATE_NAMED_CALLBACK(Function, type, ReturnType, ApiReturnType,      \
+                              infoForSideEffect)                              \
   Handle<ReturnType> PropertyCallbackArguments::CallNamed##Function(          \
       Handle<InterceptorInfo> interceptor, Handle<Name> name) {               \
     DCHECK_NAME_COMPATIBLE(interceptor, name);                                \
@@ -42,9 +43,8 @@ namespace internal {
     GenericNamedProperty##Function##Callback f =                              \
         ToCData<GenericNamedProperty##Function##Callback>(                    \
             interceptor->type());                                             \
-    Handle<Object> side_effect_check_not_supported;                           \
     PREPARE_CALLBACK_INFO(isolate, f, Handle<ReturnType>, ApiReturnType,      \
-                          side_effect_check_not_supported);                   \
+                          infoForSideEffect);                                 \
     LOG(isolate,                                                              \
         ApiNamedPropertyAccess("interceptor-named-" #type, holder(), *name)); \
     f(v8::Utils::ToLocal(name), callback_info);                               \
@@ -54,7 +54,8 @@ namespace internal {
 FOR_EACH_CALLBACK(CREATE_NAMED_CALLBACK)
 #undef CREATE_NAMED_CALLBACK
 
-#define CREATE_INDEXED_CALLBACK(Function, type, ReturnType, ApiReturnType) \
+#define CREATE_INDEXED_CALLBACK(Function, type, ReturnType, ApiReturnType, \
+                                infoForSideEffect)                         \
   Handle<ReturnType> PropertyCallbackArguments::CallIndexed##Function(     \
       Handle<InterceptorInfo> interceptor, uint32_t index) {               \
     DCHECK(!interceptor->is_named());                                      \
@@ -63,9 +64,8 @@ FOR_EACH_CALLBACK(CREATE_NAMED_CALLBACK)
         isolate, RuntimeCallCounterId::kIndexed##Function##Callback);      \
     IndexedProperty##Function##Callback f =                                \
         ToCData<IndexedProperty##Function##Callback>(interceptor->type()); \
-    Handle<Object> side_effect_check_not_supported;                        \
     PREPARE_CALLBACK_INFO(isolate, f, Handle<ReturnType>, ApiReturnType,   \
-                          side_effect_check_not_supported);                \
+                          infoForSideEffect);                              \
     LOG(isolate, ApiIndexedPropertyAccess("interceptor-indexed-" #type,    \
                                           holder(), index));               \
     f(index, callback_info);                                               \
@@ -87,8 +87,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedGetter(
       ApiNamedPropertyAccess("interceptor-named-getter", holder(), *name));
   GenericNamedPropertyGetterCallback f =
       ToCData<GenericNamedPropertyGetterCallback>(interceptor->getter());
-  Handle<Object> side_effect_check_not_supported;
-  return BasicCallNamedGetterCallback(f, name, side_effect_check_not_supported);
+  return BasicCallNamedGetterCallback(f, name, interceptor);
 }
 
 Handle<Object> PropertyCallbackArguments::CallNamedDescriptor(
@@ -102,8 +101,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedDescriptor(
   GenericNamedPropertyDescriptorCallback f =
       ToCData<GenericNamedPropertyDescriptorCallback>(
           interceptor->descriptor());
-  Handle<Object> side_effect_check_not_supported;
-  return BasicCallNamedGetterCallback(f, name, side_effect_check_not_supported);
+  return BasicCallNamedGetterCallback(f, name, interceptor);
 }
 
 Handle<Object> PropertyCallbackArguments::BasicCallNamedGetterCallback(
@@ -204,7 +202,7 @@ Handle<Object> PropertyCallbackArguments::CallIndexedGetter(
       ApiIndexedPropertyAccess("interceptor-indexed-getter", holder(), index));
   IndexedPropertyGetterCallback f =
       ToCData<IndexedPropertyGetterCallback>(interceptor->getter());
-  return BasicCallIndexedGetterCallback(f, index);
+  return BasicCallIndexedGetterCallback(f, index, interceptor);
 }
 
 Handle<Object> PropertyCallbackArguments::CallIndexedDescriptor(
@@ -217,15 +215,13 @@ Handle<Object> PropertyCallbackArguments::CallIndexedDescriptor(
                                         holder(), index));
   IndexedPropertyDescriptorCallback f =
       ToCData<IndexedPropertyDescriptorCallback>(interceptor->descriptor());
-  return BasicCallIndexedGetterCallback(f, index);
+  return BasicCallIndexedGetterCallback(f, index, interceptor);
 }
 
 Handle<Object> PropertyCallbackArguments::BasicCallIndexedGetterCallback(
-    IndexedPropertyGetterCallback f, uint32_t index) {
+    IndexedPropertyGetterCallback f, uint32_t index, Handle<Object> info) {
   Isolate* isolate = this->isolate();
-  Handle<Object> side_effect_check_not_supported;
-  PREPARE_CALLBACK_INFO(isolate, f, Handle<Object>, v8::Value,
-                        side_effect_check_not_supported);
+  PREPARE_CALLBACK_INFO(isolate, f, Handle<Object>, v8::Value, info);
   f(index, callback_info);
   return GetReturnValue<Object>(isolate);
 }
@@ -237,9 +233,7 @@ Handle<JSObject> PropertyCallbackArguments::CallPropertyEnumerator(
       v8::ToCData<IndexedPropertyEnumeratorCallback>(interceptor->enumerator());
   // TODO(cbruni): assert same type for indexed and named callback.
   Isolate* isolate = this->isolate();
-  Handle<Object> side_effect_check_not_supported;
-  PREPARE_CALLBACK_INFO(isolate, f, Handle<JSObject>, v8::Array,
-                        side_effect_check_not_supported);
+  PREPARE_CALLBACK_INFO(isolate, f, Handle<JSObject>, v8::Array, interceptor);
   f(callback_info);
   return GetReturnValue<JSObject>(isolate);
 }
