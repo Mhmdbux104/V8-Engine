@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cad6096_82e43482",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-12T11:57:21Z",
+      "side": 1,
+      "message": "Why not use mock library in the unittest itself? For example\n\n  @mock.patch(\u0027signal.signal\u0027, labmda *_: None)\n  def test_xyz(self, ...):\n\nor\n\n  def setUp(self):\n    mock.patch(\u0027signal.signal\u0027, lambda *_: None).start()\n\n  def tearDown(self):\n    mock.patch.stopall()",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c45560_f4bad9d3",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-12T11:57:21Z",
+      "side": 1,
+      "message": "IMHO this method belongs to the pool_test.py file. Or is there a reason I missed why it has to be here?",
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779f027b_21528254",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-12T11:57:21Z",
+      "side": 1,
+      "message": "Does calling Queue() really start a subprocess? If not, why do we need without_sig here?",
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f1ba75_70220d53",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-12T11:57:21Z",
+      "side": 1,
+      "message": "Please document why we need to drain the queue in a blocking-with-timeout fashion given that we drain it below without any blocking anyway. Or at least mention that we don\u0027t know why it\u0027s needed, but that in practice it causes things to hang.\n\nP.S. Michal has commented with a scenario why this is needed earlier in this CL, but I don\u0027t understand that scenario. In particular, how can a worker get another item from the queue if it has been terminated by the main already?",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248d1876_6c4ba328",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-12T11:57:21Z",
+      "side": 1,
+      "message": "Why don\u0027t we override this with sigproc.exit_code if the latter contain SIGINT/SIGTERM like we do in the standard_runner below? Is there a reason for this inconsistency?",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac6281a_e16224bb",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-12T11:57:21Z",
+      "side": 1,
+      "message": "Comment does not quite explain why we use max below. Please elaborate better how this works.",
+      "range": {
+        "startLine": 330,
+        "startChar": 6,
+        "endLine": 330,
+        "endChar": 49
+      },
+      "revId": "4a2d9b1b208c7cde00b98a0ab7ad2de67f966b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
