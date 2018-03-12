@@ -320,7 +320,6 @@ TEST(EmptyWeakArray) {
 }
 
 TEST(WeakArraysBasic) {
-  ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
