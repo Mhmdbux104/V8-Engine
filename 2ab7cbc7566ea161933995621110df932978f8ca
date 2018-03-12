@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "421b67f3_18490f82",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13512,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-12T12:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028363ae_4dc7768d",
+      "range": {
+        "startLine": 13512,
+        "startChar": 10,
+        "endLine": 13512,
+        "endChar": 72
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b0b56e6_5dde69b0",
         "filename": "src/objects/maybe-object.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc033d2c_6c006ec2",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-12T12:07:16Z",
+      "side": 1,
+      "message": "Oops. Yes. Also, I augmented Script::VerifyScript to check that the pointers in shared_function_infos are either weak, cleared or strong-ptr-to-undefined. That would\u0027ve caught this bug.",
+      "parentUuid": "1b0b56e6_5dde69b0",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5282b994_745db04e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-12T12:07:16Z",
+      "side": 1,
+      "message": "Added GetAndClearNextReferenceIsWeak, and made next_reference_is_weak debug-mode-only (for DCHECK(!allocator-\u003enext_reference_is_weak());",
+      "parentUuid": "36986344_57eb08a0",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 53
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83bdf9ce_68b4f208",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42f7483_b896a7ac",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-03-12T12:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83bdf9ce_68b4f208",
+      "range": {
+        "startLine": 808,
+        "startChar": 4,
+        "endLine": 813,
+        "endChar": 12
+      },
+      "revId": "2ab7cbc7566ea161933995621110df932978f8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
