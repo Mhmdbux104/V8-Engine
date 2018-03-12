@@ -123,7 +123,7 @@ enum SerializationSection { Init, Metadata, Stubs, CodeSection, Done };
 
 class V8_EXPORT_PRIVATE NativeModuleSerializer {
  public:
-  explicit NativeModuleSerializer(Isolate*, const NativeModule*);
+  explicit NativeModuleSerializer(const NativeModule*);
   size_t Measure() const;
   size_t Write(Vector<byte>);
   bool IsDone() const { return state_ == Done; }
@@ -141,20 +141,12 @@ class V8_EXPORT_PRIVATE NativeModuleSerializer {
   void BufferCodeInAllocatedScratch(const WasmCode*);
   void BufferCurrentWasmCode();
   size_t DrainBuffer(Vector<byte> dest);
-  uint32_t EncodeBuiltinOrStub(Address);
 
-  Isolate* const isolate_ = nullptr;
   const NativeModule* const native_module_ = nullptr;
   SerializationSection state_ = Init;
   uint32_t index_ = 0;
   std::vector<byte> scratch_;
   Vector<byte> remaining_;
-  // wasm and copied stubs reverse lookup
-  std::map<Address, uint32_t> wasm_targets_lookup_;
-  // immovable builtins and runtime entries lookup
-  std::map<Address, uint32_t> reference_table_lookup_;
-  std::map<Address, uint32_t> stub_lookup_;
-  std::map<Address, uint32_t> builtin_lookup_;
 };
 
 class V8_EXPORT_PRIVATE NativeModuleDeserializer {
@@ -181,27 +173,9 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
   uint32_t index_ = 0;
 };
 
-NativeModuleSerializer::NativeModuleSerializer(Isolate* isolate,
-                                               const NativeModule* module)
-    : isolate_(isolate), native_module_(module) {
-  DCHECK_NOT_NULL(isolate_);
+NativeModuleSerializer::NativeModuleSerializer(const NativeModule* module)
+    : native_module_(module) {
   DCHECK_NOT_NULL(native_module_);
-  // TODO(mtrofin): persist the export wrappers. Ideally, we'd only persist
-  // the unique ones, i.e. the cache.
-  ExternalReferenceTable* table = ExternalReferenceTable::instance(isolate_);
-  for (uint32_t i = 0; i < table->size(); ++i) {
-    Address addr = table->address(i);
-    reference_table_lookup_.insert(std::make_pair(addr, i));
-  }
-  // defer populating the stub_lookup_ to when we buffer the stubs
-  for (auto pair : native_module_->trampolines_) {
-    v8::internal::Code* code = Code::GetCodeFromTargetAddress(pair.first);
-    int builtin_index = code->builtin_index();
-    if (builtin_index >= 0) {
-      uint32_t tag = static_cast<uint32_t>(builtin_index);
-      builtin_lookup_.insert(std::make_pair(pair.second, tag));
-    }
-  }
   BufferHeader();
   state_ = Metadata;
 }
@@ -285,23 +259,17 @@ void NativeModuleSerializer::BufferCopiedStubs() {
   Writer writer(remaining_);
   writer.Write(
       static_cast<uint32_t>((buff_size - sizeof(uint32_t)) / sizeof(uint32_t)));
-  uint32_t stub_id = 0;
 
   for (auto pair : native_module_->stubs_) {
     uint32_t key = pair.first;
     writer.Write(key);
-    stub_lookup_.insert(
-        std::make_pair(pair.second->instructions().start(), stub_id));
-    ++stub_id;
   }
 
   for (auto pair : native_module_->trampolines_) {
     v8::internal::Code* code = Code::GetCodeFromTargetAddress(pair.first);
     int builtin_index = code->builtin_index();
     if (builtin_index < 0) {
-      stub_lookup_.insert(std::make_pair(pair.second, stub_id));
       writer.Write(code->stub_key());
-      ++stub_id;
     }
   }
 }
@@ -352,7 +320,7 @@ void NativeModuleSerializer::BufferCodeInAllocatedScratch(
   writer.Write(code->protected_instructions().size());
   writer.Write(code->tier());
   // next is the code, which we have to reloc.
-  Address serialized_code_start = writer.current_buffer().start();
+  // Address serialized_code_start = writer.current_buffer().start();
   // write the code and everything else
   writer.WriteVector(code->instructions());
   writer.WriteVector(code->reloc_info());
@@ -361,55 +329,6 @@ void NativeModuleSerializer::BufferCodeInAllocatedScratch(
       {reinterpret_cast<const byte*>(code->protected_instructions().data()),
        sizeof(trap_handler::ProtectedInstructionData) *
            code->protected_instructions().size()});
-  // now relocate the code
-  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-             RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-             RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY);
-  RelocIterator orig_iter(code->instructions(), code->reloc_info(),
-                          code->constant_pool(), mask);
-  for (RelocIterator
-           iter({serialized_code_start, code->instructions().size()},
-                code->reloc_info(),
-                serialized_code_start + code->constant_pool_offset(), mask);
-       !iter.done(); iter.next(), orig_iter.next()) {
-    RelocInfo::Mode mode = orig_iter.rinfo()->rmode();
-    switch (mode) {
-      case RelocInfo::CODE_TARGET: {
-        Address orig_target = orig_iter.rinfo()->target_address();
-        uint32_t tag = EncodeBuiltinOrStub(orig_target);
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      case RelocInfo::WASM_CALL: {
-        Address orig_target = orig_iter.rinfo()->wasm_call_address();
-        uint32_t tag = wasm_targets_lookup_[orig_target];
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      case RelocInfo::RUNTIME_ENTRY: {
-        Address orig_target = orig_iter.rinfo()->target_address();
-        uint32_t tag = reference_table_lookup_[orig_target];
-        SetWasmCalleeTag(iter.rinfo(), tag);
-      } break;
-      default:
-        UNREACHABLE();
-    }
-  }
-}
-
-uint32_t NativeModuleSerializer::EncodeBuiltinOrStub(Address address) {
-  auto builtin_iter = builtin_lookup_.find(address);
-  uint32_t tag = 0;
-  if (builtin_iter != builtin_lookup_.end()) {
-    uint32_t id = builtin_iter->second;
-    DCHECK_LT(id, std::numeric_limits<uint16_t>::max());
-    tag = id << 16;
-  } else {
-    auto stub_iter = stub_lookup_.find(address);
-    DCHECK(stub_iter != stub_lookup_.end());
-    uint32_t id = stub_iter->second;
-    DCHECK_LT(id, std::numeric_limits<uint16_t>::max());
-    tag = id & 0x0000FFFF;
-  }
-  return tag;
 }
 
 size_t NativeModuleSerializer::Write(Vector<byte> dest) {
@@ -461,7 +380,7 @@ size_t NativeModuleSerializer::Write(Vector<byte> dest) {
 std::pair<std::unique_ptr<const byte[]>, size_t> SerializeNativeModule(
     Isolate* isolate, Handle<WasmCompiledModule> compiled_module) {
   NativeModule* native_module = compiled_module->GetNativeModule();
-  NativeModuleSerializer serializer(isolate, native_module);
+  NativeModuleSerializer serializer(native_module);
   size_t version_size = kVersionSize;
   size_t buff_size = serializer.Measure() + version_size;
   std::unique_ptr<byte[]> ret(new byte[buff_size]);
@@ -557,40 +476,6 @@ bool NativeModuleDeserializer::ReadCode() {
   if (ret == nullptr) return false;
   native_module_->code_table_[index_] = ret;
 
-  // now relocate the code
-  int mask = RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
-             RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-             RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY);
-  for (RelocIterator iter(ret->instructions(), ret->reloc_info(),
-                          ret->constant_pool(), mask);
-       !iter.done(); iter.next()) {
-    RelocInfo::Mode mode = iter.rinfo()->rmode();
-    switch (mode) {
-      case RelocInfo::EMBEDDED_OBJECT: {
-        // We only expect {undefined}. We check for that when we add code.
-        iter.rinfo()->set_target_object(isolate_->heap()->undefined_value(),
-                                        SKIP_WRITE_BARRIER);
-        break;
-      }
-      case RelocInfo::CODE_TARGET: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address target = GetTrampolineOrStubFromTag(tag);
-        iter.rinfo()->set_target_address(target, SKIP_WRITE_BARRIER,
-                                         SKIP_ICACHE_FLUSH);
-        break;
-      }
-      case RelocInfo::RUNTIME_ENTRY: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address address =
-            ExternalReferenceTable::instance(isolate_)->address(tag);
-        iter.rinfo()->set_target_runtime_entry(address, SKIP_WRITE_BARRIER,
-                                               SKIP_ICACHE_FLUSH);
-        break;
-      }
-      default:
-        break;
-    }
-  }
   if (source_position_size > 0) {
     Handle<ByteArray> source_positions = isolate_->factory()->NewByteArray(
         static_cast<int>(source_position_size), TENURED);
