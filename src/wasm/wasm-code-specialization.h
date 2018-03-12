@@ -34,13 +34,13 @@ class CodeSpecialization {
   // TODO(wasm): Prepare this for more than one indirect function table.
   void PatchTableSize(uint32_t old_size, uint32_t new_size);
   // Update all direct call sites based on the code table in the given instance.
-  void RelocateDirectCalls(Handle<WasmInstanceObject> instance);
+  void RelocateDirectCalls(NativeModule* instance);
   // Relocate an arbitrary object (e.g. function table).
   void RelocatePointer(Address old_obj, Address new_obj);
 
   // Apply all relocations and patching to all code in the instance (wasm code
   // and exported functions).
-  bool ApplyToWholeInstance(WasmInstanceObject*,
+  bool ApplyToWholeInstance(NativeModule*,
                             ICacheFlushMode = FLUSH_ICACHE_IF_NEEDED);
   // Apply all relocations and patching to one wasm code object.
   bool ApplyToWasmCode(WasmCodeWrapper,
@@ -52,7 +52,7 @@ class CodeSpecialization {
   uint32_t old_function_table_size_ = 0;
   uint32_t new_function_table_size_ = 0;
 
-  Handle<WasmInstanceObject> relocate_direct_calls_instance_;
+  NativeModule* relocate_direct_calls_instance_ = nullptr;
 
   std::unordered_map<Address, Address> pointers_to_relocate_;
 };
