@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06da859e_80031d38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-03-12T10:09:34Z",
+      "side": 1,
+      "message": "Curious: I\u0027ve never used this tag, does this force run this test?",
+      "revId": "023fc530a19384f42fb73b293d5837fd80b2c88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f09a74_afd2e780",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-03-12T10:09:34Z",
+      "side": 1,
+      "message": "nit nit :): Please use braces here for new lines.",
+      "revId": "023fc530a19384f42fb73b293d5837fd80b2c88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
