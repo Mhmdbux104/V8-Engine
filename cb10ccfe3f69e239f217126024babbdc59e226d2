@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18cd065f_b7a13468",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-12T13:56:55Z",
+      "side": 1,
+      "message": "Why are we still doing this?",
+      "range": {
+        "startLine": 651,
+        "startChar": 8,
+        "endLine": 651,
+        "endChar": 14
+      },
+      "revId": "cb10ccfe3f69e239f217126024babbdc59e226d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60263380_ab9d8d03",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-03-12T13:56:55Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 657,
+        "startChar": 8,
+        "endLine": 657,
+        "endChar": 14
+      },
+      "revId": "cb10ccfe3f69e239f217126024babbdc59e226d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
