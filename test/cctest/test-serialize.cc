@@ -3345,5 +3345,62 @@ TEST(BuiltinsHaveBuiltinIdForLazyDeserialization) {
              ->HasLazyDeserializationBuiltinId());
 }
 
+TEST(WeakArraySerializization) {
+  const char* code = "var my_func = function() { }";
+
+  DisableAlwaysOpt();
+  i::FLAG_allow_natives_syntax = true;
+  v8::StartupData blob;
+  {
+    v8::SnapshotCreator creator;
+    v8::Isolate* isolate = creator.GetIsolate();
+    {
+      v8::HandleScope handle_scope(isolate);
+      v8::Local<v8::Context> context = v8::Context::New(isolate);
+      v8::Context::Scope context_scope(context);
+
+      CompileRun(code);
+      creator.SetDefaultContext(
+          context, v8::SerializeInternalFieldsCallback(
+                       SerializeInternalFields, reinterpret_cast<void*>(2016)));
+    }
+    blob =
+        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+  }
+
+  v8::Isolate::CreateParams create_params;
+  create_params.snapshot_blob = &blob;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = TestIsolate::New(create_params);
+  {
+    v8::Isolate::Scope i_scope(isolate);
+    v8::HandleScope h_scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(
+        isolate, nullptr, v8::MaybeLocal<v8::ObjectTemplate>(),
+        v8::MaybeLocal<v8::Value>(),
+        v8::DeserializeInternalFieldsCallback(DeserializeInternalFields,
+                                              reinterpret_cast<void*>(2017)));
+    v8::Context::Scope c_scope(context);
+
+    v8::Local<v8::Value> x = CompileRun("my_func");
+    CHECK(x->IsFunction());
+    i::Handle<i::JSFunction> function =
+        i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*x));
+    i::Script* script = i::Script::cast(function->shared()->script());
+
+    // Verify that the pointers in shared_function_infos are weak.
+    for (int i = 0; i < script->shared_function_infos()->length(); ++i) {
+      MaybeObject* maybe_object = script->shared_function_infos()->Get(i);
+      HeapObject* heap_object;
+      CHECK(maybe_object->IsWeakHeapObject() ||
+            maybe_object->IsClearedWeakHeapObject() ||
+            (maybe_object->ToStrongHeapObject(&heap_object) &&
+             heap_object->IsUndefined(reinterpret_cast<i::Isolate*>(isolate))));
+    }
+  }
+  isolate->Dispose();
+  delete[] blob.data;
+}
+
 }  // namespace internal
 }  // namespace v8
