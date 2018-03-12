@@ -786,6 +786,7 @@ void WasmCodeManager::TryAllocate(size_t size, VirtualMemory* ret, void* hint) {
                                  hint, ret)) {
     DCHECK(!ret->IsReserved());
   }
+  isolate_->AdjustAmountOfExternalAllocatedMemory(static_cast<int64_t>(size));
   TRACE_HEAP("VMem alloc: %p:%p (%zu)\n", ret->address(), ret->end(),
              ret->size());
 }
@@ -1005,6 +1006,7 @@ void WasmCodeManager::Free(VirtualMemory* mem) {
   void* end = mem->end();
   size_t size = mem->size();
   mem->Free();
+  isolate_->AdjustAmountOfExternalAllocatedMemory(-static_cast<int64_t>(size));
   TRACE_HEAP("VMem Release: %p:%p (%zu)\n", start, end, size);
 }
 
