@@ -16,6 +16,24 @@
       "revId": "f98e5505eb63e5083e2ecdc493ef9e6099b2039b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0196fe_edfcbdfc",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-12T15:41:59Z",
+      "side": 1,
+      "message": "I thought so as well, and it\u0027s also mentioned here:\nhttp://en.cppreference.com/w/cpp/language/aggregate_initialization\nhttp://en.cppreference.com/w/c/language/struct_initialization\n\nHowever, since C++11 the new way to do this is actually just using \"\u003d {}\":\nhttp://en.cppreference.com/w/cpp/language/zero_initialization\n\nI tried this in compiler explorer, and using zero initialization actually prevents the warning: https://godbolt.org/g/W5sTnV",
+      "parentUuid": "017efa45_646fe8c3",
+      "revId": "f98e5505eb63e5083e2ecdc493ef9e6099b2039b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
