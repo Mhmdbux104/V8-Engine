@@ -34,6 +34,24 @@
       "revId": "f98e5505eb63e5083e2ecdc493ef9e6099b2039b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48384c06_5c1356bd",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-12T15:51:12Z",
+      "side": 1,
+      "message": "In fact, it does. But rather coincidentially. This initializes the first field to the provided 0, and the rest are default-initialized, so also zero.\nAn alternative way to zero-initialize the struct without triggering the warning is\ncontext_cache \u003d {};\nI can change the CL to this, I don\u0027t have a strong opinion here.\nI think the warning makes sense, since the old version mentioned a subset of the fields.",
+      "parentUuid": "017efa45_646fe8c3",
+      "revId": "f98e5505eb63e5083e2ecdc493ef9e6099b2039b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
