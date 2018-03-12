@@ -127,7 +127,7 @@ void UnoptimizedCompileJob::PrepareOnMainThread(Isolate* isolate) {
   parse_info_->InitFromIsolate(isolate);
   if (source->IsExternalTwoByteString() || source->IsExternalOneByteString()) {
     std::unique_ptr<Utf16CharacterStream> stream(ScannerStream::For(
-        source, shared_->start_position(), shared_->end_position()));
+        source, shared_->StartPosition(), shared_->end_position()));
     parse_info_->set_character_stream(std::move(stream));
   } else {
     source = String::Flatten(source);

@@ -82,8 +82,7 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
       }
     }
     if (scope_info->scope_type() == FUNCTION_SCOPE) {
-      nested_scope_chain_.emplace_back(scope_info,
-                                       shared_info->start_position(),
+      nested_scope_chain_.emplace_back(scope_info, shared_info->StartPosition(),
                                        shared_info->end_position());
     }
     if (!collect_non_locals) return;
@@ -219,7 +218,7 @@ int ScopeIterator::start_position() {
   }
   if (!HasContext()) return 0;
   Handle<JSFunction> js_function = handle(CurrentContext()->closure());
-  return js_function.is_null() ? 0 : js_function->shared()->start_position();
+  return js_function.is_null() ? 0 : js_function->shared()->StartPosition();
 }
 
 int ScopeIterator::end_position() {
@@ -957,7 +956,7 @@ void ScopeIterator::GetNestedScopeChain(Isolate* isolate, Scope* scope,
     // Do not collect scopes of nested inner functions inside the current one.
     // Nested arrow functions could have the same end positions.
     Handle<JSFunction> function = GetFunction();
-    if (scope->start_position() > function->shared()->start_position() &&
+    if (scope->start_position() > function->shared()->StartPosition() &&
         scope->end_position() <= function->shared()->end_position()) {
       return;
     }

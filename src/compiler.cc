@@ -201,7 +201,7 @@ void CompilationJob::RecordFunctionCompilation(
     return;
   }
 
-  int line_num = Script::GetLineNumber(script, shared->start_position()) + 1;
+  int line_num = Script::GetLineNumber(script, shared->StartPosition()) + 1;
   int column_num =
       Script::GetColumnNumber(script, shared->start_position()) + 1;
   String* script_name = script->name()->IsString()

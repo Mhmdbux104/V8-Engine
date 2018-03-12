@@ -200,6 +200,18 @@ void SharedFunctionInfo::DontAdaptArguments() {
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, start_position_and_type, start_position,
                     SharedFunctionInfo::StartPositionBits)
 
+int SharedFunctionInfo::StartPosition() const {
+  ScopeInfo* info = scope_info();
+  if (!info->HasPositionInfo()) return 0;
+  return info->StartPosition()->value();
+}
+
+int SharedFunctionInfo::EndPosition() const {
+  ScopeInfo* info = scope_info();
+  if (!info->HasPositionInfo()) return 0;
+  return info->EndPosition()->value();
+}
+
 Code* SharedFunctionInfo::code() const {
   return Code::cast(READ_FIELD(this, kCodeOffset));
 }

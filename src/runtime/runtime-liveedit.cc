@@ -46,7 +46,7 @@ RUNTIME_FUNCTION(Runtime_LiveEditFindSharedFunctionInfosForScript) {
     Handle<SharedFunctionInfo> shared = found[i];
     SharedInfoWrapper info_wrapper = SharedInfoWrapper::Create(isolate);
     Handle<String> name(shared->name(), isolate);
-    info_wrapper.SetProperties(name, shared->start_position(),
+    info_wrapper.SetProperties(name, shared->StartPosition(),
                                shared->end_position(), shared);
     result->set(i, *info_wrapper.GetJSArray());
   }
