@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e15b2ad7_2dddcb72",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3348,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-12T12:24:31Z",
+      "side": 1,
+      "message": "Is is possible to assert that there is at least one weak reference?\ni.e. not all references are undefined.",
+      "range": {
+        "startLine": 3348,
+        "startChar": 5,
+        "endLine": 3348,
+        "endChar": 21
+      },
+      "revId": "9c9eb83ec749c295cf83a8399944391a7d06824d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
