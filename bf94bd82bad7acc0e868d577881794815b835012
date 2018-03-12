@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5822b4a0_3fbdef2c",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-03-12T08:41:36Z",
+      "side": 1,
+      "message": "Yes, you are right. Sorry for missing to mention that one out. Added comment that explains this. Is that clear enough now?",
+      "parentUuid": "ac1a9247_8a55ca75",
+      "revId": "bf94bd82bad7acc0e868d577881794815b835012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f94c8e29_009ba2b0",
         "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "bf94bd82bad7acc0e868d577881794815b835012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f451b93_d1f5f067",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1211945
+      },
+      "writtenOn": "2018-03-12T08:41:36Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "f94c8e29_009ba2b0",
+      "revId": "bf94bd82bad7acc0e868d577881794815b835012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
