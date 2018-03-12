@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa0253e_ae86aa3a",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-12T14:42:14Z",
+      "side": 1,
+      "message": "Just for trybot coverage, not for landing.",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 69
+      },
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
