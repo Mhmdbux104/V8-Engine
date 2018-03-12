@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3a6ed644_aa13fe8a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-12T09:31:50Z",
+      "side": 1,
+      "message": "JSArray::length can never be undefined. I think we need to update objects-debug.cc here as well (separate CL).",
+      "parentUuid": "4d2727c8_33e82aae",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4159814c_216dd37b",
         "filename": "test/mjsunit/harmony/array-flatMap.js",
         "patchSetId": 3
