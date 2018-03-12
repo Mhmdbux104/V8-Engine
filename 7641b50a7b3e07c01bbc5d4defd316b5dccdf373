@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b717f5e_23ab534a",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-12T13:42:29Z",
+      "side": 1,
+      "message": "There is a push operation that accepts a list of registers, check it out.",
+      "revId": "7641b50a7b3e07c01bbc5d4defd316b5dccdf373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
