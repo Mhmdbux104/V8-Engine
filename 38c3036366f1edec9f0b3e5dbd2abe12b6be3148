@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3379e61_d80f2806",
+        "filename": "src/compiler/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-03-12T20:18:10Z",
+      "side": 1,
+      "message": "should this part be removed?",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 3
+      },
+      "revId": "38c3036366f1edec9f0b3e5dbd2abe12b6be3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
