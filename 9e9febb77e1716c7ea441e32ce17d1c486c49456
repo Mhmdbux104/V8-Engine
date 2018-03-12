@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f4bc3b8_36a34a5b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-12T16:51:28Z",
+      "side": 1,
+      "message": "We are already adjusting the amount of external memory in {WasmCodeManager::Commit} and {WasmCodeManager::FreeNativeModuleMemories} respectively. I have the suspicion we would now account many code objects twice. WDYT?",
+      "range": {
+        "startLine": 789,
+        "startChar": 12,
+        "endLine": 789,
+        "endChar": 49
+      },
+      "revId": "9e9febb77e1716c7ea441e32ce17d1c486c49456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
