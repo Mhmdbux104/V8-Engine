@@ -1598,6 +1598,29 @@ THREADED_TEST(NamedPropertyHandlerGetter) {
             .FromJust());
 }
 
+THREADED_TEST(NamedNoSideEffectPropertyHandlerGetter) {
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::FunctionTemplate> templ =
+      v8::FunctionTemplate::New(CcTest::isolate());
+  v8::NamedPropertyHandlerConfiguration conf(EchoNamedProperty);
+  conf.flags = v8::PropertyHandlerFlags::kHasNoSideEffect;
+  templ->InstanceTemplate()->SetHandler(flags);
+  LocalContext env;
+  env->Global()
+      ->Set(env.local(), v8_str("obj"),
+            templ->GetFunction(env.local())
+                .ToLocalChecked()
+                ->NewInstance(env.local())
+                .ToLocalChecked())
+      .FromJust();
+
+  v8::debug::EvaluateGlobal(CcTest::isolate(), v8_str("obj.x"), true)
+      .ToLocalChecked();
+  // Check default behavior.
+  v8::debug::EvaluateGlobal(CcTest::isolate(), v8_str("obj.x"), false)
+      .ToLocalChecked();
+}
+
 namespace {
 void NotInterceptingPropertyDefineCallback(
     Local<Name> name, const v8::PropertyDescriptor& desc,
