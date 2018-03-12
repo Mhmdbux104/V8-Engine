@@ -1679,7 +1679,8 @@ TNode<Object> CodeStubAssembler::LoadWeakCellValue(
 
 Node* CodeStubAssembler::LoadFixedArrayElement(Node* object, Node* index_node,
                                                int additional_offset,
-                                               ParameterMode parameter_mode) {
+                                               ParameterMode parameter_mode,
+                                               LoadPoisoning do_poison) {
   CSA_SLOW_ASSERT(this, IntPtrGreaterThanOrEqual(
                             ParameterToIntPtr(index_node, parameter_mode),
                             IntPtrConstant(0)));
@@ -1687,7 +1688,7 @@ Node* CodeStubAssembler::LoadFixedArrayElement(Node* object, Node* index_node,
       FixedArray::kHeaderSize + additional_offset - kHeapObjectTag;
   Node* offset = ElementOffsetFromIndex(index_node, HOLEY_ELEMENTS,
                                         parameter_mode, header_size);
-  return Load(MachineType::AnyTagged(), object, offset);
+  return Load(MachineType::AnyTagged(), object, offset, do_poison);
 }
 
 TNode<RawPtrT> CodeStubAssembler::LoadFixedTypedArrayBackingStore(

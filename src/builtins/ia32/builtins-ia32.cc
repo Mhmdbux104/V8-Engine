@@ -1166,10 +1166,10 @@ void Generate_InterpreterPushZeroAndArgsAndReturnAddress(
 void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     MacroAssembler* masm, InterpreterPushArgsMode mode) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- ebx : the number of arguments (not including the receiver)
   //  -- edx : the new target
   //  -- edi : the constructor
-  //  -- ebx : allocation site feedback (if available or undefined)
+  //  -- eax : allocation site feedback (if available or undefined)
   //  -- ecx : the address of the first argument to be pushed. Subsequent
   //           arguments should be consecutive above this, in the same order as
   //           they are to be pushed onto the stack.
@@ -1178,6 +1178,13 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   // We need two scratch registers. Push edi and edx onto stack.
   __ Push(edi);
   __ Push(edx);
+
+  // Swap ebx and eax. This is a workaround to avoid constant materialization in
+  // the poison register ebx when calling this builtin. The register allocator
+  // is missing a free register for this.
+  __ mov(edi, ebx);
+  __ mov(ebx, eax);
+  __ mov(eax, edi);
 
   // Push arguments and move return address to the top of stack.
   // The eax register is readonly. The ecx register will be modified. The edx
