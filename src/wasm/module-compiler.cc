@@ -58,74 +58,17 @@ namespace wasm {
 
 static constexpr int kInvalidSigIndex = -1;
 
-// A class compiling an entire module.
-class ModuleCompiler {
+double MonotonicallyIncreasingTimeInMs() {
+  return V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
+         base::Time::kMillisecondsPerSecond;
+}
+
+// The CompilationState keeps track of the compilation state of the
+// owning NativeModule, i.e. which functions are left to be compiled.
+// It contains a task manager to allow parallel and asynchronous background
+// compilation of functions.
+class CompilationState {
  public:
-  ModuleCompiler(Isolate* isolate, WasmModule* module, Handle<Code> centry_stub,
-                 wasm::NativeModule* native_module);
-
-  // The actual runnable task that performs compilations in the background.
-  class CompilationTask : public CancelableTask {
-   public:
-    ModuleCompiler* compiler_;
-    explicit CompilationTask(ModuleCompiler* compiler)
-        : CancelableTask(&compiler->background_task_manager_),
-          compiler_(compiler) {}
-
-    void RunInternal() override {
-      while (compiler_->executed_units_.CanAcceptWork() &&
-             compiler_->FetchAndExecuteCompilationUnit()) {
-      }
-
-      compiler_->OnBackgroundTaskStopped();
-    }
-  };
-
-  // The CompilationUnitBuilder builds compilation units and stores them in an
-  // internal buffer. The buffer is moved into the working queue of the
-  // ModuleCompiler when {Commit} is called.
-  class CompilationUnitBuilder {
-   public:
-    explicit CompilationUnitBuilder(ModuleCompiler* compiler)
-        : compiler_(compiler) {}
-
-    ~CompilationUnitBuilder() { DCHECK(units_.empty()); }
-
-    void AddUnit(compiler::ModuleEnv* module_env,
-                 wasm::NativeModule* native_module,
-                 const WasmFunction* function, uint32_t buffer_offset,
-                 Vector<const uint8_t> bytes, WasmName name) {
-      units_.emplace_back(new compiler::WasmCompilationUnit(
-          compiler_->isolate_, module_env, native_module,
-          wasm::FunctionBody{function->sig, buffer_offset, bytes.begin(),
-                             bytes.end()},
-          name, function->func_index, compiler_->centry_stub_,
-          compiler::WasmCompilationUnit::GetDefaultCompilationMode(),
-          compiler_->counters()));
-    }
-
-    bool Commit() {
-      if (units_.empty()) return false;
-
-      {
-        base::LockGuard<base::Mutex> guard(
-            &compiler_->compilation_units_mutex_);
-        compiler_->compilation_units_.insert(
-            compiler_->compilation_units_.end(),
-            std::make_move_iterator(units_.begin()),
-            std::make_move_iterator(units_.end()));
-      }
-      units_.clear();
-      return true;
-    }
-
-    void Clear() { units_.clear(); }
-
-   private:
-    ModuleCompiler* compiler_;
-    std::vector<std::unique_ptr<compiler::WasmCompilationUnit>> units_;
-  };
-
   class CodeGenerationSchedule {
    public:
     explicit CodeGenerationSchedule(
@@ -154,21 +97,31 @@ class ModuleCompiler {
     base::AtomicNumber<size_t> allocated_memory_{0};
   };
 
-  Counters* counters() const { return async_counters_.get(); }
+  CompilationState(internal::Isolate* isolate, Handle<Context> context);
+  ~CompilationState();
 
-  // Run by each compilation task and by the main thread (i.e. in both
-  // foreground and background threads). The no_finisher_callback is called
-  // within the result_mutex_ lock when no finishing task is running, i.e. when
-  // the finisher_is_running_ flag is not set.
-  bool FetchAndExecuteCompilationUnit(
-      std::function<void()> no_finisher_callback = nullptr);
+  void AddCallback(
+      std::function<void(std::shared_ptr<ErrorThrower>, CompilationEvent)>
+          callback);
 
+  // Inserts new functions to compile and kicks off compilation.
+  void AddCompilationUnits(
+      std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>& units);
+  std::unique_ptr<compiler::WasmCompilationUnit> GetNextCompilationUnit();
+  std::unique_ptr<compiler::WasmCompilationUnit> GetNextExecutionUnit();
+  void OnFinishedUnit(std::shared_ptr<ErrorThrower> thrower, bool empty_result);
+  void ScheduleUnitForFinishing(
+      std::unique_ptr<compiler::WasmCompilationUnit>& unit);
+
+  void CancelAndWait() { background_task_manager_.CancelAndWait(); }
   void OnBackgroundTaskStopped();
-
-  void EnableThrottling() { executed_units_.EnableThrottling(); }
+  void RestartBackgroundTasks();
+  // Only one foreground thread (finisher) is allowed to run at a time.
+  void SetFinisherIsRunning(bool value);
+  void ScheduleFinisherTask();
 
   bool CanAcceptWork() const { return executed_units_.CanAcceptWork(); }
-
+  void EnableThrottling() { executed_units_.EnableThrottling(); }
   bool ShouldIncreaseWorkload() {
     if (executed_units_.ShouldIncreaseWorkload()) {
       // Check if it actually makes sense to increase the workload.
@@ -178,57 +131,221 @@ class ModuleCompiler {
     return false;
   }
 
-  size_t InitializeCompilationUnits(const std::vector<WasmFunction>& functions,
-                                    const ModuleWireBytes& wire_bytes,
-                                    compiler::ModuleEnv* module_env);
+  internal::Isolate* Isolate() { return isolate_; }
+  Handle<Context> GetContext() { return context_; }
+  bool Failed() { return failed_; }
 
-  void RestartCompilationTasks();
+ private:
+  void StartCompilation(size_t num_functions);
 
-  size_t FinishCompilationUnits(std::vector<Handle<Code>>& results,
+  void NotifyOnEvent(std::shared_ptr<ErrorThrower> thrower,
+                     CompilationEvent event);
+
+  internal::Isolate* isolate_;
+
+  Handle<Context> context_;
+
+  std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>
+      compilation_units_;
+  std::vector<
+      std::function<void(std::shared_ptr<ErrorThrower>, CompilationEvent)>>
+      callbacks_;
+  base::Mutex compilation_units_mutex_;
+
+  CodeGenerationSchedule executed_units_;
+  // Should only be set when result_mutex_ is taken.
+  bool finisher_is_running_ = false;
+  base::Mutex result_mutex_;
+
+  CancelableTaskManager background_task_manager_;
+  std::shared_ptr<v8::TaskRunner> background_task_runner_;
+  std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
+
+  size_t num_background_tasks_ = 0;
+  size_t stopped_compilation_tasks_ = 0;
+  base::Mutex tasks_mutex_;
+
+  std::atomic<bool> failed_{false};
+
+  size_t outstanding_units_ = 0;
+
+  std::vector<DeferredHandles*> deferred_handles_;
+};
+
+// A class compiling an entire module.
+class ModuleCompiler {
+ public:
+  // The actual runnable task that performs compilations in the background.
+  class ExecuteAndFinishTask : public CancelableTask {
+   public:
+    explicit ExecuteAndFinishTask(CompilationState* compilation_state,
+                                  CancelableTaskManager* task_manager,
+                                  bool on_foreground)
+        : CancelableTask(task_manager),
+          compilation_state_(compilation_state),
+          on_foreground_(on_foreground) {}
+
+    void RunInternal() override {
+      if (on_foreground_) {
+        Isolate* isolate = compilation_state_->Isolate();
+        HandleScope scope(isolate);
+
+        isolate->set_context(*compilation_state_->GetContext());
+        RunInForeground();
+      } else {
+        RunInBackground();
+      }
+    }
+
+    void RunInForeground() {
+      if (compilation_state_->Failed()) {
+        return;
+      }
+
+      TRACE_COMPILE("(4a) Finishing compilation units...\n");
+
+      std::shared_ptr<ErrorThrower> thrower = std::make_shared<ErrorThrower>(
+          compilation_state_->Isolate(), "AsyncCompile");
+
+      // We execute for 1 ms and then reschedule the task, same as the GC.
+      double deadline = MonotonicallyIncreasingTimeInMs() + 1.0;
+      while (true) {
+        if (compilation_state_->ShouldIncreaseWorkload()) {
+          compilation_state_->RestartBackgroundTasks();
+        }
+
+        int func_index = -1;
+        WasmCodeWrapper result = ModuleCompiler::FinishCompilationUnit(
+            compilation_state_, thrower.get(), &func_index);
+
+        // Update the compilation state, and possibly notify
+        // threads waiting for events.
+        compilation_state_->OnFinishedUnit(thrower, result.is_null());
+        if (thrower->error() || result.is_null()) {
+          break;
+        }
+
+        // Make sure that the function index is valid.
+        DCHECK_LE(0, func_index);
+
+        if (deadline < MonotonicallyIncreasingTimeInMs()) {
+          // We reached the deadline. We reschedule this task and return
+          // immediately. Since we rescheduled this task already, we do not set
+          // the FinisherIsRunning flat to false.
+          compilation_state_->ScheduleFinisherTask();
+          return;
+        }
+      }
+
+      // This task finishes without being rescheduled. Therefore we set the
+      // FinisherIsRunning flag to false.
+      compilation_state_->SetFinisherIsRunning(false);
+    }
+
+    void RunInBackground() {
+      TRACE_COMPILE("(3b) Compiling...\n");
+      while (compilation_state_->CanAcceptWork()) {
+        DisallowHandleAllocation no_handle;
+        DisallowHeapAllocation no_allocation;
+
+        if (!ModuleCompiler::FetchAndExecuteCompilationUnit(
+                compilation_state_)) {
+          break;
+        }
+      }
+
+      compilation_state_->OnBackgroundTaskStopped();
+    }
+
+   private:
+    CompilationState* compilation_state_;
+    bool on_foreground_;
+  };
+
+  // The CompilationUnitBuilder builds compilation units and stores them in an
+  // internal buffer. The buffer is moved into the working queue of the
+  // ModuleCompiler when {Commit} is called.
+  class CompilationUnitBuilder {
+   public:
+    explicit CompilationUnitBuilder(CompilationState* compilation_state,
+                                    Handle<Code> centry_stub)
+        : compilation_state_(compilation_state), centry_stub_(centry_stub) {}
+
+    ~CompilationUnitBuilder() { DCHECK(units_.empty()); }
+
+    void AddUnit(compiler::ModuleEnv* module_env,
+                 wasm::NativeModule* native_module,
+                 const WasmFunction* function, uint32_t buffer_offset,
+                 Vector<const uint8_t> bytes, WasmName name) {
+      units_.emplace_back(new compiler::WasmCompilationUnit(
+          compilation_state_->Isolate(), module_env, native_module,
+          wasm::FunctionBody{function->sig, buffer_offset, bytes.begin(),
+                             bytes.end()},
+          name, function->func_index, centry_stub_,
+          compiler::WasmCompilationUnit::GetDefaultCompilationMode(),
+          compilation_state_->Isolate()->async_counters().get()));
+    }
+
+    bool Commit() {
+      if (units_.empty()) return false;
+      compilation_state_->AddCompilationUnits(units_);
+      units_.clear();
+      return true;
+    }
+
+    void Clear() { units_.clear(); }
+
+   private:
+    CompilationState* compilation_state_;
+    Handle<Code> centry_stub_;
+    std::vector<std::unique_ptr<compiler::WasmCompilationUnit>> units_;
+  };
+
+  // Run by each compilation task and by the main thread (i.e. in both
+  // foreground and background threads). The no_finisher_callback is called
+  // within the result_mutex_ lock when no finishing task is running, i.e. when
+  // the finisher_is_running_ flag is not set.
+  static bool FetchAndExecuteCompilationUnit(
+      CompilationState* compilation_state);
+
+  static size_t InitializeCompilationUnits(
+      const std::vector<WasmFunction>& functions,
+      const ModuleWireBytes& wire_bytes, compiler::ModuleEnv* module_env,
+      Handle<Code> centry_stub, NativeModule* native_module);
+
+  static size_t FinishCompilationUnits(CompilationState* compilation_state,
+                                       ErrorThrower* thrower);
+
+  static WasmCodeWrapper FinishCompilationUnit(
+      CompilationState* compilation_state, ErrorThrower* thrower,
+      int* func_index);
+
+  static void CompileInParallel(Isolate* isolate, NativeModule* native_module,
+                                const ModuleWireBytes& wire_bytes,
+                                compiler::ModuleEnv* module_env,
+                                std::vector<Handle<Code>>& results,
+                                Handle<Code> centry_stub,
                                 ErrorThrower* thrower);
 
-  bool IsFinisherRunning() const { return finisher_is_running_; }
+  static void CompileSequentially(Isolate* isolate, NativeModule* native_module,
+                                  const ModuleWireBytes& wire_bytes,
+                                  compiler::ModuleEnv* module_env,
+                                  std::vector<Handle<Code>>& results,
+                                  ErrorThrower* thrower);
 
-  void SetFinisherIsRunning(bool value);
+  static void ValidateSequentially(Isolate* isolate,
+                                   const ModuleWireBytes& wire_bytes,
+                                   compiler::ModuleEnv* module_env,
+                                   ErrorThrower* thrower);
 
-  WasmCodeWrapper FinishCompilationUnit(ErrorThrower* thrower, int* func_index);
-
-  void CompileInParallel(const ModuleWireBytes& wire_bytes,
-                         compiler::ModuleEnv* module_env,
-                         std::vector<Handle<Code>>& results,
-                         ErrorThrower* thrower);
-
-  void CompileSequentially(const ModuleWireBytes& wire_bytes,
-                           compiler::ModuleEnv* module_env,
-                           std::vector<Handle<Code>>& results,
-                           ErrorThrower* thrower);
-
-  void ValidateSequentially(const ModuleWireBytes& wire_bytes,
-                            compiler::ModuleEnv* module_env,
-                            ErrorThrower* thrower);
-
-  MaybeHandle<WasmModuleObject> CompileToModuleObjectInternal(
-      ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
-      const ModuleWireBytes& wire_bytes, Handle<Script> asm_js_script,
+  static MaybeHandle<WasmModuleObject> CompileToModuleObjectInternal(
+      Isolate* isolate, ErrorThrower* thrower,
+      std::unique_ptr<WasmModule> module, const ModuleWireBytes& wire_bytes,
+      Handle<Script> asm_js_script,
       Vector<const byte> asm_js_offset_table_bytes);
 
  private:
-  Isolate* isolate_;
-  WasmModule* module_;
-  const std::shared_ptr<Counters> async_counters_;
-  std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>
-      compilation_units_;
-  base::Mutex compilation_units_mutex_;
-  CodeGenerationSchedule executed_units_;
-  base::Mutex result_mutex_;
-  const int num_background_tasks_;
-  // This flag should only be set while holding result_mutex_.
-  bool finisher_is_running_ = false;
-  CancelableTaskManager background_task_manager_;
-  int stopped_compilation_tasks_ = 0;
-  base::Mutex tasks_mutex_;
-  Handle<Code> centry_stub_;
-  wasm::NativeModule* native_module_;
+  ModuleCompiler();
 };
 
 namespace {
@@ -1098,181 +1215,86 @@ const wasm::WasmCode* LazyCompilationOrchestrator::CompileDirectCall(
   return ret;
 }
 
-ModuleCompiler::CodeGenerationSchedule::CodeGenerationSchedule(
-    base::RandomNumberGenerator* random_number_generator, size_t max_memory)
-    : random_number_generator_(random_number_generator),
-      max_memory_(max_memory) {
-  DCHECK_NOT_NULL(random_number_generator_);
-  DCHECK_GT(max_memory_, 0);
-}
-
-void ModuleCompiler::CodeGenerationSchedule::Schedule(
-    std::unique_ptr<compiler::WasmCompilationUnit>&& item) {
-  size_t cost = item->memory_cost();
-  schedule_.push_back(std::move(item));
-  allocated_memory_.Increment(cost);
-}
-
-bool ModuleCompiler::CodeGenerationSchedule::CanAcceptWork() const {
-  return (!throttle_ || allocated_memory_.Value() <= max_memory_);
-}
-
-bool ModuleCompiler::CodeGenerationSchedule::ShouldIncreaseWorkload() const {
-  // Half the memory is unused again, we can increase the workload again.
-  return (!throttle_ || allocated_memory_.Value() <= max_memory_ / 2);
-}
-
-std::unique_ptr<compiler::WasmCompilationUnit>
-ModuleCompiler::CodeGenerationSchedule::GetNext() {
-  DCHECK(!IsEmpty());
-  size_t index = GetRandomIndexInSchedule();
-  auto ret = std::move(schedule_[index]);
-  std::swap(schedule_[schedule_.size() - 1], schedule_[index]);
-  schedule_.pop_back();
-  allocated_memory_.Decrement(ret->memory_cost());
-  return ret;
-}
-
-size_t ModuleCompiler::CodeGenerationSchedule::GetRandomIndexInSchedule() {
-  double factor = random_number_generator_->NextDouble();
-  size_t index = (size_t)(factor * schedule_.size());
-  DCHECK_GE(index, 0);
-  DCHECK_LT(index, schedule_.size());
-  return index;
-}
-
-ModuleCompiler::ModuleCompiler(Isolate* isolate, WasmModule* module,
-                               Handle<Code> centry_stub,
-                               wasm::NativeModule* native_module)
-    : isolate_(isolate),
-      module_(module),
-      async_counters_(isolate->async_counters()),
-      executed_units_(
-          isolate->random_number_generator(),
-          (isolate->heap()->memory_allocator()->code_range()->valid()
-               ? isolate->heap()->memory_allocator()->code_range()->size()
-               : isolate->heap()->code_space()->Capacity()) /
-              2),
-      num_background_tasks_(
-          Min(FLAG_wasm_num_compilation_tasks,
-              V8::GetCurrentPlatform()->NumberOfWorkerThreads())),
-      stopped_compilation_tasks_(num_background_tasks_),
-      centry_stub_(centry_stub),
-      native_module_(native_module) {}
-
-// The actual runnable task that performs compilations in the background.
-void ModuleCompiler::OnBackgroundTaskStopped() {
-  base::LockGuard<base::Mutex> guard(&tasks_mutex_);
-  ++stopped_compilation_tasks_;
-  DCHECK_LE(stopped_compilation_tasks_, num_background_tasks_);
-}
-
 // Run by each compilation task. The no_finisher_callback is called
 // within the result_mutex_ lock when no finishing task is running,
 // i.e. when the finisher_is_running_ flag is not set.
 bool ModuleCompiler::FetchAndExecuteCompilationUnit(
-    std::function<void()> no_finisher_callback) {
+    CompilationState* compilation_state) {
   DisallowHeapAllocation no_allocation;
   DisallowHandleAllocation no_handles;
   DisallowHandleDereference no_deref;
   DisallowCodeDependencyChange no_dependency_change;
 
-  std::unique_ptr<compiler::WasmCompilationUnit> unit;
-  {
-    base::LockGuard<base::Mutex> guard(&compilation_units_mutex_);
-    if (compilation_units_.empty()) return false;
-    unit = std::move(compilation_units_.back());
-    compilation_units_.pop_back();
-  }
+  std::unique_ptr<compiler::WasmCompilationUnit> unit =
+      compilation_state->GetNextCompilationUnit();
+  if (unit == nullptr) return false;
+
   unit->ExecuteCompilation();
-  {
-    base::LockGuard<base::Mutex> guard(&result_mutex_);
-    executed_units_.Schedule(std::move(unit));
-    if (no_finisher_callback != nullptr && !finisher_is_running_) {
-      no_finisher_callback();
-      // We set the flag here so that not more than one finisher is started.
-      finisher_is_running_ = true;
-    }
-  }
+  compilation_state->ScheduleUnitForFinishing(unit);
+
   return true;
 }
 
 size_t ModuleCompiler::InitializeCompilationUnits(
     const std::vector<WasmFunction>& functions,
-    const ModuleWireBytes& wire_bytes, compiler::ModuleEnv* module_env) {
+    const ModuleWireBytes& wire_bytes, compiler::ModuleEnv* module_env,
+    Handle<Code> centry_stub, NativeModule* native_module) {
   uint32_t start = module_env->module->num_imported_functions +
                    FLAG_skip_compiling_wasm_funcs;
   uint32_t num_funcs = static_cast<uint32_t>(functions.size());
   uint32_t funcs_to_compile = start > num_funcs ? 0 : num_funcs - start;
-  CompilationUnitBuilder builder(this);
+  CompilationUnitBuilder builder(native_module->GetCompilationState(),
+                                 centry_stub);
   for (uint32_t i = start; i < num_funcs; ++i) {
     const WasmFunction* func = &functions[i];
     uint32_t buffer_offset = func->code.offset();
     Vector<const uint8_t> bytes(wire_bytes.start() + func->code.offset(),
                                 func->code.end_offset() - func->code.offset());
     WasmName name = wire_bytes.GetName(func);
-    DCHECK_NOT_NULL(native_module_);
-    builder.AddUnit(module_env, native_module_, func, buffer_offset, bytes,
+    DCHECK_NOT_NULL(native_module);
+    builder.AddUnit(module_env, native_module, func, buffer_offset, bytes,
                     name);
   }
   builder.Commit();
   return funcs_to_compile;
 }
 
-void ModuleCompiler::RestartCompilationTasks() {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
-  std::shared_ptr<v8::TaskRunner> task_runner =
-      V8::GetCurrentPlatform()->GetWorkerThreadsTaskRunner(v8_isolate);
-
-  base::LockGuard<base::Mutex> guard(&tasks_mutex_);
-  for (; stopped_compilation_tasks_ > 0; --stopped_compilation_tasks_) {
-    task_runner->PostTask(base::make_unique<CompilationTask>(this));
-  }
-}
-
 size_t ModuleCompiler::FinishCompilationUnits(
-    std::vector<Handle<Code>>& results, ErrorThrower* thrower) {
+    CompilationState* compilation_state, ErrorThrower* thrower) {
   size_t finished = 0;
   while (true) {
     int func_index = -1;
-    WasmCodeWrapper result = FinishCompilationUnit(thrower, &func_index);
+
+    WasmCodeWrapper result =
+        FinishCompilationUnit(compilation_state, thrower, &func_index);
+
     if (func_index < 0) break;
     ++finished;
     DCHECK_IMPLIES(result.is_null(), thrower->error());
     if (result.is_null()) break;
-    if (result.IsCodeObject()) {
-      results[func_index] = result.GetCode();
-    }
   }
-  bool do_restart;
-  {
-    base::LockGuard<base::Mutex> guard(&compilation_units_mutex_);
-    do_restart = !compilation_units_.empty();
-  }
-  if (do_restart) RestartCompilationTasks();
+  if (compilation_state->ShouldIncreaseWorkload())
+    compilation_state->RestartBackgroundTasks();
   return finished;
 }
 
-void ModuleCompiler::SetFinisherIsRunning(bool value) {
-  base::LockGuard<base::Mutex> guard(&result_mutex_);
-  finisher_is_running_ = value;
-}
-
-WasmCodeWrapper ModuleCompiler::FinishCompilationUnit(ErrorThrower* thrower,
-                                                      int* func_index) {
-  std::unique_ptr<compiler::WasmCompilationUnit> unit;
-  {
-    base::LockGuard<base::Mutex> guard(&result_mutex_);
-    if (executed_units_.IsEmpty()) return {};
-    unit = executed_units_.GetNext();
-  }
+WasmCodeWrapper ModuleCompiler::FinishCompilationUnit(
+    CompilationState* compilation_state, ErrorThrower* thrower,
+    int* func_index) {
+  std::unique_ptr<compiler::WasmCompilationUnit> unit =
+      compilation_state->GetNextExecutionUnit();
+  if (unit == nullptr) return {};
   *func_index = unit->func_index();
+  DCHECK_LE(0, *func_index);
   return unit->FinishCompilation(thrower);
 }
 
-void ModuleCompiler::CompileInParallel(const ModuleWireBytes& wire_bytes,
+void ModuleCompiler::CompileInParallel(Isolate* isolate,
+                                       NativeModule* native_module,
+                                       const ModuleWireBytes& wire_bytes,
                                        compiler::ModuleEnv* module_env,
                                        std::vector<Handle<Code>>& results,
+                                       Handle<Code> centry_stub,
                                        ErrorThrower* thrower) {
   const WasmModule* module = module_env->module;
   // Data structures for the parallel compilation.
@@ -1280,54 +1302,69 @@ void ModuleCompiler::CompileInParallel(const ModuleWireBytes& wire_bytes,
   //-----------------------------------------------------------------------
   // For parallel compilation:
   // 1) The main thread allocates a compilation unit for each wasm function
-  //    and stores them in the vector {compilation_units}.
-  // 2) The main thread spawns {CompilationTask} instances which run on
+  //    and stores them in the vector {compilation_units} within the
+  //    {compilation_state}. By adding units to the {compilation_state}, new
+  //    {ExecutAndFinishTask} instances are spawned which run on
   //    the background threads.
-  // 3.a) The background threads and the main thread pick one compilation
+  // 2.a) The background threads and the main thread pick one compilation
   //      unit at a time and execute the parallel phase of the compilation
   //      unit. After finishing the execution of the parallel phase, the
   //      result is enqueued in {executed_units}.
-  // 3.b) If {executed_units} contains a compilation unit, the main thread
+  // 2.b) If {executed_units} contains a compilation unit, the main thread
   //      dequeues it and finishes the compilation.
-  // 4) After the parallel phase of all compilation units has started, the
+  // 3) After the parallel phase of all compilation units has started, the
   //    main thread waits for all {CompilationTask} instances to finish.
-  // 5) The main thread finishes the compilation.
+  //    The main thread finishes the compilation.
 
   // Turn on the {CanonicalHandleScope} so that the background threads can
   // use the node cache.
-  CanonicalHandleScope canonical(isolate_);
+  CanonicalHandleScope canonical(isolate);
+
+  /*
+    base::ConditionVariable task_barrier;
+    base::Mutex task_mutex;
+    auto WaitForTasks = [&](ErrorThrower* thrower, CompilationEvent event)
+    { return task_barrier.NotifyOne(); };
+    */
+
+  CompilationState* compilation_state = native_module->GetCompilationState();
+  compilation_state->EnableThrottling();
+  compilation_state->SetFinisherIsRunning(true);
 
   // 1) The main thread allocates a compilation unit for each wasm function
-  //    and stores them in the vector {compilation_units}.
-  InitializeCompilationUnits(module->functions, wire_bytes, module_env);
-  executed_units_.EnableThrottling();
-
-  // 2) The main thread spawns {CompilationTask} instances which run on
+  //    and stores them in the vector {compilation_units} within the
+  //    {compilation_state}. By adding units to the {compilation_state}, new
+  //    {ExecutAndFinishTask} instances are spawned which run on
   //    the background threads.
-  RestartCompilationTasks();
+  InitializeCompilationUnits(module->functions, wire_bytes, module_env,
+                             centry_stub, native_module);
 
-  // 3.a) The background threads and the main thread pick one compilation
+  // 2.a) The background threads and the main thread pick one compilation
   //      unit at a time and execute the parallel phase of the compilation
   //      unit. After finishing the execution of the parallel phase, the
   //      result is enqueued in {executed_units}.
   //      The foreground task bypasses waiting on memory threshold, because
   //      its results will immediately be converted to code (below).
-  while (FetchAndExecuteCompilationUnit()) {
-    // 3.b) If {executed_units} contains a compilation unit, the main thread
+  while (FetchAndExecuteCompilationUnit(compilation_state)) {
+    // 2.b) If {executed_units} contains a compilation unit, the main thread
     //      dequeues it and finishes the compilation unit. Compilation units
     //      are finished concurrently to the background threads to save
     //      memory.
-    FinishCompilationUnits(results, thrower);
+    FinishCompilationUnits(compilation_state, thrower);
   }
-  // 4) After the parallel phase of all compilation units has started, the
-  //    main thread waits for all {CompilationTask} instances to finish - which
-  //    happens once they all realize there's no next work item to process.
-  background_task_manager_.CancelAndWait();
-  // Finish all compilation units which have been executed while we waited.
-  FinishCompilationUnits(results, thrower);
+
+  compilation_state->CancelAndWait();
+
+  // task_barrier.Wait(&task_mutex);
+  // 3) After the parallel phase of all compilation units has started, the
+  //    main thread waits for all {CompilationTask} instances to finish.
+  //    Finish all compilation units which have been executed while we waited.
+  FinishCompilationUnits(compilation_state, thrower);
 }
 
-void ModuleCompiler::CompileSequentially(const ModuleWireBytes& wire_bytes,
+void ModuleCompiler::CompileSequentially(Isolate* isolate,
+                                         NativeModule* native_module,
+                                         const ModuleWireBytes& wire_bytes,
                                          compiler::ModuleEnv* module_env,
                                          std::vector<Handle<Code>>& results,
                                          ErrorThrower* thrower) {
@@ -1341,7 +1378,7 @@ void ModuleCompiler::CompileSequentially(const ModuleWireBytes& wire_bytes,
 
     // Compile the function.
     WasmCodeWrapper code = compiler::WasmCompilationUnit::CompileWasmFunction(
-        native_module_, thrower, isolate_, wire_bytes, module_env, &func);
+        native_module, thrower, isolate, wire_bytes, module_env, &func);
     if (code.is_null()) {
       TruncatedUserString<> name(wire_bytes.GetName(&func));
       thrower->CompileError("Compilation of #%d:%.*s failed.", i, name.length(),
@@ -1354,7 +1391,8 @@ void ModuleCompiler::CompileSequentially(const ModuleWireBytes& wire_bytes,
   }
 }
 
-void ModuleCompiler::ValidateSequentially(const ModuleWireBytes& wire_bytes,
+void ModuleCompiler::ValidateSequentially(Isolate* isolate,
+                                          const ModuleWireBytes& wire_bytes,
                                           compiler::ModuleEnv* module_env,
                                           ErrorThrower* thrower) {
   DCHECK(!thrower->error());
@@ -1368,7 +1406,8 @@ void ModuleCompiler::ValidateSequentially(const ModuleWireBytes& wire_bytes,
     FunctionBody body{func.sig, func.code.offset(), base + func.code.offset(),
                       base + func.code.end_offset()};
     DecodeResult result = VerifyWasmCodeWithStats(
-        isolate_->allocator(), module, body, module->is_wasm(), counters());
+        isolate->allocator(), module, body, module->is_wasm(),
+        isolate->async_counters().get());
     if (result.failed()) {
       TruncatedUserString<> name(wire_bytes.GetName(&func));
       thrower->CompileError("Compiling function #%d:%.*s failed: %s @+%u", i,
@@ -1383,17 +1422,9 @@ MaybeHandle<WasmModuleObject> CompileToModuleObject(
     Isolate* isolate, ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
     const ModuleWireBytes& wire_bytes, Handle<Script> asm_js_script,
     Vector<const byte> asm_js_offset_table_bytes) {
-  Handle<Code> centry_stub = CEntryStub(isolate, 1).GetCode();
-  // TODO(mstarzinger): the wasm::NativeModule parameter to the ModuleCompiler
-  // constructor is null here, and initialized in CompileToModuleObjectInternal.
-  // This is a point-in-time, until we remove the FLAG_wasm_jit_to_native flag,
-  // and stop needing a FixedArray for code for the non-native case. Otherwise,
-  // we end up moving quite a bit of initialization logic here that is also
-  // needed in CompileToModuleObjectInternal, complicating the change.
-  ModuleCompiler compiler(isolate, module.get(), centry_stub, nullptr);
-  return compiler.CompileToModuleObjectInternal(thrower, std::move(module),
-                                                wire_bytes, asm_js_script,
-                                                asm_js_offset_table_bytes);
+  return ModuleCompiler::CompileToModuleObjectInternal(
+      isolate, thrower, std::move(module), wire_bytes, asm_js_script,
+      asm_js_offset_table_bytes);
 }
 
 namespace {
@@ -1585,11 +1616,6 @@ WasmCodeWrapper UnwrapExportOrCompileImportWrapper(
           temp_code, wasm::WasmCode::kWasmToJsWrapper, import_index));
 }
 
-double MonotonicallyIncreasingTimeInMs() {
-  return V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
-         base::Time::kMillisecondsPerSecond;
-}
-
 void FunctionTableFinalizer(const v8::WeakCallbackInfo<void>& data) {
   GlobalHandles::Destroy(reinterpret_cast<Object**>(
       reinterpret_cast<JSObject**>(data.GetParameter())));
@@ -1639,35 +1665,34 @@ void ReopenHandles(Isolate* isolate, const std::vector<Handle<T>>& vec) {
 }  // namespace
 
 MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
-    ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
+    Isolate* isolate, ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
     const ModuleWireBytes& wire_bytes, Handle<Script> asm_js_script,
     Vector<const byte> asm_js_offset_table_bytes) {
+  WasmModule* wasm_module = module.get();
+  Handle<Code> centry_stub = CEntryStub(isolate, 1).GetCode();
   TimedHistogramScope wasm_compile_module_time_scope(
-      module_->is_wasm() ? counters()->wasm_compile_wasm_module_time()
-                         : counters()->wasm_compile_asm_module_time());
+      wasm_module->is_wasm()
+          ? isolate->async_counters()->wasm_compile_wasm_module_time()
+          : isolate->async_counters()->wasm_compile_asm_module_time());
   // TODO(6792): No longer needed once WebAssembly code is off heap. Use
   // base::Optional to be able to close the scope before notifying the debugger.
   base::Optional<CodeSpaceMemoryModificationScope> modification_scope(
-      base::in_place_t(), isolate_->heap());
-  // The {module} parameter is passed in to transfer ownership of the WasmModule
-  // to this function. The WasmModule itself existed already as an instance
-  // variable of the ModuleCompiler. We check here that the parameter and the
-  // instance variable actually point to the same object.
-  DCHECK_EQ(module.get(), module_);
-  // Check whether lazy compilation is enabled for this module.
-  bool lazy_compile = compile_lazy(module_);
+      base::in_place_t(), isolate->heap());
 
-  Factory* factory = isolate_->factory();
+  // Check whether lazy compilation is enabled for this module.
+  bool lazy_compile = compile_lazy(wasm_module);
+
+  Factory* factory = isolate->factory();
   // Create heap objects for script, module bytes and asm.js offset table to
   // be stored in the shared module data.
   Handle<Script> script;
   Handle<ByteArray> asm_js_offset_table;
   if (asm_js_script.is_null()) {
-    script = CreateWasmScript(isolate_, wire_bytes);
+    script = CreateWasmScript(isolate, wire_bytes);
   } else {
     script = asm_js_script;
     asm_js_offset_table =
-        isolate_->factory()->NewByteArray(asm_js_offset_table_bytes.length());
+        isolate->factory()->NewByteArray(asm_js_offset_table_bytes.length());
     asm_js_offset_table->copy_in(0, asm_js_offset_table_bytes.start(),
                                  asm_js_offset_table_bytes.length());
   }
@@ -1683,7 +1708,7 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   // The {module_wrapper} will take ownership of the {WasmModule} object,
   // and it will be destroyed when the GC reclaims the wrapper object.
   Handle<WasmModuleWrapper> module_wrapper =
-      WasmModuleWrapper::From(isolate_, module.release());
+      WasmModuleWrapper::From(isolate, module.release());
 
   // Create the shared module data.
   // TODO(clemensh): For the same module (same bytes / same hash), we should
@@ -1691,18 +1716,19 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   // breakpoints on a (potentially empty) subset of the instances.
 
   Handle<WasmSharedModuleData> shared = WasmSharedModuleData::New(
-      isolate_, module_wrapper, Handle<SeqOneByteString>::cast(module_bytes),
+      isolate, module_wrapper, Handle<SeqOneByteString>::cast(module_bytes),
       script, asm_js_offset_table);
   if (lazy_compile) WasmSharedModuleData::PrepareForLazyCompilation(shared);
 
   Handle<Code> init_builtin = lazy_compile
-                                  ? BUILTIN_CODE(isolate_, WasmCompileLazy)
-                                  : BUILTIN_CODE(isolate_, Illegal);
+                                  ? BUILTIN_CODE(isolate, WasmCompileLazy)
+                                  : BUILTIN_CODE(isolate, Illegal);
 
   // TODO(mstarzinger): remove code_table and code_table_size when we don't
   // need FLAG_wasm_jit_to_native anymore. Keep export_wrappers.
-  int code_table_size = static_cast<int>(module_->functions.size());
-  int export_wrappers_size = static_cast<int>(module_->num_exported_functions);
+  int code_table_size = static_cast<int>(wasm_module->functions.size());
+  int export_wrappers_size =
+      static_cast<int>(wasm_module->num_exported_functions);
   Handle<FixedArray> code_table =
       factory->NewFixedArray(static_cast<int>(code_table_size), TENURED);
   Handle<FixedArray> export_wrappers =
@@ -1715,59 +1741,64 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   for (int i = 0, e = export_wrappers->length(); i < e; ++i) {
     export_wrappers->set(i, *init_builtin);
   }
-  auto env = CreateDefaultModuleEnv(isolate_, module_, init_builtin);
+  auto env = CreateDefaultModuleEnv(isolate, wasm_module, init_builtin);
 
   // Create the compiled module object and populate with compiled functions
   // and information needed at instantiation time. This object needs to be
   // serializable. Instantiation may occur off a deserialized version of this
   // object.
   Handle<WasmCompiledModule> compiled_module = NewCompiledModule(
-      isolate_, shared->module(), code_table, export_wrappers, env.get());
-  native_module_ = compiled_module->GetNativeModule();
+      isolate, shared->module(), code_table, export_wrappers, env.get());
+  NativeModule* native_module = compiled_module->GetNativeModule();
   compiled_module->OnWasmModuleDecodingComplete(shared);
   if (lazy_compile) {
-    Handle<FixedArray> lazy_compile_data = isolate_->factory()->NewFixedArray(
-        static_cast<int>(module_->functions.size()), TENURED);
+    Handle<FixedArray> lazy_compile_data = isolate->factory()->NewFixedArray(
+        static_cast<int>(wasm_module->functions.size()), TENURED);
     compiled_module->set_lazy_compile_data(*lazy_compile_data);
   }
 
   if (!lazy_compile) {
     size_t funcs_to_compile =
-        module_->functions.size() - module_->num_imported_functions;
+        wasm_module->functions.size() - wasm_module->num_imported_functions;
     bool compile_parallel =
         !FLAG_trace_wasm_decoder && FLAG_wasm_num_compilation_tasks > 0 &&
         funcs_to_compile > 1 &&
         V8::GetCurrentPlatform()->NumberOfWorkerThreads() > 0;
     // Avoid a race condition by collecting results into a second vector.
     std::vector<Handle<Code>> results;
-
     if (compile_parallel) {
-      CompileInParallel(wire_bytes, env.get(), results, thrower);
+      TRACE_COMPILE("Compiling in parallel\n");
+      CompileInParallel(isolate, native_module, wire_bytes, env.get(), results,
+                        centry_stub, thrower);
     } else {
-      CompileSequentially(wire_bytes, env.get(), results, thrower);
+      TRACE_COMPILE("Compiling sequentially\n");
+      CompileSequentially(isolate, native_module, wire_bytes, env.get(),
+                          results, thrower);
     }
     if (thrower->error()) return {};
 
-    RecordStats(native_module_, counters());
+    RecordStats(native_module, isolate->async_counters().get());
   } else {
-    if (module_->is_wasm()) {
+    if (wasm_module->is_wasm()) {
       // Validate wasm modules for lazy compilation. Don't validate asm.js
       // modules, they are valid by construction (otherwise a CHECK will fail
       // during lazy compilation).
       // TODO(clemensh): According to the spec, we can actually skip validation
       // at module creation time, and return a function that always traps at
       // (lazy) compilation time.
-      ValidateSequentially(wire_bytes, env.get(), thrower);
+      ValidateSequentially(isolate, wire_bytes, env.get(), thrower);
     }
-    native_module_->SetLazyBuiltin(BUILTIN_CODE(isolate_, WasmCompileLazy));
+
+    native_module->SetLazyBuiltin(BUILTIN_CODE(isolate, WasmCompileLazy));
   }
   if (thrower->error()) return {};
 
   // Compile JS->wasm wrappers for exported functions.
-  CompileJsToWasmWrappers(isolate_, compiled_module, counters());
+  CompileJsToWasmWrappers(isolate, compiled_module,
+                          isolate->async_counters().get());
 
   Handle<WasmModuleObject> result =
-      WasmModuleObject::New(isolate_, compiled_module);
+      WasmModuleObject::New(isolate, compiled_module);
 
   // If we created a wasm script, finish it now and make it public to the
   // debugger.
@@ -1776,7 +1807,7 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
     // debugger.
     modification_scope.reset();
     script->set_wasm_compiled_module(*compiled_module);
-    isolate_->debug()->OnAfterCompile(script);
+    isolate->debug()->OnAfterCompile(script);
   }
 
   return result;
@@ -3252,6 +3283,11 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 
   void RunInForeground() override {
     TRACE_COMPILE("(2) Prepare and start compile...\n");
+
+    // Make sure all compilation tasks stopped running. Decoding (async step)
+    // is done.
+    job_->background_task_manager_.CancelAndWait();
+
     Isolate* isolate = job_->isolate_;
     Factory* factory = isolate->factory();
 
@@ -3271,7 +3307,7 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
       // them in the concurrent steps.
       DeferredHandleScope deferred(isolate);
 
-      centry_stub = Handle<Code>(*centry_stub, isolate);
+      job_->centry_stub_ = Handle<Code>(*centry_stub, isolate);
       job_->code_table_ = Handle<FixedArray>(*job_->code_table_, isolate);
       compiler::ModuleEnv* env = job_->module_env_.get();
       ReopenHandles(isolate, env->function_code);
@@ -3294,11 +3330,9 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     job_->compiled_module_ =
         NewCompiledModule(job_->isolate_, module_, job_->code_table_,
                           export_wrappers, job_->module_env_.get());
-
-    job_->compiler_.reset(
-        new ModuleCompiler(isolate, module_, centry_stub,
-                           job_->compiled_module_->GetNativeModule()));
-    job_->compiler_->EnableThrottling();
+    job_->compiled_module_->GetNativeModule()
+        ->GetCompilationState()
+        ->EnableThrottling();
 
     {
       DeferredHandleScope deferred(job_->isolate_);
@@ -3314,23 +3348,22 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
       return;
     }
 
-    // Start asynchronous compilation tasks.
-    int num_background_tasks =
-        Max(1, Min(static_cast<int>(num_functions),
-                   Min(FLAG_wasm_num_compilation_tasks,
-                       V8::GetCurrentPlatform()->NumberOfWorkerThreads())));
+    CompilationState* compilation_state =
+        job_->compiled_module_->GetNativeModule()->GetCompilationState();
+    compilation_state->AddCallback(
+        std::bind(&AsyncCompileJob::OnFinishedCompile, job_,
+                  std::placeholders::_1, std::placeholders::_2));
+
     if (start_compilation_) {
       // TODO(ahaas): Try to remove the {start_compilation_} check when
       // streaming decoding is done in the background. If
       // InitializeCompilationUnits always returns 0 for streaming compilation,
       // then DoAsync would do the same as NextStep already.
-      job_->outstanding_units_ = job_->compiler_->InitializeCompilationUnits(
-          module_->functions, job_->wire_bytes_, job_->module_env_.get());
 
-      job_->DoAsync<ExecuteAndFinishCompilationUnits>(num_background_tasks);
-    } else {
-      job_->stopped_tasks_ = num_background_tasks;
-      job_->NextStep<ExecuteAndFinishCompilationUnits>(num_background_tasks);
+      // Add compilation units and kick off compilation.
+      ModuleCompiler::InitializeCompilationUnits(
+          module_->functions, job_->wire_bytes_, job_->module_env_.get(),
+          job_->centry_stub_, job_->compiled_module_->GetNativeModule());
     }
   }
 };
@@ -3338,103 +3371,40 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 //==========================================================================
 // Step 3 (async x K tasks): Execute compilation units.
 //==========================================================================
+
+void AsyncCompileJob::OnFinishedCompile(std::shared_ptr<ErrorThrower> thrower,
+                                        CompilationEvent event) {
+  DoSync<ExecuteAndFinishCompilationUnits>(thrower, event);
+}
+
+//==========================================================================
+// Step 3 (async x K tasks): Execute compilation units.
+//==========================================================================
 class AsyncCompileJob::ExecuteAndFinishCompilationUnits : public CompileStep {
  public:
-  explicit ExecuteAndFinishCompilationUnits(int num_compile_tasks)
-      : CompileStep(num_compile_tasks) {}
-
-  void RunInBackground() override {
-    std::function<void()> StartFinishCompilationUnit = [this]() {
-      if (!failed_) job_->StartForegroundTask();
-    };
-
-    TRACE_COMPILE("(3) Compiling...\n");
-    while (job_->compiler_->CanAcceptWork()) {
-      if (failed_) break;
-      DisallowHandleAllocation no_handle;
-      DisallowHeapAllocation no_allocation;
-      if (!job_->compiler_->FetchAndExecuteCompilationUnit(
-              StartFinishCompilationUnit)) {
-        break;
-      }
-    }
-    job_->stopped_tasks_.Increment(1);
-  }
+  explicit ExecuteAndFinishCompilationUnits(
+      std::shared_ptr<ErrorThrower> thrower, CompilationEvent event)
+      : thrower_(thrower), event_(event) {}
 
   void RunInForeground() override {
-    // TODO(6792): No longer needed once WebAssembly code is off heap.
-    // Use base::Optional to be able to close the scope before we resolve or
-    // reject the promise.
-    base::Optional<CodeSpaceMemoryModificationScope> modification_scope(
-        base::in_place_t(), job_->isolate_->heap());
-    TRACE_COMPILE("(4a) Finishing compilation units...\n");
-    if (failed_) {
-      // The job failed already, no need to do more work.
-      job_->compiler_->SetFinisherIsRunning(false);
-      return;
-    }
-    ErrorThrower thrower(job_->isolate_, "AsyncCompile");
+    TRACE_COMPILE("(4b) Callback received from compilation state.\n");
 
-    // We execute for 1 ms and then reschedule the task, same as the GC.
-    double deadline = MonotonicallyIncreasingTimeInMs() + 1.0;
-
-    while (true) {
-      if (job_->compiler_->ShouldIncreaseWorkload()) {
-        job_->RestartBackgroundTasks();
-      }
-
-      int func_index = -1;
-
-      WasmCodeWrapper result =
-          job_->compiler_->FinishCompilationUnit(&thrower, &func_index);
-
-      if (thrower.error()) {
-        // An error was detected, we stop compiling and wait for the
-        // background tasks to finish.
-        failed_ = true;
+    switch (event_) {
+      case CompilationEvent::kFinishedBaselineCompilation:
+        if (job_->DecrementAndCheckFinisherCount())
+          job_->DoSync<FinishCompile>();
         break;
-      } else if (result.is_null()) {
-        // The working queue was empty, we break the loop. If new work units
-        // are enqueued, the background task will start this
-        // FinishCompilationUnits task again.
+      case CompilationEvent::kFailedCompilation:
+        return job_->AsyncCompileFailed(*thrower_.get());
         break;
-      } else {
-        DCHECK_LE(0, func_index);
-        if (result.IsCodeObject()) {
-          job_->code_table_->set(func_index, *result.GetCode());
-        }
-        --job_->outstanding_units_;
-      }
-
-      if (deadline < MonotonicallyIncreasingTimeInMs()) {
-        // We reached the deadline. We reschedule this task and return
-        // immediately. Since we rescheduled this task already, we do not set
-        // the FinisherIsRunning flat to false.
-        job_->StartForegroundTask();
-        return;
-      }
-    }
-    // This task finishes without being rescheduled. Therefore we set the
-    // FinisherIsRunning flag to false.
-    job_->compiler_->SetFinisherIsRunning(false);
-    if (thrower.error()) {
-      // Make sure all compilation tasks stopped running.
-      job_->background_task_manager_.CancelAndWait();
-
-      // Close the CodeSpaceMemoryModificationScope before we reject the promise
-      // in AsyncCompileFailed. Promise::Reject calls directly into JavaScript.
-      modification_scope.reset();
-      return job_->AsyncCompileFailed(thrower);
-    }
-    if (job_->outstanding_units_ == 0) {
-      // Make sure all compilation tasks stopped running.
-      job_->background_task_manager_.CancelAndWait();
-      if (job_->DecrementAndCheckFinisherCount()) job_->DoSync<FinishCompile>();
+      default:
+        UNREACHABLE();
     }
   }
 
  private:
-  std::atomic<bool> failed_{false};
+  std::shared_ptr<ErrorThrower> thrower_;
+  CompilationEvent event_;
 };
 
 //==========================================================================
@@ -3538,25 +3508,19 @@ void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(ResultBase error) {
   ModuleResult result(nullptr);
   result.MoveErrorFrom(error);
 
-  // Check if there is already a ModuleCompiler, in which case we have to clean
-  // it up as well.
-  if (job_->compiler_) {
-    // If {IsFinisherRunning} is true, then there is already a foreground task
-    // in the task queue to execute the DecodeFail step. We do not have to start
-    // a new task ourselves with DoSync.
-    if (job_->compiler_->IsFinisherRunning()) {
-      job_->NextStep<AsyncCompileJob::DecodeFail>(std::move(result));
-    } else {
-      job_->DoSync<AsyncCompileJob::DecodeFail>(std::move(result));
-    }
+  // Check if there is already a CompiledModule, in which case we have to clean
+  // up the CompilationState as well.
+  if (!job_->compiled_module_.is_null()) {
+    CompilationState* compilation_state =
+        job_->compiled_module_->GetNativeModule()->GetCompilationState();
+    compilation_state->CancelAndWait();
 
     // Clear the {compilation_unit_builder_} if it exists. This is needed
     // because there is a check in the destructor of the
     // {CompilationUnitBuilder} that it is empty.
     if (compilation_unit_builder_) compilation_unit_builder_->Clear();
-  } else {
-    job_->DoSync<AsyncCompileJob::DecodeFail>(std::move(result));
   }
+  job_->DoSync<AsyncCompileJob::DecodeFail>(std::move(result));
 }
 
 // Process the module header.
@@ -3623,8 +3587,9 @@ bool AsyncStreamingProcessor::ProcessCodeSectionHeader(size_t functions_count,
   // Set outstanding_finishers_ to 2, because both the AsyncCompileJob and the
   // AsyncStreamingProcessor have to finish.
   job_->outstanding_finishers_.SetValue(2);
-  compilation_unit_builder_.reset(
-      new ModuleCompiler::CompilationUnitBuilder(job_->compiler_.get()));
+  compilation_unit_builder_.reset(new ModuleCompiler::CompilationUnitBuilder(
+      job_->compiled_module_->GetNativeModule()->GetCompilationState(),
+      job_->centry_stub_));
   return true;
 }
 
@@ -3652,10 +3617,7 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(Vector<const uint8_t> bytes,
 
 void AsyncStreamingProcessor::CommitCompilationUnits() {
   DCHECK(compilation_unit_builder_);
-  if (compilation_unit_builder_->Commit()) {
-    // Only restart background tasks when compilation units were committed.
-    job_->RestartBackgroundTasks();
-  }
+  compilation_unit_builder_->Commit();
 }
 
 void AsyncStreamingProcessor::OnFinishedChunk() {
@@ -3674,7 +3636,7 @@ void AsyncStreamingProcessor::OnFinishedStream(std::unique_ptr<uint8_t[]> bytes,
   DCHECK(result.ok());
   job_->module_ = std::move(result.val);
   if (job_->DecrementAndCheckFinisherCount()) {
-    if (!job_->compiler_) {
+    if (job_->compiled_module_.is_null()) {
       // We are processing a WebAssembly module without code section. We need to
       // prepare compilation first before we can finish it.
       // {PrepareAndStartCompile} will call {FinishCompile} by itself if there
@@ -3696,6 +3658,198 @@ void AsyncStreamingProcessor::OnError(DecodeResult result) {
 void AsyncStreamingProcessor::OnAbort() {
   TRACE_STREAMING("Abort stream...\n");
   job_->Abort();
+}
+
+CompilationState::CodeGenerationSchedule::CodeGenerationSchedule(
+    base::RandomNumberGenerator* random_number_generator, size_t max_memory)
+    : random_number_generator_(random_number_generator),
+      max_memory_(max_memory) {
+  DCHECK_NOT_NULL(random_number_generator_);
+  DCHECK_GT(max_memory_, 0);
+}
+
+void CompilationState::CodeGenerationSchedule::Schedule(
+    std::unique_ptr<compiler::WasmCompilationUnit>&& item) {
+  size_t cost = item->memory_cost();
+  schedule_.push_back(std::move(item));
+  allocated_memory_.Increment(cost);
+}
+
+bool CompilationState::CodeGenerationSchedule::CanAcceptWork() const {
+  return (!throttle_ || allocated_memory_.Value() <= max_memory_);
+}
+
+bool CompilationState::CodeGenerationSchedule::ShouldIncreaseWorkload() const {
+  // Half the memory is unused again, we can increase the workload again.
+  return (!throttle_ || allocated_memory_.Value() <= max_memory_ / 2);
+}
+
+std::unique_ptr<compiler::WasmCompilationUnit>
+CompilationState::CodeGenerationSchedule::GetNext() {
+  DCHECK(!IsEmpty());
+  size_t index = GetRandomIndexInSchedule();
+  auto ret = std::move(schedule_[index]);
+  std::swap(schedule_[schedule_.size() - 1], schedule_[index]);
+  schedule_.pop_back();
+  allocated_memory_.Decrement(ret->memory_cost());
+  return ret;
+}
+
+size_t CompilationState::CodeGenerationSchedule::GetRandomIndexInSchedule() {
+  double factor = random_number_generator_->NextDouble();
+  size_t index = (size_t)(factor * schedule_.size());
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, schedule_.size());
+  return index;
+}
+
+CompilationState* NewCompilationState(Isolate* isolate,
+                                      Handle<Context> context) {
+  return new CompilationState(isolate, context);
+}
+
+CompilationState::CompilationState(internal::Isolate* isolate,
+                                   Handle<Context> context)
+    : isolate_(isolate),
+      executed_units_(
+          isolate->random_number_generator(),
+          (isolate->heap()->memory_allocator()->code_range()->valid()
+               ? isolate->heap()->memory_allocator()->code_range()->size()
+               : isolate->heap()->code_space()->Capacity()) /
+              2) {
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  v8::Platform* platform = V8::GetCurrentPlatform();
+  foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
+  background_task_runner_ = platform->GetWorkerThreadsTaskRunner(v8_isolate);
+
+  // The handle for the context must be deferred
+  DeferredHandleScope deferred(isolate);
+  context_ = Handle<Context>(*context);
+  deferred_handles_.push_back(deferred.Detach());
+}
+
+CompilationState::~CompilationState() {
+  background_task_manager_.CancelAndWait();
+  for (auto d : deferred_handles_) delete d;
+}
+
+void CompilationState::AddCallback(
+    std::function<void(std::shared_ptr<ErrorThrower>, CompilationEvent)>
+        callback) {
+  callbacks_.push_back(callback);
+}
+
+void CompilationState::AddCompilationUnits(
+    std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>& units) {
+  base::LockGuard<base::Mutex> guard(&compilation_units_mutex_);
+  compilation_units_.insert(compilation_units_.end(),
+                            std::make_move_iterator(units.begin()),
+                            std::make_move_iterator(units.end()));
+  StartCompilation(units.size());
+}
+
+std::unique_ptr<compiler::WasmCompilationUnit>
+CompilationState::GetNextCompilationUnit() {
+  base::LockGuard<base::Mutex> guard(&compilation_units_mutex_);
+  if (!compilation_units_.empty()) {
+    std::unique_ptr<compiler::WasmCompilationUnit> unit =
+        std::move(compilation_units_.back());
+    compilation_units_.pop_back();
+    return unit;
+  }
+
+  return std::unique_ptr<compiler::WasmCompilationUnit>();
+}
+
+std::unique_ptr<compiler::WasmCompilationUnit>
+CompilationState::GetNextExecutionUnit() {
+  base::LockGuard<base::Mutex> guard(&result_mutex_);
+  if (!executed_units_.IsEmpty()) {
+    return executed_units_.GetNext();
+  }
+
+  return std::unique_ptr<compiler::WasmCompilationUnit>();
+}
+
+void CompilationState::OnFinishedUnit(std::shared_ptr<ErrorThrower> thrower,
+                                      bool empty_result) {
+  if (thrower->error()) {
+    failed_ = true;
+    background_task_manager_.CancelAndWait();
+    NotifyOnEvent(thrower, CompilationEvent::kFailedCompilation);
+  } else if (!empty_result) {
+    DCHECK_GT(outstanding_units_, 0);
+    --outstanding_units_;
+
+    if (outstanding_units_ == 0) {
+      background_task_manager_.CancelAndWait();
+      NotifyOnEvent(thrower, CompilationEvent::kFinishedBaselineCompilation);
+    }
+  }
+}
+
+void CompilationState::ScheduleUnitForFinishing(
+    std::unique_ptr<compiler::WasmCompilationUnit>& unit) {
+  base::LockGuard<base::Mutex> guard(&result_mutex_);
+  executed_units_.Schedule(std::move(unit));
+
+  if (!finisher_is_running_) {
+    ScheduleFinisherTask();
+    // We set the flag here so that not more than one finisher is started.
+    finisher_is_running_ = true;
+  }
+}
+
+void CompilationState::OnBackgroundTaskStopped() {
+  base::LockGuard<base::Mutex> guard(&tasks_mutex_);
+  ++stopped_compilation_tasks_;
+  DCHECK_LE(stopped_compilation_tasks_, num_background_tasks_);
+}
+
+void CompilationState::RestartBackgroundTasks() {
+  base::LockGuard<base::Mutex> guard(&tasks_mutex_);
+  for (; stopped_compilation_tasks_ > 0; --stopped_compilation_tasks_) {
+    // comment in as soon as ModuleCompiler is static class
+    background_task_runner_->PostTask(
+        base::make_unique<ModuleCompiler::ExecuteAndFinishTask>(
+            this, &background_task_manager_, false));
+  }
+}
+
+void CompilationState::SetFinisherIsRunning(bool value) {
+  base::LockGuard<base::Mutex> guard(&result_mutex_);
+  finisher_is_running_ = value;
+}
+
+void CompilationState::ScheduleFinisherTask() {
+  foreground_task_runner_->PostTask(
+      base::make_unique<ModuleCompiler::ExecuteAndFinishTask>(
+          this, isolate_->cancelable_task_manager(), true));
+}
+
+void CompilationState::StartCompilation(size_t num_functions) {
+  if (stopped_compilation_tasks_ < num_background_tasks_ ||
+      num_functions == 0) {
+    // Background compilation has already started, or nothing to do
+    return;
+  }
+
+  num_background_tasks_ =
+      Max(1, Min(static_cast<int>(num_functions),
+                 Min(FLAG_wasm_num_compilation_tasks,
+                     V8::GetCurrentPlatform()->NumberOfWorkerThreads())));
+  stopped_compilation_tasks_ = num_background_tasks_;
+  outstanding_units_ += num_functions;
+
+  RestartBackgroundTasks();
+}
+
+void CompilationState::NotifyOnEvent(std::shared_ptr<ErrorThrower> thrower,
+                                     CompilationEvent event) {
+  for (std::function<void(std::shared_ptr<ErrorThrower>, CompilationEvent)>&
+           callback_function : callbacks_) {
+    callback_function(thrower, event);
+  }
 }
 
 void CompileJsToWasmWrappers(Isolate* isolate,

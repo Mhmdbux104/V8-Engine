@@ -287,6 +287,8 @@ NativeModule::NativeModule(uint32_t num_functions, uint32_t num_imports,
   owned_memory_.push_back(my_mem);
   owned_memory_.back().TakeControl(mem);
   owned_code_.reserve(num_functions);
+  Isolate* isolate = reinterpret_cast<Isolate*>(wasm_code_manager_->isolate_);
+  compilation_state_ = NewCompilationState(isolate, handle(isolate->context()));
 }
 
 void NativeModule::ResizeCodeTableForTest(size_t last_index) {
@@ -713,6 +715,7 @@ WasmCode* NativeModule::CloneCode(const WasmCode* original_code) {
 NativeModule::~NativeModule() {
   TRACE_HEAP("Deleting native module: %p\n", reinterpret_cast<void*>(this));
   wasm_code_manager_->FreeNativeModuleMemories(this);
+  free(compilation_state_);
 }
 
 WasmCodeManager::WasmCodeManager(v8::Isolate* isolate, size_t max_committed)
