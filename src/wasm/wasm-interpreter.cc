@@ -2587,17 +2587,10 @@ class ThreadImpl {
     Isolate* isolate = codemap()->instance()->GetIsolate();
     HandleScope handle_scope(isolate);
 
-    if (FLAG_wasm_jit_to_native) {
-      const wasm::WasmCode* target =
-          codemap()->GetImportedFunction(function_index);
-      return CallWasmCode(isolate, target,
-                          codemap()->module()->functions[function_index].sig);
-    } else {
-      Handle<Code> target(codemap()->GetImportedFunctionGC(function_index),
-                          isolate);
-      return CallCodeObject(isolate, target,
-                            codemap()->module()->functions[function_index].sig);
-    }
+    const wasm::WasmCode* target =
+        codemap()->GetImportedFunction(function_index);
+    return CallWasmCode(isolate, target,
+                        codemap()->module()->functions[function_index].sig);
   }
 
   ExternalCallResult CallIndirectFunction(uint32_t table_index,
@@ -2692,11 +2685,7 @@ class ThreadImpl {
     // accumulating handles in the outer scope.
     HandleScope handle_scope(isolate);
     FunctionSig* signature = module()->signatures[sig_index];
-    if (FLAG_wasm_jit_to_native) {
-      return CallWasmCode(isolate, target, signature);
-    } else {
-      return CallCodeObject(isolate, handle(target_gc, isolate), signature);
-    }
+    return CallWasmCode(isolate, target, signature);
   }
 
   inline Activation current_activation() {
