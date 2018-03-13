@@ -178,7 +178,7 @@ bool CodeSpecialization::ApplyToWholeInstance(
           DCHECK(FLAG_wasm_jit_to_native);
           const WasmCode* new_code = native_module->GetCode(exp.index);
           it.rinfo()->set_js_to_wasm_address(new_code->instructions().start(),
-                                             SKIP_ICACHE_FLUSH);
+                                             icache_flush_mode);
         } break;
         case RelocInfo::CODE_TARGET: {
           DCHECK(!FLAG_wasm_jit_to_native);
@@ -187,7 +187,7 @@ bool CodeSpecialization::ApplyToWholeInstance(
           Code* new_code = Code::cast(code_table->get(exp.index));
           it.rinfo()->set_target_address(new_code->instruction_start(),
                                          UPDATE_WRITE_BARRIER,
-                                         SKIP_ICACHE_FLUSH);
+                                         icache_flush_mode);
         } break;
         default:
           UNREACHABLE();
