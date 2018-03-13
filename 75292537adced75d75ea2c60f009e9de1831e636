@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b6eb4af8_79ff609c",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-13T17:55:01Z",
+      "side": 1,
+      "message": "Then maybe lets not have defaults at all, but just mixins that each specify all necessary dimensions? I.e. cpu, cores and os.",
+      "parentUuid": "e0bc1af1_e8967e78",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f8e7a39_99a6d838",
         "filename": "luci-milo.cfg",
         "patchSetId": 6
