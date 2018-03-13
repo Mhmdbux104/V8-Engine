@@ -41,6 +41,10 @@ class MaybeObject {
   }
 
   static MaybeObject* FromObject(Object* object) {
+    if (Internals::HasWeakHeapObjectTag(object)) {
+      fprintf(stderr, "Going to fail %p\n", object);
+    }
+    DCHECK(!Internals::HasWeakHeapObjectTag(object));
     return reinterpret_cast<MaybeObject*>(object);
   }
 
