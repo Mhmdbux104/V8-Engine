@@ -94,3 +94,12 @@ Dump each object constructor name.
     [0] : Object,object
     [1] : Object,object
 ]
+
+Running test: testWithObjectGroup
+Query for Array.prototype 3 times
+Array(0)
+Array(1)
+Array(2)
+
+Released object group.
+Array(0)
