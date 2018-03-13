@@ -826,16 +826,20 @@ void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
 void LiftoffAssembler::PrepareCCall(wasm::FunctionSig* sig,
                                     const LiftoffRegister* args,
                                     ValueType out_argument_type) {
-  // Save current sp, such that we compute pointers to the values pushed above.
-  movq(liftoff::kCCallLastArgAddrReg, rsp);
   for (ValueType param_type : sig->parameters()) {
     liftoff::push(this, *args++, param_type);
   }
   if (out_argument_type != kWasmStmt) {
-    int size = WasmOpcodes::MemSize(out_argument_type);
-    subq(rsp, Immediate(std::max(kPointerSize, size)));
+    subq(rsp, Immediate(kPointerSize));
   }
-  PrepareCallCFunction(static_cast<uint32_t>(sig->parameter_count()));
+  // Save the original sp (before the first push), such that we can later
+  // compute pointers to the pushed values. Do this only *after* pushing the
+  // values, because {kCCallLastArgAddrReg} might collide with an arg register.
+  int num_params = static_cast<int>(sig->parameter_count());
+  int pushed_values = num_params + (out_argument_type != kWasmStmt);
+  int pushed_bytes = kPointerSize * pushed_values;
+  leaq(liftoff::kCCallLastArgAddrReg, Operand(rsp, pushed_bytes));
+  PrepareCallCFunction(num_params);
 }
 
 void LiftoffAssembler::SetCCallRegParamAddr(Register dst, uint32_t param_offset,
