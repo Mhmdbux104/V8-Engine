@@ -196,6 +196,12 @@ class WasmInstanceObject : public JSObject {
   DECL_CAST(WasmInstanceObject)
 
   DECL_ACCESSORS(wasm_context, Managed<WasmContext>)
+  DECL_PRIMITIVE_ACCESSORS(memory_start, byte*)
+  DECL_PRIMITIVE_ACCESSORS(memory_size, uintptr_t)
+  DECL_PRIMITIVE_ACCESSORS(memory_mask, uintptr_t)
+  DECL_PRIMITIVE_ACCESSORS(globals_start, byte*)
+  DECL_PRIMITIVE_ACCESSORS(ift, IndirectFunctionTableEntry*)
+  DECL_PRIMITIVE_ACCESSORS(ift_size, uintptr_t)
   DECL_ACCESSORS(compiled_module, WasmCompiledModule)
   DECL_ACCESSORS(exports_object, JSObject)
   DECL_OPTIONAL_ACCESSORS(memory_object, WasmMemoryObject)
@@ -209,17 +215,23 @@ class WasmInstanceObject : public JSObject {
   DECL_ACCESSORS(js_imports_table, FixedArray)
 
 // Layout description.
-#define WASM_INSTANCE_OBJECT_FIELDS(V)            \
-  V(kWasmContextOffset, kPointerSize)             \
-  V(kCompiledModuleOffset, kPointerSize)          \
-  V(kExportsObjectOffset, kPointerSize)           \
-  V(kMemoryObjectOffset, kPointerSize)            \
-  V(kGlobalsBufferOffset, kPointerSize)           \
-  V(kDebugInfoOffset, kPointerSize)               \
-  V(kTableObjectOffset, kPointerSize)             \
-  V(kFunctionTablesOffset, kPointerSize)          \
-  V(kDirectlyCalledInstancesOffset, kPointerSize) \
-  V(kJsImportsTableOffset, kPointerSize)          \
+#define WASM_INSTANCE_OBJECT_FIELDS(V)                \
+  V(kWasmContextOffset, kPointerSize)                 \
+  V(kMemoryStartOffset, kPointerSize)  /* untagged */ \
+  V(kMemorySizeOffset, kPointerSize)   /* untagged */ \
+  V(kMemoryMaskOffset, kPointerSize)   /* untagged */ \
+  V(kGlobalsStartOffset, kPointerSize) /* untagged */ \
+  V(kIftOffset, kPointerSize)          /* untagged */ \
+  V(kIftSizeOffset, kPointerSize)      /* untagged */ \
+  V(kCompiledModuleOffset, kPointerSize)              \
+  V(kExportsObjectOffset, kPointerSize)               \
+  V(kMemoryObjectOffset, kPointerSize)                \
+  V(kGlobalsBufferOffset, kPointerSize)               \
+  V(kDebugInfoOffset, kPointerSize)                   \
+  V(kTableObjectOffset, kPointerSize)                 \
+  V(kFunctionTablesOffset, kPointerSize)              \
+  V(kDirectlyCalledInstancesOffset, kPointerSize)     \
+  V(kJsImportsTableOffset, kPointerSize)              \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
@@ -228,6 +240,12 @@ class WasmInstanceObject : public JSObject {
 
   WasmModuleObject* module_object();
   V8_EXPORT_PRIVATE wasm::WasmModule* module();
+
+  bool EnsureIftWithMinimumSize(size_t minimum_size);
+
+  IndirectFunctionTableEntry* ift_entry_at(int index);
+
+  void SetRawMemory(byte* mem_start, size_t mem_size);
 
   // Get the debug info associated with the given wasm object.
   // If no debug info exists yet, it is created automatically.
@@ -252,6 +270,11 @@ class WasmInstanceObject : public JSObject {
 
   static void InstallFinalizer(Isolate* isolate,
                                Handle<WasmInstanceObject> instance);
+
+  // Iterates all fields in the object except the untagged fields.
+  class BodyDescriptor;
+  // No weak fields.
+  typedef BodyDescriptor BodyDescriptorWeak;
 };
 
 // A WASM function that is wrapped and exported to JavaScript.
