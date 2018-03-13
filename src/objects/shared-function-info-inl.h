@@ -201,22 +201,44 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, start_position_and_type, start_position,
                     SharedFunctionInfo::StartPositionBits)
 
 Code* SharedFunctionInfo::code() const {
-  return Code::cast(READ_FIELD(this, kCodeOffset));
+  Isolate* isolate = GetIsolate();
+  Object* data = function_data();
+  if (data->IsSmi()) {
+    // Holding a Smi means we are a builtin.
+    DCHECK(HasBuiltinId());
+    return isolate->builtins()->builtin(builtin_id());
+  } else if (data->IsBytecodeArray()) {
+    // Having a bytecode array means we are a compiled, interpreted function.
+    DCHECK(HasBytecodeArray());
+    return isolate->builtins()->builtin(Builtins::kInterpreterEntryTrampoline);
+  } else if (data->IsFixedArray()) {
+    // Having a fixed array means we are an asm.js/wasm function.
+    DCHECK(HasAsmWasmData());
+    return isolate->builtins()->builtin(Builtins::kInstantiateAsmJs);
+  } else if (data->IsPreParsedScopeData()) {
+    // Having pre-parsed scope data means we need to compile.
+    DCHECK(HasPreParsedScopeData());
+    return isolate->builtins()->builtin(Builtins::kCompileLazy);
+  } else if (data->IsFunctionTemplateInfo()) {
+    // Having a function template info means we are an API function.
+    DCHECK(IsApiFunction());
+    return isolate->builtins()->builtin(Builtins::kHandleApiCall);
+  } else if (data->IsCode()) {
+    // Having a code object means we should run it.
+    return Code::cast(data);
+  }
+
+  DCHECK(data->IsUndefined(isolate));
+  if (!script()->IsScript()) {
+    // Having no function data means and a script we are an uncompiled
+    // function.
+    // TODO(leszeks): why isn't function_data just Builtins::kCompileLazy?
+    return isolate->builtins()->builtin(Builtins::kIllegal);
+  }
+  return isolate->builtins()->builtin(Builtins::kCompileLazy);
 }
 
-void SharedFunctionInfo::set_code(Code* value, WriteBarrierMode mode) {
-  DCHECK(value->kind() != Code::OPTIMIZED_FUNCTION);
-  // If the SharedFunctionInfo has bytecode we should never mark it for lazy
-  // compile, since the bytecode is never flushed.
-  DCHECK(value != GetIsolate()->builtins()->builtin(Builtins::kCompileLazy) ||
-         !HasBytecodeArray());
-  WRITE_FIELD(this, kCodeOffset, value);
-  CONDITIONAL_WRITE_BARRIER(value->GetHeap(), this, kCodeOffset, value, mode);
-}
-
-bool SharedFunctionInfo::IsInterpreted() const {
-  return code()->is_interpreter_trampoline_builtin();
-}
+bool SharedFunctionInfo::IsInterpreted() const { return HasBytecodeArray(); }
 
 ScopeInfo* SharedFunctionInfo::scope_info() const {
   return reinterpret_cast<ScopeInfo*>(READ_FIELD(this, kScopeInfoOffset));
@@ -233,8 +255,12 @@ ACCESSORS(SharedFunctionInfo, outer_scope_info, HeapObject,
           kOuterScopeInfoOffset)
 
 bool SharedFunctionInfo::is_compiled() const {
-  Builtins* builtins = GetIsolate()->builtins();
-  return code() != builtins->builtin(Builtins::kCompileLazy);
+  Isolate* isolate = GetIsolate();
+  Object* data = function_data();
+  return data != Smi::FromEnum(Builtins::kCompileLazy) &&
+         !data->IsPreParsedScopeData() &&
+         data != isolate->builtins()->builtin(Builtins::kCompileLazy) &&
+         !data->IsUndefined(isolate);
 }
 
 int SharedFunctionInfo::GetLength() const {
@@ -258,7 +284,7 @@ bool SharedFunctionInfo::HasDebugInfo() const {
   return has_debug_info;
 }
 
-bool SharedFunctionInfo::IsApiFunction() {
+bool SharedFunctionInfo::IsApiFunction() const {
   return function_data()->IsFunctionTemplateInfo();
 }
 
@@ -268,7 +294,8 @@ FunctionTemplateInfo* SharedFunctionInfo::get_api_func_data() {
 }
 
 void SharedFunctionInfo::set_api_func_data(FunctionTemplateInfo* data) {
-  DCHECK(function_data()->IsUndefined(GetIsolate()));
+  DCHECK(function_data()->IsUndefined(GetIsolate()) ||
+         function_data() == Smi::FromEnum(Builtins::kHandleApiCall));
   set_function_data(data);
 }
 
@@ -282,13 +309,16 @@ BytecodeArray* SharedFunctionInfo::bytecode_array() const {
 }
 
 void SharedFunctionInfo::set_bytecode_array(BytecodeArray* bytecode) {
-  DCHECK(function_data()->IsUndefined(GetIsolate()));
+  DCHECK(function_data()->IsUndefined(GetIsolate()) ||
+         function_data() == Smi::FromEnum(Builtins::kCompileLazy));
   set_function_data(bytecode);
 }
 
 void SharedFunctionInfo::ClearBytecodeArray() {
-  DCHECK(function_data()->IsUndefined(GetIsolate()) || HasBytecodeArray());
-  set_function_data(GetHeap()->undefined_value());
+  DCHECK(function_data()->IsUndefined(GetIsolate()) ||
+         function_data() == Smi::FromEnum(Builtins::kCompileLazy) ||
+         HasBytecodeArray());
+  set_function_data(Smi::FromEnum(Builtins::kCompileLazy));
 }
 
 bool SharedFunctionInfo::HasAsmWasmData() const {
@@ -301,21 +331,23 @@ FixedArray* SharedFunctionInfo::asm_wasm_data() const {
 }
 
 void SharedFunctionInfo::set_asm_wasm_data(FixedArray* data) {
-  DCHECK(function_data()->IsUndefined(GetIsolate()) || HasAsmWasmData());
+  DCHECK(function_data()->IsUndefined(GetIsolate()) ||
+         function_data() == Smi::FromEnum(Builtins::kCompileLazy) ||
+         HasAsmWasmData());
   set_function_data(data);
 }
 
 void SharedFunctionInfo::ClearAsmWasmData() {
   DCHECK(function_data()->IsUndefined(GetIsolate()) || HasAsmWasmData());
-  set_function_data(GetHeap()->undefined_value());
+  set_function_data(Smi::FromEnum(Builtins::kCompileLazy));
 }
 
-bool SharedFunctionInfo::HasLazyDeserializationBuiltinId() const {
+bool SharedFunctionInfo::HasBuiltinId() const {
   return function_data()->IsSmi();
 }
 
-int SharedFunctionInfo::lazy_deserialization_builtin_id() const {
-  DCHECK(HasLazyDeserializationBuiltinId());
+int SharedFunctionInfo::builtin_id() const {
+  DCHECK(HasBuiltinId());
   int id = Smi::ToInt(function_data());
   DCHECK(Builtins::IsBuiltinId(id));
   return id;
@@ -332,12 +364,15 @@ PreParsedScopeData* SharedFunctionInfo::preparsed_scope_data() const {
 
 void SharedFunctionInfo::set_preparsed_scope_data(
     PreParsedScopeData* preparsed_scope_data) {
-  DCHECK(function_data()->IsUndefined(GetIsolate()));
+  DCHECK(function_data()->IsUndefined(GetIsolate()) ||
+         function_data() == Smi::FromEnum(Builtins::kCompileLazy));
   set_function_data(preparsed_scope_data);
 }
 
 void SharedFunctionInfo::ClearPreParsedScopeData() {
-  DCHECK(function_data()->IsUndefined(GetIsolate()) || HasPreParsedScopeData());
+  DCHECK(function_data()->IsUndefined(GetIsolate()) ||
+         function_data() == Smi::FromEnum(Builtins::kCompileLazy) ||
+         HasPreParsedScopeData());
   set_function_data(GetHeap()->undefined_value());
 }
 
