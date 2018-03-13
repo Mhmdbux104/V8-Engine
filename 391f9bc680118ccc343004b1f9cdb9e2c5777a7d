@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f59795da_052fd12e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T10:58:22Z",
+      "side": 1,
+      "message": "Indeed! Done.\nWondering now whether std::max or RoundUp is actually faster...",
+      "parentUuid": "80d4cfef_5ac31239",
+      "revId": "391f9bc680118ccc343004b1f9cdb9e2c5777a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42369f25_248c3781",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-03-13T09:39:37Z",
       "side": 1,
       "message": "This is probably worth a comment. Afaict here we always pass values by pointer, so every argument is kPointerSize, but elsewhere we actually push the values (pointer aligned on the stack).",
+      "revId": "391f9bc680118ccc343004b1f9cdb9e2c5777a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ae1605_535246e7",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T10:58:22Z",
+      "side": 1,
+      "message": "We not only pass arguments by pointer (which is not relevant here), we also push each values as 8-byte value (each push on x64 decrements rsp by 8).\nI changed the code now to hopefully make this more clear.",
+      "parentUuid": "42369f25_248c3781",
       "revId": "391f9bc680118ccc343004b1f9cdb9e2c5777a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
