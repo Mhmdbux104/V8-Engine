@@ -458,10 +458,10 @@ RUNTIME_FUNCTION(Runtime_DeserializeLazy) {
   DCHECK(FLAG_lazy_deserialization);
 
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
-  Snapshot::EnsureBuiltinIsDeserialized(isolate, shared);
+  Code* code = Snapshot::EnsureBuiltinIsDeserialized(isolate, shared);
 
-  function->set_code(shared->code());
-  return shared->code();
+  function->set_code(code);
+  return code;
 }
 
 RUNTIME_FUNCTION(Runtime_IncrementUseCounter) {
