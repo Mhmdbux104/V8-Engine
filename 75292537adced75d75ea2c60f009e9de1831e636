@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5986558_4c175cd3",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-13T17:06:39Z",
+      "side": 1,
+      "message": "Fixed in https://crrev.com/c/960942",
+      "parentUuid": "15368ca6_a3d7fa73",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96b4fced_ec1f1614",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e0bc1af1_e8967e78",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-13T17:06:39Z",
+      "side": 1,
+      "message": "Although we have these in default. It\u0027s important to keep them here if we ever change the defaults or add more machines to the pool that would otherwise start matching these.",
+      "parentUuid": "96b4fced_ec1f1614",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f8e7a39_99a6d838",
         "filename": "luci-milo.cfg",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "75292537adced75d75ea2c60f009e9de1831e636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d2e2156_c8560c77",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-13T17:06:39Z",
+      "side": 1,
+      "message": "This only for the migration console, where I allocate separate category for each builder and place buildbot and luci builders into it. This allows to easily see whether they are having the same results (see at https://luci-milo.appspot.com/p/v8/g/side-by-side/console). Once we\u0027ve fixed all problems, they\u0027ll be moved to actual consoles, where we should come up with some grouping as it\u0027s going to be a long-term solution. Here I\u0027d prefer to keep it as is.",
+      "parentUuid": "3f8e7a39_99a6d838",
+      "range": {
+        "startLine": 152,
+        "startChar": 24,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
