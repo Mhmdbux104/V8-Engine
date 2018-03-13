@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd3fb221_6ffc4dfe",
+        "filename": "test/message/fail/map-arg-non-iterable.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-13T12:43:08Z",
+      "side": 1,
+      "message": "Can you update CallPrinter to make this work for references as well? For ex:\n\n➜  v8 (50906910eb) ✔ ./out.gn/x64.release/d8 -e \u0027x \u003d 1; [...x]\u0027\nunnamed:1: TypeError: x is not iterable\nx \u003d 1; [...x]\n           ^\nTypeError: x is not iterable\n    at unnamed:1:12\n\n\n➜  v8 (50906910eb) ✔ ./out.gn/x64.release/d8 -e \u0027x \u003d 1; new Map(x)\u0027\nunnamed:1: TypeError: 1 is not iterable\nx \u003d 1; new Map(x)\n       ^\nTypeError: 1 is not iterable\n    at new Map (\u003canonymous\u003e)\n    at unnamed:1:8\n\nI had a go at it here https://chromium-review.googlesource.com/c/v8/v8/+/664178 but haven\u0027t had time to fix it.",
+      "revId": "50906910eb82c3c26166e4629c7241287504b000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
