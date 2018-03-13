@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d99cae_2b86f8be",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-03-13T01:43:49Z",
+      "side": 1,
+      "message": "This object is correctly released on the frontend. I think we agreed to pass objectGroup to Runtime.queryObjects instead.",
+      "revId": "de74d9624b6c9e202f3d47d1d4a2e3bd1284cea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
