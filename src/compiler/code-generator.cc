@@ -87,6 +87,7 @@ CodeGenerator::CodeGenerator(
       code_kind == Code::WASM_FUNCTION) {
     tasm_.enable_serializer();
   }
+  tasm_.set_wasm(code_kind == Code::WASM_FUNCTION);
 }
 
 void CodeGenerator::AddProtectedInstructionLanding(uint32_t instr_offset,

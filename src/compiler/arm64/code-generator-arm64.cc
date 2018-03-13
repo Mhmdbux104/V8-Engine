@@ -625,16 +625,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchCallWasmFunction: {
-      // We must not share code targets for calls to builtins for wasm code, as
-      // they might need to be patched individually.
-      internal::Assembler::BlockCodeTargetSharingScope scope;
-      if (info()->IsWasm()) scope.Open(tasm());
-
       if (instr->InputAt(0)->IsImmediate()) {
         Address wasm_code = reinterpret_cast<Address>(
             i.ToConstant(instr->InputAt(0)).ToInt64());
         if (info()->IsWasm()) {
-          __ Call(wasm_code, RelocInfo::WASM_CALL);
+          __ NearCall(wasm_code, RelocInfo::WASM_CALL);
         } else {
           __ Call(wasm_code, RelocInfo::JS_TO_WASM_CALL);
         }
@@ -671,16 +666,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallWasm: {
-      // We must not share code targets for calls to builtins for wasm code, as
-      // they might need to be patched individually.
-      internal::Assembler::BlockCodeTargetSharingScope scope;
-      if (info()->IsWasm()) scope.Open(tasm());
-
       if (instr->InputAt(0)->IsImmediate()) {
         Address wasm_code = reinterpret_cast<Address>(
             i.ToConstant(instr->InputAt(0)).ToInt64());
         if (info()->IsWasm()) {
-          __ Jump(wasm_code, RelocInfo::WASM_CALL);
+          __ NearJump(wasm_code, RelocInfo::WASM_CALL);
         } else {
           __ Jump(wasm_code, RelocInfo::JS_TO_WASM_CALL);
         }
