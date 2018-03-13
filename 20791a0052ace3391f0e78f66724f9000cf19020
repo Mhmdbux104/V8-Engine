@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8da2e2_9fb1f117",
+        "filename": "src/api-arguments-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-13T06:47:07Z",
+      "side": 1,
+      "message": "It\u0027s weird that these parameter names are mixed style. V8 usually uses ALL_UPPER_CASE for macro parameters. Can we make it consistent here? Thanks.",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "20791a0052ace3391f0e78f66724f9000cf19020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19255ab_571ed222",
+        "filename": "src/api-arguments-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-13T06:47:07Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 49
+      },
+      "revId": "20791a0052ace3391f0e78f66724f9000cf19020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
