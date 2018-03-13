@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15368ca6_a3d7fa73",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-13T08:32:30Z",
+      "side": 1,
+      "message": "nit: I wouldn\u0027t call this gpu... since there\u0027s nothing about gpu in its config. Maybe standard-linux? We could make similar mixins for all standard bots.",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96b4fced_ec1f1614",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-13T08:32:30Z",
+      "side": 1,
+      "message": "two of these dimensions are in the defaults. Maybe add cpu:x86-64 to the defaults too?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8e7a39_99a6d838",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-13T08:32:30Z",
+      "side": 1,
+      "message": "nit: Maybe make separate category Linux|concurrent? Though I\u0027m not sure how these categories are going to be used. But if we can e.g. filter all linux builders it would exclude this builder.",
+      "range": {
+        "startLine": 152,
+        "startChar": 24,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "75292537adced75d75ea2c60f009e9de1831e636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
