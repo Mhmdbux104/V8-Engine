@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f0189a_8b81c876",
+        "filename": "src/compiler/s390/instruction-selector-s390.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-03-13T16:37:43Z",
+      "side": 1,
+      "message": "Could you try to remove this?",
+      "range": {
+        "startLine": 657,
+        "startChar": 2,
+        "endLine": 660,
+        "endChar": 0
+      },
+      "revId": "a16fcc95dd0168cf7c4c7b53beb086e332bed098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
