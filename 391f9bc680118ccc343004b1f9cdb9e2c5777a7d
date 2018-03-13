@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80d4cfef_5ac31239",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-13T09:39:37Z",
+      "side": 1,
+      "message": "Would RoundUp(WasmOpcodes::MemSize(op), kPointerSize) be sufficient here?",
+      "revId": "391f9bc680118ccc343004b1f9cdb9e2c5777a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42369f25_248c3781",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-13T09:39:37Z",
+      "side": 1,
+      "message": "This is probably worth a comment. Afaict here we always pass values by pointer, so every argument is kPointerSize, but elsewhere we actually push the values (pointer aligned on the stack).",
+      "revId": "391f9bc680118ccc343004b1f9cdb9e2c5777a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
