@@ -9,6 +9,7 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/cancelable-task.h"
+#include "src/compiler/wasm-compiler.h"
 #include "src/isolate.h"
 
 #include "src/wasm/module-decoder.h"
@@ -22,6 +23,15 @@ namespace wasm {
 
 class ModuleCompiler;
 class WasmCode;
+class CompilationState;
+
+enum class CompilationEvent : uint8_t {
+  kFinishedBaselineCompilation,
+  kFailedCompilation
+};
+
+CompilationState* NewCompilationState(Isolate* isolate);
+void DeleteCompilationState(CompilationState* compilation_state);
 
 MaybeHandle<WasmModuleObject> CompileToModuleObject(
     Isolate* isolate, ErrorThrower* thrower, std::unique_ptr<WasmModule> module,
@@ -108,6 +118,9 @@ class AsyncCompileJob {
 
   std::shared_ptr<StreamingDecoder> CreateStreamingDecoder();
 
+  void OnFinishedCompile(std::shared_ptr<ErrorThrower> thrower,
+                         CompilationEvent);
+
   void Abort();
 
   ~AsyncCompileJob();
@@ -168,7 +181,6 @@ class AsyncCompileJob {
   ModuleWireBytes wire_bytes_;
   Handle<Context> context_;
   Handle<JSPromise> module_promise_;
-  std::unique_ptr<ModuleCompiler> compiler_;
   std::unique_ptr<compiler::ModuleEnv> module_env_;
   std::unique_ptr<WasmModule> module_;
 
@@ -178,6 +190,7 @@ class AsyncCompileJob {
   size_t outstanding_units_ = 0;
   std::unique_ptr<CompileStep> step_;
   CancelableTaskManager background_task_manager_;
+  Handle<Code> centry_stub_;
 
   std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
   std::shared_ptr<v8::TaskRunner> background_task_runner_;
@@ -205,7 +218,6 @@ class AsyncCompileJob {
   // StreamingDecoder.
   std::shared_ptr<StreamingDecoder> stream_;
 };
-
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
