@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cc8361ec_4fdbf3ec",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T11:52:51Z",
+      "side": 1,
+      "message": "At some point we will need to flush the icache. Either here, or do it once for all code after the {ApplyToWholeInstance}.\nFor simplicity, I would suggest just skipping this parameter, the default is FLUSH_ICACHE_IF_NEEDED.",
+      "range": {
+        "startLine": 549,
+        "startChar": 49,
+        "endLine": 549,
+        "endChar": 66
+      },
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdb9d859_14d8d11f",
         "filename": "src/wasm/wasm-code-specialization.cc",
         "patchSetId": 6
@@ -13,6 +36,52 @@
       "writtenOn": "2018-03-13T10:18:12Z",
       "side": 1,
       "message": "You can use DCHECK_NULL() and DCHECK_NOT_NULL for these.",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b236932f_e23a87d8",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T11:52:51Z",
+      "side": 1,
+      "message": "nit: can you please swap both sides of the inequality?",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 59
+      },
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f87a4265_08b62acb",
+        "filename": "src/wasm/wasm-code-specialization.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T11:52:51Z",
+      "side": 1,
+      "message": "This parameter should be named \"module\" now.",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 49
+      },
       "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
