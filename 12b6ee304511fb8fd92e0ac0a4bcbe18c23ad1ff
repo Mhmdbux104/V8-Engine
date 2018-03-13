@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdb9d859_14d8d11f",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-13T10:18:12Z",
+      "side": 1,
+      "message": "You can use DCHECK_NULL() and DCHECK_NOT_NULL for these.",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1324987d_62b547be",
+        "filename": "src/wasm/wasm-code-specialization.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-13T10:18:12Z",
+      "side": 1,
+      "message": "Can you rename the function as well?",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1057e189_57727b02",
+        "filename": "src/wasm/wasm-code-specialization.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-13T10:18:12Z",
+      "side": 1,
+      "message": "And this field.",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
