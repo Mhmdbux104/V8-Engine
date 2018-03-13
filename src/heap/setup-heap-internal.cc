@@ -590,7 +590,7 @@ void Heap::CreateInitialObjects() {
   }
 
   set_detached_contexts(empty_fixed_array());
-  set_retained_maps(ArrayList::cast(empty_fixed_array()));
+  set_retained_maps(WeakFixedArrayList::cast(empty_weak_fixed_array()));
   set_retaining_path_targets(undefined_value());
 
   set_weak_object_to_code_table(*WeakHashTable::New(isolate(), 16, TENURED));

@@ -20,7 +20,8 @@ class Smi;
 class MaybeObject {
  public:
   bool IsSmi() const { return HAS_SMI_TAG(this); }
-  inline bool IsSmi(Smi** value);
+  inline bool ToSmi(Smi** value);
+  inline Smi* ToSmi();
 
   bool IsClearedWeakHeapObject() {
     return Internals::IsClearedWeakHeapObject(this);

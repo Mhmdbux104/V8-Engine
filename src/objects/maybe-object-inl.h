@@ -11,12 +11,17 @@
 namespace v8 {
 namespace internal {
 
-bool MaybeObject::IsSmi(Smi** value) {
+bool MaybeObject::ToSmi(Smi** value) {
   if (HAS_SMI_TAG(this)) {
     *value = Smi::cast(reinterpret_cast<Object*>(this));
     return true;
   }
   return false;
+}
+
+Smi* MaybeObject::ToSmi() {
+  DCHECK(HAS_SMI_TAG(this));
+  return Smi::cast(reinterpret_cast<Object*>(this));
 }
 
 bool MaybeObject::IsStrongOrWeakHeapObject() {
