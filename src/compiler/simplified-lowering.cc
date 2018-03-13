@@ -2735,20 +2735,27 @@ class RepresentationSelector {
       case IrOpcode::kSpeculativeToNumber: {
         NumberOperationParameters const& p =
             NumberOperationParametersOf(node->op());
-        switch (p.hint()) {
-          case NumberOperationHint::kSigned32:
-          case NumberOperationHint::kSignedSmall:
-          case NumberOperationHint::kSignedSmallInputs:
-            VisitUnop(node,
-                      CheckedUseInfoAsWord32FromHint(p.hint(), p.feedback()),
-                      MachineRepresentation::kWord32, Type::Signed32());
-            break;
-          case NumberOperationHint::kNumber:
-          case NumberOperationHint::kNumberOrOddball:
-            VisitUnop(node,
-                      CheckedUseInfoAsFloat64FromHint(p.hint(), p.feedback()),
-                      MachineRepresentation::kFloat64);
-            break;
+        if (truncation.IsUsedAsWord32()) {
+          VisitUnop(node,
+                    CheckedUseInfoAsWord32FromHint(p.hint(), p.feedback(),
+                                                   truncation.identify_zeros()),
+                    MachineRepresentation::kWord32);
+        } else {
+          switch (p.hint()) {
+            case NumberOperationHint::kSigned32:
+            case NumberOperationHint::kSignedSmall:
+            case NumberOperationHint::kSignedSmallInputs:
+              VisitUnop(node,
+                        CheckedUseInfoAsWord32FromHint(p.hint(), p.feedback()),
+                        MachineRepresentation::kWord32, Type::Signed32());
+              break;
+            case NumberOperationHint::kNumber:
+            case NumberOperationHint::kNumberOrOddball:
+              VisitUnop(node,
+                        CheckedUseInfoAsFloat64FromHint(p.hint(), p.feedback()),
+                        MachineRepresentation::kFloat64);
+              break;
+          }
         }
         if (lower()) DeferReplacement(node, node->InputAt(0));
         return;
