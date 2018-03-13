@@ -89,6 +89,7 @@ class V8_EXPORT_PRIVATE Factory final {
   // Allocates a fixed array initialized with undefined values.
   Handle<FixedArray> NewFixedArray(int length,
                                    PretenureFlag pretenure = NOT_TENURED);
+  // Allocates a property array initialized with undefined values.
   Handle<PropertyArray> NewPropertyArray(int length,
                                          PretenureFlag pretenure = NOT_TENURED);
   // Tries allocating a fixed array initialized with undefined values.
@@ -121,11 +122,10 @@ class V8_EXPORT_PRIVATE Factory final {
                                                            bool has_seen_proto);
 
   // Allocate a new uninitialized fixed double array.
-  // The function returns a pre-allocated empty fixed array for capacity = 0,
+  // The function returns a pre-allocated empty fixed array for length = 0,
   // so the return type must be the general fixed array class.
   Handle<FixedArrayBase> NewFixedDoubleArray(
-      int size,
-      PretenureFlag pretenure = NOT_TENURED);
+      int length, PretenureFlag pretenure = NOT_TENURED);
 
   // Allocate a new fixed double array with hole values.
   Handle<FixedArrayBase> NewFixedDoubleArrayWithHoles(
@@ -139,10 +139,10 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<OrderedHashMap> NewOrderedHashMap();
 
   Handle<SmallOrderedHashSet> NewSmallOrderedHashSet(
-      int size = SmallOrderedHashSet::kMinCapacity,
+      int capacity = SmallOrderedHashSet::kMinCapacity,
       PretenureFlag pretenure = NOT_TENURED);
   Handle<SmallOrderedHashMap> NewSmallOrderedHashMap(
-      int size = SmallOrderedHashMap::kMinCapacity,
+      int capacity = SmallOrderedHashMap::kMinCapacity,
       PretenureFlag pretenure = NOT_TENURED);
 
   // Create a new PrototypeInfo struct.
@@ -327,7 +327,7 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<ExternalOneByteString> NewNativeSourceString(
       const ExternalOneByteString::Resource* resource);
 
-  // Create a symbol.
+  // Create a symbol in old space.
   Handle<Symbol> NewSymbol();
   Handle<Symbol> NewPrivateSymbol();
   Handle<Symbol> NewPrivateFieldSymbol();
@@ -418,8 +418,8 @@ class V8_EXPORT_PRIVATE Factory final {
       PretenureFlag pretenure = NOT_TENURED);
 
   Handle<FixedTypedArrayBase> NewFixedTypedArray(
-      int length, ExternalArrayType array_type, bool initialize,
-      PretenureFlag pretenure = NOT_TENURED);
+      size_t length, size_t byte_length, ExternalArrayType array_type,
+      bool initialize, PretenureFlag pretenure = NOT_TENURED);
 
   Handle<Cell> NewCell(Handle<Object> value);
 
@@ -439,15 +439,23 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<Map> NewMap(InstanceType type, int instance_size,
                      ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND,
                      int inobject_properties = 0);
+  // Initializes the fields of a newly created Map.
+  Map* InitializeMap(Map* map, InstanceType type, int instance_size,
+                     ElementsKind elements_kind, int inobject_properties);
 
+  // Allocate a block of memory in the given space (filled with a filler).
+  // Used as a fall-back for generated code when the space is full.
   Handle<HeapObject> NewFillerObject(int size,
                                      bool double_align,
                                      AllocationSpace space);
 
   Handle<JSObject> NewFunctionPrototype(Handle<JSFunction> function);
 
+  // Returns a deep copy of the JavaScript object.
+  // Properties and elements are copied too.
   Handle<JSObject> CopyJSObject(Handle<JSObject> object);
-
+  // Same as above, but also takes an AllocationSite to be appended in an
+  // AllocationMemento.
   Handle<JSObject> CopyJSObjectWithAllocationSite(Handle<JSObject> object,
                                                   Handle<AllocationSite> site);
 
@@ -510,6 +518,8 @@ class V8_EXPORT_PRIVATE Factory final {
 
   Handle<JSObject> NewArgumentsObject(Handle<JSFunction> callee, int length);
 
+  // Allocates and initializes a new JavaScript object based on a
+  // constructor.
   // JS objects are pretenured when allocated by the bootstrapper and
   // runtime.
   Handle<JSObject> NewJSObject(Handle<JSFunction> constructor,
@@ -521,6 +531,9 @@ class V8_EXPORT_PRIVATE Factory final {
   // Global objects are pretenured and initialized based on a constructor.
   Handle<JSGlobalObject> NewJSGlobalObject(Handle<JSFunction> constructor);
 
+  // Allocates and initializes a new JavaScript object based on a map.
+  // Passing an allocation site means that a memento will be created that
+  // points to the site.
   // JS objects are pretenured when allocated by the bootstrapper and
   // runtime.
   Handle<JSObject> NewJSObjectFromMap(
@@ -579,8 +592,9 @@ class V8_EXPORT_PRIVATE Factory final {
       SharedFlag shared = SharedFlag::kNotShared,
       PretenureFlag pretenure = NOT_TENURED);
 
-  ExternalArrayType GetArrayTypeFromElementsKind(ElementsKind kind);
-  size_t GetExternalArrayElementSize(ExternalArrayType type);
+  static void TypeAndSizeForElementsKind(ElementsKind kind,
+                                         ExternalArrayType* array_type,
+                                         size_t* element_size);
 
   Handle<JSTypedArray> NewJSTypedArray(ExternalArrayType type,
                                        PretenureFlag pretenure = NOT_TENURED);
@@ -682,6 +696,8 @@ class V8_EXPORT_PRIVATE Factory final {
   // Creates a new CodeDataContainer for a Code object.
   Handle<CodeDataContainer> NewCodeDataContainer(int flags);
 
+  // Allocates a new code object (fully initialized). All header fields of the
+  // returned object are immutable and the code object is write protected.
   // The reference to the Code object is stored in self_reference.
   // This allows generated code to reference its own Code object
   // by containing this handle.
@@ -699,6 +715,8 @@ class V8_EXPORT_PRIVATE Factory final {
 
   // Allocates a new, empty code object for use by builtin deserialization. The
   // given {size} argument specifies the size of the entire code object.
+  // Can only be used when code space is unprotected and requires manual
+  // initialization by the caller.
   Handle<Code> NewCodeForDeserialization(uint32_t size);
 
   Handle<Code> CopyCode(Handle<Code> code);
@@ -860,16 +878,51 @@ class V8_EXPORT_PRIVATE Factory final {
  private:
   Isolate* isolate() { return reinterpret_cast<Isolate*>(this); }
 
+  HeapObject* AllocateRaw(int size, AllocationSpace space,
+                          AllocationAlignment alignment = kWordAligned);
+  HeapObject* AllocateRawWithImmortalMap(
+      int size, PretenureFlag pretenure, Map* map,
+      AllocationAlignment alignment = kWordAligned);
+  HeapObject* AllocateRawWithAllocationSite(
+      Map* map, PretenureFlag pretenure,
+      Handle<AllocationSite> allocation_site);
+  HeapObject* AllocateRawCodeInLargeObjectSpace(int size);
+
+  HeapObject* AllocateRawFixedArray(int length, PretenureFlag pretenure);
+  Handle<FixedArray> NewFixedArrayWithFiller(Heap::RootListIndex map_root_index,
+                                             int length, Object* filler,
+                                             PretenureFlag pretenure);
+
+  Handle<Code> AllocateCode(int object_size, Movability movability);
+
   // Creates a heap object based on the map. The fields of the heap object are
   // not initialized by New<>() functions. It's the responsibility of the caller
   // to do that.
-  template<typename T>
-  Handle<T> New(Handle<Map> map, AllocationSpace space);
+  template <typename T>
+  Handle<T> New(Handle<Map> map, PretenureFlag pretenure);
 
-  template<typename T>
-  Handle<T> New(Handle<Map> map,
-                AllocationSpace space,
-                Handle<AllocationSite> allocation_site);
+  template <typename T>
+  Handle<T> CopyArrayWithMap(T* src, Map* map);
+  template <typename T>
+  Handle<T> CopyArrayAndGrow(T* src, int grow_by, PretenureFlag pretenure);
+
+  // Allocates an internalized string in old space.
+  inline Handle<String> AllocateInternalizedStringFromUtf8(
+      Vector<const char> str, int chars, uint32_t hash_field);
+
+  template <bool is_one_byte, typename T>
+  Handle<String> AllocateInternalizedStringImpl(T t, int chars,
+                                                uint32_t hash_field);
+
+  template <typename T>
+  inline Handle<String> AllocateInternalizedStringImpl(T t, int chars,
+                                                       uint32_t hash_field);
+
+  Handle<String> AllocateOneByteInternalizedString(Vector<const uint8_t> str,
+                                                   uint32_t hash_field);
+
+  Handle<String> AllocateTwoByteInternalizedString(Vector<const uc16> str,
+                                                   uint32_t hash_field);
 
   MaybeHandle<String> NewStringFromTwoByte(const uc16* string, int length,
                                            PretenureFlag pretenure);
@@ -887,6 +940,16 @@ class V8_EXPORT_PRIVATE Factory final {
 
   Handle<JSPromise> NewJSPromiseWithoutHook(
       PretenureFlag pretenure = NOT_TENURED);
+
+  void InitializeAllocationMemento(AllocationMemento* memento,
+                                   AllocationSite* allocation_site);
+
+  // Initializes a JSObject based on its map.
+  void InitializeJSObjectFromMap(Handle<JSObject> obj,
+                                 Handle<Object> properties, Handle<Map> map);
+  // Initializes JSObject body starting at given offset.
+  void InitializeJSObjectBody(Handle<JSObject> obj, Handle<Map> map,
+                              int start_offset);
 };
 
 // Utility class to simplify argument handling around JSFunction creation.
