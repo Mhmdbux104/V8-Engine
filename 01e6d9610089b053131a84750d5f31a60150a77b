@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "312e69ff_871533ab",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "Please put this in the unnamed namespace below, and drop the \"static\".",
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c325e6c5_e25738eb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "This switch with a single case can be written as an if now, which reduces code complexity.",
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec15ad21_87e418dd",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "This should be put in an unnamed namespace (style guide...).",
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99831f11_3a29a1f1",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "Returning a raw pointer to a newly allocated object is dangerous. Please either add an output parameter like for DecodeLocalNames, or return by value. I prefer the latter, but when I added DecodeLocalNames, Ben did not like the return by value because it \"relies on compiler optimizations\". All compilers do return value optimization, so I am not sure how relevant that argument is.",
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d066ebae_54690d52",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "Please add a \"DisallowHeapAllocation\" scope here, to document and ensure that no gc should happen.",
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138d325c_e703f474",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "can we name this \"function_index\" (or \"func_idx\" if you prefer short names)?",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c797c3aa_fd51cf3a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 35,
+        "endLine": 171,
+        "endChar": 43
+      },
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2702060d_f28e597a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 172,
+        "startChar": 29,
+        "endLine": 172,
+        "endChar": 34
+      },
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8663995_a1f0818e",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "missing underscore for private field.",
+      "range": {
+        "startLine": 177,
+        "startChar": 70,
+        "endLine": 177,
+        "endChar": 75
+      },
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9f8b5b_5e3cd2cc",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:38:04Z",
+      "side": 1,
+      "message": "Please use a C++-style cast (or the old code, which was not that bad after all ;) ).",
+      "range": {
+        "startLine": 79,
+        "startChar": 32,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "01e6d9610089b053131a84750d5f31a60150a77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
