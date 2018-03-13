@@ -16,6 +16,24 @@
       "revId": "50906910eb82c3c26166e4629c7241287504b000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f8a950_a4521bd1",
+        "filename": "test/message/fail/map-arg-non-iterable.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-13T20:50:20Z",
+      "side": 1,
+      "message": "from offline discussions: this is already an improvement over the status quo, so let\u0027s land it and iterate maybe",
+      "parentUuid": "dd3fb221_6ffc4dfe",
+      "revId": "50906910eb82c3c26166e4629c7241287504b000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
