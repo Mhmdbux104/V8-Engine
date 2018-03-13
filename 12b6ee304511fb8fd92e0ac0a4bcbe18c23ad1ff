@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "fb9cc902_d54693d2",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T17:54:58Z",
+      "side": 1,
+      "message": "Just tried it, this is needed for tests. Please drop a \"TODO(clemensh): Get rid of this nullptr check\".",
+      "parentUuid": "a2f99506_f84bb952",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b236932f_e23a87d8",
         "filename": "src/wasm/wasm-code-specialization.cc",
         "patchSetId": 6
