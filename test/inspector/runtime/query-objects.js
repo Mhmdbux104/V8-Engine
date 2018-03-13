@@ -116,6 +116,35 @@ InspectorTest.runAsyncTestSuite([
       await queryObjects(session, objectId, 'p');
     }
     session.disconnect();
+  },
+
+  async function testWithObjectGroup() {
+    let contextGroup = new InspectorTest.ContextGroup();
+    let session = contextGroup.connect();
+    let Protocol = session.Protocol;
+    let {result:{result:{objectId}}} = await Protocol.Runtime.evaluate({
+      expression: 'Array.prototype'
+    });
+
+    const N = 3;
+    InspectorTest.log(`Query for Array.prototype ${N} times`);
+    for (let i = 0; i < N; ++i) {
+      const {result:{objects}} =await Protocol.Runtime.queryObjects({
+        prototypeObjectId: objectId,
+        objectGroup: 'console'
+      });
+      InspectorTest.logMessage(objects.description);
+    }
+
+    await Protocol.Runtime.releaseObjectGroup({objectGroup: 'console'});
+    InspectorTest.log('\nReleased object group.');
+
+    const {result:{objects}} = await Protocol.Runtime.queryObjects({
+      prototypeObjectId: objectId,
+      objectGroup: 'console'
+    });
+    InspectorTest.logMessage(objects.description);
+    session.disconnect();
   }
 ]);
 
@@ -124,9 +153,10 @@ function() {
   return this.map(o => o.constructor.name + ',' + typeof o).sort();
 }`;
 
-async function queryObjects(sesion, prototypeObjectId, name) {
+async function queryObjects(sesion, prototypeObjectId, name, objectGroup) {
   let {result:{objects}} = await sesion.Protocol.Runtime.queryObjects({
-    prototypeObjectId
+    prototypeObjectId,
+    objectGroup: 'console'
   });
   InspectorTest.log(`Query objects with ${name} prototype.`);
   let {result:{result:{value}}} = await sesion.Protocol.Runtime.callFunctionOn({
