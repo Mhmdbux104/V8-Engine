@@ -65,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "498412da_dbaff034",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T12:00:01Z",
+      "side": 1,
+      "message": "Wait, can this actually happen? Can you please add a comment describing in which situation we would get a nullptr?",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f87a4265_08b62acb",
         "filename": "src/wasm/wasm-code-specialization.h",
         "patchSetId": 6
