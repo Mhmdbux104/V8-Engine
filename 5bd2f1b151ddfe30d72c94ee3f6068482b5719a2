@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9da99cff_7d87933e",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-13T15:42:15Z",
+      "side": 1,
+      "message": "I think we discussed this before, but I want to write this down for posterity.\n\nThe cleaner alternative is to have a pass that moves builtins off-heap into executable memory and install trampolines. You can then dump these builtins into embedded.cc, but also execute builtins as they stay functional. I think this is already what Isolate::PrepareEmbeddedBlobForSerialization does? That way you won\u0027t have to care whether you are going to have a second warm-up pass, as long as you provide the in-memory instruction stream to the second isolate.\n\nWhat also works is if WriteEmbeddedFile is split into two parts. The first part creates the content of embedded.cc without modifying the heap. The second part installs the trampolines. You can then always run the first part after the initial snapshot, and run the second part right before creating the final snapshot.\n\nA third option is to introduce a new build step somewhere between v8_init and mksnapshot to run builtin generators and dump out the content, before building mksnapshot that can already reference the embedded builtins when setting up the heap. That will require some more work though, I suppose.\n\nDoes any of this sound like something we want to implement, or is the complexity not worth the gain?",
+      "range": {
+        "startLine": 392,
+        "startChar": 31,
+        "endLine": 392,
+        "endChar": 37
+      },
+      "revId": "5bd2f1b151ddfe30d72c94ee3f6068482b5719a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
