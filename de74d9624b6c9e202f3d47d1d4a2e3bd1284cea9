@@ -16,6 +16,24 @@
       "revId": "de74d9624b6c9e202f3d47d1d4a2e3bd1284cea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14214524_b728d144",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-13T22:59:37Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ve forgotten our discussion after waiting too long.  My bad.  I\u0027ve updated the patch so queryObjects takes a new \u0027objectGroup\u0027.",
+      "parentUuid": "e0d99cae_2b86f8be",
+      "revId": "de74d9624b6c9e202f3d47d1d4a2e3bd1284cea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
