@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b497c5_767cdd4e",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-13T20:53:09Z",
+      "side": 1,
+      "message": "This should be a smi + iscallable check",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "50e22c6282cfe8c9a916361dcc73a463d6d3a6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
