@@ -150,12 +150,14 @@ class InjectedScript final {
 
   class ContextScope : public Scope {
    public:
-    ContextScope(V8InspectorSessionImpl*, int executionContextId);
+    ContextScope(V8InspectorSessionImpl*, int executionContextId,
+                 bool doCallCompletedCallback);
     ~ContextScope();
 
    private:
     Response findInjectedScript(V8InspectorSessionImpl*) override;
     int m_executionContextId;
+    bool m_doCallCompletedCallback;
 
     DISALLOW_COPY_AND_ASSIGN(ContextScope);
   };

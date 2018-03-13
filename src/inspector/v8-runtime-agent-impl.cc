@@ -208,7 +208,6 @@ Response ensureContext(V8InspectorImpl* inspector, int contextGroupId,
   }
   return Response::OK();
 }
-
 }  // namespace
 
 V8RuntimeAgentImpl::V8RuntimeAgentImpl(
@@ -239,7 +238,7 @@ void V8RuntimeAgentImpl::evaluate(
     return;
   }
 
-  InjectedScript::ContextScope scope(m_session, contextId);
+  InjectedScript::ContextScope scope(m_session, contextId, true);
   response = scope.initialize();
   if (!response.isSuccess()) {
     callback->sendFailure(response);
@@ -349,7 +348,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
       callback->sendFailure(response);
       return;
     }
-    InjectedScript::ContextScope scope(m_session, contextId);
+    InjectedScript::ContextScope scope(m_session, contextId, true);
     response = scope.initialize();
     if (!response.isSuccess()) {
       callback->sendFailure(response);
@@ -468,7 +467,7 @@ Response V8RuntimeAgentImpl::compileScript(
   Response response = ensureContext(m_inspector, m_session->contextGroupId(),
                                     std::move(executionContextId), &contextId);
   if (!response.isSuccess()) return response;
-  InjectedScript::ContextScope scope(m_session, contextId);
+  InjectedScript::ContextScope scope(m_session, contextId, false);
   response = scope.initialize();
   if (!response.isSuccess()) return response;
 
@@ -524,7 +523,7 @@ void V8RuntimeAgentImpl::runScript(
     return;
   }
 
-  InjectedScript::ContextScope scope(m_session, contextId);
+  InjectedScript::ContextScope scope(m_session, contextId, true);
   response = scope.initialize();
   if (!response.isSuccess()) {
     callback->sendFailure(response);
@@ -595,7 +594,7 @@ Response V8RuntimeAgentImpl::globalLexicalScopeNames(
                                     std::move(executionContextId), &contextId);
   if (!response.isSuccess()) return response;
 
-  InjectedScript::ContextScope scope(m_session, contextId);
+  InjectedScript::ContextScope scope(m_session, contextId, false);
   response = scope.initialize();
   if (!response.isSuccess()) return response;
 
@@ -606,6 +605,11 @@ Response V8RuntimeAgentImpl::globalLexicalScopeNames(
     (*outNames)->addItem(toProtocolString(names.Get(i)));
   }
   return Response::OK();
+}
+
+void V8RuntimeAgentImpl::terminateExecution(
+    std::unique_ptr<TerminateExecutionCallback> callback) {
+  m_inspector->debugger()->terminateExecution(std::move(callback));
 }
 
 void V8RuntimeAgentImpl::restore() {
