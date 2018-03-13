@@ -84,6 +84,23 @@
     },
     {
       "key": {
+        "uuid": "a2f99506_f84bb952",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T17:49:40Z",
+      "side": 1,
+      "message": "This check for nullptr should also not be needed.",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b236932f_e23a87d8",
         "filename": "src/wasm/wasm-code-specialization.cc",
         "patchSetId": 6
@@ -160,6 +177,24 @@
       "side": 1,
       "message": "Yes, it actually happened. The failure test case is out/x64.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/wasm/compiled-module-serialization.js --random-seed\u003d-1526774848 --nohard-abort --expose-wasm --allow-natives-syntax --expose-gc",
       "parentUuid": "498412da_dbaff034",
+      "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f733f5_6666758a",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-13T17:49:40Z",
+      "side": 1,
+      "message": "I looked into that. This is because right after deserialization, the code objects for imports are missing. Looking further, we do the linking already after instantiation (when all code is there), so there is actually no need at all to do linking after deserialization.\nPlease remove this handling for a null new_code, and remove the call to LinkAll in wasm-serialization.cc.",
+      "parentUuid": "69f54f37_4b20f010",
       "revId": "12b6ee304511fb8fd92e0ac0a4bcbe18c23ad1ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
