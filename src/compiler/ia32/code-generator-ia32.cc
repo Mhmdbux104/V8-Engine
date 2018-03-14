@@ -1761,6 +1761,45 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                    i.InputOperand(2), i.InputInt8(1) << 4);
       break;
     }
+    case kIA32F32x4SConvertI32x4: {
+      __ Cvtdq2ps(i.OutputSimd128Register(), i.InputOperand(0));
+      break;
+    }
+    case kSSEF32x4UConvertI32x4: {
+      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      XMMRegister dst = i.OutputSimd128Register();
+      // Convert the least significant bit.
+      __ pcmpeqd(kScratchDoubleReg, kScratchDoubleReg);
+      __ psrld(kScratchDoubleReg, 31);
+      __ pand(kScratchDoubleReg, dst);
+      __ cvtdq2ps(kScratchDoubleReg, kScratchDoubleReg);
+      // Convert value / 2.
+      __ psrld(dst, 1);
+      __ cvtdq2ps(dst, dst);
+      // Get final result.
+      __ addps(dst, dst);
+      __ addps(dst, kScratchDoubleReg);
+      break;
+    }
+    case kAVXF32x4UConvertI32x4: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
+      // Set the IEEE representation of float 2^16
+      __ Move(kScratchDoubleReg, static_cast<uint32_t>(0x47800000));
+      __ vshufps(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg, 0x0);
+      // Convert high 16 bits.
+      __ vpsrld(dst, src, 16);
+      __ vcvtdq2ps(dst, dst);
+      __ vmulps(dst, dst, kScratchDoubleReg);
+      // Convert low 16 bits.
+      __ vpslld(kScratchDoubleReg, src, 16);
+      __ vpsrld(kScratchDoubleReg, kScratchDoubleReg, 16);
+      __ vcvtdq2ps(kScratchDoubleReg, kScratchDoubleReg);
+      // Get final result.
+      __ vaddps(dst, dst, kScratchDoubleReg);
+      break;
+    }
     case kSSEF32x4Abs: {
       XMMRegister dst = i.OutputSimd128Register();
       Operand src = i.InputOperand(0);
