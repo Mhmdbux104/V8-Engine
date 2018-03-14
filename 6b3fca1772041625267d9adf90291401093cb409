@@ -1,0 +1,340 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c517565_572261d8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "\"internal::\" should not be needed here.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 10
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a6c24b_7de046e9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ba53b2_82d1923a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Now that the ModuleCompiler just contains a collection of static methods, I think we should just remove it. It\u0027s private to this compilation unit anyway, so we can just have functions in an unnamed namespace instead.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242bfe8b_982e20ad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "The task supports both foreground and background execution, so this comment needs to be extended.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee58a98_1f2fb9e7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "typo: flag",
+      "range": {
+        "startLine": 239,
+        "startChar": 35,
+        "endLine": 239,
+        "endChar": 39
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3372d7ae_082b308a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "This comment can be removed now :)",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54b35b6_afd3c1f4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "You pass \"false\" below, so this comment seems wrong. Also, can you add an enum somewhere (near the CompilationState) so that we can write kNotify and kNoNotify?",
+      "range": {
+        "startLine": 1087,
+        "startChar": 41,
+        "endLine": 1088,
+        "endChar": 34
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da68669a_5f329f52",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3095,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Wow, interesting. I haver never seen a use of std::bind in the v8 code base :)\nI am just curious: Would it be easier / equally elegant to pass a lambda here which then calls OnFinishedCompile? I think most people on the team are more familiar with lambdas then with std::bind.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2994eee0_029d3346",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "While you are here, please remove the superfluous parentheses.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67a1e70_a2c7be25",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3438,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b249e6_045726bb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Missing dot at the end of this sentence.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3068e3dd_77aad13a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3483,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "DeferredHandleScopes are quite memory-intense. If I read the code correctly, they allocate an 8kB block of memory for the handles. We create several DeferredHandleScopes which contain just a single handle.\nPlease add a TODO(wasm) to evaluate whether switching to global handles is faster.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52be469_06d0e26d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "We have the implication \"result \u003d\u003d nullptr --\u003e thrower.error()\". It\u0027s even DCHECKed somewhere. So if empty_result is true here, you will always end up in the first path. This suggests that you don\u0027t even need to pass empty_result to this method.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a06de607_a296aac4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3578,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Please drop a TODO(wasm) here to not start more background tasks than the number of available compilation units.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029c3b46_b5a0cb0d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Is this comment obsolete?",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1dba24_145054ad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "I think this is an instance where \"auto\u0026\" makes sense.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af127d05_38e414cb",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "I thought you wanted to make this return an {std::unique_ptr\u003cCompilationState, decltype(\u0026DeleteCompilationState)\u003e}? Was there a problem with this?\n\nEdit: Thinking about this, this should really be {std::unique_ptr\u003cCompilationState, CompilationStateDeleter\u003e}, where CompilationStateDeleter is a functor with an \"operator()\" to delete the CompilationState. This way, the std::unique_ptr really just stores the pointer to the CompilationState, and not additionally the pointer to the deleter function.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9cba1e4_ff6fa6fb",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T21:05:43Z",
+      "side": 1,
+      "message": "Since this is a cheap getter, it should be named \"compilation_state\".",
+      "range": {
+        "startLine": 254,
+        "startChar": 20,
+        "endLine": 254,
+        "endChar": 39
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
