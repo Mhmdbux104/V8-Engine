@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4285d304_6a9d2baa",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2018-03-14T19:47:03Z",
+      "side": 1,
+      "message": "Apologies if I misread this but shouldn\u0027t the second and third line use ebx rather than ebp as the source index register?  The same comment applies to some of the other files, it looks like.",
+      "range": {
+        "startLine": 1241,
+        "startChar": 9,
+        "endLine": 1241,
+        "endChar": 12
+      },
+      "revId": "a3336731da75653400080edddb043d849eff6799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
