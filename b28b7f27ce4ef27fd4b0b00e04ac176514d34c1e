@@ -70,6 +70,30 @@
       "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375faabc_ec055481",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-14T20:34:27Z",
+      "side": 1,
+      "message": "We used to implement a lot of debugging logic in JS in a separate native context. Luckily we are getting rid of this.",
+      "parentUuid": "2888601f_0459f5f5",
+      "range": {
+        "startLine": 380,
+        "startChar": 27,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
