@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b667ff5_e144e495",
+        "filename": "src/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T15:30:41Z",
+      "side": 1,
+      "message": "question: Any particular reason this was made a static member method instead of just being in an anonymous namespace in the isolate.cc file?",
+      "range": {
+        "startLine": 1636,
+        "startChar": 14,
+        "endLine": 1636,
+        "endChar": 38
+      },
+      "revId": "bbd384035dd157180a89188b7844d0016e38c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
