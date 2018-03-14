@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "77298d90_53c677ad",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-14T15:28:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abbe37e6_d9c48ec2",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "ac9cf6c862eb016c4440c1dce64a93c0af7769d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20688233_53618ec3",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "ac9cf6c862eb016c4440c1dce64a93c0af7769d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0dcf33_f88c590b",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-14T15:28:00Z",
+      "side": 1,
+      "message": "We only have 10.13 at this point, but I\u0027ll file a bug to get 10.12 and add a comment to update this entry once we have them. This will allow us to avoid upgrading Macs and migrating to LUCI at the same time.",
+      "parentUuid": "20688233_53618ec3",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "ac9cf6c862eb016c4440c1dce64a93c0af7769d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
