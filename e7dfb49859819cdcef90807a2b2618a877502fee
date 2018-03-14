@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "153f9f8b_73f16707",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-14T12:56:02Z",
+      "side": 1,
+      "message": "I don\u0027t think you need a function template. You can just use an object template and use ObjectTemplate::NewInstance to get one. You then use OpenHandle to get the JSObject and from there GetNamedInterceptor.",
+      "range": {
+        "startLine": 1611,
+        "startChar": 34,
+        "endLine": 1611,
+        "endChar": 39
+      },
+      "revId": "e7dfb49859819cdcef90807a2b2618a877502fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca0675ed_14acbbfb",
         "filename": "test/cctest/test-api-interceptors.cc",
         "patchSetId": 8
@@ -13,6 +36,30 @@
       "writtenOn": "2018-03-14T08:35:46Z",
       "side": 1,
       "message": "While the code in the patchset works, I\u0027d like to understand why I failed to get GetNamedInterceptor() to work. \n Something like the code below will compile, but I\u0027m not sure why it returns an incorrect InterceptorInfo.  GetNamedInterceptor() calls map(), which seems magical to me.  Any ideas why this isn\u0027t equivalent?\n\n\ni::Handle\u003ci::JSObject\u003e internal_object \u003d i::Handle\u003ci::JSObject\u003e::cast(v8::Utils::OpenHandle(*object_templ));\ni::InterceptorInfo* interceptor \u003d internal_object-\u003eGetNamedInterceptor();",
+      "range": {
+        "startLine": 1619,
+        "startChar": 2,
+        "endLine": 1621,
+        "endChar": 69
+      },
+      "revId": "e7dfb49859819cdcef90807a2b2618a877502fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aced897b_5c79fd75",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-14T12:56:02Z",
+      "side": 1,
+      "message": "Casting object_templ to JSObject doesn\u0027t work, since you need to call NewInstance on it to get an object first.",
+      "parentUuid": "ca0675ed_14acbbfb",
       "range": {
         "startLine": 1619,
         "startChar": 2,
