@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef2e218d_2d951033",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-14T07:46:11Z",
+      "side": 1,
+      "message": "nit: message needs updated",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "ac9cf6c862eb016c4440c1dce64a93c0af7769d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abbe37e6_d9c48ec2",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-14T07:46:11Z",
+      "side": 1,
+      "message": "Do we care for the cores dimension? Maybe not, though we had issues before were somebody added 1-core slaves to the pool which picked random jobs. But I guess we have control over our own pool.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "ac9cf6c862eb016c4440c1dce64a93c0af7769d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20688233_53618ec3",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-14T07:46:11Z",
+      "side": 1,
+      "message": "What about mac and win OS versions? We should fix the to something. Otherwise they might vary. I think on mac we currently build on 10.12, though we test on 10.13, so maybe we should switch the building. And win is mostly win7.",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "ac9cf6c862eb016c4440c1dce64a93c0af7769d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
