@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a3e9a1e_241c07ef",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-14T17:47:13Z",
+      "side": 1,
+      "message": "I would like to convert this to a proper v8::Persistent on a cleanup day. For now I\u0027d just like to have the label.",
+      "range": {
+        "startLine": 380,
+        "startChar": 27,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
