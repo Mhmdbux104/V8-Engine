@@ -22,6 +22,30 @@
       "revId": "a3336731da75653400080edddb043d849eff6799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556709d3_c8d31082",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-03-14T21:04:48Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right, it should be ebx instead of ebp here, in the line above and on the other files.",
+      "parentUuid": "4285d304_6a9d2baa",
+      "range": {
+        "startLine": 1241,
+        "startChar": 9,
+        "endLine": 1241,
+        "endChar": 12
+      },
+      "revId": "a3336731da75653400080edddb043d849eff6799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
