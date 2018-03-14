@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf3f7e46_dd7dd9e4",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 8
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-03-14T01:35:31Z",
+      "side": 1,
+      "message": "the results.",
+      "range": {
+        "startLine": 1233,
+        "startChar": 56,
+        "endLine": 1233,
+        "endChar": 72
+      },
+      "revId": "5ccb186c5c01730c63ce750197f23d1c85631553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0da961_a75b5aaf",
+        "filename": "test/inspector/runtime/query-objects.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-03-14T01:35:31Z",
+      "side": 1,
+      "message": "This parameter is ignored.",
+      "range": {
+        "startLine": 156,
+        "startChar": 61,
+        "endLine": 156,
+        "endChar": 72
+      },
+      "revId": "5ccb186c5c01730c63ce750197f23d1c85631553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
