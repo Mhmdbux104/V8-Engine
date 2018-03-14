@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6e1675b_2b79f1c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2018-03-14T08:10:18Z",
+      "side": 1,
+      "message": "We use \n\n[interpreter] Message\n\nCan you change that? Thanks :)",
+      "revId": "f1aec26e2d2a9f6891ee4f62f64ec7e6b6d1d8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
