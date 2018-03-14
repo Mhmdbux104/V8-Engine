@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "125698a1_07393602",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-14T12:29:58Z",
+      "side": 1,
+      "message": "If {dst \u003d\u003d src \u003d\u003d %eax}, you can also use the {cdq()} instruction.",
+      "revId": "53c1918a38c29f9fbcf243055a437f68d73a3401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff52474_660e2f3e",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-14T12:29:58Z",
+      "side": 1,
+      "message": "The macro assembler has \"AssertZeroExtended()\" for this purpose.",
+      "revId": "53c1918a38c29f9fbcf243055a437f68d73a3401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
