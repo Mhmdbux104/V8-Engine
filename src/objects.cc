@@ -19177,28 +19177,41 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
   Handle<FixedTypedArrayBase> fixed_typed_array(
       FixedTypedArrayBase::cast(typed_array->elements()));
 
-  Handle<JSArrayBuffer> buffer(JSArrayBuffer::cast(typed_array->buffer()),
-                               isolate);
-  // This code does not know how to materialize from a buffer with guard
-  // regions.
-  DCHECK(!buffer->has_guard_region());
-
   void* backing_store =
       isolate->array_buffer_allocator()->AllocateUninitialized(
           fixed_typed_array->DataSize());
-  buffer->set_is_external(false);
-  DCHECK(buffer->byte_length()->IsSmi() ||
-         buffer->byte_length()->IsHeapNumber());
-  DCHECK(NumberToInt32(buffer->byte_length()) == fixed_typed_array->DataSize());
-  // Initialize backing store at last to avoid handling of |JSArrayBuffers| that
-  // are currently being constructed in the |ArrayBufferTracker|. The
-  // registration method below handles the case of registering a buffer that has
-  // already been promoted.
-  buffer->set_backing_store(backing_store);
-  buffer->set_allocation_base(backing_store);
-  buffer->set_allocation_length(NumberToSize(buffer->byte_length()));
-  // RegisterNewArrayBuffer expects a valid length for adjusting counters.
-  isolate->heap()->RegisterNewArrayBuffer(*buffer);
+
+  Handle<JSArrayBuffer> buffer(JSArrayBuffer::cast(typed_array->buffer()),
+                               isolate);
+  if (*buffer == isolate->native_context()->on_heap_array_buffer()) {
+    // Allocate a new JSArrayBuffer to replace the canonical on-heap one.
+    buffer = isolate->factory()->NewJSArrayBuffer(SharedFlag::kNotShared);
+    // Setup will register the buffer with the ArrayBufferTracker.
+    JSArrayBuffer::Setup(buffer, isolate, false, backing_store,
+                         fixed_typed_array->ByteLength(),
+                         SharedFlag::kNotShared);
+  } else {
+    // This code does not know how to materialize from a buffer with guard
+    // regions.
+    DCHECK(!buffer->has_guard_region());
+
+    buffer->set_is_external(false);
+    DCHECK(buffer->byte_length()->IsSmi() ||
+           buffer->byte_length()->IsHeapNumber());
+    DCHECK(NumberToInt32(buffer->byte_length()) ==
+           fixed_typed_array->DataSize());
+    // Initialize backing store at last to avoid handling of |JSArrayBuffers|
+    // that are currently being constructed in the |ArrayBufferTracker|. The
+    // registration method below handles the case of registering a buffer that
+    // has already been promoted.
+    buffer->set_backing_store(backing_store);
+    buffer->set_allocation_base(backing_store);
+    buffer->set_allocation_length(NumberToSize(buffer->byte_length()));
+    // RegisterNewArrayBuffer expects a valid length for adjusting counters.
+    isolate->heap()->RegisterNewArrayBuffer(*buffer);
+  }
+
+  DCHECK_EQ(fixed_typed_array->DataSize(), fixed_typed_array->ByteLength());
   memcpy(buffer->backing_store(),
          fixed_typed_array->DataPtr(),
          fixed_typed_array->DataSize());
@@ -19208,6 +19221,7 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
           static_cast<uint8_t*>(buffer->backing_store()));
 
   typed_array->set_elements(*new_elements);
+  typed_array->set_buffer(*buffer);
 
   return buffer;
 }

@@ -4252,7 +4252,8 @@ class V8_EXPORT WasmModuleObjectBuilderStreaming final {
 
 #ifndef V8_ARRAY_BUFFER_INTERNAL_FIELD_COUNT
 // The number of required internal fields can be defined by embedder.
-#define V8_ARRAY_BUFFER_INTERNAL_FIELD_COUNT 2
+// TODO(me): Undo and fix serialization
+#define V8_ARRAY_BUFFER_INTERNAL_FIELD_COUNT 0
 #endif
 
 
