@@ -6,6 +6,7 @@
 #define V8_CONTEXTS_H_
 
 #include "src/objects/fixed-array.h"
+#include "src/objects/js-array.h"
 
 namespace v8 {
 namespace internal {
@@ -115,6 +116,7 @@ enum ContextLookupFlags {
   V(ARRAY_BUFFER_FUN_INDEX, JSFunction, array_buffer_fun)                      \
   V(ARRAY_BUFFER_MAP_INDEX, Map, array_buffer_map)                             \
   V(ARRAY_BUFFER_NOINIT_FUN_INDEX, JSFunction, array_buffer_noinit_fun)        \
+  V(ON_HEAP_ARRAY_BUFFER, JSArrayBuffer, on_heap_array_buffer)                 \
   V(ARRAY_FUNCTION_INDEX, JSFunction, array_function)                          \
   V(ASYNC_FROM_SYNC_ITERATOR_MAP_INDEX, Map, async_from_sync_iterator_map)     \
   V(ASYNC_FUNCTION_FUNCTION_INDEX, JSFunction, async_function_constructor)     \
