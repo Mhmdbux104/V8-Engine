@@ -46,6 +46,30 @@
       "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2888601f_0459f5f5",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-14T19:46:38Z",
+      "side": 1,
+      "message": "If we don\u0027t really need it even better.\n\nI had problems identifying where native contexts were held alive in a recent debugging session. This one puzzled me as it was always there in a snapshot but I couldn\u0027t see a reason why.",
+      "parentUuid": "283f8285_08bc93b5",
+      "range": {
+        "startLine": 380,
+        "startChar": 27,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
