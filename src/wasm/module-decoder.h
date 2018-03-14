@@ -120,6 +120,16 @@ void DecodeFunctionNames(const byte* module_start, const byte* module_end,
 void DecodeLocalNames(const byte* module_start, const byte* module_end,
                       LocalNames* result);
 
+// Translates the unknown section that decoder is pointing to to an extended
+// SectionCode if the unknown section is known to decoder. Currently this only
+// handles the name section.
+// The decoder is expected to point after the section lenght and just before
+// the identifier string of the unknown section.
+// If a SectionCode other than kUnknownSectionCode is returned, the decoder will
+// point right after the identifier string. Otherwise, the position is
+// undefined.
+SectionCode IdentifyUnknownSection(Decoder& decoder, const byte* end);
+
 class ModuleDecoderImpl;
 
 class ModuleDecoder {
