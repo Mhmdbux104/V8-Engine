@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8df43b27_7614bdca",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T12:28:01Z",
+      "side": 1,
+      "message": "nit: Forward declaration not needed, the friend declaration below is an implicit forward declaration.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "5bd2f1b151ddfe30d72c94ee3f6068482b5719a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9da99cff_7d87933e",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 6

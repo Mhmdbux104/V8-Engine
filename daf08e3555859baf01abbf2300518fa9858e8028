@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "76637edc_123d04bc",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T12:28:01Z",
+      "side": 1,
+      "message": "Ack. Yep, I like this name even more. Thanks!",
+      "parentUuid": "e58d392d_e53c5359",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 29
+      },
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07e77dd7_a4aefb44",
         "filename": "src/factory.cc",
         "patchSetId": 3
@@ -117,6 +141,30 @@
       "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdba3313_9a5d615c",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T12:28:01Z",
+      "side": 1,
+      "message": "Ack. I see your point, yeah, makes sense. The latest version where the fields are initialized in the Factory but the assembly is done in builtins.cc is even better. Good call! Thanks!",
+      "parentUuid": "a37b411a_33018ca4",
+      "range": {
+        "startLine": 1854,
+        "startChar": 2,
+        "endLine": 1854,
+        "endChar": 16
+      },
+      "revId": "daf08e3555859baf01abbf2300518fa9858e8028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
