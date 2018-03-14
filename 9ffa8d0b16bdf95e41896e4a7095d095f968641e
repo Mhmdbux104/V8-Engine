@@ -16,6 +16,24 @@
       "revId": "9ffa8d0b16bdf95e41896e4a7095d095f968641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d0cfe6_5e237999",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-03-14T11:29:58Z",
+      "side": 1,
+      "message": "I think that\u0027s the right solution, but for now I want to minimize the number of changes.",
+      "parentUuid": "c09ec7f6_fd791dab",
+      "revId": "9ffa8d0b16bdf95e41896e4a7095d095f968641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
