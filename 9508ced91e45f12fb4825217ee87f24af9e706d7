@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1557e929_fd06bc8e",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-14T09:46:12Z",
+      "side": 1,
+      "message": "Nit: defined(V8_OS_AIX) for consistency, here and below.",
+      "revId": "9508ced91e45f12fb4825217ee87f24af9e706d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045ab536_3d6f2f40",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-14T09:46:12Z",
+      "side": 1,
+      "message": "Other arches have moved to ASM_LOCAL instead of producing global symbols. Would that be possible for AIX as well?",
+      "revId": "9508ced91e45f12fb4825217ee87f24af9e706d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b642556_89f5b647",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-14T09:46:12Z",
+      "side": 1,
+      "message": "I\u0027m still not convinced we need this separate section for V8_OS_AIX. Wouldn\u0027t it be possible to hide AIX-specifics (like the function descriptor) in macro definitions like ASM_TEXT_SECTION above?",
+      "revId": "9508ced91e45f12fb4825217ee87f24af9e706d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6096f42a_41eb5afa",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-14T09:46:12Z",
+      "side": 1,
+      "message": ".align 32 is not needed here?",
+      "revId": "9508ced91e45f12fb4825217ee87f24af9e706d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0272df2_9deed999",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-14T09:46:12Z",
+      "side": 1,
+      "message": "Why not \u0027.align 32\u0027 to stay consistent?",
+      "revId": "9508ced91e45f12fb4825217ee87f24af9e706d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
