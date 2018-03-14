@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40fc69f1_e9c1b443",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T14:11:57Z",
+      "side": 1,
+      "message": "nit: I think we should use {IteratePointers} on [kCompiledModuleOffset, kSize] and only [kSize, object_size] via {IterateBodyImpl}.",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 19
+      },
+      "revId": "0247b728e0b7f5ca82e82ec50ddf9e8c40e9af60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f787ebc8_210beccc",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T14:11:57Z",
+      "side": 1,
+      "message": "nit: Lets just move this down three or for lines instead of splitting the large \"JSObject\" block in half.",
+      "range": {
+        "startLine": 565,
+        "startChar": 9,
+        "endLine": 565,
+        "endChar": 28
+      },
+      "revId": "0247b728e0b7f5ca82e82ec50ddf9e8c40e9af60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17a0378_ad826b75",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T14:11:57Z",
+      "side": 1,
+      "message": "nit: Please undef the newly added macros here.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "0247b728e0b7f5ca82e82ec50ddf9e8c40e9af60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313a27b1_263d1862",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T14:11:57Z",
+      "side": 1,
+      "message": "As discussed offline: Eventually I would vote for renaming this class (and others inheriting from JSObject) to {JSWasmInstanceObject}. But not as part of this CL, just wanted to leave this comment here for posterity.",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "0247b728e0b7f5ca82e82ec50ddf9e8c40e9af60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e295f4b_70dbc061",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T14:11:57Z",
+      "side": 1,
+      "message": "nit: I know it is much longer, but can we still call this \"indirect_function_table\" instead?",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 30
+      },
+      "revId": "0247b728e0b7f5ca82e82ec50ddf9e8c40e9af60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f280b715_1261e0a1",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-14T14:11:57Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 30
+      },
+      "revId": "0247b728e0b7f5ca82e82ec50ddf9e8c40e9af60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
