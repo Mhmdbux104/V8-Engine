@@ -22,6 +22,30 @@
       "revId": "5bd2f1b151ddfe30d72c94ee3f6068482b5719a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4f5041_3d68d40c",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-14T10:07:50Z",
+      "side": 1,
+      "message": "This CL implements something close to your first description: `PrepareEmbeddedBlobForSerialization` moves builtins off-heap into an executable mmap\u0027d area and installs trampolines. The reason we currently ensure this is done in the last pass (i.e.: warmup pass if it exists, cold pass otherwise) is that the mmap\u0027d area is currently owned and freed by the isolate.\n\nSo I see two possibilities:\n1. Move builtins off-heap on the last pass (the current solution).\n2. Or don\u0027t free the mmap\u0027d area on Isolate::Deinit, and explicitly pass it to the second isolate prior to deserialization from the snapshot.\n\nI don\u0027t think 2 gives us an important benefit, do you?\n\nRegarding a separate build step: the snapshot and embedded builtins are currently closely linked through the builtins constants list. If we separate embedded builtin generation from snapshot generation, we risk diverging the constants list between the two runs, which will lead to *very* hard to find bugs :) \n\nIMHO I\u0027d like to generate the snapshot and builtins from the same Isolate to prevent that kind of error class. I think it even makes sense to go one step further, and ensure at runtime that the current snapshot matches the embedded blob by comparing a magic number.",
+      "parentUuid": "9da99cff_7d87933e",
+      "range": {
+        "startLine": 392,
+        "startChar": 31,
+        "endLine": 392,
+        "endChar": 37
+      },
+      "revId": "5bd2f1b151ddfe30d72c94ee3f6068482b5719a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
