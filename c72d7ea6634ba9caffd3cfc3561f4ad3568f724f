@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ecb9427_bb52a9b1",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-14T12:48:17Z",
+      "side": 1,
+      "message": "I think we need to update the scope info too, or even clone it. Same for below.\n\nMight make sense to have a additional checks that the source positions are in sync in verify-heap.",
+      "range": {
+        "startLine": 857,
+        "startChar": 15,
+        "endLine": 857,
+        "endChar": 37
+      },
+      "revId": "c72d7ea6634ba9caffd3cfc3561f4ad3568f724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
