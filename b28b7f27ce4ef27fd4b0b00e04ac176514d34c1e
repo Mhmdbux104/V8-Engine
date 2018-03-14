@@ -22,6 +22,30 @@
       "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283f8285_08bc93b5",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-14T19:39:51Z",
+      "side": 1,
+      "message": "FYI we will no longer need this context except for LiveEdit, as soon as I get some time to refactor out dead code in the debugger (for the legacy API).\n\nAnd I expect that people who use LiveEdit and heap snapshot at the same time to be negligibly few.",
+      "parentUuid": "7a3e9a1e_241c07ef",
+      "range": {
+        "startLine": 380,
+        "startChar": 27,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "b28b7f27ce4ef27fd4b0b00e04ac176514d34c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
