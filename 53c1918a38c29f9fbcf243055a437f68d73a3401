@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4c77aa0_689bd345",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T12:38:15Z",
+      "side": 1,
+      "message": "It would be CDQE, but that seems to be missing from assembler-x64.h. It\u0027s probably not worth adding though.",
+      "parentUuid": "125698a1_07393602",
+      "revId": "53c1918a38c29f9fbcf243055a437f68d73a3401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bff52474_660e2f3e",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "53c1918a38c29f9fbcf243055a437f68d73a3401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9c5558_fbf884bd",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-14T12:38:15Z",
+      "side": 1,
+      "message": "Thanks, good to know. Will add this to several places (in particular memory accesses) in a follow-up CL.",
+      "parentUuid": "bff52474_660e2f3e",
+      "revId": "53c1918a38c29f9fbcf243055a437f68d73a3401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
