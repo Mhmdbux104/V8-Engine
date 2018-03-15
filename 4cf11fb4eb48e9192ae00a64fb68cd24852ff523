@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be0c292a_61982338",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-15T19:41:57Z",
+      "side": 1,
+      "message": "This code is set onto the SharedFunctionInfo, right? That won\u0027t work anymore soon. We are removing the code field from the SharedFunctionInfo here: https://chromium-review.googlesource.com/c/v8/v8/+/952452\n\nI guess what we would do is that we need to hook into the place when we install code onto the JSFunction?",
+      "range": {
+        "startLine": 252,
+        "startChar": 22,
+        "endLine": 252,
+        "endChar": 29
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09294d5_ef0519d6",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-15T19:41:57Z",
+      "side": 1,
+      "message": "There is no need to unset the flag.",
+      "range": {
+        "startLine": 5074,
+        "startChar": 5,
+        "endLine": 5074,
+        "endChar": 41
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
