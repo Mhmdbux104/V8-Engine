@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "42a7676d_b9d64ae7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "I think this namespace should not be necessary here. This file is not part of the API, therefore the internal isolate is the default here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d50962_14f8e719",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "GetNextExecutedUnit I guess, because it returns a compilation unit which has already been executed.",
+      "range": {
+        "startLine": 113,
+        "startChar": 56,
+        "endLine": 113,
+        "endChar": 65
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474f97da_a884e6e1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "Can you add a comment here which describes the parameters?",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c517565_572261d8",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -166,6 +229,29 @@
     },
     {
       "key": {
+        "uuid": "5a7064c6_accddcd5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "just use {isolate}, because you get it already 2 lines above.",
+      "range": {
+        "startLine": 193,
+        "startChar": 34,
+        "endLine": 193,
+        "endChar": 63
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bee58a98_1f2fb9e7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -295,6 +381,46 @@
     },
     {
       "key": {
+        "uuid": "932e8982_fc174e48",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "Could you use an enum instead of a true-false flag?",
+      "range": {
+        "startLine": 1089,
+        "startChar": 66,
+        "endLine": 1089,
+        "endChar": 71
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b885e3_50538fd4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da68669a_5f329f52",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -327,6 +453,46 @@
       "revId": "6b3fca1772041625267d9adf90291401093cb409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b31902d_239e4af8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3119,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "It seems to me that this name is misleading now, because for the CompilationState this is just a generic callback and not necessarily related with \"FinishedCompile\". If it is always a \"FinishedCompile\" callback, maybe we should call the CompilationState function \"AddFinishedCompileCallback\".",
+      "range": {
+        "startLine": 3119,
+        "startChar": 22,
+        "endLine": 3119,
+        "endChar": 39
+      },
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1414ce32_e74eab4c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3338,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "If you need the compilation state, you can already acquire it above and use it for the Abort call.",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -397,6 +563,40 @@
       "revId": "6b3fca1772041625267d9adf90291401093cb409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11743738_992de4f0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "Why do we need this wrapper?",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "975b8278_6966d231",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3464,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "Why do we need this wrapper?",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

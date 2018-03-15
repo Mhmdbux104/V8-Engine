@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c57d0377_8d7fcf55",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T12:12:06Z",
+      "side": 1,
+      "message": "Would it be possible to just have a forward declaration to the CompilationState here?",
+      "revId": "86e25eb4af924833b96d73ea7e551945295b0f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
