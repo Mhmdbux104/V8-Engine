@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4df01392_6694a1fa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-15T13:31:56Z",
+      "side": 1,
+      "message": "This should not be named CompilationCallback, since it\u0027s just a flag. Maybe \"NotifyCompilationCallback\"?",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a90c2c_1ee589e0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-15T13:31:56Z",
+      "side": 1,
+      "message": "The semantics of this method is a bit weird with respect to {notify}. If notify is kNotify, and there is an error, the ErrorThrower will be reset. If notify is kNoNotify, the ErrorThrower will never be reset.\nPlease add a TODO to try to resolve this eventually. Maybe we should indeed pass the ErrorThrower to the callback (but then it\u0027s a bit unclear what happens if there is more than one callback). Maybe we should always notify, and for synchronous compilation we also register a callback.",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239af49a_af27ba21",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-15T13:31:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it actually be simpler to split this task in two, like \"BackgroundCompileTask\" and \"FinishCompilationTask\"? We would not need the \"on_foreground\" flag, and the internal logic to differentiate foreground and background execution.",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67479403_949b3ff6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3058,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-15T13:31:56Z",
+      "side": 1,
+      "message": "In the common case (i.e. no error), this task will just schedule another task and quit. I think we can put the logic to handle the different CompilationEvent directly in the callback (maybe extract it to a function if it gets too long). So either just schedule the FinishCompile task, or schedule a \"CompileFailed\" task, which would just call job_-\u003eAsyncCompileFailed.",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceef6a8d_9fb743de",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-15T13:31:56Z",
+      "side": 1,
+      "message": "Now that I look at this, you actually don\u0027t need this function. Just define CompilationStateDeleter::operator() in module-compiler.cc.",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
