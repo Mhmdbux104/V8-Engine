@@ -17591,6 +17591,7 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::EnsureCapacity(
   if (!PropertyDetails::IsValidIndex(dictionary->NextEnumerationIndex() + n)) {
     // If not, we generate new indices for the properties.
     int length = dictionary->NumberOfElements();
+    CHECK_LE(length, PropertyDetails::DictionaryStorageField::kMax);
 
     Handle<FixedArray> iteration_order = IterationIndices(dictionary);
     DCHECK_EQ(length, iteration_order->length());
