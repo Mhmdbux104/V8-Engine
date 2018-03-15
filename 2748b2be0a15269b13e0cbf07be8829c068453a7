@@ -22,6 +22,40 @@
       "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32ca0d0_a82d81fe",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-03-15T12:53:42Z",
+      "side": 1,
+      "message": "Maybe sprinkle some %HeapObjectVerify(result) here and there",
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ba78f7_057dc2c8",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-03-15T12:53:42Z",
+      "side": 1,
+      "message": "Can you please add a test with most elements kind?\nsee array-indexing-receiver.js for example objects.",
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
