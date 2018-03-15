@@ -16,6 +16,24 @@
       "revId": "86e25eb4af924833b96d73ea7e551945295b0f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42efe499_7fd8b95a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-15T13:01:54Z",
+      "side": 1,
+      "message": "It needs to know about the CompilationState, but also about the NewCompilationState function/CompilationStateDeleter struct here (see latest patch). I guess in that case we need the .h file? Or is there a way to do it without including module-compiler.h?",
+      "parentUuid": "c57d0377_8d7fcf55",
+      "revId": "86e25eb4af924833b96d73ea7e551945295b0f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
