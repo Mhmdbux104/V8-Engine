@@ -22,6 +22,30 @@
       "revId": "bbd384035dd157180a89188b7844d0016e38c177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2861343_25ed3254",
+        "filename": "src/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-15T08:33:28Z",
+      "side": 1,
+      "message": "I noticed the same a while back. Double-checking now, there\u0027s at least not a good reason.. Moving to anonymous namespace.",
+      "parentUuid": "0b667ff5_e144e495",
+      "range": {
+        "startLine": 1636,
+        "startChar": 14,
+        "endLine": 1636,
+        "endChar": 38
+      },
+      "revId": "bbd384035dd157180a89188b7844d0016e38c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
