@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c63869f9_9bacbe10",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3894,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-15T12:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4590aa87_4732005b",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2727c8_33e82aae",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "b26ae602_006de490",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-15T12:11:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ac4f506_439ebe64",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4159814c_216dd37b",
         "filename": "test/mjsunit/harmony/array-flatMap.js",
         "patchSetId": 3
@@ -86,6 +122,24 @@
       "revId": "53381dce444f45d20abef6f0163213c2606c5272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40b20fc_c5967402",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-15T12:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4159814c_216dd37b",
+      "revId": "53381dce444f45d20abef6f0163213c2606c5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
