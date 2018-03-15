@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "6b9cba96_e7f3d3f0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T14:01:48Z",
+      "side": 1,
+      "message": "This DCHECK protects against forgetting to call Commit(). Which is a bug that happened.",
+      "parentUuid": "4788f5d8_fa614eaa",
+      "range": {
+        "startLine": 1062,
+        "startChar": 3,
+        "endLine": 1062,
+        "endChar": 25
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a27ec67_98967dad",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -116,6 +140,30 @@
       "writtenOn": "2018-03-15T13:54:33Z",
       "side": 1,
       "message": "Build() or Finish() would be a better name.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 7,
+        "endLine": 1077,
+        "endChar": 13
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56fca5b3_34c0f812",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T14:01:48Z",
+      "side": 1,
+      "message": "hmm, it commits the already constructed compilation units to the compilation state. It does not build anything, and it also does not finish anything. Streaming compilation calls Commit when it wants to commit all compilation units it constructed from a single chunk of memory it received from blink.",
+      "parentUuid": "91d20e43_7e0d48d0",
       "range": {
         "startLine": 1077,
         "startChar": 7,
