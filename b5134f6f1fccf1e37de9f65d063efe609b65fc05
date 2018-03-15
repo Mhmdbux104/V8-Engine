@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94d002cb_fb1ef7f0",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-15T14:59:49Z",
+      "side": 1,
+      "message": "* test that flatMap has the correct property descriptor\n* a test that takes a thisArg.\n* patched Symbol.species (should be in a diff file as well)",
+      "revId": "b5134f6f1fccf1e37de9f65d063efe609b65fc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d45430_3f4a5838",
+        "filename": "test/mjsunit/harmony/array-flatten.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-15T14:59:49Z",
+      "side": 1,
+      "message": "* flatten has the correct property descriptor\n* input has a patched length\n* input has a patched Symbol.species (this should be in a different file because it breaks all fast paths in arrays)",
+      "revId": "b5134f6f1fccf1e37de9f65d063efe609b65fc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
