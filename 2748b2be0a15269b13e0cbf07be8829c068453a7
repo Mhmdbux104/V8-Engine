@@ -116,6 +116,24 @@
       "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b7dda3_110a0f38",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-03-15T14:16:01Z",
+      "side": 1,
+      "message": "absolutely, follow CL sounds perfect.",
+      "parentUuid": "0ea5ea30_fa56e0d3",
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
