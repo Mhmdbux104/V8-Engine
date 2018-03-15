@@ -30,10 +30,12 @@ struct SourcePositionInfo;
 // DeoptimizationData::InliningPositions, depending on the compilation stage.
 class SourcePosition final {
  public:
-  explicit SourcePosition(int script_offset, int inlining_id = kNotInlined)
+  explicit SourcePosition(int script_offset, int inlining_id = kNotInlined,
+                          bool statement = false)
       : value_(0) {
     SetScriptOffset(script_offset);
     SetInliningId(inlining_id);
+    SetIsStatement(statement);
   }
 
   static SourcePosition Unknown() { return SourcePosition(kNoSourcePosition); }
@@ -50,6 +52,7 @@ class SourcePosition final {
 
   int ScriptOffset() const { return ScriptOffsetField::decode(value_) - 1; }
   int InliningId() const { return InliningIdField::decode(value_) - 1; }
+  bool IsStatement() const { return IsStatementField::decode(value_); }
 
   void SetScriptOffset(int script_offset) {
     DCHECK(script_offset <= ScriptOffsetField::kMax - 2);
@@ -60,6 +63,9 @@ class SourcePosition final {
     DCHECK(inlining_id <= InliningIdField::kMax - 2);
     DCHECK_GE(inlining_id, kNotInlined);
     value_ = InliningIdField::update(value_, inlining_id + 1);
+  }
+  void SetIsStatement(bool is_statement) {
+    value_ = IsStatementField::update(value_, is_statement);
   }
 
   static const int kNotInlined = -1;
@@ -79,7 +85,8 @@ class SourcePosition final {
   // InliningId is in the high bits for better compression in
   // SourcePositionTable.
   typedef BitField64<int, 0, 31> ScriptOffsetField;
-  typedef BitField64<int, 31, 16> InliningIdField;
+  typedef BitField64<int, ScriptOffsetField::kNext, 16> InliningIdField;
+  typedef BitField64<bool, InliningIdField::kNext, 1> IsStatementField;
   // Leaving the highest bit untouched to allow for signed conversion.
   uint64_t value_;
 };

@@ -696,8 +696,8 @@ void CodeGenerator::AssembleSourcePosition(SourcePosition source_position) {
   if (source_position == current_source_position_) return;
   current_source_position_ = source_position;
   if (!source_position.IsKnown()) return;
-  source_position_table_builder_.AddPosition(tasm()->pc_offset(),
-                                             source_position, false);
+  source_position_table_builder_.AddPosition(
+      tasm()->pc_offset(), source_position, source_position.IsStatement());
   if (FLAG_code_comments) {
     CompilationInfo* info = this->info();
     if (info->IsStub()) return;
