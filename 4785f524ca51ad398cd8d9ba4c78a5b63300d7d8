@@ -16,6 +16,24 @@
       "revId": "4785f524ca51ad398cd8d9ba4c78a5b63300d7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fcc7259_5e1eb845",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-03-15T17:28:29Z",
+      "side": 1,
+      "message": "specifically, if a Callback microtask is run which both performs TerminateExecution(); and causes the interrupt to be handled... I would expect the RunMicrotasks stub to abort here, but because no microtask context is entered for the Callback task, it should fail the assertion in LeaveMicrotaskContext().\n\nI _think_ this should be able to happen, but I admit I\u0027m having trouble writing a test case that does this. I don\u0027t really see why we need to have the DCHECK though, it doesn\u0027t really matter if the microtask context is already null or not.",
+      "parentUuid": "1ce98fc6_0215d0b7",
+      "revId": "4785f524ca51ad398cd8d9ba4c78a5b63300d7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
