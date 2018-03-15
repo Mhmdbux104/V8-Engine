@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43b180aa_615067c8",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3864,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-15T12:28:21Z",
+      "side": 1,
+      "message": "If you were to use TNodes and TVARIABLES then you wouldn\u0027t need so many asserts - It is a big change though so I would be happy for it to happen later, too.",
+      "range": {
+        "startLine": 3860,
+        "startChar": 4,
+        "endLine": 3864,
+        "endChar": 38
+      },
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
