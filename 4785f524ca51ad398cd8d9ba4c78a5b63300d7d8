@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ce98fc6_0215d0b7",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-03-15T14:11:55Z",
+      "side": 1,
+      "message": "hmm, it’s possible for the API microtask callbacks to reach this point, right? Isn’t it possible for the context to be null in that case? (In which case we fail a check in LeaveMicrotaskContext())",
+      "revId": "4785f524ca51ad398cd8d9ba4c78a5b63300d7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
