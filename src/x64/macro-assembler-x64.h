@@ -550,6 +550,9 @@ class MacroAssembler : public TurboAssembler {
   // that is guaranteed not to be clobbered.
   Operand ExternalOperand(ExternalReference reference,
                           Register scratch = kScratchRegister);
+  Operand ExternalOperandReuseScratchRegister(
+      ExternalReference target, ExternalReference previous,
+      Register scratch = kScratchRegister);
   // Loads and stores the value of an external reference.
   // Special case code for load and store to take advantage of
   // load_rax/store_rax if possible/necessary.
