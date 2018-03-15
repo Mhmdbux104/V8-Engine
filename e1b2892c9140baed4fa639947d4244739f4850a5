@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a8e4e4d_c0085436",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T09:03:27Z",
+      "side": 1,
+      "message": "Can you make this function a static method of the ModuleDecoder? Having such a free-floating function seems weird, and semantically it belongs to the ModuleDecoder I guess.",
+      "revId": "e1b2892c9140baed4fa639947d4244739f4850a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db6d448f_bad7c031",
+        "filename": "test/message/wasm-module-name-async.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T09:03:27Z",
+      "side": 1,
+      "message": "2018?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e1b2892c9140baed4fa639947d4244739f4850a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
