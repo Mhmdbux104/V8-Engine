@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae72426_2949a4ee",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-15T14:38:27Z",
+      "side": 1,
+      "message": "As discussed offline: This second case should actually be obsolete now, if the {builtin_id} is indeed accurate for the already deserialized as well as the not-yet deserialized builtins.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 67
+      },
+      "revId": "fdf05eb6b5a858070645d10e4bdaaf18d97d0cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
