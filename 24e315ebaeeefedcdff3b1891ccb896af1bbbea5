@@ -36,6 +36,121 @@
     },
     {
       "key": {
+        "uuid": "1e882c6a_dbc5ffd7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "I realize you just brought this class over wholesale, but we can do a couple small fixes here. You can either do them in this CL or in a followup CL.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 6,
+        "endLine": 1056,
+        "endChar": 28
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4788f5d8_fa614eaa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "Not sure this DCHECK really protects against anything; it just makes the code more complicated by requiring a Clear() in the error case.",
+      "range": {
+        "startLine": 1062,
+        "startChar": 3,
+        "endLine": 1062,
+        "endChar": 25
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a27ec67_98967dad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "The module environment and the native module are probably the same for every unit, so we could probably add these to the constructor/as fields.",
+      "range": {
+        "startLine": 1064,
+        "startChar": 15,
+        "endLine": 1064,
+        "endChar": 23
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d20e43_7e0d48d0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "Build() or Finish() would be a better name.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 7,
+        "endLine": 1077,
+        "endChar": 13
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc9bfbd_be798d95",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "We should remove this flag, since it probably does not work anyway. It was originally for debugging a failing compilation of a single module, but probably not useful anymore. (can be done in separate CL)",
+      "range": {
+        "startLine": 1115,
+        "startChar": 19,
+        "endLine": 1115,
+        "endChar": 49
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "239af49a_af27ba21",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -53,6 +168,24 @@
     },
     {
       "key": {
+        "uuid": "de29141a_5a6baebf",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "239af49a_af27ba21",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67479403_949b3ff6",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -64,6 +197,23 @@
       "writtenOn": "2018-03-15T13:31:56Z",
       "side": 1,
       "message": "In the common case (i.e. no error), this task will just schedule another task and quit. I think we can put the logic to handle the different CompilationEvent directly in the callback (maybe extract it to a function if it gets too long). So either just schedule the FinishCompile task, or schedule a \"CompileFailed\" task, which would just call job_-\u003eAsyncCompileFailed.",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222b0955_4bf0225b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T13:54:33Z",
+      "side": 1,
+      "message": "Can you factor out the computation of the size into a helper?",
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
