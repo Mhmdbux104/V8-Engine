@@ -106,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "6d6ccb9a_0b15ff31",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-15T14:21:16Z",
+      "side": 1,
+      "message": "I think we are bikeshedding at this point, but IMO adding \u003e5 lines of code to prevent forgetting one line is not a win.",
+      "parentUuid": "6b9cba96_e7f3d3f0",
+      "range": {
+        "startLine": 1062,
+        "startChar": 3,
+        "endLine": 1062,
+        "endChar": 25
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a27ec67_98967dad",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
