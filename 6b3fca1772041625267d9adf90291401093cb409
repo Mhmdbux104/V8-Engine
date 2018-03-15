@@ -553,6 +553,24 @@
     },
     {
       "key": {
+        "uuid": "f4b1cd82_165bf92b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T13:51:04Z",
+      "side": 1,
+      "message": "I guess DecodeModule is the only step now that executes in the background, is it not? I think you can just remove background_task_manager_ here and spawn this one task with isolate-\u003ecancelable_task_manager(), the same as we do it for foreground tasks.\n\nAlso, can you make a TODO somewhere that we get rid of all the background task execution code in the AsyncCompileJob? I guess with this CL it is not needed anymore.",
+      "parentUuid": "e66c581c_f46ba21b",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da68669a_5f329f52",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -667,6 +685,24 @@
       "revId": "6b3fca1772041625267d9adf90291401093cb409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7499344c_a6d6092c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3338,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T13:51:04Z",
+      "side": 1,
+      "message": "haha, indeed, sorry.",
+      "parentUuid": "fc7f07ff_8d84f0ab",
+      "revId": "6b3fca1772041625267d9adf90291401093cb409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

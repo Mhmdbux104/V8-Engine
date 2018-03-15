@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "c8c0271a_73510e26",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T13:51:04Z",
+      "side": 1,
+      "message": "nit: I guess this enum can also be in module-compiler.cc",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceef6a8d_9fb743de",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 16
@@ -81,6 +98,23 @@
       "writtenOn": "2018-03-15T13:31:56Z",
       "side": 1,
       "message": "Now that I look at this, you actually don\u0027t need this function. Just define CompilationStateDeleter::operator() in module-compiler.cc.",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a83454_5cb2b69e",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T13:51:04Z",
+      "side": 1,
+      "message": "Can you add a short comment here to say that this function exists so that the declaration of CompilationState does not have to be in a header file?",
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

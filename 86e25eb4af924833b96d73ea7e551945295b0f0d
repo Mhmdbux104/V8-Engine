@@ -34,6 +34,24 @@
       "revId": "86e25eb4af924833b96d73ea7e551945295b0f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89824601_02a9ce77",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-15T13:51:04Z",
+      "side": 1,
+      "message": "I wonder if we could just declare these functions here, or put them into a separate header file.",
+      "parentUuid": "42efe499_7fd8b95a",
+      "revId": "86e25eb4af924833b96d73ea7e551945295b0f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
