@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72a517b0_777e406e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3864,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-15T14:06:25Z",
+      "side": 1,
+      "message": "Ack. If only there was a screencast or tutorial for this sort of change! 😅",
+      "parentUuid": "43b180aa_615067c8",
+      "range": {
+        "startLine": 3860,
+        "startChar": 4,
+        "endLine": 3864,
+        "endChar": 38
+      },
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d32ca0d0_a82d81fe",
         "filename": "test/mjsunit/harmony/array-flatMap.js",
         "patchSetId": 5
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "7311fc79_2a237391",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-15T14:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32ca0d0_a82d81fe",
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3ba78f7_057dc2c8",
         "filename": "test/mjsunit/harmony/array-flatMap.js",
         "patchSetId": 5
@@ -53,6 +95,24 @@
       "writtenOn": "2018-03-15T12:53:42Z",
       "side": 1,
       "message": "Can you please add a test with most elements kind?\nsee array-indexing-receiver.js for example objects.",
+      "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea5ea30_fa56e0d3",
+        "filename": "test/mjsunit/harmony/array-flatMap.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-15T14:06:25Z",
+      "side": 1,
+      "message": "Is it okay if this happens as a follow-up CL? I’d rather not block this one for too long, and the amount of merge conflicts is piling up.",
+      "parentUuid": "d3ba78f7_057dc2c8",
       "revId": "2748b2be0a15269b13e0cbf07be8829c068453a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
