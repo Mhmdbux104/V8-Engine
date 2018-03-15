@@ -2567,15 +2567,27 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfo(
                             ? *shared_name
                             : SharedFunctionInfo::kNoSharedNameSentinel);
     Handle<Code> code;
-    if (!maybe_code.ToHandle(&code)) {
-      code = BUILTIN_CODE(isolate(), Illegal);
+    if (maybe_code.ToHandle(&code)) {
+      if (Builtins::IsBuiltinId(maybe_builtin_index)) {
+        // TODO(leszeks): Check that the builtin id matches the code's id.
+        share->set_function_data(Smi::FromInt(maybe_builtin_index),
+                                 SKIP_WRITE_BARRIER);
+      } else if (code->is_builtin()) {
+        // If we're trying to set a builtin into the code, set the function data
+        // to that builtin's index instead.
+        // TODO(leszeks): We should just pass the builtin instead.
+        DCHECK_NE(code->builtin_index(), Builtins::kDeserializeLazy);
+        share->set_function_data(Smi::FromInt(code->builtin_index()),
+                                 SKIP_WRITE_BARRIER);
+      } else {
+        share->set_function_data(*code);
+      }
+    } else {
+      Smi* function_data = Builtins::IsBuiltinId(maybe_builtin_index)
+                               ? Smi::FromInt(maybe_builtin_index)
+                               : Smi::FromInt(Builtins::kIllegal);
+      share->set_function_data(function_data, SKIP_WRITE_BARRIER);
     }
-    Object* function_data = (Builtins::IsBuiltinId(maybe_builtin_index) &&
-                             Builtins::IsLazy(maybe_builtin_index))
-                                ? Smi::FromInt(maybe_builtin_index)
-                                : Object::cast(*undefined_value());
-    share->set_function_data(function_data, SKIP_WRITE_BARRIER);
-    share->set_code(*code);
     share->set_scope_info(ScopeInfo::Empty(isolate()));
     share->set_outer_scope_info(*the_hole_value());
     DCHECK(!Builtins::IsLazy(Builtins::kConstructedNonConstructable));
@@ -3185,6 +3197,7 @@ NewFunctionArgs NewFunctionArgs::ForFunctionWithoutCode(
   NewFunctionArgs args;
   args.name_ = name;
   args.maybe_map_ = map;
+  args.maybe_builtin_id_ = Builtins::kIllegal;
   args.language_mode_ = language_mode;
   args.prototype_mutability_ = MUTABLE;
 
@@ -3277,6 +3290,9 @@ Handle<Map> NewFunctionArgs::GetMap(Isolate* isolate) const {
   }
   UNREACHABLE();
 }
+
+#undef RETURN_OBJECT_UNLESS_RETRY
+#undef CALL_HEAP_FUNCTION
 
 }  // namespace internal
 }  // namespace v8

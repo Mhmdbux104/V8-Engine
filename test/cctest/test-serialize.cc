@@ -3331,18 +3331,13 @@ TEST(BuiltinsHaveBuiltinIdForLazyDeserialization) {
 
   CHECK(Builtins::IsLazy(Builtins::kRegExpPrototypeExec));
   CHECK_EQ(Builtins::kRegExpPrototypeExec,
-           isolate->regexp_exec_function()
-               ->shared()
-               ->lazy_deserialization_builtin_id());
+           isolate->regexp_exec_function()->shared()->builtin_id());
   CHECK(Builtins::IsLazy(Builtins::kAsyncIteratorValueUnwrap));
   CHECK_EQ(Builtins::kAsyncIteratorValueUnwrap,
-           isolate->async_iterator_value_unwrap_shared_fun()
-               ->lazy_deserialization_builtin_id());
+           isolate->async_iterator_value_unwrap_shared_fun()->builtin_id());
 
   CHECK(!Builtins::IsLazy(Builtins::kIllegal));
-  CHECK(!isolate->opaque_reference_function()
-             ->shared()
-             ->HasLazyDeserializationBuiltinId());
+  CHECK(isolate->opaque_reference_function()->shared()->HasBuiltinId());
 }
 
 }  // namespace internal
