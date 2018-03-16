@@ -45,6 +45,23 @@
   assertEquals(leadingZeros, 0913);
 }
 
+{
+  let basic = '1_2_3';
+  assertEquals(NaN, ++basic);
+  let exponent = '1_0e+1';
+  assertEquals(NaN, ++exponent);
+  let exponent2 = '1_0e+1_0';
+  assertEquals(NaN, ++exponent2);
+  let hex = '0xF_F_FF';
+  assertEquals(NaN, ++hex);
+  let octal = '0o7_7_7';
+  assertEquals(NaN, ++octal);
+  let binary = '0b0_1_0_1_0';
+  assertEquals(NaN, ++binary);
+  let leadingZeros = '09_1_3';
+  assertEquals(NaN, ++leadingZeros);
+}
+
 assertThrows('1_0_0_0_', SyntaxError);
 assertThrows('1e_1', SyntaxError);
 assertThrows('1e+_1', SyntaxError);
