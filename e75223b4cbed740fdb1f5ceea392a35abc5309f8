@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abfd276d_0ae2b89f",
+        "filename": "src/api.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 7707,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "nit: Maybe add a small comment that regular copy is good enough here (no move semantics needed).",
+      "range": {
+        "startLine": 7707,
+        "startChar": 9,
+        "endLine": 7707,
+        "endChar": 17
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6409a16e_993ea4d1",
+        "filename": "src/api.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 7717,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "I like IsWasmBuffer way better than the guard region accessor!",
+      "range": {
+        "startLine": 7717,
+        "startChar": 36,
+        "endLine": 7717,
+        "endChar": 48
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a278c792_e40bef78",
+        "filename": "src/heap/array-buffer-tracker.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "Is it possible to move that out of the ArrayBufferTracker. E.g., can we make the necessary data part of the JSArrayBuffer::Allocation https://cs.chromium.org/chromium/src/v8/src/objects/js-array.h?q\u003djs-array.h\u0026dr\u0026l\u003d181\n\nThen JSArrayBuffer::FreeBackingStore could have that logic https://cs.chromium.org/chromium/src/v8/src/objects/js-array.h?q\u003djs-array.h\u0026dr\u0026l\u003d193\n\nThis way we can avoid telling the GC about wasm and the runtime just blues both worlds together.",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf7c7f1_8ab6cbac",
+        "filename": "src/objects.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 19055,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "I would be fine with keeping a wasm bit (instead of the guard region bit) in the bitmap in JSArrayBuffer. This way we maintain the fast lookup if that is needed somewhere.\n\n(It won\u0027t be as critical if the above comment is addressed because then we don\u0027t free on a path where the main thread is blocked.)",
+      "range": {
+        "startLine": 19055,
+        "startChar": 38,
+        "endLine": 19055,
+        "endChar": 56
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf2adfd_0d1c114b",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "You could use the wasm bit suggested above to make this fast and have a DCHECK that FindAllocationData returns something valid when the bit is set.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fedfe3a5_a5f093bd",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 93,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b07f588_91c2ad6a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-16T09:08:23Z",
+      "side": 1,
+      "message": "This is a bugfix; if so, maybe land separately",
+      "range": {
+        "startLine": 450,
+        "startChar": 34,
+        "endLine": 450,
+        "endChar": 55
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
