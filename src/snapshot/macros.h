@@ -10,7 +10,11 @@
 // .byte portability macros.
 
 #if defined(V8_OS_MACOSX)  // MACOSX
+#if defined(V8_TARGET_ARCH_X64)
+#define V8_ASM_MANGLE_LABEL ""
+#else
 #define V8_ASM_MANGLE_LABEL "_"
+#endif
 #define V8_ASM_RODATA_SECTION ".const_data\n"
 #define V8_ASM_TEXT_SECTION ".text\n"
 #define V8_ASM_LOCAL(NAME) ".private_extern " V8_ASM_MANGLE_LABEL NAME "\n"
