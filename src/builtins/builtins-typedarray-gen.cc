@@ -291,6 +291,37 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
   Return(UndefinedConstant());
 }
 
+TF_BUILTIN(TypedArrayInitializeWithConstructor, TypedArrayBuiltinsAssembler) {
+  TNode<JSTypedArray> holder = CAST(Parameter(Descriptor::kHolder));
+  TNode<Smi> length = CAST(Parameter(Descriptor::kLength));
+  TNode<Smi> element_size = CAST(Parameter(Descriptor::kElementSize));
+  TNode<JSReceiver> buffer_constructor =
+      CAST(Parameter(Descriptor::kBufferConstructor));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  CSA_ASSERT(this, TaggedIsPositiveSmi(length));
+  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
+
+  // SmiMul returns a heap number in case of Smi overflow.
+  TNode<Number> byte_length = SmiMul(length, element_size);
+
+  TNode<Smi> byte_offset = SmiConstant(0);
+  SetupTypedArray(holder, length, byte_offset, byte_length);
+
+  // If a different buffer constructor has been given, then we can't allocate
+  // on-heap because the canonical on-heap buffer will use the default buffer
+  // constructor.
+  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+      LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
+  TNode<JSArrayBuffer> buffer = CAST(CallStub(
+      CodeFactory::Construct(isolate()), context, default_constructor,
+      buffer_constructor, Int32Constant(1), UndefinedConstant(), byte_length));
+
+  TNode<Map> fixed_typed_map = LoadMapForType(holder);
+  AttachBuffer(holder, buffer, fixed_typed_map, length, byte_offset);
+  Return(UndefinedConstant());
+}
+
 // ES6 #sec-typedarray-length
 void TypedArrayBuiltinsAssembler::ConstructByLength(TNode<Context> context,
                                                     TNode<JSTypedArray> holder,
@@ -509,14 +540,7 @@ void TypedArrayBuiltinsAssembler::ConstructByTypedArray(
   BIND(&construct);
   {
     ConstructByArrayLike(context, holder, typed_array, source_length.value(),
-                         element_size);
-    TNode<Object> proto = GetProperty(context, buffer_constructor.value(),
-                                      PrototypeStringConstant());
-    // TODO(petermarshall): Correct for realm as per 9.1.14 step 4.
-    TNode<JSArrayBuffer> buffer = LoadObjectField<JSArrayBuffer>(
-        holder, JSArrayBufferView::kBufferOffset);
-    CallRuntime(Runtime::kInternalSetPrototype, context, buffer, proto);
-
+                         element_size, buffer_constructor.value());
     Goto(&done);
   }
 
@@ -556,16 +580,33 @@ TNode<BoolT> TypedArrayBuiltinsAssembler::ByteLengthIsValid(
 void TypedArrayBuiltinsAssembler::ConstructByArrayLike(
     TNode<Context> context, TNode<JSTypedArray> holder,
     TNode<HeapObject> array_like, TNode<Object> initial_length,
-    TNode<Smi> element_size) {
-  Node* initialize = FalseConstant();
-
-  Label invalid_length(this), fill(this), fast_copy(this), done(this);
+    TNode<Smi> element_size, TNode<JSReceiver> buffer_constructor) {
+  Label invalid_length(this), init_with_default_constructor(this),
+      check_length(this), fill(this), fast_copy(this), done(this);
 
   // The caller has looked up length on array_like, which is observable.
   TNode<Smi> length = ToSmiLength(initial_length, context, &invalid_length);
 
-  CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
-              element_size, initialize);
+  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+      LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
+
+  GotoIf(WordEqual(buffer_constructor, default_constructor),
+         &init_with_default_constructor);
+  {
+    CallBuiltin(Builtins::kTypedArrayInitializeWithConstructor, context, holder,
+                length, element_size, buffer_constructor);
+    Goto(&check_length);
+  }
+
+  BIND(&init_with_default_constructor);
+  {
+    Node* initialize = FalseConstant();
+    CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
+                element_size, initialize);
+    Goto(&check_length);
+  }
+
+  BIND(&check_length);
   GotoIf(SmiNotEqual(length, SmiConstant(0)), &fill);
   Goto(&done);
 
@@ -626,8 +667,11 @@ void TypedArrayBuiltinsAssembler::ConstructByIterable(
   TNode<JSArray> array_like = CAST(
       CallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn));
   TNode<Object> initial_length = LoadJSArrayLength(array_like);
+
+  TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+      LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
   ConstructByArrayLike(context, holder, array_like, initial_length,
-                       element_size);
+                       element_size, default_constructor);
 }
 
 // ES #sec-typedarray-constructors
@@ -694,8 +738,10 @@ TF_BUILTIN(CreateTypedArray, TypedArrayBuiltinsAssembler) {
       TNode<Object> initial_length =
           GetProperty(context, arg1, LengthStringConstant());
 
+      TNode<JSFunction> default_constructor = CAST(LoadContextElement(
+          LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX));
       ConstructByArrayLike(context, result, array_like, initial_length,
-                           element_size);
+                           element_size, default_constructor);
       Goto(&return_result);
     }
 
