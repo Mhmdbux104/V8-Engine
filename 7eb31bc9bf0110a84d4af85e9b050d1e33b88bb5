@@ -34,6 +34,24 @@
       "revId": "7eb31bc9bf0110a84d4af85e9b050d1e33b88bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caf76948_dfbaa13f",
+        "filename": "test/mjsunit/harmony/numeric-separator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-03-16T11:10:04Z",
+      "side": 1,
+      "message": "If saving chars is the goal, it could have been `+value`. That’s shorter and, in this case, clearer than `++value`.",
+      "parentUuid": "76e29cd0_93a15abc",
+      "revId": "7eb31bc9bf0110a84d4af85e9b050d1e33b88bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
