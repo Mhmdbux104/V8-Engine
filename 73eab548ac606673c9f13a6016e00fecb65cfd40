@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38b698e1_7df50f98",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-16T14:54:04Z",
+      "side": 1,
+      "message": "I promised to own this :)\n\nAlso, just for posterity, this can be removed once wasm compilation is fully isolate independent. The whole idea is to test that compilation does not crash.",
+      "range": {
+        "startLine": 2808,
+        "startChar": 14,
+        "endLine": 2808,
+        "endChar": 19
+      },
+      "revId": "73eab548ac606673c9f13a6016e00fecb65cfd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
