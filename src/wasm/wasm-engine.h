@@ -71,12 +71,12 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   WasmCodeManager* code_manager() const { return code_manager_.get(); }
 
-  WasmAllocationTracker* allocation_tracker() { return &allocation_tracker_; }
+  WasmMemoryTracker* memory_tracker() { return &memory_tracker_; }
 
  private:
   CompilationManager compilation_manager_;
   std::unique_ptr<WasmCodeManager> code_manager_;
-  WasmAllocationTracker allocation_tracker_;
+  WasmMemoryTracker memory_tracker_;
 
   DISALLOW_COPY_AND_ASSIGN(WasmEngine);
 };
