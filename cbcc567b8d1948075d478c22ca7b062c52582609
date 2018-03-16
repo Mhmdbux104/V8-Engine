@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb13cccb_af5e3cf0",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-16T14:01:03Z",
+      "side": 1,
+      "message": "I\u0027m really curious why local labels work on some platforms but not on others. Do you perhaps have insights why .global is needed on mips?",
+      "revId": "cbcc567b8d1948075d478c22ca7b062c52582609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
