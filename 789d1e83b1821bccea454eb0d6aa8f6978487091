@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "acca7ea2_940b7f24",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 8040,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-16T18:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9456ddde_9aac1c51",
+      "revId": "789d1e83b1821bccea454eb0d6aa8f6978487091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b800b289_e3f6ed2a",
         "filename": "src/api.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "789d1e83b1821bccea454eb0d6aa8f6978487091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c16a32_355f2193",
+        "filename": "src/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6113,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-16T18:03:22Z",
+      "side": 1,
+      "message": "Good catch. This was meant to call v8::internal::trap_handler::EnableTrapHandler as well. I refactored this to move all the logic into trap-handler.cc to keep everything together.",
+      "parentUuid": "b800b289_e3f6ed2a",
+      "revId": "789d1e83b1821bccea454eb0d6aa8f6978487091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
