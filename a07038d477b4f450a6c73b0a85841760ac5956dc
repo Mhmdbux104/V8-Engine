@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c179c772_1ff740f1",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-16T15:21:22Z",
+      "side": 1,
+      "message": "This should be \"!shared-\u003eHasBuiltinId() || [...]\". The following snippet reproduces the issue. What is more worrisome is that the try-bots passed. I will add the test to asm-validation.js later.\n\nfunction Module(stdlib) {\n  \"use asm\";\n  var abs \u003d stdlib.Math.abs\n  function f(a) {\n    a \u003d +a;\n    return abs(a);\n  }\n  return { f : f };\n}\nfunction boo() { print(\"NOPE!\"); return 100; }\nboo();\nvar m \u003d new Module({ Math : { abs : boo }});\nprint(m.f(-23));",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "a07038d477b4f450a6c73b0a85841760ac5956dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
