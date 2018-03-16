@@ -16,6 +16,24 @@
       "revId": "7eb31bc9bf0110a84d4af85e9b050d1e33b88bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e29cd0_93a15abc",
+        "filename": "test/mjsunit/harmony/numeric-separator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-03-16T10:59:11Z",
+      "side": 1,
+      "message": "This is lesser number of chars :P I guess it\u0027s better to be explicit. Changed.",
+      "parentUuid": "65e7593c_4a6ba21e",
+      "revId": "7eb31bc9bf0110a84d4af85e9b050d1e33b88bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
