@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ec0736e8_4608aca5",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-16T11:40:18Z",
+      "side": 1,
+      "message": "High level comment - let\u0027s not have this logic in interpreter.cc - I think it would be better in compiler.cc (and will probably need to be moved there once Leszek\u0027s CL lands to remove the code entry in the SFI anyway).",
+      "range": {
+        "startLine": 203,
+        "startChar": 40,
+        "endLine": 203,
+        "endChar": 75
+      },
+      "revId": "4cf11fb4eb48e9192ae00a64fb68cd24852ff523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be0c292a_61982338",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 3
