@@ -215,7 +215,8 @@ class FunctionCallbackArguments
    * and used if it's been set to anything inside the callback.
    * New style callbacks always use the return value.
    */
-  Handle<Object> Call(CallHandlerInfo* handler);
+  Handle<Object> Call(CallHandlerInfo* handler,
+                      FunctionTemplateInfo* info_for_side_effect);
 
  private:
   inline JSObject* holder() {
