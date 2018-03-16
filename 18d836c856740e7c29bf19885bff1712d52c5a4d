@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeceebea_5d4c9d7f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T14:16:02Z",
+      "side": 1,
+      "message": "This is still called Commit ;)",
+      "range": {
+        "startLine": 1068,
+        "startChar": 26,
+        "endLine": 1068,
+        "endChar": 31
+      },
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099e3fca_055ec07d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T14:16:02Z",
+      "side": 1,
+      "message": "Missing closing parenthesis.",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bc3d2e_c6ba3866",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T14:16:02Z",
+      "side": 1,
+      "message": "If you put this UNREACHABLE after the switch, drop the default case, and replace all \"break\" by \"return\", the compiler will automatically warn if a new enum case is added later.",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2d0fba_bfd917ce",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3471,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T14:16:02Z",
+      "side": 1,
+      "message": "please use your google name for this (kimanh).",
+      "range": {
+        "startLine": 3471,
+        "startChar": 8,
+        "endLine": 3471,
+        "endChar": 11
+      },
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe01f48_8e683c02",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T14:16:02Z",
+      "side": 1,
+      "message": "Sorry for not spotting this before, but this operator should be const.",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caaf80f3_388e5f8f",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T14:16:02Z",
+      "side": 1,
+      "message": "Why do we need this? CancelableTaskManager (and CompilationState) should only be created and destroyed from a foreground task, no?",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
