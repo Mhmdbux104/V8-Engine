@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "502ee787_84366251",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-16T20:45:57Z",
+      "side": 1,
+      "message": "DCHECK_EQ(6, instr-\u003eInputCount()) ?",
+      "range": {
+        "startLine": 2960,
+        "startChar": 0,
+        "endLine": 2960,
+        "endChar": 37
+      },
+      "revId": "f9ce0937391f2c7d17ce1a01b67fa730fec9c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e77ce16f_31a85228",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-16T20:45:57Z",
+      "side": 1,
+      "message": "The magic number 0xF here is a little cryptic.\n\nIn this case the shuffle is a swizzle (one input). I think at least a comment is needed for readability. If you\u0027re feeling ambitious, you could add expose the constants kMaxShuffleIndex and kMaxSwizzleIndex in the API for shuffle analysis in InstructionSelector (they\u0027re defined in the function implementation, though poorly named - my fault I think.)",
+      "range": {
+        "startLine": 2023,
+        "startChar": 0,
+        "endLine": 2023,
+        "endChar": 20
+      },
+      "revId": "f9ce0937391f2c7d17ce1a01b67fa730fec9c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1f3639_9fd6c33b",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-16T20:45:57Z",
+      "side": 1,
+      "message": "A better name for this would be \u0027kIA32S32x4Swizzle\u0027 since this is not really a general shuffle.",
+      "range": {
+        "startLine": 2025,
+        "startChar": 11,
+        "endLine": 2025,
+        "endChar": 28
+      },
+      "revId": "f9ce0937391f2c7d17ce1a01b67fa730fec9c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac5b847_ab1a4736",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-16T20:45:57Z",
+      "side": 1,
+      "message": "I think you could use InstructionSelector::Pack4Lanes here.",
+      "range": {
+        "startLine": 2036,
+        "startChar": 41,
+        "endLine": 2036,
+        "endChar": 60
+      },
+      "revId": "f9ce0937391f2c7d17ce1a01b67fa730fec9c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1934abd_2934492b",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-16T20:45:57Z",
+      "side": 1,
+      "message": "non 32x4 swizzles land here too. It seems like we should be able to do better for these. If that\u0027s true, perhaps a TODO to handle that in a later patch?",
+      "range": {
+        "startLine": 2041,
+        "startChar": 0,
+        "endLine": 2041,
+        "endChar": 69
+      },
+      "revId": "f9ce0937391f2c7d17ce1a01b67fa730fec9c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
