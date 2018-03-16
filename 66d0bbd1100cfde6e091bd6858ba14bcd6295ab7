@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffafcc94_8dcc1910",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-16T12:28:31Z",
+      "side": 1,
+      "message": "You can do codemap()-\u003einstance()-\u003ememory_object() and store that in a handle here.",
+      "revId": "66d0bbd1100cfde6e091bd6858ba14bcd6295ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
