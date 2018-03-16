@@ -119,6 +119,29 @@ void WasmEngine::AsyncCompile(Isolate* isolate, Handle<JSPromise> promise,
       promise);
 }
 
+void WasmEngine::Register(CancelableTaskManager* task_manager) {
+  base::LockGuard<base::Mutex> guard(&task_manager_mutex_);
+  task_managers_.emplace_back(task_manager);
+}
+
+void WasmEngine::Unregister(CancelableTaskManager* task_manager) {
+  base::LockGuard<base::Mutex> guard(&task_manager_mutex_);
+  task_managers_.remove(task_manager);
+}
+
+void WasmEngine::TearDown() {
+  // Cancel all registered task managers.
+  {
+    base::LockGuard<base::Mutex> guard(&task_manager_mutex_);
+    for (auto task_manager : task_managers_) {
+      task_manager->CancelAndWait();
+    }
+  }
+
+  // Cancel all AsyncCompileJobs.
+  compilation_manager_.TearDown();
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
