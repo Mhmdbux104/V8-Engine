@@ -2133,8 +2133,8 @@ class ThreadImpl {
               codemap()->maybe_instance().ToHandleChecked();
           DCHECK_EQ(wasm_context_, instance->wasm_context()->get());
           Isolate* isolate = instance->GetIsolate();
-          int32_t result =
-              WasmInstanceObject::GrowMemory(isolate, instance, delta_pages);
+          int32_t result = WasmMemoryObject::Grow(
+              isolate, handle(instance->memory_object(), isolate), delta_pages);
           Push(WasmValue(result));
           len = 1 + operand.length;
           // Treat one grow_memory instruction like 1000 other instructions,
