@@ -70,6 +70,8 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   Node* feedback_cell = Parameter(Descriptor::kFeedbackCell);
   Node* context = Parameter(Descriptor::kContext);
 
+  Print("FastNewClosure Start");
+
   CSA_ASSERT(this, IsFeedbackCell(feedback_cell));
   CSA_ASSERT(this, IsSharedFunctionInfo(shared_function_info));
 
@@ -153,6 +155,7 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
       isolate()->builtins()->builtin(Builtins::kCompileLazy));
   Node* lazy_builtin = HeapConstant(lazy_builtin_handle);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset, lazy_builtin);
+  Print("FastNewClosure End");
   Return(result);
 }
 

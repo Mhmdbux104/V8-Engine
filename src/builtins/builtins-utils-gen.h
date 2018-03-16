@@ -50,6 +50,8 @@ class CodeAssemblerState;
     if (Builtins::KindOf(Builtins::k##Name) == Builtins::TFJ) {          \
       assembler.PerformStackCheck(assembler.GetJSContextParameter());    \
     }                                                                    \
+    if (Builtins::k##Name != 0)                                          \
+      assembler.Print(assembler.SmiConstant(Builtins::k##Name));         \
     assembler.Generate##Name##Impl();                                    \
   }                                                                      \
   void Name##Assembler::Generate##Name##Impl()
