@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ffc37e6a_a0f2092b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4df01392_6694a1fa",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77a90c2c_1ee589e0",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f455673b_713d5705",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Added a TODO(kim) for now.",
+      "parentUuid": "77a90c2c_1ee589e0",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f309a56_b7a457ca",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e882c6a_dbc5ffd7",
+      "range": {
+        "startLine": 1056,
+        "startChar": 6,
+        "endLine": 1056,
+        "endChar": 28
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "c894fcf7_5a305925",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "I removed the destructor here.",
+      "parentUuid": "6d6ccb9a_0b15ff31",
+      "range": {
+        "startLine": 1062,
+        "startChar": 3,
+        "endLine": 1062,
+        "endChar": 25
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a27ec67_98967dad",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -150,6 +234,30 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592dde5e_75dcf22e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a27ec67_98967dad",
+      "range": {
+        "startLine": 1064,
+        "startChar": 15,
+        "endLine": 1064,
+        "endChar": 23
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "a0687e3c_d5352b31",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "I left it at Commit() for now, as I agree with Andreas on this.",
+      "parentUuid": "91d20e43_7e0d48d0",
+      "range": {
+        "startLine": 1077,
+        "startChar": 7,
+        "endLine": 1077,
+        "endChar": 13
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edc9bfbd_be798d95",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -220,6 +352,30 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37331bc2_435a8fd1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO(kim) for this one, and clean up in a separate CL.",
+      "parentUuid": "edc9bfbd_be798d95",
+      "range": {
+        "startLine": 1115,
+        "startChar": 19,
+        "endLine": 1115,
+        "endChar": 49
+      },
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +414,24 @@
     },
     {
       "key": {
+        "uuid": "3b6f60c6_0e1082b7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done. Named it \"BackgroundCompileTask\" and \"FinishCompileTask\".",
+      "parentUuid": "de29141a_5a6baebf",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67479403_949b3ff6",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 16
@@ -272,6 +446,24 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a853b9_fe6c123c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3058,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67479403_949b3ff6",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +484,24 @@
     },
     {
       "key": {
+        "uuid": "dc040489_eb9ff157",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222b0955_4bf0225b",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c0271a_73510e26",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 16
@@ -306,6 +516,24 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1bcdf8a_966b121b",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c0271a_73510e26",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -326,6 +554,24 @@
     },
     {
       "key": {
+        "uuid": "4a5f8f56_c8c4e55f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceef6a8d_9fb743de",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51a83454_5cb2b69e",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 16
@@ -340,6 +586,24 @@
       "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6845c75_485f5369",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51a83454_5cb2b69e",
+      "revId": "24e315ebaeeefedcdff3b1891ccb896af1bbbea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
