@@ -16,6 +16,23 @@
       "revId": "789d1e83b1821bccea454eb0d6aa8f6978487091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b800b289_e3f6ed2a",
+        "filename": "src/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6113,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-16T16:40:12Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand. If the embedder calls this with {false}, this doesn\u0027t do anything besides return true.",
+      "revId": "789d1e83b1821bccea454eb0d6aa8f6978487091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
