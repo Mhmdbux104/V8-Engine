@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5259a46_9ff29022",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T14:39:31Z",
+      "side": 1,
+      "message": "Oops :), Done.",
+      "parentUuid": "eeceebea_5d4c9d7f",
+      "range": {
+        "startLine": 1068,
+        "startChar": 26,
+        "endLine": 1068,
+        "endChar": 31
+      },
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "099e3fca_055ec07d",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 17
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "290475bf_5c2e0ce4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099e3fca_055ec07d",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6bc3d2e_c6ba3866",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 17
@@ -56,6 +98,24 @@
       "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c91b22ad_521a973e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6bc3d2e_c6ba3866",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "d75a8f9f_403f234c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3471,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2d0fba_bfd917ce",
+      "range": {
+        "startLine": 3471,
+        "startChar": 8,
+        "endLine": 3471,
+        "endChar": 11
+      },
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fe01f48_8e683c02",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 17
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "2d834104_9a7654f9",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T14:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe01f48_8e683c02",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caaf80f3_388e5f8f",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 17
@@ -110,6 +212,24 @@
       "writtenOn": "2018-03-16T14:16:02Z",
       "side": 1,
       "message": "Why do we need this? CancelableTaskManager (and CompilationState) should only be created and destroyed from a foreground task, no?",
+      "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393d0429_8fea6596",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1263834
+      },
+      "writtenOn": "2018-03-16T14:39:31Z",
+      "side": 1,
+      "message": "True!",
+      "parentUuid": "caaf80f3_388e5f8f",
       "revId": "18d836c856740e7c29bf19885bff1712d52c5a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
