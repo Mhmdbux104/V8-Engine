@@ -4719,6 +4719,10 @@ class FunctionTemplateInfo: public TemplateInfo {
 
   // If not set an access may be performed on calling the associated JSFunction.
   DECL_BOOLEAN_ACCESSORS(accept_any_receiver)
+
+  // If set, side effect check will pass. Subsequent or internal calls to other
+  // functions may not pass, though.
+  DECL_BOOLEAN_ACCESSORS(has_no_side_effect)
   // End flag bits ---------------------
 
   DECL_CAST(FunctionTemplateInfo)
@@ -4776,7 +4780,8 @@ class FunctionTemplateInfo: public TemplateInfo {
   static const int kReadOnlyPrototypeBit = 3;
   static const int kRemovePrototypeBit   = 4;
   static const int kDoNotCacheBit        = 5;
-  static const int kAcceptAnyReceiver = 6;
+  static const int kAcceptAnyReceiver    = 6;
+  static const int kHasNoSideEffectBit   = 7;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(FunctionTemplateInfo);
 };

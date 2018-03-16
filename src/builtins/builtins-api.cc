@@ -104,7 +104,7 @@ MUST_USE_RESULT MaybeHandle<Object> HandleApiCallHelper(
     FunctionCallbackArguments custom(isolate, data_obj, *function, raw_holder,
                                      *new_target, &args[0] - 1,
                                      args.length() - 1);
-    Handle<Object> result = custom.Call(call_data);
+    Handle<Object> result = custom.Call(call_data, *fun_data);
 
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
     if (result.is_null()) {
@@ -262,7 +262,8 @@ MUST_USE_RESULT static Object* HandleApiCallAsFunctionOrConstructor(
     FunctionCallbackArguments custom(isolate, call_data->data(), constructor,
                                      obj, new_target, &args[0] - 1,
                                      args.length() - 1);
-    Handle<Object> result_handle = custom.Call(call_data);
+    Handle<Object> result_handle =
+        custom.Call(call_data, constructor->shared()->get_api_func_data());
     if (result_handle.is_null()) {
       result = isolate->heap()->undefined_value();
     } else {

@@ -13,14 +13,16 @@
 namespace v8 {
 namespace internal {
 
-Handle<Object> FunctionCallbackArguments::Call(CallHandlerInfo* handler) {
+Handle<Object> FunctionCallbackArguments::Call(
+    CallHandlerInfo* handler, FunctionTemplateInfo* info_for_side_effect) {
   Isolate* isolate = this->isolate();
   LOG(isolate, ApiObjectAccess("call", holder()));
   RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kFunctionCallback);
   v8::FunctionCallback f =
       v8::ToCData<v8::FunctionCallback>(handler->callback());
   if (isolate->needs_side_effect_check() &&
-      !isolate->debug()->PerformSideEffectCheckForCallback(handler)) {
+      !isolate->debug()->PerformSideEffectCheckForCallback(
+          info_for_side_effect)) {
     return Handle<Object>();
   }
   VMState<EXTERNAL> state(isolate);
