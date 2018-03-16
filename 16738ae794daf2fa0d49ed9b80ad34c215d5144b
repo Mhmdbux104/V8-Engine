@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f04014_c6c201ff",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-16T11:48:38Z",
+      "side": 1,
+      "message": "I think it\u0027s nicer to skip the \"#ifdef DEBUG\" and put everything in the DCHECK, even though it gets a bit large then:\n  DCHECK(JSObject::GetPropertyOrElement(\n             js_function,\n             js_function-\u003eGetIsolate()-\u003efactory()-\u003ewasm_instance_symbol())\n             .ToHandleChecked()\n             -\u003eIsWasmInstanceObject());",
+      "revId": "16738ae794daf2fa0d49ed9b80ad34c215d5144b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
