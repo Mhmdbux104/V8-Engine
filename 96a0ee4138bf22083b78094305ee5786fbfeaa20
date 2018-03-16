@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e3a1b749_c7ecb2d3",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-16T10:17:29Z",
+      "side": 1,
+      "message": "I had to rewrite AddOverflow/SubOverflow and MulOverflow macros for your patch to land: https://chromium-review.googlesource.com/c/v8/v8/+/964321\n\nAfter my CL lands, rebase your changes on top of it and add here (both MIPS32 and MIPS64):\n  Label end;\n  AssembleBranchToLabels(this, tasm(), instr, condition, \u0026end, nullptr, true);\n  __ li(kSpeculationPoisonRegister, 0);\n  __ bind(\u0026end);\n\nThis should be enough for you to land the change.\n\nThanks a lot for the explanation on Tuesday!",
+      "revId": "96a0ee4138bf22083b78094305ee5786fbfeaa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81358a74_daa837ca",
         "filename": "src/mips/macro-assembler-mips.cc",
         "patchSetId": 2
