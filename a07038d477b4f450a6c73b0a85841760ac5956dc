@@ -22,6 +22,30 @@
       "revId": "a07038d477b4f450a6c73b0a85841760ac5956dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17520755_43b686e1",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-16T16:30:47Z",
+      "side": 1,
+      "message": "Oops, logic fail, thanks for catching it.",
+      "parentUuid": "c179c772_1ff740f1",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "a07038d477b4f450a6c73b0a85841760ac5956dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
