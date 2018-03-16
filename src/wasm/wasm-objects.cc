@@ -222,9 +222,7 @@ Handle<WasmTableObject> WasmTableObject::New(Isolate* isolate, uint32_t initial,
 void WasmTableObject::AddDispatchTable(Isolate* isolate,
                                        Handle<WasmTableObject> table_obj,
                                        Handle<WasmInstanceObject> instance,
-                                       int table_index,
-                                       Handle<FixedArray> function_table) {
-  DCHECK_EQ(0, function_table->length() % compiler::kFunctionTableEntrySize);
+                                       int table_index) {
   Handle<FixedArray> dispatch_tables(table_obj->dispatch_tables());
   int old_length = dispatch_tables->length();
   DCHECK_EQ(0, old_length % kDispatchTableNumElements);
@@ -241,8 +239,6 @@ void WasmTableObject::AddDispatchTable(Isolate* isolate,
                            *instance);
   new_dispatch_tables->set(old_length + kDispatchTableIndexOffset,
                            Smi::FromInt(table_index));
-  new_dispatch_tables->set(old_length + kDispatchTableFunctionTableOffset,
-                           *function_table);
 
   table_obj->set_dispatch_tables(*new_dispatch_tables);
 }
@@ -1242,7 +1238,6 @@ MaybeHandle<FixedArray> WasmSharedModuleData::CheckBreakPoints(
 
 Handle<WasmCompiledModule> WasmCompiledModule::New(
     Isolate* isolate, WasmModule* module, Handle<FixedArray> export_wrappers,
-    const std::vector<GlobalHandleAddress>& function_tables,
     bool use_trap_handler) {
   Handle<WasmCompiledModule> compiled_module = Handle<WasmCompiledModule>::cast(
       isolate->factory()->NewStruct(WASM_COMPILED_MODULE_TYPE, TENURED));

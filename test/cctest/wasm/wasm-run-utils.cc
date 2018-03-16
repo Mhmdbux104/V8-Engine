@@ -145,11 +145,6 @@ void TestingModuleBuilder::AddIndirectFunctionTable(
     table.values.push_back(function_indexes[i]);
   }
 
-  FixedArray* func_table = *isolate_->factory()->NewFixedArray(
-      table_size * compiler::kFunctionTableEntrySize);
-  function_tables_.push_back(
-      isolate_->global_handles()->Create(func_table).address());
-
   WasmContext* wasm_context = instance_object()->wasm_context()->get();
   wasm_context->table = reinterpret_cast<IndirectFunctionTableEntry*>(
       calloc(table_size, sizeof(IndirectFunctionTableEntry)));
@@ -163,16 +158,12 @@ void TestingModuleBuilder::PopulateIndirectFunctionTable() {
   if (interpret()) return;
   // Initialize the fixed arrays in instance->function_tables.
   WasmContext* wasm_context = instance_object()->wasm_context()->get();
-  for (uint32_t i = 0; i < function_tables_.size(); i++) {
+  for (uint32_t i = 0; i < test_module_.function_tables.size(); i++) {
     WasmIndirectFunctionTable& table = test_module_.function_tables[i];
-    Handle<FixedArray> function_table(
-        reinterpret_cast<FixedArray**>(function_tables_[i]));
     int table_size = static_cast<int>(table.values.size());
     for (int j = 0; j < table_size; j++) {
       WasmFunction& function = test_module_.functions[table.values[j]];
       int sig_id = test_module_.signature_map.Find(function.sig);
-      function_table->set(compiler::FunctionTableSigOffset(j),
-                          Smi::FromInt(sig_id));
       auto start =
           native_module_->GetCode(function.func_index)->instructions().start();
       wasm_context->table[j].context = wasm_context;
@@ -200,8 +191,7 @@ uint32_t TestingModuleBuilder::AddBytes(Vector<const byte> bytes) {
 }
 
 compiler::ModuleEnv TestingModuleBuilder::CreateModuleEnv() {
-  return {&test_module_, function_tables_,
-          trap_handler::IsTrapHandlerEnabled()};
+  return {&test_module_, trap_handler::IsTrapHandlerEnabled()};
 }
 
 const WasmGlobal* TestingModuleBuilder::AddGlobal(ValueType type) {
@@ -229,9 +219,9 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
       WasmSharedModuleData::New(isolate_, module_wrapper, empty_string, script,
                                 Handle<ByteArray>::null());
   Handle<FixedArray> export_wrappers = isolate_->factory()->NewFixedArray(0);
-  Handle<WasmCompiledModule> compiled_module = WasmCompiledModule::New(
-      isolate_, test_module_ptr_, export_wrappers, function_tables_,
-      trap_handler::IsTrapHandlerEnabled());
+  Handle<WasmCompiledModule> compiled_module =
+      WasmCompiledModule::New(isolate_, test_module_ptr_, export_wrappers,
+                              trap_handler::IsTrapHandlerEnabled());
   compiled_module->set_shared(*shared_module_data);
   // This method is called when we initialize TestEnvironment. We don't
   // have a memory yet, so we won't create it here. We'll update the

@@ -291,7 +291,6 @@ class InstanceBuilder {
   struct TableInstance {
     Handle<WasmTableObject> table_object;  // WebAssembly.Table instance
     Handle<FixedArray> js_wrappers;        // JSFunctions exported
-    Handle<FixedArray> function_table;     // internal array of <sig,code> pairs
   };
 
   // A pre-evaluated value to use in import binding.
@@ -566,8 +565,7 @@ compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
     Isolate* isolate, Handle<WasmCompiledModule> compiled_module) {
   DisallowHeapAllocation no_gc;
   WasmModule* module = compiled_module->shared()->module();
-  compiler::ModuleEnv result(module, std::vector<Address>{},
-                             compiled_module->use_trap_handler());
+  compiler::ModuleEnv result(module, compiled_module->use_trap_handler());
   return result;
 }
 
@@ -1261,7 +1259,7 @@ wasm::WasmCode* EnsureExportedLazyDeoptData(Isolate* isolate,
 // data is used to determine which function this lazy compile stub belongs to.
 wasm::WasmCode* EnsureTableExportLazyDeoptData(
     Isolate* isolate, wasm::NativeModule* native_module, uint32_t func_index,
-    Handle<FixedArray> export_table, int export_index,
+    int export_index,
     std::unordered_map<uint32_t, uint32_t>* num_table_exports) {
   wasm::WasmCode* code =
       EnsureExportedLazyDeoptData(isolate, native_module, func_index);
@@ -1297,7 +1295,6 @@ wasm::WasmCode* EnsureTableExportLazyDeoptData(
   }
   DCHECK(deopt_data->get(this_idx)->IsUndefined(isolate));
   DCHECK(deopt_data->get(this_idx + 1)->IsUndefined(isolate));
-  deopt_data->set(this_idx, *export_table);
   deopt_data->set(this_idx + 1, Smi::FromInt(export_index));
   return code;
 }
@@ -1365,30 +1362,17 @@ void FunctionTableFinalizer(const v8::WeakCallbackInfo<void>& data) {
 
 std::unique_ptr<compiler::ModuleEnv> CreateDefaultModuleEnv(
     Isolate* isolate, WasmModule* module) {
-  std::vector<GlobalHandleAddress> function_tables;
-
-  for (size_t i = module->function_tables.size(); i > 0; --i) {
-    Handle<Object> func_table =
-        isolate->global_handles()->Create(isolate->heap()->undefined_value());
-    GlobalHandles::MakeWeak(func_table.location(), func_table.location(),
-                            &FunctionTableFinalizer,
-                            v8::WeakCallbackType::kFinalizer);
-    function_tables.push_back(func_table.address());
-  }
-
   // TODO(kschimpf): Add module-specific policy handling here (see v8:7143)?
   bool use_trap_handler = trap_handler::IsTrapHandlerEnabled();
-  return base::make_unique<compiler::ModuleEnv>(module, function_tables,
-                                                use_trap_handler);
+  return base::make_unique<compiler::ModuleEnv>(module, use_trap_handler);
 }
 
 Handle<WasmCompiledModule> NewCompiledModule(Isolate* isolate,
                                              WasmModule* module,
                                              Handle<FixedArray> export_wrappers,
                                              compiler::ModuleEnv* env) {
-  Handle<WasmCompiledModule> compiled_module =
-      WasmCompiledModule::New(isolate, module, export_wrappers,
-                              env->function_tables, env->use_trap_handler);
+  Handle<WasmCompiledModule> compiled_module = WasmCompiledModule::New(
+      isolate, module, export_wrappers, env->use_trap_handler);
   return compiled_module;
 }
 
@@ -1719,9 +1703,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   for (WasmTableInit& table_init : module_->table_inits) {
     DCHECK(table_init.table_index < table_instances_.size());
     uint32_t base = EvalUint32InitExpr(table_init.offset);
-    uint32_t table_size =
-        table_instances_[table_init.table_index].function_table->length() /
-        compiler::kFunctionTableEntrySize;
+    uint32_t table_size = wasm_context->table_size;
     if (!in_bounds(base, static_cast<uint32_t>(table_init.entries.size()),
                    table_size)) {
       thrower_->LinkError("table initializer is out of bounds");
@@ -2048,9 +2030,6 @@ Handle<FixedArray> InstanceBuilder::SetupWasmToJSImportsTable(
 // order, loading them from the {ffi_} object. Returns the number of imported
 // functions.
 int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
-  using compiler::kFunctionTableSignatureOffset;
-  using compiler::kFunctionTableCodeOffset;
-  using compiler::kFunctionTableEntrySize;
   int num_imported_functions = 0;
   int num_imported_tables = 0;
   Handle<FixedArray> js_imports_table = SetupWasmToJSImportsTable(instance);
@@ -2129,14 +2108,6 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
         }
 
         // Allocate a new dispatch table, containing <smi(sig), code> pairs.
-        CHECK_GE(kMaxInt / kFunctionTableEntrySize, imported_cur_size);
-        int table_size = kFunctionTableEntrySize * imported_cur_size;
-        table_instance.function_table =
-            isolate_->factory()->NewFixedArray(table_size);
-        for (int i = kFunctionTableSignatureOffset; i < table_size;
-             i += kFunctionTableEntrySize) {
-          table_instance.function_table->set(i, Smi::FromInt(kInvalidSigIndex));
-        }
         WasmContext* wasm_context = instance->wasm_context()->get();
         EnsureWasmContextTable(wasm_context, imported_cur_size);
         // Initialize the dispatch table with the (foreign) JS functions
@@ -2535,53 +2506,11 @@ void InstanceBuilder::InitializeTables(
   // function_table_count is 0 or 1, so we just create these objects even if not
   // needed for native wasm.
 
-  // These go on the instance.
-  Handle<FixedArray> rooted_function_tables =
-      isolate_->factory()->NewFixedArray(static_cast<int>(function_table_count),
-                                         TENURED);
-
-  instance->set_function_tables(*rooted_function_tables);
-
   for (size_t index = 0; index < function_table_count; ++index) {
     WasmIndirectFunctionTable& table = module_->function_tables[index];
-    TableInstance& table_instance = table_instances_[index];
-    // The table holds <smi(sig), code> pairs.
-    CHECK_GE(kMaxInt / compiler::kFunctionTableEntrySize, table.initial_size);
     int num_table_entries = static_cast<int>(table.initial_size);
-    int table_size = compiler::kFunctionTableEntrySize * num_table_entries;
-
     WasmContext* wasm_context = instance->wasm_context()->get();
     EnsureWasmContextTable(wasm_context, num_table_entries);
-
-    if (table_instance.function_table.is_null()) {
-      // Create a new dispatch table if necessary.
-      table_instance.function_table =
-          isolate_->factory()->NewFixedArray(table_size);
-      for (int i = compiler::kFunctionTableSignatureOffset; i < table_size;
-           i += compiler::kFunctionTableEntrySize) {
-        // Fill the table with invalid signature indexes so that
-        // uninitialized entries will always fail the signature check.
-        table_instance.function_table->set(i, Smi::FromInt(kInvalidSigIndex));
-      }
-    }
-    int int_index = static_cast<int>(index);
-
-    Handle<FixedArray> global_func_table =
-        isolate_->global_handles()->Create(*table_instance.function_table);
-    // Make the handles weak. The table objects are rooted on the instance, as
-    // they belong to it. We need the global handles in order to have stable
-    // pointers to embed in the instance's specialization (wasm compiled code).
-    // The order of finalization doesn't matter, in that the instance finalizer
-    // may be called before each table's finalizer, or vice-versa.
-    // This is because values used for embedding are only interesting should we
-    // {Reset} a specialization, in which case they are interesting as values,
-    // they are not dereferenced.
-    GlobalHandles::MakeWeak(
-        reinterpret_cast<Object**>(global_func_table.location()),
-        global_func_table.location(), &FunctionTableFinalizer,
-        v8::WeakCallbackType::kFinalizer);
-
-    rooted_function_tables->set(int_index, *global_func_table);
   }
 }
 
@@ -2613,12 +2542,11 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
 
     // TODO(titzer): this does redundant work if there are multiple tables,
     // since initializations are not sorted by table index.
+    WasmContext* wasm_context = instance->wasm_context()->get();
     for (auto& table_init : module_->table_inits) {
       uint32_t base = EvalUint32InitExpr(table_init.offset);
       uint32_t num_entries = static_cast<uint32_t>(table_init.entries.size());
-      DCHECK(in_bounds(base, num_entries,
-                       table_instance.function_table->length() /
-                           compiler::kFunctionTableEntrySize));
+      DCHECK(in_bounds(base, num_entries, wasm_context->table_size));
       for (uint32_t i = 0; i < num_entries; ++i) {
         uint32_t func_index = table_init.entries[i];
         WasmFunction* function = &module_->functions[func_index];
@@ -2626,18 +2554,10 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
 
         // Update the local dispatch table first.
         uint32_t sig_id = module_->signature_ids[function->sig_index];
-        table_instance.function_table->set(
-            compiler::FunctionTableSigOffset(table_index),
-            Smi::FromInt(sig_id));
-        wasm::WasmCode* wasm_code = EnsureTableExportLazyDeoptData(
-            isolate_, native_module, func_index, table_instance.function_table,
-            table_index, &num_table_exports);
-        Handle<Foreign> as_foreign = isolate_->factory()->NewForeign(
-            wasm_code->instructions().start(), TENURED);
-        table_instance.function_table->set(
-            compiler::FunctionTableCodeOffset(table_index), *as_foreign);
+        wasm::WasmCode* wasm_code =
+            EnsureTableExportLazyDeoptData(isolate_, native_module, func_index,
+                                           table_index, &num_table_exports);
 
-        WasmContext* wasm_context = instance->wasm_context()->get();
         auto& entry = wasm_context->table[table_index];
         entry.sig_id = sig_id;
         entry.context = wasm_context;
@@ -2697,8 +2617,7 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
     if (!table_instance.table_object.is_null()) {
       // Add the new dispatch table to the WebAssembly.Table object.
       WasmTableObject::AddDispatchTable(isolate_, table_instance.table_object,
-                                        instance, index,
-                                        table_instance.function_table);
+                                        instance, index);
     }
   }
 }

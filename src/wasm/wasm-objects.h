@@ -138,8 +138,7 @@ class WasmTableObject : public JSObject {
                                      Handle<FixedArray>* js_functions);
   static void AddDispatchTable(Isolate* isolate, Handle<WasmTableObject> table,
                                Handle<WasmInstanceObject> instance,
-                               int table_index,
-                               Handle<FixedArray> function_table);
+                               int table_index);
 
   static void Set(Isolate* isolate, Handle<WasmTableObject> table,
                   int32_t index, Handle<JSFunction> function);
@@ -202,7 +201,6 @@ class WasmInstanceObject : public JSObject {
   DECL_OPTIONAL_ACCESSORS(globals_buffer, JSArrayBuffer)
   DECL_OPTIONAL_ACCESSORS(debug_info, WasmDebugInfo)
   DECL_OPTIONAL_ACCESSORS(table_object, WasmTableObject)
-  DECL_OPTIONAL_ACCESSORS(function_tables, FixedArray)
   DECL_PRIMITIVE_ACCESSORS(memory_start, byte*)
   DECL_PRIMITIVE_ACCESSORS(memory_size, uintptr_t)
   DECL_PRIMITIVE_ACCESSORS(memory_mask, uintptr_t)
@@ -510,7 +508,6 @@ class WasmCompiledModule : public Struct {
   static Handle<WasmCompiledModule> New(
       Isolate* isolate, wasm::WasmModule* module,
       Handle<FixedArray> export_wrappers,
-      const std::vector<wasm::GlobalHandleAddress>& function_tables,
       bool use_trap_hander);
 
   static Handle<WasmCompiledModule> Clone(Isolate* isolate,
