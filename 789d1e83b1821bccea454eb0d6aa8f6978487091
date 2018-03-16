@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9456ddde_9aac1c51",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 8040,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-03-16T10:53:57Z",
+      "side": 1,
+      "message": "Can you mark it as V8_DEPRECATE_SOON() instead of adding the TODO?",
+      "revId": "789d1e83b1821bccea454eb0d6aa8f6978487091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
