@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "496752a0_183984d6",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-16T15:07:44Z",
+      "side": 1,
+      "message": "Please keep ia32 here.",
+      "revId": "cbcc567b8d1948075d478c22ca7b062c52582609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd34243_b2fb8463",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-16T15:07:44Z",
+      "side": 1,
+      "message": "Wdyt about just renaming this macro to V8_ASM_BINDING (or similar), adding a \n\n  #if defined(V8_TARGET_ARCH_MIPS) || defined(V8_TARGET_ARCH_MIPS64)\n\nsection, and not duplicating the V8_EMBEDDED_*_HEADER below?",
+      "revId": "cbcc567b8d1948075d478c22ca7b062c52582609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb13cccb_af5e3cf0",
         "filename": "src/snapshot/macros.h",
         "patchSetId": 3
@@ -34,6 +68,24 @@
       "revId": "cbcc567b8d1948075d478c22ca7b062c52582609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672e9dc8_6af87e24",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-16T15:07:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4b04a5b_4f79d237",
+      "revId": "cbcc567b8d1948075d478c22ca7b062c52582609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
