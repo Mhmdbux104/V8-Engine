@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "cc6fb7b1_01b98ed9",
+        "filename": "src/api.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 7717,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-16T12:23:40Z",
+      "side": 1,
+      "message": "Me too. One step more: how about IsWasmMemory?",
+      "parentUuid": "6409a16e_993ea4d1",
+      "range": {
+        "startLine": 7717,
+        "startChar": 36,
+        "endLine": 7717,
+        "endChar": 48
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a278c792_e40bef78",
         "filename": "src/heap/array-buffer-tracker.cc",
         "patchSetId": 30
@@ -82,6 +106,30 @@
       "writtenOn": "2018-03-16T09:08:23Z",
       "side": 1,
       "message": "I would be fine with keeping a wasm bit (instead of the guard region bit) in the bitmap in JSArrayBuffer. This way we maintain the fast lookup if that is needed somewhere.\n\n(It won\u0027t be as critical if the above comment is addressed because then we don\u0027t free on a path where the main thread is blocked.)",
+      "range": {
+        "startLine": 19055,
+        "startChar": 38,
+        "endLine": 19055,
+        "endChar": 56
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f5d88a_ef2c1ba8",
+        "filename": "src/objects.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 19055,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-16T12:23:40Z",
+      "side": 1,
+      "message": "+1 to keeping a bit.",
+      "parentUuid": "acf7c7f1_8ab6cbac",
       "range": {
         "startLine": 19055,
         "startChar": 38,
@@ -157,6 +205,23 @@
         "endLine": 450,
         "endChar": 55
       },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d08715_811bde15",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-16T12:23:40Z",
+      "side": 1,
+      "message": "Would you consider naming this the WasmMemoryTracker, to make it more clear that this is tracking allocation of memory address space?",
       "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
