@@ -73,10 +73,24 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   WasmAllocationTracker* allocation_tracker() { return &allocation_tracker_; }
 
+  // We register and unregister CancelableTaskManagers that run
+  // isolate-dependent tasks. These tasks need to be shutdown if the isolate is
+  // shut down.
+  void Register(CancelableTaskManager* task_manager);
+  void Unregister(CancelableTaskManager* task_manager);
+
+  void TearDown();
+
  private:
   CompilationManager compilation_manager_;
   std::unique_ptr<WasmCodeManager> code_manager_;
   WasmAllocationTracker allocation_tracker_;
+
+  // Contains all CancelableTaskManagers that run tasks that are dependent
+  // on the isolate.
+  std::list<CancelableTaskManager*> task_managers_;
+  // Used for modifying {task_managers_}.
+  base::Mutex task_manager_mutex_;
 
   DISALLOW_COPY_AND_ASSIGN(WasmEngine);
 };
