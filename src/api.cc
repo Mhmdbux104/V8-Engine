@@ -1400,6 +1400,7 @@ static Local<FunctionTemplate> FunctionTemplateNew(
   obj->set_undetectable(false);
   obj->set_needs_access_check(false);
   obj->set_accept_any_receiver(true);
+  obj->set_has_no_side_effect(false);
   if (!signature.IsEmpty()) {
     obj->set_signature(*Utils::OpenHandle(*signature));
   }
