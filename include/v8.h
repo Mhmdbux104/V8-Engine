@@ -5546,7 +5546,8 @@ class V8_EXPORT FunctionTemplate : public Template {
    * FunctionTemplate is called.
    */
   void SetCallHandler(FunctionCallback callback,
-                      Local<Value> data = Local<Value>());
+                      Local<Value> data = Local<Value>(),
+                      bool has_no_side_effect = false);
 
   /** Set the predefined length property for the FunctionTemplate. */
   void SetLength(int length);
@@ -5915,7 +5916,8 @@ class V8_EXPORT ObjectTemplate : public Template {
    * function.
    */
   void SetCallAsFunctionHandler(FunctionCallback callback,
-                                Local<Value> data = Local<Value>());
+                                Local<Value> data = Local<Value>(),
+                                bool has_no_side_effect = false);
 
   /**
    * Mark object instances of the template as undetectable.
