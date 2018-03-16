@@ -2528,6 +2528,8 @@ BOOL_ACCESSORS(FunctionTemplateInfo, flag, do_not_cache,
                kDoNotCacheBit)
 BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
                kAcceptAnyReceiver)
+BOOL_ACCESSORS(FunctionTemplateInfo, flag, has_no_side_effect,
+               kHasNoSideEffectBit)
 
 FeedbackVector* JSFunction::feedback_vector() const {
   DCHECK(has_feedback_vector());
