@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f77237e_ea89f6b8",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-17T08:17:11Z",
+      "side": 1,
+      "message": "This function effectively switches three times on the input opcode. How about creating three different functions instead? That\u0027s a bit of copy and paste, but has the advantage that it\u0027s just straight-line, easy to read code.",
+      "revId": "9a2984e9d89198c9fab86d8c9b2c2cc04936c10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
