@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12c79981_dbd0e475",
+        "filename": "src/api.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 7707,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abfd276d_0ae2b89f",
+      "range": {
+        "startLine": 7707,
+        "startChar": 9,
+        "endLine": 7707,
+        "endChar": 17
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6409a16e_993ea4d1",
         "filename": "src/api.cc",
         "patchSetId": 30
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Me too. One step more: how about IsWasmMemory?",
       "parentUuid": "6409a16e_993ea4d1",
+      "range": {
+        "startLine": 7717,
+        "startChar": 36,
+        "endLine": 7717,
+        "endChar": 48
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4649f187_d14a39be",
+        "filename": "src/api.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 7717,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6fb7b1_01b98ed9",
       "range": {
         "startLine": 7717,
         "startChar": 36,
@@ -142,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "9460b9e5_f186a630",
+        "filename": "src/objects.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 19055,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Sounds good. I like the idea of being able to test whether a buffer is a Wasm memory without having to take a lock.",
+      "parentUuid": "88f5d88a_ef2c1ba8",
+      "range": {
+        "startLine": 19055,
+        "startChar": 38,
+        "endLine": 19055,
+        "endChar": 56
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cf2adfd_0d1c114b",
         "filename": "src/objects/js-array-inl.h",
         "patchSetId": 30
@@ -162,6 +234,30 @@
       "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7bc85c_cb7b65a7",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf2adfd_0d1c114b",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "1605b205_a835b7cc",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fedfe3a5_a5f093bd",
+      "range": {
+        "startLine": 93,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b07f588_91c2ad6a",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 30
@@ -211,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "8cb050a7_bafa9004",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Sure, I moved this change to https://crrev.com/c/966997",
+      "parentUuid": "3b07f588_91c2ad6a",
+      "range": {
+        "startLine": 450,
+        "startChar": 34,
+        "endLine": 450,
+        "endChar": 55
+      },
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25d08715_811bde15",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 30
@@ -225,6 +369,24 @@
       "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2741f25a_9742cb89",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-17T00:56:36Z",
+      "side": 1,
+      "message": "Yes, I like that name better. I originally called this WasmMemoryManager, but bbudge thought MemoryManager was an overused term. WasmMemoryTracker seems like a reasonable compromise.",
+      "parentUuid": "25d08715_811bde15",
+      "revId": "e75223b4cbed740fdb1f5ceea392a35abc5309f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
