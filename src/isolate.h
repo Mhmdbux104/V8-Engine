@@ -1278,6 +1278,10 @@ class Isolate {
     return cancelable_task_manager_;
   }
 
+  void* wasm_empty_guard_region() const { return wasm_empty_guard_region_; }
+
+  void* GetWasmEmptyGuardRegionOrCreateIfNeeded();
+
   const AstStringConstants* ast_string_constants() const {
     return ast_string_constants_;
   }
@@ -1650,6 +1654,11 @@ class Isolate {
   FutexWaitListNode futex_wait_list_node_;
 
   CancelableTaskManager* cancelable_task_manager_;
+
+  // TODO(eholk): move these into WasmEngine
+  void* wasm_empty_guard_region_ = nullptr;
+  void* wasm_empty_guard_region_allocation_base_ = nullptr;
+  size_t wasm_empty_guard_region_allocation_length_ = 0;
 
   debug::ConsoleDelegate* console_delegate_ = nullptr;
 

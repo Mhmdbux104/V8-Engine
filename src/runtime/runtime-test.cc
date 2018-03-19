@@ -981,7 +981,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
   uint8_t* mem_start = reinterpret_cast<uint8_t*>(frame->wasm_instance()
                                                       ->memory_object()
                                                       ->array_buffer()
-                                                      ->allocation_base());
+                                                      ->backing_store());
   int func_index = frame->function_index();
   int pos = frame->position();
   // TODO(titzer): eliminate dependency on WasmModule definition here.
