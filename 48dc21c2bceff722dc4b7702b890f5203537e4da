@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653fa5a1_a3b6e4c3",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-19T11:02:18Z",
+      "side": 1,
+      "message": "I think this still has a bug. If {use_default_signal_handler} is true, then it still executes RegisterDefaultSignalHandler.\n\nWhat about:\n\nif (use_default_signal_handler) {\n  g_is_trap_handler_enabled \u003d true;  // Nothing more to do.\n} else {\n  g_is_trap_handler_enabled \u003d RegisterDefaultSignalHandler();\n}\n\nreturn g_is_trap_handler_enabled;",
+      "revId": "48dc21c2bceff722dc4b7702b890f5203537e4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
