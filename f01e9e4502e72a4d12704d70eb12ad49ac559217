@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "362dd146_ac0ab451",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T12:43:43Z",
+      "side": 1,
+      "message": "I wanted to avoid that since the index is only useful while filling the table, and has no meaning afterwards.",
+      "parentUuid": "0f0938f6_6fd4635c",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f4b50cf_cdb43b1f",
         "filename": "src/external-reference-table.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-19T12:36:29Z",
       "side": 1,
       "message": "I don\u0027t understand what is nullptr here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ac2304_5713bf59",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T12:43:43Z",
+      "side": 1,
+      "message": "Ugh yeah you\u0027re right, the comment isn\u0027t very illuminating. We manually add an external reference for nullptr in the ctor, this is what I intended to document :)",
+      "parentUuid": "5f4b50cf_cdb43b1f",
       "range": {
         "startLine": 26,
         "startChar": 52,
