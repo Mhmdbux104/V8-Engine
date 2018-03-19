@@ -1,0 +1,29 @@
+Checks Runtime.referencedBy
+
+Running test: testSimple
+references using protocol command:
+B
+references using command line api:
+B
+references using protocol command:
+B,C
+references using command line api:
+B,C
+references using protocol command:
+C
+references using command line api:
+C
+references using protocol command:
+C
+references using command line api:
+C
+
+Running test: testCircular
+references using protocol command:
+circular
+references using command line api:
+circular,
+references using protocol command:
+circular,,
+references using command line api:
+circular,,,

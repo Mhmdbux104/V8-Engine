@@ -633,6 +633,16 @@ void V8Console::queryObjectsCallback(
   inspectImpl(info, arg, sessionId, kQueryObjects, m_inspector);
 }
 
+void V8Console::referencedByCallback(
+    const v8::FunctionCallbackInfo<v8::Value>& info, int sessionId) {
+  v8::debug::ConsoleCallArguments args(info);
+  ConsoleHelper helper(args, v8::debug::ConsoleContext(), m_inspector);
+  v8::Local<v8::Object> object;
+  if (!helper.firstArgAsObject().ToLocal(&object)) return;
+  info.GetReturnValue().Set(m_inspector->debugger()->referencedBy(
+      info.GetIsolate()->GetCurrentContext(), object));
+}
+
 void V8Console::inspectedObject(const v8::FunctionCallbackInfo<v8::Value>& info,
                                 int sessionId, unsigned num) {
   DCHECK_GT(V8InspectorSessionImpl::kInspectedObjectBufferSize, num);
@@ -735,6 +745,10 @@ v8::Local<v8::Object> V8Console::createCommandLineAPI(
       context, commandLineAPI, data, "queryObjects",
       &V8Console::call<&V8Console::queryObjectsCallback>,
       "function queryObjects(constructor) { [Command Line API] }");
+  createBoundFunctionProperty(
+      context, commandLineAPI, data, "referencedBy",
+      &V8Console::call<&V8Console::referencedByCallback>,
+      "function referencedBy(constructor) { [Command Line API] }");
   createBoundFunctionProperty(
       context, commandLineAPI, data, "$_",
       &V8Console::call<&V8Console::lastEvaluationResultCallback>);

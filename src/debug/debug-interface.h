@@ -483,6 +483,7 @@ class QueryObjectPredicate {
 void QueryObjects(v8::Local<v8::Context> context,
                   QueryObjectPredicate* predicate,
                   v8::PersistentValueVector<v8::Object>* objects);
+bool ReferencedBy(v8::Local<v8::Object> current, v8::Local<v8::Object> object);
 
 void GlobalLexicalScopeNames(v8::Local<v8::Context> context,
                              v8::PersistentValueVector<v8::String>* names);
