@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "992c3f6f_ab2ed0bc",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-19T10:51:17Z",
+      "side": 1,
+      "message": "nit: Stray line in comment it seems.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "4a5e56f6d2a82a7affbaf99c3743ff5b369965a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2914c485_29cfee4b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-19T10:51:17Z",
+      "side": 1,
+      "message": "nit: This description is outdated. Also it seems that we are now now longer storing the export table, should we rearrange the layout of the fixed array so that each entry is only one word in size instead of two? I am fine with leaving a TODO here in that regard for now.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 2,
+        "endLine": 1272,
+        "endChar": 29
+      },
+      "revId": "4a5e56f6d2a82a7affbaf99c3743ff5b369965a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
