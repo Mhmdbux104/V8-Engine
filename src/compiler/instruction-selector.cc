@@ -715,11 +715,13 @@ Instruction* InstructionSelector::EmitWithContinuation(
   }
 
   size_t const emit_inputs_size = continuation_inputs_.size();
-  auto* emit_inputs =
-      emit_inputs_size ? &continuation_inputs_.front() : nullptr;
+  auto* emit_inputs = &continuation_inputs_.front();
+  // auto* emit_inputs =
+  //    emit_inputs_size ? &continuation_inputs_.front() : nullptr;
   size_t const emit_outputs_size = continuation_outputs_.size();
-  auto* emit_outputs =
-      emit_outputs_size ? &continuation_outputs_.front() : nullptr;
+  auto* emit_outputs = &continuation_outputs_.front();
+  // auto* emit_outputs =
+  //    emit_outputs_size ? &continuation_outputs_.front() : nullptr;
   return Emit(opcode, emit_outputs_size, emit_outputs, emit_inputs_size,
               emit_inputs, 0, nullptr);
 }
