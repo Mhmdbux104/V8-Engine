@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "21a597af_934683df",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-19T12:51:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "362dd146_ac0ab451",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f4b50cf_cdb43b1f",
         "filename": "src/external-reference-table.h",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716783ca_61b5b9b8",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-19T12:51:40Z",
+      "side": 1,
+      "message": "I guess just write \"We manually add an external reference for nullptr in the ctor\" or something similar then :P",
+      "parentUuid": "a6ac2304_5713bf59",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
