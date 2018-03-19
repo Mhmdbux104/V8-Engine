@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55486a51_74e0d279",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "SetBuiltinId",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b38ae7_84d730b8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10781,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Please CSA_ASSERT(0 \u003c\u003d builtin_id \u003c builtin_count)",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3205f51a_254c75e7",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "It\u0027d be helpful to point out that this intentionally does not simply return HeapConstant(builtins_code_object) and why.",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd6b0a3_7b6b0178",
+        "filename": "src/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Maybe: share-\u003eSetBuiltinId here and elsewhere",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0e500e_b5b92a55",
+        "filename": "src/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Out of curiosity, when does this happen? Should affected callsites be fixed? Could you explain in a short comment?",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2f776b_b5abfaca",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Nit: Shouldn\u0027t this be renamed to Code() now that it\u0027s not simply a field read?",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb40647c_ef4ba08b",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Hmm.. My first thought was \u0027this can\u0027t work\u0027, since the whole point of lazy_deserialization_builtin_id was that it might differ from the currently associated code object. SFI::code could be kDeserializeLazy while the lazy_deserialization_builtin_id would point at the real target builtin.\n\nBut on second thought this seems fine.. Using the builtins table directly should have the same behavior. Nice :)",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8306e5_046e7ada",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Is this ever the case or should it check against Smi::FromEnum(kCompileLazy)?",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546b6302_6f42b52c",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Suggestion: builtin_id() \u003d\u003d Builtins::kCompileLazy",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0823f9d_de24edd8",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Nit: what about a SetBuiltinId() helper? That should should DCHECK(id !\u003d kDeserializeLazy)",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98025a12_dcf3770a",
+        "filename": "src/runtime/runtime-function.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "BuiltinId/SetBuiltinId",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a4262c_79f24691",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-19T08:35:33Z",
+      "side": 1,
+      "message": "Nit: may be a bit confusing since we\u0027re actually eager-deserializing all builtins here :) I\u0027d suggest \u0027Forcing eager builtin deserialization\\n\u0027 or similar.",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
