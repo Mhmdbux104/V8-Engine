@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f5962f3_a82d6c51",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-19T09:37:38Z",
+      "side": 1,
+      "message": "Should be an equality, right? I think we want to check both directions.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "34119a768d62c565886eb32c34b60ba584eb7555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
