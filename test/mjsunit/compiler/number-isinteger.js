@@ -4,59 +4,51 @@
 
 // Flags: --allow-natives-syntax
 
-function test(f) {
-  assertTrue(f(0));
-  assertFalse(f(Number.MIN_VALUE));
-  assertTrue(f(Number.MAX_VALUE));
-  assertTrue(f(Number.MIN_SAFE_INTEGER));
-  assertTrue(f(Number.MIN_SAFE_INTEGER - 13));
-  assertTrue(f(Number.MAX_SAFE_INTEGER));
-  assertTrue(f(Number.MAX_SAFE_INTEGER + 23));
-  assertTrue(f(0));
-  assertTrue(f(-1));
-  assertTrue(f(123456));
-  assertFalse(f(Number.NaN));
-  assertFalse(f(Number.POSITIVE_INFINITY));
-  assertFalse(f(Number.NEGATIVE_INFINITY));
-  assertFalse(f(1 / 0));
-  assertFalse(f(-1 / 0));
-  assertFalse(f(Number.EPSILON));
+function test() {
+  assertTrue(Number.isInteger(0));
+  assertFalse(Number.isInteger(Number.MIN_VALUE));
+  assertTrue(Number.isInteger(Number.MAX_VALUE));
+  assertTrue(Number.isInteger(Number.MIN_SAFE_INTEGER));
+  assertTrue(Number.isInteger(Number.MIN_SAFE_INTEGER - 13));
+  assertTrue(Number.isInteger(Number.MAX_SAFE_INTEGER));
+  assertTrue(Number.isInteger(Number.MAX_SAFE_INTEGER + 23));
+  assertTrue(Number.isInteger(0));
+  assertTrue(Number.isInteger(-1));
+  assertTrue(Number.isInteger(123456));
+  assertFalse(Number.isInteger(Number.NaN));
+  assertFalse(Number.isInteger(Number.POSITIVE_INFINITY));
+  assertFalse(Number.isInteger(Number.NEGATIVE_INFINITY));
+  assertFalse(Number.isInteger(1 / 0));
+  assertFalse(Number.isInteger(-1 / 0));
+  assertFalse(Number.isInteger(Number.EPSILON));
 }
 
-function f(x) {
-  return Number.isInteger(+x);
+test();
+test();
+%OptimizeFunctionOnNextCall(test);
+test();
+
+
+function test2() {
+  assertTrue(Number.isInteger(0));
+  assertFalse(Number.isInteger(Number.MIN_VALUE));
+  assertTrue(Number.isInteger(Number.MAX_VALUE));
+  assertTrue(Number.isInteger(Number.MIN_SAFE_INTEGER));
+  assertTrue(Number.isInteger(Number.MIN_SAFE_INTEGER - 13));
+  assertTrue(Number.isInteger(Number.MAX_SAFE_INTEGER));
+  assertTrue(Number.isInteger(Number.MAX_SAFE_INTEGER + 23));
+  assertTrue(Number.isInteger(0));
+  assertTrue(Number.isInteger(-1));
+  assertTrue(Number.isInteger(123456));
+  assertFalse(Number.isInteger(Number.NaN));
+  assertFalse(Number.isInteger(Number.POSITIVE_INFINITY));
+  assertFalse(Number.isInteger(Number.NEGATIVE_INFINITY));
+  assertFalse(Number.isInteger(1 / 0));
+  assertFalse(Number.isInteger(-1 / 0));
+  assertFalse(Number.isInteger(Number.EPSILON));
 }
 
-test(f);
-test(f);
-%OptimizeFunctionOnNextCall(f);
-test(f);
-
-
-function test2(f) {
-  assertTrue(f(0));
-  assertFalse(f(Number.MIN_VALUE));
-  assertTrue(f(Number.MAX_VALUE));
-  assertTrue(f(Number.MIN_SAFE_INTEGER));
-  assertTrue(f(Number.MIN_SAFE_INTEGER - 13));
-  assertTrue(f(Number.MAX_SAFE_INTEGER));
-  assertTrue(f(Number.MAX_SAFE_INTEGER + 23));
-  assertTrue(f(0));
-  assertTrue(f(-1));
-  assertTrue(f(123456));
-  assertFalse(f(Number.NaN));
-  assertFalse(f(Number.POSITIVE_INFINITY));
-  assertFalse(f(Number.NEGATIVE_INFINITY));
-  assertFalse(f(1 / 0));
-  assertFalse(f(-1 / 0));
-  assertFalse(f(Number.EPSILON));
-}
-
-function f2(x) {
-  return Number.isInteger(x);
-}
-
-test2(f2);
-test2(f2);
-%OptimizeFunctionOnNextCall(f2);
-test2(f2);
+test2();
+test2();
+%OptimizeFunctionOnNextCall(test2);
+test2();
