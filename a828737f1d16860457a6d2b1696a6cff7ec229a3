@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5168394_4ee12726",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-19T12:34:04Z",
+      "side": 1,
+      "message": "The number of arguments is a small integer constant, so it becomes an immediate instead of a constant... Anyway, this problem also appeared at other places, which lead Jaro to craft this CL: https://chromium-review.googlesource.com/c/v8/v8/+/964202. So this hack should be obsolete by now, I\u0027m going to remove it.",
+      "parentUuid": "5327bcfa_b297a095",
+      "range": {
+        "startLine": 1182,
+        "startChar": 2,
+        "endLine": 1184,
+        "endChar": 41
+      },
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b6fdcb3_18655cf2",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-19T11:54:55Z",
       "side": 1,
       "message": "I don\u0027t think we should generate the speculation poison based on this flag - in part you are now changing the no-mitigations flag so that it still generates the speculation poison which it didn\u0027t do before.",
+      "range": {
+        "startLine": 1188,
+        "startChar": 14,
+        "endLine": 1188,
+        "endChar": 47
+      },
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613029a3_86c86d7d",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-19T12:34:04Z",
+      "side": 1,
+      "message": "The idea here is that called_with_code_start_register does not control poison generation at all, only load_poisoning_ in the line above does. It just controls in which way we initialize the poison.",
+      "parentUuid": "0b6fdcb3_18655cf2",
       "range": {
         "startLine": 1188,
         "startChar": 14,
