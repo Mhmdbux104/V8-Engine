@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbb4fbc8_d1aba64c",
+        "filename": "tools/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-03-19T09:45:50Z",
+      "side": 1,
+      "message": "2015 version is well tested, and newer(July 2017) version has some still unresolved bugs. So I think that we should stick to 2015 for now.",
+      "parentUuid": "14107dc6_0bcc6e2c",
+      "range": {
+        "startLine": 8,
+        "startChar": 36,
+        "endLine": 8,
+        "endChar": 50
+      },
+      "revId": "485330cdc6178e3459856910b524a97f60e89ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a411b26d_5b6b6859",
         "filename": "tools/toolchain/BUILD.gn",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "25dfd7b7_22e6b8e0",
+        "filename": "tools/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-03-19T09:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a411b26d_5b6b6859",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "485330cdc6178e3459856910b524a97f60e89ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d95332ae_6ce1c172",
         "filename": "tools/toolchain/BUILD.gn",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-16T16:52:27Z",
       "side": 1,
       "message": "Is big the default? We seem to not pass the flag now, but whatever we\u0027re building on the BE builders runs on the BE boards.",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "485330cdc6178e3459856910b524a97f60e89ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f034a0b7_2d4de3b3",
+        "filename": "tools/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2018-03-19T09:45:50Z",
+      "side": 1,
+      "message": "Yes, big endian is the default.",
+      "parentUuid": "d95332ae_6ce1c172",
       "range": {
         "startLine": 19,
         "startChar": 20,
