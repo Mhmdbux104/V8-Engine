@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f0938f6_6fd4635c",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-19T12:36:29Z",
+      "side": 1,
+      "message": "Would it make more sense to have index as a private field of ExternalReferenceTable? That seems more idiomatic to me than passing this to every member function that needs it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4b50cf_cdb43b1f",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-19T12:36:29Z",
+      "side": 1,
+      "message": "I don\u0027t understand what is nullptr here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5939b12_53ae1f00",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-19T12:36:29Z",
+      "side": 1,
+      "message": "What\u0027s up with 12? Seems a bit magic, maybe you could add a comment?",
+      "range": {
+        "startLine": 38,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 53
+      },
+      "revId": "f01e9e4502e72a4d12704d70eb12ad49ac559217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
