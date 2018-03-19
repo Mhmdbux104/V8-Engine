@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "a072f827_1b78b810",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-19T18:13:31Z",
+      "side": 1,
+      "message": "Can we mark bytecode handlers for poisoning in the CompileInfo constructor (the same as using the fixed register for calls) so there is a single place to see what mitigations are enabled.",
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b6fdcb3_18655cf2",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
