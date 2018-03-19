@@ -22,6 +22,30 @@
       "revId": "d20a8a9dde6a2c5eff9c23dd871a0f8bf1549a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca90be7_f964e29d",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-19T09:02:22Z",
+      "side": 1,
+      "message": "Now that I\u0027ve looked at the implementation, I think sliced strings are already considered to be \u0027flat\u0027. Flattening a string does not unslice it.",
+      "parentUuid": "577c0a86_4671d69f",
+      "range": {
+        "startLine": 5794,
+        "startChar": 19,
+        "endLine": 5794,
+        "endChar": 26
+      },
+      "revId": "d20a8a9dde6a2c5eff9c23dd871a0f8bf1549a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
