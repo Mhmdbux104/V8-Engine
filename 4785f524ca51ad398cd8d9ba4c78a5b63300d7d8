@@ -34,6 +34,24 @@
       "revId": "4785f524ca51ad398cd8d9ba4c78a5b63300d7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503e489d_de2cae4b",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-19T11:43:47Z",
+      "side": 1,
+      "message": "I found a way to trigger the DCHECK in LeaveMicrotaskContext, and am removing that DCHECK.",
+      "parentUuid": "8fcc7259_5e1eb845",
+      "revId": "4785f524ca51ad398cd8d9ba4c78a5b63300d7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
