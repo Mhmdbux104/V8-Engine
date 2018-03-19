@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "577c0a86_4671d69f",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T08:53:51Z",
+      "side": 1,
+      "message": "Another option could be to do it for cons strings only, if benchmarks tank for e.g. string slices.",
+      "range": {
+        "startLine": 5794,
+        "startChar": 19,
+        "endLine": 5794,
+        "endChar": 26
+      },
+      "revId": "d20a8a9dde6a2c5eff9c23dd871a0f8bf1549a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
