@@ -97,6 +97,8 @@ class V8Debugger : public v8::debug::DebugDelegate {
 
   v8::Local<v8::Array> queryObjects(v8::Local<v8::Context> context,
                                     v8::Local<v8::Object> prototype);
+  v8::Local<v8::Array> retainers(v8::Local<v8::Context> context,
+                                 v8::Local<v8::Object> object);
 
   void asyncTaskScheduled(const StringView& taskName, void* task,
                           bool recurring);

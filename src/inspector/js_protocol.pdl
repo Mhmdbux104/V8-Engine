@@ -1235,6 +1235,16 @@ domain Runtime
       # Array with objects.
       RemoteObject objects
 
+  experimental command retainers
+    parameters
+      # Identifier of the object to find retainers.
+      RemoteObjectId objectId
+      # Symbolic group name that can be used to release the results.
+      optional string objectGroup
+    returns
+      # Array with objects.
+      RemoteObject objects
+
   # Releases remote object with given id.
   command releaseObject
     parameters
