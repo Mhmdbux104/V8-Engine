@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "182871e6_369ff493",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-19T10:25:24Z",
+      "side": 1,
+      "message": "Is it possible that dst.low \u003d\u003d src.high? In that case, we will overwrite it with this instruction.",
+      "revId": "adddc8f67df3ea654aa286caba72063336b71765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
