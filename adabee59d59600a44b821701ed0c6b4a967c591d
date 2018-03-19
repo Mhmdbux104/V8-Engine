@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "547c7410_1ec8ef73",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-19T08:53:39Z",
+      "side": 1,
+      "message": "nit: I think this should actually be an e.g. and not an i.e.",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "adabee59d59600a44b821701ed0c6b4a967c591d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
