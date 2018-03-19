@@ -557,8 +557,7 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
       // TODO(tebbi): Silently cancelling the loop on buffer detachment is a
       // spec violation. Should go to &throw_detached and throw a TypeError
       // instead.
-      VisitAllTypedArrayElements(array_buffer, processor, &done, direction,
-                                 typed_array);
+      VisitAllTypedArrayElements(processor, &done, direction, typed_array);
       Goto(&done);
       // No exception, return success
       BIND(&done);
@@ -643,11 +642,13 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
   }
 
   void ArrayBuiltinsAssembler::VisitAllTypedArrayElements(
-      Node* array_buffer, const CallResultProcessor& processor, Label* detached,
+      const CallResultProcessor& processor, Label* detached,
       ForEachDirection direction, TNode<JSTypedArray> typed_array) {
     VariableList list({&a_, &k_, &to_}, zone());
 
     FastLoopBody body = [&](Node* index) {
+      TNode<JSArrayBuffer> array_buffer = LoadObjectField<JSArrayBuffer>(
+          typed_array, JSArrayBufferView::kBufferOffset);
       GotoIf(IsDetachedBuffer(array_buffer), detached);
       Node* elements = LoadElements(typed_array);
       Node* base_ptr =

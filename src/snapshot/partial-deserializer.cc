@@ -61,12 +61,13 @@ MaybeHandle<Object> PartialDeserializer::Deserialize(
 void PartialDeserializer::DeserializeEmbedderFields(
     v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer) {
   if (!source()->HasMore() || source()->Get() != kEmbedderFieldsData) return;
+
   DisallowHeapAllocation no_gc;
   DisallowJavascriptExecution no_js(isolate());
   DisallowCompilation no_compile(isolate());
-  DCHECK_NOT_NULL(embedder_fields_deserializer.callback);
   for (int code = source()->Get(); code != kSynchronize;
        code = source()->Get()) {
+    DCHECK_NOT_NULL(embedder_fields_deserializer.callback);
     HandleScope scope(isolate());
     int space = code & kSpaceMask;
     DCHECK_LE(space, kNumberOfSpaces);
