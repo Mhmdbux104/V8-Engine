@@ -2756,6 +2756,19 @@ Isolate::~Isolate() {
 
   delete allocator_;
   allocator_ = nullptr;
+
+  if (wasm_empty_guard_region_allocation_base_ != nullptr) {
+    DCHECK_NOT_NULL(array_buffer_allocator());
+    DCHECK_NOT_NULL(wasm_empty_guard_region_allocation_base_);
+    DCHECK_GT(wasm_empty_guard_region_allocation_length_, 0);
+    array_buffer_allocator()->Free(
+        wasm_empty_guard_region_allocation_base_,
+        wasm_empty_guard_region_allocation_length_,
+        v8::ArrayBuffer::Allocator::AllocationMode::kReservation);
+    wasm_empty_guard_region_ = nullptr;
+    wasm_empty_guard_region_allocation_base_ = nullptr;
+    wasm_empty_guard_region_allocation_length_ = 0;
+  }
 }
 
 
@@ -4003,6 +4016,21 @@ void Isolate::PrintWithTimestamp(const char* format, ...) {
   va_start(arguments, format);
   base::OS::VPrint(format, arguments);
   va_end(arguments);
+}
+
+void* Isolate::GetWasmEmptyGuardRegionOrCreateIfNeeded() {
+  DCHECK(array_buffer_allocator());
+
+  if (wasm_empty_guard_region_ == nullptr) {
+    const size_t zero_size = 0;
+    const bool enable_guard_regions = trap_handler::IsTrapHandlerEnabled();
+    wasm_empty_guard_region_ = wasm::TryAllocateBackingStore(
+        this, zero_size, enable_guard_regions,
+        &wasm_empty_guard_region_allocation_base_,
+        &wasm_empty_guard_region_allocation_length_);
+    DCHECK_IMPLIES(enable_guard_regions, wasm_empty_guard_region_ != nullptr);
+  }
+  return wasm_empty_guard_region_;
 }
 
 void Isolate::SetIdle(bool is_idle) {
