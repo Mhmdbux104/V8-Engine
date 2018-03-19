@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed6a0167_4353af51",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "Removed in favour of using NewFunctionArgs::ForBuiltin correctly.",
+      "parentUuid": "55486a51_74e0d279",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b38ae7_84d730b8",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228de5dc_44e8f36c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10781,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "Done. Also changed the param to a Smi.",
+      "parentUuid": "53b38ae7_84d730b8",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "541f5d9e_48dbf043",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "Actually, I think I can use HeapConstant, so no need.",
+      "parentUuid": "3205f51a_254c75e7",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd6b0a3_7b6b0178",
         "filename": "src/factory.cc",
         "patchSetId": 11
@@ -64,6 +118,24 @@
       "writtenOn": "2018-03-19T08:35:33Z",
       "side": 1,
       "message": "Maybe: share-\u003eSetBuiltinId here and elsewhere",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b408f5_b323ddaf",
+        "filename": "src/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "I\u0027ve been using set_function_data for \"internal\" code that understands SFI function_data behaviour, and the has/get/set methods for external users like Compiler::Compile that require invariants and DCHECKS (e.g. can\u0027t set prepared scope data on a builtin).\n\nI could rename to set_raw_function_data if that makes it more obvious?",
+      "parentUuid": "7dd6b0a3_7b6b0178",
       "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "264d2ef7_74e95a3b",
+        "filename": "src/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "I ended up cleaning up those callsites instead.",
+      "parentUuid": "6b0e500e_b5b92a55",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e2f776b_b5abfaca",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 11
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "96313810_75685f14",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2f776b_b5abfaca",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb40647c_ef4ba08b",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 11
@@ -118,6 +226,24 @@
       "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "addf5fa1_ecb46958",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "Good lazy deserialization design 👍",
+      "parentUuid": "cb40647c_ef4ba08b",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "d5c91cd9_17af0a34",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "As with the factory method, I kind of like the raw check here -- I might, in the future, want to have slightly different behaviour for shared functions that represent a builtin (e.g. ArrayConcat), and shared functions that happen to dispatch to a builtin (e.g. CompileLazy). I could, however, have something like can_compile() to match is_compiled()?",
+      "parentUuid": "546b6302_6f42b52c",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0823f9d_de24edd8",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 11
@@ -166,6 +310,24 @@
       "writtenOn": "2018-03-19T08:35:33Z",
       "side": 1,
       "message": "Nit: what about a SetBuiltinId() helper? That should should DCHECK(id !\u003d kDeserializeLazy)",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f71f05_ea909b23",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "As mentioned in factory.cc, I don\u0027t want to expose a SetBuiltinId since no one should be able to set it after allocation except for via clearing other data. I could add a private method, but it feels like overkill?",
+      "parentUuid": "e0823f9d_de24edd8",
       "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "b647409f_a6c8375b",
+        "filename": "src/runtime/runtime-function.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "replaced with a raw function_data copy.",
+      "parentUuid": "98025a12_dcf3770a",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71a4262c_79f24691",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 11
@@ -203,6 +383,24 @@
       "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed31f6f_7a625820",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-19T14:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a4262c_79f24691",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
