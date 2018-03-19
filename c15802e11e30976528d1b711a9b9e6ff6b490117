@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8b91f10_bbcd0a51",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-19T15:50:04Z",
+      "side": 0,
+      "message": "This is just drive-by cleanup that I noticed was possible",
+      "range": {
+        "startLine": 448,
+        "startChar": 32,
+        "endLine": 448,
+        "endChar": 52
+      },
+      "revId": "c15802e11e30976528d1b711a9b9e6ff6b490117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
