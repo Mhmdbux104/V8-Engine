@@ -119,6 +119,10 @@ class ObjectVisitor BASE_EMBEDDED {
 
   // Visits an (encoded) internal reference.
   virtual void VisitInternalReference(Code* host, RelocInfo* rinfo) {}
+
+  // Some visitors need to sort the relocation info by the
+  // target_address_address.
+  virtual bool SortRelocInfo() const { return false; }
 };
 
 }  // namespace internal

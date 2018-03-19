@@ -305,6 +305,8 @@ class Serializer<AllocatorT>::ObjectSerializer : public ObjectVisitor {
   void VisitInternalReference(Code* host, RelocInfo* rinfo) override;
   void VisitCodeTarget(Code* host, RelocInfo* target) override;
   void VisitRuntimeEntry(Code* host, RelocInfo* reloc) override;
+  // Relocation info needs to be visited sorted by target_address_address.
+  bool SortRelocInfo() const override { return true; }
 
  private:
   void SerializePrologue(AllocationSpace space, int size, Map* map);
