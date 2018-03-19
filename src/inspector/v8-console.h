@@ -166,6 +166,8 @@ class V8Console : public v8::debug::ConsoleDelegate {
   }
   void queryObjectsCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
                             int sessionId);
+  void retainersCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
+                         int sessionId);
 
   V8InspectorImpl* m_inspector;
 };
