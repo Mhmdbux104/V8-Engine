@@ -1,0 +1,29 @@
+Checks Runtime.retains
+
+Running test: testSimple
+Retainers using protocol command:
+B
+Retainers using command line api:
+B
+Retainers using protocol command:
+B,C
+Retainers using command line api:
+B,C
+Retainers using protocol command:
+C
+Retainers using command line api:
+C
+Retainers using protocol command:
+C
+Retainers using command line api:
+C
+
+Running test: testCircular
+Retainers using protocol command:
+circular
+Retainers using command line api:
+circular,
+Retainers using protocol command:
+circular,,
+Retainers using command line api:
+circular,,,

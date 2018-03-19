@@ -588,6 +588,22 @@ Response V8RuntimeAgentImpl::queryObjects(
       objects);
 }
 
+Response V8RuntimeAgentImpl::retains(
+    const String16& objectId, Maybe<String16> objectGroup,
+    std::unique_ptr<protocol::Runtime::RemoteObject>* objects) {
+  InjectedScript::ObjectScope scope(m_session, objectId);
+  Response response = scope.initialize();
+  if (!response.isSuccess()) return response;
+  if (!scope.object()->IsObject()) {
+    return Response::Error("Retainers can be found only for objects");
+  }
+  v8::Local<v8::Array> resultArray = m_inspector->debugger()->retainers(
+      scope.context(), v8::Local<v8::Object>::Cast(scope.object()));
+  return scope.injectedScript()->wrapObject(
+      resultArray, objectGroup.fromMaybe(scope.objectGroupName()), false, false,
+      objects);
+}
+
 Response V8RuntimeAgentImpl::globalLexicalScopeNames(
     Maybe<int> executionContextId,
     std::unique_ptr<protocol::Array<String16>>* outNames) {

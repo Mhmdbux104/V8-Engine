@@ -154,6 +154,25 @@ class MatchPrototypePredicate : public v8::debug::QueryObjectPredicate {
   v8::Local<v8::Context> m_context;
   v8::Local<v8::Value> m_prototype;
 };
+
+class RetainsPredicate : public v8::debug::QueryObjectPredicate {
+ public:
+  RetainsPredicate(V8InspectorImpl* inspector, v8::Local<v8::Context> context,
+                   v8::Local<v8::Object> object)
+      : m_inspector(inspector), m_context(context), m_object(object) {}
+
+  bool Filter(v8::Local<v8::Object> object) override {
+    v8::Local<v8::Context> objectContext = object->CreationContext();
+    if (objectContext != m_context) return false;
+    if (!m_inspector->client()->isInspectableHeapObject(object)) return false;
+    return v8::debug::Retains(object, m_object);
+  }
+
+ private:
+  V8InspectorImpl* m_inspector;
+  v8::Local<v8::Context> m_context;
+  v8::Local<v8::Object> m_object;
+};
 }  // namespace
 
 V8Debugger::V8Debugger(v8::Isolate* isolate, V8InspectorImpl* inspector)
@@ -729,6 +748,24 @@ v8::Local<v8::Array> V8Debugger::queryObjects(v8::Local<v8::Context> context,
   v8::Isolate* isolate = context->GetIsolate();
   v8::PersistentValueVector<v8::Object> v8Objects(isolate);
   MatchPrototypePredicate predicate(m_inspector, context, prototype);
+  v8::debug::QueryObjects(context, &predicate, &v8Objects);
+
+  v8::MicrotasksScope microtasksScope(isolate,
+                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
+  v8::Local<v8::Array> resultArray = v8::Array::New(
+      m_inspector->isolate(), static_cast<int>(v8Objects.Size()));
+  for (size_t i = 0; i < v8Objects.Size(); ++i) {
+    createDataProperty(context, resultArray, static_cast<int>(i),
+                       v8Objects.Get(i));
+  }
+  return resultArray;
+}
+
+v8::Local<v8::Array> V8Debugger::retainers(v8::Local<v8::Context> context,
+                                           v8::Local<v8::Object> object) {
+  v8::Isolate* isolate = context->GetIsolate();
+  v8::PersistentValueVector<v8::Object> v8Objects(isolate);
+  RetainsPredicate predicate(m_inspector, context, object);
   v8::debug::QueryObjects(context, &predicate, &v8Objects);
 
   v8::MicrotasksScope microtasksScope(isolate,

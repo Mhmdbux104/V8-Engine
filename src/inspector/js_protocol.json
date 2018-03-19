@@ -2694,6 +2694,30 @@
                     ]
                 },
                 {
+                    "name": "retains",
+                    "experimental": true,
+                    "parameters": [
+                        {
+                            "name": "objectId",
+                            "description": "Identifier of the object to find retainers.",
+                            "$ref": "RemoteObjectId"
+                        },
+                        {
+                            "name": "objectGroup",
+                            "description": "Symbolic group name that can be used to release the results.",
+                            "optional": true,
+                            "type": "string"
+                        }
+                    ],
+                    "returns": [
+                        {
+                            "name": "objects",
+                            "description": "Array with objects.",
+                            "$ref": "RemoteObject"
+                        }
+                    ]
+                },
+                {
                     "name": "releaseObject",
                     "description": "Releases remote object with given id.",
                     "parameters": [
