@@ -248,4 +248,8 @@ v8_source_set("unittests_sources") {
     # C4309: 'static_cast': truncation of constant value
     cflags = [ "/wd4309" ]
   }
+
+  if (is_mac && is_asan) {
+    defines = ['GTEST_HAS_DEATH_TEST=false']
+  }
 }
