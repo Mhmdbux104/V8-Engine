@@ -22,6 +22,30 @@
       "revId": "34119a768d62c565886eb32c34b60ba584eb7555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da95d9a3_dcfa2156",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-19T19:32:26Z",
+      "side": 1,
+      "message": "I think so. I didn\u0027t do this at first because there were cases where the flag disagreed. It looks like this is just that the buffer might be NULL, so I adjusted the DCHECK to reflect that.\n\nI will see about getting https://crrev.com/c/702657 up to date so we can get rid of the \"buffer is null\" case.",
+      "parentUuid": "3f5962f3_a82d6c51",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "34119a768d62c565886eb32c34b60ba584eb7555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
