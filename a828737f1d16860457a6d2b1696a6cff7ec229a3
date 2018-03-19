@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "63958e8a_a974512f",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-19T17:32:50Z",
+      "side": 1,
+      "message": "I tried not to change behavior: For bytecode handlers, it will be activated by FLAG_untrusted_code_mitigations and for optimized JS with FLAG_branch_load_poisoning.",
+      "parentUuid": "8bf95ecd_efa91e51",
+      "range": {
+        "startLine": 1188,
+        "startChar": 14,
+        "endLine": 1188,
+        "endChar": 47
+      },
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aa0253e_ae86aa3a",
         "filename": "src/flag-definitions.h",
         "patchSetId": 16
