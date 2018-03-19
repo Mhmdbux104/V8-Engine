@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f770e1fb_3c1826ef",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21739,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2018-03-19T12:04:38Z",
+      "side": 1,
+      "message": "nit: might be good to also assert that subsequent microtasks execute",
+      "revId": "a4f3d02c005e94818e773019abb5d94eec7e5dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
