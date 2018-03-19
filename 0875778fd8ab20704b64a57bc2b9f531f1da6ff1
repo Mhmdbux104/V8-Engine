@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db2846c3_df6f56e7",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-03-19T13:36:43Z",
+      "side": 0,
+      "message": "I think you can also remove WeakHaskTable class.",
+      "range": {
+        "startLine": 596,
+        "startChar": 33,
+        "endLine": 596,
+        "endChar": 46
+      },
+      "revId": "0875778fd8ab20704b64a57bc2b9f531f1da6ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
