@@ -22,6 +22,30 @@
       "revId": "f1b1ec70a6641909ccb6a494c4056b59476bde95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9f1b77_4ee3abad",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T08:43:24Z",
+      "side": 1,
+      "message": "Already filed https://crbug.com/v8/7571 for this. Do you want to submit a CL? Otherwise I\u0027ll get to it soonish.",
+      "parentUuid": "3918a976_c24be127",
+      "range": {
+        "startLine": 508,
+        "startChar": 8,
+        "endLine": 508,
+        "endChar": 35
+      },
+      "revId": "f1b1ec70a6641909ccb6a494c4056b59476bde95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
