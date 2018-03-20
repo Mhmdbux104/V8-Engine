@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0dfa883_f3d5037b",
+        "filename": "src/snapshot/macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:32:48Z",
+      "side": 1,
+      "message": "This suggests to me that V8_ASM_MANGLE_LABEL should be \".\" for AIX. In particular, I wonder whether V8_EMBEDDED_RODATA_HEADER below works, since you don\u0027t mangle the label there.\n\nPlease verify that both ByteInRodata and ByteInText cctests work.\n\nIf so, lgtm..",
+      "revId": "e37423da14bc5675c35570b46970d4fc93910340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
