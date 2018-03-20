@@ -22,6 +22,30 @@
       "revId": "dd7754a372238376c559ac9270dc00cef7ef0021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b41b7b1_b8e75238",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2018-03-20T16:43:48Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem to be possible with the way the reloc info is encoded - the reloc info needs to be written in order of ascending PC, which is encoded as a positive PC delta from the last PC recorded.\n\nWhen mixing direct calls and load literal instructions, we can\u0027t sort by the target_address_address and the pc at the same time.",
+      "parentUuid": "592b867b_f36cfc3f",
+      "range": {
+        "startLine": 447,
+        "startChar": 11,
+        "endLine": 447,
+        "endChar": 24
+      },
+      "revId": "dd7754a372238376c559ac9270dc00cef7ef0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
