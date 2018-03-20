@@ -3041,16 +3041,21 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 
     CompilationState* compilation_state =
         job_->compiled_module_->GetNativeModule()->compilation_state();
+    // instance field {job_} cannot be captured by copy, therefore
+    // we need to add a local helper variable {job}. We want to
+    // capture the {job} pointer by copy, as it otherwise is dependent
+    // on the current step we are in.
+    AsyncCompileJob* job = job_;
     compilation_state->AddCallback(
-        [&](CompilationEvent event, Handle<Object> error_reason) {
+        [job](CompilationEvent event, Handle<Object> error_reason) {
           switch (event) {
             case CompilationEvent::kFinishedBaselineCompilation:
-              if (job_->DecrementAndCheckFinisherCount()) {
-                job_->DoSync<FinishCompile>();
+              if (job->DecrementAndCheckFinisherCount()) {
+                job->DoSync<FinishCompile>();
               }
               return;
             case CompilationEvent::kFailedCompilation:
-              job_->DoSync<CompileFailed>(error_reason);
+              job->DoSync<CompileFailed>(error_reason);
               return;
           }
           UNREACHABLE();
