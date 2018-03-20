@@ -16,6 +16,24 @@
       "revId": "b98603a8a239a0fef1f2a6f0ac78f9465da86c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c21d7a4_8d62705b",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-20T09:51:24Z",
+      "side": 1,
+      "message": "If you\u0027re ok that it\u0027s capitalized and not separated with underscore, sure. It\u0027d look like:\nv8_embedded_blobTrusted_\n\nBut it\u0027s only internal in the generated file and not exposed. So I assume it doesn\u0027t really matter.",
+      "parentUuid": "9fed8a0d_94010570",
+      "revId": "b98603a8a239a0fef1f2a6f0ac78f9465da86c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
