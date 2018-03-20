@@ -22,6 +22,30 @@
       "revId": "7b6e7044c4cd9f73d9ff2ec02f2c5a3f08ec877d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175dc9c3_a72f00ad",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-20T11:51:16Z",
+      "side": 1,
+      "message": "I agree with this - probably better to restore the object graph to pre-serialization state where possible, so that it could continue to be used after serialization.",
+      "parentUuid": "597bd920_089f97c7",
+      "range": {
+        "startLine": 453,
+        "startChar": 12,
+        "endLine": 453,
+        "endChar": 29
+      },
+      "revId": "7b6e7044c4cd9f73d9ff2ec02f2c5a3f08ec877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
