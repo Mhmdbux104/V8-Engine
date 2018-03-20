@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77d032bc_92880930",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-03-20T13:40:18Z",
+      "side": 1,
+      "message": "What about renaming buffer_constructor something like new_target or species_constructor?",
+      "range": {
+        "startLine": 583,
+        "startChar": 35,
+        "endLine": 583,
+        "endChar": 45
+      },
+      "revId": "232169a94045144d590e02032bff2a486d8573b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df434cb6_8612b205",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-03-20T13:40:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we do something similar to ConstructorBuiltinsAssembler::EmitFastNewObject inside of TypedArrayInitialize instead to allocate the buffer, and then use the rest of the initialization code there to set up the buffer, rather than having 2 independent constructors here?",
+      "revId": "232169a94045144d590e02032bff2a486d8573b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
