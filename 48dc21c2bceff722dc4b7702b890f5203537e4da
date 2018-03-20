@@ -16,6 +16,24 @@
       "revId": "48dc21c2bceff722dc4b7702b890f5203537e4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d178208a_e49c19d0",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-20T16:03:35Z",
+      "side": 1,
+      "message": "This function is doing two things: 1) enable trap handling by setting g_is_trap_handler_enabled \u003d true and 2) optionally register a default signal handler in case the embedder does not want to use their own. If it was not able to register the signal handler for some reason, then we return g_is_trap_handler_enabled to false and return false as a failure.\n\nI think this code has the behavior I want, but maybe combining these two operations into one is confusing. Would it be better to keep the old V8::RegisterDefaultSignalHandler and add V8::EnableWebAssemblyTrapHandler that just sets the flag for whether its enabled?",
+      "parentUuid": "653fa5a1_a3b6e4c3",
+      "revId": "48dc21c2bceff722dc4b7702b890f5203537e4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
