@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aee04fe_f6e203c6",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-03-20T12:40:48Z",
+      "side": 1,
+      "message": "Please mention the rest cases explicitly here instead of default label.",
+      "revId": "aa66e59fdfb16f0a2744f9489fb58855b62a7167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
