@@ -9771,6 +9771,16 @@ void debug::QueryObjects(v8::Local<v8::Context> v8_context,
                                          predicate, objects);
 }
 
+bool debug::Retains(v8::Local<v8::Object> v8_current,
+                    v8::Local<v8::Object> v8_object) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_current->GetIsolate());
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  i::Handle<i::JSReceiver> current = Utils::OpenHandle(*v8_current);
+  if (!current->IsJSObject()) return false;
+  i::Handle<i::JSReceiver> object = Utils::OpenHandle(*v8_object);
+  return i::Handle<i::JSObject>::cast(current)->ReferencesObject(*object);
+}
+
 void debug::GlobalLexicalScopeNames(
     v8::Local<v8::Context> v8_context,
     v8::PersistentValueVector<v8::String>* names) {
