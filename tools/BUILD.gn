@@ -7,8 +7,12 @@ import("../gni/isolate.gni")
 group("gn_all") {
   testonly = true
 
+  deps = [
+    "gcmole:run-gcmole",
+  ]
+
   if (v8_test_isolation_mode != "noop") {
-    deps = [
+    deps += [
       ":check-static-initializers_run",
       ":jsfunfuzz_run",
       ":run-gcmole_run",

@@ -233,10 +233,6 @@ class MetaBuildWrapper(object):
 
     self.args = parser.parse_args(argv)
 
-    # TODO(machenbach): This prepares passing swarming targets to isolate on the
-    # infra side.
-    self.args.swarming_targets_file = None
-
   def DumpInputFiles(self):
 
     def DumpContentsOfFilePassedTo(arg_name, path):
@@ -740,8 +736,11 @@ class MetaBuildWrapper(object):
       else:
         runtime_deps_targets = [target + '.runtime_deps']
 
+      print('**************************************')
+      print(runtime_deps_targets)
       for r in runtime_deps_targets:
         runtime_deps_path = self.ToAbsPath(build_dir, r)
+        print(runtime_deps_path)
         if self.Exists(runtime_deps_path):
           break
       else:
