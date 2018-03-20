@@ -34,6 +34,24 @@
       "revId": "48dc21c2bceff722dc4b7702b890f5203537e4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e0bfff6_68bdac01",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-20T16:44:04Z",
+      "side": 1,
+      "message": "I think combining the two is OK, but either sense of the flag is wrong, or its name is.\n\nIf {use_default_signal_handler \u003d\u003d true}, should this code register its own signal handler or not?\n\nIn either case, I\u0027d prefer not to use the \u0026\u0026 with a big side effect hidden there because it isn\u0027t shorter and it\u0027s more confusing.",
+      "parentUuid": "d178208a_e49c19d0",
+      "revId": "48dc21c2bceff722dc4b7702b890f5203537e4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
