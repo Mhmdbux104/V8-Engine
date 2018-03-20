@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5fddcc_fd4b037c",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-03-20T12:48:14Z",
+      "side": 1,
+      "message": "this is ok, but li(cp, zero_reg) is more readable",
+      "revId": "af06a1853da83145b7741e804004718c26f458eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
