@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97167ebe_00bd29fc",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 10782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:20:18Z",
+      "side": 1,
+      "message": "Please add TODO(jgruber,v8:6666): Replace with HeapConstant once lazy deserialization is removed.",
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8c03fa_8693255d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3628,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:20:18Z",
+      "side": 1,
+      "message": "Q: i don\u0027t think this preserves semantics from before, where we compared JSFunction identity. Is that ok?",
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

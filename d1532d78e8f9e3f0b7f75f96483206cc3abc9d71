@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "15813424_8700e0cc",
+        "filename": "src/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:20:18Z",
+      "side": 1,
+      "message": "Hmm IMHO a helper function could also be nice for internal use. It\u0027d wrap Smi::FromInt and we could e.g. assert that the given builtin_index is valid (!\u003d -1, !\u003d kDeserializeLazy). It\u0027d also be easier to find all callsites that set a BuiltinId. But no very strong opinion.",
+      "parentUuid": "c6b408f5_b323ddaf",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b0e500e_b5b92a55",
         "filename": "src/factory.cc",
         "patchSetId": 11
@@ -299,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "95fa5afe_223ae82f",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:20:18Z",
+      "side": 1,
+      "message": "Already replied elsewhere: what I like about these helpers is: 1. they wrap Smi::FromX, 2. we can put addtl DCHECKs there, 3. they make relevant callsites easier to find. Again, no very strong opinion though :)",
+      "parentUuid": "d5c91cd9_17af0a34",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0823f9d_de24edd8",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 11
@@ -331,6 +367,24 @@
       "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4edffa28_cbe1167e",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:20:18Z",
+      "side": 1,
+      "message": "See above",
+      "parentUuid": "f4f71f05_ea909b23",
+      "revId": "d1532d78e8f9e3f0b7f75f96483206cc3abc9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
