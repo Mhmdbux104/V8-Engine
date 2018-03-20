@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "15462811_d341bbe2",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-20T10:12:29Z",
+      "side": 1,
+      "message": "Idea by Jakob: If this is the only place we use this funciton from the CSA then I would strongly vote to call into the runtime here instead of creating yet another copy of {SharedFunctionInfo::GetCode} for the CSA.",
+      "range": {
+        "startLine": 206,
+        "startChar": 21,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97167ebe_00bd29fc",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 13
@@ -30,6 +53,52 @@
       "writtenOn": "2018-03-20T09:20:18Z",
       "side": 1,
       "message": "Q: i don\u0027t think this preserves semantics from before, where we compared JSFunction identity. Is that ok?",
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a945391a_69bd2612",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-20T10:12:29Z",
+      "side": 1,
+      "message": "Lets add a big comment that the implementation of this needs to be kept in sync with generated code in {GetSharedFunctionInfoCode}, because it is not obvious that there is a complete copy of this in generated code at all.",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d158b6_68eb6ef8",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-20T10:12:29Z",
+      "side": 1,
+      "message": "nit: This part of the comment is already covered by \"Remove wasm data\" at the beginning of the sentence.",
+      "range": {
+        "startLine": 133,
+        "startChar": 18,
+        "endLine": 133,
+        "endChar": 55
+      },
       "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
