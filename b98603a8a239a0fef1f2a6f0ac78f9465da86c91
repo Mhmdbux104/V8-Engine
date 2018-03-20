@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fed8a0d_94010570",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:45:10Z",
+      "side": 1,
+      "message": "What about doing the same as for DefaultEmbeddedBlob, i.e. just appending the suffix here? That seems much simpler than the snprintf fun above :)",
+      "revId": "b98603a8a239a0fef1f2a6f0ac78f9465da86c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
