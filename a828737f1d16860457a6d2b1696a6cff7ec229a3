@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "d1638182_f5899a4e",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-20T10:30:37Z",
+      "side": 1,
+      "message": "I thought we explicitly selected LoadPoisoning::kDoPoison for the load operations from InterpreterAssembler - do we need to have the flag set in the raw-machine-assembler too? Can\u0027t we just wire in the appropriate nodes in InterpreterAssembler based on FLAG_untrusted_code_mitigations, and then DCHECK that if any poison nodes were emitted then the poisoning flag is set on the CompilationInfo during codegen?",
+      "parentUuid": "edae3c53_f4e1b1f7",
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b6fdcb3_18655cf2",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
