@@ -52,6 +52,24 @@
       "revId": "b98603a8a239a0fef1f2a6f0ac78f9465da86c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fb9ba7_eaacd640",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-20T09:56:59Z",
+      "side": 1,
+      "message": "Let\u0027s also insert the underscore:\n\n  fprintf(fp, \"...v8_embedded_blob_%s_\", symbol_suffix)\n\nThe camel-cased suffix is fine.",
+      "parentUuid": "0c21d7a4_8d62705b",
+      "revId": "b98603a8a239a0fef1f2a6f0ac78f9465da86c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
