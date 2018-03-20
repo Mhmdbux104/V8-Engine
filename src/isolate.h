@@ -20,6 +20,7 @@
 #include "src/date.h"
 #include "src/debug/debug-interface.h"
 #include "src/execution.h"
+#include "src/external-reference-table.h"
 #include "src/futex-emulation.h"
 #include "src/globals.h"
 #include "src/handles.h"
@@ -422,7 +423,6 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(Relocatable*, relocatable_top, nullptr)                                   \
   V(DebugObjectCache*, string_stream_debug_object_cache, nullptr)             \
   V(Object*, string_stream_current_security_token, nullptr)                   \
-  V(ExternalReferenceTable*, external_reference_table, nullptr)               \
   V(const intptr_t*, api_external_references, nullptr)                        \
   V(AddressToIndexHashMap*, external_reference_map, nullptr)                  \
   V(HeapObjectToIndexHashMap*, root_index_map, nullptr)                       \
@@ -1261,7 +1261,9 @@ class Isolate {
     return builtins_constants_table_builder_;
   }
 
-  static int32_t offset_from_roots_to_external_reference_table();
+  // Returns the offset from heap_.roots_ to the external reference located at
+  // the given index within the external reference table.
+  static int32_t OffsetFromRootsToExternalReference(int index);
 
   const uint8_t* embedded_blob() const;
   uint32_t embedded_blob_size() const;
@@ -1385,6 +1387,8 @@ class Isolate {
   // verified in Isolate::Init() using runtime checks.
   void* embedder_data_[Internals::kNumIsolateDataSlots];
   Heap heap_;
+
+  ExternalReferenceTable external_reference_table_;
 
   // The per-process lock should be acquired before the ThreadDataTable is
   // modified.
@@ -1673,6 +1677,7 @@ class Isolate {
       nullptr;
 
   friend class ExecutionAccess;
+  friend class ExternalReferenceTable;  // For instance().
   friend class HandleScopeImplementer;
   friend class heap::HeapTester;
   friend class OptimizingCompileDispatcher;

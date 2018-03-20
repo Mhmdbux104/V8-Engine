@@ -213,6 +213,18 @@ void ExternalReference::set_redirector(
       reinterpret_cast<ExternalReferenceRedirectorPointer*>(redirector));
 }
 
+// static
+void* ExternalReference::Redirect(Isolate* isolate, Address address_arg,
+                                  Type type) {
+  ExternalReferenceRedirector* redirector =
+      reinterpret_cast<ExternalReferenceRedirector*>(
+          isolate->external_reference_redirector());
+  void* address = reinterpret_cast<void*>(address_arg);
+  void* answer =
+      (redirector == nullptr) ? address : (*redirector)(address, type);
+  return answer;
+}
+
 ExternalReference ExternalReference::stress_deopt_count(Isolate* isolate) {
   return ExternalReference(isolate->stress_deopt_count_address());
 }

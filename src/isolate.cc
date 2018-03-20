@@ -30,7 +30,6 @@
 #include "src/debug/debug.h"
 #include "src/deoptimizer.h"
 #include "src/elements.h"
-#include "src/external-reference-table.h"
 #include "src/frames-inl.h"
 #include "src/ic/stub-cache.h"
 #include "src/instruction-stream.h"
@@ -2668,9 +2667,6 @@ void Isolate::Deinit() {
   delete root_index_map_;
   root_index_map_ = nullptr;
 
-  delete external_reference_table_;
-  external_reference_table_ = nullptr;
-
   ClearSerializerData();
 }
 
@@ -2887,11 +2883,12 @@ void Isolate::PrepareEmbeddedBlobForSerialization() {
 }
 
 // static
-int32_t Isolate::offset_from_roots_to_external_reference_table() {
+int32_t Isolate::OffsetFromRootsToExternalReference(int index) {
   int32_t isolate_to_roots = OFFSET_OF(Isolate, heap_.roots_);
   int32_t isolate_to_external_reference_table =
       OFFSET_OF(Isolate, external_reference_table_);
-  return isolate_to_external_reference_table - isolate_to_roots;
+  return isolate_to_external_reference_table +
+         ExternalReferenceTable::OffsetOfEntry(index) - isolate_to_roots;
 }
 #endif  // V8_EMBEDDED_BUILTINS
 
@@ -2996,6 +2993,9 @@ bool Isolate::Init(StartupDeserializer* des) {
 #undef INTERFACE_DESCRIPTOR
 
   deoptimizer_data_ = new DeoptimizerData(heap());
+
+  // Now that the heap has been set up, fill the external reference table.
+  external_reference_table_.Init(this);
 
   const bool create_heap_objects = (des == nullptr);
   if (setup_delegate_ == nullptr) {
