@@ -446,11 +446,13 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeJSArrayBuffer() {
   int32_t byte_length = NumberToInt32(buffer->byte_length());
 
   // The embedder-allocated backing store only exists for the off-heap case.
+  void* original_backing_store = buffer->backing_store();
   if (backing_store != nullptr) {
     int32_t ref = SerializeBackingStore(backing_store, byte_length);
     buffer->set_backing_store(Smi::FromInt(ref));
   }
   SerializeObject();
+  buffer->set_backing_store(original_backing_store);
 }
 
 template <class AllocatorT>
