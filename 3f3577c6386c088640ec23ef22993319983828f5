@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fa680f8_d3c4e86a",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-20T11:38:48Z",
+      "side": 1,
+      "message": "As discussed offline: I\u0027d vote to go with {uint8_t} directly here. IMHO the {byte} typedef can be eventually/slowly deprecated. Just my two cents.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 48,
+        "endLine": 1632,
+        "endChar": 52
+      },
+      "revId": "3f3577c6386c088640ec23ef22993319983828f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
