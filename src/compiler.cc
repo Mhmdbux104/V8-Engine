@@ -193,10 +193,18 @@ void CompilationJob::RecordFunctionCompilation(
 
   Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
   Handle<Script> script = parse_info()->script();
-  Handle<AbstractCode> abstract_code =
-      compilation_info->has_bytecode_array()
-          ? Handle<AbstractCode>::cast(compilation_info->bytecode_array())
-          : Handle<AbstractCode>::cast(compilation_info->code());
+  Handle<AbstractCode> abstract_code;
+  if (compilation_info->has_bytecode_array()) {
+    abstract_code =
+        Handle<AbstractCode>::cast(compilation_info->bytecode_array());
+  } else if (compilation_info->has_asm_wasm_data()) {
+    // TODO(leszeks): There must be something better to record here.
+    abstract_code =
+        Handle<AbstractCode>::cast(BUILTIN_CODE(isolate, InstantiateAsmJs));
+  } else {
+    DCHECK(!compilation_info->code().is_null());
+    abstract_code = Handle<AbstractCode>::cast(compilation_info->code());
+  }
 
   if (abstract_code.is_identical_to(BUILTIN_CODE(isolate, CompileLazy))) {
     return;
