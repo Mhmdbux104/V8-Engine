@@ -223,7 +223,7 @@ static inline KeyedAccessStoreMode GetNonTransitioningStoreMode(
   if (store_mode >= STORE_AND_GROW_NO_TRANSITION_HANDLE_COW) {
     return STORE_AND_GROW_NO_TRANSITION_HANDLE_COW;
   }
-  return STANDARD_STORE;
+  return STORE_NO_TRANSITION_HANDLE_COW;
 }
 
 

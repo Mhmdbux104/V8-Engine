@@ -8217,7 +8217,8 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
       // to a property with a negative integer index.
       GotoIfNot(UintPtrLessThan(intptr_key, length), &done);
     } else {
-      DCHECK_EQ(STANDARD_STORE, store_mode);
+      DCHECK(store_mode == STANDARD_STORE ||
+             store_mode == STORE_NO_TRANSITION_HANDLE_COW);
       GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
     }
 
