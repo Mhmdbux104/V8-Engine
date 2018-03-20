@@ -26,6 +26,10 @@ class SnapshotWriter {
   void SetEmbeddedFile(const char* embedded_cpp_file) {
     embedded_cpp_path_ = embedded_cpp_file;
   }
+
+  void SetEmbeddedSuffix(const char* embedded_suffix) {
+    embedded_suffix_ = embedded_suffix;
+  }
 #endif
 
   void SetSnapshotFile(const char* snapshot_cpp_file) {
@@ -122,9 +126,18 @@ class SnapshotWriter {
 
     FILE* fp = GetFileDescriptorOrDie(embedded_cpp_path_);
 
+    // Add lowercase suffix to embedded blob symbol if needed.
+    char embedded_blob_symbol[50];
+    if (strcmp(embedded_suffix_, "") == 0) {
+      snprintf(embedded_blob_symbol, 50, "v8_embedded_blob_");
+    } else {
+      snprintf(embedded_blob_symbol, 50, "v8_embedded_blob_%c%s_",
+               tolower(embedded_suffix_[0]), embedded_suffix_ + 1);
+    }
+
     WriteEmbeddedFilePrefix(fp);
-    WriteEmbeddedFileData(fp, blob);
-    WriteEmbeddedFileSuffix(fp);
+    WriteEmbeddedFileData(fp, blob, embedded_blob_symbol);
+    WriteEmbeddedFileSuffix(fp, embedded_suffix_, embedded_blob_symbol);
 
     fclose(fp);
   }
@@ -138,19 +151,23 @@ class SnapshotWriter {
     fprintf(fp, "namespace {\n\n");
   }
 
-  static void WriteEmbeddedFileSuffix(FILE* fp) {
+  static void WriteEmbeddedFileSuffix(FILE* fp, const char* symbol_suffix,
+                                      const char* embedded_blob_symbol) {
     fprintf(fp, "}  // namespace\n\n");
-    fprintf(
-        fp,
-        "const uint8_t* DefaultEmbeddedBlob() { return v8_embedded_blob_; }\n");
     fprintf(fp,
-            "uint32_t DefaultEmbeddedBlobSize() { return "
-            "v8_embedded_blob_size_; }\n\n");
+            "const uint8_t* DefaultEmbeddedBlob%s() { return "
+            "%s; }\n",
+            symbol_suffix, embedded_blob_symbol);
+    fprintf(fp,
+            "uint32_t DefaultEmbeddedBlobSize%s() { return "
+            "v8_embedded_blob_size_; }\n\n",
+            symbol_suffix);
     fprintf(fp, "}  // namespace internal\n");
     fprintf(fp, "}  // namespace v8\n");
   }
 
-  static void WriteEmbeddedFileData(FILE* fp, const i::EmbeddedData* blob) {
+  static void WriteEmbeddedFileData(FILE* fp, const i::EmbeddedData* blob,
+                                    const char* embedded_blob_symbol) {
     // Note: On some platforms (observed on mac64), inserting labels into the
     // .byte stream causes the compiler to reorder symbols, invalidating stored
     // offsets.
@@ -160,9 +177,9 @@ class SnapshotWriter {
     // present in the binary.
     // For now, the straight-forward solution seems to be to just emit a pure
     // .byte stream.
-    fprintf(fp, "V8_EMBEDDED_TEXT_HEADER(v8_embedded_blob_)\n");
+    fprintf(fp, "V8_EMBEDDED_TEXT_HEADER(%s)\n", embedded_blob_symbol);
     WriteBinaryContentsAsByteDirective(fp, blob->data(), blob->size());
-    fprintf(fp, "extern \"C\" const uint8_t v8_embedded_blob_[];\n");
+    fprintf(fp, "extern \"C\" const uint8_t %s[];\n", embedded_blob_symbol);
     fprintf(fp, "static const uint32_t v8_embedded_blob_size_ = %d;\n\n",
             blob->size());
   }
@@ -211,6 +228,7 @@ class SnapshotWriter {
 
 #ifdef V8_EMBEDDED_BUILTINS
   const char* embedded_cpp_path_ = nullptr;
+  const char* embedded_suffix_ = "";
 #endif
   const char* snapshot_cpp_path_;
   const char* snapshot_blob_path_;
@@ -376,6 +394,8 @@ int main(int argc, char** argv) {
     if (i::FLAG_startup_blob) writer.SetStartupBlobFile(i::FLAG_startup_blob);
 #ifdef V8_EMBEDDED_BUILTINS
     if (i::FLAG_embedded_src) writer.SetEmbeddedFile(i::FLAG_embedded_src);
+    if (i::FLAG_embedded_suffix)
+      writer.SetEmbeddedSuffix(i::FLAG_embedded_suffix);
 #endif
 
     std::unique_ptr<char> embed_script(
