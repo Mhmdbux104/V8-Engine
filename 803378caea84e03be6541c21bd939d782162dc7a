@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0040008_d4d726cb",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-20T09:30:27Z",
+      "side": 1,
+      "message": "This is a bit subtle and it took me a few minutes to convince myself that it is correct. Mind spending a line or two (or providing a link) to others who stumble upon this later? (key insight: in the signed case, when we get here we already know the upper bits match, which means that when we compare the lower halves the sign bit does not carry signedness information, only magnitude, so an unsigned compare is needed). Or something to that effect.",
+      "revId": "803378caea84e03be6541c21bd939d782162dc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98b0cd9_9d72011e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-03-20T09:30:27Z",
+      "side": 1,
+      "message": "Can we make the result type explicit (no default value for template arg). It pays to be explicit in these cases.",
+      "revId": "803378caea84e03be6541c21bd939d782162dc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
