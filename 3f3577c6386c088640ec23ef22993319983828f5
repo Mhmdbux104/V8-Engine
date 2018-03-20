@@ -22,6 +22,30 @@
       "revId": "3f3577c6386c088640ec23ef22993319983828f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d7423f_a244f7bb",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-20T17:33:26Z",
+      "side": 1,
+      "message": "Totally agree. Switched to uint8_t for these functions. We can clean up other uses of byte in a separate CL.",
+      "parentUuid": "2fa680f8_d3c4e86a",
+      "range": {
+        "startLine": 1632,
+        "startChar": 48,
+        "endLine": 1632,
+        "endChar": 52
+      },
+      "revId": "3f3577c6386c088640ec23ef22993319983828f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
