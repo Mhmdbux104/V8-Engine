@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cedf672_7d738cdb",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-20T01:28:54Z",
+      "side": 1,
+      "message": "Ideally we should merge this method to queryObjects and introduce enum their, I am only worried that Runtime.queryObjects is not experimental and parameter their is called prototypeObjectId. Dmitry, WDYT?",
+      "revId": "a9ada8bfe59b2baef8262877376e9e3ab4b59d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
