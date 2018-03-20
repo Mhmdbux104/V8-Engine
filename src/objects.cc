@@ -19049,6 +19049,11 @@ void JSArrayBuffer::FreeBackingStore(Isolate* isolate, Allocation allocation) {
     wasm::WasmMemoryTracker* memory_tracker =
         isolate->wasm_engine()->memory_tracker();
     if (memory_tracker->IsWasmMemory(allocation.backing_store)) {
+      if (memory_tracker->IsEmptyBackingStore(allocation.backing_store)) {
+        // Do not free the empty backing store. WasmMemoryTracker will get
+        // around to that eventually.
+        return;
+      }
       memory_tracker->ReleaseAllocation(allocation.backing_store);
     }
     CHECK(FreePages(allocation.allocation_base, allocation.length));
