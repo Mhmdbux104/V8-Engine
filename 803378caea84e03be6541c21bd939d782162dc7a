@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72b1e1c8_180ab31a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-20T12:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0040008_d4d726cb",
+      "revId": "803378caea84e03be6541c21bd939d782162dc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c98b0cd9_9d72011e",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "803378caea84e03be6541c21bd939d782162dc7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45769ae_6414f417",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-20T12:10:09Z",
+      "side": 1,
+      "message": "Yes, sorry, did this before reading the comment on the previous CL.",
+      "parentUuid": "c98b0cd9_9d72011e",
+      "revId": "803378caea84e03be6541c21bd939d782162dc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
