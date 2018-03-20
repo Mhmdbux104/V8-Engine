@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5463f220_61b1c53e",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-20T15:05:12Z",
+      "side": 1,
+      "message": "As discussed offline: I think we can even remove this TODO, I think using the {IsnatantiateAsmJs} as the underlying implementation of an asm.js module makes sense. Multiple modules are independently represented by their {JSFunction} (and {SharedFunctionInfo}) but can share the code that instantiates them.",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "1ec2f631656f16d472b2d92a033462a0a9ffaab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
