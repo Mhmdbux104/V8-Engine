@@ -46,6 +46,30 @@
       "revId": "7b6e7044c4cd9f73d9ff2ec02f2c5a3f08ec877d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935084e8_c7bd29a7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-20T16:17:00Z",
+      "side": 1,
+      "message": "Sounds good. If I understand correctly, that means we\u0027d need another pass over all the array buffers at the end to restore their backing stores. Is that right, or is there a simpler way to do that?",
+      "parentUuid": "175dc9c3_a72f00ad",
+      "range": {
+        "startLine": 453,
+        "startChar": 12,
+        "endLine": 453,
+        "endChar": 29
+      },
+      "revId": "7b6e7044c4cd9f73d9ff2ec02f2c5a3f08ec877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
