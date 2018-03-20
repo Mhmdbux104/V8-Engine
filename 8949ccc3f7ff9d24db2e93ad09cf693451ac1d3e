@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08dc75aa_7ad323e7",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-20T11:38:12Z",
+      "side": 1,
+      "message": "Unfortunately it\u0027s also used by AllocateFunctionWithMapAndContext, which I believe is a reasonably hot path. As discussed offline, it may be better to rather try to eliminate the copies in builtins-*.cc rather than the one in CSA.",
+      "parentUuid": "15462811_d341bbe2",
+      "range": {
+        "startLine": 206,
+        "startChar": 21,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97167ebe_00bd29fc",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 13
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1e5394d5_03323946",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 10782,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-20T11:38:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t apply here, since the builtin_id is dynamic.",
+      "parentUuid": "97167ebe_00bd29fc",
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d8c03fa_8693255d",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 13
@@ -56,6 +98,24 @@
       "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4ef78e_d713b2f4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-20T11:38:12Z",
+      "side": 1,
+      "message": "Good point, but I think that in this case we actually benefit, since the builtin doesn\u0027t have to be deserialized to be reduced. I\u0027ll confirm with Jaro.",
+      "parentUuid": "1d8c03fa_8693255d",
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e2f54800_4c1c210e",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-20T11:38:12Z",
+      "side": 1,
+      "message": "Done -- also removed IsUndefined.",
+      "parentUuid": "34328fd9_6f5816a3",
+      "range": {
+        "startLine": 852,
+        "startChar": 49,
+        "endLine": 852,
+        "endChar": 74
+      },
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a945391a_69bd2612",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 13
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "d48416eb_8a666f03",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-20T11:38:12Z",
+      "side": 1,
+      "message": "I\u0027ve added the big comment to the function body, and expanded this comment a bit.",
+      "parentUuid": "a945391a_69bd2612",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8d158b6_68eb6ef8",
         "filename": "src/runtime/runtime-compiler.cc",
         "patchSetId": 13
@@ -125,6 +233,30 @@
       "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669dfc9b_bd940b95",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-20T11:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d158b6_68eb6ef8",
+      "range": {
+        "startLine": 133,
+        "startChar": 18,
+        "endLine": 133,
+        "endChar": 55
+      },
+      "revId": "8949ccc3f7ff9d24db2e93ad09cf693451ac1d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
