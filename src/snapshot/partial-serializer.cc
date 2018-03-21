@@ -53,10 +53,7 @@ void PartialSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
                                         WhereToPoint where_to_point, int skip) {
   DCHECK(!ObjectIsBytecodeHandler(obj));  // Only referenced in dispatch table.
 
-  BuiltinReferenceSerializationMode mode =
-      startup_serializer_->clear_function_code() ? kCanonicalizeCompileLazy
-                                                 : kDefault;
-  if (SerializeBuiltinReference(obj, how_to_code, where_to_point, skip, mode)) {
+  if (SerializeBuiltinReference(obj, how_to_code, where_to_point, skip)) {
     return;
   }
   if (SerializeHotObject(obj, how_to_code, where_to_point, skip)) return;
@@ -101,6 +98,13 @@ void PartialSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
     if (jsobj->GetEmbedderFieldCount() > 0) {
       DCHECK_NOT_NULL(serialize_embedder_fields_.callback);
       embedder_field_holders_.push_back(jsobj);
+    }
+  }
+
+  if (obj->IsJSFunction()) {
+    JSFunction* closure = JSFunction::cast(obj);
+    if (startup_serializer_->clear_function_code()) {
+      closure->set_code(closure->shared()->GetCode());
     }
   }
 
