@@ -56,6 +56,9 @@ CONFIGS = dict(
     '--no-lazy-inner-functions',
     '--suppress-asm-messages',
   ],
+  liftoff=[
+    '--liftoff',
+  ],
   slow_path=[
     '--force-slow-path',
     '--suppress-asm-messages',
