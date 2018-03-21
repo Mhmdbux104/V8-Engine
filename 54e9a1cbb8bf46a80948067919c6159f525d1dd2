@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2daa9d98_2bd01997",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T12:49:34Z",
+      "side": 1,
+      "message": "Wondering: Is it \"Comparer\" or \"Comparator\"?",
+      "revId": "54e9a1cbb8bf46a80948067919c6159f525d1dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5bbe2a_db1f8b8d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T12:49:34Z",
+      "side": 1,
+      "message": "Nit: This operator should be const.",
+      "revId": "54e9a1cbb8bf46a80948067919c6159f525d1dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f5ae5b_bb58f62e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T12:49:34Z",
+      "side": 1,
+      "message": "You could even inline this in the call below: \"WasmCodeUniquePtrComparer{}\"",
+      "revId": "54e9a1cbb8bf46a80948067919c6159f525d1dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
