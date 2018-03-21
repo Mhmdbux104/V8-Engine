@@ -22,6 +22,30 @@
       "revId": "4727d2381d8acb690347c862d784c085c68b6a4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef37a1c_0fe8f6b5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T19:25:43Z",
+      "side": 0,
+      "message": "Put it on my TODO list. CloneLazyBuiltinInto touches private fields like code_table_ and updates the index_ of the WasmCode. Will have to check whether this can be inlined in the caller.",
+      "parentUuid": "cfa12645_848e8480",
+      "range": {
+        "startLine": 938,
+        "startChar": 19,
+        "endLine": 938,
+        "endChar": 39
+      },
+      "revId": "4727d2381d8acb690347c862d784c085c68b6a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
