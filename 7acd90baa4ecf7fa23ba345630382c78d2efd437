@@ -81,6 +81,30 @@
       "revId": "7acd90baa4ecf7fa23ba345630382c78d2efd437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f8daa0_c0a7eb97",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-21T12:42:23Z",
+      "side": 1,
+      "message": "Sounds better to me - I\u0027ll either add it to a following CL or a new one.",
+      "parentUuid": "4d80cd9a_d64343e5",
+      "range": {
+        "startLine": 1054,
+        "startChar": 4,
+        "endLine": 1055,
+        "endChar": 14
+      },
+      "revId": "7acd90baa4ecf7fa23ba345630382c78d2efd437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
