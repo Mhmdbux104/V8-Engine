@@ -66,7 +66,7 @@ const bool kModuleCanAllocateMoreMemory = true;
 void PatchTrampolineAndStubCalls(
     const WasmCode* original_code, const WasmCode* new_code,
     const std::unordered_map<Address, Address, AddressHasher>& reverse_lookup,
-    FlushICache flush_icache) {
+    bool flush_icache) {
   RelocIterator orig_it(
       original_code->instructions(), original_code->reloc_info(),
       original_code->constant_pool(), RelocInfo::kCodeTargetMask);
@@ -342,7 +342,7 @@ WasmCode* NativeModule::AddOwnedCode(
     uint32_t stack_slots, size_t safepoint_table_offset,
     size_t handler_table_offset,
     std::shared_ptr<ProtectedInstructions> protected_instructions,
-    WasmCode::Tier tier, FlushICache flush_icache) {
+    WasmCode::Tier tier, bool flush_icache) {
   // both allocation and insertion in owned_code_ happen in the same critical
   // section, thus ensuring owned_code_'s elements are rarely if ever moved.
   base::LockGuard<base::Mutex> lock(&allocation_mutex_);
@@ -434,7 +434,7 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code,
                    code->handler_table_offset(),  // handler_table_offset
                    protected_instructions,        // protected_instructions
                    WasmCode::kOther,              // kind
-                   kNoFlushICache);               // flush_icache
+                   false);                        // flush_icache
   intptr_t delta = ret->instructions().start() - code->instruction_start();
   int mask = RelocInfo::kApplyMask | RelocInfo::kCodeTargetMask |
              RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT);
@@ -480,7 +480,7 @@ WasmCode* NativeModule::AddCode(
       std::move(reloc_info), static_cast<size_t>(desc.reloc_size), Just(index),
       WasmCode::kFunction, desc.instr_size - desc.constant_pool_size,
       frame_slots, safepoint_table_offset, handler_table_offset,
-      std::move(protected_instructions), tier, kNoFlushICache);
+      std::move(protected_instructions), tier, false);
 
   code_table_[index] = ret;
   // TODO(mtrofin): this is a copy and paste from Code::CopyFrom.
@@ -542,7 +542,7 @@ Address NativeModule::CreateTrampolineTo(Handle<Code> code) {
                                      0,   // handler_table_offset
                                      {},  // protected_instructions
                                      WasmCode::kOther,  // tier
-                                     kFlushICache);     // flush_icache
+                                     true);             // flush_icache
   Address ret = wasm_code->instructions().start();
   trampolines_.emplace(std::make_pair(dest, ret));
   return ret;
@@ -667,7 +667,7 @@ WasmCode* NativeModule::Lookup(Address pc) {
 
 WasmCode* NativeModule::CloneLazyBuiltinInto(const WasmCode* code,
                                              uint32_t index,
-                                             FlushICache flush_icache) {
+                                             bool flush_icache) {
   DCHECK_EQ(wasm::WasmCode::kLazyStub, code->kind());
   WasmCode* ret = CloneCode(code, flush_icache);
   code_table_[index] = ret;
@@ -676,7 +676,7 @@ WasmCode* NativeModule::CloneLazyBuiltinInto(const WasmCode* code,
 }
 
 void NativeModule::CloneTrampolinesAndStubs(const NativeModule* other,
-                                            FlushICache flush_icache) {
+                                            bool flush_icache) {
   for (auto& pair : other->trampolines_) {
     Address key = pair.first;
     Address local =
@@ -692,7 +692,7 @@ void NativeModule::CloneTrampolinesAndStubs(const NativeModule* other,
 }
 
 WasmCode* NativeModule::CloneCode(const WasmCode* original_code,
-                                  FlushICache flush_icache) {
+                                  bool flush_icache) {
   std::unique_ptr<byte[]> reloc_info;
   if (original_code->reloc_info().size() > 0) {
     reloc_info.reset(new byte[original_code->reloc_info().size()]);
@@ -705,8 +705,7 @@ WasmCode* NativeModule::CloneCode(const WasmCode* original_code,
       original_code->kind(), original_code->constant_pool_offset_,
       original_code->stack_slots(), original_code->safepoint_table_offset_,
       original_code->handler_table_offset_,
-      original_code->protected_instructions_, original_code->tier(),
-      kNoFlushICache);
+      original_code->protected_instructions_, original_code->tier(), false);
   if (!ret->IsAnonymous()) {
     code_table_[ret->index()] = ret;
   }
@@ -904,7 +903,7 @@ std::unique_ptr<NativeModule> NativeModule::Clone() {
 
   // Clone trampolines and stubs. They are later patched, so no icache flush
   // needed yet.
-  ret->CloneTrampolinesAndStubs(this, kNoFlushICache);
+  ret->CloneTrampolinesAndStubs(this, false);
 
   std::unordered_map<Address, Address, AddressHasher> reverse_lookup;
   for (auto& pair : trampolines_) {
@@ -926,8 +925,7 @@ std::unique_ptr<NativeModule> NativeModule::Clone() {
   for (auto& pair : ret->stubs_) {
     WasmCode* new_stub = pair.second;
     WasmCode* old_stub = stubs_.find(pair.first)->second;
-    PatchTrampolineAndStubCalls(old_stub, new_stub, reverse_lookup,
-                                kFlushICache);
+    PatchTrampolineAndStubCalls(old_stub, new_stub, reverse_lookup, true);
   }
 
   WasmCode* anonymous_lazy_builtin = nullptr;
@@ -941,23 +939,23 @@ std::unique_ptr<NativeModule> NativeModule::Clone() {
         // are just cloned directly via {CloneLazyBuiltinInto} below.
         if (!original_code->IsAnonymous()) {
           WasmCode* new_code =
-              ret->CloneLazyBuiltinInto(original_code, i, kNoFlushICache);
+              ret->CloneLazyBuiltinInto(original_code, i, false);
           PatchTrampolineAndStubCalls(original_code, new_code, reverse_lookup,
-                                      kFlushICache);
+                                      true);
           break;
         }
         if (anonymous_lazy_builtin == nullptr) {
-          WasmCode* new_code = ret->CloneCode(original_code, kNoFlushICache);
+          WasmCode* new_code = ret->CloneCode(original_code, false);
           PatchTrampolineAndStubCalls(original_code, new_code, reverse_lookup,
-                                      kFlushICache);
+                                      true);
           anonymous_lazy_builtin = new_code;
         }
         ret->code_table_[i] = anonymous_lazy_builtin;
       } break;
       case WasmCode::kFunction: {
-        WasmCode* new_code = ret->CloneCode(original_code, kNoFlushICache);
+        WasmCode* new_code = ret->CloneCode(original_code, false);
         PatchTrampolineAndStubCalls(original_code, new_code, reverse_lookup,
-                                    kFlushICache);
+                                    true);
       } break;
       default:
         UNREACHABLE();

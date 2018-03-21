@@ -85,8 +85,6 @@ class V8_EXPORT_PRIVATE DisjointAllocationPool final {
 using ProtectedInstructions =
     std::vector<trap_handler::ProtectedInstructionData>;
 
-enum FlushICache : bool { kFlushICache = true, kNoFlushICache = false };
-
 class V8_EXPORT_PRIVATE WasmCode final {
  public:
   enum Kind {
@@ -235,8 +233,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // builtin. The logic for seeking though frames would change, though.
   // TODO(mtrofin): perhaps we can do exactly that - either before or after
   // this change.
-  WasmCode* CloneLazyBuiltinInto(const WasmCode* code, uint32_t index,
-                                 FlushICache);
+  WasmCode* CloneLazyBuiltinInto(const WasmCode* code, uint32_t index, bool);
 
   bool SetExecutable(bool executable);
 
@@ -282,9 +279,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
                          uint32_t stack_slots, size_t safepoint_table_offset,
                          size_t handler_table_offset,
                          std::shared_ptr<ProtectedInstructions>, WasmCode::Tier,
-                         FlushICache);
-  WasmCode* CloneCode(const WasmCode*, FlushICache);
-  void CloneTrampolinesAndStubs(const NativeModule* other, FlushICache);
+                         bool);
+  WasmCode* CloneCode(const WasmCode*, bool);
+  void CloneTrampolinesAndStubs(const NativeModule* other, bool);
   WasmCode* Lookup(Address);
   Address GetLocalAddressFor(Handle<Code>);
   Address CreateTrampolineTo(Handle<Code>);
