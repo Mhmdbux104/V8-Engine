@@ -46,6 +46,30 @@
       "revId": "91a2d6826225a8216a56fa87a1c3c9f6044a3591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df2f4aa5_fe77f8d0",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-21T19:06:41Z",
+      "side": 1,
+      "message": "Yes. What we call \u0027map\u0027 in V8 are objects that describe the object layout. The instance type is part of the map. E.g. all contexts share the same map, which is FIXED_ARRAY_TYPE. The instance type is important for the GC, among others. You can however do a map comparison to figure out what context type it really is, e.g. in [1].\n\n[0] https://cs.chromium.org/chromium/src/v8/src/heap/setup-heap-internal.cc?l\u003d335\u0026rcl\u003db2c284af96714cb677f37ca0ccb435497b598ca0\n[1] https://cs.chromium.org/chromium/src/v8/src/contexts-inl.h?l\u003d87\u0026rcl\u003db2c284af96714cb677f37ca0ccb435497b598ca0",
+      "parentUuid": "3a9348d3_80befb63",
+      "range": {
+        "startLine": 4609,
+        "startChar": 19,
+        "endLine": 4609,
+        "endChar": 31
+      },
+      "revId": "91a2d6826225a8216a56fa87a1c3c9f6044a3591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
