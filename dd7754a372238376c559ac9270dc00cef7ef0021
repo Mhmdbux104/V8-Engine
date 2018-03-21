@@ -46,6 +46,23 @@
       "revId": "dd7754a372238376c559ac9270dc00cef7ef0021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f0aa5d_cb2e577f",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-21T09:08:17Z",
+      "side": 1,
+      "message": "I just landed https://crrev.com/c/970824 which adds another relevant spot, could you please also update:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/970824/5/src/snapshot/deserializer.cc#537",
+      "revId": "dd7754a372238376c559ac9270dc00cef7ef0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
