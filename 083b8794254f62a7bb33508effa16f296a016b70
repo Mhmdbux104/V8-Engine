@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c13cbaa8_89286b6f",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-21T09:16:13Z",
+      "side": 1,
+      "message": "Should you include isolate.h here? We are using the internals in this file",
+      "revId": "083b8794254f62a7bb33508effa16f296a016b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
