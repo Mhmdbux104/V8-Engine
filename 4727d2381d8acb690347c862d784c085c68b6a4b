@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfa12645_848e8480",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-21T13:43:13Z",
+      "side": 0,
+      "message": "suggestion: I know this is not part of your change, but we could also adapt the second call-site in {EnsureExportedLazyDeoptData} and completely get rid of the {EnsureExportedLazyDeoptData}. Happy to do that in a follow-up CL. WDYT?",
+      "range": {
+        "startLine": 938,
+        "startChar": 19,
+        "endLine": 938,
+        "endChar": 39
+      },
+      "revId": "4727d2381d8acb690347c862d784c085c68b6a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

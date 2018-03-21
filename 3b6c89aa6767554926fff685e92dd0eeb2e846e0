@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ddeb3c_29434cf7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-21T13:43:13Z",
+      "side": 1,
+      "message": "nit: Please use {RelocInfo::ModeMask} for this shift.",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "3b6c89aa6767554926fff685e92dd0eeb2e846e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30785516_fdd1398c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-21T13:43:13Z",
+      "side": 1,
+      "message": "nit: Should we use {RelocInfo::IsCodeTarget} here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "3b6c89aa6767554926fff685e92dd0eeb2e846e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4815c8a9_39f3fca9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-21T13:43:13Z",
+      "side": 1,
+      "message": "nit: In this \"else\" case the {relocate} flag should always be true, can we just unconditionally apply in the \"else\" case and drop the {relocate} flag completely? We do something similar in other places in this file already.",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "3b6c89aa6767554926fff685e92dd0eeb2e846e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58cd7763_26a6e1ca",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-21T13:43:13Z",
+      "side": 1,
+      "message": "nit: The {isolate} parameter actually seems to be unused in the {RelocateCode} method. Can we drop it? Eventually the {NativeModule} should become independent of an Isolate.",
+      "range": {
+        "startLine": 688,
+        "startChar": 15,
+        "endLine": 688,
+        "endChar": 74
+      },
+      "revId": "3b6c89aa6767554926fff685e92dd0eeb2e846e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
