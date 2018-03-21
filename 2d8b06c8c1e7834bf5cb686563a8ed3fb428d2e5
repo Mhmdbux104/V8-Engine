@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5171fc8_ba05bfe4",
+        "filename": "src/objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 19052,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-21T18:32:18Z",
+      "side": 1,
+      "message": "The WasmMemoryTracker is owned by the WasmEngine, which is in turn owned by the Isolate: https://cs.chromium.org/chromium/src/v8/src/isolate.h?q\u003dwasm_engine_\u0026sq\u003dpackage:chromium\u0026l\u003d1667\n\nPart of the destructor for WAsmMemoryTracker is to free the empty guard region.\n\nI changed the comment to say that this buffer is freed when the isolate shuts down.",
+      "parentUuid": "48525fd9_38655132",
+      "range": {
+        "startLine": 19052,
+        "startChar": 26,
+        "endLine": 19052,
+        "endChar": 36
+      },
+      "revId": "2d8b06c8c1e7834bf5cb686563a8ed3fb428d2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "147a317e_6c905d8c",
         "filename": "src/objects/js-array-inl.h",
         "patchSetId": 23
@@ -45,6 +69,30 @@
       "revId": "2d8b06c8c1e7834bf5cb686563a8ed3fb428d2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045a45e3_ffa500dc",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2018-03-21T18:32:18Z",
+      "side": 1,
+      "message": "Good idea. I think it reads better with is_wasm_memory first.\n\nDone.",
+      "parentUuid": "147a317e_6c905d8c",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "2d8b06c8c1e7834bf5cb686563a8ed3fb428d2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
