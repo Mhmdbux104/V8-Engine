@@ -4,6 +4,22 @@
 
 import("../../gni/v8.gni")
 
+group("v8_mkgrokdump") {
+  testonly = true
+
+  data_deps = [
+    # TODO: Add base.
+    "../../tools:v8_testrunner",
+    ":mkgrokdump",
+  ]
+
+  data = [
+    "mkgrokdump.status",
+    "testcfg.py",
+    "../../tools/v8heapconst.py",
+  ]
+}
+
 v8_executable("mkgrokdump") {
   testonly = true
 

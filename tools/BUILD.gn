@@ -7,12 +7,44 @@ import("../gni/isolate.gni")
 group("gn_all") {
   testonly = true
 
+  deps = [
+    "gcmole:v8_run_gcmole",
+  ]
+
   if (v8_test_isolation_mode != "noop") {
-    deps = [
+    deps += [
       ":check-static-initializers_run",
       ":jsfunfuzz_run",
       ":run-gcmole_run",
       ":run-num-fuzzer_run",
+    ]
+  }
+}
+
+group("v8_check_static_initializers") {
+  data_deps = [
+    "..:d8",
+  ]
+
+  data = [
+    "check-static-initializers.sh",
+  ]
+}
+
+group("v8_testrunner") {
+  data_deps = [
+    "..:v8_dump_build_config",
+  ]
+
+  data = [
+    "run-tests.py",
+    "testrunner/",
+  ]
+
+  if (v8_code_coverage && sanitizer_coverage_flags == "bb,trace-pc-guard") {
+    data += [
+      "sanitizers/sancov_merger.py",
+      "../third_party/llvm/projects/compiler-rt/lib/sanitizer_common/scripts/sancov.py",
     ]
   }
 }
