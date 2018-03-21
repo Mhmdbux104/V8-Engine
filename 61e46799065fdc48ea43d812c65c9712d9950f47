@@ -34,6 +34,24 @@
       "revId": "61e46799065fdc48ea43d812c65c9712d9950f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd580652_5426d445",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-21T12:37:59Z",
+      "side": 1,
+      "message": "The proposed renaming SGTM. I didn\u0027t look at the rest of the bug or how it relates to this CL.",
+      "parentUuid": "8775b9dd_41592fa1",
+      "revId": "61e46799065fdc48ea43d812c65c9712d9950f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
