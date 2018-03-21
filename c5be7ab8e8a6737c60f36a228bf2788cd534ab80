@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bca56483_9bcfaea7",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-21T09:05:53Z",
+      "side": 1,
+      "message": "This may need to be updated.",
+      "revId": "c5be7ab8e8a6737c60f36a228bf2788cd534ab80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
