@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48525fd9_38655132",
+        "filename": "src/objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 19052,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-21T12:58:27Z",
+      "side": 1,
+      "message": "What\u0027s the sequence of events happening? I have a hard time following how it eventually gets freed.",
+      "range": {
+        "startLine": 19052,
+        "startChar": 26,
+        "endLine": 19052,
+        "endChar": 36
+      },
+      "revId": "2d8b06c8c1e7834bf5cb686563a8ed3fb428d2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147a317e_6c905d8c",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-21T12:58:27Z",
+      "side": 1,
+      "message": "Would invert the parameters to DCHECK to avoid querying the memory tracker for each is_wasm_memory() check on non-wasm buffers.",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "2d8b06c8c1e7834bf5cb686563a8ed3fb428d2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
