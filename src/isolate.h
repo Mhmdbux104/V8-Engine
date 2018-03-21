@@ -1641,6 +1641,8 @@ class Isolate {
   // which is stored on the root list prior to serialization.
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
 
+  void SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size);
+
   const uint8_t* embedded_blob_ = nullptr;
   uint32_t embedded_blob_size_ = 0;
 #endif
