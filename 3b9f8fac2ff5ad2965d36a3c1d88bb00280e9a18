@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c301629_d42049db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-03-21T17:57:01Z",
+      "side": 1,
+      "message": "nit: allocated",
+      "revId": "3b9f8fac2ff5ad2965d36a3c1d88bb00280e9a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5e0a3d_8b87926b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-03-21T17:57:01Z",
+      "side": 1,
+      "message": "Maybe explain in the CL description where the magic number (256 bytes) came from, and why we\u0027re doing this (what perf gain we expect)?",
+      "revId": "3b9f8fac2ff5ad2965d36a3c1d88bb00280e9a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa05560d_d66378ff",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17210,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-03-21T17:57:01Z",
+      "side": 1,
+      "message": "nit: static const int\n\n(no need for a per-instance copy of this)\n\nAlso, you could just use arraysize(one_byte_buffer_) and arraysize(two_byte_buffer_), and then you don\u0027t need these constants.",
+      "revId": "3b9f8fac2ff5ad2965d36a3c1d88bb00280e9a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
