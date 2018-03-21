@@ -13,17 +13,23 @@ namespace internal {
 
 void TransitionsAccessor::Initialize() {
   raw_transitions_ = map_->raw_transitions();
+  HeapObject* heap_object;
   if (raw_transitions_->IsSmi()) {
     encoding_ = kUninitialized;
-  } else if (HeapObject::cast(raw_transitions_)->IsWeakCell()) {
-    encoding_ = kWeakCell;
-  } else if (HeapObject::cast(raw_transitions_)->IsStoreHandler()) {
-    encoding_ = kHandler;
-  } else if (HeapObject::cast(raw_transitions_)->IsTransitionArray()) {
-    encoding_ = kFullTransitionArray;
+  } else if (raw_transitions_->IsWeakHeapObject() ||
+             raw_transitions_->IsClearedWeakHeapObject()) {
+    encoding_ = kWeakRef;
+  } else if (raw_transitions_->ToStrongHeapObject(&heap_object)) {
+    if (heap_object->IsStoreHandler()) {
+      encoding_ = kHandler;
+    } else if (heap_object->IsTransitionArray()) {
+      encoding_ = kFullTransitionArray;
+    } else {
+      DCHECK(heap_object->IsPrototypeInfo());
+      encoding_ = kPrototypeInfo;
+    }
   } else {
-    DCHECK(HeapObject::cast(raw_transitions_)->IsPrototypeInfo());
-    encoding_ = kPrototypeInfo;
+    UNREACHABLE();
   }
   target_cell_ = nullptr;
 #if DEBUG
@@ -33,8 +39,8 @@ void TransitionsAccessor::Initialize() {
 
 Map* TransitionsAccessor::GetSimpleTransition() {
   switch (encoding()) {
-    case kWeakCell:
-      return Map::cast(GetTargetCell<kWeakCell>()->value());
+    case kWeakRef:
+      return Map::cast(raw_transitions_->ToWeakHeapObject());
     case kHandler:
       return Map::cast(GetTargetCell<kHandler>()->value());
     default:
@@ -42,20 +48,20 @@ Map* TransitionsAccessor::GetSimpleTransition() {
   }
 }
 
-bool TransitionsAccessor::HasSimpleTransitionTo(WeakCell* cell) {
-  DCHECK(cell->value()->IsMap());
+bool TransitionsAccessor::HasSimpleTransitionTo(Map* map) {
   switch (encoding()) {
-    case kWeakCell:
-      return raw_transitions_ == cell;
+    case kWeakRef:
+      return raw_transitions_->ToWeakHeapObject() == map;
     case kHandler:
-      return StoreHandler::GetTransitionCell(raw_transitions_) == cell;
+      return StoreHandler::GetTransitionCell(
+                 raw_transitions_->ToStrongHeapObject())
+                 ->value() == map;
     case kPrototypeInfo:
     case kUninitialized:
     case kFullTransitionArray:
       return false;
   }
   UNREACHABLE();
-  return false;  // Make GCC happy.
 }
 
 void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
@@ -69,6 +75,7 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
   // If the map doesn't have any transitions at all yet, install the new one.
   if (encoding() == kUninitialized) {
     if (flag == SIMPLE_PROPERTY_TRANSITION) {
+      // FIXME: maybe this needs to change
       ReplaceTransitions(*weak_cell_with_target);
       return;
     }
@@ -90,6 +97,7 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
     if (flag == SIMPLE_PROPERTY_TRANSITION && key->Equals(*name) &&
         old_details.kind() == new_details.kind() &&
         old_details.attributes() == new_details.attributes()) {
+      // This should change!!!!
       ReplaceTransitions(*weak_cell_with_target);
       return;
     }
@@ -99,8 +107,9 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
     Reload();
     simple_transition = GetSimpleTransition();
     if (simple_transition != nullptr) {
-      result->Set(0, GetSimpleTransitionKey(simple_transition),
-                  raw_transitions_);
+      Handle<Map> map(Map::cast(raw_transitions_->ToWeakHeapObject()));
+      Handle<WeakCell> weak_cell = Map::WeakCellForMap(map);
+      result->Set(0, GetSimpleTransitionKey(simple_transition), *weak_cell);
     } else {
       result->SetNumberOfTransitions(0);
     }
@@ -212,7 +221,7 @@ void TransitionsAccessor::UpdateHandler(Name* name, Object* handler) {
     case kUninitialized:
       UNREACHABLE();
       return;
-    case kWeakCell:
+    case kWeakRef:
     case kHandler:
       DCHECK_EQ(GetSimpleTransition(), GetTargetFromRaw(handler));
       ReplaceTransitions(handler);
@@ -234,15 +243,17 @@ Object* TransitionsAccessor::SearchHandler(Name* name,
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
-    case kWeakCell:
+    case kWeakRef:
       return nullptr;
     case kHandler: {
       Object* raw_handler = StoreHandler::ValidHandlerOrNull(
-          raw_transitions_, name, out_transition);
+          raw_transitions_->ToStrongHeapObject(), name, out_transition);
       if (raw_handler == nullptr) return raw_handler;
       // Check transition key.
       WeakCell* target_cell = StoreHandler::GetTransitionCell(raw_handler);
-      if (!IsMatchingMap(target_cell, name, kData, NONE)) return nullptr;
+      if (!IsMatchingMap(Map::cast(target_cell->value()), name, kData, NONE)) {
+        return nullptr;
+      }
       return raw_handler;
     }
 
@@ -264,26 +275,29 @@ Object* TransitionsAccessor::SearchHandler(Name* name,
 Map* TransitionsAccessor::SearchTransition(Name* name, PropertyKind kind,
                                            PropertyAttributes attributes) {
   DCHECK(name->IsUniqueName());
-  WeakCell* cell = nullptr;
+  Map* map = nullptr;
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
       return nullptr;
-    case kWeakCell:
-      cell = GetTargetCell<kWeakCell>();
+    case kWeakRef:
+      map = Map::cast(raw_transitions_->ToWeakHeapObject());
+      // DO we need to IsMatchingMap in this branch?
       break;
-    case kHandler:
-      cell = GetTargetCell<kHandler>();
+    case kHandler: {
+      WeakCell* cell = GetTargetCell<kHandler>();
+      DCHECK(!cell->cleared());
+      map = Map::cast(cell->value());
       break;
+    }
     case kFullTransitionArray: {
       int transition = transitions()->Search(kind, name, attributes);
       if (transition == kNotFound) return nullptr;
       return transitions()->GetTarget(transition);
     }
   }
-  DCHECK(!cell->cleared());
-  if (!IsMatchingMap(cell, name, kind, attributes)) return nullptr;
-  return Map::cast(cell->value());
+  if (!IsMatchingMap(map, name, kind, attributes)) return nullptr;
+  return map;
 }
 
 Map* TransitionsAccessor::SearchSpecial(Symbol* name) {
@@ -321,21 +335,22 @@ MaybeHandle<Map> TransitionsAccessor::FindTransitionToDataProperty(
 
 Handle<String> TransitionsAccessor::ExpectedTransitionKey() {
   DisallowHeapAllocation no_gc;
-  WeakCell* cell = nullptr;
+  Map* target = nullptr;
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
     case kFullTransitionArray:
       return Handle<String>::null();
-    case kWeakCell:
-      cell = GetTargetCell<kWeakCell>();
+    case kWeakRef:
+      target = Map::cast(raw_transitions_->ToWeakHeapObject());
       break;
-    case kHandler:
-      cell = GetTargetCell<kHandler>();
+    case kHandler: {
+      WeakCell* cell = GetTargetCell<kHandler>();
+      DCHECK(!cell->cleared());
+      target = Map::cast(cell->value());
       break;
+    }
   }
-  DCHECK(!cell->cleared());
-  Map* target = Map::cast(cell->value());
   PropertyDetails details = GetSimpleTargetDetails(target);
   if (details.location() != kField) return Handle<String>::null();
   DCHECK_EQ(kData, details.kind());
@@ -359,10 +374,9 @@ bool TransitionsAccessor::CanHaveMoreTransitions() {
 }
 
 // static
-bool TransitionsAccessor::IsMatchingMap(WeakCell* target_cell, Name* name,
+bool TransitionsAccessor::IsMatchingMap(Map* target, Name* name,
                                         PropertyKind kind,
                                         PropertyAttributes attributes) {
-  Map* target = Map::cast(target_cell->value());
   int descriptor = target->LastAdded();
   DescriptorArray* descriptors = target->instance_descriptors();
   Name* key = descriptors->GetKey(descriptor);
@@ -489,7 +503,7 @@ int TransitionsAccessor::NumberOfTransitions() {
     case kPrototypeInfo:
     case kUninitialized:
       return 0;
-    case kWeakCell:
+    case kWeakRef:
     case kHandler:
       return 1;
     case kFullTransitionArray:
@@ -516,6 +530,7 @@ void TransitionArray::Zap() {
   SetNumberOfTransitions(0);
 }
 
+// FIXME: maybe this needs to change?
 void TransitionsAccessor::ReplaceTransitions(Object* new_transitions) {
   if (encoding() == kFullTransitionArray) {
     TransitionArray* old_transitions = transitions();
@@ -529,7 +544,7 @@ void TransitionsAccessor::ReplaceTransitions(Object* new_transitions) {
     // not zapping turns from a waste of memory into a source of crashes.
     old_transitions->Zap();
   }
-  map_->set_raw_transitions(new_transitions);
+  map_->set_raw_transitions(MaybeObject::FromObject(new_transitions));
   MarkNeedsReload();
 }
 
@@ -570,8 +585,8 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
     case kPrototypeInfo:
     case kUninitialized:
       break;
-    case kWeakCell:
-      simple_target = Map::cast(GetTargetCell<kWeakCell>()->value());
+    case kWeakRef:
+      simple_target = Map::cast(raw_transitions_->ToWeakHeapObject());
       break;
     case kHandler:
       simple_target = Map::cast(GetTargetCell<kHandler>()->value());
