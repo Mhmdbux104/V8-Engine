@@ -4,6 +4,32 @@
 
 import("../../gni/v8.gni")
 
+group("v8_inspector") {
+  testonly = true
+
+  data_deps = [
+    # TODO: Add base.
+    "../../tools:v8_testrunner",
+    ":inspector-test",
+  ]
+
+  data = [
+    "console/",
+    "cpu-profiler/",
+    "debugger/",
+    "heap-profiler/",
+    "inspector.status",
+    "json-parse-expected.txt",
+    "json-parse.js",
+    "protocol-test.js",
+    "runtime/",
+    "sessions/",
+    "testcfg.py",
+    "type-profiler/",
+    "../../src/inspector/injected-script-source.js",
+  ]
+}
+
 v8_executable("inspector-test") {
   testonly = true
 

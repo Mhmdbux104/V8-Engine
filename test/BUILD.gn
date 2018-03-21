@@ -10,8 +10,20 @@ group("gn_all") {
 
   deps = [
     ":default_tests",
+    "benchmarks:v8_benchmarks",
     "inspector:inspector-test",
+    "inspector:v8_inspector",
+    "intl:v8_intl",
+    "fuzzer:v8_fuzzer",
     "mkgrokdump:mkgrokdump",
+    "mkgrokdump:v8_mkgrokdump",
+    "message:v8_message",
+    "mjsunit:v8_mjsunit",
+    "mozilla:v8_mozilla",
+    "preparser:v8_preparser",
+    "test262:v8_test262",
+    "wasm-spec-tests:v8_wasm_spec_tests",
+    "webkit:v8_webkit",
   ]
 
   if (host_os != "mac" || !is_android) {
@@ -38,6 +50,80 @@ group("gn_all") {
 ###############################################################################
 # Test groups
 #
+
+group("v8_perf") {
+  testonly = true
+
+  data_deps = [
+    "cctest:cctest",
+    "..:d8",
+  ]
+
+  data = [
+    "../tools/run_perf.py",
+    # TODO(machenbach): These files are referenced by the perf runner.
+    # They should be transformed into a proper python module.
+    "../tools/testrunner/local/command.py",
+    "../tools/testrunner/local/utils.py",
+    "../tools/testrunner/objects/output.py",
+    # This is often used to trigger performance bots. We include it in the
+    # isolate to not get these builds deduped.
+    "../tools/whitespace.txt",
+    "js-perf-test/",
+    "memory/",
+  ]
+}
+
+group("v8_bot_default") {
+  testonly = true
+
+  data_deps = [
+    "cctest:cctest",
+    "debugger:v8_debugger",
+    "fuzzer:v8_fuzzer",
+    "inspector:v8_inspector",
+    "intl:v8_intl",
+    "message:v8_message",
+    "mjsunit:v8_mjsunit",
+    "mkgrokdump:v8_mkgrokdump",
+    "preparser:v8_preparser",
+    "unittests:unittests",
+    "wasm-spec-tests:v8_wasm_spec_tests",
+    "webkit:v8_webkit",
+  ]
+}
+
+group("v8_default") {
+  testonly = true
+
+  data_deps = [
+    "cctest:cctest",
+    "debugger:v8_debugger",
+    "fuzzer:v8_fuzzer",
+    "inspector:v8_inspector",
+    "intl:v8_intl",
+    "message:v8_message",
+    "mjsunit:v8_mjsunit",
+    "mkgrokdump:v8_mkgrokdump",
+    "preparser:v8_preparser",
+    "unittests:unittests",
+    "wasm-spec-tests:v8_wasm_spec_tests",
+  ]
+}
+
+
+group("v8_optimize_for_size") {
+  testonly = true
+
+  data_deps = [
+    "cctest:cctest",
+    "debugger:v8_debugger",
+    "inspector:v8_inspector",
+    "intl:v8_intl",
+    "mjsunit:v8_mjsunit",
+    "webkit:v8_webkit",
+  ]
+}
 
 group("default_tests") {
   testonly = true
