@@ -16,6 +16,24 @@
       "revId": "61e46799065fdc48ea43d812c65c9712d9950f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8775b9dd_41592fa1",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-21T12:03:55Z",
+      "side": 1,
+      "message": "Michi, wdyt about renaming instruction_{start,end,size} to raw_instruction_{start,end,size} to avoid this kind of mistake in the future?",
+      "parentUuid": "7e6f7192_921c25cd",
+      "revId": "61e46799065fdc48ea43d812c65c9712d9950f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
