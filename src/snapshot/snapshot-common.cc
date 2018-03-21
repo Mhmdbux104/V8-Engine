@@ -22,6 +22,9 @@
 namespace v8 {
 namespace internal {
 
+extern const uint8_t* current_embedded_blob();
+extern uint32_t current_embedded_blob_size();
+
 #ifdef DEBUG
 bool Snapshot::SnapshotIsValid(const v8::StartupData* snapshot_blob) {
   return Snapshot::ExtractNumContexts(snapshot_blob) > 0;
@@ -390,7 +393,9 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   return {blob, blob_size};
 }
 
-EmbeddedData EmbeddedData::FromBlob(const uint8_t* data, uint32_t size) {
+EmbeddedData EmbeddedData::FromBlob() {
+  const uint8_t* data = current_embedded_blob();
+  uint32_t size = current_embedded_blob_size();
   DCHECK_NOT_NULL(data);
   DCHECK_LT(0, size);
   return {data, size};
