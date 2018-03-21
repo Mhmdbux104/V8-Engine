@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ed12d11_ade8bfc3",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-03-21T12:42:52Z",
+      "side": 1,
+      "message": "This is realluy hard to read. Could this be replaced by code of the form \n\nNode* number_comparison;\nif (inverted) {\n  ...\n  number_comparison \u003d graph()-\u003eNewNode(...);\n} else {\n  ...\n  number_comparison \u003d graph()-\u003eNewNode(...);\n}\n\nEven if that is longer, it would be clearer what we produce.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 54
+      },
+      "revId": "61e0088e67e56952823a290fb747f500a66ab84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
