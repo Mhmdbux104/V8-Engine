@@ -87,6 +87,11 @@ CodeGenerator::CodeGenerator(
       code_kind == Code::WASM_FUNCTION) {
     tasm_.enable_serializer();
   }
+  tasm_.set_near_branches_allowed(code_kind != Code::WASM_FUNCTION &&
+                                  code_kind != Code::WASM_TO_JS_FUNCTION &&
+                                  code_kind != Code::WASM_TO_WASM_FUNCTION &&
+                                  code_kind != Code::WASM_INTERPRETER_ENTRY &&
+                                  code_kind != Code::C_WASM_ENTRY);
 }
 
 void CodeGenerator::AddProtectedInstructionLanding(uint32_t instr_offset,
