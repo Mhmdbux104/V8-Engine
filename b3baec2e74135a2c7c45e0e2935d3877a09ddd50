@@ -122,6 +122,24 @@
       "revId": "b3baec2e74135a2c7c45e0e2935d3877a09ddd50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2becedde_2f049a22",
+        "filename": "src/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-03-21T17:31:44Z",
+      "side": 1,
+      "message": "overloading for the win...\n\nDone.",
+      "parentUuid": "5d7d4981_814378d8",
+      "revId": "b3baec2e74135a2c7c45e0e2935d3877a09ddd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
