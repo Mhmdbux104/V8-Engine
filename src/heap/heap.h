@@ -1786,6 +1786,7 @@ class Heap {
 
   // Selects the proper allocation space based on the pretenuring decision.
   static AllocationSpace SelectSpace(PretenureFlag pretenure) {
+    if (pretenure == TENURED_READ_ONLY) return RO_SPACE;
     return (pretenure == TENURED) ? OLD_SPACE : NEW_SPACE;
   }
 
@@ -2196,7 +2197,10 @@ class Heap {
 
   // Allocates a partial map for bootstrapping.
   MUST_USE_RESULT AllocationResult
-      AllocatePartialMap(InstanceType instance_type, int instance_size);
+  AllocatePartialMap(InstanceType instance_type, int instance_size,
+                     AllocationSpace space = MAP_SPACE);
+
+  void FinalizePartialMap(Heap* heap, Map* map);
 
   // Allocate a block of memory in the given space (filled with a filler).
   // Used as a fall-back for generated code when the space is full.
@@ -2316,7 +2320,8 @@ class Heap {
   MUST_USE_RESULT AllocationResult AllocateFeedbackMetadata(int slot_count);
 
   // Allocate empty fixed array like objects.
-  MUST_USE_RESULT AllocationResult AllocateEmptyFixedArray();
+  MUST_USE_RESULT AllocationResult
+  AllocateEmptyFixedArray(AllocationSpace space = OLD_SPACE);
 
   MUST_USE_RESULT AllocationResult AllocateEmptyWeakFixedArray();
 
@@ -2324,8 +2329,8 @@ class Heap {
   MUST_USE_RESULT AllocationResult AllocateEmptyBoilerplateDescription();
 
   // Allocate empty fixed typed array of given type.
-  MUST_USE_RESULT AllocationResult
-      AllocateEmptyFixedTypedArray(ExternalArrayType array_type);
+  MUST_USE_RESULT AllocationResult AllocateEmptyFixedTypedArray(
+      ExternalArrayType array_type, PretenureFlag pretenure = TENURED);
 
   // Allocate a tenured simple cell.
   MUST_USE_RESULT AllocationResult AllocateCell(Object* value);
@@ -2337,7 +2342,8 @@ class Heap {
   // Allocate a tenured JS global property cell initialized with the hole.
   MUST_USE_RESULT AllocationResult AllocatePropertyCell(Name* name);
 
-  MUST_USE_RESULT AllocationResult AllocateWeakCell(HeapObject* value);
+  MUST_USE_RESULT AllocationResult
+  AllocateWeakCell(HeapObject* value, AllocationSpace space = OLD_SPACE);
 
   MUST_USE_RESULT AllocationResult AllocateTransitionArray(int capacity);
 

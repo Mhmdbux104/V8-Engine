@@ -163,7 +163,7 @@ Handle<TemplateObjectDescription> Factory::NewTemplateObjectDescription(
 Handle<Oddball> Factory::NewOddball(Handle<Map> map, const char* to_string,
                                     Handle<Object> to_number,
                                     const char* type_of, byte kind) {
-  Handle<Oddball> oddball = New<Oddball>(map, OLD_SPACE);
+  Handle<Oddball> oddball = New<Oddball>(map, isolate()->internalize_space());
   Oddball::Initialize(isolate(), oddball, to_string, to_number, type_of, kind);
   return oddball;
 }
@@ -648,7 +648,9 @@ MaybeHandle<SeqOneByteString> Factory::NewRawOneByteString(
   if (length > String::kMaxLength || length < 0) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError(), SeqOneByteString);
   }
-  DCHECK_GT(length, 0);  // Use Factory::empty_string() instead.
+  if (pretenure != TENURED_READ_ONLY) {
+    DCHECK_GT(length, 0);  // Use Factory::empty_string() instead.
+  }
   CALL_HEAP_FUNCTION(
       isolate(),
       isolate()->heap()->AllocateRawOneByteString(length, pretenure),
