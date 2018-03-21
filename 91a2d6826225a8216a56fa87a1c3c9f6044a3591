@@ -22,6 +22,30 @@
       "revId": "91a2d6826225a8216a56fa87a1c3c9f6044a3591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9348d3_80befb63",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-21T18:46:10Z",
+      "side": 1,
+      "message": "Okay, avoiding bloat sounds great. But I\u0027m not sure what you mean by creating two maps from one instance type.  Is a map a v8 concept?  Are there other examples of this that I could reference?",
+      "parentUuid": "35e275e7_029f3316",
+      "range": {
+        "startLine": 4609,
+        "startChar": 19,
+        "endLine": 4609,
+        "endChar": 31
+      },
+      "revId": "91a2d6826225a8216a56fa87a1c3c9f6044a3591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

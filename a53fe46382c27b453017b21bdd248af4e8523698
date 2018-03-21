@@ -22,6 +22,30 @@
       "revId": "a53fe46382c27b453017b21bdd248af4e8523698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6000f5_c85b8040",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5550,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-03-21T18:46:10Z",
+      "side": 1,
+      "message": "Sorry, I actually do not intend to expose the flag on API in this CL, but in a followup!\n\nI\u0027ll keep that in mind for the followup, though, maybe something like `EmbedderCallFlags::kSideEffectFree`.",
+      "parentUuid": "c5df5bb8_82321cea",
+      "range": {
+        "startLine": 5550,
+        "startChar": 22,
+        "endLine": 5550,
+        "endChar": 53
+      },
+      "revId": "a53fe46382c27b453017b21bdd248af4e8523698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
