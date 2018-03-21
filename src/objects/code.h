@@ -94,7 +94,7 @@ class Code : public HeapObject {
 
   // [constant_pool offset]: Offset of the constant pool.
   // Valid for FLAG_enable_embedded_constant_pool only
-  inline int constant_pool_offset() const;
+  inline int constant_pool_offset();
   inline void set_constant_pool_offset(int offset);
 
   // Unchecked accessors to be used during GC.
