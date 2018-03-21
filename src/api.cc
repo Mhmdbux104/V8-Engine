@@ -7693,13 +7693,14 @@ v8::ArrayBuffer::Contents v8::ArrayBuffer::Externalize() {
   // Wasm tracker, because otherwise we will not correctly capture the
   // allocation data.
   const v8::ArrayBuffer::Contents contents = GetContents();
+  i::wasm::WasmMemoryTracker* memory_tracker =
+      isolate->wasm_engine()->memory_tracker();
   if (self->is_wasm_memory()) {
     // Since this is being externalized, the Wasm Allocation Tracker can no
     // longer track it.
     //
     // TODO(eholk): Find a way to track this across externalization
-    isolate->wasm_engine()->memory_tracker()->ReleaseAllocation(
-        self->backing_store());
+    memory_tracker->ReleaseAllocation(self->backing_store());
   }
   isolate->heap()->UnregisterArrayBuffer(*self);
 
@@ -7922,13 +7923,14 @@ v8::SharedArrayBuffer::Contents v8::SharedArrayBuffer::Externalize() {
   // Wasm tracker, because otherwise we will not correctly capture the
   // allocation data.
   const v8::SharedArrayBuffer::Contents contents = GetContents();
+  i::wasm::WasmMemoryTracker* memory_tracker =
+      isolate->wasm_engine()->memory_tracker();
   if (self->is_wasm_memory()) {
     // Since this is being externalized, the Wasm Allocation Tracker can no
     // longer track it.
     //
     // TODO(eholk): Find a way to track this across externalization
-    isolate->wasm_engine()->memory_tracker()->ReleaseAllocation(
-        self->backing_store());
+    memory_tracker->ReleaseAllocation(self->backing_store());
   }
   isolate->heap()->UnregisterArrayBuffer(*self);
 
