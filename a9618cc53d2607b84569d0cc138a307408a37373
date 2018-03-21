@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd2991c_98ced088",
+        "filename": "src/date.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-03-21T01:02:38Z",
+      "side": 1,
+      "message": "My understanding is that you\u0027ve moved the caching in local_offset_ms_ into the no-intl path because the logic is invalid with the new semantics, but at the same time, your benchmarks have shown that it is unnessary to do the caching when getting this data from ICU. Is that right? If so, would it make sense to put the declaration of local_offset_ms_ into #ifdefs so that it is not created at all in intl mode? This could help us remember to delete it if we delete the no-intl path.",
+      "revId": "a9618cc53d2607b84569d0cc138a307408a37373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eb2f957_188e29bc",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 39
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-03-21T01:02:38Z",
+      "side": 1,
+      "message": "Nit: not sure why you are inserting this blank line.",
+      "revId": "a9618cc53d2607b84569d0cc138a307408a37373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04546f74_6b618b56",
+        "filename": "test/mjsunit/tzoffset-transition-new-york-noi18n.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-03-21T01:02:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we\u0027ll keep this flag around forever; we might end up keying this test off of no_i18n in the future. But this flag placement seems fine for now.",
+      "revId": "bc0609c13dc44075dd9d853705becbc741e89052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
