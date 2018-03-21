@@ -22,6 +22,30 @@
       "revId": "61e0088e67e56952823a290fb747f500a66ab84d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e4e345_77e65f3f",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-03-21T15:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed12d11_ade8bfc3",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 54
+      },
+      "revId": "61e0088e67e56952823a290fb747f500a66ab84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
