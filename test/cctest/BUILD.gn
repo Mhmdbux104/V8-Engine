@@ -9,6 +9,17 @@ v8_executable("cctest") {
   deps = [
     ":cctest_sources",
   ]
+
+  data_deps = [
+    # TODO: Add base.
+    "../../tools:v8_testrunner",
+  ]
+
+  data = [
+    "testcfg.py",
+    "cctest.status",
+  ]
+
   configs = [
     "../..:external_config",
     "../..:internal_config_base",
