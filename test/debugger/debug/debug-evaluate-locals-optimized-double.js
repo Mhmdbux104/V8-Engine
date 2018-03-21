@@ -191,7 +191,7 @@ new f(input.length - 1, 11.11, 12.12);
 new f(input.length - 1, 11.11, 12.12, "");
 
 // Make sure that the debug event listener was invoked.
-assertFalse(exception, "exception in listener " + exception)
+assertTrue(exception === false, "exception in listener " + exception)
 assertTrue(listenerComplete);
 
 //Throw away type information for next run.

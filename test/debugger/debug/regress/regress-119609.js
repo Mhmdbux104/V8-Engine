@@ -63,4 +63,4 @@ function f(a, b) {
 
 f(1, 2)(3, 4);
 
-assertFalse(exception);
+assertTrue(exception === false);

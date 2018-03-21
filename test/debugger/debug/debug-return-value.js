@@ -93,7 +93,7 @@ expected_return_value = 2;
 expected_source_position = [10, 38, 47];
 listener_complete = false;
 f();
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")
 assertTrue(listener_complete);
 assertEquals(4, break_count);
 
@@ -102,7 +102,7 @@ expected_return_value = 1;
 expected_source_position = [10, 19, 28];
 listener_complete = false;
 f(true);
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")
 assertTrue(listener_complete);
 assertEquals(4, break_count);
 
@@ -111,6 +111,6 @@ expected_return_value = 2;
 expected_source_position = [10, 38, 47];
 listener_complete = false;
 f(false);
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")
 assertTrue(listener_complete);
 assertEquals(4, break_count);

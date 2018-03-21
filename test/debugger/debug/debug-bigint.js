@@ -21,4 +21,4 @@ Debug.setListener(function(event, exec_state, event_data, data) {
 });
 
 !function() { debugger; }();
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")

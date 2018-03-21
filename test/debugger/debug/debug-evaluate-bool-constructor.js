@@ -60,5 +60,5 @@ callDebugger();
 
 
 // Make sure that the debug event listener vas invoked.
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")
 assertTrue(listenerComplete, "listener did not run to completion");

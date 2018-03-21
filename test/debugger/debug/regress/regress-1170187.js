@@ -77,4 +77,4 @@ Debug.setListener(listener);
 
 // Make sure that the debug event listener vas invoked (again).
 assertTrue(listenerCalled);
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")

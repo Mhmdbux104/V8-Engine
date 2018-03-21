@@ -94,5 +94,5 @@ Debug.setBreakPoint(f, 0, 0);
 g();
 
 // Make sure that the debug event listener vas invoked.
-assertFalse(exception, "exception in listener");
+assertTrue(exception === false, "exception in listener");
 assertTrue(listenerCalled);

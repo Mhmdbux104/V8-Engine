@@ -6,6 +6,7 @@ Debug = debug.Debug
 
 listenerComplete = false;
 breakPointCount = 0;
+exception = false;
 
 async function f() {
   await (async function() { var a = "a"; await 1; debugger; })();
@@ -13,7 +14,7 @@ async function f() {
   var b = "b";
 
   assertTrue(listenerDone);
-  assertFalse(exception);
+  assertTrue(exception === false);
   assertEquals(1, breakpointCount);
 }
 

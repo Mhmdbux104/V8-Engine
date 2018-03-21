@@ -72,4 +72,4 @@ Debug.setBreakPoint(b, 0, 0);
 a(b);
 a(); // BREAK 3
 
-assertFalse(exception);
+assertTrue(exception === false);

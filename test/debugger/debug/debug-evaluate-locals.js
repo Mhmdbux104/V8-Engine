@@ -145,5 +145,5 @@ var f_result = f();
 assertEquals("foobar", f_result);
 
 // Make sure that the debug event listener was invoked.
-assertFalse(exception, "exception in listener")
+assertTrue(exception === false, "exception in listener")
 assertTrue(listenerComplete);

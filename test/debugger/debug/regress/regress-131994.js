@@ -67,4 +67,4 @@ function h() {
 
 h();
 
-assertFalse(exception);
+assertTrue(exception === false);
