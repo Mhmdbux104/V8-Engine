@@ -421,7 +421,7 @@
     'release_x64_trybot': [
       'release_trybot', 'x64', 'swarming'],
     'release_x64_test_features_trybot': [
-      'release_trybot', 'x64', 'swarming', 'v8_enable_test_features'],
+      'release_trybot', 'x64', 'v8_enable_test_features'],
     'release_x64_tsan': [
       'release_bot', 'x64', 'tsan', 'swarming'],
     'release_x64_tsan_concurrent_marking': [
@@ -491,7 +491,7 @@
     'release_x86_gcc_minimal_symbols': [
       'release_bot', 'x86', 'gcc', 'minimal_symbols'],
     'release_x86_gcmole': [
-      'release_bot', 'x86', 'gcmole', 'swarming'],
+      'release_bot', 'x86', 'gcmole'],
     'release_x86_gcmole_trybot': [
       'release_trybot', 'x86', 'gcmole', 'swarming'],
     'release_x86_interpreted_regexp': [
