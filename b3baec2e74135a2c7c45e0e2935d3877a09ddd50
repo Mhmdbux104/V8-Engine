@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bbe858a_ef3b4732",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T16:43:24Z",
+      "side": 1,
+      "message": "Nit: No dot in the subject line.",
+      "revId": "b3baec2e74135a2c7c45e0e2935d3877a09ddd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf84d21_b0a94331",
+        "filename": "src/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T16:43:24Z",
+      "side": 1,
+      "message": "Please drop the \"::Kind\" part.",
+      "revId": "b3baec2e74135a2c7c45e0e2935d3877a09ddd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a747fb56_b5bc877c",
+        "filename": "src/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-21T16:43:24Z",
+      "side": 1,
+      "message": "you can save one reinterpret_cast by just casting to {byte*} and adding the code-\u003eindex() to that.",
+      "revId": "b3baec2e74135a2c7c45e0e2935d3877a09ddd50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
