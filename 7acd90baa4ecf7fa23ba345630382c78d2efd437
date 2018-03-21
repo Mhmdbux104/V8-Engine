@@ -34,6 +34,29 @@
       "revId": "7acd90baa4ecf7fa23ba345630382c78d2efd437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5e5cde1_c3ca3271",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-21T12:09:34Z",
+      "side": 1,
+      "message": "Can we not have a DCHECK(mode !\u003d InterpreterPushArgsMode::kArrayFunction) at the top of the function (or UNREACHABLE()) so that we never even try to compile the stub for this mode?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 4,
+        "endLine": 1055,
+        "endChar": 14
+      },
+      "revId": "7acd90baa4ecf7fa23ba345630382c78d2efd437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
