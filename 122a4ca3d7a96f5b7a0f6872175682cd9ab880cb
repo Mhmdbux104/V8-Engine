@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "826b9b76_a1ebc79a",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-22T15:13:13Z",
+      "side": 1,
+      "message": "Can we have a regular getter on Heap for this one that also checks that it has been initialized?\n\nAfter all, now Heap owns this table and we should not try to get it out of thin air here. (You can leave the shortcut here.)",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
