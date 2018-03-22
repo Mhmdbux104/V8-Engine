@@ -96,6 +96,23 @@
       "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb3f1cd_f3a6949f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-03-22T16:45:29Z",
+      "side": 1,
+      "message": "Is there a reason the old_size !\u003d 0 doesn\u0027t catch the cases in which an empty backing store is used? My understanding is that the allocation length is changed, but the byte_length should still be 0.",
+      "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
