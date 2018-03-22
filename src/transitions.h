@@ -88,8 +88,8 @@ class TransitionsAccessor {
   inline Map* GetTarget(int transition_number);
   static inline PropertyDetails GetTargetDetails(Name* name, Map* target);
 
-  static bool IsMatchingMap(WeakCell* target_cell, Name* name,
-                            PropertyKind kind, PropertyAttributes attributes);
+  static bool IsMatchingMap(Map* target, Name* name, PropertyKind kind,
+                            PropertyAttributes attributes);
 
   // ===== ITERATION =====
   typedef void (*TraverseCallback)(Map* map, void* data);
@@ -132,7 +132,7 @@ class TransitionsAccessor {
   enum Encoding {
     kPrototypeInfo,
     kUninitialized,
-    kWeakCell,
+    kWeakRef,
     kHandler,
     kFullTransitionArray,
   };
@@ -172,12 +172,14 @@ class TransitionsAccessor {
   void Initialize();
 
   inline Map* GetSimpleTransition();
-  bool HasSimpleTransitionTo(WeakCell* cell);
+  bool HasSimpleTransitionTo(Map* map);
 
-  void ReplaceTransitions(Object* new_transitions);
+  void ReplaceTransitions(MaybeObject* new_transitions);
 
   template <Encoding enc>
   inline WeakCell* GetTargetCell();
+
+  inline Map* GetTargetMapFromWeakRef();
 
   void EnsureHasFullTransitionArray();
   void SetPrototypeTransitions(Handle<FixedArray> proto_transitions);
@@ -190,7 +192,7 @@ class TransitionsAccessor {
 
   Handle<Map> map_handle_;
   Map* map_;
-  Object* raw_transitions_;
+  MaybeObject* raw_transitions_;
   Encoding encoding_;
   WeakCell* target_cell_;
 #if DEBUG
