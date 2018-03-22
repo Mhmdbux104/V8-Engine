@@ -146,9 +146,8 @@ int HandleObjectPointerCompare(const Handle<T>* a, const Handle<T>* b) {
   return Compare<T*>(*(*a), *(*b));
 }
 
-
 template <typename T, typename U>
-inline bool IsAligned(T value, U alignment) {
+inline constexpr bool IsAligned(T value, U alignment) {
   return (value & (alignment - 1)) == 0;
 }
 

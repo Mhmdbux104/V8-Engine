@@ -8961,7 +8961,8 @@ class Internals {
   static const int kExternalOneByteRepresentationTag = 0x0a;
 
   static const int kIsolateEmbedderDataOffset = 0 * kApiPointerSize;
-  static const int kExternalMemoryOffset = 4 * kApiPointerSize;
+  static const int kIsolateExternalReferenceTableOffset = 4 * kApiPointerSize;
+  static const int kExternalMemoryOffset = 6 * kApiPointerSize;
   static const int kExternalMemoryLimitOffset =
       kExternalMemoryOffset + kApiInt64Size;
   static const int kExternalMemoryAtLastMarkCompactOffset =
