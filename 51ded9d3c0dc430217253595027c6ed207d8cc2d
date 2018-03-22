@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d3a6927_7cd939cb",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-22T17:40:26Z",
+      "side": 1,
+      "message": "Since this happened only on mac, you could add also the condition:\nsystem \u003d\u003d macos",
+      "revId": "51ded9d3c0dc430217253595027c6ed207d8cc2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
