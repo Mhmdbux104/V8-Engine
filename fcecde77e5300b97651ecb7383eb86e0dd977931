@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8447dc0_e806041d",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-22T08:40:32Z",
+      "side": 1,
+      "message": "Please add newlines around the macro. The indentation of the macro is also wrong I think.",
+      "revId": "fcecde77e5300b97651ecb7383eb86e0dd977931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
