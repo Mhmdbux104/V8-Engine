@@ -18,6 +18,7 @@
 #include "src/allocation.h"
 #include "src/assert-scope.h"
 #include "src/base/atomic-utils.h"
+#include "src/external-reference-table.h"
 #include "src/globals.h"
 #include "src/heap-symbols.h"
 #include "src/objects.h"
@@ -43,7 +44,6 @@ class BoilerplateDescription;
 class BytecodeArray;
 class CodeDataContainer;
 class DeoptimizationData;
-class ExternalReferenceTable;
 class HandlerTable;
 class IncrementalMarking;
 class JSArrayBuffer;
@@ -2409,7 +2409,7 @@ class Heap {
   // Isolate::Init() using runtime checks.
   static constexpr int kRootsExternalReferenceTableOffset =
       kRootListLength * kPointerSize;
-  ExternalReferenceTable* external_reference_table_ = nullptr;
+  ExternalReferenceTable external_reference_table_;
 
   size_t code_range_size_;
   size_t max_semi_space_size_;
@@ -2669,6 +2669,7 @@ class Heap {
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;
   friend class ConcurrentMarking;
+  friend class ExternalReferenceTable;  // For instance().
   friend class GCCallbacksScope;
   friend class GCTracer;
   friend class HeapIterator;
