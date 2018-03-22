@@ -22,6 +22,30 @@
       "revId": "41b80eeffdb63a8eebc8c65955bc7b678a7441be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29bd1dc_49b72161",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-03-22T12:37:00Z",
+      "side": 1,
+      "message": "Ouch, you\u0027re right -- good catch, thanks! CL incoming.",
+      "parentUuid": "97386d02_07807964",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "41b80eeffdb63a8eebc8c65955bc7b678a7441be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
