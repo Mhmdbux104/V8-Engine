@@ -22,6 +22,30 @@
       "revId": "06ace936019c501e272070c58feb6cff31e322bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5938642f_b608c5e9",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-22T14:17:50Z",
+      "side": 0,
+      "message": "Turns out, making these const is doable by now. Also marked a bunch of related things const in the process.",
+      "parentUuid": "4dc9ce95_7a44cd9a",
+      "range": {
+        "startLine": 505,
+        "startChar": 33,
+        "endLine": 505,
+        "endChar": 38
+      },
+      "revId": "06ace936019c501e272070c58feb6cff31e322bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
