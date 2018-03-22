@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97386d02_07807964",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-22T05:49:08Z",
+      "side": 1,
+      "message": "If the bytecode reads the accumulator, shouldn\u0027t the accumulator be marked live? Cf. lines 147/148 below, and contrasting with 98/99 (if the bytecode *writes* the accumulator, then it\u0027s dead).",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "41b80eeffdb63a8eebc8c65955bc7b678a7441be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
