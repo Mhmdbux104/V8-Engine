@@ -22,6 +22,80 @@
       "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79acd079_c9d666f1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-22T15:56:54Z",
+      "side": 1,
+      "message": "Is that a common abbreviation? At least it\u0027s new to me...",
+      "range": {
+        "startLine": 1715,
+        "startChar": 45,
+        "endLine": 1715,
+        "endChar": 57
+      },
+      "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cea998f_59f090a0",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-22T15:56:54Z",
+      "side": 1,
+      "message": "Please place this comment and the one below in a separate line.",
+      "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b0bca8_d2eebbd5",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-22T15:56:54Z",
+      "side": 1,
+      "message": "Just wondering: Is there a reason why this moved?",
+      "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3f3cff_e2cdf674",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-03-22T15:56:54Z",
+      "side": 1,
+      "message": "This is just \"AllocationData() \u003d default;\"",
+      "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
