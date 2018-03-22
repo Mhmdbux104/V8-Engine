@@ -422,7 +422,6 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(Relocatable*, relocatable_top, nullptr)                                   \
   V(DebugObjectCache*, string_stream_debug_object_cache, nullptr)             \
   V(Object*, string_stream_current_security_token, nullptr)                   \
-  V(ExternalReferenceTable*, external_reference_table, nullptr)               \
   V(const intptr_t*, api_external_references, nullptr)                        \
   V(AddressToIndexHashMap*, external_reference_map, nullptr)                  \
   V(HeapObjectToIndexHashMap*, root_index_map, nullptr)                       \
@@ -863,6 +862,14 @@ class Isolate {
   ISOLATE_INIT_LIST(GLOBAL_ACCESSOR)
 #undef GLOBAL_ACCESSOR
 
+  ExternalReferenceTable* external_reference_table() const {
+    return external_reference_table_;
+  }
+
+  void set_external_reference_table(ExternalReferenceTable* v) {
+    external_reference_table_ = v;
+  }
+
 #define GLOBAL_ARRAY_ACCESSOR(type, name, length)                       \
   inline type* name() {                                                 \
     DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_);        \
@@ -1261,6 +1268,8 @@ class Isolate {
     return builtins_constants_table_builder_;
   }
 
+  static int32_t offset_from_roots_to_external_reference_table();
+
   const uint8_t* embedded_blob() const;
   uint32_t embedded_blob_size() const;
 #endif
@@ -1382,6 +1391,18 @@ class Isolate {
   // with v8::internal::Internals (in include/v8.h) constants. This is also
   // verified in Isolate::Init() using runtime checks.
   void* embedder_data_[Internals::kNumIsolateDataSlots];
+
+  // This table is accessed from builtin code compiled into the snapshot, and
+  // thus its offset from heap_.roots_ must remain static. Like below, this is
+  // verified in Isolate::Init() using runtime checks.
+  ExternalReferenceTable* external_reference_table_ = nullptr;
+
+  // 8-byte-align heap_ (since there's now 5 ptr-sized fields before it).
+  // Compiling for some architectures (e.g. arm) forces 8-byte alignment, and
+  // this ensures that offsets do not change between the host mksnapshot and
+  // target libv8.so.
+  void* dummy_field_for_alignment_ = nullptr;
+
   Heap heap_;
 
   // The per-process lock should be acquired before the ThreadDataTable is
