@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dc9ce95_7a44cd9a",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-22T12:30:01Z",
+      "side": 0,
+      "message": "As discussed offline: How much work would it be to make {InstructionSize} const instead? If it\u0027s too much churn, then I am of course fine with how it is now.",
+      "range": {
+        "startLine": 505,
+        "startChar": 33,
+        "endLine": 505,
+        "endChar": 38
+      },
+      "revId": "06ace936019c501e272070c58feb6cff31e322bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

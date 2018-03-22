@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82803b17_179bc5f6",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-22T12:30:01Z",
+      "side": 1,
+      "message": "nit: Lets add a comment containing basically a version of this CL\u0027s description here, explaining why it is safe to allow concurrent writes to these two variables.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "4acc69825ad7a4b150f5bead23443bd79dcabc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9539ebcf_a510de7a",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-22T12:30:01Z",
+      "side": 1,
+      "message": "nit: Instead of having these be top-level extern functions, can we make them static members of the Isolate class (and declare them in isolate.h)?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "4acc69825ad7a4b150f5bead23443bd79dcabc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cadc553_2ac79f44",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-22T12:30:01Z",
+      "side": 1,
+      "message": "nit: Likewise, lets use a proper interface defined in \"isolate.h\" instead.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "4acc69825ad7a4b150f5bead23443bd79dcabc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
