@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39e626db_0492d0dd",
+        "filename": "src/objects.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 19051,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-22T09:10:00Z",
+      "side": 1,
+      "message": "Can we guard calling into WasmMemoryTracker by the is_wasm_memory property? If possible, we should only call into the tracker if we check for wasm beforehand. (I realize that kReservation kind of implies this but we should still check it.)",
+      "range": {
+        "startLine": 19051,
+        "startChar": 25,
+        "endLine": 19051,
+        "endChar": 49
+      },
+      "revId": "136da966f9450c0c07434ee8d82ed690d2d958a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
