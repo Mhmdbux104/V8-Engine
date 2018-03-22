@@ -1159,6 +1159,67 @@ TEST(AtomicOpDisassembly) {
   Cleanup();
 }
 
+TEST(TailCallFactorial) {
+  EXPERIMENTAL_FLAG_SCOPE(tail_calls);
+  int test_values[] = {1, 2, 5, 10, 20};
+  v8::internal::AccountingAllocator allocator;
+  TestSignatures sigs;
+#if 0
+  for (int v : test_values) {
+#else
+  {
+    int v = test_values[0];
+#endif
+  Zone zone(&allocator, ZONE_NAME);
+  WasmModuleBuilder* builder = new (&zone) WasmModuleBuilder(&zone);
+  WasmFunctionBuilder* main = builder->AddFunction(sigs.i_i());
+  WasmFunctionBuilder* fact = builder->AddFunction(sigs.i_i());
+  WasmFunctionBuilder* fact_aux = builder->AddFunction(sigs.i_ii());
+
+  ExportAsMain(main);
+  byte code_main[] = {WASM_CALL_FUNCTION(fact->func_index(), WASM_I32V(v))};
+
+  EMIT_CODE_WITH_END(main, code_main);
+
+#if 0
+    byte code_fact[] = {
+      WASM_RETURN_CALL_FUNCTION(fact_aux->func_index(),
+                                WASM_GET_LOCAL(0), WASM_I32V(1))
+    };
+#else
+    byte code_fact[] = {WASM_CALL_FUNCTION(fact_aux->func_index(),
+                                           WASM_GET_LOCAL(0), WASM_I32V(1))};
+#endif
+  EMIT_CODE_WITH_END(fact, code_fact);
+
+#if 0
+    byte code_fact_aux[] = {
+      WASM_IF_ELSE_I(
+          WASM_I32_EQ(WASM_I32V(1), WASM_GET_LOCAL(0)), WASM_GET_LOCAL(1),
+          WASM_RETURN_CALL_FUNCTION(
+              fact_aux->func_index(),
+              WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+              WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))))
+    };
+    EMIT_CODE_WITH_END(fact_aux, code_fact_aux);
+#else
+    byte code_fact_aux[] = {WASM_I32V(1)};
+    EMIT_CODE_WITH_END(fact_aux, code_fact_aux);
+#endif
+
+  int32_t expected = 1;
+  for (int32_t i = v; i > 1; i--) {
+    expected *= i;
+  }
+  TestModule(&zone, builder, expected);
+  Cleanup();
+#if 0
+  }
+#else
+  }
+#endif
+}
+
 #undef EMIT_CODE_WITH_END
 
 }  // namespace wasm

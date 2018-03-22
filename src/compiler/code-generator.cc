@@ -16,6 +16,15 @@
 #include "src/macro-assembler-inl.h"
 #include "src/trap-handler/trap-handler.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -136,6 +145,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
 
 void CodeGenerator::AssembleCode() {
   CompilationInfo* info = this->info();
+#if 1
+  TRACE("->AssembleCode(%s)\n", info->GetDebugName().get());
+#endif
 
   // Open a frame scope to indicate that there is a frame on the stack.  The
   // MANUAL indicates that the scope shouldn't actually generate code to set up
@@ -325,6 +337,9 @@ void CodeGenerator::AssembleCode() {
   }
 
   result_ = kSuccess;
+#if 1
+  TRACE("<- AssembleCode\n");
+#endif
 }
 
 void CodeGenerator::TryInsertBranchPoisoning(const InstructionBlock* block) {
@@ -410,6 +425,9 @@ bool CodeGenerator::IsNextInAssemblyOrder(RpoNumber block) const {
 void CodeGenerator::RecordSafepoint(ReferenceMap* references,
                                     Safepoint::Kind kind, int arguments,
                                     Safepoint::DeoptMode deopt_mode) {
+#if 1
+  DCHECK_NOT_NULL(references);
+#endif
   Safepoint safepoint =
       safepoints()->DefineSafepoint(tasm(), kind, arguments, deopt_mode);
   int stackSlotToSpillSlotDelta =
@@ -825,6 +843,9 @@ Label* CodeGenerator::AddJumpTable(Label** targets, size_t target_count) {
 
 
 void CodeGenerator::RecordCallPosition(Instruction* instr) {
+#if 1
+  TRACE("-> Record position: Inst opcode = %8x\n", instr->opcode());
+#endif
   CallDescriptor::Flags flags(MiscField::decode(instr->opcode()));
 
   bool needs_frame_state = (flags & CallDescriptor::kNeedsFrameState);
@@ -833,28 +854,57 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
       instr->reference_map(), Safepoint::kSimple, 0,
       needs_frame_state ? Safepoint::kLazyDeopt : Safepoint::kNoLazyDeopt);
 
+#if 1
+  TRACE("1\n");
+#endif
+
   if (flags & CallDescriptor::kHasExceptionHandler) {
     InstructionOperandConverter i(this, instr);
     RpoNumber handler_rpo = i.InputRpo(instr->InputCount() - 1);
     handlers_.push_back({GetLabel(handler_rpo), tasm()->pc_offset()});
   }
 
+#if 1
+  TRACE("2\n");
+#endif
+
   if (needs_frame_state) {
+#if 1
+    TRACE("3\n");
+#endif
     MarkLazyDeoptSite();
     // If the frame state is present, it starts at argument 2 - after
     // the code address and the poison-alias index.
     size_t frame_state_offset = 2;
+#if 1
+    TRACE("4\n");
+#endif
     FrameStateDescriptor* descriptor =
         GetDeoptimizationEntry(instr, frame_state_offset).descriptor();
+#if 1
+    TRACE("5\n");
+#endif
     int pc_offset = tasm()->pc_offset();
+#if 1
+    TRACE("6\n");
+#endif
     int deopt_state_id = BuildTranslation(instr, pc_offset, frame_state_offset,
                                           descriptor->state_combine());
 
+#if 1
+    TRACE("7\n");
+#endif
     DeoptimizationExit* const exit = new (zone())
         DeoptimizationExit(deopt_state_id, current_source_position_);
     deoptimization_exits_.push_back(exit);
+#if 1
+    TRACE("8\n");
+#endif
     safepoints()->RecordLazyDeoptimizationIndex(deopt_state_id);
   }
+#if 1
+  TRACE("<- Record position\n");
+#endif
 }
 
 int CodeGenerator::DefineDeoptimizationLiteral(DeoptimizationLiteral literal) {
@@ -1210,3 +1260,5 @@ Handle<Object> DeoptimizationLiteral::Reify(Isolate* isolate) const {
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
+
+#undef TRACE

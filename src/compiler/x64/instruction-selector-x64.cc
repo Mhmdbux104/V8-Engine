@@ -9,6 +9,15 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -1429,10 +1438,17 @@ void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
 void InstructionSelector::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     Node* node) {
+#if 1
+  TRACE("-> EmitPrepare %lu (%p, %p)\n", arguments->size(), call_descriptor,
+        node);
+#endif
   X64OperandGenerator g(this);
 
   // Prepare for C function call.
   if (call_descriptor->IsCFunctionCall()) {
+#if 1
+    TRACE("-- isCFunctionCall\n");
+#endif
     Emit(kArchPrepareCallCFunction | MiscField::encode(static_cast<int>(
                                          call_descriptor->ParameterCount())),
          0, nullptr, 0, nullptr);
@@ -1477,6 +1493,9 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   }
+#if 1
+  TRACE("<- EmitPrepare\n");
+#endif
 }
 
 void InstructionSelector::EmitPrepareResults(

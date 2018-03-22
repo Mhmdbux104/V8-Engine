@@ -13,14 +13,35 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 namespace v8 {
 namespace internal {
 namespace wasm {
 
 uint32_t ExtractDirectCallIndex(wasm::Decoder& decoder, const byte* pc) {
+#if 0
+  TRACE("pc = %p -> %d\n", pc, *pc);
+#endif
+#if 0
+  if (static_cast<int>(kExprCallFunction) != static_cast<int>(*pc)) return 2;
+#endif
+#if 0
   DCHECK_EQ(static_cast<int>(kExprCallFunction), static_cast<int>(*pc));
+#endif
   decoder.Reset(pc + 1, pc + 6);
   uint32_t call_idx = decoder.consume_u32v("call index");
+#if 1
+  TRACE("call_idx = %u\n", call_idx);
+  DCHECK_EQ(static_cast<int>(kExprCallFunction), static_cast<int>(*pc));
+#endif
   DCHECK(decoder.ok());
   DCHECK_GE(kMaxInt, call_idx);
   return call_idx;
@@ -94,6 +115,15 @@ bool CodeSpecialization::ApplyToWholeModule(NativeModule* native_module,
   // Patch all wasm functions.
   for (int num_wasm_functions = static_cast<int>(wasm_functions->size());
        func_index < num_wasm_functions; ++func_index) {
+#if 1
+    {
+      WasmName name = Vector<const char>::cast(
+          compiled_module->shared()->GetRawFunctionName(func_index));
+      std::string func_name;
+      func_name.assign(name.start(), static_cast<size_t>(name.length()));
+      TRACE("Compiling function %s, %d\n", func_name.c_str(), func_index);
+    }
+#endif
     WasmCode* wasm_function = native_module->GetCode(func_index);
     // TODO(clemensh): Get rid of this nullptr check
     if (wasm_function == nullptr ||
@@ -101,6 +131,9 @@ bool CodeSpecialization::ApplyToWholeModule(NativeModule* native_module,
       continue;
     }
     changed |= ApplyToWasmCode(wasm_function, icache_flush_mode);
+#if 1
+    TRACE("changed = %d\n", changed);
+#endif
   }
 
   // Patch all exported functions (JS_TO_WASM_FUNCTION).
@@ -170,6 +203,9 @@ bool CodeSpecialization::ApplyToWasmCode(wasm::WasmCode* code,
     RelocInfo::Mode mode = it.rinfo()->rmode();
     switch (mode) {
       case RelocInfo::WASM_CALL: {
+#if 1
+        TRACE("WASM_CALL: %p\n", it.rinfo());
+#endif
         DCHECK(reloc_direct_calls);
         // Iterate simultaneously over the relocation information and the source
         // position table. For each call in the reloc info, move the source
@@ -177,15 +213,24 @@ bool CodeSpecialization::ApplyToWasmCode(wasm::WasmCode* code,
         // the respective call. Then extract the call index from the module wire
         // bytes to find the new compiled function.
         size_t offset = it.rinfo()->pc() - code->instructions().start();
+#if 1
+        TRACE("offset = %d\n", static_cast<int>(offset));
+#endif
         if (!patch_direct_calls_helper) {
           patch_direct_calls_helper.emplace(relocate_direct_calls_module_,
                                             code);
         }
         int byte_pos = AdvanceSourcePositionTableIterator(
-            patch_direct_calls_helper->source_pos_it, offset);
+            patch_direct_calls_helper->source_pos_it, static_cast<int>(offset));
+#if 1
+        TRACE("byte_pos = %d\n", byte_pos);
+#endif
         uint32_t called_func_index = ExtractDirectCallIndex(
             patch_direct_calls_helper->decoder,
             patch_direct_calls_helper->func_bytes + byte_pos);
+#if 1
+        TRACE("called func index = %d\n", called_func_index);
+#endif
         const WasmCode* new_code = native_module->GetCode(called_func_index);
         it.rinfo()->set_wasm_call_address(new_code->instructions().start(),
                                           icache_flush_mode);
@@ -198,6 +243,8 @@ bool CodeSpecialization::ApplyToWasmCode(wasm::WasmCode* code,
 
   return changed;
 }
+
+#undef TRACE
 
 }  // namespace wasm
 }  // namespace internal

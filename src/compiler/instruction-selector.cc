@@ -16,6 +16,22 @@
 #include "src/compiler/state-values-utils.h"
 #include "src/deoptimizer.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
+#define TRACE_BLOCK(...)                     \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      __VA_ARGS__                            \
+    }                                        \
+  } while (false)
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -2539,6 +2555,9 @@ void InstructionSelector::VisitConstant(Node* node) {
 
 
 void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
+#if 1
+  TRACE("-> is::VisitCall(%p)\n", node);
+#endif
   OperandGenerator g(this);
   auto call_descriptor = CallDescriptorOf(node->op());
 
@@ -2574,17 +2593,31 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
     case CallDescriptor::kCallAddress:
       opcode = kArchCallCFunction | MiscField::encode(static_cast<int>(
                                         call_descriptor->ParameterCount()));
+#if 1
+      TRACE("kCallAddress:");
+#endif
       break;
     case CallDescriptor::kCallCodeObject:
       opcode = kArchCallCodeObject | MiscField::encode(flags);
+#if 1
+      TRACE("kCallCodeObject:");
+#endif
       break;
     case CallDescriptor::kCallJSFunction:
       opcode = kArchCallJSFunction | MiscField::encode(flags);
+#if 1
+      TRACE("kCallJsFunction:");
+#endif
       break;
     case CallDescriptor::kCallWasmFunction:
       opcode = kArchCallWasmFunction | MiscField::encode(flags);
+      TRACE("kCallWasmFunction:");
       break;
   }
+
+#if 1
+  TRACE("opcode = %x\n", opcode);
+#endif
 
   // Emit the call instruction.
   size_t const output_count = buffer.outputs.size();
@@ -2594,6 +2627,11 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
            &buffer.instruction_args.front());
   if (instruction_selection_failed()) return;
   call_instr->MarkAsCall();
+#if 1
+  TRACE("AsCall %p = %x\n", call_instr, call_instr->IsCall());
+  TRACE_BLOCK({ call_instr->Print(); });
+  TRACE("<- visit call\n");
+#endif
 
   EmitPrepareResults(&(buffer.output_nodes), call_descriptor, node);
 }
@@ -2611,6 +2649,9 @@ void InstructionSelector::VisitCallWithCallerSavedRegisters(
 }
 
 void InstructionSelector::VisitTailCall(Node* node) {
+#if 1
+  TRACE("->is::VisitTailCall(%p)\n", node);
+#endif
   OperandGenerator g(this);
   auto call_descriptor = CallDescriptorOf(node->op());
 
@@ -2680,9 +2721,28 @@ void InstructionSelector::VisitTailCall(Node* node) {
   buffer.instruction_args.push_back(g.TempImmediate(first_unused_stack_slot));
 
   // Emit the tailcall instruction.
+#if 0
   Emit(opcode, 0, nullptr, buffer.instruction_args.size(),
        &buffer.instruction_args.front(), temps.size(),
        temps.empty() ? nullptr : &temps.front());
+#else
+  Instruction* call_instr =
+      Emit(opcode, 0, nullptr, buffer.instruction_args.size(),
+           &buffer.instruction_args.front(), temps.size(),
+           temps.empty() ? nullptr : &temps.front());
+  TRACE("call_instr = %p\n", call_instr);
+  TRACE_BLOCK({  // why does this break snapshot?
+    TRACE("failed = %d\n", instruction_selection_failed());
+    TRACE_BLOCK({ call_instr->Print(); });
+    if (instruction_selection_failed()) return;
+#if 0
+    call_instr->MarkAsCall();
+#endif
+    TRACE("AsCall %p = %x\n", call_instr, call_instr->IsCall());
+    TRACE_BLOCK({ call_instr->Print(); });
+  });
+  TRACE("<- visit tail call\n");
+#endif
 }
 
 
@@ -2921,6 +2981,8 @@ int32_t InstructionSelector::Pack4Lanes(const uint8_t* shuffle, uint8_t mask) {
   }
   return result;
 }
+
+#undef TRACE
 
 }  // namespace compiler
 }  // namespace internal

@@ -10,6 +10,15 @@
 #include "src/compiler/state-values-utils.h"
 #include "src/source-position.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -882,11 +891,20 @@ void InstructionSequence::EndBlock(RpoNumber rpo) {
 
 
 int InstructionSequence::AddInstruction(Instruction* instr) {
+#if 1
+  TRACE("AddInstruction %p\n", instr);
+  if (instr && FLAG_experimental_wasm_tail_calls) {
+    instr->Print();
+  }
+#endif
   DCHECK_NOT_NULL(current_block_);
   int index = static_cast<int>(instructions_.size());
   instr->set_block(current_block_);
   instructions_.push_back(instr);
   if (instr->NeedsReferenceMap()) {
+#if 1
+    TRACE("NeedsReferenceMap\n");
+#endif
     DCHECK_NULL(instr->reference_map());
     ReferenceMap* reference_map = new (zone()) ReferenceMap(zone());
     reference_map->set_instruction_position(index);

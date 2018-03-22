@@ -44,6 +44,15 @@
 #include "src/simulator.h"  // For flushing instruction cache.
 #include "src/snapshot/serializer-common.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -233,6 +242,9 @@ Address RelocInfo::wasm_call_address() const {
 void RelocInfo::set_wasm_call_address(Address address,
                                       ICacheFlushMode icache_flush_mode) {
   DCHECK_EQ(rmode_, WASM_CALL);
+#if 1
+  TRACE("set_call_Address(%s)\n", address);
+#endif
   Assembler::set_target_address_at(pc_, constant_pool_, address,
                                    icache_flush_mode);
 }
@@ -509,6 +521,9 @@ bool RelocInfo::RequiresRelocation(const CodeDesc& desc) {
                   RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
                   RelocInfo::kApplyMask;
   RelocIterator it(desc, mode_mask);
+#if 1
+  TRACE("Requires relocation = %d\n", !it.done());
+#endif
   return !it.done();
 }
 #endif
@@ -901,6 +916,15 @@ void Assembler::RequestHeapObject(HeapObjectRequest request) {
   request.set_offset(pc_offset());
   heap_object_requests_.push_front(request);
 }
+
+#if 1
+RelocInfo::RelocInfo(byte* pc, Mode rmode, intptr_t data, Code* host)
+    : pc_(pc), rmode_(rmode), data_(data), host_(host) {
+  TRACE("reloc(%p, %u, %ld, %p)\n", pc, rmode, data, host);
+}
+#endif
+
+#undef TRACE
 
 }  // namespace internal
 }  // namespace v8

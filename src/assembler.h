@@ -415,8 +415,12 @@ class RelocInfo {
 
   RelocInfo() = default;
 
+#if 0
   RelocInfo(byte* pc, Mode rmode, intptr_t data, Code* host)
       : pc_(pc), rmode_(rmode), data_(data), host_(host) {}
+#else
+  RelocInfo(byte* pc, Mode rmode, intptr_t data, Code* host);
+#endif
 
   static inline bool IsRealRelocMode(Mode mode) {
     return mode >= FIRST_REAL_RELOC_MODE && mode <= LAST_REAL_RELOC_MODE;

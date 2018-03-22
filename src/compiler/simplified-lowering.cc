@@ -28,6 +28,15 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#if 1
+#define TRACE_TAIL(...)                      \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 // Macro for outputting trace information from representation inference.
 #define TRACE(...)                                      \
   do {                                                  \
@@ -1026,6 +1035,9 @@ class RepresentationSelector {
   }
 
   void VisitCall(Node* node, SimplifiedLowering* lowering) {
+#if 1
+    TRACE_TAIL("VisitCall(%p)\n", node);
+#endif
     auto call_descriptor = CallDescriptorOf(node->op());
     int params = static_cast<int>(call_descriptor->ParameterCount());
     int value_input_count = node->op()->ValueInputCount();
@@ -1546,6 +1558,9 @@ class RepresentationSelector {
       case IrOpcode::kPhi:
         return VisitPhi(node, truncation, lowering);
       case IrOpcode::kCall:
+#if 1
+      case IrOpcode::kTailCall:
+#endif
         return VisitCall(node, lowering);
 
       //------------------------------------------------------------------

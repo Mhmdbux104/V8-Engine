@@ -15,6 +15,15 @@
 #include "src/x64/assembler-x64.h"
 #include "src/x64/macro-assembler-x64.h"
 
+#if 1
+#define TRACE(...)                           \
+  do {                                       \
+    if (FLAG_experimental_wasm_tail_calls) { \
+      fprintf(stderr, __VA_ARGS__);          \
+    }                                        \
+  } while (false)
+#endif
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -640,8 +649,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
   X64OperandConverter i(this, instr);
   InstructionCode opcode = instr->opcode();
   ArchOpcode arch_opcode = ArchOpcodeField::decode(opcode);
+#if 0
+  fprintf(stderr, "assemble opcode=%d, a_opcode=%d\n", opcode, arch_opcode);
+#endif
   switch (arch_opcode) {
     case kArchCallCodeObject: {
+#if 1
+      TRACE("assemble opcode=%d, a_opcode=%d\n", opcode, arch_opcode);
+      TRACE("case kArchCallCodeObject=%d:\n", kArchCallCodeObject);
+#endif
       if (HasImmediateInput(instr, 0)) {
         Handle<Code> code = i.InputCode(0);
         __ Call(code, RelocInfo::CODE_TARGET);
@@ -659,6 +675,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchCallWasmFunction: {
+#if 1
+      TRACE("assemble opcode=%d, a_opcode=%d\n", opcode, arch_opcode);
+      TRACE("case kArchCallWasmFucntion:\n");
+#endif
       if (HasImmediateInput(instr, 0)) {
         Address wasm_code = reinterpret_cast<Address>(
             i.ToConstant(instr->InputAt(0)).ToInt64());
@@ -685,6 +705,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kArchTailCallCodeObjectFromJSFunction:
     case kArchTailCallCodeObject: {
+#if 1
+      TRACE("assemble opcode=%d, a_opcode=%d\n", opcode, arch_opcode);
+      TRACE("case kArchTailCallCodeObject:\n");
+#endif
       if (arch_opcode == kArchTailCallCodeObjectFromJSFunction) {
         AssemblePopArgumentsAdaptorFrame(kJavaScriptCallArgCountRegister,
                                          i.TempRegister(0), i.TempRegister(1),
@@ -708,6 +732,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallWasm: {
+#if 1
+      TRACE("assemble opcode=%d, a_opcode=%d\n", opcode, arch_opcode);
+      TRACE("case kArchTailCallWasm:\n");
+#endif
       if (HasImmediateInput(instr, 0)) {
         Address wasm_code = reinterpret_cast<Address>(
             i.ToConstant(instr->InputAt(0)).ToInt64());
@@ -725,6 +753,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ jmp(reg);
         }
       }
+#if 1
+      RecordCallPosition(instr);
+#endif
       unwinding_info_writer_.MarkBlockWillExit();
       frame_access_state()->ClearSPDelta();
       frame_access_state()->SetFrameAccessToDefault();
