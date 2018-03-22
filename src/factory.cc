@@ -3309,8 +3309,5 @@ Handle<Map> NewFunctionArgs::GetMap(Isolate* isolate) const {
   UNREACHABLE();
 }
 
-#undef RETURN_OBJECT_UNLESS_RETRY
-#undef CALL_HEAP_FUNCTION
-
 }  // namespace internal
 }  // namespace v8
