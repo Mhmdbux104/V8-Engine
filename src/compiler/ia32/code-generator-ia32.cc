@@ -1761,6 +1761,43 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                    i.InputOperand(2), i.InputInt8(1) << 4);
       break;
     }
+    case kIA32F32x4SConvertI32x4: {
+      __ Cvtdq2ps(i.OutputSimd128Register(), i.InputOperand(0));
+      break;
+    }
+    case kSSEF32x4UConvertI32x4: {
+      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      XMMRegister dst = i.OutputSimd128Register();
+      // Convert the least significant bit.
+      __ pcmpeqd(kScratchDoubleReg, kScratchDoubleReg);
+      __ psrld(kScratchDoubleReg, 31);
+      __ pand(kScratchDoubleReg, dst);
+      __ cvtdq2ps(kScratchDoubleReg, kScratchDoubleReg);
+      // Convert value / 2.
+      __ psrld(dst, 1);
+      __ cvtdq2ps(dst, dst);
+      // Get final result.
+      __ addps(dst, dst);
+      __ addps(dst, kScratchDoubleReg);
+      break;
+    }
+    case kAVXF32x4UConvertI32x4: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
+      // Convert the least significant bit.
+      __ vpcmpeqd(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg);
+      __ vpsrld(kScratchDoubleReg, kScratchDoubleReg, 31);
+      __ vpand(kScratchDoubleReg, kScratchDoubleReg, src);
+      __ vcvtdq2ps(kScratchDoubleReg, kScratchDoubleReg);
+      // Convert value / 2.
+      __ vpsrld(dst, src, 1);
+      __ vcvtdq2ps(dst, dst);
+      // Get final result.
+      __ vaddps(dst, dst, dst);
+      __ vaddps(dst, dst, kScratchDoubleReg);
+      break;
+    }
     case kSSEF32x4Abs: {
       XMMRegister dst = i.OutputSimd128Register();
       Operand src = i.InputOperand(0);
