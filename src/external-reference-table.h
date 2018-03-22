@@ -57,6 +57,9 @@ class ExternalReferenceTable {
     return i * sizeof(ExternalReferenceEntry);
   }
 
+  ExternalReferenceTable() {}
+  void Init(Isolate* isolate);
+
  private:
   struct ExternalReferenceEntry {
     Address address;
@@ -66,8 +69,6 @@ class ExternalReferenceTable {
     ExternalReferenceEntry(Address address, const char* name)
         : address(address), name(name) {}
   };
-
-  explicit ExternalReferenceTable(Isolate* isolate);
 
   void Add(Address address, const char* name, int* index);
 
@@ -79,6 +80,8 @@ class ExternalReferenceTable {
   void AddStubCache(Isolate* isolate, int* index);
 
   ExternalReferenceEntry refs_[kSize];
+  bool is_initialized_ = false;
+
   DISALLOW_COPY_AND_ASSIGN(ExternalReferenceTable);
 };
 
