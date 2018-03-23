@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "facdf344_3fb2725f",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-23T22:24:57Z",
+      "side": 1,
+      "message": "Forgot to ask, are we sure dst !\u003d src? If so, then a DCHECK that they\u0027re distinct.",
+      "range": {
+        "startLine": 1787,
+        "startChar": 0,
+        "endLine": 1787,
+        "endChar": 50
+      },
+      "revId": "06f184bf3ceba14e037034e937083ae33e772202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f23b6816_c5feb039",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 1
@@ -49,6 +72,24 @@
       "side": 1,
       "message": "OK, that\u0027s interesting. Since SIMD isn\u0027t fully spec\u0027ed yet, it\u0027s not clear how much error we should tolerate, so I think it\u0027s better to try to match other platforms here, meaning we should go for the standard 0.5 ULP error.\n\nI played around a bit with this and I think I found a way to do this in 9 instructions with that accuracy for SSE. If this is correct, it should also be possible on AVX:\n\n      __ pcmpeqd(kScratchDoubleReg, kScratchDoubleReg);\n      __ psrld(kScratchDoubleReg, 8);   // mask \u003d 0x00ffffff\n      __ pand(kScratchDoubleReg, dst);  // get lo 24 bits\n      __ psubd(dst, kScratchDoubleReg); // get hi 8 bits\n      __ cvtdq2ps(kScratchDoubleReg, kScratchDoubleReg);  // convert lo exactly\n      __ psrld(dst, 1);  // divide by 2 to get in unsigned range\n      __ cvtdq2ps(dst, dst);  // convert hi exactly\n      __ addps(dst, dst);     // double hi, exactly\n      __ addps(dst, kScratchDoubleReg);  // add hi and lo, may round.",
       "parentUuid": "bf5b33f6_95f593ab",
+      "revId": "06f184bf3ceba14e037034e937083ae33e772202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0e7298_4ad00871",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-03-23T22:24:57Z",
+      "side": 1,
+      "message": "The partition into 8 and 24 bit pieces isn\u0027t critical. It could be 16 and 16.\n\nAnother thought - if we had pblendw implemented in the assembler, we could eliminate an instruction.\n      __ pxor(kScratchDoubleReg, kScratchDoubleReg);  // zeros\n      __ pblendw(kScratchDoubleReg, dst, 0x55);       // lo 16 bits\n      __ psubd(dst, kScratchDoubleReg);               // or pxor, hi 16 bits\n      ... same as before",
+      "parentUuid": "91676176_86419838",
       "revId": "06f184bf3ceba14e037034e937083ae33e772202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
