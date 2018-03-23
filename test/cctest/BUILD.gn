@@ -4,11 +4,28 @@
 
 import("../../gni/v8.gni")
 
+group("v8_cctest") {
+  testonly = true
+
+  data_deps = [
+    # TODO: Add base.
+    "../../tools:v8_testrunner",
+    ":cctest",
+  ]
+
+  data = [
+    "testcfg.py",
+    "cctest.status",
+    "interpreter/bytecode_expectations/",
+  ]
+}
+
 v8_executable("cctest") {
   testonly = true
   deps = [
     ":cctest_sources",
   ]
+
   configs = [
     "../..:external_config",
     "../..:internal_config_base",
