@@ -22,6 +22,30 @@
       "revId": "9430fcf9b431c72d4f30aaf13392578105790285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca3259d_701fa1a3",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-03-23T14:03:11Z",
+      "side": 1,
+      "message": "Oh brother, thanks!",
+      "parentUuid": "5627ecb0_32160fbc",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 26
+      },
+      "revId": "9430fcf9b431c72d4f30aaf13392578105790285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
