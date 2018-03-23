@@ -19040,6 +19040,7 @@ void JSArrayBuffer::Neuter() {
   set_byte_length(Smi::kZero);
   set_was_neutered(true);
   set_is_neuterable(false);
+  set_is_wasm_memory(false);
   // Invalidate the neutering protector.
   Isolate* const isolate = GetIsolate();
   if (isolate->IsArrayBufferNeuteringIntact()) {
