@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe8544cd_0ceefa68",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19043,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-03-23T23:15:01Z",
+      "side": 1,
+      "message": "If this is only set for wasm memories, can it be moved to the detach method instead?",
+      "revId": "19937b68aeda577581270c1e24ee8a2ffb6d362f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
