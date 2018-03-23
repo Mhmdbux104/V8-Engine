@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2156b2f6_6147e7d5",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-03-23T13:40:33Z",
+      "side": 1,
+      "message": "We should either remove this code or add an explicit check around the call that checks that the target is a constructor (at runtime). Not sure it\u0027s worth to have this optimization here at all, so maybe just drop it completely.",
+      "revId": "54efdb336068eb32671d1e7c4206d1fa1c530df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
