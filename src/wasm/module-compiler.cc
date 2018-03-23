@@ -167,7 +167,6 @@ class CompilationState {
   // When canceling the background_task_manager_, use {CancelAndWait} on
   // the CompilationState in order to cleanly clean up.
   CancelableTaskManager background_task_manager_;
-  std::shared_ptr<v8::TaskRunner> background_task_runner_;
   std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
 
   size_t num_background_tasks_ = 0;
@@ -2752,7 +2751,6 @@ AsyncCompileJob::AsyncCompileJob(Isolate* isolate,
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8::Platform* platform = V8::GetCurrentPlatform();
   foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
-  background_task_runner_ = platform->GetWorkerThreadsTaskRunner(v8_isolate);
   // The handles for the context and promise must be deferred.
   DeferredHandleScope deferred(isolate);
   context_ = Handle<Context>(*context);
@@ -2912,7 +2910,7 @@ void AsyncCompileJob::DoSync(Args&&... args) {
 }
 
 void AsyncCompileJob::StartBackgroundTask() {
-  background_task_runner_->PostTask(
+  V8::GetCurrentPlatform()->CallOnWorkerThread(
       base::make_unique<CompileTask>(this, false));
 }
 
@@ -3432,7 +3430,6 @@ CompilationState::CompilationState(Isolate* isolate, Handle<Context> context)
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Platform* platform = V8::GetCurrentPlatform();
   foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
-  background_task_runner_ = platform->GetWorkerThreadsTaskRunner(v8_isolate);
 
   // Register task manager for clean shutdown in case of an isolate shutdown.
   isolate_->wasm_engine()->Register(&background_task_manager_);
@@ -3550,8 +3547,9 @@ void CompilationState::RestartBackgroundTasks() {
   // TODO(wasm): Do not start more background tasks than the number of available
   // units in {compilation_units_}.
   for (; stopped_compilation_tasks_ > 0; --stopped_compilation_tasks_) {
-    background_task_runner_->PostTask(base::make_unique<BackgroundCompileTask>(
-        this, &background_task_manager_));
+    V8::GetCurrentPlatform()->CallOnWorkerThread(
+        base::make_unique<BackgroundCompileTask>(this,
+                                                 &background_task_manager_));
   }
 }
 
