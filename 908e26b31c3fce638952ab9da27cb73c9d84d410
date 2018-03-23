@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f37500f2_e7dcd890",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-23T16:30:31Z",
+      "side": 1,
+      "message": "It looks like it should break most inspector tests related to debugger, since we often do something like Runtime.evaluate({expression: \u0027debugger;...\u0027}) as well as ability to debug console commands in DevTools. Should we disable breaks only with throw_on_side_effect \u003d\u003d true?\nAt the same time I can see that most tests are successfully finished, so I am a little confused.",
+      "revId": "908e26b31c3fce638952ab9da27cb73c9d84d410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
