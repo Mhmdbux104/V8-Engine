@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d3b22ac8_ab959342",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-03-23T08:24:27Z",
+      "side": 1,
+      "message": "Indeed, this should not be needed anymore.",
+      "parentUuid": "e5168394_4ee12726",
+      "range": {
+        "startLine": 1182,
+        "startChar": 2,
+        "endLine": 1184,
+        "endChar": 41
+      },
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a072f827_1b78b810",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 16
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "I thought we explicitly selected LoadPoisoning::kDoPoison for the load operations from InterpreterAssembler - do we need to have the flag set in the raw-machine-assembler too? Can\u0027t we just wire in the appropriate nodes in InterpreterAssembler based on FLAG_untrusted_code_mitigations, and then DCHECK that if any poison nodes were emitted then the poisoning flag is set on the CompilationInfo during codegen?",
       "parentUuid": "edae3c53_f4e1b1f7",
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60796ccd_35baee14",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-03-23T08:24:27Z",
+      "side": 1,
+      "message": "I would prefer if the decision for inserting poisoned loads would be done here because it is more of a bottleneck.\n\nIs InstructionSelector::SupportsSpeculationPoisoning() still necessary? I was hoping by now we have all the ports working.",
+      "parentUuid": "d1638182_f5899a4e",
       "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -213,6 +255,29 @@
         "startChar": 0,
         "endLine": 507,
         "endChar": 69
+      },
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b58170_914c169a",
+        "filename": "src/ia32/interface-descriptors-ia32.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-03-23T08:24:27Z",
+      "side": 1,
+      "message": "As discussed above, this should not be needed anymore.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 39
       },
       "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
