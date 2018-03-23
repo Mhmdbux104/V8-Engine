@@ -5914,6 +5914,7 @@ void OOMCallback(const char* location, bool is_heap_oom) {
 }
 
 UNINITIALIZED_TEST(OutOfMemory) {
+  if (FLAG_verify_heap || FLAG_stress_incremental_marking) return;
   FLAG_max_old_space_size = kHeapLimit / MB;
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
@@ -5998,6 +5999,7 @@ size_t MemoryAllocatorSizeFromHeapCapacity(size_t capacity) {
 }
 
 UNINITIALIZED_TEST(OutOfMemorySmallObjects) {
+  if (FLAG_verify_heap || FLAG_stress_incremental_marking) return;
   const size_t kOldGenerationLimit = 300 * MB;
   FLAG_max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
@@ -6028,6 +6030,7 @@ UNINITIALIZED_TEST(OutOfMemorySmallObjects) {
 }
 
 UNINITIALIZED_TEST(OutOfMemoryLargeObjects) {
+  if (FLAG_verify_heap || FLAG_stress_incremental_marking) return;
   const size_t kOldGenerationLimit = 300 * MB;
   FLAG_max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
