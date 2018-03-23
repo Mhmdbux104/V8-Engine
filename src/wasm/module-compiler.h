@@ -190,7 +190,6 @@ class AsyncCompileJob {
   Handle<Code> centry_stub_;
 
   std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
-  std::shared_ptr<v8::TaskRunner> background_task_runner_;
   // The number of background tasks which stopped executing within a step.
   base::AtomicNumber<int32_t> stopped_tasks_{0};
 
