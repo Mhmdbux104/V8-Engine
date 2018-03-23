@@ -1835,7 +1835,6 @@ void TurboAssembler::AssertZeroExtended(Register int32_register) {
   }
 }
 
-
 void MacroAssembler::AssertFunction(Register object) {
   if (emit_debug_code()) {
     testb(object, Immediate(kSmiTagMask));

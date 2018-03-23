@@ -488,6 +488,7 @@ void MacroAssembler::AssertFixedArray(Register object) {
   }
 }
 
+
 void MacroAssembler::AssertFunction(Register object) {
   if (emit_debug_code()) {
     test(object, Immediate(kSmiTagMask));
