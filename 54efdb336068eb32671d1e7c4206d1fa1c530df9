@@ -16,6 +16,24 @@
       "revId": "54efdb336068eb32671d1e7c4206d1fa1c530df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75f4675_99c56898",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-23T13:42:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2156b2f6_6147e7d5",
+      "revId": "54efdb336068eb32671d1e7c4206d1fa1c530df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
