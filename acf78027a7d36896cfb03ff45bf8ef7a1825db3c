@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "734b533b_ecaadf6d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4560,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-23T08:43:54Z",
+      "side": 1,
+      "message": "Consider introducing aliased enum values named FIRST_CONTEXT_TYPE and LAST_CONTEXT_TYPE for this kind of comparisons.",
+      "range": {
+        "startLine": 4560,
+        "startChar": 59,
+        "endLine": 4560,
+        "endChar": 77
+      },
+      "revId": "acf78027a7d36896cfb03ff45bf8ef7a1825db3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
