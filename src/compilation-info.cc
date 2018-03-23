@@ -79,7 +79,13 @@ CompilationInfo::CompilationInfo(Vector<const char> debug_name,
       dependencies_(nullptr),
       bailout_reason_(BailoutReason::kNoReason),
       optimization_id_(-1),
-      debug_name_(debug_name) {}
+      debug_name_(debug_name) {
+#if ENABLE_GDB_JIT_INTERFACE
+#if DEBUG
+  MarkAsSourcePositionsEnabled();
+#endif
+#endif
+}
 
 CompilationInfo::~CompilationInfo() {
   if (GetFlag(kDisableFutureOptimization) && has_shared_info()) {
