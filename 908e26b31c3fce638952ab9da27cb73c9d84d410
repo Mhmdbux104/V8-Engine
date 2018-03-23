@@ -16,6 +16,24 @@
       "revId": "908e26b31c3fce638952ab9da27cb73c9d84d410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd62cfb3_7f7c2f7f",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-03-23T17:11:55Z",
+      "side": 1,
+      "message": "Agree. I\u0027ll fix that. And I should add a test anyways.",
+      "parentUuid": "f37500f2_e7dcd890",
+      "revId": "908e26b31c3fce638952ab9da27cb73c9d84d410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
