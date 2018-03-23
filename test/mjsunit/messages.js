@@ -49,7 +49,7 @@ test(function() {
   var a = [1, 2];
   Object.freeze(a);
   a.splice(1, 1, [1]);
-}, "Cannot modify frozen array elements", TypeError);
+}, "Cannot assign to read only property '1' of object '[object Array]'", TypeError);
 
 // kArrayFunctionsOnSealed
 test(function() {
