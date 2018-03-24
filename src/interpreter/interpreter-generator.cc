@@ -290,6 +290,7 @@ IGNITION_HANDLER(StaCurrentContextSlot, InterpreterAssembler) {
   Node* value = GetAccumulator();
   Node* slot_index = BytecodeOperandIdx(0);
   Node* slot_context = GetContext();
+  CheckObjectForSideEffect(slot_context, slot_context);
   StoreContextElement(slot_context, slot_index, value);
   Dispatch();
 }

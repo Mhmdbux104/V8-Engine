@@ -408,6 +408,8 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(MaxSmi)                              \
   V(NewObject)                           \
   V(StringMaxLength)                     \
+  V(RemoveArrayHoles)                    \
+  V(SmiLexicographicCompare)             \
   /* Test */                             \
   V(GetOptimizationStatus)               \
   V(OptimizeFunctionOnNextCall)          \
@@ -572,6 +574,7 @@ bool BytecodeHasNoSideEffect(interpreter::Bytecode bytecode) {
     // Bytecodes with runtime check.
     case Bytecode::kStaKeyedProperty:
     case Bytecode::kStaNamedProperty:
+    case Bytecode::kStaCurrentContextSlot:
       return true;
     default:
       if (FLAG_trace_side_effect_free_debug_evaluate) {

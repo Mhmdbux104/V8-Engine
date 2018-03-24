@@ -72,7 +72,7 @@ function listener(event, exec_state, event_data, data) {
       "map", "findIndex"
     ];
     var fails = ["toString", "join", "toLocaleString", "pop", "push", "reverse",
-      "shift", "unshift", "splice", "sort", "copyWithin"];
+      "shift", "unshift", "splice", "copyWithin"];
     for (f of Object.getOwnPropertyNames(Array.prototype)) {
       if (typeof Array.prototype[f] === "function") {
         if (fails.includes(f)) {
@@ -97,6 +97,8 @@ function listener(event, exec_state, event_data, data) {
     success([3,3], 'new Array(2).fill(3)');
     // should fail on attempt to change visited_arrays
     fail('array.reduce((x,y) => [x + y], "")');
+    success([1,2,3], `[3,2,1].sort()`);
+    fail(`array.sort()`);
 
     // Test ArrayBuffer functions.
     success(3, `array_buffer.byteLength`);

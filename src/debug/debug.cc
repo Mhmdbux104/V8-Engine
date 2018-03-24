@@ -2282,7 +2282,7 @@ bool Debug::PerformSideEffectCheckForCallback(Object* callback_info) {
 
 bool Debug::PerformSideEffectCheckForObject(Handle<Object> object) {
   DCHECK(isolate_->needs_side_effect_check());
-  if (object->IsJSObject()) {
+  if (object->IsHeapObject()) {
     Address address = Handle<HeapObject>::cast(object)->address();
     if (temporary_objects_.find(address) != temporary_objects_.end()) {
       return true;
