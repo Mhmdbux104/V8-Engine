@@ -955,7 +955,7 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCreateClosure, node->opcode());
   CreateClosureParameters const& p = CreateClosureParametersOf(node->op());
   Handle<SharedFunctionInfo> shared = p.shared_info();
-  Handle<FeedbackCell> feedback_cell = p.feedback_cell();
+  Handle<HeapObject> feedback_cell = p.feedback_cell();
   Handle<Code> code = p.code();
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
@@ -964,7 +964,8 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   // Use inline allocation of closures only for instantiation sites that have
   // seen more than one instantiation, this simplifies the generated code and
   // also serves as a heuristic of which allocation sites benefit from it.
-  if (feedback_cell->map() != isolate()->heap()->many_closures_cell_map()) {
+  if (!feedback_cell->IsSharedFunctionInfo() &&
+      feedback_cell->map() != isolate()->heap()->many_closures_cell_map()) {
     // The generic path can only create closures for user functions.
     DCHECK_EQ(isolate()->builtins()->builtin(Builtins::kCompileLazy), *code);
     return NoChange();

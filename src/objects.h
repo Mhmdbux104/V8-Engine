@@ -3405,7 +3405,7 @@ class JSFunction: public JSObject {
 
   // [feedback_cell]: The FeedbackCell used to hold the FeedbackVector
   // eventually.
-  DECL_ACCESSORS(feedback_cell, FeedbackCell)
+  DECL_ACCESSORS(feedback_cell, HeapObject)
 
   // feedback_vector() can be used once the function is compiled.
   inline FeedbackVector* feedback_vector() const;

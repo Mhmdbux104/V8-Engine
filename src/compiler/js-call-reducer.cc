@@ -1477,7 +1477,6 @@ Reduction JSCallReducer::ReduceArrayMap(Node* node,
       isolate());
   Node* array_constructor = jsgraph()->HeapConstant(handle_constructor);
 
-
   Node* k = jsgraph()->ZeroConstant();
 
   // If we have unreliable maps, we need a map check.
@@ -4537,7 +4536,6 @@ Reduction JSCallReducer::ReduceArrayPrototypeShift(Node* node) {
         graph()->NewNode(common()->EffectPhi(2), etrue1, efalse1, if_false0);
     vfalse0 = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
                                vtrue1, vfalse1, if_false0);
-    }
 
     control = graph()->NewNode(common()->Merge(2), if_true0, if_false0);
     effect = graph()->NewNode(common()->EffectPhi(2), etrue0, efalse0, control);
@@ -4554,6 +4552,7 @@ Reduction JSCallReducer::ReduceArrayPrototypeShift(Node* node) {
 
     ReplaceWithValue(node, value, effect, control);
     return Replace(value);
+  }
 }
 
 Reduction JSCallReducer::ReduceArrayIterator(Node* node, IterationKind kind) {
@@ -5406,21 +5405,19 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
   Handle<SharedFunctionInfo> resolve_shared(
       native_context()->promise_capability_default_resolve_shared_fun(),
       isolate());
-  Node* resolve = effect =
-      graph()->NewNode(javascript()->CreateClosure(
-                           resolve_shared, factory()->many_closures_cell(),
-                           handle(resolve_shared->GetCode(), isolate())),
-                       promise_context, effect, control);
+  Node* resolve = effect = graph()->NewNode(
+      javascript()->CreateClosure(resolve_shared, resolve_shared,
+                                  handle(resolve_shared->GetCode(), isolate())),
+      promise_context, effect, control);
 
   // Allocate the closure for the reject case.
   Handle<SharedFunctionInfo> reject_shared(
       native_context()->promise_capability_default_reject_shared_fun(),
       isolate());
-  Node* reject = effect =
-      graph()->NewNode(javascript()->CreateClosure(
-                           reject_shared, factory()->many_closures_cell(),
-                           handle(reject_shared->GetCode(), isolate())),
-                       promise_context, effect, control);
+  Node* reject = effect = graph()->NewNode(
+      javascript()->CreateClosure(reject_shared, reject_shared,
+                                  handle(reject_shared->GetCode(), isolate())),
+      promise_context, effect, control);
 
   // Re-use the params from above, but actually set the promise parameter now.
   checkpoint_params[1] = promise;
@@ -5713,18 +5710,17 @@ Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
         native_context()->promise_catch_finally_shared_fun(), isolate());
     catch_true = etrue =
         graph()->NewNode(javascript()->CreateClosure(
-                             catch_finally, factory()->many_closures_cell(),
+                             catch_finally, catch_finally,
                              handle(catch_finally->GetCode(), isolate())),
                          context, etrue, if_true);
 
     // Allocate the closure for the fulfill case.
     Handle<SharedFunctionInfo> then_finally(
         native_context()->promise_then_finally_shared_fun(), isolate());
-    then_true = etrue =
-        graph()->NewNode(javascript()->CreateClosure(
-                             then_finally, factory()->many_closures_cell(),
-                             handle(then_finally->GetCode(), isolate())),
-                         context, etrue, if_true);
+    then_true = etrue = graph()->NewNode(
+        javascript()->CreateClosure(then_finally, then_finally,
+                                    handle(then_finally->GetCode(), isolate())),
+        context, etrue, if_true);
   }
 
   Node* if_false = graph()->NewNode(common()->IfFalse(), branch);

@@ -88,6 +88,8 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
 
     BIND(&no_closures);
     StoreMapNoWriteBarrier(feedback_cell, Heap::kOneClosureCellMapRootIndex);
+    StoreObjectField(feedback_cell, FeedbackCell::kValueOffset,
+                     shared_function_info);
     Goto(&cell_done);
 
     BIND(&one_closure);

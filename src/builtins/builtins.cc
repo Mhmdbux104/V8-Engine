@@ -412,7 +412,6 @@ bool Builtins::IsIsolateIndependent(int index) {
     case kDivide:
     case kEqual:
     case kFastConsoleAssert:
-    case kFastNewClosure:
     case kFastNewFunctionContextEval:
     case kFastNewFunctionContextFunction:
     case kFastNewObject:

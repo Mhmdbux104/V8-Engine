@@ -901,7 +901,15 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // Load the feedback vector from the closure.
   __ movp(feedback_vector,
           FieldOperand(closure, JSFunction::kFeedbackCellOffset));
+  if (FLAG_debug_code) {
+    __ CmpObjectType(feedback_vector, FEEDBACK_CELL_TYPE, rax);
+    __ Assert(equal, AbortReason::kExpectedFeedbackVector);
+  }
   __ movp(feedback_vector, FieldOperand(feedback_vector, Cell::kValueOffset));
+  if (FLAG_debug_code) {
+    __ CmpObjectType(feedback_vector, FEEDBACK_VECTOR_TYPE, rax);
+    __ Assert(equal, AbortReason::kExpectedFeedbackVector);
+  }
   // Read off the optimized code slot in the feedback vector, and if there
   // is optimized code or an optimization marker, call that instead.
   MaybeTailCallOptimizedCodeSlot(masm, feedback_vector, rcx, r14, r15);
@@ -1363,16 +1371,19 @@ void Builtins::Generate_CompileLazy(MacroAssembler* masm) {
   // Do we have a valid feedback vector?
   __ movp(feedback_vector,
           FieldOperand(closure, JSFunction::kFeedbackCellOffset));
+  __ CmpObjectType(feedback_vector, FEEDBACK_CELL_TYPE, rcx);
+  __ j(not_equal, &gotta_call_runtime);
   __ movp(feedback_vector, FieldOperand(feedback_vector, Cell::kValueOffset));
-  __ JumpIfRoot(feedback_vector, Heap::kUndefinedValueRootIndex,
-                &gotta_call_runtime);
+  __ CmpObjectType(feedback_vector, FEEDBACK_VECTOR_TYPE, rcx);
+  __ j(not_equal, &gotta_call_runtime);
 
   // Is there an optimization marker or optimized code in the feedback vector?
   MaybeTailCallOptimizedCodeSlot(masm, feedback_vector, rcx, r14, r15);
 
   // We found no optimized code. Infer the code object needed for the SFI.
   Register entry = rcx;
-  __ movp(entry, FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
+  __ movp(entry, FieldOperand(feedback_vector,
+                              FeedbackVector::kSharedFunctionInfoOffset));
   __ movp(entry, FieldOperand(entry, SharedFunctionInfo::kFunctionDataOffset));
   GetSharedFunctionInfoCode(masm, entry, rbx);
 
@@ -2219,10 +2230,37 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   StackArgumentsAccessor args(rsp, rax);
   __ AssertFunction(rdi);
 
+  // Load the SharedFunctionInfo into rdx.
+  {
+    Label sfi_loaded;
+
+    // Load the FeedbackVector slot first.
+    __ movp(rdx, FieldOperand(rdi, JSFunction::kFeedbackCellOffset));
+
+    // If it's actually a SharedFunctionInfo, we're done.
+    __ CmpObjectType(rdx, SHARED_FUNCTION_INFO_TYPE, rbx);
+    __ j(equal, &sfi_loaded);
+
+    // Otherwise, load the cell.
+    __ movp(rdx, FieldOperand(rdx, FeedbackCell::kValueOffset));
+
+    // If the cell's value is a SharedFunctionInfo, we're done.
+    __ CmpObjectType(rdx, SHARED_FUNCTION_INFO_TYPE, rbx);
+    __ j(equal, &sfi_loaded);
+
+    // Otherwise, load it from the feedback vector.
+    if (FLAG_debug_code) {
+      __ CmpObjectType(rdx, FEEDBACK_VECTOR_TYPE, rbx);
+      __ Check(equal, AbortReason::kExpectedFeedbackVector);
+    }
+    __ movp(rdx, FieldOperand(rdx, FeedbackVector::kSharedFunctionInfoOffset));
+
+    __ bind(&sfi_loaded);
+  }
+
   // ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
   // Check that the function is not a "classConstructor".
   Label class_constructor;
-  __ movp(rdx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kCompilerHintsOffset),
            Immediate(SharedFunctionInfo::IsClassConstructorBit::kMask));
   __ j(not_zero, &class_constructor);

@@ -368,11 +368,17 @@ void FeedbackCell::FeedbackCellVerify() {
   CHECK(IsFeedbackCell());
   Isolate* const isolate = GetIsolate();
   VerifyHeapPointer(value());
-  CHECK(value()->IsUndefined(isolate) || value()->IsFeedbackVector());
+  if (map() == isolate->heap()->no_closures_cell_map()) {
+    CHECK(value()->IsUndefined(isolate));
+  } else {
+    CHECK(value()->IsSharedFunctionInfo() || value()->IsFeedbackVector());
+  }
 }
 
 void FeedbackVector::FeedbackVectorVerify() {
   CHECK(IsFeedbackVector());
+  VerifyHeapPointer(shared_function_info());
+  CHECK(shared_function_info()->IsSharedFunctionInfo());
   MaybeObject* code = optimized_code_weak_or_smi();
   MaybeObject::VerifyMaybeObjectPointer(code);
   CHECK(code->IsSmi() || code->IsClearedWeakHeapObject() ||
@@ -829,7 +835,8 @@ void JSFunction::JSFunctionVerify() {
   CHECK(IsJSFunction());
   JSObjectVerify();
   VerifyHeapPointer(feedback_cell());
-  CHECK(feedback_cell()->IsFeedbackCell());
+  CHECK(feedback_cell()->IsFeedbackCell() ||
+        feedback_cell()->IsSharedFunctionInfo());
   CHECK(code()->IsCode());
   CHECK(map()->is_callable());
   if (has_prototype_slot()) {
