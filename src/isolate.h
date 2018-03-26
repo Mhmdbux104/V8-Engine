@@ -71,7 +71,6 @@ class DescriptorLookupCache;
 class EmptyStatement;
 class EternalHandles;
 class ExternalCallbackScope;
-class ExternalReferenceTable;
 class Factory;
 class HandleScopeImplementer;
 class HeapObjectToIndexHashMap;
@@ -862,14 +861,6 @@ class Isolate {
   ISOLATE_INIT_LIST(GLOBAL_ACCESSOR)
 #undef GLOBAL_ACCESSOR
 
-  ExternalReferenceTable* external_reference_table() const {
-    return heap_.external_reference_table_;
-  }
-
-  void set_external_reference_table(ExternalReferenceTable* v) {
-    heap_.external_reference_table_ = v;
-  }
-
 #define GLOBAL_ARRAY_ACCESSOR(type, name, length)                       \
   inline type* name() {                                                 \
     DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_);        \
@@ -1268,6 +1259,10 @@ class Isolate {
     return builtins_constants_table_builder_;
   }
 
+  static const uint8_t* CurrentEmbeddedBlob();
+  static uint32_t CurrentEmbeddedBlobSize();
+
+  // TODO(jgruber): Remove these in favor of the static methods above.
   const uint8_t* embedded_blob() const;
   uint32_t embedded_blob_size() const;
 #endif
@@ -1647,6 +1642,8 @@ class Isolate {
   // Used during builtins compilation to build the builtins constants table,
   // which is stored on the root list prior to serialization.
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
+
+  void SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size);
 
   const uint8_t* embedded_blob_ = nullptr;
   uint32_t embedded_blob_size_ = 0;
