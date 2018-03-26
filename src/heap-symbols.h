@@ -92,6 +92,7 @@
   V(group_string, "group")                                         \
   V(groups_string, "groups")                                       \
   V(has_string, "has")                                             \
+  V(hole_string, "hole")                                           \
   V(hour_string, "hour")                                           \
   V(ignoreCase_string, "ignoreCase")                               \
   V(illegal_access_string, "illegal access")                       \
