@@ -22,6 +22,53 @@
       "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c80e574_beafd5b7",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-26T08:44:42Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "826b9b76_a1ebc79a",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f81b0be_79ce91e5",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-03-26T08:44:42Z",
+      "side": 1,
+      "message": "nit: After addressing Michael\u0027s comment, we no longer need this friendship I think.",
+      "range": {
+        "startLine": 2672,
+        "startChar": 2,
+        "endLine": 2672,
+        "endChar": 58
+      },
+      "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
