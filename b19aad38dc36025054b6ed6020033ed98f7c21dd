@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1486094_cf1597dc",
+        "filename": "infra/mb/gn_isolate_map.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T09:41:13Z",
+      "side": 1,
+      "message": "This is the only target we need to directly reference by the infrastructure. The other executables will be grouped in convenience target groups in a follow up.",
+      "revId": "b19aad38dc36025054b6ed6020033ed98f7c21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d605d2db_e5864ede",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T09:41:13Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/cctest/cctest.isolate?q\u003dcctest.isolate\u0026sq\u003dpackage:chromium\u0026l\u003d1",
+      "revId": "b19aad38dc36025054b6ed6020033ed98f7c21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e202753_af619fb5",
+        "filename": "test/fuzzer/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T09:41:13Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/fuzzer/fuzzer.isolate?q\u003dfuzzer.isola\u0026sq\u003dpackage:chromium\u0026l\u003d1",
+      "revId": "b19aad38dc36025054b6ed6020033ed98f7c21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e08130_f4ddcd49",
+        "filename": "test/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T09:41:13Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/inspector/inspector.isolate?sq\u003dpackage:chromium\u0026q\u003dinspector.iso+file:%5Esrc/v8/test/+package:%5Echromium$\u0026l\u003d1",
+      "revId": "b19aad38dc36025054b6ed6020033ed98f7c21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415594fe_27dde528",
+        "filename": "test/mkgrokdump/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T09:41:13Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/mkgrokdump/mkgrokdump.isolate?q\u003dmkgrokdump.isolate\u0026dr",
+      "revId": "b19aad38dc36025054b6ed6020033ed98f7c21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee836ac6_74ed4257",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T09:41:13Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/unittests/unittests.isolate?q\u003dunittests.isolate\u0026dr",
+      "revId": "b19aad38dc36025054b6ed6020033ed98f7c21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
