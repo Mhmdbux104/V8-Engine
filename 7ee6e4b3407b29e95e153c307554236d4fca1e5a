@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "895d355c_73ca0d98",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-03-26T13:54:57Z",
+      "side": 1,
+      "message": "nit: Adding a bugtracker id would help to not forget about this issue.",
+      "revId": "7ee6e4b3407b29e95e153c307554236d4fca1e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
