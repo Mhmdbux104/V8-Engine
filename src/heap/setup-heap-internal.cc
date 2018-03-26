@@ -37,6 +37,7 @@ bool SetupIsolateDelegate::SetupHeapInternal(Heap* heap) {
 }
 
 bool Heap::CreateHeapObjects() {
+  // isolate()->set_internalize_space(RO_SPACE);
   // Create initial maps.
   if (!CreateInitialMaps()) return false;
   CreateApiObjects();
@@ -48,6 +49,7 @@ bool Heap::CreateHeapObjects() {
 
   set_native_contexts_list(undefined_value());
   set_allocation_sites_list(undefined_value());
+  // isolate()->set_internalize_space(OLD_SPACE);
 
   return true;
 }
@@ -78,9 +80,7 @@ const Heap::StructTable Heap::struct_table[] = {
 #undef DATA_HANDLER_ELEMENT
 };
 
-namespace {
-
-void FinalizePartialMap(Heap* heap, Map* map) {
+void Heap::FinalizePartialMap(Heap* heap, Map* map) {
   map->set_dependent_code(DependentCode::cast(heap->empty_fixed_array()));
   map->set_raw_transitions(Smi::kZero);
   map->set_instance_descriptors(heap->empty_descriptor_array());
@@ -89,14 +89,21 @@ void FinalizePartialMap(Heap* heap, Map* map) {
   }
   map->set_prototype(heap->null_value());
   map->set_constructor_or_backpointer(heap->null_value());
-}
 
-}  // namespace
+  HandleScope scope(heap->isolate());
+  Map::WeakCellForMap(Handle<Map>(map));
+  Object* result = nullptr;
+  AllocationResult weak_cell_allocation = heap->AllocateWeakCell(map, RO_SPACE);
+  CHECK(weak_cell_allocation.To(&result));
+  WeakCell* weak_cell_cache = reinterpret_cast<WeakCell*>(result);
+  map->set_weak_cell_cache(weak_cell_cache);
+}
 
 bool Heap::CreateInitialMaps() {
   HeapObject* obj = nullptr;
   {
-    AllocationResult allocation = AllocatePartialMap(MAP_TYPE, Map::kSize);
+    AllocationResult allocation =
+        AllocatePartialMap(MAP_TYPE, Map::kSize, RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   // Map::cast cannot be used due to uninitialized map field.
@@ -105,12 +112,13 @@ bool Heap::CreateInitialMaps() {
   new_meta_map->set_map_after_allocation(new_meta_map);
 
   {  // Partial map allocation
-#define ALLOCATE_PARTIAL_MAP(instance_type, size, field_name)                \
-    {                                                                          \
-      Map* map;                                                                \
-      if (!AllocatePartialMap((instance_type), (size)).To(&map)) return false; \
-      set_##field_name##_map(map);                                             \
-    }
+#define ALLOCATE_PARTIAL_MAP(instance_type, size, field_name)            \
+  {                                                                      \
+    Map* map;                                                            \
+    if (!AllocatePartialMap((instance_type), (size), RO_SPACE).To(&map)) \
+      return false;                                                      \
+    set_##field_name##_map(map);                                         \
+  }
 
     ALLOCATE_PARTIAL_MAP(FIXED_ARRAY_TYPE, kVariableSizeSentinel, fixed_array);
     ALLOCATE_PARTIAL_MAP(WEAK_FIXED_ARRAY_TYPE, kVariableSizeSentinel,
@@ -125,13 +133,14 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, undefined);
     ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, null);
     ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, the_hole);
+    ALLOCATE_PARTIAL_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell);
 
 #undef ALLOCATE_PARTIAL_MAP
   }
 
   // Allocate the empty array.
   {
-    AllocationResult allocation = AllocateEmptyFixedArray();
+    AllocationResult allocation = AllocateEmptyFixedArray(RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_empty_fixed_array(FixedArray::cast(obj));
@@ -143,21 +152,21 @@ bool Heap::CreateInitialMaps() {
   set_empty_weak_fixed_array(WeakFixedArray::cast(obj));
 
   {
-    AllocationResult allocation = Allocate(null_map(), OLD_SPACE);
+    AllocationResult allocation = Allocate(null_map(), RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_null_value(Oddball::cast(obj));
   Oddball::cast(obj)->set_kind(Oddball::kNull);
 
   {
-    AllocationResult allocation = Allocate(undefined_map(), OLD_SPACE);
+    AllocationResult allocation = Allocate(undefined_map(), RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_undefined_value(Oddball::cast(obj));
   Oddball::cast(obj)->set_kind(Oddball::kUndefined);
   DCHECK(!InNewSpace(undefined_value()));
   {
-    AllocationResult allocation = Allocate(the_hole_map(), OLD_SPACE);
+    AllocationResult allocation = Allocate(the_hole_map(), RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_the_hole_value(Oddball::cast(obj));
@@ -170,13 +179,14 @@ bool Heap::CreateInitialMaps() {
   for (unsigned i = 0; i < arraysize(struct_table); i++) {
     const StructTable& entry = struct_table[i];
     Map* map;
-    if (!AllocatePartialMap(entry.type, entry.size).To(&map)) return false;
+    if (!AllocatePartialMap(entry.type, entry.size, RO_SPACE).To(&map))
+      return false;
     roots_[entry.index] = map;
   }
 
   // Allocate the empty enum cache.
   {
-    AllocationResult allocation = Allocate(tuple2_map(), OLD_SPACE);
+    AllocationResult allocation = Allocate(tuple2_map(), RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_empty_enum_cache(EnumCache::cast(obj));
@@ -186,8 +196,8 @@ bool Heap::CreateInitialMaps() {
   // Allocate the empty descriptor array.
   {
     STATIC_ASSERT(DescriptorArray::kFirstIndex != 0);
-    AllocationResult allocation =
-        AllocateUninitializedFixedArray(DescriptorArray::kFirstIndex, TENURED);
+    AllocationResult allocation = AllocateUninitializedFixedArray(
+        DescriptorArray::kFirstIndex, TENURED_READ_ONLY);
     if (!allocation.To(&obj)) return false;
   }
   obj->set_map_no_write_barrier(descriptor_array_map());
@@ -199,6 +209,7 @@ bool Heap::CreateInitialMaps() {
 
   // Fix the instance_descriptors for the existing maps.
   FinalizePartialMap(this, meta_map());
+  FinalizePartialMap(this, weak_cell_map());
   FinalizePartialMap(this, fixed_array_map());
   FinalizePartialMap(this, weak_fixed_array_map());
   FinalizePartialMap(this, fixed_cow_array_map());
@@ -307,7 +318,6 @@ bool Heap::CreateInitialMaps() {
     }
 
     ALLOCATE_MAP(PROPERTY_CELL_TYPE, PropertyCell::kSize, global_property_cell)
-    ALLOCATE_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell)
     ALLOCATE_MAP(FILLER_TYPE, kPointerSize, one_pointer_filler)
     ALLOCATE_MAP(FILLER_TYPE, 2 * kPointerSize, two_pointer_filler)
 
@@ -374,14 +384,14 @@ bool Heap::CreateInitialMaps() {
   set_empty_boilerplate_description(BoilerplateDescription::cast(obj));
 
   {
-    AllocationResult allocation = Allocate(boolean_map(), OLD_SPACE);
+    AllocationResult allocation = Allocate(boolean_map(), RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_true_value(Oddball::cast(obj));
   Oddball::cast(obj)->set_kind(Oddball::kTrue);
 
   {
-    AllocationResult allocation = Allocate(boolean_map(), OLD_SPACE);
+    AllocationResult allocation = Allocate(boolean_map(), RO_SPACE);
     if (!allocation.To(&obj)) return false;
   }
   set_false_value(Oddball::cast(obj));
@@ -390,23 +400,26 @@ bool Heap::CreateInitialMaps() {
   { // Empty arrays
     {
       ByteArray * byte_array;
-      if (!AllocateByteArray(0, TENURED).To(&byte_array)) return false;
-      set_empty_byte_array(byte_array);
+  if (!AllocateByteArray(0, TENURED_READ_ONLY).To(&byte_array)) return false;
+  set_empty_byte_array(byte_array);
     }
 
     {
       PropertyArray* property_array;
-      if (!AllocatePropertyArray(0, TENURED).To(&property_array)) return false;
+      if (!AllocatePropertyArray(0, TENURED_READ_ONLY).To(&property_array))
+        return false;
       set_empty_property_array(property_array);
     }
 
-#define ALLOCATE_EMPTY_FIXED_TYPED_ARRAY(Type, type, TYPE, ctype, size)   \
-    {                                                                     \
-      FixedTypedArrayBase* obj;                                           \
-      if (!AllocateEmptyFixedTypedArray(kExternal##Type##Array).To(&obj)) \
-        return false;                                                     \
-      set_empty_fixed_##type##_array(obj);                                \
-    }
+#define ALLOCATE_EMPTY_FIXED_TYPED_ARRAY(Type, type, TYPE, ctype, size) \
+  {                                                                     \
+    FixedTypedArrayBase* obj;                                           \
+    if (!AllocateEmptyFixedTypedArray(kExternal##Type##Array,           \
+                                      TENURED_READ_ONLY)                \
+             .To(&obj))                                                 \
+      return false;                                                     \
+    set_empty_fixed_##type##_array(obj);                                \
+  }
 
     TYPED_ARRAYS(ALLOCATE_EMPTY_FIXED_TYPED_ARRAY)
 #undef ALLOCATE_EMPTY_FIXED_TYPED_ARRAY
@@ -422,7 +435,7 @@ void Heap::CreateApiObjects() {
   set_message_listeners(*TemplateList::New(isolate, 2));
 
   Handle<InterceptorInfo> info = Handle<InterceptorInfo>::cast(
-      isolate->factory()->NewStruct(INTERCEPTOR_INFO_TYPE, TENURED));
+      isolate->factory()->NewStruct(INTERCEPTOR_INFO_TYPE, TENURED_READ_ONLY));
   info->set_flags(0);
   set_noop_interceptor_info(*info);
 }
@@ -432,19 +445,33 @@ void Heap::CreateInitialObjects() {
   Factory* factory = isolate()->factory();
 
   // The -0 value must be set before NewNumber works.
-  set_minus_zero_value(*factory->NewHeapNumber(-0.0, IMMUTABLE, TENURED));
+  set_minus_zero_value(
+      *factory->NewHeapNumber(-0.0, IMMUTABLE, TENURED_READ_ONLY));
   DCHECK(std::signbit(minus_zero_value()->Number()));
 
   set_nan_value(*factory->NewHeapNumber(
-      std::numeric_limits<double>::quiet_NaN(), IMMUTABLE, TENURED));
-  set_hole_nan_value(
-      *factory->NewHeapNumberFromBits(kHoleNanInt64, IMMUTABLE, TENURED));
-  set_infinity_value(*factory->NewHeapNumber(V8_INFINITY, IMMUTABLE, TENURED));
+      std::numeric_limits<double>::quiet_NaN(), IMMUTABLE, TENURED_READ_ONLY));
+  set_hole_nan_value(*factory->NewHeapNumberFromBits(kHoleNanInt64, IMMUTABLE,
+                                                     TENURED_READ_ONLY));
+  set_infinity_value(
+      *factory->NewHeapNumber(V8_INFINITY, IMMUTABLE, TENURED_READ_ONLY));
   set_minus_infinity_value(
-      *factory->NewHeapNumber(-V8_INFINITY, IMMUTABLE, TENURED));
+      *factory->NewHeapNumber(-V8_INFINITY, IMMUTABLE, TENURED_READ_ONLY));
+
+  // Allocate cache for single character one byte strings.
+  set_single_character_string_cache(
+      *factory->NewFixedArray(String::kMaxOneByteCharCode + 1, TENURED));
 
   // Allocate initial string table.
   set_string_table(*StringTable::New(isolate(), kInitialStringTableSize));
+
+  isolate()->set_internalize_space(RO_SPACE);
+  for (unsigned i = 0; i < arraysize(constant_string_table); i++) {
+    Handle<String> str =
+        factory->InternalizeUtf8String(constant_string_table[i].contents);
+    roots_[constant_string_table[i].index] = *str;
+  }
+  isolate()->set_internalize_space(OLD_SPACE);
 
   // Allocate
 
@@ -499,12 +526,6 @@ void Heap::CreateInitialObjects() {
                            handle(Smi::FromInt(-7), isolate()), "undefined",
                            Oddball::kStaleRegister));
 
-  for (unsigned i = 0; i < arraysize(constant_string_table); i++) {
-    Handle<String> str =
-        factory->InternalizeUtf8String(constant_string_table[i].contents);
-    roots_[constant_string_table[i].index] = *str;
-  }
-
   // Create the code_stubs dictionary. The initial size is set to avoid
   // expanding the dictionary during bootstrapping.
   set_code_stubs(*SimpleNumberDictionary::New(isolate(), 128));
@@ -522,19 +543,21 @@ void Heap::CreateInitialObjects() {
 
   {
     HandleScope scope(isolate());
-#define SYMBOL_INIT(name, description)                                      \
-  Handle<Symbol> name = factory->NewSymbol();                               \
-  Handle<String> name##d = factory->NewStringFromStaticChars(#description); \
-  name->set_name(*name##d);                                                 \
+#define SYMBOL_INIT(name, description)                                    \
+  Handle<Symbol> name = factory->NewSymbol();                             \
+  Handle<String> name##d =                                                \
+      factory->NewStringFromStaticChars(#description, TENURED_READ_ONLY); \
+  name->set_name(*name##d);                                               \
   roots_[k##name##RootIndex] = *name;
     PUBLIC_SYMBOL_LIST(SYMBOL_INIT)
 #undef SYMBOL_INIT
 
-#define SYMBOL_INIT(name, description)                                      \
-  Handle<Symbol> name = factory->NewSymbol();                               \
-  Handle<String> name##d = factory->NewStringFromStaticChars(#description); \
-  name->set_is_well_known_symbol(true);                                     \
-  name->set_name(*name##d);                                                 \
+#define SYMBOL_INIT(name, description)                                    \
+  Handle<Symbol> name = factory->NewSymbol();                             \
+  Handle<String> name##d =                                                \
+      factory->NewStringFromStaticChars(#description, TENURED_READ_ONLY); \
+  name->set_is_well_known_symbol(true);                                   \
+  name->set_name(*name##d);                                               \
   roots_[k##name##RootIndex] = *name;
     WELL_KNOWN_SYMBOL_LIST(SYMBOL_INIT)
 #undef SYMBOL_INIT
@@ -543,8 +566,8 @@ void Heap::CreateInitialObjects() {
     to_string_tag_symbol->set_is_interesting_symbol(true);
   }
 
-  Handle<NameDictionary> empty_property_dictionary =
-      NameDictionary::New(isolate(), 1, TENURED, USE_CUSTOM_MINIMUM_CAPACITY);
+  Handle<NameDictionary> empty_property_dictionary = NameDictionary::New(
+      isolate(), 1, TENURED_READ_ONLY, USE_CUSTOM_MINIMUM_CAPACITY);
   DCHECK(!empty_property_dictionary->HasSufficientCapacityToAdd(1));
   set_empty_property_dictionary(*empty_property_dictionary);
 
@@ -554,10 +577,6 @@ void Heap::CreateInitialObjects() {
 
   set_number_string_cache(
       *factory->NewFixedArray(kInitialNumberStringCacheSize * 2, TENURED));
-
-  // Allocate cache for single character one byte strings.
-  set_single_character_string_cache(
-      *factory->NewFixedArray(String::kMaxOneByteCharCode + 1, TENURED));
 
   // Allocate cache for string split and regexp-multiple.
   set_string_split_cache(*factory->NewFixedArray(
@@ -576,7 +595,7 @@ void Heap::CreateInitialObjects() {
 
   {
     Handle<FixedArray> empty_sloppy_arguments_elements =
-        factory->NewFixedArray(2, TENURED);
+        factory->NewFixedArray(2, TENURED_READ_ONLY);
     empty_sloppy_arguments_elements->set_map_after_allocation(
         sloppy_arguments_elements_map(), SKIP_WRITE_BARRIER);
     set_empty_sloppy_arguments_elements(*empty_sloppy_arguments_elements);
@@ -596,8 +615,8 @@ void Heap::CreateInitialObjects() {
 
   set_script_list(Smi::kZero);
 
-  Handle<NumberDictionary> slow_element_dictionary =
-      NumberDictionary::New(isolate(), 1, TENURED, USE_CUSTOM_MINIMUM_CAPACITY);
+  Handle<NumberDictionary> slow_element_dictionary = NumberDictionary::New(
+      isolate(), 1, TENURED_READ_ONLY, USE_CUSTOM_MINIMUM_CAPACITY);
   DCHECK(!slow_element_dictionary->HasSufficientCapacityToAdd(1));
   slow_element_dictionary->set_requires_slow_elements();
   set_empty_slow_element_dictionary(*slow_element_dictionary);
@@ -610,8 +629,8 @@ void Heap::CreateInitialObjects() {
   set_next_template_serial_number(Smi::kZero);
 
   // Allocate the empty OrderedHashMap.
-  Handle<FixedArray> empty_ordered_hash_map =
-      factory->NewFixedArray(OrderedHashMap::kHashTableStartIndex, TENURED);
+  Handle<FixedArray> empty_ordered_hash_map = factory->NewFixedArray(
+      OrderedHashMap::kHashTableStartIndex, TENURED_READ_ONLY);
   empty_ordered_hash_map->set_map_no_write_barrier(
       *factory->ordered_hash_map_map());
   for (int i = 0; i < empty_ordered_hash_map->length(); ++i) {
@@ -620,8 +639,8 @@ void Heap::CreateInitialObjects() {
   set_empty_ordered_hash_map(*empty_ordered_hash_map);
 
   // Allocate the empty OrderedHashSet.
-  Handle<FixedArray> empty_ordered_hash_set =
-      factory->NewFixedArray(OrderedHashSet::kHashTableStartIndex, TENURED);
+  Handle<FixedArray> empty_ordered_hash_set = factory->NewFixedArray(
+      OrderedHashSet::kHashTableStartIndex, TENURED_READ_ONLY);
   empty_ordered_hash_set->set_map_no_write_barrier(
       *factory->ordered_hash_set_map());
   for (int i = 0; i < empty_ordered_hash_set->length(); ++i) {
