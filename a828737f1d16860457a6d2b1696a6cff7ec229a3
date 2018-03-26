@@ -198,6 +198,24 @@
     },
     {
       "key": {
+        "uuid": "ded064ca_695c64fc",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-26T10:52:50Z",
+      "side": 1,
+      "message": "Sorry you\u0027re right, it\u0027s constructed by GenerateBytecodeHandler in interpreter-generator - I still think it should be there rather than relying on kind \u003d\u003d Code::BYTECODE_HANDLER",
+      "parentUuid": "638409bb_d461e0f2",
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b6fdcb3_18655cf2",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
