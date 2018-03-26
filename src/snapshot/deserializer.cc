@@ -306,7 +306,8 @@ void Deserializer<AllocatorT>::ReadObject(int space_number,
       allocator()->Allocate(static_cast<AllocationSpace>(space_number), size);
   HeapObject* obj = HeapObject::FromAddress(address);
 
-  isolate_->heap()->OnAllocationEvent(obj, size);
+  isolate_->heap()->OnAllocationEvent(
+      obj, size, static_cast<AllocationSpace>(space_number));
   Object** current = reinterpret_cast<Object**>(address);
   Object** limit = current + (size >> kPointerSizeLog2);
 
