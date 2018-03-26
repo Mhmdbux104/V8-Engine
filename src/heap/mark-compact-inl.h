@@ -122,9 +122,16 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
   if (object->CanTransition()) {
     MarkMapContents(object);
   } else {
-    VisitPointers(object,
-                  HeapObject::RawField(object, Map::kPointerFieldsBeginOffset),
-                  HeapObject::RawField(object, Map::kPointerFieldsEndOffset));
+    VisitPointers(
+        object, HeapObject::RawField(object, Map::kPointerFieldsBeginOffset),
+        HeapObject::RawField(object, Map::kTransitionsOrPrototypeInfoOffset));
+    VisitPointer(object, HeapObject::RawMaybeWeakField(
+                             object, Map::kTransitionsOrPrototypeInfoOffset));
+    VisitPointers(
+        object,
+        HeapObject::RawField(
+            object, Map::kTransitionsOrPrototypeInfoOffset + kPointerSize),
+        HeapObject::RawField(object, Map::kPointerFieldsEndOffset));
   }
   return Map::BodyDescriptor::SizeOf(map, object);
 }
@@ -359,7 +366,14 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
   // Mark the pointer fields of the Map. Since the transitions array has
   // been marked already, it is fine that one of these fields contains a
   // pointer to it.
-  VisitPointers(map, HeapObject::RawField(map, Map::kPointerFieldsBeginOffset),
+  VisitPointers(
+      map, HeapObject::RawField(map, Map::kPointerFieldsBeginOffset),
+      HeapObject::RawField(map, Map::kTransitionsOrPrototypeInfoOffset));
+  VisitPointer(map, HeapObject::RawMaybeWeakField(
+                        map, Map::kTransitionsOrPrototypeInfoOffset));
+  VisitPointers(map,
+                HeapObject::RawField(
+                    map, Map::kTransitionsOrPrototypeInfoOffset + kPointerSize),
                 HeapObject::RawField(map, Map::kPointerFieldsEndOffset));
 }
 
