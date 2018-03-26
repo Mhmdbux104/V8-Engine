@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e5ed3fcb_4510304f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-03-26T15:34:59Z",
+      "side": 1,
+      "message": "Should this flag always be true here?",
+      "range": {
+        "startLine": 2381,
+        "startChar": 6,
+        "endLine": 2381,
+        "endChar": 42
+      },
+      "revId": "b1c57d286e96f78d43124dd2e9d3f809985d602b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "058a903a_7dae613b",
         "filename": "src/debug/debug.h",
         "patchSetId": 3
