@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ccf3970d_0d23e208",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-26T12:22:38Z",
+      "side": 1,
+      "message": "new_target is kind of confusing because it is the constructor of the buffer not the typed array... could go with buffer_new_target or something?",
+      "parentUuid": "77d032bc_92880930",
+      "range": {
+        "startLine": 583,
+        "startChar": 35,
+        "endLine": 583,
+        "endChar": 45
+      },
+      "revId": "232169a94045144d590e02032bff2a486d8573b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df434cb6_8612b205",
         "filename": "src/builtins/builtins-typedarray-gen.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "232169a94045144d590e02032bff2a486d8573b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988fc80c_fcb41df0",
+        "filename": "src/builtins/builtins-typedarray-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-03-26T12:22:38Z",
+      "side": 1,
+      "message": "We always call to c++ for the off-heap buffer construction anyway, so EmitFastNewObject won\u0027t help much. I smooshed the two constructors together",
+      "parentUuid": "df434cb6_8612b205",
+      "revId": "232169a94045144d590e02032bff2a486d8573b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
