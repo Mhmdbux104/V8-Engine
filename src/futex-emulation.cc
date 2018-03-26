@@ -19,7 +19,8 @@ namespace internal {
 base::LazyMutex FutexEmulation::mutex_ = LAZY_MUTEX_INITIALIZER;
 base::LazyInstance<FutexWaitList>::type FutexEmulation::wait_list_ =
     LAZY_INSTANCE_INITIALIZER;
-
+base::LazyMutex FutexEmulation::sab_mutation_ = LAZY_INSTANCE_INITIALIZER;
+bool FutexEmulation::is_sab_mutator_ = false;
 
 void FutexWaitListNode::NotifyWake() {
   // Lock the FutexEmulation mutex before notifying. We know that the mutex
@@ -184,6 +185,13 @@ Object* FutexEmulation::Wait(Isolate* isolate,
   wait_list_.Pointer()->RemoveNode(node);
   node->waiting_ = false;
 
+  // Yield to other mutators.
+  if (FLAG_single_threaded_sabs) {
+    DCHECK(is_sab_mutator_);
+    sab_mutation_.Pointer()->Unlock();
+    sab_mutation_.Pointer()->Lock();
+  }
+
   return result;
 }
 
@@ -213,6 +221,16 @@ Object* FutexEmulation::Wake(Isolate* isolate,
   return Smi::FromInt(waiters_woken);
 }
 
+void FutexEmulation::CreatedSharedArrayBuffer() {
+  if (!FLAG_single_threaded_sabs) {
+    return;
+  }
+  if (is_sab_mutator_) {
+    return;
+  }
+  is_sab_mutator_ = true;
+  sab_mutation_.Pointer()->Lock();
+}
 
 Object* FutexEmulation::NumWaitersForTesting(Isolate* isolate,
                                              Handle<JSArrayBuffer> array_buffer,
