@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b19370ec_3d7ccf9a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-26T23:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b572b2_9244c9f7",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e590888_8221b221",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-23T11:29:37Z",
       "side": 1,
       "message": "This one was already broken in the original CL :)\n\nWe could give AllocateRaw an IMMOVABLE predicate which forces LO allocation. WDYT? Could be done in a before this CL.",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "617a929e_b32f9d51",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-26T23:52:33Z",
+      "side": 1,
+      "message": "Given that this CL is a large refactoring, I would prefer to do bug fixes and behavior changes separately. What exactly is broken here? I don\u0027t think simply forcing LO space is what we want; the code tries to allocate on the first code page (which is probably performance-relevant for builtins), and only falls back to LO space once that fails. It does look a bit inefficient, and it would be nice to handle this differently, but I think it\u0027s a bit non-trivial to get right.",
+      "parentUuid": "0e590888_8221b221",
       "range": {
         "startLine": 65,
         "startChar": 21,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1b2f7c1e_daef9d22",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-26T23:52:33Z",
+      "side": 1,
+      "message": "Just convenience and de-duplication for a frequent (27 call sites) sequence of operations. I can inline it if you prefer, but in general I think pulling common sequences out into shared helper functions is good practice.",
+      "parentUuid": "12bb88fc_01b09cb7",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f90f3f83_1071a211",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-23T11:29:37Z",
       "side": 1,
       "message": "This looks like some units code that probably does not belong to factory and could live somewhere outside.",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 9
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef55800b_da7614dc",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-26T23:52:33Z",
+      "side": 1,
+      "message": "These are custom-tailored helpers for the templatized functions below, so while technically this code could live anywhere, I think it belongs here. (Isn\u0027t that what anonymous namespaces are for?)\n\nTaking a step back, what we could do is have much less custom logic in the factory, and instead move lines 512 - 1253 to src/objects/string.cc (which doesn\u0027t exist yet), packaged as \"static Handle\u003cString\u003e String::New...(Isolate*, ...)\" or so; and similar for pretty much every other kind of object. Personally I think I would like that design; however it is the opposite of the goal you expressed earlier, which is to have the Factory (or, more generally, src/heap/*) be the single source of fully initialized objects.",
+      "parentUuid": "f90f3f83_1071a211",
       "range": {
         "startLine": 670,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a835e559_dbdd0ee6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-26T23:52:33Z",
+      "side": 1,
+      "message": "Agreed. It is common practice to call FatalProcessOutOfMemory when exceeding object size limits (FixedArray, FixedDoubleArray, ByteArray, BytecodeArray, BigInt, HashTable, OrderedHashTable all do it), and a long-standing cleanup goal to handle those cases differently (details TBD -- crash differently? Throw a RangeError?).",
+      "parentUuid": "8026a85a_8849bd44",
+      "range": {
+        "startLine": 1544,
+        "startChar": 23,
+        "endLine": 1544,
+        "endChar": 46
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85305296_2694a9b5",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -128,6 +248,30 @@
       "writtenOn": "2018-03-23T11:29:37Z",
       "side": 1,
       "message": "CodePageCollectionMemoryModificationScope should only be used once. It is a scope that sucks up all memory chunks that need unprotection on the way. Why did you change the original implementation and sprinkled the scope on four places?",
+      "range": {
+        "startLine": 2393,
+        "startChar": 2,
+        "endLine": 2393,
+        "endChar": 12
+      },
+      "revId": "f710859a234b5f9484742e27b2998496409707e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812d382b_5bcb0679",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-03-26T23:52:33Z",
+      "side": 1,
+      "message": "I had to; and as I wrote before I agree that it\u0027s not great. The reason is that we can\u0027t do GC with an active CodePageCollectionMemoryModificationScope (per the DCHECK in CodeSpaceMemoryModificationScope), so we can\u0027t have one across the call to AllocateRaw (which includes the retry-after-gc logic); however the following all need the ability to modify code space:\n(1) allocation itself (PagedSpace::AllocateRawUnaligned), because it sometimes creates fillers in SlowRefillLinearAllocationArea,\n(2) profiling (Heap::OnAllocationEvent) because it always creates a filler,\n(3) discarding of movable allocation result if we need immovability (below),\n(4) and finally initialization of the code object (below).\n\nI would love to find a better solution for this, but I think that deserves its own CL. It also requires a good idea for how to solve it -- I\u0027d suggest a quick meeting with stakeholders (you, Michi, anyone else?).\n\nIf you think that the current approach in this CL is not acceptable even temporarily, then my suggestion would be to reinstate the CALL_HEAP_FUNCTION macro for this one use site, and for now keep handling code allocations like we used to.",
+      "parentUuid": "85305296_2694a9b5",
       "range": {
         "startLine": 2393,
         "startChar": 2,
