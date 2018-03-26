@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21df30eb_1c882cea",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-03-26T13:00:18Z",
+      "side": 1,
+      "message": "What would fail here if we wouldn\u0027t do the EnsureCapacity upfront?",
+      "range": {
+        "startLine": 108,
+        "startChar": 17,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "6de935cf8da6b6fe59c86255c439481c9d02dfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
