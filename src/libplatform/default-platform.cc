@@ -193,14 +193,9 @@ std::shared_ptr<TaskRunner> DefaultPlatform::GetForegroundTaskRunner(
   return foreground_task_runner_map_[isolate];
 }
 
-std::shared_ptr<TaskRunner> DefaultPlatform::GetWorkerThreadsTaskRunner(
-    v8::Isolate*) {
-  EnsureBackgroundTaskRunnerInitialized();
-  return worker_threads_task_runner_;
-}
-
 void DefaultPlatform::CallOnWorkerThread(std::unique_ptr<Task> task) {
-  GetWorkerThreadsTaskRunner(nullptr)->PostTask(std::move(task));
+  EnsureBackgroundTaskRunnerInitialized();
+  worker_threads_task_runner_->PostTask(std::move(task));
 }
 
 void DefaultPlatform::CallOnForegroundThread(v8::Isolate* isolate, Task* task) {

@@ -40,19 +40,19 @@ void DefaultWorkerThreadsTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
                                                      double delay_in_seconds) {
   base::LockGuard<base::Mutex> guard(&lock_);
   if (terminated_) return;
-  // There is no use case for this function on a worker thread at the
+  // There is no use case for this function on a background thread at the
   // moment, but it is still part of the interface.
   UNIMPLEMENTED();
 }
 
 void DefaultWorkerThreadsTaskRunner::PostIdleTask(
     std::unique_ptr<IdleTask> task) {
-  // There are no idle worker tasks.
+  // There are no idle background tasks.
   UNREACHABLE();
 }
 
 bool DefaultWorkerThreadsTaskRunner::IdleTasksEnabled() {
-  // There are no idle worker tasks.
+  // There are no idle background tasks.
   return false;
 }
 
