@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f399bdbe_d2ee7936",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T10:27:35Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/perf.isolate?q\u003dperf.isolate\u0026dr",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca48df7b_251747eb",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T10:27:35Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/bot_default.isolate?q\u003dbot_default.isolate\u0026dr",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d85380d_a4756ebc",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T10:27:35Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/default.isolate?q\u003ddefault.isolate\u0026dr",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e75bd55_a484632a",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T10:27:35Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/optimize_for_size.isolate?q\u003doptimize_for_size.isolate\u0026dr",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3c0958_221bc1fa",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T10:27:35Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/test/d8_default.isolate",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e41efc_09a46648",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T10:27:35Z",
+      "side": 1,
+      "message": "Migrates:\nhttps://cs.chromium.org/chromium/src/v8/tools/run-num-fuzzer.isolate?q\u003dnum-fuzz\u0026dr\u003dC\u0026l\u003d7\n\nThe file run-num-fuzzer.py is implicit now, since it\u0027s added in the testrunner data deps, which is referenced by all suites below. Same for d8 dependency.",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
