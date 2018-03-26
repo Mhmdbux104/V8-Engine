@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "165e21ae_ecadf62f",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-26T07:07:44Z",
+      "side": 1,
+      "message": "c/p from here:\nhttps://cs.chromium.org/chromium/src/base/BUILD.gn?q\u003dsrc/base/BU\u0026sq\u003dpackage:chromium\u0026l\u003d1468\nWill replace:\nhttps://cs.chromium.org/chromium/src/v8/gni/msvs_dependencies.isolate",
+      "revId": "c37af0760fd50ca830a7290a68de1280bec11d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
