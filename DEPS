@@ -13,7 +13,7 @@ vars = {
 
 deps = {
   'v8/build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'd873086c6488e5265ff0c2273222fc449701d9b3',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c8fbe98ef927f18224923231c6bcd0fd4532de2b',
   'v8/tools/gyp':
     Var('chromium_url') + '/external/gyp.git' + '@' + 'd61a9397e668fa9843c4aa7da9e79460fe590bfb',
   'v8/third_party/icu':
@@ -33,7 +33,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'v8/third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '734f737c6b57655a718a178426fb09532ff6f0e9',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'bffbf166f004d3d44f13cc4672674ca580e09a49',
     'condition': 'checkout_android',
   },
   'v8/third_party/colorama/src': {
