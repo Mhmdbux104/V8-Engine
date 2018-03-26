@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "4b1c389e_24467fd1",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-03-26T08:10:33Z",
+      "side": 1,
+      "message": "Ok, but let\u0027s pass a flag in to the constructor from InterpreterAssembler so the decision is made there when constructing the code stub assembler, so the decision is only made in two places (InterpreterAssembler and compilation info) instead of three.",
+      "parentUuid": "88942921_718f37db",
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b6fdcb3_18655cf2",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
