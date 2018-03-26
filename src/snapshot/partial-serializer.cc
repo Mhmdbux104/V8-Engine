@@ -96,7 +96,6 @@ void PartialSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
   if (obj->IsJSObject()) {
     JSObject* jsobj = JSObject::cast(obj);
     if (jsobj->GetEmbedderFieldCount() > 0) {
-      DCHECK_NOT_NULL(serialize_embedder_fields_.callback);
       embedder_field_holders_.push_back(jsobj);
     }
   }
@@ -133,7 +132,6 @@ void PartialSerializer::SerializeEmbedderFields() {
   DisallowHeapAllocation no_gc;
   DisallowJavascriptExecution no_js(isolate());
   DisallowCompilation no_compile(isolate());
-  DCHECK_NOT_NULL(serialize_embedder_fields_.callback);
   sink_.Put(kEmbedderFieldsData, "embedder fields data");
   while (!embedder_field_holders_.empty()) {
     HandleScope scope(isolate());
@@ -145,6 +143,7 @@ void PartialSerializer::SerializeEmbedderFields() {
     for (int i = 0; i < embedder_fields_count; i++) {
       if (obj->GetEmbedderField(i)->IsHeapObject()) continue;
 
+      DCHECK_NOT_NULL(serialize_embedder_fields_.callback);
       StartupData data = serialize_embedder_fields_.callback(
           v8::Utils::ToLocal(obj), i, serialize_embedder_fields_.data);
       sink_.Put(kNewObject + reference.space(), "embedder field holder");

@@ -171,40 +171,14 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
     // Allocate a new ArrayBuffer and initialize it with empty properties and
     // elements.
     Node* native_context = LoadNativeContext(context);
-    Node* map =
-        LoadContextElement(native_context, Context::ARRAY_BUFFER_MAP_INDEX);
-    Node* empty_fixed_array = LoadRoot(Heap::kEmptyFixedArrayRootIndex);
 
-    Node* buffer = Allocate(JSArrayBuffer::kSizeWithEmbedderFields);
-    StoreMapNoWriteBarrier(buffer, map);
-    StoreObjectFieldNoWriteBarrier(buffer, JSArray::kPropertiesOrHashOffset,
-                                   empty_fixed_array);
-    StoreObjectFieldNoWriteBarrier(buffer, JSArray::kElementsOffset,
-                                   empty_fixed_array);
-    // Setup the ArrayBuffer.
-    //  - Set BitField to 0.
-    //  - Set IsExternal and IsNeuterable bits of BitFieldSlot.
-    //  - Set the byte_length field to byte_length.
-    //  - Set backing_store to null/Smi(0).
-    //  - Set all embedder fields to Smi(0).
-    StoreObjectFieldNoWriteBarrier(buffer, JSArrayBuffer::kBitFieldSlot,
-                                   SmiConstant(0));
-    int32_t bitfield_value = (1 << JSArrayBuffer::IsExternal::kShift) |
-                             (1 << JSArrayBuffer::IsNeuterable::kShift);
-    StoreObjectFieldNoWriteBarrier(buffer, JSArrayBuffer::kBitFieldOffset,
-                                   Int32Constant(bitfield_value),
-                                   MachineRepresentation::kWord32);
+    // Use the canonical on-heap array buffer. This typed array will always
+    // transition to off-heap (see MaterializeArrayBuffer) if any fields of the
+    // buffer need to be written (e.g. neutering, externalization).
+    TNode<JSArrayBuffer> on_heap_buffer =
+        CAST(LoadContextElement(native_context, Context::ON_HEAP_ARRAY_BUFFER));
 
-    StoreObjectFieldNoWriteBarrier(buffer, JSArrayBuffer::kByteLengthOffset,
-                                   byte_length);
-    StoreObjectFieldNoWriteBarrier(buffer, JSArrayBuffer::kBackingStoreOffset,
-                                   SmiConstant(0));
-    for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
-      int offset = JSArrayBuffer::kSize + i * kPointerSize;
-      StoreObjectFieldNoWriteBarrier(buffer, offset, SmiConstant(0));
-    }
-
-    StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
+    StoreObjectField(holder, JSArrayBufferView::kBufferOffset, on_heap_buffer);
 
     // Check the alignment.
     GotoIf(SmiEqual(SmiMod(element_size, SmiConstant(kObjectAlignment)),
@@ -1907,8 +1881,6 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   // 5. If thisArg is present, let T be thisArg; else let T be undefined.
   TNode<Object> this_arg = args.GetOptionalArgumentValue(1);
 
-  TNode<JSArrayBuffer> source_buffer =
-      LoadObjectField<JSArrayBuffer>(source, JSArrayBufferView::kBufferOffset);
   TNode<Word32T> elements_kind = LoadElementsKind(source);
   GrowableFixedArray values(state());
   VariableList vars(
@@ -1921,6 +1893,8 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   BuildFastLoop(
       vars, SmiConstant(0), length,
       [&](Node* index) {
+        TNode<JSArrayBuffer> source_buffer = LoadObjectField<JSArrayBuffer>(
+            source, JSArrayBufferView::kBufferOffset);
         GotoIf(IsDetachedBuffer(source_buffer), &detached);
 
         TVARIABLE(Numeric, value);

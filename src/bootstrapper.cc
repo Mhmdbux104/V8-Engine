@@ -2812,6 +2812,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
             "arrayBufferConstructor_DoNotInitialize"),
         Builtins::kArrayBufferConstructor_DoNotInitialize, 1, false);
     native_context()->set_array_buffer_noinit_fun(*array_buffer_noinit_fun);
+
+    Handle<JSArrayBuffer> on_heap_array_buffer =
+        factory->NewJSArrayBuffer(SharedFlag::kNotShared, TENURED);
+    JSArrayBuffer::Setup(on_heap_array_buffer, isolate, false, nullptr, 0,
+                         SharedFlag::kNotShared);
+    native_context()->set_on_heap_array_buffer(*on_heap_array_buffer);
   }
 
   {  // -- S h a r e d A r r a y B u f f e r

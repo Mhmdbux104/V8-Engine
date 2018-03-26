@@ -111,8 +111,7 @@ class ArrayBuiltinsAssembler : public CodeStubAssembler {
  private:
   static ElementsKind ElementsKindForInstanceType(InstanceType type);
 
-  void VisitAllTypedArrayElements(Node* array_buffer,
-                                  const CallResultProcessor& processor,
+  void VisitAllTypedArrayElements(const CallResultProcessor& processor,
                                   Label* detached, ForEachDirection direction,
                                   TNode<JSTypedArray> typed_array);
 
