@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c27d940d_1b48fe6a",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-26T09:26:04Z",
+      "side": 1,
+      "message": "Done, I also removed the ERT::instance() helper in favor of the new getter.",
+      "parentUuid": "7c80e574_beafd5b7",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f81b0be_79ce91e5",
         "filename": "src/heap/heap.h",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21fffcf7_3b50314a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-03-26T09:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f81b0be_79ce91e5",
+      "range": {
+        "startLine": 2672,
+        "startChar": 2,
+        "endLine": 2672,
+        "endChar": 58
+      },
+      "revId": "122a4ca3d7a96f5b7a0f6872175682cd9ab880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
