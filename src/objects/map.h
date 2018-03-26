@@ -16,6 +16,9 @@
 namespace v8 {
 namespace internal {
 
+template <int start_offset, int end_offset, int weak_offset, int size>
+class FixedBodyDescriptorWithOneWeakField;
+
 #define VISITOR_ID_LIST(V) \
   V(AllocationSite)        \
   V(BigInt)                \
@@ -406,7 +409,7 @@ class Map : public HeapObject {
   // [raw_transitions]: Provides access to the transitions storage field.
   // Don't call set_raw_transitions() directly to overwrite transitions, use
   // the TransitionArray::ReplaceTransitions() wrapper instead!
-  DECL_ACCESSORS(raw_transitions, Object)
+  DECL_ACCESSORS(raw_transitions, MaybeObject)
   // [prototype_info]: Per-prototype metadata. Aliased with transitions
   // (which prototype maps don't have).
   DECL_ACCESSORS(prototype_info, Object)
@@ -808,8 +811,9 @@ class Map : public HeapObject {
 
   STATIC_ASSERT(kInstanceTypeOffset == Internals::kMapInstanceTypeOffset);
 
-  typedef FixedBodyDescriptor<kPointerFieldsBeginOffset,
-                              kPointerFieldsEndOffset, kSize>
+  typedef FixedBodyDescriptorWithOneWeakField<
+      kPointerFieldsBeginOffset, kPointerFieldsEndOffset,
+      kTransitionsOrPrototypeInfoOffset, kSize>
       BodyDescriptor;
 
   // Compares this map to another to see if they describe equivalent objects.
