@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "919892e6_2cb50cef",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-26T13:32:56Z",
+      "side": 1,
+      "message": "Is this config going to be included into some other config? I don\u0027t see it listed in gn_isolate_map.pyl file.",
+      "parentUuid": "9d85380d_a4756ebc",
+      "revId": "03bff31e2c96de0a2e343d79140d644dfeb7facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e75bd55_a484632a",
         "filename": "test/BUILD.gn",
         "patchSetId": 1
