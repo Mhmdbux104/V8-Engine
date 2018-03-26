@@ -101,6 +101,11 @@ class FutexEmulation : public AllStatic {
   static Object* Wake(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
                       size_t addr, uint32_t num_waiters_to_wake);
 
+  // Yield to other SharedArrayBuffer mutators when creating new
+  // SharedArrayBuffer.
+  // Note this change of state.
+  static void CreatedSharedArrayBuffer();
+
   // Return the number of threads waiting on |addr|. Should only be used for
   // testing.
   static Object* NumWaitersForTesting(Isolate* isolate,
@@ -112,6 +117,8 @@ class FutexEmulation : public AllStatic {
 
   static base::LazyMutex mutex_;
   static base::LazyInstance<FutexWaitList>::type wait_list_;
+  static base::LazyMutex sab_mutation_;
+  static bool is_sab_mutator_;
 };
 }  // namespace internal
 }  // namespace v8
