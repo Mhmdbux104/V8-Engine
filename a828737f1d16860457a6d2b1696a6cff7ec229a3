@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "88942921_718f37db",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-03-26T07:37:36Z",
+      "side": 1,
+      "message": "Given the possible future requirement for poisoning in other stubs (like CharCodeAt), I don\u0027t think the InterpreterAssembler is a suitable bottleneck. And I would really prefer to have a single bottleneck to bake in the flag.",
+      "parentUuid": "60796ccd_35baee14",
+      "revId": "a828737f1d16860457a6d2b1696a6cff7ec229a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b6fdcb3_18655cf2",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 16
