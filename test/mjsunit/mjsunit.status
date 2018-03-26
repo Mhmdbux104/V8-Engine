@@ -543,6 +543,11 @@
   'regress/regress-752764': [SKIP],
   'regress/regress-779407': [SKIP],
   'harmony/bigint/regressions': [SKIP],
+
+  # Skip temporarilly, because of serialization/deserialization alignment issue.
+  'regress/wasm/regress-808980':  [SKIP],
+  'regress/wasm/regress-808012':  [SKIP],
+  'wasm/compiled-module-serialization':  [SKIP],
 }],  # 'arch == mipsel or arch == mips'
 
 ##############################################################################
@@ -595,6 +600,11 @@
   # Requires too much memory on MIPS.
   'regress/regress-752764': [SKIP],
   'regress/regress-779407': [SKIP],
+
+  # Skip temporarilly, because of serialization/deserialization alignment issue.
+  'regress/wasm/regress-808980':  [SKIP],
+  'regress/wasm/regress-808012':  [SKIP],
+  'wasm/compiled-module-serialization':  [SKIP],
 }],  # 'arch == mips64el or arch == mips64'
 
 ##############################################################################
