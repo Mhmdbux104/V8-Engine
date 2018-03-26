@@ -326,7 +326,15 @@ class LiftoffAssembler : public TurboAssembler {
   // Process return values of the call.
   void FinishCall(wasm::FunctionSig*, compiler::CallDescriptor*);
 
+  // Move {src} into {dst}. {src} and {dst} must be different.
   void Move(LiftoffRegister dst, LiftoffRegister src, ValueType);
+
+  // Parallel register move: Move the registers in {srcs} into the corresponding
+  // registers in {dsts}. If {srcs[i]} equals {dsts[i]} for any {i}, that entry
+  // is ignored.
+  void ParallelRegisterMove(std::initializer_list<LiftoffRegister> dsts,
+                            std::initializer_list<LiftoffRegister> srcs,
+                            std::initializer_list<ValueType> types);
 
   ////////////////////////////////////
   // Platform-specific part.        //

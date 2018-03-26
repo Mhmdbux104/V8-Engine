@@ -577,6 +577,24 @@ void LiftoffAssembler::Move(LiftoffRegister dst, LiftoffRegister src,
   }
 }
 
+void LiftoffAssembler::ParallelRegisterMove(
+    std::initializer_list<LiftoffRegister> dsts,
+    std::initializer_list<LiftoffRegister> srcs,
+    std::initializer_list<ValueType> types) {
+  DCHECK_EQ(dsts.size(), srcs.size());
+  DCHECK_EQ(types.size(), srcs.size());
+
+  StackTransferRecipe stack_transfers(this);
+  auto srcs_it = srcs.begin();
+  auto types_it = types.begin();
+  for (auto dsts_it = dsts.begin(), dsts_end = dsts.end(); dsts_it != dsts_end;
+       ++dsts_it, ++srcs_it, ++types_it) {
+    if (*dsts_it != *srcs_it) {
+      stack_transfers.MoveRegister(*dsts_it, *srcs_it, *types_it);
+    }
+  }
+}
+
 LiftoffRegister LiftoffAssembler::SpillOneRegister(LiftoffRegList candidates,
                                                    LiftoffRegList pinned) {
   // Spill one cached value to free a register.
