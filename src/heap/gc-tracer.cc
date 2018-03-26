@@ -155,7 +155,7 @@ GCTracer::GCTracer(Heap* heap)
       start_counter_(0),
       average_mutator_duration_(0),
       average_mark_compact_duration_(0),
-      current_mutator_utilization_(1.0),
+      current_mutator_utilization_(0),
       previous_mark_compact_end_time_(0) {
   // All accesses to incremental_marking_scope assume that incremental marking
   // scopes come first.
@@ -194,7 +194,7 @@ void GCTracer::ResetForTesting() {
   start_counter_ = 0;
   average_mutator_duration_ = 0;
   average_mark_compact_duration_ = 0;
-  current_mutator_utilization_ = 1.0;
+  current_mutator_utilization_ = 0;
   previous_mark_compact_end_time_ = 0;
   base::LockGuard<base::Mutex> guard(&background_counter_mutex_);
   for (int i = 0; i < BackgroundScope::NUMBER_OF_SCOPES; i++) {
@@ -914,7 +914,7 @@ void GCTracer::RecordMutatorUtilization(double mark_compact_end_time,
 double GCTracer::AverageMutatorUtilization() const {
   double average_total_duration =
       average_mark_compact_duration_ + average_mutator_duration_;
-  if (average_total_duration == 0) return 1.0;
+  if (average_total_duration == 0) return 0;
   return average_mutator_duration_ / average_total_duration;
 }
 

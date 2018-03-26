@@ -300,8 +300,6 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void NotifyIncrementalMarkingStart();
 
-  // Returns average mutator utilization with respect to mark-compact
-  // garbage collections. This ignores scavenger.
   double AverageMutatorUtilization() const;
   double CurrentMutatorUtilization() const;
 

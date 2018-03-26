@@ -303,8 +303,8 @@ TEST_F(GCTracerTest, MutatorUtilization) {
   tracer->RecordMutatorUtilization(200, 100);
   // Avarage mark-compact time = 0ms.
   // Avarage mutator time = 0ms.
-  EXPECT_DOUBLE_EQ(1.0, tracer->CurrentMutatorUtilization());
-  EXPECT_DOUBLE_EQ(1.0, tracer->AverageMutatorUtilization());
+  EXPECT_DOUBLE_EQ(0, tracer->CurrentMutatorUtilization());
+  EXPECT_DOUBLE_EQ(0, tracer->AverageMutatorUtilization());
 
   // Mark-compact #2 ended at 400ms and took 100ms.
   tracer->RecordMutatorUtilization(400, 100);
