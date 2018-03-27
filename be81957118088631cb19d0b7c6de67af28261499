@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9fa09d0_e2804694",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-27T11:38:23Z",
+      "side": 1,
+      "message": "Purposely choosing the slow (safe) paths, will follow up with a benchmark and perf CLs.",
+      "revId": "be81957118088631cb19d0b7c6de67af28261499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c1798f_8f9112a4",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-27T11:38:23Z",
+      "side": 1,
+      "message": "I\u0027m trying to use MaybeCallFunctionAtSymbol for String.p.matchAll, but needed to allow for a different return strategy.  That\u0027s the reason for these changes in the use of MaybeCallFunctionAtSymbol.",
+      "revId": "be81957118088631cb19d0b7c6de67af28261499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4643d546_f5a0fae0",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-27T11:38:23Z",
+      "side": 1,
+      "message": "Since I needed a `RegExpCreate` for `RegExp.p.[@@matchAll]`, I decided to finally make good on this todo.  The changes spidered out to also refactoring Node -\u003e TNode.\nLet me know if this is a bit much and would prefer this in a preceding CL.",
+      "revId": "be81957118088631cb19d0b7c6de67af28261499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3d0bb1_42dd73bc",
+        "filename": "src/objects/js-regexp-string-iterator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-27T11:38:23Z",
+      "side": 1,
+      "message": "I copied this declaration pattern from JSPromise, this feels a bit odd (DECL_INT_ACCESSORS, SMI_ACCESSORS).  I suspect it has something to do with avoiding heap verification crashing when this isn\u0027t a SMI as it doesn\u0027t know how to skip over `int` fields (avoid treating it as a pointer)... \n\nIt\u0027s a pity with all the Smi Tagging/Untagging...\nLet me know if there\u0027s a better way to have a raw word field.",
+      "revId": "be81957118088631cb19d0b7c6de67af28261499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fba1c9_4df12c6f",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-27T11:38:23Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure how deep I should go with these tests as I feel pretty good about the coverage the in-flight test262 tests are.\n\nLet me know if and what areas I should expand upon.",
+      "revId": "be81957118088631cb19d0b7c6de67af28261499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd6ddcb_bd88429b",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-03-27T11:38:23Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if I should save this change until the String.p.matchAll tests actually landed into test262 (and I rolled test262).",
+      "revId": "be81957118088631cb19d0b7c6de67af28261499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
